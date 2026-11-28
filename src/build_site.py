@@ -50,13 +50,38 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
     audited_map = _load_audited_map()
     dossier_count = len(list(DOSSIERS_DIR.glob("*.md"))) if DOSSIERS_DIR.exists() else 0
 
+    dossiers_inline: dict[str, str] = {}
+    if DOSSIERS_DIR.exists():
+        for dp in sorted(DOSSIERS_DIR.glob("*.md")):
+            try:
+                dossiers_inline[dp.stem] = dp.read_text(encoding="utf-8", errors="replace")
+            except Exception:
+                pass
+
     prev_targets: dict[str, dict] = {}
+    prev_poses: dict[str, str] = {}
     if conn is None and (DOCS_DIR / "data.json").exists():
         try:
             prev_payload = json.loads((DOCS_DIR / "data.json").read_text(encoding="utf-8"))
             prev_targets = {t["target_id"]: t for t in prev_payload.get("targets", [])}
+            prev_poses = dict(prev_payload.get("poses", {}))
         except Exception:
             prev_targets = {}
+            prev_poses = {}
+
+    brief_progress: dict[str, dict] = {}
+    brief_pearls_by_tid: dict[str, list[dict]] = {}
+    brief_path = RESULTS_DIR / "daily_pearl_brief.json"
+    if conn is None and brief_path.exists():
+        try:
+            brief_data = json.loads(brief_path.read_text(encoding="utf-8"))
+            brief_progress = dict(brief_data.get("progress_by_target", {}))
+            for bp in brief_data.get("unaudited_pearls", []):
+                btid = bp.get("target_id")
+                if btid:
+                    brief_pearls_by_tid.setdefault(btid, []).append(bp)
+        except Exception:
+            pass
 
     close_conn = False
     if conn is None and DB_PATH.exists():
@@ -66,6 +91,22 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
     targets_out = []
     receptors_inline = {}
     poses_inline = {}
+    contrib_counts: dict[str, int] = {}
+
+    def _apply_audit(row_dict: dict, row_id: str) -> None:
+        audit_info = audited_map.get(row_id, {})
+        row_dict["audit_verdict"] = audit_info.get("verdict")
+        row_dict["audit_reason"] = audit_info.get("one_line_reason")
+        row_dict["audit_dossier"] = audit_info.get("dossier_path")
+
+    def _load_pose_for(row_id: str) -> None:
+        if row_id in poses_inline:
+            return
+        pose_file = POSES_DIR / f"{row_id}.pdbqt"
+        if pose_file.exists():
+            poses_inline[row_id] = pose_file.read_text(encoding="utf-8", errors="replace")
+        elif row_id in prev_poses and prev_poses[row_id]:
+            poses_inline[row_id] = prev_poses[row_id]
 
     for t_dir in sorted(TARGETS_DIR.iterdir()):
         t_json = t_dir / "target.json"
@@ -141,20 +182,42 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
 
         else:
             pt = prev_targets.get(tid, {})
-            docked_cnt = int(pt.get("docked_count", 0))
-            hits = list(pt.get("top_hits", []))
+            bp_info = brief_progress.get(tid, {})
+            docked_cnt = max(int(pt.get("docked_count", 0)), int(bp_info.get("docked", 0)))
+            pearls = [dict(p) for p in pt.get("pearls", [])]
+            for p in pearls:
+                _apply_audit(p, p["id"])
+                _load_pose_for(p["id"])
+            hits = [dict(h) for h in pt.get("top_hits", [])]
             for h in hits:
-                audit_info = audited_map.get(h["id"], {})
-                h["audit_verdict"] = audit_info.get("verdict")
-                h["audit_reason"] = audit_info.get("one_line_reason")
-                h["audit_dossier"] = audit_info.get("dossier_path")
+                _apply_audit(h, h["id"])
+                _load_pose_for(h["id"])
+
+            seen_brief = {p["id"] for p in pearls}
+            for bp in brief_pearls_by_tid.get(tid, []):
+                pid = bp.get("pearl_id") or f"{tid}_{bp.get('mol_id', '')}"
+                if not pid or pid in seen_brief:
+                    continue
+                seen_brief.add(pid)
+                _load_pose_for(pid)
+                row_b = {
+                    "id": pid, "mol_id": bp.get("mol_id", ""), "name": bp.get("name", pid),
+                    "smiles": bp.get("smiles", ""), "source": bp.get("source", ""),
+                    "phase": bp.get("clinical_phase", "-"), "consensus_kcal": bp.get("consensus_kcal"),
+                    "conf1_kcal": bp.get("conf1_kcal"), "conf2_kcal": bp.get("conf2_kcal"),
+                    "max_tanimoto": bp.get("max_tanimoto"), "qed": bp.get("qed"),
+                    "contacts": bp.get("n_pocket_contacts"), "polar": bp.get("n_polar_contacts"),
+                    "residues": bp.get("contacted_residues", ""), "status": "CANDIDAT_3D",
+                }
+                _apply_audit(row_b, pid)
+                pearls.append(row_b)
 
         bench = {}
         b_path = t_dir / "benchmark.json"
         if b_path.exists():
             bench = json.loads(b_path.read_text(encoding="utf-8"))
 
-        # Merge multi-machine GitHub submissions (e.g. from MacBook M1) not yet in local SQLite
+        # Merge multi-machine GitHub submissions (e.g. from MacBook M1 / Desk)
         seen_ids = {p["id"] for p in pearls}
         if SUBMISSIONS_DIR.exists():
             for sp in sorted(SUBMISSIONS_DIR.glob(f"{tid}_*.json")):
@@ -164,17 +227,22 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
                     continue
                 if sub.get("verdict") != "PASS_PEARL":
                     continue
+                n_name = str(sub.get("node_name") or "").strip()
+                if n_name:
+                    contrib_counts[n_name] = contrib_counts.get(n_name, 0) + 1
                 pid = sub.get("submission_id") or f"{tid}_{sub.get('mol_id', '')}"
-                if pid in seen_ids:
-                    continue
-                seen_ids.add(pid)
                 pose_text = sub.get("pose_pdbqt", "")
                 if pose_text:
                     poses_inline[pid] = pose_text
+                else:
+                    _load_pose_for(pid)
+                if pid in seen_ids:
+                    continue
+                seen_ids.add(pid)
                 audit_info = audited_map.get(pid, {})
                 src_label = sub.get("source", "")
-                if sub.get("node_name"):
-                    src_label = f"{src_label} · {sub['node_name']}" if src_label else sub["node_name"]
+                if n_name:
+                    src_label = f"{src_label} · {n_name}" if src_label else n_name
                 pearls.append({
                     "id": pid, "mol_id": sub.get("mol_id", ""), "name": sub.get("name", pid),
                     "smiles": sub.get("smiles", ""), "source": src_label,
@@ -215,6 +283,10 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
     total_docked = sum(t["docked_count"] for t in targets_out)
     total_pearls = sum(len(t["pearls"]) for t in targets_out)
     targets_validated = sum(1 for t in targets_out if t.get("benchmark_passed"))
+    contributors_static = [
+        {"node_name": k, "verified_submissions": v}
+        for k, v in sorted(contrib_counts.items(), key=lambda kv: (-kv[1], kv[0]))
+    ]
 
     payload = {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -229,6 +301,8 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
         "targets": targets_out,
         "receptors": receptors_inline,
         "poses": poses_inline,
+        "dossiers": dossiers_inline,
+        "contributors": contributors_static,
     }
 
     (DOCS_DIR / "data.json").write_text(json.dumps(payload), encoding="utf-8")
@@ -248,12 +322,17 @@ def write_index_html() -> None:
     (DOCS_DIR / "index.html").write_text(html, encoding="utf-8")
 
 
-_INDEX_HTML = """<!DOCTYPE html>
+_INDEX_HTML = r"""<!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>OpenAgingDock — Observatoire 3D de candidats anti-vieillissement</title>
+  <meta name="description" content="Criblage 3D physique distribué (AutoDock Vina 1.2.7 + Active Learning + Benchmark aveugle ChEMBL) sur les cibles du vieillissement." />
+  <meta property="og:title" content="OpenAgingDock — Observatoire 3D anti-vieillissement" />
+  <meta property="og:description" content="Prêtez votre CPU ou votre agent IA pour cribler des molécules en 3D contre des cibles du vieillissement." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
   <script src="https://3Dmol.org/build/3Dmol-min.js"></script>
   <script src="site_data.js"></script>
   <style>
@@ -263,11 +342,14 @@ _INDEX_HTML = """<!DOCTYPE html>
     header { padding:20px 28px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
     h1 { margin:0; font-size:20px; letter-spacing:-0.02em; }
     .sub { color:var(--muted); font-size:13px; margin-top:4px; }
+    .sub-mini { color:var(--muted); font-size:11.5px; margin-top:4px; }
     .wrap { max-width:1380px; margin:0 auto; padding:20px 24px; }
     .disclaimer { background:#182038; border:1px solid #854d0e; border-left:4px solid #f59e0b; border-radius:10px; padding:12px 16px; margin-bottom:16px; font-size:12.5px; line-height:1.5; color:#e2e8f0; display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
-    .header-right { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+    .header-right { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
     .live-pill { display:inline-flex; align-items:center; gap:8px; background:#0f1d32; border:1px solid #1e4d3b; color:#d1fae5; border-radius:999px; padding:6px 13px; font-size:12.5px; font-weight:600; cursor:pointer; transition:border-color .15s, background .15s; }
     .live-pill:hover { border-color:#34d399; background:#132742; }
+    .lb-pill { display:inline-flex; align-items:center; gap:6px; background:#131a2e; border:1px solid var(--border); color:#e2e8f0; border-radius:999px; padding:6px 12px; font-size:12.5px; font-weight:600; cursor:pointer; }
+    .lb-pill:hover { border-color:var(--accent); color:var(--accent); }
     .live-dot { width:8px; height:8px; border-radius:50%; background:#22c55e; box-shadow:0 0 0 0 rgba(34,197,94,.7); animation:oadPulse 2s infinite; flex-shrink:0; }
     .live-dot.idle { background:#64748b; animation:none; box-shadow:none; }
     @keyframes oadPulse { 0%{box-shadow:0 0 0 0 rgba(34,197,94,.65)} 70%{box-shadow:0 0 0 7px rgba(34,197,94,0)} 100%{box-shadow:0 0 0 0 rgba(34,197,94,0)} }
@@ -285,6 +367,8 @@ _INDEX_HTML = """<!DOCTYPE html>
     .join-note { color:var(--muted); font-size:12px; margin-top:8px; }
     .btn-copy { background:#1e3a5f; border:1px solid var(--accent); color:#e0f2fe; border-radius:8px; padding:8px 14px; font-size:12px; font-weight:600; cursor:pointer; }
     .btn-copy:hover { background:#254b7a; }
+    .btn-mini { background:#172544; border:1px solid #355188; color:#bae6fd; border-radius:6px; padding:3px 8px; font-size:11px; font-weight:600; cursor:pointer; margin-left:4px; vertical-align:middle; }
+    .btn-mini:hover { background:#1e3a5f; border-color:var(--accent); }
     .join-link { color:var(--accent); font-size:12px; text-decoration:none; font-weight:600; }
     .mode-badge { display:inline-block; padding:2px 7px; border-radius:6px; font-size:11px; font-weight:700; text-transform:uppercase; }
     .mode-cpu { background:#1e3a5f; color:#7dd3fc; }
@@ -304,10 +388,16 @@ _INDEX_HTML = """<!DOCTYPE html>
     .panel { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; }
     .panel h2 { margin:0 0 10px; font-size:16px; }
     .rationale { color:var(--muted); font-size:13px; line-height:1.45; margin-bottom:12px; }
-    .badges { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+    .badges { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
     .badge { font-size:12px; padding:4px 9px; border-radius:999px; border:1px solid var(--border); background:#0f1629; }
     .badge.ok { border-color:#1e5c3a; color:#4ade80; }
     .badge.warn { border-color:#92400e; color:#fbbf24; }
+    .filter-bar { display:flex; flex-wrap:wrap; gap:6px; align-items:center; justify-content:space-between; margin-bottom:10px; }
+    .filter-chips { display:flex; gap:6px; flex-wrap:wrap; }
+    .f-chip { background:#0b1122; border:1px solid var(--border); color:var(--muted); border-radius:7px; padding:5px 10px; font-size:11.5px; font-weight:600; cursor:pointer; }
+    .f-chip.active { background:#182b4d; border-color:var(--accent); color:#e0f2fe; }
+    .search-input { background:#060913; border:1px solid var(--border); color:var(--text); border-radius:7px; padding:5px 10px; font-size:12px; min-width:190px; }
+    .search-input:focus { outline:none; border-color:var(--accent); }
     table { width:100%; border-collapse:collapse; font-size:12.5px; }
     th, td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--border); }
     th { color:var(--muted); font-weight:600; }
@@ -323,8 +413,21 @@ _INDEX_HTML = """<!DOCTYPE html>
     .pill.fail { background:#451a03; color:#fcd34d; }
     .pill.s1 { background:#1e293b; color:#cbd5e1; }
     #viewer3d { width:100%; height:460px; position:relative; border-radius:10px; overflow:hidden; border:1px solid var(--border); background:#060913; }
-    .pose-meta { margin-top:10px; font-size:12px; color:var(--muted); line-height:1.5; word-break:break-all; }
+    .pose-meta { margin-top:10px; font-size:12px; color:var(--muted); line-height:1.55; word-break:break-word; }
+    .pose-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
     code { background:#0b1122; padding:2px 5px; border-radius:4px; font-size:11.5px; color:#93c5fd; }
+    .lb-panel { margin-top:18px; }
+    .modal-backdrop { position:fixed; inset:0; background:rgba(4,7,16,.78); display:none; align-items:center; justify-content:center; padding:20px; z-index:999; }
+    .modal-backdrop.open { display:flex; }
+    .modal-card { background:var(--card); border:1px solid #355188; border-radius:14px; max-width:860px; width:100%; max-height:85vh; display:flex; flex-direction:column; box-shadow:0 20px 60px rgba(0,0,0,.6); }
+    .modal-head { padding:14px 18px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; gap:10px; }
+    .modal-close { background:#1e293b; border:1px solid var(--border); color:var(--text); border-radius:8px; padding:5px 10px; font-size:14px; cursor:pointer; }
+    .modal-body { padding:18px 22px; overflow-y:auto; font-size:13.5px; line-height:1.6; color:#dbeafe; }
+    .modal-body h1, .modal-body h2, .modal-body h3 { color:#7dd3fc; margin:14px 0 8px; }
+    .modal-body hr { border:0; border-top:1px solid var(--border); margin:14px 0; }
+    .modal-body ul { padding-left:20px; margin:6px 0; }
+    .modal-body a { color:var(--accent); }
+    .modal-body table { margin:10px 0; background:#0b1122; border-radius:8px; overflow:hidden; }
   </style>
 </head>
 <body>
@@ -338,6 +441,7 @@ _INDEX_HTML = """<!DOCTYPE html>
         <span class="live-dot idle" id="liveDot"></span>
         <span id="livePillText">Connexion au Desk…</span>
       </button>
+      <button type="button" class="lb-pill" onclick="scrollToLeaderboard()">🏆 Classement</button>
       <div class="sub" id="updatedAt"></div>
     </div>
   </header>
@@ -393,6 +497,15 @@ _INDEX_HTML = """<!DOCTYPE html>
         <h2 id="targetTitle"></h2>
         <div class="rationale" id="targetRationale"></div>
         <div class="badges" id="targetBadges"></div>
+        <div class="filter-bar">
+          <div class="filter-chips" id="filterChips">
+            <button type="button" class="f-chip active" data-filter="all" onclick="setFilter('all')">Tous</button>
+            <button type="button" class="f-chip" data-filter="broadhub" onclick="setFilter('broadhub')">Médicaments (BroadHub)</button>
+            <button type="button" class="f-chip" data-filter="chembl" onclick="setFilter('chembl')">Catalogue (ChEMBL)</button>
+            <button type="button" class="f-chip" data-filter="audited" onclick="setFilter('audited')">Audités IA</button>
+          </div>
+          <input type="search" class="search-input" id="molSearch" placeholder="Rechercher molécule ou source…" oninput="renderTable()" />
+        </div>
         <table>
           <thead>
             <tr>
@@ -413,6 +526,36 @@ _INDEX_HTML = """<!DOCTYPE html>
         <div class="pose-meta" id="poseMeta">Clique sur une molécule avec vue 3D pour l'inspecter dans la poche.</div>
       </div>
     </div>
+    <div class="panel lb-panel" id="leaderboardSection">
+      <div class="live-panel-head">
+        <h2 style="margin:0">🏆 Classement des contributeurs (Live + Vérifiés)</h2>
+        <span class="sub" id="lbSummary">Chargement du classement…</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Contributeur</th>
+            <th>Mode</th>
+            <th>Machine / Cœurs</th>
+            <th>Dockings Desk</th>
+            <th>Candidats 3D vérifiés</th>
+            <th>Dernier signal</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboardBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="dossierModal" onclick="if(event.target===this) closeDossier()">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="dossierTitle">
+      <div class="modal-head">
+        <strong id="dossierTitle" style="font-size:15px">Dossier d'audit IA</strong>
+        <button type="button" class="modal-close" onclick="closeDossier()" aria-label="Fermer">✕</button>
+      </div>
+      <div class="modal-body" id="dossierBody"></div>
+    </div>
   </div>
 
 <script>
@@ -421,7 +564,10 @@ const OAD_DESK_URL = __OAD_DESK_URL__;
 const OAD_DESK_KEY = __OAD_DESK_KEY__;
 let activeTargetIdx = 0;
 let activeJoinMode = "agent";
+let activeFilter = "all";
+let selectedPoseId = "";
 let viewer = null;
+let lastLeaderboard = null;
 
 function escHtml(val) {
   return String(val ?? "").replace(/[&<>"']/g, c => ({
@@ -431,7 +577,7 @@ function escHtml(val) {
 
 function getSiteBase() {
   if (window.location.protocol === "http:" || window.location.protocol === "https:") {
-    const cleanPath = window.location.pathname.replace(/\\/index\\.html$/, "").replace(/\\/+$/, "");
+    const cleanPath = window.location.pathname.replace(/\/index\.html$/, "").replace(/\/+$/, "");
     return window.location.origin + cleanPath;
   }
   return "https://mrzaow.github.io/open-aging-dock";
@@ -470,11 +616,23 @@ function toggleLivePanel() {
   document.getElementById("liveNodesPanel").classList.toggle("open");
 }
 
+function scrollToLeaderboard() {
+  const el = document.getElementById("leaderboardSection");
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
 function formatAgo(isoStr) {
   if (!isoStr) return "-";
   const sec = Math.max(0, Math.round((Date.now() - Date.parse(isoStr)) / 1000));
   if (sec < 60) return `il y a ${sec}s`;
-  return `il y a ${Math.round(sec / 60)} min`;
+  if (sec < 3600) return `il y a ${Math.round(sec / 60)} min`;
+  return `il y a ${Math.round(sec / 3600)} h`;
+}
+
+function deskHeaders() {
+  const headers = { "apikey": OAD_DESK_KEY, "Content-Type": "application/json" };
+  if (OAD_DESK_KEY.startsWith("eyJ")) headers["Authorization"] = "Bearer " + OAD_DESK_KEY;
+  return headers;
 }
 
 async function refreshLiveStatus() {
@@ -484,18 +642,25 @@ async function refreshLiveStatus() {
   const summaryEl = document.getElementById("livePanelSummary");
   if (!OAD_DESK_URL || !OAD_DESK_KEY) {
     pillText.textContent = "Desk hors-ligne";
+    renderLeaderboard();
     return;
   }
   try {
-    const headers = { "apikey": OAD_DESK_KEY, "Content-Type": "application/json" };
-    if (OAD_DESK_KEY.startsWith("eyJ")) headers["Authorization"] = "Bearer " + OAD_DESK_KEY;
-    const resp = await fetch(`${OAD_DESK_URL}/rest/v1/rpc/oad_live_status`, {
-      method: "POST",
-      headers,
-      body: JSON.stringify({ p_window_minutes: 5 })
-    });
-    if (!resp.ok) throw new Error("HTTP " + resp.status);
-    const st = await resp.json();
+    const [liveResp, lbResp] = await Promise.all([
+      fetch(`${OAD_DESK_URL}/rest/v1/rpc/oad_live_status`, {
+        method: "POST", headers: deskHeaders(), body: JSON.stringify({ p_window_minutes: 5 })
+      }),
+      fetch(`${OAD_DESK_URL}/rest/v1/rpc/oad_leaderboard`, {
+        method: "POST", headers: deskHeaders(), body: JSON.stringify({ p_limit: 20 })
+      })
+    ]);
+    if (!liveResp.ok) throw new Error("HTTP " + liveResp.status);
+    const st = await liveResp.json();
+    if (lbResp.ok) {
+      lastLeaderboard = await lbResp.json();
+      renderSummaryStats();
+      renderLeaderboard();
+    }
     const total = st.active_total || 0;
     const cores = st.total_cores || 0;
     const agents = st.active_agent || 0;
@@ -531,7 +696,94 @@ async function refreshLiveStatus() {
   } catch (_err) {
     dot.classList.add("idle");
     pillText.textContent = "Statut live indisponible";
+    renderLeaderboard();
   }
+}
+
+function renderLeaderboard() {
+  const tbody = document.getElementById("leaderboardBody");
+  const summaryEl = document.getElementById("lbSummary");
+  if (!tbody) return;
+  const merged = new Map();
+  if (DATA && Array.isArray(DATA.contributors)) {
+    for (const c of DATA.contributors) {
+      merged.set(c.node_name, {
+        node_name: c.node_name,
+        mode: "cpu",
+        os: "",
+        cores: 0,
+        docked_count: 0,
+        verified_subs: c.verified_submissions || 0,
+        pearls_desk: 0,
+        active: false,
+        last_seen_at: ""
+      });
+    }
+  }
+  if (lastLeaderboard && Array.isArray(lastLeaderboard.leaderboard)) {
+    for (const row of lastLeaderboard.leaderboard) {
+      const prev = merged.get(row.node_name) || { verified_subs: 0 };
+      merged.set(row.node_name, {
+        node_name: row.node_name,
+        mode: row.mode || "cpu",
+        os: row.os || "",
+        cores: row.cores || 0,
+        docked_count: row.docked_count || 0,
+        verified_subs: prev.verified_subs || 0,
+        pearls_desk: row.pearls_count || 0,
+        active: !!row.active,
+        last_seen_at: row.last_seen_at || ""
+      });
+    }
+  }
+  const items = Array.from(merged.values()).sort((a, b) => {
+    if (a.active !== b.active) return a.active ? -1 : 1;
+    const pa = Math.max(a.verified_subs, a.pearls_desk);
+    const pb = Math.max(b.verified_subs, b.pearls_desk);
+    if (pa !== pb) return pb - pa;
+    return (b.docked_count || 0) - (a.docked_count || 0);
+  });
+  if (items.length === 0) {
+    summaryEl.textContent = "En attente des premiers contributeurs";
+    tbody.innerHTML = `<tr><td colspan="7" style="color:var(--muted)">Aucun contributeur enregistré pour l'instant.</td></tr>`;
+    return;
+  }
+  const deskDocked = lastLeaderboard ? (lastLeaderboard.total_docked_desk || 0) : 0;
+  const pending = lastLeaderboard ? (lastLeaderboard.pending_submissions || 0) : 0;
+  summaryEl.textContent = `${items.length} contributeur(s) · ${deskDocked.toLocaleString()} dockings Desk · ${pending} soumission(s) en attente de CI`;
+  tbody.innerHTML = items.map((c, idx) => {
+    const mode = ["cpu", "agent", "gpu"].includes(c.mode) ? c.mode : "cpu";
+    const statusDot = `<span class="live-dot ${c.active ? '' : 'idle'}" style="display:inline-block;margin-right:6px"></span>`;
+    const mach = [c.os || "-", c.cores ? `${c.cores} cœurs` : ""].filter(Boolean).join(" · ");
+    const pearls = c.verified_subs > 0
+      ? `${c.verified_subs} vérifié(s)` + (c.pearls_desk > c.verified_subs ? ` (${c.pearls_desk} Desk)` : "")
+      : `${c.pearls_desk} Desk`;
+    return `<tr>
+      <td>${idx + 1}</td>
+      <td>${statusDot}<strong>${escHtml(c.node_name)}</strong></td>
+      <td><span class="mode-badge mode-${mode}">${mode}</span></td>
+      <td>${escHtml(mach)}</td>
+      <td>${(c.docked_count || 0).toLocaleString()}</td>
+      <td>${escHtml(pearls)}</td>
+      <td style="color:var(--muted)">${c.active ? "En ligne" : formatAgo(c.last_seen_at)}</td>
+    </tr>`;
+  }).join("");
+}
+
+function renderSummaryStats() {
+  if (!DATA) return;
+  const s = DATA.summary;
+  const valLabel = (s.targets_validated !== undefined && s.targets_total !== undefined)
+    ? `${s.targets_validated} / ${s.targets_total}`
+    : s.targets_active;
+  const deskDocked = lastLeaderboard ? (lastLeaderboard.total_docked_desk || 0) : 0;
+  const dockedSub = deskDocked > 0 ? `<div class="sub-mini">+ ${deskDocked.toLocaleString()} live via Desk</div>` : "";
+  document.getElementById("summaryStats").innerHTML = [
+    ["Dockings 3D réalisés", s.total_docked.toLocaleString(), dockedSub],
+    ["Candidats 3D vérifiés", s.total_pearls.toLocaleString(), ""],
+    ["Dossiers audités IA", (s.total_audited ?? 0).toLocaleString(), ""],
+    ["Cibles validées (AUROC ≥ 0,70)", valLabel, ""]
+  ].map(([k,v,sub]) => `<div class="stat"><div class="k">${k}</div><div class="v">${v}</div>${sub}</div>`).join("");
 }
 
 function init() {
@@ -540,19 +792,19 @@ function init() {
   setInterval(refreshLiveStatus, 30000);
   if (!DATA) return;
   document.getElementById("updatedAt").textContent = "Mis à jour : " + (DATA.generated_at_utc || "").replace("T"," ").slice(0,19) + " UTC";
-  const s = DATA.summary;
-  const valLabel = (s.targets_validated !== undefined && s.targets_total !== undefined)
-    ? `${s.targets_validated} / ${s.targets_total}`
-    : s.targets_active;
-  document.getElementById("summaryStats").innerHTML = [
-    ["Dockings 3D réalisés", s.total_docked.toLocaleString()],
-    ["Candidats 3D vérifiés", s.total_pearls.toLocaleString()],
-    ["Dossiers audités IA", (s.total_audited ?? 0).toLocaleString()],
-    ["Cibles validées (AUROC ≥ 0,70)", valLabel]
-  ].map(([k,v]) => `<div class="stat"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");
+  renderSummaryStats();
+  renderLeaderboard();
 
+  const params = new URLSearchParams(window.location.search);
+  const reqTarget = params.get("target");
+  const reqMol = params.get("mol");
+  let startIdx = 0;
+  if (reqTarget) {
+    const foundIdx = DATA.targets.findIndex(t => t.target_id === reqTarget);
+    if (foundIdx >= 0) startIdx = foundIdx;
+  }
   renderTabs();
-  selectTarget(0);
+  selectTarget(startIdx, reqMol || "");
 }
 
 function renderTabs() {
@@ -585,30 +837,77 @@ function getSortedRows(t) {
   });
 }
 
-function getStatusPill(row) {
-  if (row.audit_verdict === "PROMISING_NOVEL") {
-    return `<span class="pill audit-ok">AUDITÉ IA · PROMETTEUR</span>`;
-  }
-  if (row.audit_verdict === "REJECTED_CLINICAL_SAFETY") {
-    return `<span class="pill audit-rej">AUDITÉ IA · ÉCARTÉ</span>`;
-  }
-  if (row.audit_verdict) {
-    return `<span class="pill audit-other">AUDITÉ IA</span>`;
-  }
-  const st = String(row.status || "");
-  if (st === "CANDIDAT_3D" || st === "PASS_PEARL" || st === "PEARL") {
-    return `<span class="pill cand3d">CANDIDAT 3D</span>`;
-  }
-  if (st === "PASS_STRONG_HIT") {
-    return `<span class="pill hit">HIT FORT 3D</span>`;
-  }
-  if (st.startsWith("FAIL_")) {
-    return `<span class="pill fail">ÉCHEC STAGE 2</span>`;
-  }
-  return `<span class="pill s1">STAGE 1</span>`;
+function setFilter(f) {
+  activeFilter = f;
+  document.querySelectorAll(".f-chip").forEach(el => {
+    el.classList.toggle("active", el.getAttribute("data-filter") === f);
+  });
+  renderTable();
 }
 
-function selectTarget(idx) {
+function rowMatchesFilter(row) {
+  const src = String(row.source || "").toLowerCase();
+  if (activeFilter === "broadhub" && !src.includes("broadhub")) return false;
+  if (activeFilter === "chembl" && !src.includes("chembl")) return false;
+  if (activeFilter === "audited" && !row.audit_verdict) return false;
+  const q = (document.getElementById("molSearch")?.value || "").trim().toLowerCase();
+  if (q) {
+    const hay = `${row.name || ""} ${row.source || ""} ${row.phase || ""} ${row.id || ""}`.toLowerCase();
+    if (!hay.includes(q)) return false;
+  }
+  return true;
+}
+
+function getStatusPill(row) {
+  let pill = `<span class="pill s1">STAGE 1</span>`;
+  if (row.audit_verdict === "PROMISING_NOVEL") {
+    pill = `<span class="pill audit-ok">AUDITÉ IA · PROMETTEUR</span>`;
+  } else if (row.audit_verdict === "REJECTED_CLINICAL_SAFETY") {
+    pill = `<span class="pill audit-rej">AUDITÉ IA · ÉCARTÉ</span>`;
+  } else if (row.audit_verdict) {
+    pill = `<span class="pill audit-other">AUDITÉ IA</span>`;
+  } else {
+    const st = String(row.status || "");
+    if (st === "CANDIDAT_3D" || st === "PASS_PEARL" || st === "PEARL") {
+      pill = `<span class="pill cand3d">CANDIDAT 3D</span>`;
+    } else if (st === "PASS_STRONG_HIT") {
+      pill = `<span class="pill hit">HIT FORT 3D</span>`;
+    } else if (st.startsWith("FAIL_")) {
+      pill = `<span class="pill fail">ÉCHEC STAGE 2</span>`;
+    }
+  }
+  const hasDossier = !!(DATA.dossiers && DATA.dossiers[row.id]);
+  if (hasDossier) {
+    pill += `<button type="button" class="btn-mini" onclick="event.stopPropagation(); openDossier('${escHtml(row.id)}')">📄 Dossier</button>`;
+  }
+  return pill;
+}
+
+function renderTable() {
+  const t = DATA.targets[activeTargetIdx];
+  if (!t) return;
+  const rows = getSortedRows(t).filter(rowMatchesFilter);
+  const tbody = document.getElementById("hitsBody");
+  if (rows.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="6" style="color:var(--muted)">Aucune molécule ne correspond à ce filtre.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = rows.map(row => {
+    const sc = row.consensus_kcal ?? row.score_kcal;
+    const has3d = !!DATA.poses[row.id];
+    const sel = row.id === selectedPoseId ? "selected" : "";
+    return `<tr class="${has3d ? 'clickable' : ''} ${sel}" data-row-id="${escHtml(row.id)}" onclick="showPose('${escHtml(t.target_id)}','${escHtml(row.id)}')">
+      <td><strong>${escHtml(row.name)}</strong><br><span style="color:#7c8db5;font-size:11px">${escHtml(row.source)}</span></td>
+      <td>${escHtml(row.phase || '-')}</td>
+      <td><strong>${sc}</strong></td>
+      <td>${row.max_tanimoto ?? '-'}</td>
+      <td>${row.qed ?? '-'}</td>
+      <td>${getStatusPill(row)}</td>
+    </tr>`;
+  }).join("");
+}
+
+function selectTarget(idx, requestedMol = "") {
   activeTargetIdx = idx;
   renderTabs();
   const t = DATA.targets[idx];
@@ -625,23 +924,18 @@ function selectTarget(idx) {
   `;
 
   const allRows = getSortedRows(t);
-  const tbody = document.getElementById("hitsBody");
-  tbody.innerHTML = allRows.map((row, rIdx) => {
-    const sc = row.consensus_kcal ?? row.score_kcal;
-    const has3d = !!DATA.poses[row.id];
-    return `<tr class="${has3d?'clickable':''}" onclick="showPose('${t.target_id}','${row.id}',${rIdx})">
-      <td><strong>${row.name}</strong><br><span style="color:#7c8db5;font-size:11px">${row.source}</span></td>
-      <td>${row.phase || '-'}</td>
-      <td><strong>${sc}</strong></td>
-      <td>${row.max_tanimoto ?? '-'}</td>
-      <td>${row.qed ?? '-'}</td>
-      <td>${getStatusPill(row)}</td>
-    </tr>`;
-  }).join("");
+  let targetPose = null;
+  if (requestedMol && DATA.poses[requestedMol]) {
+    targetPose = allRows.find(r => r.id === requestedMol) || null;
+  }
+  if (!targetPose) {
+    targetPose = allRows.find(r => !!DATA.poses[r.id]) || null;
+  }
+  selectedPoseId = targetPose ? targetPose.id : "";
+  renderTable();
 
-  const firstWithPose = allRows.findIndex(r => !!DATA.poses[r.id]);
-  if (firstWithPose >= 0) {
-    showPose(t.target_id, allRows[firstWithPose].id, firstWithPose);
+  if (targetPose) {
+    showPose(t.target_id, targetPose.id);
   } else {
     renderReceptorOnly(t);
   }
@@ -658,15 +952,21 @@ function renderReceptorOnly(t) {
     viewer.zoomTo({ within: { distance: 12, sel: { x: t.box.center_x, y: t.box.center_y, z: t.box.center_z } } });
     viewer.render();
   }
+  document.getElementById("poseMeta").textContent = "Aucune pose 3D disponible pour cette cible pour le moment.";
 }
 
-function showPose(tid, poseId, rowIdx) {
+function showPose(tid, poseId) {
   const t = DATA.targets[activeTargetIdx];
   const allRows = getSortedRows(t);
-  const row = allRows[rowIdx];
+  const row = allRows.find(r => r.id === poseId);
   const pose = DATA.poses[poseId];
   const rec = DATA.receptors[tid];
-  if (!pose || !rec) return;
+  if (!row || !pose || !rec) return;
+
+  selectedPoseId = poseId;
+  document.querySelectorAll("#hitsBody tr").forEach(tr => {
+    tr.classList.toggle("selected", tr.getAttribute("data-row-id") === poseId);
+  });
 
   const el = document.getElementById("viewer3d");
   if (!viewer) viewer = $3Dmol.createViewer(el, { backgroundColor: "#060913" });
@@ -680,16 +980,111 @@ function showPose(tid, poseId, rowIdx) {
   viewer.render();
 
   const auditLine = row.audit_verdict
-    ? `<br>Audit IA : <code>${row.audit_verdict}</code> — ${row.audit_reason || ''}`
+    ? `<br>Audit IA : <code>${escHtml(row.audit_verdict)}</code> — ${escHtml(row.audit_reason || '')}`
+    : '';
+  const dossierBtn = (DATA.dossiers && DATA.dossiers[poseId])
+    ? `<button type="button" class="btn-mini" onclick="openDossier('${escHtml(poseId)}')">📄 Lire le dossier d'audit IA</button>`
     : '';
   document.getElementById("poseMeta").innerHTML = `
-    <strong>${row.name}</strong> (${row.phase}) — Score : <code>${row.consensus_kcal ?? row.score_kcal} kcal/mol</code> |
-    Tanimoto max ChEMBL : <code>${row.max_tanimoto}</code> |
+    <strong>${escHtml(row.name)}</strong> (${escHtml(row.phase || '-')}) — Score : <code>${row.consensus_kcal ?? row.score_kcal} kcal/mol</code> |
+    Tanimoto max ChEMBL : <code>${row.max_tanimoto ?? '-'}</code> |
     Contacts : <code>${row.contacts || '-'}</code> (polaires : <code>${row.polar || '-'}</code>)<br>
-    Résidus : <code>${row.residues || 'calcul en Stage 2'}</code>
+    Résidus : <code>${escHtml(row.residues || 'calcul en Stage 2')}</code>
     ${auditLine}<br>
-    SMILES : <code>${row.smiles}</code>
+    SMILES : <code>${escHtml(row.smiles)}</code>
+    <div class="pose-actions">
+      <button type="button" class="btn-mini" id="sharePoseBtn" onclick="sharePoseLink('${escHtml(tid)}','${escHtml(poseId)}')">🔗 Partager cette pose 3D</button>
+      ${dossierBtn}
+    </div>
   `;
+}
+
+function sharePoseLink(tid, poseId) {
+  const url = `${getSiteBase()}/?target=${encodeURIComponent(tid)}&mol=${encodeURIComponent(poseId)}`;
+  try {
+    if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+      window.history.replaceState(null, "", `?target=${encodeURIComponent(tid)}&mol=${encodeURIComponent(poseId)}`);
+    }
+  } catch (_e) {}
+  const btn = document.getElementById("sharePoseBtn");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(() => {
+      if (btn) {
+        btn.textContent = "Lien copié ✓";
+        setTimeout(() => { btn.textContent = "🔗 Partager cette pose 3D"; }, 1800);
+      }
+    });
+  }
+}
+
+function formatInlineMd(raw) {
+  let s = escHtml(raw);
+  s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
+  s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+  s = s.replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, '$1<a href="$2" target="_blank" rel="noopener noreferrer">$2</a>');
+  return s;
+}
+
+function renderMarkdown(md) {
+  const lines = String(md || "").replace(/\r\n/g, "\n").split("\n");
+  let out = [];
+  let inList = false;
+  let inTable = false;
+  const closeBlocks = () => {
+    if (inList) { out.push("</ul>"); inList = false; }
+    if (inTable) { out.push("</tbody></table>"); inTable = false; }
+  };
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    const trim = line.trim();
+    if (!trim) { closeBlocks(); continue; }
+    if (/^---+$/.test(trim)) { closeBlocks(); out.push("<hr>"); continue; }
+    if (trim.startsWith("### ")) { closeBlocks(); out.push(`<h3>${formatInlineMd(trim.slice(4))}</h3>`); continue; }
+    if (trim.startsWith("## ")) { closeBlocks(); out.push(`<h2>${formatInlineMd(trim.slice(3))}</h2>`); continue; }
+    if (trim.startsWith("# ")) { closeBlocks(); out.push(`<h1>${formatInlineMd(trim.slice(2))}</h1>`); continue; }
+    if (trim.startsWith("|") && trim.endsWith("|")) {
+      const cells = trim.slice(1, -1).split("|").map(c => c.trim());
+      if (cells.every(c => /^:?-{2,}:?$/.test(c))) continue;
+      if (!inTable) {
+        closeBlocks();
+        const nextLine = (lines[i + 1] || "").trim();
+        const isHeader = nextLine.startsWith("|") && /-{2,}/.test(nextLine);
+        out.push("<table>");
+        if (isHeader) {
+          out.push("<thead><tr>" + cells.map(c => `<th>${formatInlineMd(c)}</th>`).join("") + "</tr></thead><tbody>");
+        } else {
+          out.push("<tbody><tr>" + cells.map(c => `<td>${formatInlineMd(c)}</td>`).join("") + "</tr>");
+        }
+        inTable = true;
+      } else {
+        out.push("<tr>" + cells.map(c => `<td>${formatInlineMd(c)}</td>`).join("") + "</tr>");
+      }
+      continue;
+    }
+    if (/^[-*]\s+/.test(trim)) {
+      if (inTable) { out.push("</tbody></table>"); inTable = false; }
+      if (!inList) { out.push("<ul>"); inList = true; }
+      out.push(`<li>${formatInlineMd(trim.replace(/^[-*]\s+/, ""))}</li>`);
+      continue;
+    }
+    closeBlocks();
+    out.push(`<p>${formatInlineMd(trim)}</p>`);
+  }
+  closeBlocks();
+  return out.join("\n");
+}
+
+function openDossier(molId) {
+  const md = DATA && DATA.dossiers ? DATA.dossiers[molId] : "";
+  if (!md) return;
+  document.getElementById("dossierTitle").textContent = `Dossier d'audit IA — ${molId}`;
+  document.getElementById("dossierBody").innerHTML = renderMarkdown(md);
+  document.getElementById("dossierModal").classList.add("open");
+}
+
+function closeDossier() {
+  document.getElementById("dossierModal").classList.remove("open");
 }
 
 function copyJoinCmd() {
@@ -704,6 +1099,7 @@ function copyJoinCmd() {
   }
 }
 
+window.addEventListener("keydown", e => { if (e.key === "Escape") closeDossier(); });
 window.addEventListener("DOMContentLoaded", init);
 </script>
 </body>

@@ -1,0 +1,53 @@
+name: Sync Verified Desk Submissions
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: "sync-desk-submissions"
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Install uv and Python 3.12 environment
+        run: |
+          curl -LsSf https://astral.sh/uv/install.sh | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          uv venv --python 3.12 .venv
+          uv pip install --python .venv/bin/python rdkit meeko gemmi numpy scipy requests
+
+      - name: Download AutoDock Vina 1.2.7 (Linux x86_64)
+        run: |
+          mkdir -p bin
+          curl -L -o bin/vina https://github.com/ccsb-scripps/AutoDock-Vina/releases/download/v1.2.7/vina_1.2.7_linux_x86_64
+          chmod +x bin/vina
+          ./bin/vina --version
+
+      - name: Verify pending Desk submissions
+        env:
+          OAD_SUPABASE_SERVICE_KEY: ${{ secrets.OAD_SUPABASE_SERVICE_KEY }}
+        run: .venv/bin/python tools/sync_desk_submissions.py --limit 15
+
+      - name: Commit and push newly verified submissions
+        run: |
+          if [ -n "$(git status --porcelain submissions/ docs/poses/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add submissions/ docs/poses/
+            git commit -m "Sync verified Desk submissions"
+            git pull --rebase origin main
+            git push origin main
+          else
+            echo "No new verified Desk submissions."
+          fi

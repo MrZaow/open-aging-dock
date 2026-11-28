@@ -170,6 +170,25 @@ def fetch_live_status(window_minutes: int = 5) -> dict[str, Any] | None:
     return res if isinstance(res, dict) else None
 
 
+def fetch_leaderboard(limit: int = 20) -> dict[str, Any] | None:
+    """Fetch all-time + live contributor leaderboard from the Desk."""
+    res = _rpc_call("oad_leaderboard", {"p_limit": int(limit)})
+    return res if isinstance(res, dict) else None
+
+
+def fetch_pending_submissions(
+    limit: int = 15,
+    exclude_ids: list[str] | None = None,
+) -> list[dict[str, Any]]:
+    """Fetch unverified PASS_PEARL submissions from the Desk."""
+    res = _rpc_call(
+        "oad_fetch_pending_submissions",
+        {"p_limit": int(limit), "p_exclude_ids": list(exclude_ids or [])},
+        timeout_s=10.0,
+    )
+    return res if isinstance(res, list) else []
+
+
 def _load_unaudited_candidates(limit: int = 5) -> list[dict[str, Any]]:
     """Collect top unaudited PASS_PEARL candidates from local brief and submissions/."""
     audited_path = DEFAULT_STATE_DIR / "audited.json"
@@ -245,9 +264,15 @@ def main() -> None:
     p_audit = subparsers.add_parser("next-audit", help="List top unaudited PASS_PEARL candidates")
     p_audit.add_argument("--limit", type=int, default=5)
 
+    p_lb = subparsers.add_parser("leaderboard", help="Show contributor leaderboard")
+    p_lb.add_argument("--limit", type=int, default=20)
+
     args = parser.parse_args()
     if args.cmd == "status":
         data = fetch_live_status(args.window)
+        print(json.dumps(data or {"error": "desk_unreachable"}, indent=2))
+    elif args.cmd == "leaderboard":
+        data = fetch_leaderboard(args.limit)
         print(json.dumps(data or {"error": "desk_unreachable"}, indent=2))
     elif args.cmd == "beat":
         res = send_heartbeat(
