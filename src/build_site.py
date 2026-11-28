@@ -501,7 +501,7 @@ _INDEX_HTML = r"""<!DOCTYPE html>
   <div class="wrap">
     <div class="live-panel" id="liveNodesPanel">
       <div class="live-panel-head">
-        <strong style="font-size:13.5px">Contributeurs actifs (5 dernières minutes)</strong>
+        <strong style="font-size:13.5px">Contributeurs actifs (20 dernières minutes)</strong>
         <span class="sub" id="livePanelSummary"></span>
       </div>
       <table>
@@ -735,7 +735,7 @@ async function refreshLiveStatus() {
   try {
     const [liveResp, lbResp] = await Promise.all([
       fetch(`${OAD_DESK_URL}/rest/v1/rpc/oad_live_status`, {
-        method: "POST", headers: deskHeaders(), body: JSON.stringify({ p_window_minutes: 5 })
+        method: "POST", headers: deskHeaders(), body: JSON.stringify({ p_window_minutes: 20 })
       }),
       fetch(`${OAD_DESK_URL}/rest/v1/rpc/oad_leaderboard`, {
         method: "POST", headers: deskHeaders(), body: JSON.stringify({ p_limit: 20 })
@@ -755,7 +755,7 @@ async function refreshLiveStatus() {
     if (total === 0) {
       dot.classList.add("idle");
       pillText.textContent = "0 nœud actif — sois le premier à rejoindre !";
-      summaryEl.textContent = "Aucun contributeur connecté ces 5 dernières minutes";
+      summaryEl.textContent = "Aucun contributeur connecté ces 20 dernières minutes";
       tbody.innerHTML = `<tr><td colspan="6" style="color:var(--muted)">Aucun PC ou agent actif pour le moment. Lance une commande ci-dessous pour apparaître ici en quelques secondes.</td></tr>`;
     } else {
       dot.classList.remove("idle");
