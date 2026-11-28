@@ -289,7 +289,7 @@ _INDEX_HTML = """<!DOCTYPE html>
     </div>
     <div class="join-box">
       <div style="font-size:12.5px;font-weight:600;color:#e2e8f0">⚡ Rejoindre le calcul 3D en 1 commande (Mac M1 / Linux / Agent IA) :</div>
-      <div class="join-cmd" id="joinCmd">git clone https://github.com/MrZaow/open-aging-dock.git &amp;&amp; bash open-aging-dock/join.sh</div>
+      <div class="join-cmd" id="joinCmd">curl -sSL https://mrzaow.github.io/open-aging-dock/join.sh | bash</div>
       <button class="btn-copy" id="copyBtn" onclick="copyJoinCmd()">Copier</button>
       <a class="join-link" href="join.txt" target="_blank">Guide agents IA (join.txt)</a>
     </div>
@@ -352,6 +352,29 @@ function renderTabs() {
   ).join("");
 }
 
+function getTierRank(row) {
+  if (row.audit_verdict === "PROMISING_NOVEL") return 0;
+  if (row.audit_verdict === "REJECTED_CLINICAL_SAFETY") return 4;
+  if (row.audit_verdict) return 3;
+  const st = String(row.status || "");
+  if (st === "CANDIDAT_3D" || st === "PASS_PEARL" || st === "PEARL") return 1;
+  if (st === "PASS_STRONG_HIT") return 2;
+  if (st.startsWith("FAIL_")) return 5;
+  return 3;
+}
+
+function getSortedRows(t) {
+  const merged = [...t.pearls, ...t.top_hits.filter(h => !t.pearls.some(p => p.id === h.id))];
+  return merged.sort((a, b) => {
+    const ra = getTierRank(a);
+    const rb = getTierRank(b);
+    if (ra !== rb) return ra - rb;
+    const sa = Number(a.consensus_kcal ?? a.score_kcal ?? 0);
+    const sb = Number(b.consensus_kcal ?? b.score_kcal ?? 0);
+    return sa - sb;
+  });
+}
+
 function getStatusPill(row) {
   if (row.audit_verdict === "PROMISING_NOVEL") {
     return `<span class="pill audit-ok">AUDITÉ IA · PROMETTEUR</span>`;
@@ -391,7 +414,7 @@ function selectTarget(idx) {
     <span class="badge">Actifs ChEMBL : ${t.n_known_actives}</span>
   `;
 
-  const allRows = [...t.pearls, ...t.top_hits.filter(h => !t.pearls.some(p => p.id === h.id))];
+  const allRows = getSortedRows(t);
   const tbody = document.getElementById("hitsBody");
   tbody.innerHTML = allRows.map((row, rIdx) => {
     const sc = row.consensus_kcal ?? row.score_kcal;
@@ -429,7 +452,7 @@ function renderReceptorOnly(t) {
 
 function showPose(tid, poseId, rowIdx) {
   const t = DATA.targets[activeTargetIdx];
-  const allRows = [...t.pearls, ...t.top_hits.filter(h => !t.pearls.some(p => p.id === h.id))];
+  const allRows = getSortedRows(t);
   const row = allRows[rowIdx];
   const pose = DATA.poses[poseId];
   const rec = DATA.receptors[tid];
