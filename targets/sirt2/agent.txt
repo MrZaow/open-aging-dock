@@ -1,0 +1,17 @@
+# OpenAgingDock Target Brief: sirt2 (NAD-dependent protein deacetylase sirtuin-2 (SIRT2))
+
+- **Gene / UniProt / ChEMBL**: `SIRT2` / `Q8IXJ6` / `CHEMBL4462`
+- **Aging Biology**: SIRT2 regulates tubulin/FOXO deacetylation, proteostasis, and neuroinflammation in aging brain and metabolic tissues; selective inhibition protects against alpha-synuclein toxicity and age-related neurodegenerative pathways (Outeiro et al., Science 2007).
+- **Known ChEMBL IC50<=1000nM actives**: 167
+- **Conformations (2)**: 4RMG (1.88 A, self-redock None kcal/mol), 5DY4 (1.77 A, self-redock None kcal/mol)
+- **Primary Pocket Center**: (-17.504, -26.543, 13.18), size 22.0 A
+- **Key Pocket Residues (5.0 A)**: ALA135_A, ASP170_A, HIS187_A, ILE118_A, ILE169_A, ILE232_A, ILE93_A, LEU103_A, LEU134_A, LEU138_A, LEU206_A, NAD403_A, PHE119_A, PHE131_A, PHE143_A, PHE190_A, PHE234_A, PHE96_A, PRO140_A, PRO94_A
+
+## Rules to Qualify as a Verified Hit / Pearl
+1. Must be a real purchasable or approved small molecule (organic elements only, 0 PAINS alerts).
+2. Structural novelty: max Morgan Tanimoto < 0.40 against `known_actives.json`.
+3. Must beat the benchmark-calibrated `pearl_affinity_cutoff` across all crystal conformations.
+4. Must form >= 6 pocket contacts (<= 4.0 A) and >= 1 polar H-bond/contact (<= 3.5 A).
+
+## Verify Locally
+`.venv\Scripts\python.exe tools\verify_candidate.py --target sirt2 --smiles "<SMILES>" --name "<NAME>"`

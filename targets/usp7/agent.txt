@@ -1,0 +1,17 @@
+# OpenAgingDock Target Brief: usp7 (Ubiquitin carboxyl-terminal hydrolase 7 (USP7))
+
+- **Gene / UniProt / ChEMBL**: `USP7` / `Q93009` / `CHEMBL2157850`
+- **Aging Biology**: USP7 stabilizes MDM2 and suppresses p53-mediated clearance of senescent cells; small-molecule USP7 inhibitors act as selective senolytics that clear senescent cells and reduce SASP in aged tissues (He et al., Aging Cell 2020).
+- **Known ChEMBL IC50<=1000nM actives**: 200
+- **Conformations (2)**: 5N9T (1.73 A, self-redock None kcal/mol), 6F5H (2.16 A, self-redock None kcal/mol)
+- **Primary Pocket Center**: (32.131, 13.582, -9.983), size 22.0 A
+- **Key Pocket Residues (5.0 A)**: ARG408_A, ASN460_A, ASP295_A, ASP459_A, GLN297_A, GLN351_A, GLN405_A, GLY458_A, HIS294_A, HIS456_A, HIS461_A, LEU406_A, LYS420_A, MET407_A, MET410_A, PHE409_A, TYR224_A, TYR465_A, TYR514_A, VAL296_A
+
+## Rules to Qualify as a Verified Hit / Pearl
+1. Must be a real purchasable or approved small molecule (organic elements only, 0 PAINS alerts).
+2. Structural novelty: max Morgan Tanimoto < 0.40 against `known_actives.json`.
+3. Must beat the benchmark-calibrated `pearl_affinity_cutoff` across all crystal conformations.
+4. Must form >= 6 pocket contacts (<= 4.0 A) and >= 1 polar H-bond/contact (<= 3.5 A).
+
+## Verify Locally
+`.venv\Scripts\python.exe tools\verify_candidate.py --target usp7 --smiles "<SMILES>" --name "<NAME>"`

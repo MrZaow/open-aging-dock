@@ -104,8 +104,9 @@ def sample_matched_decoys(
     seed: int = 42,
 ) -> list[dict]:
     """Sample property-matched, structurally novel decoys from Broad Repurposing Hub."""
+    decoy_src = BROAD_SAMPLES if BROAD_SAMPLES.exists() else (ROOT_DIR / "data" / "shards" / "shard_000_approved.tsv")
     lines = [
-        l for l in BROAD_SAMPLES.read_text(encoding="utf-8", errors="replace").splitlines()
+        l for l in decoy_src.read_text(encoding="utf-8", errors="replace").splitlines()
         if l.strip() and not l.startswith("!")
     ]
     reader = csv.DictReader(lines, delimiter="\t")
@@ -125,7 +126,7 @@ def sample_matched_decoys(
         if max_tanimoto_to_fps(mol, all_known_fps) >= 0.30:
             continue
         candidates.append({
-            "id": (row.get("pert_iname") or ik)[:32],
+            "id": (row.get("pert_iname") or row.get("name") or row.get("mol_id") or ik)[:32],
             "smiles": prof["canonical_smiles"],
             "mw": prof["mw"],
             "clogp": prof["clogp"],

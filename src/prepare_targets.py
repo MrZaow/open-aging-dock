@@ -39,6 +39,7 @@ TARGET_SPECS = {
     "15pgdh": {
         "name": "15-Hydroxyprostaglandin dehydrogenase [NAD(+)] (15-PGDH)",
         "gene": "HPGD",
+        "pillar": "Régénération musculaire",
         "uniprot": "P15428",
         "chembl_target_id": "CHEMBL1293255",
         "aging_rationale": (
@@ -55,6 +56,7 @@ TARGET_SPECS = {
     "cgas": {
         "name": "Cyclic GMP-AMP synthase (cGAS)",
         "gene": "CGAS",
+        "pillar": "Inflammaging",
         "uniprot": "Q8N884",
         "chembl_target_id": "CHEMBL4105728",
         "aging_rationale": (
@@ -71,6 +73,7 @@ TARGET_SPECS = {
     "cd38": {
         "name": "ADP-ribosyl cyclase/cyclic ADP-ribose hydrolase 1 (CD38)",
         "gene": "CD38",
+        "pillar": "Métabolisme & NAD+",
         "uniprot": "P28907",
         "chembl_target_id": "CHEMBL4660",
         "aging_rationale": (
@@ -82,6 +85,57 @@ TARGET_SPECS = {
         "conformations": [
             {"pdb_id": "6VUA", "ligand_resname": "ROJ", "keep_cofactors": [], "resolution": 1.50},
             {"pdb_id": "3ROK", "ligand_resname": "27C", "keep_cofactors": [], "resolution": 1.65},
+        ],
+    },
+    "sirt2": {
+        "name": "NAD-dependent protein deacetylase sirtuin-2 (SIRT2)",
+        "gene": "SIRT2",
+        "pillar": "Neuroprotection & Métabolisme",
+        "uniprot": "Q8IXJ6",
+        "chembl_target_id": "CHEMBL4462",
+        "aging_rationale": (
+            "SIRT2 regulates tubulin/FOXO deacetylation, proteostasis, and neuroinflammation in aging brain "
+            "and metabolic tissues; selective inhibition protects against alpha-synuclein toxicity and "
+            "age-related neurodegenerative pathways (Outeiro et al., Science 2007)."
+        ),
+        "box_size": 22.0,
+        "conformations": [
+            {"pdb_id": "4RMG", "ligand_resname": "3TE", "keep_cofactors": ["NAD", "ZN"], "resolution": 1.88},
+            {"pdb_id": "5DY4", "ligand_resname": "5GN", "keep_cofactors": ["NAD", "ZN"], "resolution": 1.77},
+        ],
+    },
+    "usp7": {
+        "name": "Ubiquitin carboxyl-terminal hydrolase 7 (USP7)",
+        "gene": "USP7",
+        "pillar": "Sénolytique",
+        "uniprot": "Q93009",
+        "chembl_target_id": "CHEMBL2157850",
+        "aging_rationale": (
+            "USP7 stabilizes MDM2 and suppresses p53-mediated clearance of senescent cells; small-molecule "
+            "USP7 inhibitors act as selective senolytics that clear senescent cells and reduce SASP "
+            "in aged tissues (He et al., Aging Cell 2020)."
+        ),
+        "box_size": 22.0,
+        "conformations": [
+            {"pdb_id": "5N9T", "ligand_resname": "8QQ", "keep_cofactors": [], "resolution": 1.73},
+            {"pdb_id": "6F5H", "ligand_resname": "CQ5", "keep_cofactors": [], "resolution": 2.16},
+        ],
+    },
+    "nlrp3": {
+        "name": "NACHT, LRR and PYD domains-containing protein 3 (NLRP3)",
+        "gene": "NLRP3",
+        "pillar": "Inflammaging",
+        "uniprot": "Q96P20",
+        "chembl_target_id": "CHEMBL1741208",
+        "aging_rationale": (
+            "NLRP3 inflammasome activation drives chronic IL-1beta/IL-18 inflammaging, metabolic dysfunction, "
+            "and thymic/neurological decline; genetic or pharmacological NLRP3 inhibition extends murine "
+            "healthspan (Youm et al., Cell Metabolism 2013)."
+        ),
+        "box_size": 22.0,
+        "conformations": [
+            {"pdb_id": "7ALV", "ligand_resname": "RM5", "keep_cofactors": ["ADP"], "resolution": 2.84},
+            {"pdb_id": "7PZC", "ligand_resname": "8GI", "keep_cofactors": ["ADP"], "resolution": 3.90},
         ],
     },
 }
@@ -374,25 +428,45 @@ def prepare_conformation(tid: str, conf: dict, box_size: float) -> dict:
 
 
 def fetch_chembl_actives(tid: str, chembl_target_id: str) -> list[dict]:
-    """Fetch known potent IC50 actives (<= 1000 nM) strictly via chembl_api.py."""
+    """Fetch known potent IC50 actives (<= 1000 nM) via chembl_api.py or ChEMBL REST fallback."""
     t_dir = TARGETS_DIR / tid
     out_raw = t_dir / "chembl_activities_raw.json"
     if not out_raw.exists():
-        cmd = [
-            str(UV_EXE),
-            "run",
-            str(CHEMBL_CLI),
-            "activity",
-            "--filter",
-            f"target_chembl_id={chembl_target_id}",
-            "standard_type=IC50",
-            "--normalize",
-            "--limit",
-            "250",
-            "--output",
-            str(out_raw),
-        ]
-        subprocess.run(cmd, check=True)
+        if CHEMBL_CLI.exists() and UV_EXE.exists():
+            cmd = [
+                str(UV_EXE),
+                "run",
+                str(CHEMBL_CLI),
+                "activity",
+                "--filter",
+                f"target_chembl_id={chembl_target_id}",
+                "standard_type=IC50",
+                "--normalize",
+                "--limit",
+                "250",
+                "--output",
+                str(out_raw),
+            ]
+            subprocess.run(cmd, check=True)
+        else:
+            resp = requests.get(
+                "https://www.ebi.ac.uk/chembl/api/data/activity.json",
+                params={
+                    "target_chembl_id": chembl_target_id,
+                    "standard_type": "IC50",
+                    "standard_units": "nM",
+                    "standard_value__lte": 1000,
+                    "limit": 250,
+                },
+                timeout=30,
+            )
+            resp.raise_for_status()
+            acts = resp.json().get("activities", [])
+            for a in acts:
+                if a.get("standard_value") is not None:
+                    a["normalized_value_nM"] = float(a["standard_value"])
+            out_raw.parent.mkdir(parents=True, exist_ok=True)
+            out_raw.write_text(json.dumps({"activities": acts}, indent=2), encoding="utf-8")
 
     raw_data = json.loads(out_raw.read_text(encoding="utf-8"))
     records = raw_data.get("activities", [])
@@ -472,6 +546,7 @@ def main() -> None:
             "target_id": tid,
             "name": spec["name"],
             "gene": spec["gene"],
+            "pillar": spec.get("pillar", ""),
             "uniprot": spec["uniprot"],
             "chembl_target_id": spec["chembl_target_id"],
             "aging_rationale": spec["aging_rationale"],

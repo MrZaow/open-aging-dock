@@ -1,0 +1,17 @@
+# OpenAgingDock Target Brief: nlrp3 (NACHT, LRR and PYD domains-containing protein 3 (NLRP3))
+
+- **Gene / UniProt / ChEMBL**: `NLRP3` / `Q96P20` / `CHEMBL1741208`
+- **Aging Biology**: NLRP3 inflammasome activation drives chronic IL-1beta/IL-18 inflammaging, metabolic dysfunction, and thymic/neurological decline; genetic or pharmacological NLRP3 inhibition extends murine healthspan (Youm et al., Cell Metabolism 2013).
+- **Known ChEMBL IC50<=1000nM actives**: 164
+- **Conformations (2)**: 7ALV (2.84 A, self-redock None kcal/mol), 7PZC (3.9 A, self-redock None kcal/mol)
+- **Primary Pocket Center**: (16.756, 35.449, 125.714), size 22.0 A
+- **Key Pocket Residues (5.0 A)**: ALA227_A, ALA228_A, ARG351_A, ARG578_A, ASP662_A, GLN624_A, GLU629_A, GLY226_A, GLY229_A, ILE411_A, ILE574_A, LEU413_A, LEU628_A, MET408_A, MET661_A, PHE410_A, PHE575_A, PHE579_A, PRO352_A, SER626_A
+
+## Rules to Qualify as a Verified Hit / Pearl
+1. Must be a real purchasable or approved small molecule (organic elements only, 0 PAINS alerts).
+2. Structural novelty: max Morgan Tanimoto < 0.40 against `known_actives.json`.
+3. Must beat the benchmark-calibrated `pearl_affinity_cutoff` across all crystal conformations.
+4. Must form >= 6 pocket contacts (<= 4.0 A) and >= 1 polar H-bond/contact (<= 3.5 A).
+
+## Verify Locally
+`.venv\Scripts\python.exe tools\verify_candidate.py --target nlrp3 --smiles "<SMILES>" --name "<NAME>"`
