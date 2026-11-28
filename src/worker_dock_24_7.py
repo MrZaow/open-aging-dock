@@ -18,6 +18,7 @@ import socket
 import sqlite3
 import subprocess
 import sys
+import threading
 import time
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from datetime import datetime, timezone
@@ -675,19 +676,42 @@ def main() -> None:
 
     total_docked_all = conn.execute("SELECT COUNT(*) FROM dock_results").fetchone()[0]
     total_pearls_all = conn.execute("SELECT COUNT(*) FROM pearls").fetchone()[0]
+    hb_state = {
+        "target_id": target_ids[0],
+        "shard": shards[0].name,
+        "docked_count": total_docked_all,
+        "pearls_count": total_pearls_all,
+    }
+    hb_stop = threading.Event()
     if not args.no_desk:
         hb = send_heartbeat(
             node_name=args.node_name,
             mode="cpu",
             cores=args.workers,
-            target_id=target_ids[0],
-            shard=shards[0].name,
-            docked_count=total_docked_all,
-            pearls_count=total_pearls_all,
+            target_id=hb_state["target_id"],
+            shard=hb_state["shard"],
+            docked_count=hb_state["docked_count"],
+            pearls_count=hb_state["pearls_count"],
             state_dir=STATE_DIR,
         )
         if hb and hb.get("ok"):
             print(f"[desk] Live heartbeat OK | actifs={hb.get('active_total')} | coeurs={hb.get('total_cores')}")
+
+        def _heartbeat_loop() -> None:
+            while not hb_stop.wait(90.0):
+                snap = dict(hb_state)
+                send_heartbeat(
+                    node_name=args.node_name,
+                    mode="cpu",
+                    cores=args.workers,
+                    target_id=snap["target_id"],
+                    shard=snap["shard"],
+                    docked_count=snap["docked_count"],
+                    pearls_count=snap["pearls_count"],
+                    state_dir=STATE_DIR,
+                )
+
+        threading.Thread(target=_heartbeat_loop, daemon=True).start()
 
     from build_site import build_site
 
@@ -768,6 +792,8 @@ def main() -> None:
                 if not undocked:
                     continue
 
+                hb_state["target_id"] = tid
+                hb_state["shard"] = cur_shard_name
                 progressed_any = True
                 batch = select_active_learning_batch(conn, tid, undocked, batch_size, rng)
                 tasks = [(m, tid, conf0, known_bitstrings_by_target[tid], stage1_exh) for m in batch]
@@ -880,26 +906,34 @@ def main() -> None:
                 if not args.no_desk and (len(undocked) <= len(batch)):
                     complete_shard(tid, cur_shard_name, tot_tid[0], state_dir=STATE_DIR)
 
-                if not args.no_desk and (time.time() - last_beat_ts >= 30.0 or n_pearls > 0):
+                if not args.no_desk:
                     total_docked_all = conn.execute("SELECT COUNT(*) FROM dock_results").fetchone()[0]
                     total_pearls_all = conn.execute("SELECT COUNT(*) FROM pearls").fetchone()[0]
-                    send_heartbeat(
-                        node_name=args.node_name,
-                        mode="cpu",
-                        cores=args.workers,
-                        target_id=tid,
-                        shard=cur_shard_name,
-                        docked_count=total_docked_all,
-                        pearls_count=total_pearls_all,
-                        state_dir=STATE_DIR,
-                    )
-                    last_beat_ts = time.time()
+                    hb_state.update({
+                        "target_id": tid,
+                        "shard": cur_shard_name,
+                        "docked_count": total_docked_all,
+                        "pearls_count": total_pearls_all,
+                    })
+                    if time.time() - last_beat_ts >= 30.0 or n_pearls > 0:
+                        send_heartbeat(
+                            node_name=args.node_name,
+                            mode="cpu",
+                            cores=args.workers,
+                            target_id=tid,
+                            shard=cur_shard_name,
+                            docked_count=total_docked_all,
+                            pearls_count=total_pearls_all,
+                            state_dir=STATE_DIR,
+                        )
+                        last_beat_ts = time.time()
 
                 export_daily_pearl_brief(conn)
                 build_site(conn)
                 batches_done += 1
                 if args.auto_update and batches_done % 5 == 0 and _has_remote_update():
                     flush_gh_submissions(force=True)
+                    hb_stop.set()
                     print("[auto-update] New commit detected on origin/main — exiting with code 42 for automatic restart.")
                     conn.close()
                     sys.exit(42)
@@ -908,6 +942,7 @@ def main() -> None:
                 break
 
     flush_gh_submissions(force=True)
+    hb_stop.set()
     export_daily_pearl_brief(conn)
     build_site(conn)
     print(f"[done] Checkpoint + 3D site updated in {time.time() - t0:.1f}s")
