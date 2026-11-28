@@ -81,8 +81,24 @@ echo ""
 echo "[4/4] Lancement du worker : node=$NODE_NAME | coeurs=$WORKERS/$NCPU | shards=$SHARDS"
 echo "      Basse priorité activée (0 token IA, aucun compte GitHub requis, Ctrl+C pour arrêter)."
 echo ""
-if [ "$(uname -s)" = "Darwin" ]; then
-  exec caffeinate -is .venv/bin/python -u src/worker_dock_24_7.py --workers "$WORKERS" --shards "$SHARDS" --node-name "$NODE_NAME" --auto-submit
-else
-  exec nice -n 10 .venv/bin/python -u src/worker_dock_24_7.py --workers "$WORKERS" --shards "$SHARDS" --node-name "$NODE_NAME" --auto-submit
-fi
+while true; do
+  set +e
+  if [ "$(uname -s)" = "Darwin" ]; then
+    caffeinate -is .venv/bin/python -u src/worker_dock_24_7.py --workers "$WORKERS" --shards "$SHARDS" --node-name "$NODE_NAME" --auto-submit --auto-update
+  else
+    nice -n 10 .venv/bin/python -u src/worker_dock_24_7.py --workers "$WORKERS" --shards "$SHARDS" --node-name "$NODE_NAME" --auto-submit --auto-update
+  fi
+  rc=$?
+  set -e
+  if [ "$rc" -eq 42 ]; then
+    echo "[auto-update] Mise à jour détectée sur origin/main, redémarrage automatique..."
+    if has_real_git && [ -d ".git" ]; then
+      git pull --ff-only origin main || true
+    else
+      curl -fsSL "$TARBALL_URL" | tar -xz --strip-components=1
+    fi
+    sleep 2
+    continue
+  fi
+  exit "$rc"
+done

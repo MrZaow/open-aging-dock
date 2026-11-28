@@ -509,9 +509,33 @@ def _submit_via_gh_api(sub_paths: list[Path], safe_node: str, branch: str) -> No
 
 
 def _has_remote_update() -> bool:
-    """Return True if origin/main has new commits compared to local HEAD."""
+    """Return True if origin/main has new commits compared to local HEAD (git or tarball)."""
     if not _has_real_git():
-        return False
+        try:
+            import requests
+
+            resp = requests.get(
+                "https://api.github.com/repos/MrZaow/open-aging-dock/commits/main",
+                headers={"Accept": "application/vnd.github+json"},
+                timeout=8,
+            )
+            if resp.status_code != 200:
+                return False
+            remote_sha = str(resp.json().get("sha", "")).strip()
+            if not remote_sha:
+                return False
+            sha_file = STATE_DIR / "main_sha.txt"
+            if not sha_file.exists():
+                STATE_DIR.mkdir(parents=True, exist_ok=True)
+                sha_file.write_text(remote_sha, encoding="utf-8")
+                return False
+            local_sha = sha_file.read_text(encoding="utf-8", errors="replace").strip()
+            if local_sha != remote_sha:
+                sha_file.write_text(remote_sha, encoding="utf-8")
+                return True
+            return False
+        except Exception:
+            return False
     try:
         subprocess.run(
             ["git", "fetch", "origin", "main", "--quiet"],
