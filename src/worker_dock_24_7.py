@@ -507,6 +507,28 @@ def _submit_via_gh_api(sub_paths: list[Path], safe_node: str, branch: str) -> No
     print(f"[auto-submit] Batch uploaded {len(sub_paths)} file(s) via gh API on branch {branch}")
 
 
+def _has_remote_update() -> bool:
+    """Return True if origin/main has new commits compared to local HEAD."""
+    if not _has_real_git():
+        return False
+    try:
+        subprocess.run(
+            ["git", "fetch", "origin", "main", "--quiet"],
+            cwd=ROOT_DIR, capture_output=True, text=True, timeout=20, check=True,
+        )
+        local_sha = subprocess.run(
+            ["git", "rev-parse", "HEAD"],
+            cwd=ROOT_DIR, capture_output=True, text=True, check=True,
+        ).stdout.strip()
+        remote_sha = subprocess.run(
+            ["git", "rev-parse", "origin/main"],
+            cwd=ROOT_DIR, capture_output=True, text=True, check=True,
+        ).stdout.strip()
+        return bool(remote_sha and local_sha != remote_sha)
+    except Exception:
+        return False
+
+
 def auto_submit_to_github(sub_paths: list[Path], node_name: str) -> None:
     """Commit/upload verified candidate batch to a contributor branch + optional PR (non-fatal)."""
     if not sub_paths:
@@ -514,11 +536,15 @@ def auto_submit_to_github(sub_paths: list[Path], node_name: str) -> None:
     safe_node = "".join(c if c.isalnum() or c in "-_" else "-" for c in node_name).strip("-") or "node"
     branch = f"node/{safe_node}"
     try:
-        if not _has_real_git():
-            if shutil.which("gh"):
+        # Prefer gh API first so local checkout stays clean on 'main' for --auto-update
+        if shutil.which("gh"):
+            auth = subprocess.run(["gh", "auth", "status"], capture_output=True, text=True)
+            if auth.returncode == 0:
                 _submit_via_gh_api(sub_paths, safe_node, branch)
-            else:
-                print(f"[auto-submit] Saved {len(sub_paths)} file(s) locally in submissions/ (no .git/gh configured)")
+                return
+
+        if not _has_real_git():
+            print(f"[auto-submit] Saved {len(sub_paths)} file(s) locally in submissions/ (no .git/gh configured)")
             return
 
         cur = subprocess.run(
@@ -550,6 +576,7 @@ def main() -> None:
     parser.add_argument("--shards", default="all", help="'all', 'even', 'odd', or comma-separated shard names/stems")
     parser.add_argument("--node-name", default=socket.gethostname(), help="Machine identifier for submissions")
     parser.add_argument("--auto-submit", action="store_true", help="Auto commit/push verified submissions to GitHub.")
+    parser.add_argument("--auto-update", action="store_true", help="Exit code 42 when origin/main has new commits.")
     parser.add_argument("--smoke-test", action="store_true", help="Fast bounded verification run.")
     parser.add_argument("--max-minutes", type=float, default=0.0)
     args = parser.parse_args()
@@ -618,6 +645,7 @@ def main() -> None:
 
     with ProcessPoolExecutor(max_workers=args.workers, initializer=init_dock_worker) as executor:
         shard_cursor = {tid: 0 for tid in target_ids}
+        batches_done = 0
         while time.time() - t0 < max_seconds:
             progressed_any = False
             for tid in target_ids:
@@ -748,6 +776,11 @@ def main() -> None:
 
                 export_daily_pearl_brief(conn)
                 build_site(conn)
+                batches_done += 1
+                if args.auto_update and batches_done % 5 == 0 and _has_remote_update():
+                    print("[auto-update] New commit detected on origin/main — exiting with code 42 for automatic restart.")
+                    conn.close()
+                    sys.exit(42)
 
             if not progressed_any or args.smoke_test:
                 break
