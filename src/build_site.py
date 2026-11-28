@@ -29,17 +29,32 @@ SUBMISSIONS_DIR = ROOT_DIR / "submissions"
 DOSSIERS_DIR = ROOT_DIR / "dossiers"
 DB_PATH = RESULTS_DIR / "open_aging_dock.db"
 AUDITED_PATH = STATE_DIR / "audited.json"
+GPU_MD_PATH = STATE_DIR / "gpu_md_results.json"
+
+DEFAULT_PILLARS = {
+    "15pgdh": "Régénération musculaire",
+    "cgas": "Inflammaging",
+    "nlrp3": "Inflammaging",
+    "cd38": "Métabolisme & NAD+",
+    "sirt2": "Neuroprotection & Métabolisme",
+    "usp7": "Sénolytique",
+}
+
+
+def _load_json_dict(path: Path) -> dict[str, dict]:
+    """Load a JSON dict keyed by '<target_id>_<mol_id>' safely."""
+    if not path.exists():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
 
 
 def _load_audited_map() -> dict[str, dict]:
     """Load AI audit verdicts keyed by '<target_id>_<mol_id>'."""
-    if not AUDITED_PATH.exists():
-        return {}
-    try:
-        data = json.loads(AUDITED_PATH.read_text(encoding="utf-8"))
-        return data if isinstance(data, dict) else {}
-    except Exception:
-        return {}
+    return _load_json_dict(AUDITED_PATH)
 
 
 def build_site(conn: sqlite3.Connection | None = None) -> None:
@@ -48,6 +63,7 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
     POSES_DIR.mkdir(parents=True, exist_ok=True)
 
     audited_map = _load_audited_map()
+    gpu_md_map = _load_json_dict(GPU_MD_PATH)
     dossier_count = len(list(DOSSIERS_DIR.glob("*.md"))) if DOSSIERS_DIR.exists() else 0
 
     dossiers_inline: dict[str, str] = {}
@@ -98,6 +114,12 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
         row_dict["audit_verdict"] = audit_info.get("verdict")
         row_dict["audit_reason"] = audit_info.get("one_line_reason")
         row_dict["audit_dossier"] = audit_info.get("dossier_path")
+        md_info = gpu_md_map.get(row_id, {})
+        row_dict["md_verdict"] = md_info.get("verdict")
+        row_dict["md_rmsd_mean_A"] = md_info.get("rmsd_mean_A")
+        row_dict["md_persistence_pct"] = md_info.get("contact_persistence_pct")
+        row_dict["md_platform"] = md_info.get("platform")
+        row_dict["md_ps"] = md_info.get("duration_ps")
 
     def _load_pose_for(row_id: str) -> None:
         if row_id in poses_inline:
@@ -140,16 +162,14 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
                 p_file = DOCS_DIR / r[14]
                 if p_file.exists():
                     poses_inline[pid] = p_file.read_text(encoding="utf-8", errors="replace")
-                audit_info = audited_map.get(pid, {})
-                pearls.append({
+                row_p = {
                     "id": pid, "mol_id": r[1], "name": r[2], "smiles": r[3], "source": r[4],
                     "phase": r[5], "consensus_kcal": r[6], "conf1_kcal": r[7], "conf2_kcal": r[8],
                     "max_tanimoto": r[9], "qed": r[10], "contacts": r[11], "polar": r[12],
                     "residues": r[13], "status": "CANDIDAT_3D",
-                    "audit_verdict": audit_info.get("verdict"),
-                    "audit_reason": audit_info.get("one_line_reason"),
-                    "audit_dossier": audit_info.get("dossier_path"),
-                })
+                }
+                _apply_audit(row_p, pid)
+                pearls.append(row_p)
 
             top_rows = conn.execute(
                 """SELECT mol_id, name, smiles, source, clinical_phase,
@@ -168,17 +188,15 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
                 pose_path = POSES_DIR / f"{hid}.pdbqt"
                 if pose_path.exists():
                     poses_inline[hid] = pose_path.read_text(encoding="utf-8", errors="replace")
-                audit_info = audited_map.get(hid, {})
-                hits.append({
+                row_h = {
                     "id": hid, "mol_id": r[0], "name": r[1], "smiles": r[2], "source": r[3],
                     "phase": r[4], "score_kcal": round(float(r[5]), 3),
                     "stage1_kcal": r[6], "conf1_kcal": r[7], "conf2_kcal": r[8],
                     "max_tanimoto": r[9], "qed": r[10], "contacts": r[11], "polar": r[12],
                     "residues": r[13], "status": r[14], "has_3d": hid in poses_inline,
-                    "audit_verdict": audit_info.get("verdict"),
-                    "audit_reason": audit_info.get("one_line_reason"),
-                    "audit_dossier": audit_info.get("dossier_path"),
-                })
+                }
+                _apply_audit(row_h, hid)
+                hits.append(row_h)
 
         else:
             pt = prev_targets.get(tid, {})
@@ -239,11 +257,10 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
                 if pid in seen_ids:
                     continue
                 seen_ids.add(pid)
-                audit_info = audited_map.get(pid, {})
                 src_label = sub.get("source", "")
                 if n_name:
                     src_label = f"{src_label} · {n_name}" if src_label else n_name
-                pearls.append({
+                row_sub = {
                     "id": pid, "mol_id": sub.get("mol_id", ""), "name": sub.get("name", pid),
                     "smiles": sub.get("smiles", ""), "source": src_label,
                     "phase": sub.get("clinical_phase", "-"), "consensus_kcal": sub.get("consensus_kcal"),
@@ -251,10 +268,9 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
                     "max_tanimoto": sub.get("max_tanimoto"), "qed": sub.get("qed"),
                     "contacts": sub.get("n_pocket_contacts"), "polar": sub.get("n_polar_contacts"),
                     "residues": sub.get("contacted_residues", ""), "status": "CANDIDAT_3D",
-                    "audit_verdict": audit_info.get("verdict"),
-                    "audit_reason": audit_info.get("one_line_reason"),
-                    "audit_dossier": audit_info.get("dossier_path"),
-                })
+                }
+                _apply_audit(row_sub, pid)
+                pearls.append(row_sub)
         pearls.sort(key=lambda x: x.get("consensus_kcal") if x.get("consensus_kcal") is not None else 0.0)
         docked_cnt = max(docked_cnt, len(pearls))
 
@@ -262,6 +278,7 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
             "target_id": tid,
             "name": meta["name"],
             "gene": meta["gene"],
+            "pillar": meta.get("pillar") or DEFAULT_PILLARS.get(tid, "Longévité"),
             "uniprot": meta["uniprot"],
             "chembl_target_id": meta["chembl_target_id"],
             "aging_rationale": meta["aging_rationale"],
@@ -293,6 +310,7 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
         "summary": {
             "total_docked": total_docked,
             "total_pearls": total_pearls,
+            "total_gpu_validated": len(gpu_md_map),
             "total_audited": max(len(audited_map), dossier_count),
             "targets_validated": targets_validated,
             "targets_total": len(targets_out),
@@ -327,10 +345,10 @@ _INDEX_HTML = r"""<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OpenAgingDock — Observatoire 3D de candidats anti-vieillissement</title>
-  <meta name="description" content="Criblage 3D physique distribué (AutoDock Vina 1.2.7 + Active Learning + Benchmark aveugle ChEMBL) sur les cibles du vieillissement." />
-  <meta property="og:title" content="OpenAgingDock — Observatoire 3D anti-vieillissement" />
-  <meta property="og:description" content="Prêtez votre CPU ou votre agent IA pour cribler des molécules en 3D contre des cibles du vieillissement." />
+  <title>OpenAgingDock — Résoudre le vieillissement ensemble</title>
+  <meta name="description" content="Découverte ouverte et distribuée de molécules anti-vieillissement : CPU (criblage 3D Vina), GPU (dynamique moléculaire 37 °C OpenMM) et Agents IA (audit &amp; chimie médicinale)." />
+  <meta property="og:title" content="OpenAgingDock — Résoudre le vieillissement ensemble" />
+  <meta property="og:description" content="Prêtez votre GPU, votre CPU ou votre Agent IA pour accélérer la recherche ouverte contre le vieillissement humain." />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
   <script src="https://3Dmol.org/build/3Dmol-min.js"></script>
@@ -417,6 +435,13 @@ _INDEX_HTML = r"""<!DOCTYPE html>
     .pose-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
     code { background:#0b1122; padding:2px 5px; border-radius:4px; font-size:11.5px; color:#93c5fd; }
     .lb-panel { margin-top:18px; }
+    .wetlab-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin-top:10px; }
+    .wetlab-tier { background:#0c1324; border:1px solid var(--border); border-radius:10px; padding:12px 14px; }
+    .wetlab-price { font-size:18px; font-weight:700; color:#4ade80; margin-bottom:4px; }
+    .pill.md-ok { background:#064e3b; color:#6ee7b7; border:1px solid #10b981; margin-left:4px; }
+    .pill.md-warn { background:#451a03; color:#fcd34d; border:1px solid #f59e0b; margin-left:4px; }
+    .pill.md-bad { background:#451a1a; color:#fca5a5; border:1px solid #991b1b; margin-left:4px; }
+    .pillar-tag { font-size:10.5px; color:#7dd3fc; opacity:.85; font-weight:600; margin-right:4px; }
     .modal-backdrop { position:fixed; inset:0; background:rgba(4,7,16,.78); display:none; align-items:center; justify-content:center; padding:20px; z-index:999; }
     .modal-backdrop.open { display:flex; }
     .modal-card { background:var(--card); border:1px solid #355188; border-radius:14px; max-width:860px; width:100%; max-height:85vh; display:flex; flex-direction:column; box-shadow:0 20px 60px rgba(0,0,0,.6); }
@@ -433,8 +458,8 @@ _INDEX_HTML = r"""<!DOCTYPE html>
 <body>
   <header>
     <div>
-      <h1>OpenAgingDock — Criblage 3D Physique sur Cibles du Vieillissement</h1>
-      <div class="sub">Docking d'ensemble AutoDock Vina 1.2.7 + Active Learning + Benchmark aveugle ChEMBL</div>
+      <h1>OpenAgingDock — Résoudre le vieillissement ensemble</h1>
+      <div class="sub">Découverte ouverte de molécules anti-vieillissement · CPU (criblage 3D) · GPU (dynamique moléculaire 37 °C) · Agents IA (audit &amp; design)</div>
     </div>
     <div class="header-right">
       <button type="button" class="live-pill" id="livePill" onclick="toggleLivePanel()" title="Voir les contributeurs actifs en direct">
@@ -466,21 +491,22 @@ _INDEX_HTML = r"""<!DOCTYPE html>
       </table>
     </div>
     <div class="disclaimer">
-      <span><strong>⚠️ Hypothèses <em>in silico</em> uniquement</strong> — Les scores de docking 3D (kcal/mol) sont des prédictions physiques, pas une preuve d'efficacité. Échelle de validation :</span>
+      <span><strong>⚠️ Hypothèses <em>in silico</em> uniquement</strong> — Les scores 3D sont des prédictions physiques, pas une preuve d'efficacité. Pipeline ouvert en 4 étapes :</span>
       <span class="ladder">
-        <span class="step-chip">1. CANDIDAT 3D</span> →
-        <span class="step-chip">2. AUDITÉ IA (littérature &amp; sécurité)</span> →
-        <span class="step-chip">3. VALIDÉ LABO (IC50 expérimental)</span>
+        <span class="step-chip">1. 💻 CPU · Candidat 3D</span> →
+        <span class="step-chip">2. 🎮 GPU · Stabilité 37 °C (MD)</span> →
+        <span class="step-chip">3. 🤖 Agent IA · Audit &amp; Design</span> →
+        <span class="step-chip">4. 🧪 Wet-Lab · IC50 expérimental</span>
       </span>
     </div>
     <div class="join-box">
       <div class="join-top">
-        <div style="font-size:13px;font-weight:600;color:#e2e8f0">⚡ Rejoindre l'effort scientifique en 30 secondes :</div>
+        <div style="font-size:13px;font-weight:600;color:#e2e8f0">⚡ Rejoindre la recherche en 30 secondes (CPU, GPU ou Agent IA) :</div>
         <div class="join-tabs">
           <button type="button" class="join-tab active" data-join="agent" onclick="setJoinMode('agent')">🤖 Agent IA</button>
+          <button type="button" class="join-tab" data-join="gpu" onclick="setJoinMode('gpu')">🎮 GPU NVIDIA</button>
           <button type="button" class="join-tab" data-join="win" onclick="setJoinMode('win')">💻 CPU Windows</button>
           <button type="button" class="join-tab" data-join="unix" onclick="setJoinMode('unix')">💻 CPU Mac / Linux</button>
-          <span class="join-tab soon" title="Uni-Dock CUDA prévu en V2">🎮 GPU (bientôt)</span>
           <a class="join-link" href="join.txt" target="_blank" style="margin-left:6px">Guide complet (join.txt)</a>
         </div>
       </div>
@@ -524,6 +550,25 @@ _INDEX_HTML = r"""<!DOCTYPE html>
         <h2>Visualiseur 3D de la poche catalytique</h2>
         <div id="viewer3d"></div>
         <div class="pose-meta" id="poseMeta">Clique sur une molécule avec vue 3D pour l'inspecter dans la poche.</div>
+      </div>
+    </div>
+    <div class="panel lb-panel" id="wetlabSection">
+      <div class="live-panel-head">
+        <h2 style="margin:0">🧪 Financer les vrais tests Wet-Lab (Sponsors &amp; Mécénat Open-Science)</h2>
+        <a class="btn-copy" href="https://github.com/MrZaow/open-aging-dock/issues/new?title=Sponsoring+Wet-Lab" target="_blank" rel="noopener noreferrer" style="text-decoration:none">+ Sponsoriser un test labo →</a>
+      </div>
+      <div class="sub" style="margin-top:0">100 % des données, poses 3D et résultats expérimentaux (positifs comme négatifs) sont publiés en open-source. Zéro vente de compléments : les sponsors financent directement les essais indépendants en CRO.</div>
+      <div class="wetlab-grid">
+        <div class="wetlab-tier">
+          <div class="wetlab-price">~200 € · Sponsor Longévité</div>
+          <div style="font-size:12.5px;color:var(--text);font-weight:600">1 test automatisé sur <em>C. elegans</em></div>
+          <div class="sub-mini">Mesure de survie réelle sur organisme entier pour 1 molécule prioritaire + logo sur l'observatoire.</div>
+        </div>
+        <div class="wetlab-tier">
+          <div class="wetlab-price">~1 200 € · Sponsor Enzymologie CRO</div>
+          <div style="font-size:12.5px;color:var(--text);font-weight:600">1 courbe dose-réponse <em>IC50</em> humaine (8 points)</div>
+          <div class="sub-mini">Validation biochimique en laboratoire indépendant (ex. 15-PGDH recombinante sur <code>losmapimod</code> ou <code>CHEMBL114536</code>) + facture et données brutes publiées.</div>
+        </div>
       </div>
     </div>
     <div class="panel lb-panel" id="leaderboardSection">
@@ -590,7 +635,12 @@ function setJoinMode(mode) {
     agent: {
       cmd: `Read ${base}/join.txt and follow it.`,
       btn: "Copier pour ton agent",
-      note: "Colle cette phrase dans Antigravity, Claude Code, Codex, Cursor ou Gemini CLI. L'agent peut auditer les candidats ou lancer le calcul CPU."
+      note: "Colle cette phrase dans Antigravity, Claude Code, Codex, Cursor ou Gemini CLI. L'agent audite les hits, conçoit des analogues et pilote les workers."
+    },
+    gpu: {
+      cmd: `irm ${base}/join_gpu.ps1 | iex`,
+      btn: "Copier PowerShell GPU",
+      note: "Dynamique moléculaire OpenMM 37 °C sur GPU (RTX / CUDA / OpenCL) — filtre les faux positifs Vina sur les meilleurs candidats."
     },
     win: {
       cmd: `irm ${base}/join.ps1 | iex`,
@@ -781,6 +831,7 @@ function renderSummaryStats() {
   document.getElementById("summaryStats").innerHTML = [
     ["Dockings 3D réalisés", s.total_docked.toLocaleString(), dockedSub],
     ["Candidats 3D vérifiés", s.total_pearls.toLocaleString(), ""],
+    ["Validés GPU (MD 37 °C)", (s.total_gpu_validated ?? 0).toLocaleString(), ""],
     ["Dossiers audités IA", (s.total_audited ?? 0).toLocaleString(), ""],
     ["Cibles validées (AUROC ≥ 0,70)", valLabel, ""]
   ].map(([k,v,sub]) => `<div class="stat"><div class="k">${k}</div><div class="v">${v}</div>${sub}</div>`).join("");
@@ -809,9 +860,10 @@ function init() {
 
 function renderTabs() {
   const el = document.getElementById("targetTabs");
-  el.innerHTML = DATA.targets.map((t, i) =>
-    `<button class="tab ${i===activeTargetIdx?'active':''}" onclick="selectTarget(${i})">${t.gene} (${t.target_id}) — ${t.docked_count} dockés</button>`
-  ).join("");
+  el.innerHTML = DATA.targets.map((t, i) => {
+    const pil = t.pillar ? `<span class="pillar-tag">[${escHtml(t.pillar)}]</span>` : "";
+    return `<button class="tab ${i===activeTargetIdx?'active':''}" onclick="selectTarget(${i})">${pil}${escHtml(t.gene)} (${escHtml(t.target_id)}) — ${t.docked_count} dockés</button>`;
+  }).join("");
 }
 
 function getTierRank(row) {
@@ -879,6 +931,16 @@ function getStatusPill(row) {
   const hasDossier = !!(DATA.dossiers && DATA.dossiers[row.id]);
   if (hasDossier) {
     pill += `<button type="button" class="btn-mini" onclick="event.stopPropagation(); openDossier('${escHtml(row.id)}')">📄 Dossier</button>`;
+  }
+  if (row.md_verdict) {
+    const rmsdTxt = row.md_rmsd_mean_A !== undefined && row.md_rmsd_mean_A !== null ? ` · ${row.md_rmsd_mean_A} Å` : "";
+    if (row.md_verdict === "STABLE_BINDER") {
+      pill += `<span class="pill md-ok">🎮 MD STABLE${rmsdTxt}</span>`;
+    } else if (row.md_verdict === "MARGINAL_BINDER") {
+      pill += `<span class="pill md-warn">🎮 MD MARGINAL${rmsdTxt}</span>`;
+    } else {
+      pill += `<span class="pill md-bad">🎮 MD INSTABLE${rmsdTxt}</span>`;
+    }
   }
   return pill;
 }
@@ -982,6 +1044,9 @@ function showPose(tid, poseId) {
   const auditLine = row.audit_verdict
     ? `<br>Audit IA : <code>${escHtml(row.audit_verdict)}</code> — ${escHtml(row.audit_reason || '')}`
     : '';
+  const mdLine = row.md_verdict
+    ? `<br>Validation GPU MD (310 K, ${row.md_ps || 50} ps, ${escHtml(row.md_platform || 'GPU')}) : <code>${escHtml(row.md_verdict)}</code> · RMSD moyen <code>${row.md_rmsd_mean_A} Å</code> · persistance contacts <code>${row.md_persistence_pct}%</code>`
+    : '';
   const dossierBtn = (DATA.dossiers && DATA.dossiers[poseId])
     ? `<button type="button" class="btn-mini" onclick="openDossier('${escHtml(poseId)}')">📄 Lire le dossier d'audit IA</button>`
     : '';
@@ -990,7 +1055,7 @@ function showPose(tid, poseId) {
     Tanimoto max ChEMBL : <code>${row.max_tanimoto ?? '-'}</code> |
     Contacts : <code>${row.contacts || '-'}</code> (polaires : <code>${row.polar || '-'}</code>)<br>
     Résidus : <code>${escHtml(row.residues || 'calcul en Stage 2')}</code>
-    ${auditLine}<br>
+    ${auditLine}${mdLine}<br>
     SMILES : <code>${escHtml(row.smiles)}</code>
     <div class="pose-actions">
       <button type="button" class="btn-mini" id="sharePoseBtn" onclick="sharePoseLink('${escHtml(tid)}','${escHtml(poseId)}')">🔗 Partager cette pose 3D</button>

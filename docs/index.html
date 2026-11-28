@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OpenAgingDock — Observatoire 3D de candidats anti-vieillissement</title>
-  <meta name="description" content="Criblage 3D physique distribué (AutoDock Vina 1.2.7 + Active Learning + Benchmark aveugle ChEMBL) sur les cibles du vieillissement." />
-  <meta property="og:title" content="OpenAgingDock — Observatoire 3D anti-vieillissement" />
-  <meta property="og:description" content="Prêtez votre CPU ou votre agent IA pour cribler des molécules en 3D contre des cibles du vieillissement." />
+  <title>OpenAgingDock — Résoudre le vieillissement ensemble</title>
+  <meta name="description" content="Découverte ouverte et distribuée de molécules anti-vieillissement : CPU (criblage 3D Vina), GPU (dynamique moléculaire 37 °C OpenMM) et Agents IA (audit &amp; chimie médicinale)." />
+  <meta property="og:title" content="OpenAgingDock — Résoudre le vieillissement ensemble" />
+  <meta property="og:description" content="Prêtez votre GPU, votre CPU ou votre Agent IA pour accélérer la recherche ouverte contre le vieillissement humain." />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
   <script src="https://3Dmol.org/build/3Dmol-min.js"></script>
@@ -93,6 +93,13 @@
     .pose-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
     code { background:#0b1122; padding:2px 5px; border-radius:4px; font-size:11.5px; color:#93c5fd; }
     .lb-panel { margin-top:18px; }
+    .wetlab-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin-top:10px; }
+    .wetlab-tier { background:#0c1324; border:1px solid var(--border); border-radius:10px; padding:12px 14px; }
+    .wetlab-price { font-size:18px; font-weight:700; color:#4ade80; margin-bottom:4px; }
+    .pill.md-ok { background:#064e3b; color:#6ee7b7; border:1px solid #10b981; margin-left:4px; }
+    .pill.md-warn { background:#451a03; color:#fcd34d; border:1px solid #f59e0b; margin-left:4px; }
+    .pill.md-bad { background:#451a1a; color:#fca5a5; border:1px solid #991b1b; margin-left:4px; }
+    .pillar-tag { font-size:10.5px; color:#7dd3fc; opacity:.85; font-weight:600; margin-right:4px; }
     .modal-backdrop { position:fixed; inset:0; background:rgba(4,7,16,.78); display:none; align-items:center; justify-content:center; padding:20px; z-index:999; }
     .modal-backdrop.open { display:flex; }
     .modal-card { background:var(--card); border:1px solid #355188; border-radius:14px; max-width:860px; width:100%; max-height:85vh; display:flex; flex-direction:column; box-shadow:0 20px 60px rgba(0,0,0,.6); }
@@ -109,8 +116,8 @@
 <body>
   <header>
     <div>
-      <h1>OpenAgingDock — Criblage 3D Physique sur Cibles du Vieillissement</h1>
-      <div class="sub">Docking d'ensemble AutoDock Vina 1.2.7 + Active Learning + Benchmark aveugle ChEMBL</div>
+      <h1>OpenAgingDock — Résoudre le vieillissement ensemble</h1>
+      <div class="sub">Découverte ouverte de molécules anti-vieillissement · CPU (criblage 3D) · GPU (dynamique moléculaire 37 °C) · Agents IA (audit &amp; design)</div>
     </div>
     <div class="header-right">
       <button type="button" class="live-pill" id="livePill" onclick="toggleLivePanel()" title="Voir les contributeurs actifs en direct">
@@ -142,21 +149,22 @@
       </table>
     </div>
     <div class="disclaimer">
-      <span><strong>⚠️ Hypothèses <em>in silico</em> uniquement</strong> — Les scores de docking 3D (kcal/mol) sont des prédictions physiques, pas une preuve d'efficacité. Échelle de validation :</span>
+      <span><strong>⚠️ Hypothèses <em>in silico</em> uniquement</strong> — Les scores 3D sont des prédictions physiques, pas une preuve d'efficacité. Pipeline ouvert en 4 étapes :</span>
       <span class="ladder">
-        <span class="step-chip">1. CANDIDAT 3D</span> →
-        <span class="step-chip">2. AUDITÉ IA (littérature &amp; sécurité)</span> →
-        <span class="step-chip">3. VALIDÉ LABO (IC50 expérimental)</span>
+        <span class="step-chip">1. 💻 CPU · Candidat 3D</span> →
+        <span class="step-chip">2. 🎮 GPU · Stabilité 37 °C (MD)</span> →
+        <span class="step-chip">3. 🤖 Agent IA · Audit &amp; Design</span> →
+        <span class="step-chip">4. 🧪 Wet-Lab · IC50 expérimental</span>
       </span>
     </div>
     <div class="join-box">
       <div class="join-top">
-        <div style="font-size:13px;font-weight:600;color:#e2e8f0">⚡ Rejoindre l'effort scientifique en 30 secondes :</div>
+        <div style="font-size:13px;font-weight:600;color:#e2e8f0">⚡ Rejoindre la recherche en 30 secondes (CPU, GPU ou Agent IA) :</div>
         <div class="join-tabs">
           <button type="button" class="join-tab active" data-join="agent" onclick="setJoinMode('agent')">🤖 Agent IA</button>
+          <button type="button" class="join-tab" data-join="gpu" onclick="setJoinMode('gpu')">🎮 GPU NVIDIA</button>
           <button type="button" class="join-tab" data-join="win" onclick="setJoinMode('win')">💻 CPU Windows</button>
           <button type="button" class="join-tab" data-join="unix" onclick="setJoinMode('unix')">💻 CPU Mac / Linux</button>
-          <span class="join-tab soon" title="Uni-Dock CUDA prévu en V2">🎮 GPU (bientôt)</span>
           <a class="join-link" href="join.txt" target="_blank" style="margin-left:6px">Guide complet (join.txt)</a>
         </div>
       </div>
@@ -200,6 +208,25 @@
         <h2>Visualiseur 3D de la poche catalytique</h2>
         <div id="viewer3d"></div>
         <div class="pose-meta" id="poseMeta">Clique sur une molécule avec vue 3D pour l'inspecter dans la poche.</div>
+      </div>
+    </div>
+    <div class="panel lb-panel" id="wetlabSection">
+      <div class="live-panel-head">
+        <h2 style="margin:0">🧪 Financer les vrais tests Wet-Lab (Sponsors &amp; Mécénat Open-Science)</h2>
+        <a class="btn-copy" href="https://github.com/MrZaow/open-aging-dock/issues/new?title=Sponsoring+Wet-Lab" target="_blank" rel="noopener noreferrer" style="text-decoration:none">+ Sponsoriser un test labo →</a>
+      </div>
+      <div class="sub" style="margin-top:0">100 % des données, poses 3D et résultats expérimentaux (positifs comme négatifs) sont publiés en open-source. Zéro vente de compléments : les sponsors financent directement les essais indépendants en CRO.</div>
+      <div class="wetlab-grid">
+        <div class="wetlab-tier">
+          <div class="wetlab-price">~200 € · Sponsor Longévité</div>
+          <div style="font-size:12.5px;color:var(--text);font-weight:600">1 test automatisé sur <em>C. elegans</em></div>
+          <div class="sub-mini">Mesure de survie réelle sur organisme entier pour 1 molécule prioritaire + logo sur l'observatoire.</div>
+        </div>
+        <div class="wetlab-tier">
+          <div class="wetlab-price">~1 200 € · Sponsor Enzymologie CRO</div>
+          <div style="font-size:12.5px;color:var(--text);font-weight:600">1 courbe dose-réponse <em>IC50</em> humaine (8 points)</div>
+          <div class="sub-mini">Validation biochimique en laboratoire indépendant (ex. 15-PGDH recombinante sur <code>losmapimod</code> ou <code>CHEMBL114536</code>) + facture et données brutes publiées.</div>
+        </div>
       </div>
     </div>
     <div class="panel lb-panel" id="leaderboardSection">
@@ -266,7 +293,12 @@ function setJoinMode(mode) {
     agent: {
       cmd: `Read ${base}/join.txt and follow it.`,
       btn: "Copier pour ton agent",
-      note: "Colle cette phrase dans Antigravity, Claude Code, Codex, Cursor ou Gemini CLI. L'agent peut auditer les candidats ou lancer le calcul CPU."
+      note: "Colle cette phrase dans Antigravity, Claude Code, Codex, Cursor ou Gemini CLI. L'agent audite les hits, conçoit des analogues et pilote les workers."
+    },
+    gpu: {
+      cmd: `irm ${base}/join_gpu.ps1 | iex`,
+      btn: "Copier PowerShell GPU",
+      note: "Dynamique moléculaire OpenMM 37 °C sur GPU (RTX / CUDA / OpenCL) — filtre les faux positifs Vina sur les meilleurs candidats."
     },
     win: {
       cmd: `irm ${base}/join.ps1 | iex`,
@@ -457,6 +489,7 @@ function renderSummaryStats() {
   document.getElementById("summaryStats").innerHTML = [
     ["Dockings 3D réalisés", s.total_docked.toLocaleString(), dockedSub],
     ["Candidats 3D vérifiés", s.total_pearls.toLocaleString(), ""],
+    ["Validés GPU (MD 37 °C)", (s.total_gpu_validated ?? 0).toLocaleString(), ""],
     ["Dossiers audités IA", (s.total_audited ?? 0).toLocaleString(), ""],
     ["Cibles validées (AUROC ≥ 0,70)", valLabel, ""]
   ].map(([k,v,sub]) => `<div class="stat"><div class="k">${k}</div><div class="v">${v}</div>${sub}</div>`).join("");
@@ -485,9 +518,10 @@ function init() {
 
 function renderTabs() {
   const el = document.getElementById("targetTabs");
-  el.innerHTML = DATA.targets.map((t, i) =>
-    `<button class="tab ${i===activeTargetIdx?'active':''}" onclick="selectTarget(${i})">${t.gene} (${t.target_id}) — ${t.docked_count} dockés</button>`
-  ).join("");
+  el.innerHTML = DATA.targets.map((t, i) => {
+    const pil = t.pillar ? `<span class="pillar-tag">[${escHtml(t.pillar)}]</span>` : "";
+    return `<button class="tab ${i===activeTargetIdx?'active':''}" onclick="selectTarget(${i})">${pil}${escHtml(t.gene)} (${escHtml(t.target_id)}) — ${t.docked_count} dockés</button>`;
+  }).join("");
 }
 
 function getTierRank(row) {
@@ -555,6 +589,16 @@ function getStatusPill(row) {
   const hasDossier = !!(DATA.dossiers && DATA.dossiers[row.id]);
   if (hasDossier) {
     pill += `<button type="button" class="btn-mini" onclick="event.stopPropagation(); openDossier('${escHtml(row.id)}')">📄 Dossier</button>`;
+  }
+  if (row.md_verdict) {
+    const rmsdTxt = row.md_rmsd_mean_A !== undefined && row.md_rmsd_mean_A !== null ? ` · ${row.md_rmsd_mean_A} Å` : "";
+    if (row.md_verdict === "STABLE_BINDER") {
+      pill += `<span class="pill md-ok">🎮 MD STABLE${rmsdTxt}</span>`;
+    } else if (row.md_verdict === "MARGINAL_BINDER") {
+      pill += `<span class="pill md-warn">🎮 MD MARGINAL${rmsdTxt}</span>`;
+    } else {
+      pill += `<span class="pill md-bad">🎮 MD INSTABLE${rmsdTxt}</span>`;
+    }
   }
   return pill;
 }
@@ -658,6 +702,9 @@ function showPose(tid, poseId) {
   const auditLine = row.audit_verdict
     ? `<br>Audit IA : <code>${escHtml(row.audit_verdict)}</code> — ${escHtml(row.audit_reason || '')}`
     : '';
+  const mdLine = row.md_verdict
+    ? `<br>Validation GPU MD (310 K, ${row.md_ps || 50} ps, ${escHtml(row.md_platform || 'GPU')}) : <code>${escHtml(row.md_verdict)}</code> · RMSD moyen <code>${row.md_rmsd_mean_A} Å</code> · persistance contacts <code>${row.md_persistence_pct}%</code>`
+    : '';
   const dossierBtn = (DATA.dossiers && DATA.dossiers[poseId])
     ? `<button type="button" class="btn-mini" onclick="openDossier('${escHtml(poseId)}')">📄 Lire le dossier d'audit IA</button>`
     : '';
@@ -666,7 +713,7 @@ function showPose(tid, poseId) {
     Tanimoto max ChEMBL : <code>${row.max_tanimoto ?? '-'}</code> |
     Contacts : <code>${row.contacts || '-'}</code> (polaires : <code>${row.polar || '-'}</code>)<br>
     Résidus : <code>${escHtml(row.residues || 'calcul en Stage 2')}</code>
-    ${auditLine}<br>
+    ${auditLine}${mdLine}<br>
     SMILES : <code>${escHtml(row.smiles)}</code>
     <div class="pose-actions">
       <button type="button" class="btn-mini" id="sharePoseBtn" onclick="sharePoseLink('${escHtml(tid)}','${escHtml(poseId)}')">🔗 Partager cette pose 3D</button>
