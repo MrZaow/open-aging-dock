@@ -37,11 +37,11 @@ else
   cd "$DEFAULT_DIR"
 fi
 
-# 2. Ensure uv is installed
+# 2. Ensure uv is installed (prepend ~/.local/bin before checking)
+export PATH="$HOME/.local/bin:$PATH"
 if ! command -v uv >/dev/null 2>&1; then
   echo "[1/4] Installation rapide de uv..."
   curl -LsSf https://astral.sh/uv/install.sh | sh
-  export PATH="$HOME/.local/bin:$PATH"
 fi
 
 # 3. Create native Python 3.12 + RDKit/Meeko/Gemmi venv if missing

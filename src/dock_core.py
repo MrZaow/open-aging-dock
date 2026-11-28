@@ -34,7 +34,7 @@ from rdkit import Chem, DataStructs
 from rdkit.Chem import AllChem, Descriptors, FilterCatalog, QED, rdFingerprintGenerator
 from rdkit.Chem.MolStandardize import rdMolStandardize
 
-ORGANIC_ELEMENTS = {"C", "H", "N", "O", "S", "F", "Cl", "Br", "I", "P", "B"}
+ORGANIC_ELEMENTS = {"C", "H", "N", "O", "S", "F", "Cl", "Br", "I", "P"}
 
 _PAINS_PARAMS = FilterCatalog.FilterCatalogParams()
 _PAINS_PARAMS.AddCatalog(FilterCatalog.FilterCatalogParams.FilterCatalogs.PAINS)

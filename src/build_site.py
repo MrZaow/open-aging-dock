@@ -44,6 +44,14 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
     audited_map = _load_audited_map()
     dossier_count = len(list(DOSSIERS_DIR.glob("*.md"))) if DOSSIERS_DIR.exists() else 0
 
+    prev_targets: dict[str, dict] = {}
+    if conn is None and (DOCS_DIR / "data.json").exists():
+        try:
+            prev_payload = json.loads((DOCS_DIR / "data.json").read_text(encoding="utf-8"))
+            prev_targets = {t["target_id"]: t for t in prev_payload.get("targets", [])}
+        except Exception:
+            prev_targets = {}
+
     close_conn = False
     if conn is None and DB_PATH.exists():
         conn = sqlite3.connect(DB_PATH)
@@ -77,7 +85,7 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
                 """SELECT pearl_id, mol_id, name, smiles, source, clinical_phase,
                           consensus_kcal, conf1_kcal, conf2_kcal, max_tanimoto, qed,
                           n_pocket_contacts, n_polar_contacts, contacted_residues, pose_path
-                   FROM pearls WHERE target_id=? ORDER BY consensus_kcal ASC LIMIT 25""",
+                   FROM pearls WHERE target_id=? ORDER BY consensus_kcal ASC LIMIT 100""",
                 (tid,),
             ).fetchall()
             for r in pearl_rows:
@@ -124,6 +132,16 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
                     "audit_reason": audit_info.get("one_line_reason"),
                     "audit_dossier": audit_info.get("dossier_path"),
                 })
+
+        else:
+            pt = prev_targets.get(tid, {})
+            docked_cnt = int(pt.get("docked_count", 0))
+            hits = list(pt.get("top_hits", []))
+            for h in hits:
+                audit_info = audited_map.get(h["id"], {})
+                h["audit_verdict"] = audit_info.get("verdict")
+                h["audit_reason"] = audit_info.get("one_line_reason")
+                h["audit_dossier"] = audit_info.get("dossier_path")
 
         bench = {}
         b_path = t_dir / "benchmark.json"

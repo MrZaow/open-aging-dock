@@ -31,7 +31,7 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT_DIR / "src"))
 sys.path.insert(0, str(ROOT_DIR / "tools"))
 
-from dock_core import max_tanimoto_to_fps, prepare_ligand_pdbqt, resolve_vina_exe, run_vina_dock
+from dock_core import ORGANIC_ELEMENTS, max_tanimoto_to_fps, prepare_ligand_pdbqt, resolve_vina_exe, run_vina_dock
 from verify_candidate import verify_candidate
 
 TARGETS_DIR = ROOT_DIR / "targets"
@@ -78,6 +78,16 @@ def dock_stage1_task(args: tuple) -> dict:
     mol = Chem.MolFromSmiles(smiles)
     if mol is None:
         return {"ok": False, "mol_row": mol_row, "error": "invalid_smiles"}
+
+    elems = {a.GetSymbol() for a in mol.GetAtoms()}
+    if not elems.issubset(ORGANIC_ELEMENTS):
+        return {
+            "ok": True,
+            "mol_row": mol_row,
+            "max_tanimoto": 0.0,
+            "stage1_kcal": None,
+            "status": "SKIPPED_UNSUPPORTED_ELEMENT",
+        }
 
     known_fps = [DataStructs.CreateFromBitString(bs) for bs in known_bitstrings]
     max_tan = round(max_tanimoto_to_fps(mol, known_fps), 4)
@@ -414,62 +424,101 @@ def _has_real_git() -> bool:
     return True
 
 
-def _submit_via_gh_api(sub_path: Path, safe_node: str, branch: str) -> None:
-    """Upload submission directly via GitHub REST API (works on tarball installs without git/Xcode CLT)."""
+def _ensure_pr_open(repo: str, safe_node: str, branch: str, cwd: Path | None = None) -> None:
+    """Create a PR with explicit title/body if no open PR already exists for `branch`."""
+    pr_cnt = subprocess.run(
+        ["gh", "pr", "list", "-R", repo, "--head", branch, "--state", "open", "--json", "number", "--jq", "length"],
+        cwd=cwd, capture_output=True, text=True,
+    )
+    if pr_cnt.returncode == 0 and pr_cnt.stdout.strip() not in ("", "0"):
+        return
+    subprocess.run(
+        [
+            "gh", "pr", "create", "-R", repo, "--base", "main", "--head", branch,
+            "--title", f"Add verified 3D docking submissions from {safe_node}",
+            "--body", f"Automated batch of PASS_PEARL 3D docking submissions from `{safe_node}` (verified via AutoDock Vina 1.2.7).",
+        ],
+        cwd=cwd, capture_output=True, text=True, check=True,
+    )
+
+
+def _submit_via_gh_api(sub_paths: list[Path], safe_node: str, branch: str) -> None:
+    """Upload a batch of submissions in one commit via GitHub Git Data API (works without .git/Xcode CLT)."""
     repo = "MrZaow/open-aging-dock"
     auth = subprocess.run(["gh", "auth", "status"], capture_output=True, text=True)
     if auth.returncode != 0:
-        print(f"[auto-submit] Saved locally in {sub_path.name} (run 'gh auth login' once to enable auto-PR)")
+        print(f"[auto-submit] Saved {len(sub_paths)} file(s) locally in submissions/ (run 'gh auth login' for auto-PR)")
         return
 
     ref_check = subprocess.run(
         ["gh", "api", f"repos/{repo}/git/ref/heads/{branch}", "--jq", ".object.sha"],
         capture_output=True, text=True,
     )
-    if ref_check.returncode != 0:
-        main_sha = subprocess.run(
+    if ref_check.returncode == 0 and ref_check.stdout.strip():
+        head_sha = ref_check.stdout.strip()
+    else:
+        head_sha = subprocess.run(
             ["gh", "api", f"repos/{repo}/git/ref/heads/main", "--jq", ".object.sha"],
             capture_output=True, text=True, check=True,
         ).stdout.strip()
         subprocess.run(
-            ["gh", "api", "-X", "POST", f"repos/{repo}/git/refs", "-f", f"ref=refs/heads/{branch}", "-f", f"sha={main_sha}"],
+            ["gh", "api", "-X", "POST", f"repos/{repo}/git/refs", "-f", f"ref=refs/heads/{branch}", "-f", f"sha={head_sha}"],
             capture_output=True, text=True, check=True,
         )
 
-    rel_api_path = f"submissions/{sub_path.name}"
-    existing = subprocess.run(
-        ["gh", "api", f"repos/{repo}/contents/{rel_api_path}?ref={branch}", "--jq", ".sha"],
-        capture_output=True, text=True,
+    base_tree_sha = subprocess.run(
+        ["gh", "api", f"repos/{repo}/git/commits/{head_sha}", "--jq", ".tree.sha"],
+        capture_output=True, text=True, check=True,
+    ).stdout.strip()
+
+    tree_entries = []
+    for sp in sub_paths:
+        blob_sha = subprocess.run(
+            ["gh", "api", "-X", "POST", f"repos/{repo}/git/blobs", "--input", "-"],
+            input=json.dumps({"content": base64.b64encode(sp.read_bytes()).decode("ascii"), "encoding": "base64"}),
+            capture_output=True, text=True, check=True,
+        )
+        bsha = json.loads(blob_sha.stdout)["sha"]
+        tree_entries.append({"path": f"submissions/{sp.name}", "mode": "100644", "type": "blob", "sha": bsha})
+
+    tree_resp = subprocess.run(
+        ["gh", "api", "-X", "POST", f"repos/{repo}/git/trees", "--input", "-"],
+        input=json.dumps({"base_tree": base_tree_sha, "tree": tree_entries}),
+        capture_output=True, text=True, check=True,
     )
-    body: dict[str, str] = {
-        "message": f"Add verified 3D candidate {sub_path.stem} from {safe_node}",
-        "content": base64.b64encode(sub_path.read_bytes()).decode("ascii"),
-        "branch": branch,
-    }
-    if existing.returncode == 0 and existing.stdout.strip():
-        body["sha"] = existing.stdout.strip()
+    new_tree_sha = json.loads(tree_resp.stdout)["sha"]
+
+    commit_resp = subprocess.run(
+        ["gh", "api", "-X", "POST", f"repos/{repo}/git/commits", "--input", "-"],
+        input=json.dumps({
+            "message": f"Add {len(sub_paths)} verified 3D candidate(s) from {safe_node}",
+            "tree": new_tree_sha,
+            "parents": [head_sha],
+        }),
+        capture_output=True, text=True, check=True,
+    )
+    new_commit_sha = json.loads(commit_resp.stdout)["sha"]
 
     subprocess.run(
-        ["gh", "api", "-X", "PUT", f"repos/{repo}/contents/{rel_api_path}", "--input", "-"],
-        input=json.dumps(body), capture_output=True, text=True, check=True,
+        ["gh", "api", "-X", "PATCH", f"repos/{repo}/git/refs/heads/{branch}", "-f", f"sha={new_commit_sha}"],
+        capture_output=True, text=True, check=True,
     )
-    subprocess.run(
-        ["gh", "pr", "create", "-R", repo, "--fill", "--base", "main", "--head", branch],
-        capture_output=True, text=True,
-    )
-    print(f"[auto-submit] Uploaded {sub_path.name} via gh API on branch {branch}")
+    _ensure_pr_open(repo, safe_node, branch)
+    print(f"[auto-submit] Batch uploaded {len(sub_paths)} file(s) via gh API on branch {branch}")
 
 
-def auto_submit_to_github(sub_path: Path, node_name: str) -> None:
-    """Commit/upload verified candidate to a contributor branch + optional PR (non-fatal)."""
+def auto_submit_to_github(sub_paths: list[Path], node_name: str) -> None:
+    """Commit/upload verified candidate batch to a contributor branch + optional PR (non-fatal)."""
+    if not sub_paths:
+        return
     safe_node = "".join(c if c.isalnum() or c in "-_" else "-" for c in node_name).strip("-") or "node"
     branch = f"node/{safe_node}"
     try:
         if not _has_real_git():
             if shutil.which("gh"):
-                _submit_via_gh_api(sub_path, safe_node, branch)
+                _submit_via_gh_api(sub_paths, safe_node, branch)
             else:
-                print(f"[auto-submit] Saved locally in {sub_path.name} (no .git/gh configured)")
+                print(f"[auto-submit] Saved {len(sub_paths)} file(s) locally in submissions/ (no .git/gh configured)")
             return
 
         cur = subprocess.run(
@@ -478,20 +527,17 @@ def auto_submit_to_github(sub_path: Path, node_name: str) -> None:
         ).stdout.strip()
         if cur != branch:
             subprocess.run(["git", "checkout", "-B", branch], cwd=ROOT_DIR, check=True, capture_output=True, text=True)
-        subprocess.run(["git", "add", str(sub_path)], cwd=ROOT_DIR, check=True, capture_output=True, text=True)
+        subprocess.run(["git", "add", *[str(p) for p in sub_paths]], cwd=ROOT_DIR, check=True, capture_output=True, text=True)
         diff = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT_DIR)
         if diff.returncode != 0:
             subprocess.run(
-                ["git", "commit", "-m", f"Add verified 3D candidate {sub_path.stem} from {safe_node}"],
+                ["git", "commit", "-m", f"Add {len(sub_paths)} verified 3D candidate(s) from {safe_node}"],
                 cwd=ROOT_DIR, check=True, capture_output=True, text=True,
             )
             subprocess.run(["git", "push", "-u", "origin", branch], cwd=ROOT_DIR, check=True, capture_output=True, text=True)
             if shutil.which("gh"):
-                subprocess.run(
-                    ["gh", "pr", "create", "--fill", "--base", "main", "--head", branch],
-                    cwd=ROOT_DIR, capture_output=True, text=True,
-                )
-            print(f"[auto-submit] Pushed {sub_path.name} on branch {branch}")
+                _ensure_pr_open("MrZaow/open-aging-dock", safe_node, branch, cwd=ROOT_DIR)
+            print(f"[auto-submit] Pushed {len(sub_paths)} file(s) on branch {branch}")
     except Exception as exc:
         print(f"[auto-submit] Non-fatal submission skipped ({exc})")
 
@@ -645,6 +691,7 @@ def main() -> None:
                 conn.commit()
                 n_s2 = 0
                 n_pearls = 0
+                batch_submissions: list[Path] = []
                 if stage2_queue:
                     s2_futs = [executor.submit(verify_stage2_task, (tid, m)) for m in stage2_queue]
                     for fut in as_completed(s2_futs):
@@ -684,11 +731,12 @@ def main() -> None:
                                 ),
                             )
                             sub_path = export_submission(tid, m, vr, ROOT_DIR / "docs" / pose_rel, args.node_name)
-                            if args.auto_submit:
-                                auto_submit_to_github(sub_path, args.node_name)
+                            batch_submissions.append(sub_path)
                             n_pearls += 1
 
                     conn.commit()
+                    if args.auto_submit and batch_submissions:
+                        auto_submit_to_github(batch_submissions, args.node_name)
 
                 tot_tid = conn.execute(
                     "SELECT COUNT(*), MIN(stage1_kcal) FROM dock_results WHERE target_id=?", (tid,)
