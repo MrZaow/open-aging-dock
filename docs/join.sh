@@ -27,6 +27,9 @@ else
     if [ -d "$DEFAULT_DIR/.git" ]; then
       git -C "$DEFAULT_DIR" checkout -- docs/ results/ 2>/dev/null || true
       git -C "$DEFAULT_DIR" pull --ff-only origin main || true
+    elif [ -d "$DEFAULT_DIR" ]; then
+      echo "[0/4] Dossier tarball existant détecté — mise à jour via archive GitHub..."
+      curl -fsSL "$TARBALL_URL" | tar -xz --strip-components=1 -C "$DEFAULT_DIR"
     else
       git clone "$REPO_URL" "$DEFAULT_DIR"
     fi

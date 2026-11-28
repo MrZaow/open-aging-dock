@@ -59,9 +59,11 @@
     .tabs { display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap; }
     .tab { background:var(--card); border:1px solid var(--border); color:var(--text); padding:9px 14px; border-radius:8px; cursor:pointer; font-weight:600; font-size:13px; }
     .tab.active { border-color:var(--accent); background:#182442; color:var(--accent); }
-    .grid { display:grid; grid-template-columns: 1.1fr 0.9fr; gap:16px; }
+    .grid { display:grid; grid-template-columns: 1.15fr 0.85fr; gap:16px; align-items:start; }
     @media (max-width: 1000px) { .grid { grid-template-columns: 1fr; } }
     .panel { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; }
+    .viewer-panel { position:sticky; top:16px; }
+    @media (max-width: 1000px) { .viewer-panel { position:static; } }
     .panel h2 { margin:0 0 10px; font-size:16px; }
     .rationale { color:var(--muted); font-size:13px; line-height:1.45; margin-bottom:12px; }
     .badges { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
@@ -72,8 +74,26 @@
     .filter-chips { display:flex; gap:6px; flex-wrap:wrap; }
     .f-chip { background:#0b1122; border:1px solid var(--border); color:var(--muted); border-radius:7px; padding:5px 10px; font-size:11.5px; font-weight:600; cursor:pointer; }
     .f-chip.active { background:#182b4d; border-color:var(--accent); color:#e0f2fe; }
-    .search-input { background:#060913; border:1px solid var(--border); color:var(--text); border-radius:7px; padding:5px 10px; font-size:12px; min-width:190px; }
+    .f-count { opacity:.75; font-size:10.5px; margin-left:3px; font-variant-numeric:tabular-nums; }
+    .search-input { background:#060913; border:1px solid var(--border); color:var(--text); border-radius:7px; padding:5px 10px; font-size:12px; min-width:215px; flex:0 1 240px; }
     .search-input:focus { outline:none; border-color:var(--accent); }
+    .table-wrap { max-height:480px; overflow-y:auto; border:1px solid var(--border); border-radius:10px; background:#0c1222; scrollbar-width:thin; scrollbar-color:#293b63 #0b1122; }
+    .table-wrap table { width:100%; border-collapse:collapse; font-size:12.5px; }
+    .table-wrap thead th { position:sticky; top:0; background:#10182b; z-index:2; border-bottom:1px solid #2a395c; padding:8px 8px; font-size:11.5px; white-space:nowrap; }
+    .table-wrap tbody td { padding:6px 8px; border-bottom:1px solid #1b243b; vertical-align:middle; }
+    .table-wrap tbody tr:last-child td { border-bottom:0; }
+    .num-col { font-variant-numeric:tabular-nums; white-space:nowrap; }
+    .mol-name { font-weight:700; white-space:nowrap; display:block; color:var(--text); }
+    .mol-sub { display:block; color:#7c8db5; font-size:11px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:175px; }
+    .status-cell { display:flex; flex-wrap:wrap; gap:4px; align-items:center; }
+    .status-cell .pill.md-ok, .status-cell .pill.md-warn, .status-cell .pill.md-bad, .status-cell .btn-mini { margin-left:0; }
+    .table-footer { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-top:10px; padding-top:8px; border-top:1px solid var(--border); font-size:12px; color:var(--muted); }
+    .pager { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+    .pager-btn { background:#0b1122; border:1px solid var(--border); color:var(--text); border-radius:7px; padding:4px 10px; font-size:11.5px; font-weight:600; cursor:pointer; }
+    .pager-btn:hover:not(:disabled) { border-color:var(--accent); background:#182b4d; }
+    .pager-btn:disabled { opacity:.4; cursor:not-allowed; }
+    .pager-btn.active { background:#182b4d; border-color:var(--accent); color:#e0f2fe; }
+    .pager-sep { width:1px; height:16px; background:var(--border); margin:0 2px; }
     table { width:100%; border-collapse:collapse; font-size:12.5px; }
     th, td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--border); }
     th { color:var(--muted); font-weight:600; }
@@ -183,28 +203,35 @@
         <div class="badges" id="targetBadges"></div>
         <div class="filter-bar">
           <div class="filter-chips" id="filterChips">
-            <button type="button" class="f-chip active" data-filter="all" onclick="setFilter('all')">Tous</button>
-            <button type="button" class="f-chip" data-filter="broadhub" onclick="setFilter('broadhub')">Médicaments (BroadHub)</button>
-            <button type="button" class="f-chip" data-filter="chembl" onclick="setFilter('chembl')">Catalogue (ChEMBL)</button>
-            <button type="button" class="f-chip" data-filter="audited" onclick="setFilter('audited')">Audités IA</button>
+            <button type="button" class="f-chip active" data-filter="all" onclick="setFilter('all')">Tous <span class="f-count" id="fc-all"></span></button>
+            <button type="button" class="f-chip" data-filter="gpu" onclick="setFilter('gpu')">🎮 Validés GPU <span class="f-count" id="fc-gpu"></span></button>
+            <button type="button" class="f-chip" data-filter="audited" onclick="setFilter('audited')">Audités IA <span class="f-count" id="fc-audited"></span></button>
+            <button type="button" class="f-chip" data-filter="broadhub" onclick="setFilter('broadhub')">Médicaments <span class="f-count" id="fc-broadhub"></span></button>
+            <button type="button" class="f-chip" data-filter="chembl" onclick="setFilter('chembl')">Catalogue <span class="f-count" id="fc-chembl"></span></button>
           </div>
-          <input type="search" class="search-input" id="molSearch" placeholder="Rechercher molécule ou source…" oninput="renderTable()" />
+          <input type="search" class="search-input" id="molSearch" placeholder="Rechercher molécule ou source…" oninput="onSearchInput()" />
         </div>
-        <table>
-          <thead>
-            <tr>
-              <th>Molécule</th>
-              <th>Phase</th>
-              <th>Score (kcal/mol)</th>
-              <th>Tanimoto</th>
-              <th>QED</th>
-              <th>Statut</th>
-            </tr>
-          </thead>
-          <tbody id="hitsBody"></tbody>
-        </table>
+        <div class="table-wrap" id="hitsTableWrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Molécule</th>
+                <th>Phase</th>
+                <th>Score (kcal/mol)</th>
+                <th>Tanimoto</th>
+                <th>QED</th>
+                <th>Statut</th>
+              </tr>
+            </thead>
+            <tbody id="hitsBody"></tbody>
+          </table>
+        </div>
+        <div class="table-footer" id="tableFooter">
+          <span id="tableSummary"></span>
+          <div class="pager" id="tablePager"></div>
+        </div>
       </div>
-      <div class="panel">
+      <div class="panel viewer-panel">
         <h2>Visualiseur 3D de la poche catalytique</h2>
         <div id="viewer3d"></div>
         <div class="pose-meta" id="poseMeta">Clique sur une molécule avec vue 3D pour l'inspecter dans la poche.</div>
@@ -268,6 +295,8 @@ const OAD_DESK_KEY = "sb_publishable_EikSBhBFGYwrd-xx7wzlKQ_DuoDEoNn";
 let activeTargetIdx = 0;
 let activeJoinMode = "agent";
 let activeFilter = "all";
+let currentPage = 1;
+let pageSize = 15;
 let selectedPoseId = "";
 let viewer = null;
 let lastLeaderboard = null;
@@ -549,14 +578,36 @@ function getSortedRows(t) {
 
 function setFilter(f) {
   activeFilter = f;
+  currentPage = 1;
   document.querySelectorAll(".f-chip").forEach(el => {
     el.classList.toggle("active", el.getAttribute("data-filter") === f);
   });
   renderTable();
 }
 
+function onSearchInput() {
+  currentPage = 1;
+  renderTable();
+}
+
+function setPage(p) {
+  currentPage = Math.max(1, p);
+  renderTable();
+  const wrap = document.getElementById("hitsTableWrap");
+  if (wrap) wrap.scrollTop = 0;
+}
+
+function setPageSize(sz) {
+  pageSize = sz;
+  currentPage = 1;
+  renderTable();
+  const wrap = document.getElementById("hitsTableWrap");
+  if (wrap) wrap.scrollTop = 0;
+}
+
 function rowMatchesFilter(row) {
   const src = String(row.source || "").toLowerCase();
+  if (activeFilter === "gpu" && !row.md_verdict) return false;
   if (activeFilter === "broadhub" && !src.includes("broadhub")) return false;
   if (activeFilter === "chembl" && !src.includes("chembl")) return false;
   if (activeFilter === "audited" && !row.audit_verdict) return false;
@@ -566,6 +617,20 @@ function rowMatchesFilter(row) {
     if (!hay.includes(q)) return false;
   }
   return true;
+}
+
+function updateFilterCounts(allRows) {
+  const counts = {
+    all: allRows.length,
+    gpu: allRows.filter(r => !!r.md_verdict).length,
+    audited: allRows.filter(r => !!r.audit_verdict).length,
+    broadhub: allRows.filter(r => String(r.source || "").toLowerCase().includes("broadhub")).length,
+    chembl: allRows.filter(r => String(r.source || "").toLowerCase().includes("chembl")).length
+  };
+  for (const [k, v] of Object.entries(counts)) {
+    const el = document.getElementById("fc-" + k);
+    if (el) el.textContent = `(${v})`;
+  }
 }
 
 function getStatusPill(row) {
@@ -606,29 +671,55 @@ function getStatusPill(row) {
 function renderTable() {
   const t = DATA.targets[activeTargetIdx];
   if (!t) return;
-  const rows = getSortedRows(t).filter(rowMatchesFilter);
+  const allRows = getSortedRows(t);
+  updateFilterCounts(allRows);
+  const rows = allRows.filter(rowMatchesFilter);
   const tbody = document.getElementById("hitsBody");
+  const summaryEl = document.getElementById("tableSummary");
+  const pagerEl = document.getElementById("tablePager");
   if (rows.length === 0) {
     tbody.innerHTML = `<tr><td colspan="6" style="color:var(--muted)">Aucune molécule ne correspond à ce filtre.</td></tr>`;
+    if (summaryEl) summaryEl.textContent = "0 candidat";
+    if (pagerEl) pagerEl.innerHTML = "";
     return;
   }
-  tbody.innerHTML = rows.map(row => {
+  const effectiveSize = pageSize === 0 ? rows.length : pageSize;
+  const totalPages = Math.max(1, Math.ceil(rows.length / effectiveSize));
+  if (currentPage > totalPages) currentPage = totalPages;
+  const startIdx = (currentPage - 1) * effectiveSize;
+  const pageRows = rows.slice(startIdx, startIdx + effectiveSize);
+  tbody.innerHTML = pageRows.map(row => {
     const sc = row.consensus_kcal ?? row.score_kcal;
     const has3d = !!DATA.poses[row.id];
     const sel = row.id === selectedPoseId ? "selected" : "";
     return `<tr class="${has3d ? 'clickable' : ''} ${sel}" data-row-id="${escHtml(row.id)}" onclick="showPose('${escHtml(t.target_id)}','${escHtml(row.id)}')">
-      <td><strong>${escHtml(row.name)}</strong><br><span style="color:#7c8db5;font-size:11px">${escHtml(row.source)}</span></td>
+      <td><span class="mol-name">${escHtml(row.name)}</span><span class="mol-sub" title="${escHtml(row.source)}">${escHtml(row.source)}</span></td>
       <td>${escHtml(row.phase || '-')}</td>
-      <td><strong>${sc}</strong></td>
-      <td>${row.max_tanimoto ?? '-'}</td>
-      <td>${row.qed ?? '-'}</td>
-      <td>${getStatusPill(row)}</td>
+      <td class="num-col"><strong>${sc}</strong></td>
+      <td class="num-col">${row.max_tanimoto ?? '-'}</td>
+      <td class="num-col">${row.qed ?? '-'}</td>
+      <td><div class="status-cell">${getStatusPill(row)}</div></td>
     </tr>`;
   }).join("");
+  if (summaryEl) {
+    summaryEl.textContent = `Affichage ${startIdx + 1}–${startIdx + pageRows.length} sur ${rows.length} candidat${rows.length > 1 ? 's' : ''}`;
+  }
+  if (pagerEl) {
+    pagerEl.innerHTML = `
+      <button type="button" class="pager-btn" onclick="setPage(${currentPage - 1})" ${currentPage <= 1 ? 'disabled' : ''}>← Préc.</button>
+      <span>Page ${currentPage} / ${totalPages}</span>
+      <button type="button" class="pager-btn" onclick="setPage(${currentPage + 1})" ${currentPage >= totalPages ? 'disabled' : ''}>Suiv. →</button>
+      <span class="pager-sep"></span>
+      <button type="button" class="pager-btn ${pageSize === 15 ? 'active' : ''}" onclick="setPageSize(15)">15</button>
+      <button type="button" class="pager-btn ${pageSize === 30 ? 'active' : ''}" onclick="setPageSize(30)">30</button>
+      <button type="button" class="pager-btn ${pageSize === 0 ? 'active' : ''}" onclick="setPageSize(0)">Tous</button>
+    `;
+  }
 }
 
 function selectTarget(idx, requestedMol = "") {
   activeTargetIdx = idx;
+  currentPage = 1;
   renderTabs();
   const t = DATA.targets[idx];
   document.getElementById("targetTitle").textContent = `${t.name} [${t.uniprot}]`;
@@ -652,6 +743,10 @@ function selectTarget(idx, requestedMol = "") {
     targetPose = allRows.find(r => !!DATA.poses[r.id]) || null;
   }
   selectedPoseId = targetPose ? targetPose.id : "";
+  if (requestedMol && pageSize > 0) {
+    const pos = allRows.filter(rowMatchesFilter).findIndex(r => r.id === requestedMol);
+    if (pos >= 0) currentPage = Math.floor(pos / pageSize) + 1;
+  }
   renderTable();
 
   if (targetPose) {
