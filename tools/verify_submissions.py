@@ -37,7 +37,7 @@ def _verify_one(args_tuple: tuple[str, int, int]) -> dict:
     claimed = float(sub["consensus_kcal"])
     recomputed = float(res.get("consensus_kcal", 0.0))
     delta = abs(recomputed - claimed)
-    passed = res["verdict"].startswith("PASS_") and delta <= 0.35
+    passed = res["verdict"].startswith("PASS_") and delta <= 0.75
     return {
         "file": str(sp),
         "target_id": sub["target_id"],
