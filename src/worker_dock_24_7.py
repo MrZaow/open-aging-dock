@@ -601,6 +601,12 @@ def main() -> None:
     parser.add_argument("--shards", default="all", help="'all', 'even', 'odd', or comma-separated shard names/stems")
     parser.add_argument("--node-name", default=socket.gethostname(), help="Machine identifier for submissions")
     parser.add_argument("--auto-submit", action="store_true", help="Auto commit/push verified submissions to GitHub.")
+    parser.add_argument(
+        "--gh-submit-interval",
+        type=float,
+        default=float(os.environ.get("OAD_GH_SUBMIT_INTERVAL", "900")),
+        help="Minimum seconds between GitHub PR pushes (Desk uploads stay immediate).",
+    )
     parser.add_argument("--auto-update", action="store_true", help="Exit code 42 when origin/main has new commits.")
     parser.add_argument("--no-desk", action="store_true", help="Disable Supabase Desk live telemetry & shard leases.")
     parser.add_argument("--smoke-test", action="store_true", help="Fast bounded verification run.")
@@ -687,6 +693,24 @@ def main() -> None:
 
     shard_by_name = {s.name: s for s in shards}
     last_beat_ts = time.time()
+    pending_gh_submissions: dict[str, Path] = {}
+    last_gh_submit_ts = time.time()
+
+    def flush_gh_submissions(force: bool = False) -> None:
+        nonlocal last_gh_submit_ts
+        if not args.auto_submit or not pending_gh_submissions:
+            return
+        due = (
+            force
+            or args.smoke_test
+            or len(pending_gh_submissions) >= 25
+            or (time.time() - last_gh_submit_ts >= args.gh_submit_interval)
+        )
+        if not due:
+            return
+        auto_submit_to_github(list(pending_gh_submissions.values()), args.node_name)
+        pending_gh_submissions.clear()
+        last_gh_submit_ts = time.time()
 
     with ProcessPoolExecutor(max_workers=args.workers, initializer=init_dock_worker) as executor:
         shard_cursor = {tid: 0 for tid in target_ids}
@@ -841,7 +865,9 @@ def main() -> None:
                                     pass
                             if desk_ok:
                                 print(f"[desk] Uploaded {desk_ok}/{len(batch_submissions)} PASS_PEARL submission(s) to Desk")
-                        auto_submit_to_github(batch_submissions, args.node_name)
+                        for sp_json in batch_submissions:
+                            pending_gh_submissions[sp_json.name] = sp_json
+                        flush_gh_submissions(force=False)
 
                 tot_tid = conn.execute(
                     "SELECT COUNT(*), MIN(stage1_kcal) FROM dock_results WHERE target_id=?", (tid,)
@@ -873,6 +899,7 @@ def main() -> None:
                 build_site(conn)
                 batches_done += 1
                 if args.auto_update and batches_done % 5 == 0 and _has_remote_update():
+                    flush_gh_submissions(force=True)
                     print("[auto-update] New commit detected on origin/main — exiting with code 42 for automatic restart.")
                     conn.close()
                     sys.exit(42)
@@ -880,6 +907,7 @@ def main() -> None:
             if not progressed_any or args.smoke_test:
                 break
 
+    flush_gh_submissions(force=True)
     export_daily_pearl_brief(conn)
     build_site(conn)
     print(f"[done] Checkpoint + 3D site updated in {time.time() - t0:.1f}s")
