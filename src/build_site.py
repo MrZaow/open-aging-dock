@@ -4,7 +4,8 @@ from __future__ import annotations
 
 import os
 
-os.environ.setdefault("OPENBLAS_CORETYPE", "SANDYBRIDGE")
+if os.name == "nt":
+    os.environ.setdefault("OPENBLAS_CORETYPE", "SANDYBRIDGE")
 
 import json
 import sqlite3

@@ -4,11 +4,14 @@ from __future__ import annotations
 
 import os
 
-os.environ.setdefault("OPENBLAS_CORETYPE", "SANDYBRIDGE")
+if os.name == "nt":
+    os.environ.setdefault("OPENBLAS_CORETYPE", "SANDYBRIDGE")
 
 import argparse
+import base64
 import csv
 import ctypes
+import hashlib
 import json
 import shutil
 import socket
@@ -402,11 +405,73 @@ def export_submission(
     return out_path
 
 
+def _has_real_git() -> bool:
+    """Return True only if inside a .git clone with a working git binary (no macOS CLT stub popup)."""
+    if not (ROOT_DIR / ".git").exists() or not shutil.which("git"):
+        return False
+    if sys.platform == "darwin":
+        return subprocess.run(["xcode-select", "-p"], capture_output=True).returncode == 0
+    return True
+
+
+def _submit_via_gh_api(sub_path: Path, safe_node: str, branch: str) -> None:
+    """Upload submission directly via GitHub REST API (works on tarball installs without git/Xcode CLT)."""
+    repo = "MrZaow/open-aging-dock"
+    auth = subprocess.run(["gh", "auth", "status"], capture_output=True, text=True)
+    if auth.returncode != 0:
+        print(f"[auto-submit] Saved locally in {sub_path.name} (run 'gh auth login' once to enable auto-PR)")
+        return
+
+    ref_check = subprocess.run(
+        ["gh", "api", f"repos/{repo}/git/ref/heads/{branch}", "--jq", ".object.sha"],
+        capture_output=True, text=True,
+    )
+    if ref_check.returncode != 0:
+        main_sha = subprocess.run(
+            ["gh", "api", f"repos/{repo}/git/ref/heads/main", "--jq", ".object.sha"],
+            capture_output=True, text=True, check=True,
+        ).stdout.strip()
+        subprocess.run(
+            ["gh", "api", "-X", "POST", f"repos/{repo}/git/refs", "-f", f"ref=refs/heads/{branch}", "-f", f"sha={main_sha}"],
+            capture_output=True, text=True, check=True,
+        )
+
+    rel_api_path = f"submissions/{sub_path.name}"
+    existing = subprocess.run(
+        ["gh", "api", f"repos/{repo}/contents/{rel_api_path}?ref={branch}", "--jq", ".sha"],
+        capture_output=True, text=True,
+    )
+    body: dict[str, str] = {
+        "message": f"Add verified 3D candidate {sub_path.stem} from {safe_node}",
+        "content": base64.b64encode(sub_path.read_bytes()).decode("ascii"),
+        "branch": branch,
+    }
+    if existing.returncode == 0 and existing.stdout.strip():
+        body["sha"] = existing.stdout.strip()
+
+    subprocess.run(
+        ["gh", "api", "-X", "PUT", f"repos/{repo}/contents/{rel_api_path}", "--input", "-"],
+        input=json.dumps(body), capture_output=True, text=True, check=True,
+    )
+    subprocess.run(
+        ["gh", "pr", "create", "-R", repo, "--fill", "--base", "main", "--head", branch],
+        capture_output=True, text=True,
+    )
+    print(f"[auto-submit] Uploaded {sub_path.name} via gh API on branch {branch}")
+
+
 def auto_submit_to_github(sub_path: Path, node_name: str) -> None:
-    """Commit and push verified candidate to a contributor branch + optional PR (non-fatal)."""
+    """Commit/upload verified candidate to a contributor branch + optional PR (non-fatal)."""
     safe_node = "".join(c if c.isalnum() or c in "-_" else "-" for c in node_name).strip("-") or "node"
     branch = f"node/{safe_node}"
     try:
+        if not _has_real_git():
+            if shutil.which("gh"):
+                _submit_via_gh_api(sub_path, safe_node, branch)
+            else:
+                print(f"[auto-submit] Saved locally in {sub_path.name} (no .git/gh configured)")
+            return
+
         cur = subprocess.run(
             ["git", "rev-parse", "--abbrev-ref", "HEAD"],
             cwd=ROOT_DIR, capture_output=True, text=True, check=True,
@@ -428,7 +493,7 @@ def auto_submit_to_github(sub_path: Path, node_name: str) -> None:
                 )
             print(f"[auto-submit] Pushed {sub_path.name} on branch {branch}")
     except Exception as exc:
-        print(f"[auto-submit] Non-fatal git push skipped ({exc})")
+        print(f"[auto-submit] Non-fatal submission skipped ({exc})")
 
 
 def main() -> None:
@@ -474,10 +539,17 @@ def main() -> None:
         raise RuntimeError("No benchmark-passed targets available.")
 
     shards = sorted(SHARDS_DIR.glob("shard_*.tsv"))
+    node_seed = int.from_bytes(hashlib.sha256(args.node_name.encode("utf-8")).digest()[:4], "little")
     if args.shards == "even":
         shards = [s for i, s in enumerate(shards) if i % 2 == 0]
     elif args.shards == "odd":
         shards = [s for i, s in enumerate(shards) if i % 2 == 1]
+    elif args.shards == "auto":
+        # Deterministically distribute N machines across non-approved shards first, then approved
+        approved = [s for s in shards if s.name == "shard_000_approved.tsv"]
+        others = [s for s in shards if s.name != "shard_000_approved.tsv"]
+        perm = np.random.default_rng(node_seed).permutation(len(others)) if others else []
+        shards = [others[int(i)] for i in perm] + approved
     elif args.shards != "all":
         wanted = {x.strip() for x in args.shards.split(",") if x.strip()}
         shards = [s for s in shards if s.name in wanted or s.stem in wanted]
@@ -489,7 +561,7 @@ def main() -> None:
     max_seconds = 60.0 if args.smoke_test else (args.max_minutes * 60.0 if args.max_minutes > 0 else float("inf"))
     batch_size = 10 if args.smoke_test else 50
     stage1_exh = 4
-    rng = np.random.default_rng(42)
+    rng = np.random.default_rng(node_seed if args.shards == "auto" else 42)
 
     print(
         f"[worker] Starting node={args.node_name} with {args.workers} workers | targets={target_ids} | "

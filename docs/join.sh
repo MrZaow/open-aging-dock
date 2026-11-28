@@ -2,11 +2,20 @@
 set -euo pipefail
 
 REPO_URL="https://github.com/MrZaow/open-aging-dock.git"
+TARBALL_URL="https://github.com/MrZaow/open-aging-dock/archive/refs/heads/main.tar.gz"
 DEFAULT_DIR="$HOME/open-aging-dock"
+
+has_real_git() {
+  if [ "$(uname -s)" = "Darwin" ]; then
+    xcode-select -p >/dev/null 2>&1 && command -v git >/dev/null 2>&1
+  else
+    command -v git >/dev/null 2>&1
+  fi
+}
 
 echo "=== OpenAgingDock — Rejoindre le calcul 3D distribué ==="
 
-# 1. Resolve or clone repository
+# 1. Resolve, clone, or download repository (no Xcode CLT required on macOS)
 if [ -f "src/worker_dock_24_7.py" ]; then
   cd "$(pwd)"
 elif [ -n "${BASH_SOURCE[0]:-}" ] && [ -f "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/src/worker_dock_24_7.py" ]; then
@@ -14,10 +23,16 @@ elif [ -n "${BASH_SOURCE[0]:-}" ] && [ -f "$(cd "$(dirname "${BASH_SOURCE[0]}")"
 elif [ -n "${BASH_SOURCE[0]:-}" ] && [ -f "$(cd "$(dirname "${BASH_SOURCE[0]}")/.." 2>/dev/null && pwd)/src/worker_dock_24_7.py" ]; then
   cd "$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 else
-  if [ -d "$DEFAULT_DIR/.git" ]; then
-    git -C "$DEFAULT_DIR" pull --ff-only || true
+  if has_real_git; then
+    if [ -d "$DEFAULT_DIR/.git" ]; then
+      git -C "$DEFAULT_DIR" pull --ff-only || true
+    else
+      git clone "$REPO_URL" "$DEFAULT_DIR"
+    fi
   else
-    git clone "$REPO_URL" "$DEFAULT_DIR"
+    echo "[0/4] Téléchargement sans Git/Xcode CLT via archive GitHub..."
+    mkdir -p "$DEFAULT_DIR"
+    curl -fsSL "$TARBALL_URL" | tar -xz --strip-components=1 -C "$DEFAULT_DIR"
   fi
   cd "$DEFAULT_DIR"
 fi
@@ -55,11 +70,11 @@ if [ ! -x "bin/vina" ]; then
   chmod +x bin/vina
 fi
 
-# 5. Launch 24/7 sharded worker with auto-submit
+# 5. Launch 24/7 sharded worker with auto-submit & multi-node auto-sharding
 NCPU="$(sysctl -n hw.ncpu 2>/dev/null || nproc 2>/dev/null || echo 4)"
 WORKERS=$(( NCPU > 3 ? NCPU - 2 : 2 ))
 NODE_NAME="${OAD_NODE:-$(hostname -s 2>/dev/null || hostname)}"
-SHARDS="${OAD_SHARDS:-odd}"
+SHARDS="${OAD_SHARDS:-auto}"
 
 echo "[4/4] Lancement du worker : node=$NODE_NAME | coeurs=$WORKERS | shards=$SHARDS | auto-submit=ON"
 if [ "$(uname -s)" = "Darwin" ]; then
