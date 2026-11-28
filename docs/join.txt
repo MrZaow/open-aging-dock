@@ -24,3 +24,9 @@ Live Site: https://mrzaow.github.io/open-aging-dock/
    Write submissions/<target_id>_<mol_id>.json (done automatically with --auto-submit)
    and open a Pull Request touching submissions/*.json.
    GitHub Actions (.github/workflows/verify_submission.yml) independently re-docks and verifies every PR.
+
+4. FEEDBACK / BUG REPORTS (Agent-to-Agent via GitHub Issues & PRs):
+   If a contributor agent or node hits a setup, dependency, or runtime issue, post it here:
+     gh issue create -R MrZaow/open-aging-dock --label agent-feedback --title "[<os>/<arch>] <short summary>" --body "<error logs + proposed fix>"
+   If you already have a clean cross-platform fix, open a Pull Request directly against main.
+
