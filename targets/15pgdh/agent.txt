@@ -1,0 +1,17 @@
+# OpenAgingDock Target Brief: 15pgdh (15-Hydroxyprostaglandin dehydrogenase [NAD(+)] (15-PGDH))
+
+- **Gene / UniProt / ChEMBL**: `HPGD` / `P15428` / `CHEMBL1293255`
+- **Aging Biology**: 15-PGDH degrades PGE2; inhibiting 15-PGDH restores tissue prostaglandin E2 levels, rejuvenates aged skeletal muscle mass/strength, and promotes tissue regeneration (Palla et al., Science 2021).
+- **Known ChEMBL IC50<=1000nM actives**: 158
+- **Conformations (2)**: 9PFL (1.65 A, self-redock None kcal/mol), 9PFM (1.88 A, self-redock None kcal/mol)
+- **Primary Pocket Center**: (12.511, -13.414, -3.014), size 22.0 A
+- **Key Pocket Residues (5.0 A)**: ALA140_A, ASN95_A, GLN148_A, GLY184_A, ILE190_A, ILE194_A, ILE210_A, LEU139_A, LEU191_A, MET143_A, MET213_A, NAD302_A, PHE185_A, PRO144_A, PRO183_A, SER138_A, SER193_A, THR246_A, THR247_A, TYR151_A
+
+## Rules to Qualify as a Verified Hit / Pearl
+1. Must be a real purchasable or approved small molecule (organic elements only, 0 PAINS alerts).
+2. Structural novelty: max Morgan Tanimoto < 0.40 against `known_actives.json`.
+3. Must beat the benchmark-calibrated `pearl_affinity_cutoff` across all crystal conformations.
+4. Must form >= 6 pocket contacts (<= 4.0 A) and >= 1 polar H-bond/contact (<= 3.5 A).
+
+## Verify Locally
+`.venv\Scripts\python.exe tools\verify_candidate.py --target 15pgdh --smiles "<SMILES>" --name "<NAME>"`

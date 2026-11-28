@@ -1,0 +1,607 @@
+"""Continuous 24/7 sharded 3D ensemble docking + active-learning worker."""
+
+from __future__ import annotations
+
+import os
+
+os.environ.setdefault("OPENBLAS_CORETYPE", "SANDYBRIDGE")
+
+import argparse
+import csv
+import ctypes
+import json
+import socket
+import sqlite3
+import sys
+import time
+from concurrent.futures import ProcessPoolExecutor, as_completed
+from datetime import datetime, timezone
+from pathlib import Path
+
+import numpy as np
+from rdkit import Chem, DataStructs
+from rdkit.Chem import rdFingerprintGenerator
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT_DIR / "src"))
+sys.path.insert(0, str(ROOT_DIR / "tools"))
+
+from dock_core import max_tanimoto_to_fps, prepare_ligand_pdbqt, resolve_vina_exe, run_vina_dock
+from verify_candidate import verify_candidate
+
+TARGETS_DIR = ROOT_DIR / "targets"
+SHARDS_DIR = ROOT_DIR / "data" / "shards"
+RESULTS_DIR = ROOT_DIR / "results"
+STATE_DIR = ROOT_DIR / "state"
+SUBMISSIONS_DIR = ROOT_DIR / "submissions"
+DOCS_POSES_DIR = ROOT_DIR / "docs" / "poses"
+VINA_EXE = resolve_vina_exe(ROOT_DIR)
+DB_PATH = RESULTS_DIR / "open_aging_dock.db"
+
+_AL_FP_GEN = rdFingerprintGenerator.GetMorganGenerator(radius=2, fpSize=512)
+_W_TARGET: dict = {}
+
+
+def set_low_priority() -> None:
+    """Set Windows process priority to BELOW_NORMAL so the PC remains responsive 24/7."""
+    if os.name == "nt":
+        BELOW_NORMAL_PRIORITY_CLASS = 0x00004000
+        handle = ctypes.windll.kernel32.GetCurrentProcess()
+        ctypes.windll.kernel32.SetPriorityClass(handle, BELOW_NORMAL_PRIORITY_CLASS)
+
+
+def init_dock_worker() -> None:
+    """Spawned worker initializer."""
+    set_low_priority()
+
+
+def smiles_to_fp512(smiles: str) -> np.ndarray | None:
+    """Convert SMILES to 512-bit float32 Morgan fingerprint for active learning."""
+    mol = Chem.MolFromSmiles(smiles)
+    if mol is None:
+        return None
+    arr = np.zeros(512, dtype=np.float32)
+    fp = _AL_FP_GEN.GetFingerprintAsNumPy(mol)
+    arr[:] = fp
+    return arr
+
+
+def dock_stage1_task(args: tuple) -> dict:
+    """Stage 1 task: novelty check + single-conformation fast Vina docking."""
+    mol_row, target_id, conf0, known_bitstrings, exhaustiveness = args
+    smiles = mol_row["smiles"]
+    mol = Chem.MolFromSmiles(smiles)
+    if mol is None:
+        return {"ok": False, "mol_row": mol_row, "error": "invalid_smiles"}
+
+    known_fps = [DataStructs.CreateFromBitString(bs) for bs in known_bitstrings]
+    max_tan = round(max_tanimoto_to_fps(mol, known_fps), 4)
+    if max_tan >= 0.40:
+        return {
+            "ok": True,
+            "mol_row": mol_row,
+            "max_tanimoto": max_tan,
+            "stage1_kcal": None,
+            "status": "SKIPPED_KNOWN_ANALOG",
+        }
+
+    pdbqt_str, err = prepare_ligand_pdbqt(mol, seed=42)
+    if not pdbqt_str:
+        return {"ok": False, "mol_row": mol_row, "max_tanimoto": max_tan, "error": err}
+
+    dk = run_vina_dock(
+        VINA_EXE,
+        ROOT_DIR / conf0["receptor_pdbqt"],
+        pdbqt_str,
+        conf0["box"],
+        exhaustiveness=exhaustiveness,
+        seed=42,
+        cpu=1,
+    )
+    if not dk["ok"]:
+        return {"ok": False, "mol_row": mol_row, "max_tanimoto": max_tan, "error": dk["error"]}
+
+    return {
+        "ok": True,
+        "mol_row": mol_row,
+        "max_tanimoto": max_tan,
+        "stage1_kcal": dk["affinity_kcal"],
+        "status": "STAGE1_DONE",
+    }
+
+
+def verify_stage2_task(args: tuple) -> dict:
+    """Stage 2 task: high-precision ensemble verification across all conformations."""
+    target_id, mol_row = args
+    pose_out = DOCS_POSES_DIR / f"{target_id}_{mol_row['mol_id']}.pdbqt"
+    res = verify_candidate(
+        target_id=target_id,
+        smiles=mol_row["smiles"],
+        name=mol_row["name"],
+        source_id=mol_row["mol_id"],
+        exhaustiveness=12,
+        save_pose=pose_out,
+        timeout_s=300,
+    )
+    return {"mol_row": mol_row, "verify": res}
+
+
+def init_db(conn: sqlite3.Connection) -> None:
+    """Initialize WAL SQLite database for crash-safe 24/7 docking."""
+    conn.execute("PRAGMA journal_mode=WAL;")
+    conn.execute("PRAGMA synchronous=NORMAL;")
+    conn.executescript("""
+        CREATE TABLE IF NOT EXISTS worker_state (
+            key TEXT PRIMARY KEY,
+            value TEXT NOT NULL,
+            updated_at TEXT NOT NULL
+        );
+
+        CREATE TABLE IF NOT EXISTS dock_results (
+            target_id TEXT NOT NULL,
+            mol_id TEXT NOT NULL,
+            name TEXT NOT NULL,
+            smiles TEXT NOT NULL,
+            source TEXT NOT NULL,
+            clinical_phase TEXT NOT NULL,
+            shard TEXT NOT NULL,
+            qed REAL NOT NULL,
+            mw REAL NOT NULL,
+            clogp REAL NOT NULL,
+            max_tanimoto REAL NOT NULL,
+            stage1_kcal REAL,
+            stage2_conf1_kcal REAL,
+            stage2_conf2_kcal REAL,
+            consensus_kcal REAL,
+            n_pocket_contacts INTEGER,
+            n_polar_contacts INTEGER,
+            contacted_residues TEXT,
+            status TEXT NOT NULL,
+            docked_at TEXT NOT NULL,
+            PRIMARY KEY (target_id, mol_id)
+        );
+
+        CREATE TABLE IF NOT EXISTS pearls (
+            pearl_id TEXT PRIMARY KEY,
+            target_id TEXT NOT NULL,
+            mol_id TEXT NOT NULL,
+            name TEXT NOT NULL,
+            smiles TEXT NOT NULL,
+            source TEXT NOT NULL,
+            clinical_phase TEXT NOT NULL,
+            consensus_kcal REAL NOT NULL,
+            conf1_kcal REAL NOT NULL,
+            conf2_kcal REAL,
+            max_tanimoto REAL NOT NULL,
+            qed REAL NOT NULL,
+            n_pocket_contacts INTEGER NOT NULL,
+            n_polar_contacts INTEGER NOT NULL,
+            contacted_residues TEXT NOT NULL,
+            pose_path TEXT NOT NULL,
+            audited INTEGER NOT NULL DEFAULT 0,
+            created_at TEXT NOT NULL
+        );
+
+        CREATE INDEX IF NOT EXISTS idx_dock_stage1 ON dock_results(target_id, stage1_kcal ASC);
+        CREATE INDEX IF NOT EXISTS idx_dock_cons ON dock_results(target_id, consensus_kcal ASC);
+        CREATE INDEX IF NOT EXISTS idx_pearls_cons ON pearls(target_id, consensus_kcal ASC);
+    """)
+    conn.commit()
+
+
+def load_shard(shard_path: Path) -> list[dict]:
+    """Read a molecule shard TSV."""
+    rows = []
+    with shard_path.open("r", encoding="utf-8", newline="") as fh:
+        for row in csv.DictReader(fh, delimiter="\t"):
+            rows.append({
+                "mol_id": row["mol_id"],
+                "name": row["name"],
+                "smiles": row["smiles"],
+                "source": row["source"],
+                "clinical_phase": row["clinical_phase"],
+                "moa": row.get("moa", ""),
+                "mw": float(row["mw"]),
+                "clogp": float(row["clogp"]),
+                "qed": float(row["qed"]),
+                "shard": shard_path.name,
+            })
+    return rows
+
+
+def select_active_learning_batch(
+    conn: sqlite3.Connection,
+    target_id: str,
+    undocked: list[dict],
+    batch_size: int,
+    rng: np.random.Generator,
+) -> list[dict]:
+    """Use fast pure-NumPy Ridge Regression on 512-bit Morgan FPs to prioritize hits."""
+    if len(undocked) <= batch_size:
+        return undocked
+
+    train_rows = conn.execute(
+        """SELECT smiles, stage1_kcal FROM dock_results
+           WHERE target_id=? AND stage1_kcal IS NOT NULL
+           ORDER BY docked_at DESC LIMIT 3000""",
+        (target_id,),
+    ).fetchall()
+
+    if len(train_rows) < 120:
+        idx = rng.choice(len(undocked), size=batch_size, replace=False)
+        return [undocked[int(i)] for i in idx]
+
+    x_list = []
+    y_list = []
+    for smi, kcal in train_rows:
+        fp = smiles_to_fp512(smi)
+        if fp is not None:
+            x_list.append(fp)
+            y_list.append(float(kcal))
+
+    if len(x_list) < 100:
+        idx = rng.choice(len(undocked), size=batch_size, replace=False)
+        return [undocked[int(i)] for i in idx]
+
+    X_tr = np.vstack(x_list)
+    y_tr = np.array(y_list, dtype=np.float32)
+    y_mean = float(y_tr.mean())
+    y_c = y_tr - y_mean
+
+    # Pure-NumPy Ridge regression (alpha = 25.0) -> immune to OpenMP deadlocks
+    reg = 25.0 * np.eye(512, dtype=np.float32)
+    w = np.linalg.solve(X_tr.T @ X_tr + reg, X_tr.T @ y_c)
+
+    # Predict on up to 2,500 random candidates from undocked pool (fast & bounded)
+    pool_size = min(len(undocked), 2500)
+    cand_idx = rng.choice(len(undocked), size=pool_size, replace=False)
+    cand_fps = []
+    cand_valid_pos = []
+    for pos in cand_idx:
+        fp = smiles_to_fp512(undocked[int(pos)]["smiles"])
+        if fp is not None:
+            cand_fps.append(fp)
+            cand_valid_pos.append(int(pos))
+
+    if not cand_fps:
+        idx = rng.choice(len(undocked), size=batch_size, replace=False)
+        return [undocked[int(i)] for i in idx]
+
+    X_cand = np.vstack(cand_fps)
+    preds = X_cand @ w + y_mean  # lower kcal/mol = stronger predicted binding
+
+    n_exploit = int(round(batch_size * 0.85))
+    n_explore = batch_size - n_exploit
+    best_local = np.argsort(preds)[:n_exploit]
+    chosen_pos = [cand_valid_pos[int(i)] for i in best_local]
+    chosen_set = set(chosen_pos)
+
+    remaining_pos = [p for p in cand_valid_pos if p not in chosen_set]
+    if remaining_pos and n_explore > 0:
+        exp_pick = rng.choice(remaining_pos, size=min(n_explore, len(remaining_pos)), replace=False)
+        chosen_pos.extend(int(x) for x in exp_pick)
+
+    return [undocked[p] for p in chosen_pos]
+
+
+def export_daily_pearl_brief(conn: sqlite3.Connection) -> Path:
+    """Export compact (<6 KB) brief of newly found pearls / top hits for the 3:00 AM AI audit."""
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    pearls = conn.execute(
+        """SELECT pearl_id, target_id, mol_id, name, smiles, source, clinical_phase,
+                  consensus_kcal, conf1_kcal, conf2_kcal, max_tanimoto, qed,
+                  n_pocket_contacts, n_polar_contacts, contacted_residues
+           FROM pearls
+           WHERE audited = 0
+           ORDER BY consensus_kcal ASC
+           LIMIT 5"""
+    ).fetchall()
+
+    # Fallback: include top un-audited Stage-2 strong hits if fewer than 3 pearls exist yet
+    strong_hits = []
+    if len(pearls) < 3:
+        strong_hits = conn.execute(
+            """SELECT target_id, mol_id, name, smiles, source, clinical_phase,
+                      consensus_kcal, stage2_conf1_kcal, stage2_conf2_kcal,
+                      max_tanimoto, qed, n_pocket_contacts, n_polar_contacts, contacted_residues
+               FROM dock_results
+               WHERE status IN ('PASS_PEARL', 'PASS_STRONG_HIT')
+               ORDER BY consensus_kcal ASC
+               LIMIT 5"""
+        ).fetchall()
+
+    counts = conn.execute(
+        "SELECT target_id, COUNT(*), MIN(stage1_kcal) FROM dock_results GROUP BY target_id"
+    ).fetchall()
+    brief = {
+        "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+        "progress_by_target": {
+            r[0]: {"docked": int(r[1]), "best_stage1_kcal": r[2]} for r in counts
+        },
+        "unaudited_pearls": [
+            {
+                "pearl_id": r[0],
+                "target_id": r[1],
+                "mol_id": r[2],
+                "name": r[3],
+                "smiles": r[4],
+                "source": r[5],
+                "clinical_phase": r[6],
+                "consensus_kcal": r[7],
+                "conf1_kcal": r[8],
+                "conf2_kcal": r[9],
+                "max_tanimoto": r[10],
+                "qed": r[11],
+                "n_pocket_contacts": r[12],
+                "n_polar_contacts": r[13],
+                "contacted_residues": r[14],
+            }
+            for r in pearls
+        ],
+        "top_strong_hits": [
+            {
+                "target_id": r[0],
+                "mol_id": r[1],
+                "name": r[2],
+                "smiles": r[3],
+                "source": r[4],
+                "clinical_phase": r[5],
+                "consensus_kcal": r[6],
+                "conf1_kcal": r[7],
+                "conf2_kcal": r[8],
+                "max_tanimoto": r[9],
+                "qed": r[10],
+                "n_pocket_contacts": r[11],
+                "n_polar_contacts": r[12],
+                "contacted_residues": r[13],
+            }
+            for r in strong_hits
+        ],
+    }
+    brief_path = RESULTS_DIR / "daily_pearl_brief.json"
+    brief_path.write_text(json.dumps(brief, indent=2), encoding="utf-8")
+    return brief_path
+
+
+def export_submission(
+    target_id: str,
+    mol_row: dict,
+    vr: dict,
+    pose_path: Path,
+    node_name: str,
+) -> Path:
+    """Write a portable JSON submission for multi-machine GitHub PR verification."""
+    SUBMISSIONS_DIR.mkdir(parents=True, exist_ok=True)
+    sub_id = f"{target_id}_{mol_row['mol_id']}"
+    confs_out = vr.get("conformations", [])
+    payload = {
+        "submission_id": sub_id,
+        "target_id": target_id,
+        "mol_id": mol_row["mol_id"],
+        "name": mol_row["name"],
+        "smiles": mol_row["smiles"],
+        "source": mol_row["source"],
+        "clinical_phase": mol_row["clinical_phase"],
+        "node_name": node_name,
+        "verdict": vr["verdict"],
+        "consensus_kcal": vr.get("consensus_kcal"),
+        "conf1_kcal": confs_out[0]["affinity_kcal"] if len(confs_out) >= 1 else None,
+        "conf2_kcal": confs_out[1]["affinity_kcal"] if len(confs_out) >= 2 else None,
+        "max_tanimoto": vr.get("max_tanimoto"),
+        "qed": mol_row["qed"],
+        "n_pocket_contacts": vr.get("min_pocket_contacts"),
+        "n_polar_contacts": vr.get("min_polar_contacts"),
+        "contacted_residues": ", ".join((vr.get("best_pose_contacts") or {}).get("contacted_residues", [])[:10]),
+        "pose_pdbqt": pose_path.read_text(encoding="utf-8", errors="replace") if pose_path.exists() else "",
+        "created_at_utc": datetime.now(timezone.utc).isoformat(),
+    }
+    out_path = SUBMISSIONS_DIR / f"{sub_id}.json"
+    out_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    return out_path
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="OpenAgingDock 24/7 sharded 3D docking worker.")
+    parser.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 4) - 2))
+    parser.add_argument("--low-priority", action="store_true", default=True)
+    parser.add_argument("--targets", default="all", help="Comma-separated target IDs or 'all'")
+    parser.add_argument("--shards", default="all", help="'all', 'even', 'odd', or comma-separated shard names/stems")
+    parser.add_argument("--node-name", default=socket.gethostname(), help="Machine identifier for submissions")
+    parser.add_argument("--smoke-test", action="store_true", help="Fast bounded verification run.")
+    parser.add_argument("--max-minutes", type=float, default=0.0)
+    args = parser.parse_args()
+
+    if args.low_priority:
+        set_low_priority()
+
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    STATE_DIR.mkdir(parents=True, exist_ok=True)
+    DOCS_POSES_DIR.mkdir(parents=True, exist_ok=True)
+
+    conn = sqlite3.connect(DB_PATH)
+    init_db(conn)
+
+    # Load benchmark-validated targets
+    targets_meta: dict[str, dict] = {}
+    known_bitstrings_by_target: dict[str, list[str]] = {}
+    for t_dir in sorted(TARGETS_DIR.iterdir()):
+        t_json = t_dir / "target.json"
+        if not t_json.exists():
+            continue
+        meta = json.loads(t_json.read_text(encoding="utf-8"))
+        if args.targets != "all" and meta["target_id"] not in args.targets.split(","):
+            continue
+        if not meta.get("benchmark_passed", False):
+            print(f"[skip] Target {meta['target_id']} has not passed blind benchmark.")
+            continue
+        targets_meta[meta["target_id"]] = meta
+        actives = json.loads((t_dir / "known_actives.json").read_text(encoding="utf-8"))
+        known_bitstrings_by_target[meta["target_id"]] = [a["fp_bitstring"] for a in actives if a.get("fp_bitstring")]
+
+    if not targets_meta:
+        raise RuntimeError("No benchmark-passed targets available.")
+
+    shards = sorted(SHARDS_DIR.glob("shard_*.tsv"))
+    if args.shards == "even":
+        shards = [s for i, s in enumerate(shards) if i % 2 == 0]
+    elif args.shards == "odd":
+        shards = [s for i, s in enumerate(shards) if i % 2 == 1]
+    elif args.shards != "all":
+        wanted = {x.strip() for x in args.shards.split(",") if x.strip()}
+        shards = [s for s in shards if s.name in wanted or s.stem in wanted]
+    if not shards:
+        raise RuntimeError(f"No molecule shards matched --shards={args.shards!r} in data/shards/.")
+
+    target_ids = sorted(targets_meta.keys())
+    t0 = time.time()
+    max_seconds = 60.0 if args.smoke_test else (args.max_minutes * 60.0 if args.max_minutes > 0 else float("inf"))
+    batch_size = 10 if args.smoke_test else 50
+    stage1_exh = 4
+    rng = np.random.default_rng(42)
+
+    print(
+        f"[worker] Starting node={args.node_name} with {args.workers} workers | targets={target_ids} | "
+        f"shards={len(shards)} ({args.shards}) | smoke_test={args.smoke_test}"
+    )
+
+    from build_site import build_site
+
+    with ProcessPoolExecutor(max_workers=args.workers, initializer=init_dock_worker) as executor:
+        shard_cursor = {tid: 0 for tid in target_ids}
+        while time.time() - t0 < max_seconds:
+            progressed_any = False
+            for tid in target_ids:
+                if time.time() - t0 >= max_seconds:
+                    break
+                meta = targets_meta[tid]
+                conf0 = meta["conformations"][0]
+                cutoff = float(meta["pearl_affinity_cutoff"])
+                stage1_thresh = cutoff + 0.6
+
+                # Find first shard with undocked molecules for `tid`
+                undocked: list[dict] = []
+                cur_shard_name = ""
+                while shard_cursor[tid] < len(shards):
+                    sp = shards[shard_cursor[tid]]
+                    rows = load_shard(sp)
+                    done_ids = {
+                        r[0]
+                        for r in conn.execute(
+                            "SELECT mol_id FROM dock_results WHERE target_id=? AND shard=?",
+                            (tid, sp.name),
+                        ).fetchall()
+                    }
+                    undocked = [r for r in rows if r["mol_id"] not in done_ids]
+                    if undocked:
+                        cur_shard_name = sp.name
+                        break
+                    shard_cursor[tid] += 1
+
+                if not undocked:
+                    continue
+
+                progressed_any = True
+                batch = select_active_learning_batch(conn, tid, undocked, batch_size, rng)
+                tasks = [(m, tid, conf0, known_bitstrings_by_target[tid], stage1_exh) for m in batch]
+
+                stage2_queue: list[dict] = []
+                now_iso = datetime.now(timezone.utc).isoformat()
+                for fut in as_completed([executor.submit(dock_stage1_task, t) for t in tasks]):
+                    res = fut.result()
+                    m = res["mol_row"]
+                    if not res["ok"]:
+                        conn.execute(
+                            """INSERT OR REPLACE INTO dock_results(
+                                target_id, mol_id, name, smiles, source, clinical_phase, shard,
+                                qed, mw, clogp, max_tanimoto, status, docked_at
+                            ) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                            (
+                                tid, m["mol_id"], m["name"], m["smiles"], m["source"], m["clinical_phase"],
+                                cur_shard_name, m["qed"], m["mw"], m["clogp"],
+                                res.get("max_tanimoto", 0.0), f"ERR:{str(res.get('error',''))[:60]}", now_iso,
+                            ),
+                        )
+                        continue
+
+                    s1_kcal = res["stage1_kcal"]
+                    conn.execute(
+                        """INSERT OR REPLACE INTO dock_results(
+                            target_id, mol_id, name, smiles, source, clinical_phase, shard,
+                            qed, mw, clogp, max_tanimoto, stage1_kcal, status, docked_at
+                        ) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                        (
+                            tid, m["mol_id"], m["name"], m["smiles"], m["source"], m["clinical_phase"],
+                            cur_shard_name, m["qed"], m["mw"], m["clogp"],
+                            res["max_tanimoto"], s1_kcal, res["status"], now_iso,
+                        ),
+                    )
+                    if s1_kcal is not None and s1_kcal <= stage1_thresh and res["max_tanimoto"] < 0.40:
+                        stage2_queue.append(m)
+
+                conn.commit()
+                n_s2 = 0
+                n_pearls = 0
+                if stage2_queue:
+                    s2_futs = [executor.submit(verify_stage2_task, (tid, m)) for m in stage2_queue]
+                    for fut in as_completed(s2_futs):
+                        s2 = fut.result()
+                        m = s2["mol_row"]
+                        vr = s2["verify"]
+                        n_s2 += 1
+                        confs_out = vr.get("conformations", [])
+                        c1 = confs_out[0]["affinity_kcal"] if len(confs_out) >= 1 else None
+                        c2 = confs_out[1]["affinity_kcal"] if len(confs_out) >= 2 else None
+                        cons = vr.get("consensus_kcal")
+                        n_pc = vr.get("min_pocket_contacts")
+                        n_pol = vr.get("min_polar_contacts")
+                        res_str = ", ".join((vr.get("best_pose_contacts") or {}).get("contacted_residues", [])[:10])
+                        conn.execute(
+                            """UPDATE dock_results
+                               SET stage2_conf1_kcal=?, stage2_conf2_kcal=?, consensus_kcal=?,
+                                   n_pocket_contacts=?, n_polar_contacts=?, contacted_residues=?,
+                                   status=?
+                               WHERE target_id=? AND mol_id=?""",
+                            (c1, c2, cons, n_pc, n_pol, res_str, vr["verdict"], tid, m["mol_id"]),
+                        )
+
+                        if vr["verdict"] == "PASS_PEARL":
+                            pearl_id = f"{tid}_{m['mol_id']}"
+                            pose_rel = f"poses/{pearl_id}.pdbqt"
+                            conn.execute(
+                                """INSERT OR IGNORE INTO pearls(
+                                    pearl_id, target_id, mol_id, name, smiles, source, clinical_phase,
+                                    consensus_kcal, conf1_kcal, conf2_kcal, max_tanimoto, qed,
+                                    n_pocket_contacts, n_polar_contacts, contacted_residues, pose_path, created_at
+                                ) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                                (
+                                    pearl_id, tid, m["mol_id"], m["name"], m["smiles"], m["source"],
+                                    m["clinical_phase"], cons, c1, c2, vr["max_tanimoto"], m["qed"],
+                                    n_pc, n_pol, res_str, pose_rel, datetime.now(timezone.utc).isoformat(),
+                                ),
+                            )
+                            export_submission(tid, m, vr, ROOT_DIR / "docs" / pose_rel, args.node_name)
+                            n_pearls += 1
+
+                    conn.commit()
+
+                tot_tid = conn.execute(
+                    "SELECT COUNT(*), MIN(stage1_kcal) FROM dock_results WHERE target_id=?", (tid,)
+                ).fetchone()
+                print(
+                    f"[{tid} | {cur_shard_name}] +{len(batch)} docked (total={tot_tid[0]:,}, "
+                    f"best={tot_tid[1]}) | stage2={n_s2} | new_pearls={n_pearls} | elapsed={time.time()-t0:.1f}s"
+                )
+
+                export_daily_pearl_brief(conn)
+                build_site(conn)
+
+            if not progressed_any or args.smoke_test:
+                break
+
+    export_daily_pearl_brief(conn)
+    build_site(conn)
+    print(f"[done] Checkpoint + 3D site updated in {time.time() - t0:.1f}s")
+
+
+if __name__ == "__main__":
+    main()

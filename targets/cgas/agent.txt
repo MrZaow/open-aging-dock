@@ -1,0 +1,17 @@
+# OpenAgingDock Target Brief: cgas (Cyclic GMP-AMP synthase (cGAS))
+
+- **Gene / UniProt / ChEMBL**: `CGAS` / `Q8N884` / `CHEMBL4105728`
+- **Aging Biology**: cGAS senses cytosolic chromatin fragments in senescent cells and drives SASP/inflammaging via cGAS-STING signaling; selective catalytic inhibition suppresses chronic neuroinflammation and age-related functional decline (Gulen et al., Nature 2023).
+- **Known ChEMBL IC50<=1000nM actives**: 122
+- **Conformations (2)**: 9ELX (1.53 A, self-redock None kcal/mol), 9MDC (1.25 A, self-redock None kcal/mol)
+- **Primary Pocket Center**: (-21.099, 15.596, -10.863), size 22.0 A
+- **Key Pocket Residues (5.0 A)**: ALA307_A, ANP901_A, ARG302_A, ARG376_A, ASP227_A, ASP319_A, GLU225_A, GLY304_A, LEU377_A, LYS362_A, MN904_A, MN905_A, PRO306_A, SER305_A, SER378_A, SER380_A, THR321_A, VAL360_A
+
+## Rules to Qualify as a Verified Hit / Pearl
+1. Must be a real purchasable or approved small molecule (organic elements only, 0 PAINS alerts).
+2. Structural novelty: max Morgan Tanimoto < 0.40 against `known_actives.json`.
+3. Must beat the benchmark-calibrated `pearl_affinity_cutoff` across all crystal conformations.
+4. Must form >= 6 pocket contacts (<= 4.0 A) and >= 1 polar H-bond/contact (<= 3.5 A).
+
+## Verify Locally
+`.venv\Scripts\python.exe tools\verify_candidate.py --target cgas --smiles "<SMILES>" --name "<NAME>"`

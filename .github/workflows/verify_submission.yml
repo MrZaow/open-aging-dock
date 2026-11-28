@@ -1,0 +1,42 @@
+name: Verify 3D Docking Submissions
+
+on:
+  pull_request:
+    paths:
+      - "submissions/*.json"
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install uv and Python 3.12 environment
+        run: |
+          curl -LsSf https://astral.sh/uv/install.sh | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          uv venv --python 3.12 .venv
+          uv pip install --python .venv/bin/python rdkit meeko gemmi numpy scipy requests
+
+      - name: Download AutoDock Vina 1.2.7 (Linux x86_64)
+        run: |
+          mkdir -p bin
+          curl -L -o bin/vina https://github.com/ccsb-scripps/AutoDock-Vina/releases/download/v1.2.7/vina_1.2.7_linux_x86_64
+          chmod +x bin/vina
+          ./bin/vina --version
+
+      - name: Re-verify submitted 3D candidates independently
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            FILES=$(git diff --name-only --diff-filter=AM origin/${{ github.base_ref }}...HEAD -- 'submissions/*.json')
+            if [ -z "$FILES" ]; then
+              echo "No submission JSON files modified."
+              exit 0
+            fi
+            .venv/bin/python tools/verify_submissions.py $FILES
+          else
+            .venv/bin/python tools/verify_submissions.py
+          fi

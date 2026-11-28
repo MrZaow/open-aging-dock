@@ -1,0 +1,90 @@
+{
+  "target_id": "cd38",
+  "name": "ADP-ribosyl cyclase/cyclic ADP-ribose hydrolase 1 (CD38)",
+  "gene": "CD38",
+  "uniprot": "P28907",
+  "chembl_target_id": "CHEMBL4660",
+  "aging_rationale": "CD38 is the main NAD+-consuming ectoenzyme whose expression rises sharply in aged tissues, driving systemic NAD+ decline; inhibiting CD38 restores NAD+ levels and metabolic healthspan (Camacho-Pereira et al., Cell Metabolism 2016).",
+  "n_known_actives": 80,
+  "conformations": [
+    {
+      "pdb_id": "6VUA",
+      "resolution": 1.5,
+      "ligand_resname": "ROJ",
+      "native_smiles": "",
+      "chain": "A",
+      "kept_cofactors": [],
+      "receptor_pdb": "targets/cd38/6VUA_receptor.pdb",
+      "receptor_pdbqt": "targets/cd38/6VUA_receptor.pdbqt",
+      "box": {
+        "center_x": -7.714,
+        "center_y": -22.029,
+        "center_z": 7.576,
+        "size_x": 22.0,
+        "size_y": 22.0,
+        "size_z": 22.0
+      },
+      "pocket_residues": [
+        "ALA154_A",
+        "ARG127_A",
+        "ASP155_A",
+        "ASP156_A",
+        "GLU146_A",
+        "GLU226_A",
+        "GLY223_A",
+        "LEU145_A",
+        "LEU157_A",
+        "LYS129_A",
+        "PHE222_A",
+        "SER126_A",
+        "SER186_A",
+        "SER193_A",
+        "SER220_A",
+        "THR221_A",
+        "TRP125_A",
+        "TRP189_A",
+        "VAL185_A"
+      ],
+      "self_redock_kcal": null
+    },
+    {
+      "pdb_id": "3ROK",
+      "resolution": 1.65,
+      "ligand_resname": "27C",
+      "native_smiles": "",
+      "chain": "A",
+      "kept_cofactors": [],
+      "receptor_pdb": "targets/cd38/3ROK_receptor.pdb",
+      "receptor_pdbqt": "targets/cd38/3ROK_receptor.pdbqt",
+      "box": {
+        "center_x": -6.067,
+        "center_y": 9.845,
+        "center_z": 54.86,
+        "size_x": 22.0,
+        "size_y": 22.0,
+        "size_z": 22.0
+      },
+      "pocket_residues": [
+        "ARG127_A",
+        "ASP219_A",
+        "GLU146_A",
+        "GLU226_A",
+        "GLY223_A",
+        "LEU123_A",
+        "LEU124_A",
+        "LEU145_A",
+        "PHE222_A",
+        "SER126_A",
+        "SER193_A",
+        "SER220_A",
+        "THR221_A",
+        "TRP125_A"
+      ],
+      "self_redock_kcal": null
+    }
+  ],
+  "benchmark_passed": false,
+  "pearl_affinity_cutoff": -9.45,
+  "auroc": 0.5857,
+  "ef10": 2.15
+}

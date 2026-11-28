@@ -1,0 +1,99 @@
+{
+  "target_id": "cgas",
+  "name": "Cyclic GMP-AMP synthase (cGAS)",
+  "gene": "CGAS",
+  "uniprot": "Q8N884",
+  "chembl_target_id": "CHEMBL4105728",
+  "aging_rationale": "cGAS senses cytosolic chromatin fragments in senescent cells and drives SASP/inflammaging via cGAS-STING signaling; selective catalytic inhibition suppresses chronic neuroinflammation and age-related functional decline (Gulen et al., Nature 2023).",
+  "n_known_actives": 122,
+  "conformations": [
+    {
+      "pdb_id": "9ELX",
+      "resolution": 1.53,
+      "ligand_resname": "A1BJH",
+      "native_smiles": "",
+      "chain": "A",
+      "kept_cofactors": [
+        "ANP901_A",
+        "MN904_A",
+        "MN905_A"
+      ],
+      "receptor_pdb": "targets/cgas/9ELX_receptor.pdb",
+      "receptor_pdbqt": "targets/cgas/9ELX_receptor.pdbqt",
+      "box": {
+        "center_x": -21.099,
+        "center_y": 15.596,
+        "center_z": -10.863,
+        "size_x": 22.0,
+        "size_y": 22.0,
+        "size_z": 22.0
+      },
+      "pocket_residues": [
+        "ALA307_A",
+        "ANP901_A",
+        "ARG302_A",
+        "ARG376_A",
+        "ASP227_A",
+        "ASP319_A",
+        "GLU225_A",
+        "GLY304_A",
+        "LEU377_A",
+        "LYS362_A",
+        "MN904_A",
+        "MN905_A",
+        "PRO306_A",
+        "SER305_A",
+        "SER378_A",
+        "SER380_A",
+        "THR321_A",
+        "VAL360_A"
+      ],
+      "self_redock_kcal": null
+    },
+    {
+      "pdb_id": "9MDC",
+      "resolution": 1.25,
+      "ligand_resname": "A1BJA",
+      "native_smiles": "",
+      "chain": "A",
+      "kept_cofactors": [
+        "ANP603_A",
+        "MN604_A",
+        "MN605_A"
+      ],
+      "receptor_pdb": "targets/cgas/9MDC_receptor.pdb",
+      "receptor_pdbqt": "targets/cgas/9MDC_receptor.pdbqt",
+      "box": {
+        "center_x": -21.095,
+        "center_y": 9.276,
+        "center_z": -18.301,
+        "size_x": 22.0,
+        "size_y": 22.0,
+        "size_z": 22.0
+      },
+      "pocket_residues": [
+        "ALA307_A",
+        "ANP603_A",
+        "ARG376_A",
+        "ASP227_A",
+        "ASP319_A",
+        "GLU225_A",
+        "GLY304_A",
+        "LEU377_A",
+        "LYS362_A",
+        "MN604_A",
+        "MN605_A",
+        "PRO306_A",
+        "SER305_A",
+        "SER378_A",
+        "THR321_A",
+        "VAL360_A"
+      ],
+      "self_redock_kcal": null
+    }
+  ],
+  "benchmark_passed": false,
+  "pearl_affinity_cutoff": -8.62,
+  "auroc": 0.6437,
+  "ef10": 0.0
+}

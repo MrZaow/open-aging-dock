@@ -1,0 +1,17 @@
+# OpenAgingDock Target Brief: cd38 (ADP-ribosyl cyclase/cyclic ADP-ribose hydrolase 1 (CD38))
+
+- **Gene / UniProt / ChEMBL**: `CD38` / `P28907` / `CHEMBL4660`
+- **Aging Biology**: CD38 is the main NAD+-consuming ectoenzyme whose expression rises sharply in aged tissues, driving systemic NAD+ decline; inhibiting CD38 restores NAD+ levels and metabolic healthspan (Camacho-Pereira et al., Cell Metabolism 2016).
+- **Known ChEMBL IC50<=1000nM actives**: 80
+- **Conformations (2)**: 6VUA (1.5 A, self-redock None kcal/mol), 3ROK (1.65 A, self-redock None kcal/mol)
+- **Primary Pocket Center**: (-7.714, -22.029, 7.576), size 22.0 A
+- **Key Pocket Residues (5.0 A)**: ALA154_A, ARG127_A, ASP155_A, ASP156_A, GLU146_A, GLU226_A, GLY223_A, LEU145_A, LEU157_A, LYS129_A, PHE222_A, SER126_A, SER186_A, SER193_A, SER220_A, THR221_A, TRP125_A, TRP189_A, VAL185_A
+
+## Rules to Qualify as a Verified Hit / Pearl
+1. Must be a real purchasable or approved small molecule (organic elements only, 0 PAINS alerts).
+2. Structural novelty: max Morgan Tanimoto < 0.40 against `known_actives.json`.
+3. Must beat the benchmark-calibrated `pearl_affinity_cutoff` across all crystal conformations.
+4. Must form >= 6 pocket contacts (<= 4.0 A) and >= 1 polar H-bond/contact (<= 3.5 A).
+
+## Verify Locally
+`.venv\Scripts\python.exe tools\verify_candidate.py --target cd38 --smiles "<SMILES>" --name "<NAME>"`

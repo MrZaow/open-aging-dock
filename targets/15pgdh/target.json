@@ -1,0 +1,107 @@
+{
+  "target_id": "15pgdh",
+  "name": "15-Hydroxyprostaglandin dehydrogenase [NAD(+)] (15-PGDH)",
+  "gene": "HPGD",
+  "uniprot": "P15428",
+  "chembl_target_id": "CHEMBL1293255",
+  "aging_rationale": "15-PGDH degrades PGE2; inhibiting 15-PGDH restores tissue prostaglandin E2 levels, rejuvenates aged skeletal muscle mass/strength, and promotes tissue regeneration (Palla et al., Science 2021).",
+  "n_known_actives": 158,
+  "conformations": [
+    {
+      "pdb_id": "9PFL",
+      "resolution": 1.65,
+      "ligand_resname": "A1CH2",
+      "native_smiles": "",
+      "chain": "A",
+      "kept_cofactors": [
+        "NAD302_A"
+      ],
+      "receptor_pdb": "targets/15pgdh/9PFL_receptor.pdb",
+      "receptor_pdbqt": "targets/15pgdh/9PFL_receptor.pdbqt",
+      "box": {
+        "center_x": 12.511,
+        "center_y": -13.414,
+        "center_z": -3.014,
+        "size_x": 22.0,
+        "size_y": 22.0,
+        "size_z": 22.0
+      },
+      "pocket_residues": [
+        "ALA140_A",
+        "ASN95_A",
+        "GLN148_A",
+        "GLY184_A",
+        "ILE190_A",
+        "ILE194_A",
+        "ILE210_A",
+        "LEU139_A",
+        "LEU191_A",
+        "MET143_A",
+        "MET213_A",
+        "NAD302_A",
+        "PHE185_A",
+        "PRO144_A",
+        "PRO183_A",
+        "SER138_A",
+        "SER193_A",
+        "THR246_A",
+        "THR247_A",
+        "TYR151_A",
+        "TYR217_A",
+        "VAL145_A"
+      ],
+      "self_redock_kcal": null
+    },
+    {
+      "pdb_id": "9PFM",
+      "resolution": 1.88,
+      "ligand_resname": "SWL",
+      "native_smiles": "",
+      "chain": "A",
+      "kept_cofactors": [
+        "NAD301_A"
+      ],
+      "receptor_pdb": "targets/15pgdh/9PFM_receptor.pdb",
+      "receptor_pdbqt": "targets/15pgdh/9PFM_receptor.pdbqt",
+      "box": {
+        "center_x": 28.844,
+        "center_y": -15.588,
+        "center_z": 7.224,
+        "size_x": 22.0,
+        "size_y": 22.0,
+        "size_z": 22.0
+      },
+      "pocket_residues": [
+        "ALA140_A",
+        "ALA146_A",
+        "ASN95_A",
+        "GLN147_A",
+        "GLN148_A",
+        "GLY184_A",
+        "ILE190_A",
+        "ILE194_A",
+        "ILE210_A",
+        "LEU139_A",
+        "LEU191_A",
+        "MET143_A",
+        "MET213_A",
+        "NAD301_A",
+        "PHE185_A",
+        "PRO144_A",
+        "PRO183_A",
+        "SER138_A",
+        "SER193_A",
+        "SER248_A",
+        "THR246_A",
+        "TYR151_A",
+        "TYR217_A",
+        "VAL145_A"
+      ],
+      "self_redock_kcal": null
+    }
+  ],
+  "benchmark_passed": true,
+  "pearl_affinity_cutoff": -9.74,
+  "auroc": 0.7679,
+  "ef10": 1.97
+}
