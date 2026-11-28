@@ -1106,9 +1106,27 @@ function selectTarget(idx, requestedMol = "") {
   }
 }
 
-function renderReceptorOnly(t) {
+function ensureViewer() {
   const el = document.getElementById("viewer3d");
-  if (!viewer) viewer = $3Dmol.createViewer(el, { backgroundColor: "#060913" });
+  if (!viewer) {
+    viewer = $3Dmol.createViewer(el, { backgroundColor: "#060913" });
+    el.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (!viewer) return;
+      const dy = e.deltaY !== 0 ? e.deltaY : -(e.wheelDelta || 0);
+      if (!dy) return;
+      const step = Math.min(2.5, Math.max(0.35, Math.abs(dy) / 100));
+      const factor = dy < 0 ? Math.pow(1.12, step) : Math.pow(1 / 1.12, step);
+      viewer.zoom(factor);
+      viewer.render();
+    }, { passive: false, capture: true });
+  }
+  return viewer;
+}
+
+function renderReceptorOnly(t) {
+  ensureViewer();
   viewer.clear();
   const rec = DATA.receptors[t.target_id];
   if (rec) {
@@ -1200,8 +1218,7 @@ function showPose(tid, poseId) {
     tr.classList.toggle("selected", tr.getAttribute("data-row-id") === poseId);
   });
 
-  const el = document.getElementById("viewer3d");
-  if (!viewer) viewer = $3Dmol.createViewer(el, { backgroundColor: "#060913" });
+  ensureViewer();
   viewer.clear();
   const mRec = viewer.addModel(rec, "pdb");
   viewer.setStyle({ model: mRec }, { cartoon: { color: "#475569", opacity: 0.72 } });
