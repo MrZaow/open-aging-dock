@@ -7,12 +7,18 @@ import os
 if os.name == "nt":
     os.environ.setdefault("OPENBLAS_CORETYPE", "SANDYBRIDGE")
 
+import argparse
 import json
 import sqlite3
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
+if str(ROOT_DIR / "src") not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR / "src"))
+
+from desk_client import get_desk_config
 
 TARGETS_DIR = ROOT_DIR / "targets"
 RESULTS_DIR = ROOT_DIR / "results"
@@ -227,7 +233,19 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
 
     (DOCS_DIR / "data.json").write_text(json.dumps(payload), encoding="utf-8")
     (DOCS_DIR / "site_data.js").write_text("window.OAD_DATA = " + json.dumps(payload) + ";\n", encoding="utf-8")
-    (DOCS_DIR / "index.html").write_text(_INDEX_HTML, encoding="utf-8")
+    write_index_html()
+
+
+def write_index_html() -> None:
+    """Render docs/index.html with embedded Supabase Desk configuration."""
+    DOCS_DIR.mkdir(parents=True, exist_ok=True)
+    desk_url, desk_key = get_desk_config()
+    html = (
+        _INDEX_HTML
+        .replace("__OAD_DESK_URL__", json.dumps(desk_url))
+        .replace("__OAD_DESK_KEY__", json.dumps(desk_key))
+    )
+    (DOCS_DIR / "index.html").write_text(html, encoding="utf-8")
 
 
 _INDEX_HTML = """<!DOCTYPE html>
@@ -247,11 +265,31 @@ _INDEX_HTML = """<!DOCTYPE html>
     .sub { color:var(--muted); font-size:13px; margin-top:4px; }
     .wrap { max-width:1380px; margin:0 auto; padding:20px 24px; }
     .disclaimer { background:#182038; border:1px solid #854d0e; border-left:4px solid #f59e0b; border-radius:10px; padding:12px 16px; margin-bottom:16px; font-size:12.5px; line-height:1.5; color:#e2e8f0; display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
-    .join-box { background:#10182e; border:1px solid #2b3d6b; border-radius:10px; padding:12px 16px; margin-bottom:16px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; }
-    .join-cmd { background:#060913; border:1px solid var(--border); border-radius:8px; padding:8px 12px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; color:#7dd3fc; flex:1; min-width:260px; overflow-x:auto; white-space:nowrap; }
-    .btn-copy { background:#1e3a5f; border:1px solid var(--accent); color:#e0f2fe; border-radius:8px; padding:7px 12px; font-size:12px; font-weight:600; cursor:pointer; }
+    .header-right { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+    .live-pill { display:inline-flex; align-items:center; gap:8px; background:#0f1d32; border:1px solid #1e4d3b; color:#d1fae5; border-radius:999px; padding:6px 13px; font-size:12.5px; font-weight:600; cursor:pointer; transition:border-color .15s, background .15s; }
+    .live-pill:hover { border-color:#34d399; background:#132742; }
+    .live-dot { width:8px; height:8px; border-radius:50%; background:#22c55e; box-shadow:0 0 0 0 rgba(34,197,94,.7); animation:oadPulse 2s infinite; flex-shrink:0; }
+    .live-dot.idle { background:#64748b; animation:none; box-shadow:none; }
+    @keyframes oadPulse { 0%{box-shadow:0 0 0 0 rgba(34,197,94,.65)} 70%{box-shadow:0 0 0 7px rgba(34,197,94,0)} 100%{box-shadow:0 0 0 0 rgba(34,197,94,0)} }
+    .live-panel { background:var(--card); border:1px solid #2b3d6b; border-radius:10px; padding:14px 16px; margin-bottom:16px; display:none; }
+    .live-panel.open { display:block; }
+    .live-panel-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px; flex-wrap:wrap; }
+    .join-box { background:#10182e; border:1px solid #2b3d6b; border-radius:10px; padding:14px 16px; margin-bottom:16px; }
+    .join-top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px; }
+    .join-tabs { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+    .join-tab { background:#0b1122; border:1px solid var(--border); color:var(--muted); border-radius:8px; padding:6px 11px; font-size:12px; font-weight:600; cursor:pointer; }
+    .join-tab.active { background:#182b4d; border-color:var(--accent); color:#e0f2fe; }
+    .join-tab.soon { opacity:.55; cursor:default; }
+    .join-row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+    .join-cmd { background:#060913; border:1px solid var(--border); border-radius:8px; padding:9px 12px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; color:#7dd3fc; flex:1; min-width:260px; overflow-x:auto; white-space:nowrap; }
+    .join-note { color:var(--muted); font-size:12px; margin-top:8px; }
+    .btn-copy { background:#1e3a5f; border:1px solid var(--accent); color:#e0f2fe; border-radius:8px; padding:8px 14px; font-size:12px; font-weight:600; cursor:pointer; }
     .btn-copy:hover { background:#254b7a; }
     .join-link { color:var(--accent); font-size:12px; text-decoration:none; font-weight:600; }
+    .mode-badge { display:inline-block; padding:2px 7px; border-radius:6px; font-size:11px; font-weight:700; text-transform:uppercase; }
+    .mode-cpu { background:#1e3a5f; color:#7dd3fc; }
+    .mode-agent { background:#312e81; color:#c7d2fe; }
+    .mode-gpu { background:#14532d; color:#86efac; }
     .ladder { display:inline-flex; gap:6px; align-items:center; flex-wrap:wrap; }
     .step-chip { background:#0f1629; border:1px solid var(--border); border-radius:6px; padding:2px 8px; font-size:11px; font-weight:600; color:#cbd5e1; }
     .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; margin-bottom:20px; }
@@ -295,9 +333,34 @@ _INDEX_HTML = """<!DOCTYPE html>
       <h1>OpenAgingDock — Criblage 3D Physique sur Cibles du Vieillissement</h1>
       <div class="sub">Docking d'ensemble AutoDock Vina 1.2.7 + Active Learning + Benchmark aveugle ChEMBL</div>
     </div>
-    <div class="sub" id="updatedAt"></div>
+    <div class="header-right">
+      <button type="button" class="live-pill" id="livePill" onclick="toggleLivePanel()" title="Voir les contributeurs actifs en direct">
+        <span class="live-dot idle" id="liveDot"></span>
+        <span id="livePillText">Connexion au Desk…</span>
+      </button>
+      <div class="sub" id="updatedAt"></div>
+    </div>
   </header>
   <div class="wrap">
+    <div class="live-panel" id="liveNodesPanel">
+      <div class="live-panel-head">
+        <strong style="font-size:13.5px">Contributeurs actifs (5 dernières minutes)</strong>
+        <span class="sub" id="livePanelSummary"></span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Contributeur</th>
+            <th>Mode</th>
+            <th>Machine / Modèle</th>
+            <th>Cible &amp; Shard</th>
+            <th>Dockings session</th>
+            <th>Dernier signal</th>
+          </tr>
+        </thead>
+        <tbody id="liveNodesBody"></tbody>
+      </table>
+    </div>
     <div class="disclaimer">
       <span><strong>⚠️ Hypothèses <em>in silico</em> uniquement</strong> — Les scores de docking 3D (kcal/mol) sont des prédictions physiques, pas une preuve d'efficacité. Échelle de validation :</span>
       <span class="ladder">
@@ -307,10 +370,21 @@ _INDEX_HTML = """<!DOCTYPE html>
       </span>
     </div>
     <div class="join-box">
-      <div style="font-size:12.5px;font-weight:600;color:#e2e8f0">⚡ Rejoindre le calcul 3D en 1 commande (Mac M1 / Linux / Agent IA) :</div>
-      <div class="join-cmd" id="joinCmd">curl -sSL https://mrzaow.github.io/open-aging-dock/join.sh | bash</div>
-      <button class="btn-copy" id="copyBtn" onclick="copyJoinCmd()">Copier</button>
-      <a class="join-link" href="join.txt" target="_blank">Guide agents IA (join.txt)</a>
+      <div class="join-top">
+        <div style="font-size:13px;font-weight:600;color:#e2e8f0">⚡ Rejoindre l'effort scientifique en 30 secondes :</div>
+        <div class="join-tabs">
+          <button type="button" class="join-tab active" data-join="agent" onclick="setJoinMode('agent')">🤖 Agent IA</button>
+          <button type="button" class="join-tab" data-join="win" onclick="setJoinMode('win')">💻 CPU Windows</button>
+          <button type="button" class="join-tab" data-join="unix" onclick="setJoinMode('unix')">💻 CPU Mac / Linux</button>
+          <span class="join-tab soon" title="Uni-Dock CUDA prévu en V2">🎮 GPU (bientôt)</span>
+          <a class="join-link" href="join.txt" target="_blank" style="margin-left:6px">Guide complet (join.txt)</a>
+        </div>
+      </div>
+      <div class="join-row">
+        <div class="join-cmd" id="joinCmd"></div>
+        <button type="button" class="btn-copy" id="copyBtn" onclick="copyJoinCmd()">Copier pour ton agent</button>
+      </div>
+      <div class="join-note" id="joinNote"></div>
     </div>
     <div class="stats" id="summaryStats"></div>
     <div class="tabs" id="targetTabs"></div>
@@ -343,10 +417,127 @@ _INDEX_HTML = """<!DOCTYPE html>
 
 <script>
 const DATA = window.OAD_DATA;
+const OAD_DESK_URL = __OAD_DESK_URL__;
+const OAD_DESK_KEY = __OAD_DESK_KEY__;
 let activeTargetIdx = 0;
+let activeJoinMode = "agent";
 let viewer = null;
 
+function escHtml(val) {
+  return String(val ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
+}
+
+function getSiteBase() {
+  if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+    const cleanPath = window.location.pathname.replace(/\\/index\\.html$/, "").replace(/\\/+$/, "");
+    return window.location.origin + cleanPath;
+  }
+  return "https://mrzaow.github.io/open-aging-dock";
+}
+
+function setJoinMode(mode) {
+  activeJoinMode = mode;
+  const base = getSiteBase();
+  const configs = {
+    agent: {
+      cmd: `Read ${base}/join.txt and follow it.`,
+      btn: "Copier pour ton agent",
+      note: "Colle cette phrase dans Antigravity, Claude Code, Codex, Cursor ou Gemini CLI. L'agent peut auditer les candidats ou lancer le calcul CPU."
+    },
+    win: {
+      cmd: `irm ${base}/join.ps1 | iex`,
+      btn: "Copier PowerShell",
+      note: "PowerShell Windows · 0 token IA · Laisse 2 cœurs CPU libres en basse priorité · Aucun compte GitHub requis · Ctrl+C pour arrêter."
+    },
+    unix: {
+      cmd: `curl -sSL ${base}/join.sh | bash`,
+      btn: "Copier Terminal",
+      note: "Terminal macOS / Linux · 0 token IA · Laisse 2 cœurs CPU libres en basse priorité · Aucun compte GitHub requis · Ctrl+C pour arrêter."
+    }
+  };
+  const cfg = configs[mode] || configs.agent;
+  document.getElementById("joinCmd").textContent = cfg.cmd;
+  document.getElementById("copyBtn").textContent = cfg.btn;
+  document.getElementById("joinNote").textContent = cfg.note;
+  document.querySelectorAll(".join-tab[data-join]").forEach(el => {
+    el.classList.toggle("active", el.getAttribute("data-join") === mode);
+  });
+}
+
+function toggleLivePanel() {
+  document.getElementById("liveNodesPanel").classList.toggle("open");
+}
+
+function formatAgo(isoStr) {
+  if (!isoStr) return "-";
+  const sec = Math.max(0, Math.round((Date.now() - Date.parse(isoStr)) / 1000));
+  if (sec < 60) return `il y a ${sec}s`;
+  return `il y a ${Math.round(sec / 60)} min`;
+}
+
+async function refreshLiveStatus() {
+  const dot = document.getElementById("liveDot");
+  const pillText = document.getElementById("livePillText");
+  const tbody = document.getElementById("liveNodesBody");
+  const summaryEl = document.getElementById("livePanelSummary");
+  if (!OAD_DESK_URL || !OAD_DESK_KEY) {
+    pillText.textContent = "Desk hors-ligne";
+    return;
+  }
+  try {
+    const headers = { "apikey": OAD_DESK_KEY, "Content-Type": "application/json" };
+    if (OAD_DESK_KEY.startsWith("eyJ")) headers["Authorization"] = "Bearer " + OAD_DESK_KEY;
+    const resp = await fetch(`${OAD_DESK_URL}/rest/v1/rpc/oad_live_status`, {
+      method: "POST",
+      headers,
+      body: JSON.stringify({ p_window_minutes: 5 })
+    });
+    if (!resp.ok) throw new Error("HTTP " + resp.status);
+    const st = await resp.json();
+    const total = st.active_total || 0;
+    const cores = st.total_cores || 0;
+    const agents = st.active_agent || 0;
+    const cpuNodes = st.active_cpu || 0;
+    if (total === 0) {
+      dot.classList.add("idle");
+      pillText.textContent = "0 nœud actif — sois le premier à rejoindre !";
+      summaryEl.textContent = "Aucun contributeur connecté ces 5 dernières minutes";
+      tbody.innerHTML = `<tr><td colspan="6" style="color:var(--muted)">Aucun PC ou agent actif pour le moment. Lance une commande ci-dessous pour apparaître ici en quelques secondes.</td></tr>`;
+    } else {
+      dot.classList.remove("idle");
+      const parts = [`${total} actif${total > 1 ? 's' : ''} en direct`];
+      if (cores > 0) parts.push(`${cores} cœurs CPU`);
+      if (agents > 0) parts.push(`${agents} agent${agents > 1 ? 's' : ''} IA`);
+      pillText.textContent = parts.join(" · ");
+      summaryEl.textContent = `${cpuNodes} CPU · ${agents} Agent(s) · ${st.pending_submissions || 0} soumission(s) Desk`;
+      tbody.innerHTML = (st.nodes || []).map(n => {
+        const mode = ["cpu", "agent", "gpu"].includes(n.mode) ? n.mode : "cpu";
+        const machine = mode === "agent"
+          ? [n.agent_tool || "Agent IA", n.model].filter(Boolean).join(" · ")
+          : `${n.os || "-"} ${n.arch || ""} (${n.cores || 0} cœurs)`.trim();
+        const work = [n.target_id, n.shard].filter(Boolean).join(" / ") || "-";
+        return `<tr>
+          <td><strong>${escHtml(n.node_name)}</strong></td>
+          <td><span class="mode-badge mode-${mode}">${mode}</span></td>
+          <td>${escHtml(machine)}</td>
+          <td><code>${escHtml(work)}</code></td>
+          <td>${(n.docked_count || 0).toLocaleString()}</td>
+          <td style="color:var(--muted)">${formatAgo(n.last_seen_at)}</td>
+        </tr>`;
+      }).join("");
+    }
+  } catch (_err) {
+    dot.classList.add("idle");
+    pillText.textContent = "Statut live indisponible";
+  }
+}
+
 function init() {
+  setJoinMode("agent");
+  refreshLiveStatus();
+  setInterval(refreshLiveStatus, 30000);
   if (!DATA) return;
   document.getElementById("updatedAt").textContent = "Mis à jour : " + (DATA.generated_at_utc || "").replace("T"," ").slice(0,19) + " UTC";
   const s = DATA.summary;
@@ -504,10 +695,11 @@ function showPose(tid, poseId, rowIdx) {
 function copyJoinCmd() {
   const txt = document.getElementById("joinCmd").textContent;
   const btn = document.getElementById("copyBtn");
+  const prev = btn.textContent;
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(txt).then(() => {
       btn.textContent = "Copié ✓";
-      setTimeout(() => { btn.textContent = "Copier"; }, 1800);
+      setTimeout(() => { btn.textContent = prev; }, 1800);
     });
   }
 }
@@ -520,7 +712,13 @@ window.addEventListener("DOMContentLoaded", init);
 
 
 def main() -> None:
-    build_site()
+    parser = argparse.ArgumentParser(description="Build OpenAgingDock static 3D observatory.")
+    parser.add_argument("--html-only", action="store_true", help="Regenerate only docs/index.html without touching data.json/site_data.js.")
+    args = parser.parse_args()
+    if args.html_only:
+        write_index_html()
+    else:
+        build_site()
     print(f"[site] Built {DOCS_DIR / 'index.html'}")
 
 

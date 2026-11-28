@@ -31,6 +31,7 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT_DIR / "src"))
 sys.path.insert(0, str(ROOT_DIR / "tools"))
 
+from desk_client import claim_shard, complete_shard, send_heartbeat, submit_candidate_to_desk
 from dock_core import ORGANIC_ELEMENTS, max_tanimoto_to_fps, prepare_ligand_pdbqt, resolve_vina_exe, run_vina_dock
 from verify_candidate import verify_candidate
 
@@ -550,6 +551,7 @@ def main() -> None:
     parser.add_argument("--shards", default="all", help="'all', 'even', 'odd', or comma-separated shard names/stems")
     parser.add_argument("--node-name", default=socket.gethostname(), help="Machine identifier for submissions")
     parser.add_argument("--auto-submit", action="store_true", help="Auto commit/push verified submissions to GitHub.")
+    parser.add_argument("--no-desk", action="store_true", help="Disable Supabase Desk live telemetry & shard leases.")
     parser.add_argument("--smoke-test", action="store_true", help="Fast bounded verification run.")
     parser.add_argument("--max-minutes", type=float, default=0.0)
     args = parser.parse_args()
@@ -614,7 +616,26 @@ def main() -> None:
         f"shards={len(shards)} ({args.shards}) | smoke_test={args.smoke_test}"
     )
 
+    total_docked_all = conn.execute("SELECT COUNT(*) FROM dock_results").fetchone()[0]
+    total_pearls_all = conn.execute("SELECT COUNT(*) FROM pearls").fetchone()[0]
+    if not args.no_desk:
+        hb = send_heartbeat(
+            node_name=args.node_name,
+            mode="cpu",
+            cores=args.workers,
+            target_id=target_ids[0],
+            shard=shards[0].name,
+            docked_count=total_docked_all,
+            pearls_count=total_pearls_all,
+            state_dir=STATE_DIR,
+        )
+        if hb and hb.get("ok"):
+            print(f"[desk] Live heartbeat OK | actifs={hb.get('active_total')} | coeurs={hb.get('total_cores')}")
+
     from build_site import build_site
+
+    shard_by_name = {s.name: s for s in shards}
+    last_beat_ts = time.time()
 
     with ProcessPoolExecutor(max_workers=args.workers, initializer=init_dock_worker) as executor:
         shard_cursor = {tid: 0 for tid in target_ids}
@@ -628,10 +649,29 @@ def main() -> None:
                 cutoff = float(meta["pearl_affinity_cutoff"])
                 stage1_thresh = cutoff + 0.6
 
-                # Find first shard with undocked molecules for `tid`
+                # Find first shard with undocked molecules for `tid` (prefer Desk shard lease in auto mode)
                 undocked: list[dict] = []
                 cur_shard_name = ""
-                while shard_cursor[tid] < len(shards):
+                if args.shards == "auto" and not args.no_desk:
+                    candidate_names = [s.name for s in shards[shard_cursor[tid]:]]
+                    claimed_name = claim_shard(tid, candidate_names, args.node_name, state_dir=STATE_DIR)
+                    if claimed_name and claimed_name in shard_by_name:
+                        sp_claimed = shard_by_name[claimed_name]
+                        rows_claimed = load_shard(sp_claimed)
+                        done_claimed = {
+                            r[0]
+                            for r in conn.execute(
+                                "SELECT mol_id FROM dock_results WHERE target_id=? AND shard=?",
+                                (tid, sp_claimed.name),
+                            ).fetchall()
+                        }
+                        undocked = [r for r in rows_claimed if r["mol_id"] not in done_claimed]
+                        if undocked:
+                            cur_shard_name = sp_claimed.name
+                        else:
+                            complete_shard(tid, sp_claimed.name, len(done_claimed), state_dir=STATE_DIR)
+
+                while not undocked and shard_cursor[tid] < len(shards):
                     sp = shards[shard_cursor[tid]]
                     rows = load_shard(sp)
                     done_ids = {
@@ -645,6 +685,8 @@ def main() -> None:
                     if undocked:
                         cur_shard_name = sp.name
                         break
+                    if not args.no_desk:
+                        complete_shard(tid, sp.name, len(done_ids), state_dir=STATE_DIR)
                     shard_cursor[tid] += 1
 
                 if not undocked:
@@ -736,6 +778,17 @@ def main() -> None:
 
                     conn.commit()
                     if args.auto_submit and batch_submissions:
+                        if not args.no_desk:
+                            desk_ok = 0
+                            for sp_json in batch_submissions:
+                                try:
+                                    sub_payload = json.loads(sp_json.read_text(encoding="utf-8"))
+                                    if submit_candidate_to_desk(sub_payload, state_dir=STATE_DIR):
+                                        desk_ok += 1
+                                except Exception:
+                                    pass
+                            if desk_ok:
+                                print(f"[desk] Uploaded {desk_ok}/{len(batch_submissions)} PASS_PEARL submission(s) to Desk")
                         auto_submit_to_github(batch_submissions, args.node_name)
 
                 tot_tid = conn.execute(
@@ -745,6 +798,24 @@ def main() -> None:
                     f"[{tid} | {cur_shard_name}] +{len(batch)} docked (total={tot_tid[0]:,}, "
                     f"best={tot_tid[1]}) | stage2={n_s2} | new_pearls={n_pearls} | elapsed={time.time()-t0:.1f}s"
                 )
+
+                if not args.no_desk and (len(undocked) <= len(batch)):
+                    complete_shard(tid, cur_shard_name, tot_tid[0], state_dir=STATE_DIR)
+
+                if not args.no_desk and (time.time() - last_beat_ts >= 30.0 or n_pearls > 0):
+                    total_docked_all = conn.execute("SELECT COUNT(*) FROM dock_results").fetchone()[0]
+                    total_pearls_all = conn.execute("SELECT COUNT(*) FROM pearls").fetchone()[0]
+                    send_heartbeat(
+                        node_name=args.node_name,
+                        mode="cpu",
+                        cores=args.workers,
+                        target_id=tid,
+                        shard=cur_shard_name,
+                        docked_count=total_docked_all,
+                        pearls_count=total_pearls_all,
+                        state_dir=STATE_DIR,
+                    )
+                    last_beat_ts = time.time()
 
                 export_daily_pearl_brief(conn)
                 build_site(conn)
