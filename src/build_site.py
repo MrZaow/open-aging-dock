@@ -274,6 +274,13 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
         pearls.sort(key=lambda x: x.get("consensus_kcal") if x.get("consensus_kcal") is not None else 0.0)
         docked_cnt = max(docked_cnt, len(pearls))
 
+        if pearls or hits:
+            for conf in meta.get("conformations", []):
+                cid = conf.get("pdb_id", "")
+                c_pdb = ROOT_DIR / conf.get("receptor_pdb", "")
+                if cid and c_pdb.exists():
+                    receptors_inline[f"{tid}_{cid}"] = c_pdb.read_text(encoding="utf-8", errors="replace")
+
         targets_out.append({
             "target_id": tid,
             "name": meta["name"],
@@ -288,6 +295,7 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
             "ef10": meta.get("ef10"),
             "pearl_cutoff": meta.get("pearl_affinity_cutoff"),
             "box": c0["box"],
+            "conformations": [{"pdb_id": c["pdb_id"], "box": c["box"]} for c in meta.get("conformations", [])],
             "docked_count": docked_cnt,
             "benchmark": bench,
             "pearls": pearls,
@@ -1112,13 +1120,80 @@ function renderReceptorOnly(t) {
   document.getElementById("poseMeta").textContent = "Aucune pose 3D disponible pour cette cible pour le moment.";
 }
 
+const AD_ELEM = {
+  A: "C", C: "C",
+  N: "N", NA: "N", NS: "N",
+  O: "O", OA: "O", OS: "O",
+  S: "S", SA: "S",
+  H: "H", HD: "H", HS: "H",
+  P: "P", F: "F",
+  CL: "CL", Cl: "CL",
+  BR: "BR", Br: "BR",
+  I: "I", FE: "FE", ZN: "ZN", MG: "MG", CA: "CA", MN: "MN"
+};
+
+function pdbqtToCleanPdb(txt) {
+  const lines = String(txt || "").split(/\r?\n/);
+  const out = [];
+  let sx = 0, sy = 0, sz = 0, count = 0;
+  for (const raw of lines) {
+    const head = raw.slice(0, 6);
+    if (head === "ENDMDL") break;
+    if (head !== "ATOM  " && head !== "HETATM") continue;
+    const x = parseFloat(raw.slice(30, 38));
+    const y = parseFloat(raw.slice(38, 46));
+    const z = parseFloat(raw.slice(46, 54));
+    if (Number.isFinite(x) && Number.isFinite(y) && Number.isFinite(z)) {
+      sx += x; sy += y; sz += z; count += 1;
+    }
+    const rawType = raw.slice(76, 79).trim().toUpperCase();
+    const fallback = raw.slice(12, 16).replace(/[^A-Za-z]/g, "").slice(0, 2).toUpperCase();
+    const elem = AD_ELEM[rawType] || AD_ELEM[fallback] || (rawType ? rawType.slice(0, 2) : "C");
+    const fixed = ("HETATM" + raw.slice(6, 66)).padEnd(76, " ") + elem.padStart(2, " ");
+    out.push(fixed);
+  }
+  out.push("END");
+  return {
+    pdb: out.join("\n"),
+    count,
+    center: count > 0 ? { x: sx / count, y: sy / count, z: sz / count } : null
+  };
+}
+
 function showPose(tid, poseId) {
   const t = DATA.targets[activeTargetIdx];
   const allRows = getSortedRows(t);
   const row = allRows.find(r => r.id === poseId);
   const pose = DATA.poses[poseId];
-  const rec = DATA.receptors[tid];
-  if (!row || !pose || !rec) return;
+  if (!row || !pose) return;
+
+  const parsed = pdbqtToCleanPdb(pose);
+  if (parsed.count === 0) return;
+
+  let rec = DATA.receptors[tid];
+  let confLabel = "";
+  const confs = Array.isArray(t.conformations) ? t.conformations : [];
+  if (parsed.center && confs.length > 0) {
+    let bestDist = Infinity;
+    let bestCid = "";
+    for (const c of confs) {
+      const b = c.box;
+      if (!b) continue;
+      const dx = parsed.center.x - b.center_x;
+      const dy = parsed.center.y - b.center_y;
+      const dz = parsed.center.z - b.center_z;
+      const d2 = dx * dx + dy * dy + dz * dz;
+      if (d2 < bestDist) {
+        bestDist = d2;
+        bestCid = c.pdb_id || "";
+      }
+    }
+    if (bestCid) {
+      confLabel = bestCid;
+      if (DATA.receptors[`${tid}_${bestCid}`]) rec = DATA.receptors[`${tid}_${bestCid}`];
+    }
+  }
+  if (!rec) return;
 
   selectedPoseId = poseId;
   document.querySelectorAll("#hitsBody tr").forEach(tr => {
@@ -1129,13 +1204,16 @@ function showPose(tid, poseId) {
   if (!viewer) viewer = $3Dmol.createViewer(el, { backgroundColor: "#060913" });
   viewer.clear();
   const mRec = viewer.addModel(rec, "pdb");
-  viewer.setStyle({ model: mRec }, { cartoon: { color: "#475569", opacity: 0.78 } });
-  const mLig = viewer.addModel(pose, "pdbqt");
-  viewer.setStyle({ model: mLig }, { stick: { colorscheme: "greenCarbon", radius: 0.24 } });
-  viewer.setStyle({ model: mRec, within: { distance: 4.5, sel: { model: mLig } } }, { cartoon: { color: "#475569", opacity: 0.78 }, stick: { colorscheme: "Jmol", radius: 0.12 } });
-  viewer.zoomTo({ model: mLig }, 700);
+  viewer.setStyle({ model: mRec }, { cartoon: { color: "#475569", opacity: 0.72 } });
+  const mLig = viewer.addModel(parsed.pdb, "pdb");
+  viewer.setStyle({ model: mRec, within: { distance: 4.5, sel: { model: mLig } } }, { cartoon: { color: "#475569", opacity: 0.72 }, stick: { colorscheme: "Jmol", radius: 0.12 } });
+  viewer.setStyle({ model: mRec, resn: ["NAD", "ADP", "ZN"] }, { stick: { colorscheme: "yellowCarbon", radius: 0.16 } });
+  viewer.setStyle({ model: mLig }, { stick: { colorscheme: "greenCarbon", radius: 0.24 }, sphere: { colorscheme: "greenCarbon", scale: 0.28 } });
+  viewer.zoomTo({ model: mLig }, 450);
+  viewer.zoom(0.85, 450);
   viewer.render();
 
+  const confSpan = confLabel ? ` | Conformation : <code>${escHtml(confLabel)}</code>` : "";
   const auditLine = row.audit_verdict
     ? `<br>Audit IA : <code>${escHtml(row.audit_verdict)}</code> — ${escHtml(row.audit_reason || '')}`
     : '';
@@ -1148,7 +1226,7 @@ function showPose(tid, poseId) {
   document.getElementById("poseMeta").innerHTML = `
     <strong>${escHtml(row.name)}</strong> (${escHtml(row.phase || '-')}) — Score : <code>${row.consensus_kcal ?? row.score_kcal} kcal/mol</code> |
     Tanimoto max ChEMBL : <code>${row.max_tanimoto ?? '-'}</code> |
-    Contacts : <code>${row.contacts || '-'}</code> (polaires : <code>${row.polar || '-'}</code>)<br>
+    Contacts : <code>${row.contacts || '-'}</code> (polaires : <code>${row.polar || '-'}</code>)${confSpan}<br>
     Résidus : <code>${escHtml(row.residues || 'calcul en Stage 2')}</code>
     ${auditLine}${mdLine}<br>
     SMILES : <code>${escHtml(row.smiles)}</code>
