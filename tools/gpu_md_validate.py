@@ -286,8 +286,6 @@ def validate_candidate_md(
     t0 = time.time()
     t_dir = TARGETS_DIR / target_id
     meta = json.loads((t_dir / "target.json").read_text(encoding="utf-8"))
-    conf0 = meta["conformations"][0]
-    rec_pdb = ROOT_DIR / conf0["receptor_pdb"]
 
     # Resolve SMILES & docked PDBQT if not passed directly
     sub_id = f"{target_id}_{mol_id}"
@@ -303,6 +301,29 @@ def validate_candidate_md(
             pose_pdbqt = p_file.read_text(encoding="utf-8", errors="replace")
     if not smiles or not pose_pdbqt:
         raise FileNotFoundError(f"Missing SMILES or docked PDBQT pose for {sub_id}")
+
+    # Pick closest receptor conformation to the docked ligand coordinates
+    mol_h = _pdbqt_to_rdkit_3d(smiles, pose_pdbqt)
+    conf = mol_h.GetConformer()
+    lig_xyz_A = np.array([list(conf.GetAtomPosition(i)) for i in range(mol_h.GetNumAtoms())], dtype=float)
+    lig_center_A = lig_xyz_A.mean(axis=0)
+    confs = meta.get("conformations") or []
+    if not confs:
+        raise RuntimeError(f"No conformations configured for {target_id}")
+    best_conf = confs[0]
+    best_d2 = float("inf")
+    for cand_conf in confs:
+        box = cand_conf.get("box") or {}
+        if not box:
+            continue
+        dx = float(lig_center_A[0]) - float(box["center_x"])
+        dy = float(lig_center_A[1]) - float(box["center_y"])
+        dz = float(lig_center_A[2]) - float(box["center_z"])
+        d2 = dx * dx + dy * dy + dz * dz
+        if d2 < best_d2:
+            best_d2 = d2
+            best_conf = cand_conf
+    rec_pdb = ROOT_DIR / best_conf["receptor_pdb"]
 
     # 1. Prepare protein receptor with Amber14 + OBC2 implicit solvent
     fixer = PDBFixer(filename=str(rec_pdb))
@@ -323,9 +344,6 @@ def validate_candidate_md(
     )
 
     # 2. Align & append MMFF94 ligand
-    mol_h = _pdbqt_to_rdkit_3d(smiles, pose_pdbqt)
-    conf = mol_h.GetConformer()
-    lig_xyz_A = np.array([list(conf.GetAtomPosition(i)) for i in range(mol_h.GetNumAtoms())], dtype=float)
     lig_xyz_nm = lig_xyz_A * 0.1
     lig_heavy_local = [i for i in range(mol_h.GetNumAtoms()) if mol_h.GetAtomWithIdx(i).GetSymbol() != "H"]
 
@@ -451,6 +469,7 @@ def validate_candidate_md(
         "target_id": target_id,
         "mol_id": mol_id,
         "name": name or mol_id,
+        "conformation": best_conf.get("pdb_id", ""),
         "verdict": verdict,
         "rmsd_mean_A": rmsd_mean,
         "rmsd_final_A": rmsd_final,
