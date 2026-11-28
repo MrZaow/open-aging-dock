@@ -25,7 +25,8 @@ elif [ -n "${BASH_SOURCE[0]:-}" ] && [ -f "$(cd "$(dirname "${BASH_SOURCE[0]}")/
 else
   if has_real_git; then
     if [ -d "$DEFAULT_DIR/.git" ]; then
-      git -C "$DEFAULT_DIR" pull --ff-only || true
+      git -C "$DEFAULT_DIR" checkout -- docs/ results/ 2>/dev/null || true
+      git -C "$DEFAULT_DIR" pull --ff-only origin main || true
     else
       git clone "$REPO_URL" "$DEFAULT_DIR"
     fi
@@ -93,6 +94,7 @@ while true; do
   if [ "$rc" -eq 42 ]; then
     echo "[auto-update] Mise à jour détectée sur origin/main, redémarrage automatique..."
     if has_real_git && [ -d ".git" ]; then
+      git checkout -- docs/ results/ 2>/dev/null || true
       git pull --ff-only origin main || true
     else
       curl -fsSL "$TARBALL_URL" | tar -xz --strip-components=1

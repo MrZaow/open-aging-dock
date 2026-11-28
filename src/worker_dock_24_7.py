@@ -699,17 +699,20 @@ def main() -> None:
 
         def _heartbeat_loop() -> None:
             while not hb_stop.wait(90.0):
-                snap = dict(hb_state)
-                send_heartbeat(
-                    node_name=args.node_name,
-                    mode="cpu",
-                    cores=args.workers,
-                    target_id=snap["target_id"],
-                    shard=snap["shard"],
-                    docked_count=snap["docked_count"],
-                    pearls_count=snap["pearls_count"],
-                    state_dir=STATE_DIR,
-                )
+                try:
+                    snap = dict(hb_state)
+                    send_heartbeat(
+                        node_name=args.node_name,
+                        mode="cpu",
+                        cores=args.workers,
+                        target_id=snap["target_id"],
+                        shard=snap["shard"],
+                        docked_count=snap["docked_count"],
+                        pearls_count=snap["pearls_count"],
+                        state_dir=STATE_DIR,
+                    )
+                except Exception:
+                    pass
 
         threading.Thread(target=_heartbeat_loop, daemon=True).start()
 
@@ -931,7 +934,7 @@ def main() -> None:
                 export_daily_pearl_brief(conn)
                 build_site(conn)
                 batches_done += 1
-                if args.auto_update and batches_done % 5 == 0 and _has_remote_update():
+                if args.auto_update and _has_remote_update():
                     flush_gh_submissions(force=True)
                     hb_stop.set()
                     print("[auto-update] New commit detected on origin/main — exiting with code 42 for automatic restart.")

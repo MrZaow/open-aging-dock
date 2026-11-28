@@ -18,6 +18,7 @@ if (Test-Path "src\worker_dock_24_7.py") {
     if ($gitCmd) {
         if (Test-Path (Join-Path $DefaultDir ".git")) {
             Write-Host "[0/4] Mise a jour du depot existant..."
+            git -C $DefaultDir checkout -- docs/ results/ 2>$null | Out-Null
             git -C $DefaultDir pull --ff-only origin main 2>$null | Out-Null
         } else {
             Write-Host "[0/4] Clonage du depot dans $DefaultDir..."
@@ -90,6 +91,7 @@ while ($true) {
     if ($LASTEXITCODE -eq 42) {
         Write-Host "[auto-update] Mise a jour detectee sur origin/main, redemarrage automatique..." -ForegroundColor Yellow
         if (Test-Path (Join-Path $WorkDir ".git")) {
+            git -C $WorkDir checkout -- docs/ results/ 2>$null | Out-Null
             git -C $WorkDir pull --ff-only origin main 2>$null | Out-Null
         }
         Start-Sleep -Seconds 2
