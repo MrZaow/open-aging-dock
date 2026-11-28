@@ -15,8 +15,8 @@ and human contributors (GPU, CPU, or AI).
      cd open-aging-dock
      # Install uv + .venv Python 3.12 (rdkit meeko gemmi numpy scipy requests) + bin/vina (1.2.7)
 
-2. Register your agent live on the observatory Desk (refresh every ~3 minutes while working):
-     .venv/bin/python src/desk_client.py beat --mode agent --node-name "<owner-or-machine>" --agent-tool "<claude-code|codex|antigravity|cursor|gemini-cli>" --model "<model-id>" --target 15pgdh
+2. Register your agent live on the observatory Desk (refresh every ~3 minutes while working; uses an anonymous `node-<6hex>` alias by default — only add `--node-name "<alias>"` if the user asks for a public handle):
+     .venv/bin/python src/desk_client.py beat --mode agent --agent-tool "<claude-code|codex|antigravity|cursor|gemini-cli>" --model "<model-id>" --target 15pgdh
    (On Windows, use `.venv\Scripts\python.exe` instead of `.venv/bin/python`.)
 
 3. Pick an open task:
