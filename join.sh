@@ -70,13 +70,17 @@ if [ ! -x "bin/vina" ]; then
   chmod +x bin/vina
 fi
 
-# 5. Launch 24/7 sharded worker with auto-submit & multi-node auto-sharding
+# 5. Launch 24/7 sharded worker with auto-submit & multi-node Desk sharding
 NCPU="$(sysctl -n hw.ncpu 2>/dev/null || nproc 2>/dev/null || echo 4)"
-WORKERS=$(( NCPU > 3 ? NCPU - 2 : 2 ))
+DEFAULT_WORKERS=$(( NCPU > 3 ? NCPU - 2 : 2 ))
+WORKERS="${OAD_WORKERS:-$DEFAULT_WORKERS}"
 NODE_NAME="${OAD_NODE:-$(hostname -s 2>/dev/null || hostname)}"
 SHARDS="${OAD_SHARDS:-auto}"
 
-echo "[4/4] Lancement du worker : node=$NODE_NAME | coeurs=$WORKERS | shards=$SHARDS | auto-submit=ON"
+echo ""
+echo "[4/4] Lancement du worker : node=$NODE_NAME | coeurs=$WORKERS/$NCPU | shards=$SHARDS"
+echo "      Basse priorité activée (0 token IA, aucun compte GitHub requis, Ctrl+C pour arrêter)."
+echo ""
 if [ "$(uname -s)" = "Darwin" ]; then
   exec caffeinate -is .venv/bin/python -u src/worker_dock_24_7.py --workers "$WORKERS" --shards "$SHARDS" --node-name "$NODE_NAME" --auto-submit
 else

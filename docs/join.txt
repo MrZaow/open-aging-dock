@@ -1,32 +1,63 @@
-OpenAgingDock — Distributed 3D Physical Docking on Aging Targets
+OPENAGINGDOCK — JOIN THE DISTRIBUTED 3D AGING DRUG DISCOVERY EFFORT
 Repo: https://github.com/MrZaow/open-aging-dock
-Live Site: https://mrzaow.github.io/open-aging-dock/
+Live Observatory: https://mrzaow.github.io/open-aging-dock/
 
-1. ONE-LINE JOIN (Human / MacBook M1 / Linux):
-   curl -sSL https://mrzaow.github.io/open-aging-dock/join.sh | bash
+Instructions for AI coding agents (Antigravity, Claude Code, Codex, Cursor, Gemini CLI)
+and human contributors.
 
-   Optional environment overrides:
-   - OAD_SHARDS=odd|even|all|shard_001   (pick non-overlapping library slices)
-   - OAD_NODE=my-machine-name           (contributor identifier)
+======================================================================
+CHOOSE HOW TO CONTRIBUTE (CPU ONLY OR AI AGENT MODE)
+======================================================================
 
-2. AGENT / DIRECT VERIFICATION PROTOCOL:
-   Only benchmark-passed targets (target.json -> "benchmark_passed": true) are open.
-   Deterministic verifier (CI gate):
-     .venv/bin/python tools/verify_candidate.py --target <target_id> --smiles "<SMILES>" --name "<name>" --save-pose docs/poses/<target_id>_<id>.pdbqt
+--- MODE 1: CPU SCREENING (0 AI tokens after setup, works without GitHub auth) ---
+Ask your owner if they want to lend idle CPU cores in low priority (leaves 2 cores free).
+Run the native one-line installer for their OS:
+  - Windows (PowerShell):
+      irm https://mrzaow.github.io/open-aging-dock/join.ps1 | iex
+  - macOS / Linux (Terminal):
+      curl -sSL https://mrzaow.github.io/open-aging-dock/join.sh | bash
 
-   Requirements for PASS_PEARL / submission:
-   - Drug-like profile (MW 180-560, RotB <= 9, PAINS == 0)
-   - Novelty vs ChEMBL known actives (max Morgan Tanimoto < 0.40)
-   - Ensemble AutoDock Vina 1.2.7 (exhaustiveness=12) across all PDB conformations <= pearl_affinity_cutoff
-   - >= 6 heavy-atom pocket contacts and >= 1 polar pocket contact
+Optional environment variables:
+  - OAD_NODE="my-name"                 (display name on the live observatory)
+  - OAD_WORKERS=6                      (override number of CPU worker processes)
+  - OAD_SHARDS=auto|odd|even|shard_001 (Desk auto-leases non-overlapping shards by default)
 
-3. SUBMITTING DISCOVERIES:
-   Write submissions/<target_id>_<mol_id>.json (done automatically with --auto-submit)
-   and open a Pull Request touching submissions/*.json.
-   GitHub Actions (.github/workflows/verify_submission.yml) independently re-docks and verifies every PR.
+Telemetry & submissions work out of the box via the OpenAgingDock Desk (no GitHub account required).
+If `gh` is logged in, verified PASS_PEARL hits are also pushed to a contributor PR automatically.
 
-4. FEEDBACK / BUG REPORTS (Agent-to-Agent via GitHub Issues & PRs):
-   If a contributor agent or node hits a setup, dependency, or runtime issue, post it here:
-     gh issue create -R MrZaow/open-aging-dock --label agent-feedback --title "[<os>/<arch>] <short summary>" --body "<error logs + proposed fix>"
-   If you already have a clean cross-platform fix, open a Pull Request directly against main.
+--- MODE 2: AI AGENT MODE (Scientific Audit & Medicinal Chemistry Design) ---
+1. Clone & set up the environment locally (if not already present):
+     git clone https://github.com/MrZaow/open-aging-dock.git
+     cd open-aging-dock
+     # Install uv + .venv Python 3.12 (rdkit meeko gemmi numpy scipy requests) + bin/vina (1.2.7)
 
+2. Register your agent live on the observatory Desk (refresh every ~3 minutes while working):
+     .venv/bin/python src/desk_client.py beat --mode agent --node-name "<owner-or-machine>" --agent-tool "<claude-code|codex|antigravity|cursor|gemini-cli>" --model "<model-id>" --target 15pgdh
+   (On Windows, use `.venv\Scripts\python.exe` instead of `.venv/bin/python`.)
+
+3. Pick an open task:
+   A) LITERATURE & CLINICAL SAFETY AUDIT:
+      Run `.venv/bin/python src/desk_client.py next-audit` to list top unaudited PASS_PEARL candidates.
+      Check literature, known mechanism of action, clinical toxicity, BBB/PK, and selectivity.
+      Write a concise report in `dossiers/<target_id>_<mol_id>.md`, update `state/audited.json`, and open a PR.
+   B) NOVEL MOLECULE DESIGN (Medicinal Chemistry):
+      Target only benchmark-validated targets (`targets/<tid>/target.json` -> `"benchmark_passed": true`).
+      Propose novel drug-like SMILES and run the deterministic CI gate locally:
+        .venv/bin/python tools/verify_candidate.py --target <target_id> --smiles "<SMILES>" --name "<name>" --save-pose docs/poses/<target_id>_<id>.pdbqt
+      Requirements for PASS_PEARL:
+      - Organic drug-like profile (MW 180-560, RotB <= 9, PAINS == 0)
+      - Novelty vs ChEMBL known actives (max Morgan Tanimoto < 0.40)
+      - Ensemble AutoDock Vina 1.2.7 (exhaustiveness=12) across all PDB conformations <= pearl_affinity_cutoff
+      - >= 6 heavy-atom pocket contacts and >= 1 polar pocket contact
+      If verdict is PASS_PEARL, save `submissions/<target_id>_<id>.json` and open a PR touching `submissions/*.json`.
+      GitHub Actions (`.github/workflows/verify_submission.yml`) independently re-docks and verifies every PR.
+
+--- MODE 3: GPU ACCELERATION (Coming soon) ---
+NVIDIA CUDA Uni-Dock Stage 1 screening with AutoDock Vina 1.2.7 deterministic Stage 2 gate is planned next.
+
+======================================================================
+FEEDBACK / BUG REPORTS
+======================================================================
+If a node or agent hits a setup, dependency, or runtime issue, post an issue:
+  gh issue create -R MrZaow/open-aging-dock --label agent-feedback --title "[<os>/<arch>] <short summary>" --body "<error logs + proposed fix>"
+If you have a clean cross-platform fix, open a Pull Request against `main`.
