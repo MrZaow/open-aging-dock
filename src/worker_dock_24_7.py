@@ -10,8 +10,10 @@ import argparse
 import csv
 import ctypes
 import json
+import shutil
 import socket
 import sqlite3
+import subprocess
 import sys
 import time
 from concurrent.futures import ProcessPoolExecutor, as_completed
@@ -400,6 +402,35 @@ def export_submission(
     return out_path
 
 
+def auto_submit_to_github(sub_path: Path, node_name: str) -> None:
+    """Commit and push verified candidate to a contributor branch + optional PR (non-fatal)."""
+    safe_node = "".join(c if c.isalnum() or c in "-_" else "-" for c in node_name).strip("-") or "node"
+    branch = f"node/{safe_node}"
+    try:
+        cur = subprocess.run(
+            ["git", "rev-parse", "--abbrev-ref", "HEAD"],
+            cwd=ROOT_DIR, capture_output=True, text=True, check=True,
+        ).stdout.strip()
+        if cur != branch:
+            subprocess.run(["git", "checkout", "-B", branch], cwd=ROOT_DIR, check=True, capture_output=True, text=True)
+        subprocess.run(["git", "add", str(sub_path)], cwd=ROOT_DIR, check=True, capture_output=True, text=True)
+        diff = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT_DIR)
+        if diff.returncode != 0:
+            subprocess.run(
+                ["git", "commit", "-m", f"Add verified 3D candidate {sub_path.stem} from {safe_node}"],
+                cwd=ROOT_DIR, check=True, capture_output=True, text=True,
+            )
+            subprocess.run(["git", "push", "-u", "origin", branch], cwd=ROOT_DIR, check=True, capture_output=True, text=True)
+            if shutil.which("gh"):
+                subprocess.run(
+                    ["gh", "pr", "create", "--fill", "--base", "main", "--head", branch],
+                    cwd=ROOT_DIR, capture_output=True, text=True,
+                )
+            print(f"[auto-submit] Pushed {sub_path.name} on branch {branch}")
+    except Exception as exc:
+        print(f"[auto-submit] Non-fatal git push skipped ({exc})")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="OpenAgingDock 24/7 sharded 3D docking worker.")
     parser.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 4) - 2))
@@ -407,6 +438,7 @@ def main() -> None:
     parser.add_argument("--targets", default="all", help="Comma-separated target IDs or 'all'")
     parser.add_argument("--shards", default="all", help="'all', 'even', 'odd', or comma-separated shard names/stems")
     parser.add_argument("--node-name", default=socket.gethostname(), help="Machine identifier for submissions")
+    parser.add_argument("--auto-submit", action="store_true", help="Auto commit/push verified submissions to GitHub.")
     parser.add_argument("--smoke-test", action="store_true", help="Fast bounded verification run.")
     parser.add_argument("--max-minutes", type=float, default=0.0)
     args = parser.parse_args()
@@ -579,7 +611,9 @@ def main() -> None:
                                     n_pc, n_pol, res_str, pose_rel, datetime.now(timezone.utc).isoformat(),
                                 ),
                             )
-                            export_submission(tid, m, vr, ROOT_DIR / "docs" / pose_rel, args.node_name)
+                            sub_path = export_submission(tid, m, vr, ROOT_DIR / "docs" / pose_rel, args.node_name)
+                            if args.auto_submit:
+                                auto_submit_to_github(sub_path, args.node_name)
                             n_pearls += 1
 
                     conn.commit()

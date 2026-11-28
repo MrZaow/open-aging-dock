@@ -1,0 +1,69 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+REPO_URL="https://github.com/MrZaow/open-aging-dock.git"
+DEFAULT_DIR="$HOME/open-aging-dock"
+
+echo "=== OpenAgingDock — Rejoindre le calcul 3D distribué ==="
+
+# 1. Resolve or clone repository
+if [ -f "src/worker_dock_24_7.py" ]; then
+  cd "$(pwd)"
+elif [ -n "${BASH_SOURCE[0]:-}" ] && [ -f "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/src/worker_dock_24_7.py" ]; then
+  cd "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+elif [ -n "${BASH_SOURCE[0]:-}" ] && [ -f "$(cd "$(dirname "${BASH_SOURCE[0]}")/.." 2>/dev/null && pwd)/src/worker_dock_24_7.py" ]; then
+  cd "$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+else
+  if [ -d "$DEFAULT_DIR/.git" ]; then
+    git -C "$DEFAULT_DIR" pull --ff-only || true
+  else
+    git clone "$REPO_URL" "$DEFAULT_DIR"
+  fi
+  cd "$DEFAULT_DIR"
+fi
+
+# 2. Ensure uv is installed
+if ! command -v uv >/dev/null 2>&1; then
+  echo "[1/4] Installation rapide de uv..."
+  curl -LsSf https://astral.sh/uv/install.sh | sh
+  export PATH="$HOME/.local/bin:$PATH"
+fi
+
+# 3. Create native Python 3.12 + RDKit/Meeko/Gemmi venv if missing
+if [ ! -x ".venv/bin/python" ]; then
+  echo "[2/4] Installation Python 3.12 + RDKit / Meeko / Gemmi..."
+  uv venv --python 3.12 .venv
+  uv pip install --python .venv/bin/python rdkit meeko gemmi numpy scipy requests
+fi
+
+# 4. Download native AutoDock Vina 1.2.7 binary if missing
+if [ ! -x "bin/vina" ]; then
+  OS="$(uname -s)"
+  ARCH="$(uname -m)"
+  case "${OS}_${ARCH}" in
+    Darwin_arm64)  ASSET="vina_1.2.7_mac_aarch64" ;;
+    Darwin_x86_64) ASSET="vina_1.2.7_mac_x86_64" ;;
+    Linux_x86_64)  ASSET="vina_1.2.7_linux_x86_64" ;;
+    *)
+      echo "Plateforme non supportée automatiquement: ${OS}_${ARCH}" >&2
+      exit 1
+      ;;
+  esac
+  echo "[3/4] Téléchargement d'AutoDock Vina 1.2.7 ($ASSET)..."
+  mkdir -p bin
+  curl -fsSL -o bin/vina "https://github.com/ccsb-scripps/AutoDock-Vina/releases/download/v1.2.7/$ASSET"
+  chmod +x bin/vina
+fi
+
+# 5. Launch 24/7 sharded worker with auto-submit
+NCPU="$(sysctl -n hw.ncpu 2>/dev/null || nproc 2>/dev/null || echo 4)"
+WORKERS=$(( NCPU > 3 ? NCPU - 2 : 2 ))
+NODE_NAME="${OAD_NODE:-$(hostname -s 2>/dev/null || hostname)}"
+SHARDS="${OAD_SHARDS:-odd}"
+
+echo "[4/4] Lancement du worker : node=$NODE_NAME | coeurs=$WORKERS | shards=$SHARDS | auto-submit=ON"
+if [ "$(uname -s)" = "Darwin" ]; then
+  exec caffeinate -is .venv/bin/python -u src/worker_dock_24_7.py --workers "$WORKERS" --shards "$SHARDS" --node-name "$NODE_NAME" --auto-submit
+else
+  exec nice -n 10 .venv/bin/python -u src/worker_dock_24_7.py --workers "$WORKERS" --shards "$SHARDS" --node-name "$NODE_NAME" --auto-submit
+fi

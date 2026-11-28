@@ -68,7 +68,12 @@ from dock_core import (
 
 TARGETS_DIR = ROOT_DIR / "targets"
 VINA_EXE = resolve_vina_exe(ROOT_DIR)
-BROAD_SAMPLES = Path(r"c:\Users\banz7\Documents\Antigravity\PEqualNP\aging_repurpose\data\raw\repurposing_samples_20200324.txt")
+BROAD_SAMPLES = Path(
+    os.environ.get(
+        "OAD_BROAD_SAMPLES",
+        str(ROOT_DIR.parent / "aging_repurpose" / "data" / "raw" / "repurposing_samples_20200324.txt"),
+    )
+)
 
 
 def select_diverse_actives(actives: list[dict], max_n: int = 25, sim_cap: float = 0.65) -> list[dict]:

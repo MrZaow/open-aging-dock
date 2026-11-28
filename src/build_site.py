@@ -228,6 +228,11 @@ _INDEX_HTML = """<!DOCTYPE html>
     .sub { color:var(--muted); font-size:13px; margin-top:4px; }
     .wrap { max-width:1380px; margin:0 auto; padding:20px 24px; }
     .disclaimer { background:#182038; border:1px solid #854d0e; border-left:4px solid #f59e0b; border-radius:10px; padding:12px 16px; margin-bottom:16px; font-size:12.5px; line-height:1.5; color:#e2e8f0; display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    .join-box { background:#10182e; border:1px solid #2b3d6b; border-radius:10px; padding:12px 16px; margin-bottom:16px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; }
+    .join-cmd { background:#060913; border:1px solid var(--border); border-radius:8px; padding:8px 12px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; color:#7dd3fc; flex:1; min-width:260px; overflow-x:auto; white-space:nowrap; }
+    .btn-copy { background:#1e3a5f; border:1px solid var(--accent); color:#e0f2fe; border-radius:8px; padding:7px 12px; font-size:12px; font-weight:600; cursor:pointer; }
+    .btn-copy:hover { background:#254b7a; }
+    .join-link { color:var(--accent); font-size:12px; text-decoration:none; font-weight:600; }
     .ladder { display:inline-flex; gap:6px; align-items:center; flex-wrap:wrap; }
     .step-chip { background:#0f1629; border:1px solid var(--border); border-radius:6px; padding:2px 8px; font-size:11px; font-weight:600; color:#cbd5e1; }
     .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; margin-bottom:20px; }
@@ -281,6 +286,12 @@ _INDEX_HTML = """<!DOCTYPE html>
         <span class="step-chip">2. AUDITÉ IA (littérature &amp; sécurité)</span> →
         <span class="step-chip">3. VALIDÉ LABO (IC50 expérimental)</span>
       </span>
+    </div>
+    <div class="join-box">
+      <div style="font-size:12.5px;font-weight:600;color:#e2e8f0">⚡ Rejoindre le calcul 3D en 1 commande (Mac M1 / Linux / Agent IA) :</div>
+      <div class="join-cmd" id="joinCmd">git clone https://github.com/MrZaow/open-aging-dock.git &amp;&amp; bash open-aging-dock/join.sh</div>
+      <button class="btn-copy" id="copyBtn" onclick="copyJoinCmd()">Copier</button>
+      <a class="join-link" href="join.txt" target="_blank">Guide agents IA (join.txt)</a>
     </div>
     <div class="stats" id="summaryStats"></div>
     <div class="tabs" id="targetTabs"></div>
@@ -446,6 +457,17 @@ function showPose(tid, poseId, rowIdx) {
     ${auditLine}<br>
     SMILES : <code>${row.smiles}</code>
   `;
+}
+
+function copyJoinCmd() {
+  const txt = document.getElementById("joinCmd").textContent;
+  const btn = document.getElementById("copyBtn");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => {
+      btn.textContent = "Copié ✓";
+      setTimeout(() => { btn.textContent = "Copier"; }, 1800);
+    });
+  }
 }
 
 window.addEventListener("DOMContentLoaded", init);

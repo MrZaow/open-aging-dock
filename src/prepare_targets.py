@@ -21,13 +21,18 @@ from rdkit import Chem
 ROOT_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT_DIR / "src"))
 
-from dock_core import morgan_fp, prepare_ligand_pdbqt, run_vina_dock, standardize_and_profile
+from dock_core import morgan_fp, prepare_ligand_pdbqt, resolve_vina_exe, run_vina_dock, standardize_and_profile
 
 TARGETS_DIR = ROOT_DIR / "targets"
 RAW_DIR = ROOT_DIR / "data" / "raw"
-VINA_EXE = ROOT_DIR / "bin" / "vina.exe"
-CHEMBL_CLI = Path(r"C:\Users\banz7\.gemini\config\plugins\chemistry\skills\chembl_database\scripts\chembl_api.py")
-UV_EXE = Path(os.environ.get("USERPROFILE", str(Path.home()))) / ".local" / "bin" / "uv.exe"
+VINA_EXE = resolve_vina_exe(ROOT_DIR)
+CHEMBL_CLI = Path(
+    os.environ.get(
+        "OAD_CHEMBL_CLI",
+        str(Path.home() / ".gemini" / "config" / "plugins" / "chemistry" / "skills" / "chembl_database" / "scripts" / "chembl_api.py"),
+    )
+)
+UV_EXE = Path(os.environ.get("USERPROFILE", str(Path.home()))) / ".local" / "bin" / ("uv.exe" if os.name == "nt" else "uv")
 
 TARGET_SPECS = {
     "15pgdh": {

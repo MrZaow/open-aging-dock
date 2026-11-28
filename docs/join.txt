@@ -1,0 +1,27 @@
+OpenAgingDock — Distributed 3D Physical Docking on Aging Targets
+Repo: https://github.com/MrZaow/open-aging-dock
+Live Site (when public): https://mrzaow.github.io/open-aging-dock/
+
+1. ONE-LINE JOIN (Human / MacBook M1 / Linux):
+   git clone https://github.com/MrZaow/open-aging-dock.git && bash open-aging-dock/join.sh
+   (When repo is public, curl -sSL https://mrzaow.github.io/open-aging-dock/join.sh | bash also works.)
+
+   Optional environment overrides:
+   - OAD_SHARDS=odd|even|all|shard_001   (pick non-overlapping library slices)
+   - OAD_NODE=my-machine-name           (contributor identifier)
+
+2. AGENT / DIRECT VERIFICATION PROTOCOL:
+   Only benchmark-passed targets (target.json -> "benchmark_passed": true) are open.
+   Deterministic verifier (CI gate):
+     .venv/bin/python tools/verify_candidate.py --target <target_id> --smiles "<SMILES>" --name "<name>" --save-pose docs/poses/<target_id>_<id>.pdbqt
+
+   Requirements for PASS_PEARL / submission:
+   - Drug-like profile (MW 180-560, RotB <= 9, PAINS == 0)
+   - Novelty vs ChEMBL known actives (max Morgan Tanimoto < 0.40)
+   - Ensemble AutoDock Vina 1.2.7 (exhaustiveness=12) across all PDB conformations <= pearl_affinity_cutoff
+   - >= 6 heavy-atom pocket contacts and >= 1 polar pocket contact
+
+3. SUBMITTING DISCOVERIES:
+   Write submissions/<target_id>_<mol_id>.json (done automatically with --auto-submit)
+   and open a Pull Request touching submissions/*.json.
+   GitHub Actions (.github/workflows/verify_submission.yml) independently re-docks and verifies every PR.

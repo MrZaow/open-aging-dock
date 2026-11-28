@@ -22,8 +22,18 @@ from dock_core import standardize_and_profile
 RAW_DIR = ROOT_DIR / "data" / "raw"
 SHARDS_DIR = ROOT_DIR / "data" / "shards"
 
-BROAD_SAMPLES = Path(r"c:\Users\banz7\Documents\Antigravity\PEqualNP\aging_repurpose\data\raw\repurposing_samples_20200324.txt")
-BROAD_DRUGS = Path(r"c:\Users\banz7\Documents\Antigravity\PEqualNP\aging_repurpose\data\raw\repurposing_drugs_20200324.txt")
+BROAD_SAMPLES = Path(
+    os.environ.get(
+        "OAD_BROAD_SAMPLES",
+        str(ROOT_DIR.parent / "aging_repurpose" / "data" / "raw" / "repurposing_samples_20200324.txt"),
+    )
+)
+BROAD_DRUGS = Path(
+    os.environ.get(
+        "OAD_BROAD_DRUGS",
+        str(ROOT_DIR.parent / "aging_repurpose" / "data" / "raw" / "repurposing_drugs_20200324.txt"),
+    )
+)
 CHEMBL_CHEMREPS_URL = "https://ftp.ebi.ac.uk/pub/databases/chembl/ChEMBLdb/latest/chembl_37_chemreps.txt.gz"
 
 
