@@ -49,6 +49,12 @@ def get_or_create_node_id(state_dir: Path | None = None) -> str:
     return new_id
 
 
+def default_anonymous_node_name(state_dir: Path | None = None) -> str:
+    """Return a stable anonymous alias (e.g. 'node-a7f3c2') instead of leaking OS hostname."""
+    nid = get_or_create_node_id(state_dir).replace("-", "")
+    return f"node-{nid[:6]}"
+
+
 def _rpc_call(fn_name: str, payload: dict[str, Any], timeout_s: float = 6.0) -> Any | None:
     """Call a Supabase PostgREST RPC endpoint safely without crashing the caller."""
     if not desk_enabled():
@@ -92,7 +98,7 @@ def send_heartbeat(
         "oad_heartbeat",
         {
             "p_node_id": node_id,
-            "p_node_name": node_name or socket.gethostname(),
+            "p_node_name": node_name or default_anonymous_node_name(state_dir),
             "p_mode": mode,
             "p_os": platform.system(),
             "p_arch": platform.machine(),
@@ -122,7 +128,7 @@ def claim_shard(
         "oad_claim_shard",
         {
             "p_node_id": node_id,
-            "p_node_name": node_name or socket.gethostname(),
+            "p_node_name": node_name or default_anonymous_node_name(state_dir),
             "p_target_id": target_id,
             "p_available_shards": available_shards,
             "p_lease_minutes": int(lease_minutes),
@@ -254,7 +260,7 @@ def main() -> None:
 
     p_beat = subparsers.add_parser("beat", help="Send an agent/worker heartbeat")
     p_beat.add_argument("--mode", default="agent", choices=["cpu", "agent", "gpu"])
-    p_beat.add_argument("--node-name", default=socket.gethostname())
+    p_beat.add_argument("--node-name", default="")
     p_beat.add_argument("--cores", type=int, default=0)
     p_beat.add_argument("--target", default="")
     p_beat.add_argument("--shard", default="")

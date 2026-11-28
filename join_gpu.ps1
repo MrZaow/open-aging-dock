@@ -51,10 +51,14 @@ if (-not (Test-Path $VenvPython)) {
 }
 & $uvExe pip install --python $VenvPython openmm pdbfixer
 
-$NodeName = if ($env:OAD_NODE) { $env:OAD_NODE } else { $env:COMPUTERNAME }
+$NodeName = if ($env:OAD_NODE) { $env:OAD_NODE } else { "" }
+$DisplayNode = if ($NodeName) { $NodeName } else { "auto-anonyme" }
 $MaxCands = if ($env:OAD_GPU_MAX) { [int]$env:OAD_GPU_MAX } else { 10 }
 $PsLen = if ($env:OAD_GPU_PS) { [double]$env:OAD_GPU_PS } else { 50.0 }
 $env:OPENBLAS_CORETYPE = "SANDYBRIDGE"
 
-Write-Host "[GPU] Lancement de la validation MD 310 K ($PsLen ps, max=$MaxCands candidats) sur $NodeName..." -ForegroundColor Green
-& $VenvPython -u "src\worker_gpu_md.py" --node-name $NodeName --max-candidates $MaxCands --ps $PsLen
+$GpuArgs = @("-u", "src\worker_gpu_md.py", "--max-candidates", "$MaxCands", "--ps", "$PsLen")
+if ($NodeName) { $GpuArgs += @("--node-name", $NodeName) }
+
+Write-Host "[GPU] Lancement de la validation MD 310 K ($PsLen ps, max=$MaxCands candidats) sur $DisplayNode..." -ForegroundColor Green
+& $VenvPython @GpuArgs

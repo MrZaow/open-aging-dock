@@ -70,25 +70,31 @@ if (-not (Test-Path $VinaExe)) {
     Invoke-WebRequest -Uri $VinaUrl -OutFile $VinaExe -UseBasicParsing
 }
 
-# 5. Launch low-priority worker with auto-update loop (leaves 2 CPU cores free, zero GitHub account required)
+# 5. Launch safe-by-default low-priority worker (leaves 2 CPU cores free, opt-in GitHub submit & auto-update)
 $LogicalCpu = (Get-CimInstance Win32_ComputerSystem).NumberOfLogicalProcessors
 if (-not $LogicalCpu -or $LogicalCpu -lt 2) { $LogicalCpu = 4 }
 $DefaultWorkers = if ($LogicalCpu -gt 3) { $LogicalCpu - 2 } else { 2 }
 $Workers = if ($env:OAD_WORKERS) { [int]$env:OAD_WORKERS } else { $DefaultWorkers }
-$NodeName = if ($env:OAD_NODE) { $env:OAD_NODE } else { $env:COMPUTERNAME }
+$NodeName = if ($env:OAD_NODE) { $env:OAD_NODE } else { "" }
+$DisplayNode = if ($NodeName) { $NodeName } else { "auto-anonyme" }
 $Shards = if ($env:OAD_SHARDS) { $env:OAD_SHARDS } else { "auto" }
 
 $env:OPENBLAS_CORETYPE = "SANDYBRIDGE"
 
+$WorkerArgs = @("-u", "src\worker_dock_24_7.py", "--workers", "$Workers", "--shards", "$Shards", "--low-priority")
+if ($NodeName) { $WorkerArgs += @("--node-name", $NodeName) }
+if ($env:OAD_GITHUB_SUBMIT -eq "1") { $WorkerArgs += "--auto-submit" }
+if ($env:OAD_AUTO_UPDATE -eq "1") { $WorkerArgs += "--auto-update" }
+
 Write-Host ""
-Write-Host "[4/4] Lancement du worker : node=$NodeName | coeurs=$Workers/$LogicalCpu | shards=$Shards" -ForegroundColor Green
-Write-Host "      Priorite basse activee (le PC reste fluide, 0 token IA, aucun compte GitHub requis)."
+Write-Host "[4/4] Lancement du worker : node=$DisplayNode | coeurs=$Workers/$LogicalCpu | shards=$Shards" -ForegroundColor Green
+Write-Host "      Mode sur par defaut : alias anonyme | 0 acces GitHub | 0 auto-update distant (OAD_OFFLINE=1 supporte)."
 Write-Host "      Appuie sur Ctrl+C a tout moment pour arreter proprement."
 Write-Host ""
 
 while ($true) {
-    & $VenvPython -u "src\worker_dock_24_7.py" --workers $Workers --shards $Shards --node-name $NodeName --low-priority --auto-submit --auto-update
-    if ($LASTEXITCODE -eq 42) {
+    & $VenvPython @WorkerArgs
+    if ($env:OAD_AUTO_UPDATE -eq "1" -and $LASTEXITCODE -eq 42) {
         Write-Host "[auto-update] Mise a jour detectee sur origin/main, redemarrage automatique..." -ForegroundColor Yellow
         if (Test-Path (Join-Path $WorkDir ".git")) {
             git -C $WorkDir checkout -- docs/ results/ 2>$null | Out-Null

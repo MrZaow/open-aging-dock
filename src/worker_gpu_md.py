@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT_DIR / "src"))
 sys.path.insert(0, str(ROOT_DIR / "tools"))
 
 from build_site import build_site
-from desk_client import send_heartbeat
+from desk_client import default_anonymous_node_name, send_heartbeat
 from gpu_md_validate import GPU_MD_PATH, save_gpu_md_result, validate_candidate_md
 
 STATE_DIR = ROOT_DIR / "state"
@@ -68,9 +68,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="OpenAgingDock GPU Molecular Dynamics worker (OpenMM 310 K).")
     parser.add_argument("--max-candidates", type=int, default=20)
     parser.add_argument("--ps", type=float, default=50.0)
-    parser.add_argument("--node-name", default=socket.gethostname())
+    parser.add_argument("--node-name", default="")
     parser.add_argument("--no-desk", action="store_true")
     args = parser.parse_args()
+    args.node_name = (args.node_name or os.environ.get("OAD_NODE", "")).strip() or default_anonymous_node_name(STATE_DIR)
 
     candidates = _select_candidates(args.max_candidates)
     if not candidates:

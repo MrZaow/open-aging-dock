@@ -74,27 +74,39 @@ if [ ! -x "bin/vina" ]; then
   chmod +x bin/vina
 fi
 
-# 5. Launch 24/7 sharded worker with auto-submit & multi-node Desk sharding
+# 5. Launch safe-by-default low-priority sharded worker (opt-in GitHub submit & auto-update)
 NCPU="$(sysctl -n hw.ncpu 2>/dev/null || nproc 2>/dev/null || echo 4)"
 DEFAULT_WORKERS=$(( NCPU > 3 ? NCPU - 2 : 2 ))
 WORKERS="${OAD_WORKERS:-$DEFAULT_WORKERS}"
-NODE_NAME="${OAD_NODE:-$(hostname -s 2>/dev/null || hostname)}"
+NODE_NAME="${OAD_NODE:-}"
 SHARDS="${OAD_SHARDS:-auto}"
 
+EXTRA_ARGS=()
+if [ -n "$NODE_NAME" ]; then
+  EXTRA_ARGS+=(--node-name "$NODE_NAME")
+fi
+if [ "${OAD_GITHUB_SUBMIT:-0}" = "1" ]; then
+  EXTRA_ARGS+=(--auto-submit)
+fi
+if [ "${OAD_AUTO_UPDATE:-0}" = "1" ]; then
+  EXTRA_ARGS+=(--auto-update)
+fi
+
 echo ""
-echo "[4/4] Lancement du worker : node=$NODE_NAME | coeurs=$WORKERS/$NCPU | shards=$SHARDS"
-echo "      Basse priorité activée (0 token IA, aucun compte GitHub requis, Ctrl+C pour arrêter)."
+echo "[4/4] Lancement du worker : node=${NODE_NAME:-auto-anonyme} | coeurs=$WORKERS/$NCPU | shards=$SHARDS"
+echo "      Mode sûr par défaut : alias anonyme · 0 accès GitHub · 0 auto-update distant (OAD_OFFLINE=1 supporté)."
+echo "      Ctrl+C pour arrêter proprement."
 echo ""
 while true; do
   set +e
   if [ "$(uname -s)" = "Darwin" ]; then
-    caffeinate -is .venv/bin/python -u src/worker_dock_24_7.py --workers "$WORKERS" --shards "$SHARDS" --node-name "$NODE_NAME" --auto-submit --auto-update
+    caffeinate -is .venv/bin/python -u src/worker_dock_24_7.py --workers "$WORKERS" --shards "$SHARDS" "${EXTRA_ARGS[@]}"
   else
-    nice -n 10 .venv/bin/python -u src/worker_dock_24_7.py --workers "$WORKERS" --shards "$SHARDS" --node-name "$NODE_NAME" --auto-submit --auto-update
+    nice -n 10 .venv/bin/python -u src/worker_dock_24_7.py --workers "$WORKERS" --shards "$SHARDS" "${EXTRA_ARGS[@]}"
   fi
   rc=$?
   set -e
-  if [ "$rc" -eq 42 ]; then
+  if [ "${OAD_AUTO_UPDATE:-0}" = "1" ] && [ "$rc" -eq 42 ]; then
     echo "[auto-update] Mise à jour détectée sur origin/main, redémarrage automatique..."
     if has_real_git && [ -d ".git" ]; then
       git checkout -- docs/ results/ 2>/dev/null || true

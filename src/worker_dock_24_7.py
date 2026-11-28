@@ -32,7 +32,7 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT_DIR / "src"))
 sys.path.insert(0, str(ROOT_DIR / "tools"))
 
-from desk_client import claim_shard, complete_shard, send_heartbeat, submit_candidate_to_desk
+from desk_client import claim_shard, complete_shard, default_anonymous_node_name, send_heartbeat, submit_candidate_to_desk
 from dock_core import ORGANIC_ELEMENTS, max_tanimoto_to_fps, prepare_ligand_pdbqt, resolve_vina_exe, run_vina_dock
 from verify_candidate import verify_candidate
 
@@ -600,7 +600,7 @@ def main() -> None:
     parser.add_argument("--low-priority", action="store_true", default=True)
     parser.add_argument("--targets", default="all", help="Comma-separated target IDs or 'all'")
     parser.add_argument("--shards", default="all", help="'all', 'even', 'odd', or comma-separated shard names/stems")
-    parser.add_argument("--node-name", default=socket.gethostname(), help="Machine identifier for submissions")
+    parser.add_argument("--node-name", default="", help="Optional contributor alias (defaults to anonymous node-<hex>)")
     parser.add_argument("--auto-submit", action="store_true", help="Auto commit/push verified submissions to GitHub.")
     parser.add_argument(
         "--gh-submit-interval",
@@ -613,6 +613,7 @@ def main() -> None:
     parser.add_argument("--smoke-test", action="store_true", help="Fast bounded verification run.")
     parser.add_argument("--max-minutes", type=float, default=0.0)
     args = parser.parse_args()
+    args.node_name = (args.node_name or os.environ.get("OAD_NODE", "")).strip() or default_anonymous_node_name(STATE_DIR)
 
     if args.low_priority:
         set_low_priority()

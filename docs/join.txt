@@ -50,9 +50,23 @@ Lend idle CPU cores in low priority (leaves 2 cores free, auto-leases shards via
       curl -sSL https://mrzaow.github.io/open-aging-dock/join.sh | bash
 
 Optional environment variables:
-  - OAD_NODE="my-name"                 (display name on the live observatory)
+  - OAD_NODE="my-alias"                (display name on the live observatory; defaults to anonymous node-<6hex>)
   - OAD_WORKERS=6                      (override number of CPU worker processes)
   - OAD_SHARDS=auto|odd|even|shard_001 (Desk auto-leases non-overlapping shards by default)
+  - OAD_OFFLINE=1                      (disable all Desk network telemetry & run 100% locally)
+  - OAD_AUTO_UPDATE=1                  (opt-in only: pull & restart on new main commits)
+  - OAD_GITHUB_SUBMIT=1                (opt-in only: push verified hits via your local gh/git credentials)
+
+======================================================================
+SECURITY & PRIVACY (SAFE BY DEFAULT)
+======================================================================
+1. No silent upstream code execution: `--auto-update` is OFF by default.
+   Updates only happen when you explicitly pull/rerun (or set `OAD_AUTO_UPDATE=1`).
+2. No access to your Git/GitHub (`gh`) account: `--auto-submit` is OFF by default.
+   Verified CPU candidates are uploaded anonymously to the Desk (`--auto-submit` is opt-in via `OAD_GITHUB_SUBMIT=1`).
+3. No OS hostname leaked: defaults to a persistent random local alias `node-<6hex>` in `state/node_id.txt`.
+   Set `OAD_NODE="your-alias"` only if you want a custom public handle.
+4. Full offline mode: set `OAD_OFFLINE=1` (or pass `--no-desk`) to cut all Desk network calls.
 
 ======================================================================
 FEEDBACK / BUG REPORTS
