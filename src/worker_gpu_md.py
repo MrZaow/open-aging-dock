@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT_DIR / "src"))
 sys.path.insert(0, str(ROOT_DIR / "tools"))
 
 from build_site import build_site
-from desk_client import default_anonymous_node_name, send_heartbeat
+from desk_client import default_anonymous_node_name, send_heartbeat, submit_gpu_md_to_desk
 from gpu_md_validate import GPU_MD_PATH, save_gpu_md_result, validate_candidate_md
 
 STATE_DIR = ROOT_DIR / "state"
@@ -68,10 +68,15 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="OpenAgingDock GPU Molecular Dynamics worker (OpenMM 310 K).")
     parser.add_argument("--max-candidates", type=int, default=20)
     parser.add_argument("--ps", type=float, default=50.0)
+    parser.add_argument("--replicates", type=int, default=1)
+    parser.add_argument("--deep", action="store_true", help="Level-2 validation (3x100 ps + ΔE interaction)")
     parser.add_argument("--node-name", default="")
     parser.add_argument("--no-desk", action="store_true")
     args = parser.parse_args()
-    args.node_name = (args.node_name or os.environ.get("OAD_NODE", "")).strip() or default_anonymous_node_name(STATE_DIR)
+    if args.deep:
+        args.ps = max(args.ps, 100.0)
+        args.replicates = max(args.replicates, 3)
+    args.node_name = (args.node_name or os.environ.get("OAD_NODE", "")).strip() or default_anonymous_node_name(STATE_DIR, mode="gpu")
 
     candidates = _select_candidates(args.max_candidates)
     if not candidates:
@@ -126,11 +131,14 @@ def main() -> None:
                     name=sub.get("name", mid),
                     pose_pdbqt=sub.get("pose_pdbqt", ""),
                     ps=args.ps,
+                    replicates=args.replicates,
                 )
             except Exception as exc:
                 print(f"  -> SKIP ({tid}_{mid}): {exc}")
                 continue
             save_gpu_md_result(res)
+            if not args.no_desk:
+                submit_gpu_md_to_desk({**res, "node_name": args.node_name}, state_dir=STATE_DIR)
             hb_state["docked_count"] += 1
             if res["verdict"] == "STABLE_BINDER":
                 hb_state["pearls_count"] += 1

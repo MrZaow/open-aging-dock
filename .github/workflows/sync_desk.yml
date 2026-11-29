@@ -15,6 +15,8 @@ permissions:
 jobs:
   sync:
     runs-on: ubuntu-latest
+    outputs:
+      pushed: ${{ steps.commit_push.outputs.pushed }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,20 +36,48 @@ jobs:
           chmod +x bin/vina
           ./bin/vina --version
 
-      - name: Verify pending Desk submissions
+      - name: Verify pending Desk submissions, GPU MD runs, and AI audits
         env:
           OAD_SUPABASE_SERVICE_KEY: ${{ secrets.OAD_SUPABASE_SERVICE_KEY }}
-        run: .venv/bin/python tools/sync_desk_submissions.py --limit 15
+        run: .venv/bin/python tools/sync_desk_submissions.py --limit 40 --workers 4
 
-      - name: Commit and push newly verified submissions
+      - name: Commit and push newly verified Desk data
+        id: commit_push
         run: |
-          if [ -n "$(git status --porcelain submissions/ docs/poses/)" ]; then
+          if [ -n "$(git status --porcelain submissions/ docs/poses/ docs/index.html docs/data.json docs/site_data.js state/gpu_md_results.json state/audited.json dossiers/)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add submissions/ docs/poses/
-            git commit -m "Sync verified Desk submissions"
+            git add submissions/ docs/poses/ docs/index.html docs/data.json docs/site_data.js state/gpu_md_results.json state/audited.json dossiers/
+            if git diff --cached --quiet; then
+              echo "pushed=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            git commit -m "Sync verified Desk submissions, GPU MD & AI audits"
             git pull --rebase origin main
             git push origin main
+            echo "pushed=true" >> "$GITHUB_OUTPUT"
           else
             echo "No new verified Desk submissions."
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
           fi
+
+  deploy:
+    needs: sync
+    if: needs.sync.outputs.pushed == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - id: deployment
+        uses: actions/deploy-pages@v4

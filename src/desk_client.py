@@ -35,11 +35,13 @@ def get_desk_config() -> tuple[str, str]:
     return url, key
 
 
-def get_or_create_node_id(state_dir: Path | None = None) -> str:
-    """Persist a stable anonymous UUID per installation in state/node_id.txt."""
+def get_or_create_node_id(state_dir: Path | None = None, mode: str = "") -> str:
+    """Persist a stable anonymous UUID per installation and mode in state/node_id[_mode].txt."""
     sdir = state_dir or DEFAULT_STATE_DIR
     sdir.mkdir(parents=True, exist_ok=True)
-    id_file = sdir / "node_id.txt"
+    clean_mode = mode.strip().lower() if mode else ""
+    fname = f"node_id_{clean_mode}.txt" if clean_mode in ("cpu", "gpu", "agent") else "node_id.txt"
+    id_file = sdir / fname
     if id_file.exists():
         existing = id_file.read_text(encoding="utf-8", errors="replace").strip()
         if existing:
@@ -49,9 +51,9 @@ def get_or_create_node_id(state_dir: Path | None = None) -> str:
     return new_id
 
 
-def default_anonymous_node_name(state_dir: Path | None = None) -> str:
+def default_anonymous_node_name(state_dir: Path | None = None, mode: str = "") -> str:
     """Return a stable anonymous alias (e.g. 'node-a7f3c2') instead of leaking OS hostname."""
-    nid = get_or_create_node_id(state_dir).replace("-", "")
+    nid = get_or_create_node_id(state_dir, mode=mode).replace("-", "")
     return f"node-{nid[:6]}"
 
 
@@ -93,12 +95,12 @@ def send_heartbeat(
     state_dir: Path | None = None,
 ) -> dict[str, Any] | None:
     """Report live worker/agent presence to the Supabase Desk."""
-    node_id = get_or_create_node_id(state_dir)
+    node_id = get_or_create_node_id(state_dir, mode=mode)
     return _rpc_call(
         "oad_heartbeat",
         {
             "p_node_id": node_id,
-            "p_node_name": node_name or default_anonymous_node_name(state_dir),
+            "p_node_name": node_name or default_anonymous_node_name(state_dir, mode=mode),
             "p_mode": mode,
             "p_os": platform.system(),
             "p_arch": platform.machine(),
@@ -123,12 +125,12 @@ def claim_shard(
     """Request an unclaimed shard lease from the Desk so contributors avoid overlap."""
     if not available_shards:
         return None
-    node_id = get_or_create_node_id(state_dir)
+    node_id = get_or_create_node_id(state_dir, mode="cpu")
     res = _rpc_call(
         "oad_claim_shard",
         {
             "p_node_id": node_id,
-            "p_node_name": node_name or default_anonymous_node_name(state_dir),
+            "p_node_name": node_name or default_anonymous_node_name(state_dir, mode="cpu"),
             "p_target_id": target_id,
             "p_available_shards": available_shards,
             "p_lease_minutes": int(lease_minutes),
@@ -146,7 +148,7 @@ def complete_shard(
     state_dir: Path | None = None,
 ) -> bool:
     """Mark a shard as completed on the Desk."""
-    node_id = get_or_create_node_id(state_dir)
+    node_id = get_or_create_node_id(state_dir, mode="cpu")
     res = _rpc_call(
         "oad_complete_shard",
         {
@@ -165,9 +167,59 @@ def submit_candidate_to_desk(
 ) -> bool:
     """Submit a verified PASS_PEARL candidate to Supabase (works without GitHub auth)."""
     payload = dict(submission_payload)
-    payload.setdefault("node_id", get_or_create_node_id(state_dir))
+    payload.setdefault("node_id", get_or_create_node_id(state_dir, mode="cpu"))
     res = _rpc_call("oad_submit_candidate", {"p_submission": payload}, timeout_s=10.0)
     return bool(isinstance(res, dict) and res.get("ok"))
+
+
+def submit_gpu_md_to_desk(
+    md_payload: dict[str, Any],
+    state_dir: Path | None = None,
+) -> bool:
+    """Submit a GPU Molecular Dynamics result anonymously to the Supabase Desk."""
+    payload = dict(md_payload)
+    payload.setdefault("node_id", get_or_create_node_id(state_dir, mode="gpu"))
+    payload.setdefault("node_name", default_anonymous_node_name(state_dir, mode="gpu"))
+    res = _rpc_call("oad_submit_gpu_md", {"p_payload": payload}, timeout_s=10.0)
+    return bool(isinstance(res, dict) and res.get("ok"))
+
+
+def fetch_pending_gpu_md(
+    limit: int = 50,
+    exclude_ids: list[str] | None = None,
+) -> list[dict[str, Any]]:
+    """Fetch unmerged GPU MD validation records from the Desk."""
+    res = _rpc_call(
+        "oad_fetch_pending_gpu_md",
+        {"p_limit": int(limit), "p_exclude_ids": list(exclude_ids or [])},
+        timeout_s=10.0,
+    )
+    return res if isinstance(res, list) else []
+
+
+def submit_audit_to_desk(
+    audit_payload: dict[str, Any],
+    state_dir: Path | None = None,
+) -> bool:
+    """Submit an AI scientific audit dossier anonymously to the Supabase Desk."""
+    payload = dict(audit_payload)
+    payload.setdefault("node_id", get_or_create_node_id(state_dir, mode="agent"))
+    payload.setdefault("node_name", default_anonymous_node_name(state_dir, mode="agent"))
+    res = _rpc_call("oad_submit_audit", {"p_payload": payload}, timeout_s=10.0)
+    return bool(isinstance(res, dict) and res.get("ok"))
+
+
+def fetch_pending_audits(
+    limit: int = 20,
+    exclude_ids: list[str] | None = None,
+) -> list[dict[str, Any]]:
+    """Fetch unmerged AI audit dossiers from the Desk."""
+    res = _rpc_call(
+        "oad_fetch_pending_audits",
+        {"p_limit": int(limit), "p_exclude_ids": list(exclude_ids or [])},
+        timeout_s=10.0,
+    )
+    return res if isinstance(res, list) else []
 
 
 def fetch_live_status(window_minutes: int = 5) -> dict[str, Any] | None:
@@ -273,6 +325,17 @@ def main() -> None:
     p_lb = subparsers.add_parser("leaderboard", help="Show contributor leaderboard")
     p_lb.add_argument("--limit", type=int, default=20)
 
+    p_sa = subparsers.add_parser("submit-audit", help="Submit an AI audit dossier anonymously to Desk")
+    p_sa.add_argument("--id", required=True, help="Submission ID (e.g. 15pgdh_CHEMBL119639)")
+    p_sa.add_argument("--target", required=True, help="Target ID (e.g. 15pgdh)")
+    p_sa.add_argument("--mol-id", required=True, help="Molecule ID (e.g. CHEMBL119639)")
+    p_sa.add_argument("--verdict", required=True, choices=["PROMISING_NOVEL", "UNCERTAIN_NEEDS_DATA", "REJECTED_CLINICAL_SAFETY"])
+    p_sa.add_argument("--reason", required=True, help="Concise 1-line summary (10-400 chars)")
+    p_sa.add_argument("--dossier-file", required=True, help="Path to Markdown dossier file")
+    p_sa.add_argument("--node-name", default="")
+    p_sa.add_argument("--agent-tool", default="")
+    p_sa.add_argument("--model", default="")
+
     args = parser.parse_args()
     if args.cmd == "status":
         data = fetch_live_status(args.window)
@@ -293,6 +356,22 @@ def main() -> None:
         print(json.dumps(res or {"error": "desk_unreachable"}, indent=2))
     elif args.cmd == "next-audit":
         print(json.dumps(_load_unaudited_candidates(args.limit), indent=2))
+    elif args.cmd == "submit-audit":
+        md_text = Path(args.dossier_file).read_text(encoding="utf-8")
+        ok = submit_audit_to_desk(
+            {
+                "id": args.id,
+                "target_id": args.target,
+                "mol_id": args.mol_id,
+                "verdict": args.verdict,
+                "one_line_reason": args.reason,
+                "dossier_md": md_text,
+                "node_name": args.node_name,
+                "agent_tool": args.agent_tool,
+                "model": args.model,
+            }
+        )
+        print(json.dumps({"ok": ok, "id": args.id}))
 
 
 if __name__ == "__main__":

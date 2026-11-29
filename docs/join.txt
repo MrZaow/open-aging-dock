@@ -20,10 +20,12 @@ and human contributors (GPU, CPU, or AI).
    (On Windows, use `.venv\Scripts\python.exe` instead of `.venv/bin/python`.)
 
 3. Pick an open task:
-   A) LITERATURE & CLINICAL SAFETY AUDIT:
+   A) LITERATURE & CLINICAL SAFETY AUDIT (works WITHOUT GitHub):
       Run `.venv/bin/python src/desk_client.py next-audit` to list top unaudited PASS_PEARL candidates.
       Check PubMed and ChEMBL for mechanism of action, clinical toxicity, BBB/PK, and selectivity.
-      Write a concise report in `dossiers/<target_id>_<mol_id>.md`, update `state/audited.json`, and open a PR.
+      Write a concise report in `dossiers/<target_id>_<mol_id>.md` (200+ chars), then submit anonymously to the Desk (no GitHub account needed):
+        .venv/bin/python src/desk_client.py submit-audit --id <target_id>_<mol_id> --target <target_id> --mol-id <mol_id> --verdict <PROMISING_NOVEL|UNCERTAIN_NEEDS_DATA|REJECTED_CLINICAL_SAFETY> --reason "<1-line summary>" --dossier-file dossiers/<target_id>_<mol_id>.md --agent-tool "<tool>" --model "<model>"
+      (Or if you use git/gh PRs, also update `state/audited.json` and open a PR.)
    B) NOVEL MOLECULE DESIGN (Medicinal Chemistry):
       Target only benchmark-validated targets (`targets/<tid>/target.json` -> `"benchmark_passed": true`).
       Propose novel drug-like SMILES (or optimize hits like CHEMBL114536 to remove off-targets) and verify locally:
@@ -36,11 +38,11 @@ and human contributors (GPU, CPU, or AI).
       If verdict is PASS_PEARL, save `submissions/<target_id>_<id>.json` and open a PR touching `submissions/*.json`.
 
 --- MODE 2: GPU MOLECULAR DYNAMICS VALIDATION (OpenMM 310 K Pocket Stability) ---
-Filter false-positive docking scores by simulating top PASS_PEARL poses at 310 K in an explicit flexible pocket:
+Filter false-positive docking scores by simulating top PASS_PEARL poses at 310 K in an explicit flexible pocket (results upload anonymously to Desk automatically):
   - Windows (NVIDIA RTX / CUDA / OpenCL):
       irm https://mrzaow.github.io/open-aging-dock/join_gpu.ps1 | iex
-  - Manual single-candidate check:
-      .venv\Scripts\python.exe tools\gpu_md_validate.py --target 15pgdh --mol-id CHEMBL114536 --ps 50
+  - Deep Level-2 validation (3x100 ps replicates + OBC2 ΔE interaction proxy):
+      .venv\Scripts\python.exe tools\gpu_md_validate.py --target 15pgdh --mol-id CHEMBL114536 --deep
 
 --- MODE 3: CPU SCREENING (0 AI tokens after setup, works without GitHub auth) ---
 Lend idle CPU cores in low priority (leaves 2 cores free, auto-leases shards via Desk):

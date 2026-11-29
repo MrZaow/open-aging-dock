@@ -282,6 +282,7 @@ def validate_candidate_md(
     ps: float = 50.0,
     temp_k: float = 310.0,
     platform_pref: str = "auto",
+    replicates: int = 1,
 ) -> dict:
     """Run flexible-pocket 310 K Molecular Dynamics on GPU/CPU and return stability metrics."""
     t0 = time.time()
@@ -392,70 +393,100 @@ def validate_candidate_md(
             restraint.addParticle(idx, [float(x0), float(y0), float(z0)])
         system.addForce(restraint)
 
-    # 3. Initialize simulation on fastest platform
-    integrator = openmm.LangevinMiddleIntegrator(
-        temp_k * unit.kelvin,
-        1.0 / unit.picosecond,
-        0.002 * unit.picoseconds,
-    )
-    platform, props = _select_platform(platform_pref)
-    try:
-        context = openmm.Context(system, integrator, platform, props)
-    except Exception:
-        platform = openmm.Platform.getPlatformByName("CPU")
-        context = openmm.Context(system, integrator, platform)
-
-    device_name = ""
-    if platform.getName() in ("CUDA", "OpenCL"):
-        try:
-            device_name = platform.getPropertyValue(context, "DeviceName")
-        except Exception:
-            device_name = ""
-
-    context.setPositions(all_pos_nm * unit.nanometer)
-    openmm.LocalEnergyMinimizer.minimize(context, maxIterations=500)
-    context.setVelocitiesToTemperature(temp_k * unit.kelvin)
-
-    # 5 ps thermalization
-    integrator.step(2500)
-
-    # Reference coordinates after thermal equilibration (or minimized pose)
-    state_ref = context.getState(getPositions=True)
-    ref_pos_A = state_ref.getPositions(asNumpy=True).value_in_unit(unit.angstrom)
-    ref_pocket_ca_A = ref_pos_A[pocket_ca_idx] if pocket_ca_idx else ref_pos_A[:10]
-    ref_lig_heavy_A = ref_pos_A[lig_heavy_sys]
-
+    # 3. Run 1 or more replicates on fastest platform
+    replicates = max(1, int(replicates))
     steps_per_sample = 1000  # 2 ps
     n_samples = max(5, int(round(ps / 2.0)))
 
-    rmsds_A: list[float] = []
-    contact_counts: list[int] = []
-    for _ in range(n_samples):
-        integrator.step(steps_per_sample)
-        pos_A = context.getState(getPositions=True).getPositions(asNumpy=True).value_in_unit(unit.angstrom)
-        cur_lig_A = pos_A[lig_heavy_sys]
-        if pocket_ca_idx:
-            aligned_lig_A = _kabsch_align(pos_A[pocket_ca_idx], ref_pocket_ca_A, cur_lig_A)
-        else:
-            aligned_lig_A = cur_lig_A
-        rmsd = float(np.sqrt(np.mean(np.sum((aligned_lig_A - ref_lig_heavy_A) ** 2, axis=1))))
-        rmsds_A.append(rmsd)
+    rep_means: list[float] = []
+    rep_finals: list[float] = []
+    rep_maxes: list[float] = []
+    all_contact_counts: list[int] = []
+    interaction_vals: list[float] = []
+    plat_label = ""
 
-        # Count distinct pocket residues within 4.5 A of any ligand heavy atom
-        n_res_contacts = 0
-        for _, r_heavy in rec_heavy_by_res:
-            d_min = float(np.linalg.norm(pos_A[r_heavy][:, None, :] - cur_lig_A[None, :, :], axis=2).min())
-            if d_min <= 4.5:
-                n_res_contacts += 1
-        contact_counts.append(n_res_contacts)
+    for rep in range(replicates):
+        seed = 42 + rep * 137
+        integrator = openmm.LangevinMiddleIntegrator(
+            temp_k * unit.kelvin,
+            1.0 / unit.picosecond,
+            0.002 * unit.picoseconds,
+        )
+        integrator.setRandomNumberSeed(seed)
+        platform, props = _select_platform(platform_pref)
+        try:
+            context = openmm.Context(system, integrator, platform, props)
+        except Exception:
+            platform = openmm.Platform.getPlatformByName("CPU")
+            context = openmm.Context(system, integrator, platform)
 
-    del context, integrator
+        if not plat_label:
+            device_name = ""
+            if platform.getName() in ("CUDA", "OpenCL"):
+                try:
+                    device_name = platform.getPropertyValue(context, "DeviceName")
+                except Exception:
+                    device_name = ""
+            plat_label = f"{platform.getName()}" + (f" ({device_name})" if device_name else "")
 
-    rmsd_mean = round(float(np.mean(rmsds_A)), 3)
-    rmsd_final = round(float(rmsds_A[-1]), 3)
-    rmsd_max = round(float(np.max(rmsds_A)), 3)
-    persistence_pct = round(100.0 * sum(1 for c in contact_counts if c >= 6) / len(contact_counts), 1)
-    contacts_mean = round(float(np.mean(contact_counts)), 1)
+        context.setPositions(all_pos_nm * unit.nanometer)
+        openmm.LocalEnergyMinimizer.minimize(context, maxIterations=500)
+        context.setVelocitiesToTemperature(temp_k * unit.kelvin, seed)
+
+        # 5 ps thermalization
+        integrator.step(2500)
+
+        state_ref = context.getState(getPositions=True)
+        ref_pos_A = state_ref.getPositions(asNumpy=True).value_in_unit(unit.angstrom)
+        ref_pocket_ca_A = ref_pos_A[pocket_ca_idx] if pocket_ca_idx else ref_pos_A[:10]
+        ref_lig_heavy_A = ref_pos_A[lig_heavy_sys]
+
+        rmsds_A: list[float] = []
+        for _ in range(n_samples):
+            integrator.step(steps_per_sample)
+            pos_A = context.getState(getPositions=True).getPositions(asNumpy=True).value_in_unit(unit.angstrom)
+            cur_lig_A = pos_A[lig_heavy_sys]
+            if pocket_ca_idx:
+                aligned_lig_A = _kabsch_align(pos_A[pocket_ca_idx], ref_pocket_ca_A, cur_lig_A)
+            else:
+                aligned_lig_A = cur_lig_A
+            rmsd = float(np.sqrt(np.mean(np.sum((aligned_lig_A - ref_lig_heavy_A) ** 2, axis=1))))
+            rmsds_A.append(rmsd)
+
+            n_res_contacts = 0
+            for _, r_heavy in rec_heavy_by_res:
+                d_min = float(np.linalg.norm(pos_A[r_heavy][:, None, :] - cur_lig_A[None, :, :], axis=2).min())
+                if d_min <= 4.5:
+                    n_res_contacts += 1
+            all_contact_counts.append(n_res_contacts)
+
+        # End-of-trajectory OBC2 interaction energy proxy: E_complex - E_separated
+        try:
+            st_e = context.getState(getPositions=True, getEnergy=True)
+            e_complex = st_e.getPotentialEnergy().value_in_unit(unit.kilojoules_per_mole)
+            pos_end_nm = st_e.getPositions(asNumpy=True).value_in_unit(unit.nanometer).copy()
+            pos_sep_nm = pos_end_nm.copy()
+            pos_sep_nm[lig_indices, 0] += 50.0
+            context.setPositions(pos_sep_nm * unit.nanometer)
+            e_sep = context.getState(getEnergy=True).getPotentialEnergy().value_in_unit(unit.kilojoules_per_mole)
+            de_kcal = (e_complex - e_sep) / 4.184
+            if math.isfinite(de_kcal) and -250.0 <= de_kcal <= 100.0:
+                interaction_vals.append(de_kcal)
+        except Exception:
+            pass
+
+        del context, integrator
+        rep_means.append(float(np.mean(rmsds_A)))
+        rep_finals.append(float(rmsds_A[-1]))
+        rep_maxes.append(float(np.max(rmsds_A)))
+
+    rmsd_mean = round(float(np.mean(rep_means)), 3)
+    rmsd_std = round(float(np.std(rep_means)), 3) if replicates > 1 else 0.0
+    rmsd_final = round(float(np.mean(rep_finals)), 3)
+    rmsd_max = round(float(np.max(rep_maxes)), 3)
+    persistence_pct = round(100.0 * sum(1 for c in all_contact_counts if c >= 6) / len(all_contact_counts), 1)
+    contacts_mean = round(float(np.mean(all_contact_counts)), 1)
+    interaction_kcal = round(float(np.mean(interaction_vals)), 2) if interaction_vals else None
 
     if rmsd_mean <= 3.0 and persistence_pct >= 80.0:
         verdict = "STABLE_BINDER"
@@ -464,7 +495,7 @@ def validate_candidate_md(
     else:
         verdict = "UNSTABLE_EJECTED"
 
-    plat_label = f"{platform.getName()}" + (f" ({device_name})" if device_name else "")
+    per_rep_ps = float(n_samples * 2.0)
     return {
         "id": sub_id,
         "target_id": target_id,
@@ -473,11 +504,15 @@ def validate_candidate_md(
         "conformation": best_conf.get("pdb_id", ""),
         "verdict": verdict,
         "rmsd_mean_A": rmsd_mean,
+        "rmsd_std_A": rmsd_std,
         "rmsd_final_A": rmsd_final,
         "rmsd_max_A": rmsd_max,
         "contact_persistence_pct": persistence_pct,
         "contacts_mean": contacts_mean,
-        "duration_ps": float(n_samples * 2.0),
+        "duration_ps": per_rep_ps,
+        "replicates": replicates,
+        "total_ps": round(per_rep_ps * replicates, 1),
+        "interaction_kcal": interaction_kcal,
         "temp_k": temp_k,
         "platform": plat_label,
         "elapsed_s": round(time.time() - t0, 2),
@@ -502,10 +537,15 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Validate a 3D docking pose using OpenMM 310 K Molecular Dynamics.")
     parser.add_argument("--target", required=True, help="Target ID (e.g. 15pgdh)")
     parser.add_argument("--mol-id", required=True, help="Molecule ID (e.g. BROAD_02565, CHEMBL114536)")
-    parser.add_argument("--ps", type=float, default=50.0, help="Production MD length in picoseconds (default: 50)")
+    parser.add_argument("--ps", type=float, default=50.0, help="Production MD length per replicate in ps (default: 50)")
+    parser.add_argument("--replicates", type=int, default=1, help="Number of independent MD replicates (default: 1)")
+    parser.add_argument("--deep", action="store_true", help="Level-2 deep validation (3x100 ps + ΔE interaction)")
     parser.add_argument("--temp", type=float, default=310.0, help="Temperature in Kelvin (default: 310)")
     parser.add_argument("--platform", default="auto", choices=["auto", "CUDA", "OpenCL", "CPU"])
     args = parser.parse_args()
+    if args.deep:
+        args.ps = max(args.ps, 100.0)
+        args.replicates = max(args.replicates, 3)
 
     res = validate_candidate_md(
         target_id=args.target,
@@ -513,6 +553,7 @@ def main() -> None:
         ps=args.ps,
         temp_k=args.temp,
         platform_pref=args.platform,
+        replicates=args.replicates,
     )
     save_gpu_md_result(res)
     print(json.dumps(res, indent=2))

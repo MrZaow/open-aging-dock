@@ -613,7 +613,7 @@ def main() -> None:
     parser.add_argument("--smoke-test", action="store_true", help="Fast bounded verification run.")
     parser.add_argument("--max-minutes", type=float, default=0.0)
     args = parser.parse_args()
-    args.node_name = (args.node_name or os.environ.get("OAD_NODE", "")).strip() or default_anonymous_node_name(STATE_DIR)
+    args.node_name = (args.node_name or os.environ.get("OAD_NODE", "")).strip() or default_anonymous_node_name(STATE_DIR, mode="cpu")
 
     if args.low_priority:
         set_low_priority()
@@ -664,6 +664,9 @@ def main() -> None:
         raise RuntimeError(f"No molecule shards matched --shards={args.shards!r} in data/shards/.")
 
     target_ids = sorted(targets_meta.keys())
+    if len(target_ids) > 1:
+        rot = node_seed % len(target_ids)
+        target_ids = target_ids[rot:] + target_ids[:rot]
     t0 = time.time()
     max_seconds = 60.0 if args.smoke_test else (args.max_minutes * 60.0 if args.max_minutes > 0 else float("inf"))
     batch_size = 10 if args.smoke_test else 50

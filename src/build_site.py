@@ -116,10 +116,15 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
         row_dict["audit_dossier"] = audit_info.get("dossier_path")
         md_info = gpu_md_map.get(row_id, {})
         row_dict["md_verdict"] = md_info.get("verdict")
+        row_dict["md_conformation"] = md_info.get("conformation")
         row_dict["md_rmsd_mean_A"] = md_info.get("rmsd_mean_A")
+        row_dict["md_rmsd_std_A"] = md_info.get("rmsd_std_A")
         row_dict["md_persistence_pct"] = md_info.get("contact_persistence_pct")
         row_dict["md_platform"] = md_info.get("platform")
         row_dict["md_ps"] = md_info.get("duration_ps")
+        row_dict["md_replicates"] = md_info.get("replicates")
+        row_dict["md_total_ps"] = md_info.get("total_ps")
+        row_dict["md_interaction_kcal"] = md_info.get("interaction_kcal")
 
     def _load_pose_for(row_id: str) -> None:
         if row_id in poses_inline:
@@ -556,6 +561,7 @@ _INDEX_HTML = r"""<!DOCTYPE html>
             <button type="button" class="f-chip active" data-filter="all" onclick="setFilter('all')">Tous <span class="f-count" id="fc-all"></span></button>
             <button type="button" class="f-chip" data-filter="gpu" onclick="setFilter('gpu')">🎮 Validés GPU <span class="f-count" id="fc-gpu"></span></button>
             <button type="button" class="f-chip" data-filter="audited" onclick="setFilter('audited')">Audités IA <span class="f-count" id="fc-audited"></span></button>
+            <button type="button" class="f-chip" data-filter="ai" onclick="setFilter('ai')">🤖 Design IA <span class="f-count" id="fc-ai"></span></button>
             <button type="button" class="f-chip" data-filter="broadhub" onclick="setFilter('broadhub')">Médicaments <span class="f-count" id="fc-broadhub"></span></button>
             <button type="button" class="f-chip" data-filter="chembl" onclick="setFilter('chembl')">Catalogue <span class="f-count" id="fc-chembl"></span></button>
           </div>
@@ -958,6 +964,7 @@ function setPageSize(sz) {
 function rowMatchesFilter(row) {
   const src = String(row.source || "").toLowerCase();
   if (activeFilter === "gpu" && !row.md_verdict) return false;
+  if (activeFilter === "ai" && !src.includes("ai-design")) return false;
   if (activeFilter === "broadhub" && !src.includes("broadhub")) return false;
   if (activeFilter === "chembl" && !src.includes("chembl")) return false;
   if (activeFilter === "audited" && !row.audit_verdict) return false;
@@ -974,6 +981,7 @@ function updateFilterCounts(allRows) {
     all: allRows.length,
     gpu: allRows.filter(r => !!r.md_verdict).length,
     audited: allRows.filter(r => !!r.audit_verdict).length,
+    ai: allRows.filter(r => String(r.source || "").toLowerCase().includes("ai-design")).length,
     broadhub: allRows.filter(r => String(r.source || "").toLowerCase().includes("broadhub")).length,
     chembl: allRows.filter(r => String(r.source || "").toLowerCase().includes("chembl")).length
   };
@@ -1006,13 +1014,16 @@ function getStatusPill(row) {
     pill += `<button type="button" class="btn-mini" onclick="event.stopPropagation(); openDossier('${escHtml(row.id)}')">📄 Dossier</button>`;
   }
   if (row.md_verdict) {
-    const rmsdTxt = row.md_rmsd_mean_A !== undefined && row.md_rmsd_mean_A !== null ? ` · ${row.md_rmsd_mean_A} Å` : "";
+    const reps = Number(row.md_replicates || 1);
+    const stdTxt = (reps > 1 && row.md_rmsd_std_A !== undefined && row.md_rmsd_std_A !== null) ? `±${row.md_rmsd_std_A}` : "";
+    const rmsdTxt = row.md_rmsd_mean_A !== undefined && row.md_rmsd_mean_A !== null ? ` · ${row.md_rmsd_mean_A}${stdTxt} Å` : "";
+    const deepTxt = reps > 1 ? ` ${reps}×${Math.round(row.md_ps || 100)}ps` : "";
     if (row.md_verdict === "STABLE_BINDER") {
-      pill += `<span class="pill md-ok">🎮 MD STABLE${rmsdTxt}</span>`;
+      pill += `<span class="pill md-ok">🎮 MD${deepTxt} STABLE${rmsdTxt}</span>`;
     } else if (row.md_verdict === "MARGINAL_BINDER") {
-      pill += `<span class="pill md-warn">🎮 MD MARGINAL${rmsdTxt}</span>`;
+      pill += `<span class="pill md-warn">🎮 MD${deepTxt} MARGINAL${rmsdTxt}</span>`;
     } else {
-      pill += `<span class="pill md-bad">🎮 MD INSTABLE${rmsdTxt}</span>`;
+      pill += `<span class="pill md-bad">🎮 MD${deepTxt} INSTABLE${rmsdTxt}</span>`;
     }
   }
   return pill;
@@ -1234,8 +1245,13 @@ function showPose(tid, poseId) {
   const auditLine = row.audit_verdict
     ? `<br>Audit IA : <code>${escHtml(row.audit_verdict)}</code> — ${escHtml(row.audit_reason || '')}`
     : '';
+  const reps = Number(row.md_replicates || 1);
+  const mdRunTxt = reps > 1 ? `${reps}×${row.md_ps || 100} ps` : `${row.md_ps || 50} ps`;
+  const mdStdTxt = (reps > 1 && row.md_rmsd_std_A !== undefined && row.md_rmsd_std_A !== null) ? ` ± ${row.md_rmsd_std_A}` : "";
+  const mdDeTxt = (row.md_interaction_kcal !== undefined && row.md_interaction_kcal !== null) ? ` · ΔE OBC2 <code>${row.md_interaction_kcal} kcal/mol</code>` : "";
+  const mdConfTxt = row.md_conformation ? ` · ${escHtml(row.md_conformation)}` : "";
   const mdLine = row.md_verdict
-    ? `<br>Validation GPU MD (310 K, ${row.md_ps || 50} ps, ${escHtml(row.md_platform || 'GPU')}) : <code>${escHtml(row.md_verdict)}</code> · RMSD moyen <code>${row.md_rmsd_mean_A} Å</code> · persistance contacts <code>${row.md_persistence_pct}%</code>`
+    ? `<br>Validation GPU MD (310 K, ${mdRunTxt}${mdConfTxt}, ${escHtml(row.md_platform || 'GPU')}) : <code>${escHtml(row.md_verdict)}</code> · RMSD moyen <code>${row.md_rmsd_mean_A}${mdStdTxt} Å</code> · persistance contacts <code>${row.md_persistence_pct}%</code>${mdDeTxt}`
     : '';
   const dossierBtn = (DATA.dossiers && DATA.dossiers[poseId])
     ? `<button type="button" class="btn-mini" onclick="openDossier('${escHtml(poseId)}')">📄 Lire le dossier d'audit IA</button>`
