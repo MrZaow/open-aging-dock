@@ -341,17 +341,21 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
     (DOCS_DIR / "data.json").write_text(json.dumps(payload), encoding="utf-8")
     (DOCS_DIR / "site_data.js").write_text("window.OAD_DATA = " + json.dumps(payload) + ";\n", encoding="utf-8")
 
-    # Export lightweight unaudited PASS_PEARL queue for zero-install HTTP AI agents
-    unaudited_items: list[dict] = []
+    # Export lightweight unaudited PASS_PEARL queue balanced round-robin across validated targets
+    unaudited_by_target: dict[str, list[dict]] = {}
+    audited_counts_by_target: dict[str, int] = {}
     for t in targets_out:
         if not t.get("benchmark_passed"):
             continue
+        tid = t["target_id"]
+        audited_counts_by_target[tid] = sum(1 for p in t.get("pearls", []) if p["id"] in audited_map)
+        t_list: list[dict] = []
         for p in t.get("pearls", []):
             if p["id"] in audited_map:
                 continue
-            unaudited_items.append({
+            t_list.append({
                 "id": p["id"],
-                "target_id": t["target_id"],
+                "target_id": tid,
                 "target_name": t["name"],
                 "target_chembl_id": t["chembl_target_id"],
                 "mol_id": p["mol_id"],
@@ -371,17 +375,30 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
                 "md_rmsd_mean_A": p.get("md_rmsd_mean_A"),
                 "md_interaction_kcal": p.get("md_interaction_kcal"),
             })
-    unaudited_items.sort(
-        key=lambda x: (
-            0 if x.get("md_verdict") == "STABLE_BINDER" else (1 if x.get("md_verdict") else 2),
-            0 if (x.get("polar") or 0) >= 2 else 1,
-            float(x["consensus_kcal"]) if x.get("consensus_kcal") is not None else 0.0,
+        t_list.sort(
+            key=lambda x: (
+                0 if x.get("md_verdict") == "STABLE_BINDER" else (1 if x.get("md_verdict") else 2),
+                0 if (x.get("polar") or 0) >= 2 else 1,
+                float(x["consensus_kcal"]) if x.get("consensus_kcal") is not None else 0.0,
+            )
         )
-    )
+        if t_list:
+            unaudited_by_target[tid] = t_list
+
+    ordered_tids = sorted(unaudited_by_target.keys(), key=lambda tid: (audited_counts_by_target.get(tid, 0), tid))
+    interleaved: list[dict] = []
+    idx_per_t = {tid: 0 for tid in ordered_tids}
+    while any(idx_per_t[tid] < len(unaudited_by_target[tid]) for tid in ordered_tids):
+        for tid in ordered_tids:
+            idx = idx_per_t[tid]
+            if idx < len(unaudited_by_target[tid]):
+                interleaved.append(unaudited_by_target[tid][idx])
+                idx_per_t[tid] += 1
+
     desk_url, desk_key = get_desk_config()
     next_audits_payload = {
         "generated_at_utc": payload["generated_at_utc"],
-        "total_unaudited": len(unaudited_items),
+        "total_unaudited": len(interleaved),
         "desk_url": desk_url,
         "desk_key": desk_key,
         "endpoints": {
@@ -389,7 +406,7 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
             "submit_audit": f"{desk_url}/rest/v1/rpc/oad_submit_audit",
             "heartbeat": f"{desk_url}/rest/v1/rpc/oad_heartbeat",
         },
-        "candidates": unaudited_items[:40],
+        "candidates": interleaved[:40],
     }
     (DOCS_DIR / "next_audits.json").write_text(json.dumps(next_audits_payload, indent=2), encoding="utf-8")
 
