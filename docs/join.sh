@@ -13,7 +13,7 @@ has_real_git() {
   fi
 }
 
-echo "=== OpenAgingDock — Rejoindre le calcul 3D distribué ==="
+echo "=== OpenAgingLab — Rejoindre le calcul 3D distribué ==="
 
 # 1. Resolve, clone, or download repository (no Xcode CLT required on macOS)
 if [ -f "src/worker_dock_24_7.py" ]; then

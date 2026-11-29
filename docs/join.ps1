@@ -4,7 +4,7 @@ $RepoUrl = "https://github.com/MrZaow/open-aging-dock.git"
 $ZipUrl = "https://github.com/MrZaow/open-aging-dock/archive/refs/heads/main.zip"
 $DefaultDir = Join-Path $env:USERPROFILE "open-aging-dock"
 
-Write-Host "=== OpenAgingDock - Rejoindre le calcul 3D distribue (Windows) ===" -ForegroundColor Cyan
+Write-Host "=== OpenAgingLab - Rejoindre le calcul 3D distribue (Windows) ===" -ForegroundColor Cyan
 
 # 1. Resolve, clone, or download repository (works with or without Git)
 if (Test-Path "src\worker_dock_24_7.py") {

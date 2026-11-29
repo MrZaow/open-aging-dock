@@ -430,9 +430,11 @@ _INDEX_HTML = r"""<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OpenAgingDock — Solve Aging Together (Open AI + GPU + CPU Drug Discovery)</title>
+  <title>OpenAgingLab — Solve Aging Together (Open AI + GPU + CPU Drug Discovery)</title>
   <meta name="description" content="Open, distributed anti-aging molecule discovery: lend idle CPU (AutoDock Vina 3D screening), GPU (310 K OpenMM molecular dynamics), or AI Agents (scientific audit &amp; de novo design)." />
-  <meta property="og:title" content="OpenAgingDock — Distributed AI, GPU &amp; CPU Anti-Aging Discovery" />
+  <link rel="canonical" href="https://openaginglab.org/" />
+  <meta property="og:url" content="https://openaginglab.org/" />
+  <meta property="og:title" content="OpenAgingLab — Distributed AI, GPU &amp; CPU Anti-Aging Discovery" />
   <meta property="og:description" content="Lend your AI agent (0 install), GPU, or CPU in 10 seconds to discover and validate anti-aging molecules in open science." />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -638,7 +640,7 @@ _INDEX_HTML = r"""<!DOCTYPE html>
 <body>
   <header>
     <div>
-      <h1 data-i18n="siteTitle">OpenAgingDock — Solve Aging Together</h1>
+      <h1 data-i18n="siteTitle">OpenAgingLab — Solve Aging Together</h1>
       <div class="sub" data-i18n="siteSub">Open distributed anti-aging discovery · CPU (3D screening) · GPU (37 °C molecular dynamics) · AI Agents (audit &amp; de novo design)</div>
     </div>
     <div class="header-right">
@@ -836,7 +838,7 @@ let lastLiveStatus = null;
 
 const I18N = {
   en: {
-    siteTitle: "OpenAgingDock — Solve Aging Together",
+    siteTitle: "OpenAgingLab — Solve Aging Together",
     siteSub: "Open distributed anti-aging discovery · CPU (3D screening) · GPU (37 °C molecular dynamics) · AI Agents (audit & de novo design)",
     livePillTitle: "View live active contributors",
     lbBtn: "🏆 Leaderboard",
@@ -942,7 +944,7 @@ const I18N = {
     }
   },
   fr: {
-    siteTitle: "OpenAgingDock — Résoudre le vieillissement ensemble",
+    siteTitle: "OpenAgingLab — Résoudre le vieillissement ensemble",
     siteSub: "Découverte ouverte de molécules anti-vieillissement · CPU (criblage 3D) · GPU (dynamique moléculaire 37 °C) · Agents IA (audit & design)",
     livePillTitle: "Voir les contributeurs actifs en direct",
     lbBtn: "🏆 Classement",
@@ -1120,7 +1122,7 @@ function getSiteBase() {
     const cleanPath = window.location.pathname.replace(/\/index\.html$/, "").replace(/\/+$/, "");
     return window.location.origin + cleanPath;
   }
-  return "https://mrzaow.github.io/open-aging-dock";
+  return "https://openaginglab.org";
 }
 
 function toggleJoinOs() {
@@ -1960,7 +1962,7 @@ window.addEventListener("DOMContentLoaded", init);
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Build OpenAgingDock static 3D observatory.")
+    parser = argparse.ArgumentParser(description="Build OpenAgingLab static 3D observatory.")
     parser.add_argument("--html-only", action="store_true", help="Regenerate only docs/index.html without touching data.json/site_data.js.")
     args = parser.parse_args()
     if args.html_only:
