@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Method &amp; Scientific Rigor — OpenAgingLab</title>
+  <meta name="description" content="How OpenAgingLab works: 100% physics simulations on your PC (AutoDock Vina + OpenMM 310 K), HTTP AI audits (ChEMBL/PubMed), blind AUROC benchmarks, and Boltz-2 + 5 ns explicit-water verification." />
+  <link rel="canonical" href="https://openaginglab.org/method.html" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <meta property="og:url" content="https://openaginglab.org/method.html" />
+  <meta property="og:title" content="How OpenAgingLab Works — Physics Simulations, AI Audits &amp; Wet-Lab Validation" />
+  <meta property="og:description" content="No neural network training on your PC: pure physical 3D docking and molecular dynamics verified against Boltz-2 co-folding and real drugs before lab assays." />
+  <meta property="og:image" content="https://openaginglab.org/og-image.jpg" />
+  <meta property="og:type" content="article" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://openaginglab.org/og-image.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:#F9F9F6;
+      --card:#FFFFFF;
+      --surface-alt:#F3F4F0;
+      --border:#E5E7EB;
+      --border-strong:#D1D5DB;
+      --text:#111827;
+      --text-2:#374151;
+      --muted:#6B7280;
+      --accent:#059669;
+      --accent-dark:#047857;
+      --accent-soft:#ECFDF5;
+      --accent-border:#A7F3D0;
+      --indigo:#4F46E5;
+      --indigo-soft:#EEF2FF;
+      --indigo-border:#C7D2FE;
+      --warn:#B45309;
+      --warn-soft:#FFFBEB;
+      --warn-border:#FDE68A;
+      --sans:'Inter',system-ui,-apple-system,sans-serif;
+      --serif:'Newsreader',Georgia,serif;
+      --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    html, body { margin:0; background:var(--bg); color:var(--text); font-family:var(--sans); -webkit-font-smoothing:antialiased; overflow-x:clip; }
+    .h-scroll { width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+    code, .mono { font-family:var(--mono); }
+    code { background:var(--surface-alt); border:1px solid var(--border); padding:1px 6px; border-radius:5px; font-size:11.5px; color:#1F2937; }
+    .wrap { max-width:980px; margin:0 auto; padding:28px 28px 56px; }
+
+    .nav { position:sticky; top:0; z-index:80; background:rgba(249,249,246,.92); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); }
+    .nav-inner { max-width:1280px; margin:0 auto; padding:12px 28px; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
+    .brand { display:inline-flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); font-weight:700; font-size:16.5px; letter-spacing:-0.02em; }
+    .brand svg { width:28px; height:28px; flex-shrink:0; }
+    .nav-links { display:flex; align-items:center; gap:20px; flex-wrap:wrap; }
+    .nav-links a { color:var(--text-2); text-decoration:none; font-size:13.5px; font-weight:500; }
+    .nav-links a:hover, .nav-links a.active { color:var(--accent-dark); font-weight:600; }
+    .header-right { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+    .lang-toggle { display:inline-flex; background:var(--surface-alt); border:1px solid var(--border); border-radius:999px; padding:2px; gap:2px; }
+    .lang-btn { background:transparent; border:0; color:var(--muted); border-radius:999px; padding:4px 9px; font-size:11.5px; font-weight:700; cursor:pointer; }
+    .lang-btn.active { background:var(--card); color:var(--text); box-shadow:0 1px 2px rgba(17,24,39,.08); }
+    .btn-primary { display:inline-flex; align-items:center; gap:8px; background:var(--accent-dark); color:#FFFFFF; border:1px solid var(--accent-dark); border-radius:10px; padding:10px 18px; font-size:13.5px; font-weight:600; text-decoration:none; }
+    .btn-primary:hover { background:#065F46; }
+    .btn-secondary { display:inline-flex; align-items:center; gap:8px; background:var(--card); color:var(--text); border:1px solid var(--border-strong); border-radius:10px; padding:10px 16px; font-size:13.5px; font-weight:600; text-decoration:none; }
+    .btn-secondary:hover { background:var(--surface-alt); }
+
+    .hero-method { padding:18px 0 26px; border-bottom:1px solid var(--border); margin-bottom:26px; }
+    .eyebrow { display:inline-flex; align-items:center; gap:7px; font-family:var(--mono); font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; color:var(--accent-dark); background:var(--accent-soft); border:1px solid var(--accent-border); padding:4px 11px; border-radius:999px; margin-bottom:14px; }
+    .hero-method h1 { margin:0 0 12px; font-family:var(--serif); font-weight:500; font-size:clamp(32px, 4vw, 48px); line-height:1.08; letter-spacing:-0.025em; }
+    .hero-method h1 em { font-style:italic; color:var(--accent-dark); font-weight:500; }
+    .lead { font-size:16px; line-height:1.65; color:var(--text-2); max-width:740px; margin:0; }
+
+    .callout-faq { background:var(--accent-soft); border:1px solid var(--accent-border); border-radius:14px; padding:16px 20px; margin-bottom:24px; }
+    .callout-faq strong { color:#065F46; }
+    .callout-faq p { margin:6px 0 0; font-size:14px; line-height:1.6; color:#065F46; }
+
+    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:22px 24px; margin-bottom:18px; }
+    .sec-num { font-family:var(--mono); font-size:11.5px; font-weight:600; color:var(--accent-dark); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:6px; }
+    .card h2 { margin:0 0 10px; font-family:var(--serif); font-weight:500; font-size:25px; letter-spacing:-0.015em; }
+    .card p { font-size:14.5px; line-height:1.65; color:var(--text-2); margin:0 0 12px; }
+    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:12px; }
+    .subcard { background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:15px 16px; }
+    .subcard h3 { margin:0 0 6px; font-size:14.5px; font-weight:700; color:var(--text); }
+    .subcard p { font-size:13px; line-height:1.55; margin:0; color:var(--text-2); }
+    .tag { display:inline-block; font-family:var(--mono); font-size:10.5px; font-weight:600; padding:2px 7px; border-radius:999px; margin-bottom:8px; }
+    .tag.cpu { background:#EFF6FF; color:#1D4ED8; border:1px solid #BFDBFE; }
+    .tag.gpu { background:var(--accent-soft); color:var(--accent-dark); border:1px solid var(--accent-border); }
+    .tag.ai { background:var(--indigo-soft); color:var(--indigo); border:1px solid var(--indigo-border); }
+
+    table { width:100%; border-collapse:collapse; font-size:13px; margin-top:10px; }
+    th, td { text-align:left; padding:10px 10px; border-bottom:1px solid var(--border); }
+    th { font-family:var(--mono); font-size:11px; text-transform:uppercase; color:var(--muted); background:var(--surface-alt); }
+    .num { font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap; }
+    .badge-ok { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:600; background:var(--accent-soft); color:#065F46; border:1px solid var(--accent-border); }
+    .badge-warn { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:600; background:var(--warn-soft); color:var(--warn); border:1px solid var(--warn-border); }
+
+    .cta-box { background:var(--card); border:1px solid var(--border-strong); border-radius:16px; padding:22px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; margin-top:24px; }
+    .site-footer { margin-top:34px; padding-top:20px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; font-size:12.5px; color:var(--muted); }
+    .footer-links { display:flex; flex-wrap:wrap; gap:16px; align-items:center; }
+    .footer-links a { color:var(--text-2); text-decoration:none; font-weight:500; }
+    .footer-links a:hover { color:var(--accent-dark); text-decoration:underline; }
+
+    @media (max-width: 780px) {
+      .nav-inner { padding:10px 14px; }
+      .nav-links { display:none; }
+      .wrap { padding:18px 14px 40px; }
+      .card { padding:16px; }
+      .two-col { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="./">
+        <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <path d="M29.9 13.8A13 13 0 1 1 25.4 7.7" stroke="#111827" stroke-width="2.2" stroke-linecap="round"/>
+          <polygon points="18,11.6 23.5,14.8 23.5,21.2 18,24.4 12.5,21.2 12.5,14.8" stroke="#111827" stroke-width="1.75" stroke-linejoin="round"/>
+          <circle cx="18" cy="18" r="2.9" stroke="#059669" stroke-width="1.4"/>
+          <circle cx="28.3" cy="10.2" r="2.6" fill="#059669"/>
+        </svg>
+        <span>OpenAgingLab</span>
+      </a>
+      <div class="nav-links">
+        <a href="./#finalistsSection" data-i18n="navFinalists">Finalists</a>
+        <a href="./#observatorySection" data-i18n="navObservatory">Observatory</a>
+        <a href="method.html" class="active" data-i18n="navMethod">Method</a>
+        <a href="./#wetlabSection" data-i18n="navWetlab">Wet-Lab</a>
+      </div>
+      <div class="header-right">
+        <a class="btn-secondary" href="./#joinSection" style="padding:5px 12px;font-size:12px" data-i18n="navBackJoin">Join Grid</a>
+        <div class="lang-toggle" id="langToggle" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+          <button type="button" class="lang-btn" data-lang="fr" onclick="setLang('fr')">FR</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section class="hero-method">
+      <div class="eyebrow" data-i18n="eyebrow">METHODOLOGY · TRANSPARENT &amp; REPRODUCIBLE</div>
+      <h1 data-i18n-html="heroTitle">Physics simulations first. <em>AI cross-checks second.</em></h1>
+      <p class="lead" data-i18n="heroLead">Every molecule on OpenAgingLab passes through independent physical, chemical, and deep-learning filters before anyone spends a single euro in a wet lab.</p>
+    </section>
+
+    <div class="callout-faq">
+      <strong data-i18n="faqTitle">Do volunteer PCs train a neural network, or run real physics simulations?</strong>
+      <p data-i18n="faqBody">100% real 3D physics simulations — we do NOT train any neural network on contributor machines. Your CPU runs AutoDock Vina 3D geometric docking against experimental protein crystal structures, and your GPU (if present) runs OpenMM molecular dynamics at 310 K (37 °C) to test whether thermal vibration shakes the molecule loose. Neural co-folding (Boltz-2) and literature agents are used separately as independent cross-checks.</p>
+    </div>
+
+    <section class="card">
+      <div class="sec-num" data-i18n="s1Num">01 / Client Compute</div>
+      <h2 data-i18n="s1Title">What actually runs on your computer</h2>
+      <p data-i18n="s1Desc">When you run our single-command script, it leaves 2 CPU cores free, needs zero account, never touches your Git or personal files, and never trusts client scores blindly (every hit is re-docked independently by GitHub Actions CI).</p>
+      <div class="two-col">
+        <div class="subcard">
+          <span class="tag cpu">CPU · AutoDock Vina 1.2.7</span>
+          <h3 data-i18n="s1CpuTitle">Ensemble 3D Pocket Docking</h3>
+          <p data-i18n="s1CpuBody">Tests real drug-like candidates (ChEMBL + Broad Repurposing Hub + AI designs) across multiple crystal conformations of the target enzyme, keeping only hits beating the Q25 active cutoff with ≥ 6 pocket contacts and ≥ 1 polar H-bond.</p>
+        </div>
+        <div class="subcard">
+          <span class="tag gpu">GPU · OpenMM 8.6 (310 K / 37 °C)</span>
+          <h3 data-i18n="s1GpuTitle">Thermal Molecular Dynamics</h3>
+          <p data-i18n="s1GpuBody">Runs on NVIDIA, AMD, or Apple Silicon GPUs. Applies real atomic force fields (AMBER + MMFF94) at body temperature to eliminate rigid-docking artifacts that drift out of the catalytic pocket.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="sec-num" data-i18n="s2Num">02 / Independent AI Agents</div>
+      <h2 data-i18n="s2Title">What AI agents do (zero install, pure HTTP)</h2>
+      <p data-i18n="s2Desc">AI agents (Claude, ChatGPT, Codex, Cursor, Antigravity, Gemini) claim candidate dossiers via <code>join.txt</code> without installing anything locally. They query live public biomedical databases — never relying on memory alone — to eliminate false positives before pre-lab advancement.</p>
+      <div class="two-col">
+        <div class="subcard">
+          <span class="tag ai">Off-Target &amp; Safety Audit</span>
+          <h3 data-i18n="s2AuditTitle">ChEMBL &amp; PubMed Verification</h3>
+          <p data-i18n="s2AuditBody">Rejects molecules with potent off-target pharmacology (&lt; 100 nM on human unintended targets), PAINS/Brenk alerts, hERG cardiac liability, or unwanted brain penetration when targeting peripheral enzymes like 15-PGDH.</p>
+        </div>
+        <div class="subcard">
+          <span class="tag ai">Rational De Novo Design</span>
+          <h3 data-i18n="s2DesignTitle">Targeted Structural Fixes</h3>
+          <p data-i18n="s2DesignBody">Designs brand-new analogs fixing real flaws in catalog hits — for example replacing risky alkyne groups and introducing a physiological pH 7.4 carboxylate (<code>-COO⁻</code>) in <code>AI_PERI_08</code> to block brain entry while locking onto TYR151 and NAD+.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="sec-num" data-i18n="s3Num">03 / Target Discipline</div>
+      <h2 data-i18n="s3Title">Why 4 out of 6 targets stay intentionally blocked</h2>
+      <p data-i18n="s3Desc">Before opening a protein target to volunteer compute, we run a blind benchmark mixing known ChEMBL actives with matched decoys. A target only unlocks when AutoDock Vina achieves <code>AUROC ≥ 0.70</code> with high early enrichment.</p>
+      <p data-i18n="s3Stats"><strong>Validated today (2 / 6):</strong> <code>15-PGDH</code> (muscle regeneration) and <code>NLRP3</code> (chronic inflammasome). Targets like <code>SIRT2</code> (0.6921 when crystal cofactor geometry is tricky), <code>CD38</code>, <code>cGAS</code>, and <code>mTOR</code> remain publicly marked <strong>Benchmark BLOCKED</strong> rather than burning community compute on noisy predictions.</p>
+    </section>
+
+    <section class="card">
+      <div class="sec-num" data-i18n="s4Num">04 / Level-3 Pre-Wet-Lab Verification</div>
+      <h2 data-i18n="s4Title">Three independent judges vs a real nanomolar drug</h2>
+      <p data-i18n="s4Desc">Our top <code>15-PGDH</code> finalists were tested head-to-head against the real inhibitor <strong>SW033291</strong> (<code>IC50 = 1.5 nM</code>, <em>Science</em> 2021) across pH 7.4 / hERG / BBB checks (Level 3A), independent neural co-folding <strong>Boltz-2</strong> on human <code>HPGD + NAD+</code> (Level 3B), and full <strong>5 ns explicit-water TIP3P + 150 mM NaCl</strong> simulations at 310 K (Level 3C).</p>
+      <div class="h-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="thMol">Molecule</th>
+              <th data-i18n="thRole">Role</th>
+              <th data-i18n="thBoltz">Boltz-2 (p_bind / ipTM)</th>
+              <th data-i18n="thMd5">5 ns Water MD (RMSD · Contacts)</th>
+              <th data-i18n="thStatus">Verdict</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>SW033291</strong></td>
+              <td data-i18n="rSw">Real Control (1.5 nM)</td>
+              <td class="num">93.6% · 0.989</td>
+              <td class="num">2.31 ± 0.25 Å · 100%</td>
+              <td><span class="badge-ok" data-i18n="vBench">Baseline Validated</span></td>
+            </tr>
+            <tr>
+              <td><strong>losmapimod</strong></td>
+              <td data-i18n="rLos">Phase 3 Clinical Drug</td>
+              <td class="num">86.6% · 0.970</td>
+              <td class="num">2.51 ± 0.40 Å · 100%</td>
+              <td><span class="badge-ok" data-i18n="vTopRep">Top Repurposing</span></td>
+            </tr>
+            <tr>
+              <td><strong>AI_PERI_08_COO</strong></td>
+              <td data-i18n="rAi8">AI De Novo (Novel)</td>
+              <td class="num">81.3% · 0.981</td>
+              <td class="num">2.22 ± 0.28 Å · 100%</td>
+              <td><span class="badge-ok" data-i18n="vTopNov">Top Novel Candidate</span></td>
+            </tr>
+            <tr>
+              <td><strong>filgotinib</strong></td>
+              <td data-i18n="rFil">Approved JAK1 Drug</td>
+              <td class="num">31.1% · 0.965</td>
+              <td class="num">1.50 ± 0.29 Å · 100%</td>
+              <td><span class="badge-warn" data-i18n="vSplit">Divergent (Boltz-2 Low)</span></td>
+            </tr>
+            <tr>
+              <td><strong>AI_PERI_07</strong></td>
+              <td data-i18n="rAi7">AI De Novo (-CONH₂)</td>
+              <td class="num">51.5% · 0.970</td>
+              <td class="num" data-i18n="vRunning">5 ns running…</td>
+              <td><span class="badge-warn" data-i18n="vMid">Intermediate</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="sec-num" data-i18n="s5Num">05 / Honest Limits &amp; Next Step</div>
+      <h2 data-i18n="s5Title">What computers cannot prove alone</h2>
+      <p data-i18n="s5Body">Even 5 ns explicit-water MD and Boltz-2 are still <em>in silico</em> predictions — not proof that a molecule inhibits an enzyme in a test tube or extends healthspan in an organism. Our next milestone is an open, independently run 8-point recombinant human <code>15-PGDH</code> <strong>IC50 assay</strong> comparing <code>losmapimod</code> and <code>AI_PERI_08</code> directly against <code>SW033291</code> (plus an NMDA GluN2B selectivity check on <code>AI_PERI_08</code>), publishing every raw curve whether positive or negative.</p>
+    </section>
+
+    <div class="cta-box">
+      <div>
+        <strong style="font-size:16px" data-i18n="ctaBoxTitle">Ready to help test the next targets?</strong>
+        <div style="font-size:13px;color:var(--muted);margin-top:4px" data-i18n="ctaBoxSub">Point your AI agent or computer at the grid in 10 seconds, or support the first recombinant wet-lab assay.</div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn-primary" href="./#joinSection" data-i18n="ctaJoin">Point your AI or PC →</a>
+        <a class="btn-secondary" href="./#wetlabSection" data-i18n="ctaLab">Sponsor Wet-Lab</a>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div style="display:inline-flex;align-items:center;gap:8px">
+        <img src="logo.svg" alt="OpenAgingLab logo" width="22" height="22" />
+        <strong style="color:var(--text)">OpenAgingLab</strong> · <span data-i18n="footerTag">Open-source computational &amp; AI longevity lab</span>
+      </div>
+      <div class="footer-links">
+        <a href="./" data-i18n="navHome">Home</a>
+        <a href="mailto:contact@openaginglab.org">contact@openaginglab.org</a>
+        <a href="https://github.com/MrZaow/open-aging-dock" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="join.txt" target="_blank">join.txt</a>
+      </div>
+    </footer>
+  </main>
+
+<script>
+let activeLang = (() => {
+  try {
+    const saved = localStorage.getItem("oad_lang");
+    if (saved === "en" || saved === "fr") return saved;
+  } catch (_e) {}
+  return /^fr/i.test(navigator.language || "") ? "fr" : "en";
+})();
+
+const COPY = {
+  en: {
+    navFinalists: "Finalists",
+    navObservatory: "Observatory",
+    navMethod: "Method",
+    navWetlab: "Wet-Lab",
+    navBackJoin: "Join Grid",
+    navHome: "Home",
+    eyebrow: "METHODOLOGY · TRANSPARENT & REPRODUCIBLE",
+    heroTitle: "Physics simulations first. <em>AI cross-checks second.</em>",
+    heroLead: "Every molecule on OpenAgingLab passes through independent physical, chemical, and deep-learning filters before anyone spends a single euro in a wet lab.",
+    faqTitle: "Do volunteer PCs train a neural network, or run real physics simulations?",
+    faqBody: "100% real 3D physics simulations — we do NOT train any neural network on contributor machines. Your CPU runs AutoDock Vina 3D geometric docking against experimental protein crystal structures, and your GPU (if present) runs OpenMM molecular dynamics at 310 K (37 °C) to test whether thermal vibration shakes the molecule loose. Neural co-folding (Boltz-2) and literature agents are used separately as independent cross-checks.",
+    s1Num: "01 / Client Compute",
+    s1Title: "What actually runs on your computer",
+    s1Desc: "When you run our single-command script, it leaves 2 CPU cores free, needs zero account, never touches your Git or personal files, and never trusts client scores blindly (every hit is re-docked independently by GitHub Actions CI).",
+    s1CpuTitle: "Ensemble 3D Pocket Docking",
+    s1CpuBody: "Tests real drug-like candidates (ChEMBL + Broad Repurposing Hub + AI designs) across multiple crystal conformations of the target enzyme, keeping only hits beating the Q25 active cutoff with ≥ 6 pocket contacts and ≥ 1 polar H-bond.",
+    s1GpuTitle: "Thermal Molecular Dynamics",
+    s1GpuBody: "Runs on NVIDIA, AMD, or Apple Silicon GPUs. Applies real atomic force fields (AMBER + MMFF94) at body temperature to eliminate rigid-docking artifacts that drift out of the catalytic pocket.",
+    s2Num: "02 / Independent AI Agents",
+    s2Title: "What AI agents do (zero install, pure HTTP)",
+    s2Desc: "AI agents (Claude, ChatGPT, Codex, Cursor, Antigravity, Gemini) claim candidate dossiers via join.txt without installing anything locally. They query live public biomedical databases — never relying on memory alone — to eliminate false positives before pre-lab advancement.",
+    s2AuditTitle: "ChEMBL & PubMed Verification",
+    s2AuditBody: "Rejects molecules with potent off-target pharmacology (< 100 nM on human unintended targets), PAINS/Brenk alerts, hERG cardiac liability, or unwanted brain penetration when targeting peripheral enzymes like 15-PGDH.",
+    s2DesignTitle: "Targeted Structural Fixes",
+    s2DesignBody: "Designs brand-new analogs fixing real flaws in catalog hits — for example replacing risky alkyne groups and introducing a physiological pH 7.4 carboxylate (-COO⁻) in AI_PERI_08 to block brain entry while locking onto TYR151 and NAD+.",
+    s3Num: "03 / Target Discipline",
+    s3Title: "Why 4 out of 6 targets stay intentionally blocked",
+    s3Desc: "Before opening a protein target to volunteer compute, we run a blind benchmark mixing known ChEMBL actives with matched decoys. A target only unlocks when AutoDock Vina achieves AUROC ≥ 0.70 with high early enrichment.",
+    s3Stats: "<strong>Validated today (2 / 6):</strong> <code>15-PGDH</code> (muscle regeneration) and <code>NLRP3</code> (chronic inflammasome). Targets like <code>SIRT2</code> (0.6921 when crystal cofactor geometry is tricky), <code>CD38</code>, <code>cGAS</code>, and <code>mTOR</code> remain publicly marked <strong>Benchmark BLOCKED</strong> rather than burning community compute on noisy predictions.",
+    s4Num: "04 / Level-3 Pre-Wet-Lab Verification",
+    s4Title: "Three independent judges vs a real nanomolar drug",
+    s4Desc: "Our top <code>15-PGDH</code> finalists were tested head-to-head against the real inhibitor <strong>SW033291</strong> (<code>IC50 = 1.5 nM</code>, <em>Science</em> 2021) across pH 7.4 / hERG / BBB checks (Level 3A), independent neural co-folding <strong>Boltz-2</strong> on human <code>HPGD + NAD+</code> (Level 3B), and full <strong>5 ns explicit-water TIP3P + 150 mM NaCl</strong> simulations at 310 K (Level 3C).",
+    thMol: "Molecule",
+    thRole: "Role",
+    thBoltz: "Boltz-2 (p_bind / ipTM)",
+    thMd5: "5 ns Water MD (RMSD · Contacts)",
+    thStatus: "Verdict",
+    rSw: "Real Control (1.5 nM)",
+    rLos: "Phase 3 Clinical Drug",
+    rAi8: "AI De Novo (Novel)",
+    rFil: "Approved JAK1 Drug",
+    rAi7: "AI De Novo (-CONH₂)",
+    vBench: "Baseline Validated",
+    vTopRep: "Top Repurposing",
+    vTopNov: "Top Novel Candidate",
+    vSplit: "Divergent (Boltz-2 Low)",
+    vMid: "Intermediate",
+    vRunning: "5 ns running…",
+    s5Num: "05 / Honest Limits & Next Step",
+    s5Title: "What computers cannot prove alone",
+    s5Body: "Even 5 ns explicit-water MD and Boltz-2 are still <em>in silico</em> predictions — not proof that a molecule inhibits an enzyme in a test tube or extends healthspan in an organism. Our next milestone is an open, independently run 8-point recombinant human <code>15-PGDH</code> <strong>IC50 assay</strong> comparing <code>losmapimod</code> and <code>AI_PERI_08</code> directly against <code>SW033291</code> (plus an NMDA GluN2B selectivity check on <code>AI_PERI_08</code>), publishing every raw curve whether positive or negative.",
+    ctaBoxTitle: "Ready to help test the next targets?",
+    ctaBoxSub: "Point your AI agent or computer at the grid in 10 seconds, or support the first recombinant wet-lab assay.",
+    ctaJoin: "Point your AI or PC →",
+    ctaLab: "Sponsor Wet-Lab",
+    footerTag: "Open-source computational & AI longevity lab"
+  },
+  fr: {
+    navFinalists: "Finalistes",
+    navObservatory: "Observatoire",
+    navMethod: "Méthode",
+    navWetlab: "Labo",
+    navBackJoin: "Participer",
+    navHome: "Accueil",
+    eyebrow: "MÉTHODOLOGIE · TRANSPARENTE & REPRODUCTIBLE",
+    heroTitle: "Simulations physiques d’abord. <em>Contre-vérification IA ensuite.</em>",
+    heroLead: "Chaque molécule sur OpenAgingLab passe plusieurs filtres physiques, chimiques et d’apprentissage profond totalement indépendants avant de dépenser le moindre euro en laboratoire.",
+    faqTitle: "Les PC des contributeurs entraînent-ils un réseau de neurones, ou font-ils de la simulation physique ?",
+    faqBody: "100 % de la vraie simulation physique 3D — nous n’entraînons aucun réseau de neurones sur votre ordinateur. Votre CPU exécute du docking géométrique AutoDock Vina face aux vraies structures cristallographiques, et votre GPU (si présent) exécute de la dynamique moléculaire OpenMM à 310 K (37 °C) pour vérifier si l’agitation thermique décroche la molécule. Le co-folding neuronal (Boltz-2) et les agents IA interviennent séparément comme avis indépendants.",
+    s1Num: "01 / Calcul client",
+    s1Title: "Ce qui tourne réellement sur votre machine",
+    s1Desc: "Notre script en 1 commande laisse 2 cœurs CPU libres, ne demande aucun compte, ne touche jamais à vos dépôts Git ni à vos fichiers, et aucun score client n’est cru sur parole : chaque candidat est re-docké de zéro en CI sur GitHub Actions.",
+    s1CpuTitle: "Docking 3D multi-conformations",
+    s1CpuBody: "Teste des molécules réalistes (ChEMBL + Broad Repurposing Hub + design IA) sur plusieurs conformations cristallines de la protéine cible, en ne retenant que celles qui battent le seuil Q25 avec ≥ 6 contacts poche et ≥ 1 liaison polaire.",
+    s1GpuTitle: "Dynamique moléculaire à 37 °C",
+    s1GpuBody: "Tourne sur GPU NVIDIA, AMD ou Apple Silicon. Applique de vrais champs de force atomiques (AMBER + MMFF94) à température corporelle pour éliminer les faux positifs qui sortent de la poche dès qu’ils vibrent.",
+    s2Num: "02 / Agents IA indépendants",
+    s2Title: "Ce que font les agents IA (zéro install, pur HTTP)",
+    s2Desc: "Les agents IA (Claude, ChatGPT, Codex, Cursor, Antigravity, Gemini) réservent des dossiers via join.txt sans rien installer en local. Ils interrogent des bases biomédicales publiques en direct — jamais de mémoire — pour écarter les faux positifs.",
+    s2AuditTitle: "Audit ChEMBL & PubMed",
+    s2AuditBody: "Écarte les molécules ayant une pharmacologie hors-cible puissante (< 100 nM sur une autre cible humaine), des alertes PAINS/Brenk, un risque cardiaque hERG ou un passage cerveau indésirable sur des cibles périphériques comme 15-PGDH.",
+    s2DesignTitle: "Design rationnel de novo",
+    s2DesignBody: "Corrige chimiquement les défauts des hits catalogue — par exemple suppression des alcynes à risque et ajout d’un carboxylate physiologique à pH 7,4 (-COO⁻) dans AI_PERI_08 pour bloquer l’entrée au cerveau tout en ancrant TYR151 et NAD+.",
+    s3Num: "03 / Discipline de validation",
+    s3Title: "Pourquoi 4 cibles sur 6 restent volontairement bloquées",
+    s3Desc: "Avant d’ouvrir une cible au calcul distribué, nous passons un benchmark aveugle mêlant de vrais actifs ChEMBL et des leurres appariés. Une cible ne s’ouvre que si Vina atteint AUROC ≥ 0,70 avec un fort enrichissement précoce.",
+    s3Stats: "<strong>Validées à ce jour (2 / 6) :</strong> <code>15-PGDH</code> (régénération musculaire) et <code>NLRP3</code> (inflammasome). Des cibles comme <code>SIRT2</code> (0,6921), <code>CD38</code>, <code>cGAS</code> et <code>mTOR</code> restent affichées <strong>Benchmark BLOQUÉ</strong> pour ne jamais gaspiller de calcul citoyen.",
+    s4Num: "04 / Vérification Pré-Labo Niveau 3",
+    s4Title: "Trois juges indépendants face à un vrai médicament nanomolaire",
+    s4Desc: "Nos finalistes <code>15-PGDH</code> ont été comparés au vrai inhibiteur <strong>SW033291</strong> (<code>IC50 = 1,5 nM</code>, <em>Science</em> 2021) sur le contrôle pH 7,4 / hERG / BHE (Niveau 3A), le co-folding neuronal indépendant <strong>Boltz-2</strong> sur <code>HPGD + NAD+</code> (Niveau 3B), et <strong>5 ns complètes en eau explicite TIP3P + 150 mM NaCl</strong> à 310 K (Niveau 3C).",
+    thMol: "Molécule",
+    thRole: "Rôle",
+    thBoltz: "Boltz-2 (p_bind / ipTM)",
+    thMd5: "MD Eau 5 ns (RMSD · Contacts)",
+    thStatus: "Verdict",
+    rSw: "Témoin réel (1,5 nM)",
+    rLos: "Médicament Phase 3",
+    rAi8: "AI De Novo (Inédit)",
+    rFil: "Approuvé JAK1",
+    rAi7: "AI De Novo (-CONH₂)",
+    vBench: "Étalon validé",
+    vTopRep: "N°1 Repositionnement",
+    vTopNov: "N°1 Molécule inédite",
+    vSplit: "Divergent (Boltz-2 bas)",
+    vMid: "Intermédiaire",
+    vRunning: "5 ns en cours…",
+    s5Num: "05 / Limites honnêtes & suite",
+    s5Title: "Ce que l’ordinateur seul ne peut pas prouver",
+    s5Body: "Même 5 ns d’eau explicite et Boltz-2 restent des prédictions <em>in silico</em> — pas une preuve d’inhibition réelle en éprouvette ni de gain de longévité. Notre prochain jalon est un test indépendant <strong>IC50 en 8 points</strong> sur enzyme humaine recombinante <code>15-PGDH</code> comparant <code>losmapimod</code> et <code>AI_PERI_08</code> directement à <code>SW033291</code> (avec contre-criblage NMDA GluN2B pour <code>AI_PERI_08</code>), en publiant toutes les courbes brutes positives comme négatives.",
+    ctaBoxTitle: "Envie d’aider à cribler les prochaines cibles ?",
+    ctaBoxSub: "Branchez votre agent IA ou votre PC en 10 secondes, ou soutenez le premier test enzymatique en laboratoire.",
+    ctaJoin: "Brancher mon IA ou PC →",
+    ctaLab: "Soutenir le Wet-Lab",
+    footerTag: "Laboratoire ouvert de chimie computationnelle & IA"
+  }
+};
+
+function setLang(lang) {
+  activeLang = (lang === "fr") ? "fr" : "en";
+  try { localStorage.setItem("oad_lang", activeLang); } catch (_e) {}
+  document.documentElement.lang = activeLang;
+  document.querySelectorAll(".lang-btn[data-lang]").forEach(el => {
+    el.classList.toggle("active", el.getAttribute("data-lang") === activeLang);
+  });
+  const dict = COPY[activeLang] || COPY.en;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.getAttribute("data-i18n");
+    if (dict[k] !== undefined) el.textContent = dict[k];
+  });
+  document.querySelectorAll("[data-i18n-html]").forEach(el => {
+    const k = el.getAttribute("data-i18n-html");
+    if (dict[k] !== undefined) el.innerHTML = dict[k];
+  });
+}
+
+window.addEventListener("DOMContentLoaded", () => setLang(activeLang));
+</script>
+</body>
+</html>

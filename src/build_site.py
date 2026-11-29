@@ -753,6 +753,7 @@ _INDEX_HTML = r"""<!DOCTYPE html>
       <div class="nav-links">
         <a href="#finalistsSection" data-i18n="navFinalists">Finalists</a>
         <a href="#observatorySection" data-i18n="navObservatory">Observatory</a>
+        <a href="method.html" data-i18n="navMethod">Method</a>
         <a href="#joinSection" data-i18n="navJoin">Join</a>
         <a href="#wetlabSection" data-i18n="navWetlab">Wet-Lab</a>
       </div>
@@ -838,6 +839,7 @@ _INDEX_HTML = r"""<!DOCTYPE html>
       </div>
       <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
         <span class="sub-mini" id="updatedAt" style="margin-top:0"></span>
+        <a class="strip-cta" href="method.html" data-i18n="stripMethod">How it works →</a>
         <a class="strip-cta" href="#wetlabSection" data-i18n="stripSponsor">+ Fund a lab assay from €200 →</a>
       </div>
     </div>
@@ -958,6 +960,7 @@ _INDEX_HTML = r"""<!DOCTYPE html>
         <strong style="color:var(--text)">OpenAgingLab</strong> · <span data-i18n="footerTag">Open-source computational &amp; AI longevity lab</span>
       </div>
       <div class="footer-links">
+        <a href="method.html" data-i18n="navMethod">Method</a>
         <a href="mailto:contact@openaginglab.org">contact@openaginglab.org</a>
         <a href="https://github.com/MrZaow/open-aging-dock" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="join.txt" target="_blank">join.txt</a>
@@ -1004,6 +1007,7 @@ const I18N = {
     siteSub: "Open distributed anti-aging discovery · CPU (3D screening) · GPU (37 °C molecular dynamics) · AI Agents (audit & de novo design)",
     navFinalists: "Finalists",
     navObservatory: "Observatory",
+    navMethod: "Method",
     navJoin: "Join",
     navWetlab: "Wet-Lab",
     heroEyebrow: "16,957+ molecules tested · 2 pre-lab finalists · 100% open",
@@ -1014,6 +1018,7 @@ const I18N = {
     hero3dTitle: "In green: AI_PERI_08 (novel molecule)",
     hero3dCaption: "Blocks 15-PGDH, an enzyme linked to muscle aging · 81% AI confidence · Stable at 37 °C",
     hero3dBtn: "Explore in 3D →",
+    stripMethod: "How it works →",
     stripSponsor: "+ Fund a lab assay from €200 →",
     obsTitle: "3D Screening Observatory",
     footerTag: "Open-source computational & AI longevity lab",
@@ -1117,7 +1122,7 @@ const I18N = {
       "15pgdh_AI_PERI_08": { role: "AI De Novo · #1 Novel", cls: "ai", desc: "Alkyne-free non-BBB design (-COO⁻ at pH 7.4). Novel InChIKey (0 hits in PubChem/ChEMBL). Tighter than SW033291 in 5 ns explicit water (2.22 Å, 52.5 contacts).", boltz: "Boltz-2: 81.3% (ipTM 0.981)", md5ns: "5 ns MD: 2.22 Å (100%)", mdClass: "ok" },
       "15pgdh_BROAD_02565": { role: "Phase 3 · #1 Repurposing", cls: "drug", desc: "Losmapimod (clinical p38 MAPK). Clean clinical safety, low hERG, passed BOTH Boltz-2 co-folding (86.6%, #1 finalist) and 5 ns explicit water MD (2.51 Å).", boltz: "Boltz-2: 86.6% (ipTM 0.970)", md5ns: "5 ns MD: 2.51 Å (100%)", mdClass: "ok" },
       "15pgdh_AI_PERI_07": { role: "AI De Novo", cls: "ai", desc: "Neutral N-acylated amide (-CONH₂, QED 0.74, 5 polar contacts). Independently audited PROMISING_NOVEL by Claude Opus; intermediate in Boltz-2 (51.5%).", boltz: "Boltz-2: 51.5% (ipTM 0.970)", md5ns: "MD 50ps: 1.98 Å", mdClass: "ok" },
-      "15pgdh_BROAD_01797": { role: "Approved Drug", cls: "drug", desc: "Filgotinib (JAK1, Phase 4). Strong Vina (-9.90) and short MD (1.31 Å), but downgraded by Boltz-2 affinity (31.1% p_bind); 5 ns water MD queued.", boltz: "Boltz-2: 31.1% (flagged)", boltzWarn: true, md5ns: "MD 3×100ps: 1.31 Å", mdClass: "ok" }
+      "15pgdh_BROAD_01797": { role: "Approved Drug", cls: "drug", desc: "Filgotinib (JAK1, Phase 4). Very tight in pure 5 ns water MD (1.50 Å, 100% contacts), but downgraded by Boltz-2 affinity (31.1% p_bind) — kept transparently as a divergent case.", boltz: "Boltz-2: 31.1% (flagged)", boltzWarn: true, md5ns: "5 ns MD: 1.50 Å (100%)", mdClass: "ok" }
     }
   },
   fr: {
@@ -1125,6 +1130,7 @@ const I18N = {
     siteSub: "Découverte ouverte de molécules anti-vieillissement · CPU (criblage 3D) · GPU (dynamique moléculaire 37 °C) · Agents IA (audit & design)",
     navFinalists: "Finalistes",
     navObservatory: "Observatoire",
+    navMethod: "Méthode",
     navJoin: "Participer",
     navWetlab: "Labo",
     heroEyebrow: "16 957+ molécules testées · 2 finalistes pré-labo · 100 % ouvert",
@@ -1135,6 +1141,7 @@ const I18N = {
     hero3dTitle: "En vert : AI_PERI_08 (molécule inédite)",
     hero3dCaption: "Bloque 15-PGDH, une enzyme liée au vieillissement musculaire · Confiance IA 81 % · Stable à 37 °C",
     hero3dBtn: "Explorer en 3D →",
+    stripMethod: "Comment ça marche ? →",
     stripSponsor: "+ Financer un test labo dès 200 € →",
     obsTitle: "Observatoire de criblage 3D",
     footerTag: "Laboratoire ouvert de chimie computationnelle & IA",
@@ -1238,7 +1245,7 @@ const I18N = {
       "15pgdh_AI_PERI_08": { role: "AI De Novo · N°1 Inédit", cls: "ai", desc: "Design sans alcyne ni passage cerveau (-COO⁻ à pH 7,4). InChIKey inédit (absent de PubChem/ChEMBL). Fait jeu égal et dépasse SW033291 sur 5 ns en eau explicite (2,22 Å, 52,5 contacts).", boltz: "Boltz-2 : 81,3 % (ipTM 0,981)", md5ns: "MD 5 ns : 2,22 Å (100 %)", mdClass: "ok" },
       "15pgdh_BROAD_02565": { role: "Phase 3 · N°1 Repositionnement", cls: "drug", desc: "Losmapimod (p38 MAPK clinique). Profil sécurité solide, hERG faible, valide à la fois Boltz-2 (86,6 %, n°1 finaliste) et 5 ns d'eau explicite (2,51 Å, 100 % contacts).", boltz: "Boltz-2 : 86,6 % (ipTM 0,970)", md5ns: "MD 5 ns : 2,51 Å (100 %)", mdClass: "ok" },
       "15pgdh_AI_PERI_07": { role: "AI De Novo", cls: "ai", desc: "Amide N-acylé neutre (-CONH₂, QED 0,74, 5 contacts polaires). Approuvé PROMISING_NOVEL par Claude Opus ; score intermédiaire sous Boltz-2 (51,5 %).", boltz: "Boltz-2 : 51,5 % (ipTM 0,970)", md5ns: "MD 50ps : 1,98 Å", mdClass: "ok" },
-      "15pgdh_BROAD_01797": { role: "Médicament", cls: "drug", desc: "Filgotinib (JAK1, Phase 4). Bon en Vina (-9,90) et MD courte (1,31 Å), mais déclassé par l'affinité Boltz-2 (31,1 % p_bind) ; vérification 5 ns en cours sur Colab.", boltz: "Boltz-2 : 31,1 % (signalé)", boltzWarn: true, md5ns: "MD 3×100ps : 1,31 Å", mdClass: "ok" }
+      "15pgdh_BROAD_01797": { role: "Médicament", cls: "drug", desc: "Filgotinib (JAK1, Phase 4). Très stable en physique pure sur 5 ns (1,50 Å, 100 % contacts), mais déclassé par l'affinité Boltz-2 (31,1 % p_bind) — conservé en toute transparence comme cas divergent.", boltz: "Boltz-2 : 31,1 % (signalé)", boltzWarn: true, md5ns: "MD 5 ns : 1,50 Å (100 %)", mdClass: "ok" }
     }
   }
 };
