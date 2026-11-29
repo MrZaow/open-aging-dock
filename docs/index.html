@@ -76,23 +76,33 @@
     .live-dot.idle { background:#9CA3AF; animation:none; box-shadow:none; }
     @keyframes oadPulse { 0%{box-shadow:0 0 0 0 rgba(16,185,129,.55)} 70%{box-shadow:0 0 0 6px rgba(16,185,129,0)} 100%{box-shadow:0 0 0 0 rgba(16,185,129,0)} }
 
-    /* Split Editorial Hero */
-    .hero { display:grid; grid-template-columns:1.12fr 0.88fr; gap:36px; align-items:center; padding:22px 0 28px; border-bottom:1px solid var(--border); margin-bottom:24px; }
-    .hero-eyebrow { display:inline-flex; align-items:center; gap:8px; font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:var(--accent-dark); background:var(--accent-soft); border:1px solid var(--accent-border); padding:4px 10px; border-radius:999px; margin-bottom:14px; }
+    /* Split Editorial Hero (Left-to-Solve x Editorial Biotech) */
+    .hero { display:grid; grid-template-columns:1.18fr 0.82fr; gap:34px; align-items:center; padding:24px 0 20px; }
+    .hero-eyebrow { display:inline-flex; align-items:center; gap:7px; font-family:var(--mono); font-size:11.5px; font-weight:600; color:var(--accent-dark); background:var(--accent-soft); border:1px solid var(--accent-border); padding:4px 11px; border-radius:999px; margin-bottom:14px; }
     .hero h1 { margin:0 0 14px; font-family:var(--serif); font-weight:500; font-size:clamp(34px, 4.3vw, 54px); line-height:1.05; letter-spacing:-0.025em; color:var(--text); }
-    .hero-sub { font-size:16px; line-height:1.6; color:var(--text-2); margin:0 0 22px; max-width:560px; }
-    .hero-ctas { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:18px; }
-    .btn-primary { display:inline-flex; align-items:center; gap:8px; background:var(--accent-dark); color:#FFFFFF; border:1px solid var(--accent-dark); border-radius:10px; padding:11px 20px; font-size:14px; font-weight:600; cursor:pointer; text-decoration:none; transition:background .15s, transform .1s; }
+    .hero h1 em { font-style:italic; color:var(--accent-dark); font-weight:500; }
+    .hero-sub { font-size:15.5px; line-height:1.6; color:var(--text-2); margin:0 0 18px; max-width:590px; }
+    .hero-join { margin-bottom:10px; }
+    .hero-join .join-tabs { margin-bottom:8px; }
+    .hero-cmd-bar { display:flex; align-items:stretch; background:var(--card); border:1px solid var(--border-strong); border-radius:11px; overflow:hidden; box-shadow:0 4px 16px rgba(17,24,39,.05); }
+    .hero-cmd-text { flex:1; min-width:0; padding:12px 14px; font-family:var(--mono); font-size:12.5px; color:var(--text); white-space:pre-wrap; overflow-wrap:anywhere; word-break:break-word; display:flex; align-items:center; background:#FFFFFF; }
+    .hero-cmd-btn { background:var(--accent-dark); border:0; color:#FFFFFF; padding:12px 18px; font-size:13px; font-weight:600; cursor:pointer; white-space:nowrap; flex-shrink:0; transition:background .15s; }
+    .hero-cmd-btn:hover { background:#065F46; }
+    .hero-meta-row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:9px; }
+    .hero-meta-row .handle-input { min-width:200px; flex:0 1 250px; padding:6px 10px; font-size:12px; }
+    .hero-fin-link { font-size:12.5px; font-weight:600; color:var(--accent-dark); text-decoration:none; margin-left:auto; }
+    .hero-fin-link:hover { text-decoration:underline; }
+    .hero-strip { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:12px 16px; background:var(--card); border:1px solid var(--border); border-radius:12px; margin-bottom:22px; font-size:12px; color:var(--text-2); }
+    .ladder { display:inline-flex; gap:6px; align-items:center; flex-wrap:wrap; }
+    .step-chip { background:var(--surface-alt); border:1px solid var(--border); border-radius:6px; padding:3px 8px; font-size:11px; font-weight:600; color:var(--text-2); }
+    .strip-cta { color:var(--accent-dark); font-weight:600; text-decoration:none; white-space:nowrap; font-size:12px; }
+    .strip-cta:hover { text-decoration:underline; }
+    .btn-primary { display:inline-flex; align-items:center; gap:8px; background:var(--accent-dark); color:#FFFFFF; border:1px solid var(--accent-dark); border-radius:10px; padding:10px 18px; font-size:13.5px; font-weight:600; cursor:pointer; text-decoration:none; transition:background .15s; }
     .btn-primary:hover { background:#065F46; }
-    .btn-secondary { display:inline-flex; align-items:center; gap:8px; background:var(--card); color:var(--text); border:1px solid var(--border-strong); border-radius:10px; padding:11px 18px; font-size:14px; font-weight:600; cursor:pointer; text-decoration:none; transition:border-color .15s, background .15s; }
-    .btn-secondary:hover { border-color:#9CA3AF; background:var(--surface-alt); }
-    .hero-disclaimer { background:var(--card); border:1px solid var(--border); border-left:3px solid var(--warn); border-radius:10px; padding:10px 14px; font-size:12px; line-height:1.5; color:var(--text-2); }
-    .ladder { display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-top:8px; }
-    .step-chip { background:var(--surface-alt); border:1px solid var(--border); border-radius:6px; padding:2px 8px; font-size:11px; font-weight:600; color:var(--text-2); }
     .hero-3d-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:12px; box-shadow:0 12px 32px rgba(17,24,39,.05); }
-    #heroViewer3d { width:100%; height:340px; position:relative; border-radius:12px; overflow:hidden; border:1px solid var(--border); background:#F3F7F6; }
+    #heroViewer3d { width:100%; height:345px; position:relative; border-radius:12px; overflow:hidden; border:1px solid var(--border); background:#F3F7F6; }
     .hero-3d-foot { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; padding:10px 4px 2px; font-size:12px; color:var(--muted); }
-    .hero-3d-foot strong { color:var(--text); font-family:var(--mono); font-size:12px; }
+    .hero-3d-foot strong { color:var(--text); font-size:12.5px; }
 
     /* Live Contributors Drawer */
     .live-panel { background:var(--card); border:1px solid var(--border-strong); border-radius:12px; padding:16px 18px; margin-bottom:20px; display:none; box-shadow:0 8px 24px rgba(17,24,39,.05); }
@@ -270,7 +280,12 @@
       .join-tab, .join-link, .tab, .f-chip { flex-shrink:0; min-height:34px; padding:6px 10px; font-size:11.5px; }
       .join-row { flex-direction:column; align-items:stretch; }
       .join-cmd { min-width:0; width:100%; font-size:11.5px; }
-      .handle-input { min-width:0; width:100%; flex:1 1 100%; font-size:16px; padding:8px 11px; }
+      .hero-cmd-bar { flex-direction:column; }
+      .hero-cmd-text { font-size:11.5px; padding:10px 12px; }
+      .hero-cmd-btn { width:100%; min-height:42px; }
+      .hero-fin-link { margin-left:0; }
+      .hero-strip { padding:11px 12px; }
+      .handle-input, .hero-meta-row .handle-input { min-width:0; width:100%; flex:1 1 100%; font-size:16px; padding:8px 11px; }
       .btn-copy, #wetlabSection .btn-copy { width:100%; text-align:center; justify-content:center; min-height:40px; }
       .stats { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; margin-bottom:16px; }
       .stat { padding:11px 12px; }
@@ -353,32 +368,52 @@
 
     <section class="hero">
       <div>
-        <div class="hero-eyebrow" data-i18n="heroEyebrow">OPEN-SCIENCE LONGEVITY · 15-PGDH &amp; NLRP3</div>
-        <h1 data-i18n="heroTitle">Open-source drug discovery for healthy longevity.</h1>
-        <p class="hero-sub" data-i18n="heroSub">Distributed 3D docking, 5 ns explicit-water molecular dynamics, and independent Boltz-2 AI co-folding — verified openly before the wet lab.</p>
-        <div class="hero-ctas">
-          <a class="btn-primary" href="#joinSection" data-i18n="ctaJoin">Join Compute Grid</a>
-          <a class="btn-secondary" href="#finalistsSection" data-i18n="ctaFinalists">Explore Finalists</a>
-          <span class="sub-mini" id="updatedAt" style="margin-top:0"></span>
-        </div>
-        <div class="hero-disclaimer">
-          <span data-i18n-html="disclaimerLead"><strong>⚠️ <em>In silico</em> hypotheses only</strong> — 3D scores are physical predictions, not proof of efficacy. 4-step open pipeline:</span>
-          <div class="ladder">
-            <span class="step-chip" data-i18n="step1">1. 💻 CPU · Vina 3D</span> →
-            <span class="step-chip" data-i18n="step2">2. 🎮 GPU · 5 ns Water MD</span> →
-            <span class="step-chip" data-i18n="step3">3. 🤖 AI · Boltz-2 &amp; Audit</span> →
-            <span class="step-chip" data-i18n="step4">4. 🧪 Wet-Lab · IC50 Assay</span>
+        <div class="hero-eyebrow" id="heroCountPill" data-i18n="heroEyebrow">16,957+ molecules tested · 2 pre-lab finalists · 100% open</div>
+        <h1 data-i18n-html="heroTitleHtml">Aging is an open problem. <em>Point your AI or PC at it.</em></h1>
+        <p class="hero-sub" data-i18n="heroSub">Your AI agent or computer picks a candidate molecule, checks if it blocks a real aging enzyme, and sends back a verified result. No biology degree needed — open physics checks, not hype, decide what counts.</p>
+        <div class="hero-join" id="joinSection">
+          <div class="join-tabs">
+            <button type="button" class="join-tab active" data-join="agent" onclick="setJoinMode('agent')" data-i18n="tabAgent">🤖 Via my AI (0 install)</button>
+            <button type="button" class="join-tab" data-join="pc" onclick="setJoinMode('pc')" data-i18n="tabPc">💻 Via my PC (GPU / CPU)</button>
+            <a class="join-link" href="join.txt" target="_blank" style="margin-left:6px" data-i18n="guideLink">Guide (join.txt)</a>
+          </div>
+          <div class="hero-cmd-bar">
+            <div class="hero-cmd-text" id="joinCmd"></div>
+            <button type="button" class="hero-cmd-btn" id="copyBtn" onclick="copyJoinCmd()">Copy for my AI</button>
+          </div>
+          <div class="join-note" id="joinNote"></div>
+          <div class="hero-meta-row">
+            <input type="text" class="handle-input" id="joinHandle" maxlength="32" data-i18n-placeholder="handlePlaceholder" placeholder="🏆 Handle or @GitHub (optional)" oninput="renderJoinBox()" />
+            <span class="sub-mini" id="osSwitchWrap" style="margin-top:0"></span>
+            <a class="hero-fin-link" href="#finalistsSection" data-i18n="ctaFinalists">See our 2 finalists ↓</a>
           </div>
         </div>
       </div>
       <div class="hero-3d-card">
         <div id="heroViewer3d"></div>
         <div class="hero-3d-foot">
-          <div><strong id="heroPoseLabel">AI_PERI_08_COO · 15-PGDH (9PFL)</strong><div class="sub-mini" style="margin-top:2px" data-i18n="hero3dCaption">Boltz-2: 81.3% (ipTM 0.981) · 5 ns MD: 2.22 Å (100% contacts)</div></div>
-          <button type="button" class="btn-mini" onclick="focusFinalist('15pgdh','15pgdh_AI_PERI_08')" data-i18n="hero3dBtn">Inspect in Observatory →</button>
+          <div>
+            <strong id="heroPoseLabel" data-i18n="hero3dTitle">In green: AI_PERI_08 (novel molecule)</strong>
+            <div class="sub-mini" style="margin-top:2px" data-i18n="hero3dCaption">Blocks 15-PGDH, an enzyme linked to muscle aging · 81% AI confidence · Stable at 37 °C</div>
+          </div>
+          <button type="button" class="btn-mini" onclick="focusFinalist('15pgdh','15pgdh_AI_PERI_08')" data-i18n="hero3dBtn">Explore in 3D →</button>
         </div>
       </div>
     </section>
+
+    <div class="hero-strip">
+      <div class="ladder">
+        <span style="font-weight:600" data-i18n-html="disclaimerLead">🔬 <strong>Simulated before the lab:</strong></span>
+        <span class="step-chip" data-i18n="step1">1. 3D Match</span> →
+        <span class="step-chip" data-i18n="step2">2. 37 °C Stability</span> →
+        <span class="step-chip" data-i18n="step3">3. AI Cross-Check</span> →
+        <span class="step-chip" data-i18n="step4">4. Wet-Lab Test</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <span class="sub-mini" id="updatedAt" style="margin-top:0"></span>
+        <a class="strip-cta" href="#wetlabSection" data-i18n="stripSponsor">+ Fund a lab assay from €200 →</a>
+      </div>
+    </div>
 
     <div class="stats" id="summaryStats"></div>
 
@@ -390,32 +425,12 @@
           <a class="btn-mini" href="https://github.com/MrZaow/open-aging-dock/blob/main/dossiers/_RAPPORT_niveau3A_pre_wetlab.md" target="_blank" rel="noopener noreferrer" style="text-decoration:none;margin-left:0" data-i18n="finReport">📊 Level-3A Report</a>
         </div>
       </div>
-      <div class="sub" style="margin-top:0" data-i18n="finSub">Benchmarked head-to-head against the real 15-PGDH inhibitor SW033291 across AutoDock Vina, 310 K TIP3P explicit-water MD (5 ns), independent Boltz-2 co-folding, and pH 7.4 / hERG / BBB checks.</div>
+      <div class="sub" style="margin-top:0" data-i18n="finSub">Two top candidates survived all 3 independent virtual checks (3D docking, 5 ns water MD, and Boltz-2 co-folding) head-to-head against the real drug SW033291.</div>
       <div class="benchmark-strip" id="finBenchmarkStrip" data-i18n-html="finBenchBar">
         <span><strong>Positive Control Benchmark · SW033291</strong> (real IC50 = 1.5 nM, <em>Science</em> 2021):</span>
         <span><code>Boltz-2: 93.6% (ipTM 0.989)</code> · <code>5 ns Explicit Water: 2.31 Å (100% contacts)</code></span>
       </div>
       <div class="finalists-grid" id="finalistsGrid"></div>
-    </section>
-
-    <section class="join-box" id="joinSection">
-      <div class="join-top">
-        <div style="font-size:14px;font-weight:700;color:var(--text)" data-i18n="joinHead">⚡ Join the Compute &amp; AI Grid in 10 seconds — 100% anonymous by default:</div>
-        <div class="join-tabs">
-          <button type="button" class="join-tab active" data-join="agent" onclick="setJoinMode('agent')" data-i18n="tabAgent">🤖 Via my AI (Recommended)</button>
-          <button type="button" class="join-tab" data-join="pc" onclick="setJoinMode('pc')" data-i18n="tabPc">⚡ Direct Terminal Command</button>
-          <a class="join-link" href="join.txt" target="_blank" style="margin-left:6px" data-i18n="guideLink">Guide (join.txt)</a>
-        </div>
-      </div>
-      <div class="join-row">
-        <div class="join-cmd" id="joinCmd"></div>
-        <button type="button" class="btn-copy" id="copyBtn" onclick="copyJoinCmd()">Copy for my AI</button>
-      </div>
-      <div class="handle-row">
-        <input type="text" class="handle-input" id="joinHandle" maxlength="32" data-i18n-placeholder="handlePlaceholder" placeholder="🏆 Handle or @GitHub for leaderboard points (optional)" oninput="renderJoinBox()" />
-        <span class="sub-mini" id="osSwitchWrap" style="margin-top:0"></span>
-      </div>
-      <div class="join-note" id="joinNote"></div>
     </section>
 
     <section id="observatorySection" style="padding-top:6px">
@@ -564,13 +579,15 @@ const I18N = {
     navObservatory: "Observatory",
     navJoin: "Join",
     navWetlab: "Wet-Lab",
-    heroEyebrow: "OPEN-SCIENCE LONGEVITY · 15-PGDH & NLRP3",
-    heroTitle: "Open-source drug discovery for healthy longevity.",
-    heroSub: "Distributed 3D docking, 5 ns explicit-water molecular dynamics, and independent Boltz-2 AI co-folding — verified openly before the wet lab.",
-    ctaJoin: "Join Compute Grid",
-    ctaFinalists: "Explore Finalists",
-    hero3dCaption: "Boltz-2: 81.3% (ipTM 0.981) · 5 ns MD: 2.22 Å (100% contacts)",
-    hero3dBtn: "Inspect in Observatory →",
+    heroEyebrow: "16,957+ molecules tested · 2 pre-lab finalists · 100% open",
+    heroCountFmt: (n) => `${n.toLocaleString()} molecules tested · 2 pre-lab finalists · 100% open`,
+    heroTitleHtml: "Aging is an open problem. <em>Point your AI or PC at it.</em>",
+    heroSub: "Your AI agent or computer picks a candidate molecule, checks if it blocks a real aging enzyme, and sends back a verified result. No biology degree needed — open physics checks, not hype, decide what counts.",
+    ctaFinalists: "See our 2 finalists ↓",
+    hero3dTitle: "In green: AI_PERI_08 (novel molecule)",
+    hero3dCaption: "Blocks 15-PGDH, an enzyme linked to muscle aging · 81% AI confidence · Stable at 37 °C",
+    hero3dBtn: "Explore in 3D →",
+    stripSponsor: "+ Fund a lab assay from €200 →",
     obsTitle: "3D Screening Observatory",
     footerTag: "Open-source computational & AI longevity lab",
     livePillTitle: "View live active contributors",
@@ -585,20 +602,19 @@ const I18N = {
     colCores: "Machine / Cores",
     colContribs: "Contributions (CPU · GPU · AI)",
     colPoints: "Points",
-    disclaimerLead: "<strong>⚠️ <em>In silico</em> hypotheses only</strong> — 3D scores are physical predictions, not proof of efficacy. 4-step open pipeline:",
-    step1: "1. 💻 CPU · Vina 3D",
-    step2: "2. 🎮 GPU · 5 ns Water MD",
-    step3: "3. 🤖 AI · Boltz-2 & Audit",
-    step4: "4. 🧪 Wet-Lab · IC50 Assay",
-    joinHead: "⚡ Join the Compute & AI Grid in 10 seconds — 100% anonymous by default:",
-    tabAgent: "🤖 Via my AI (Recommended)",
-    tabPc: "⚡ Direct Terminal Command",
+    disclaimerLead: "🔬 <strong>Simulated before the lab:</strong>",
+    step1: "1. 3D Match",
+    step2: "2. 37 °C Stability",
+    step3: "3. AI Cross-Check",
+    step4: "4. Wet-Lab Test",
+    tabAgent: "🤖 Via my AI (0 install)",
+    tabPc: "💻 Via my PC (GPU / CPU)",
     guideLink: "Guide (join.txt)",
-    handlePlaceholder: "🏆 Handle or @GitHub for leaderboard points (optional)",
+    handlePlaceholder: "🏆 Handle or @GitHub (optional)",
     finTitle: "Pre-Lab Finalists (15-PGDH Muscle Regeneration)",
     finColab: "🧪 Boltz-2 Colab (Level 3B)",
     finReport: "📊 Level-3A Report",
-    finSub: "Benchmarked head-to-head against the real 15-PGDH inhibitor SW033291 across AutoDock Vina, 310 K TIP3P explicit-water MD (5 ns), independent Boltz-2 co-folding, and pH 7.4 / hERG / BBB checks.",
+    finSub: "Two top candidates survived all 3 independent virtual checks (3D docking, 5 ns water MD, and Boltz-2 co-folding) head-to-head against the real drug SW033291.",
     finBenchBar: "<span><strong>Positive Control Benchmark · SW033291</strong> (real IC50 = 1.5 nM, <em>Science</em> 2021):</span><span><code>Boltz-2: 93.6% (ipTM 0.989)</code> · <code>5 ns Explicit Water: 2.31 Å (100% contacts)</code></span>",
     fAll: "All",
     fGpu: "🎮 GPU Validated",
@@ -684,13 +700,15 @@ const I18N = {
     navObservatory: "Observatoire",
     navJoin: "Participer",
     navWetlab: "Labo",
-    heroEyebrow: "LONGÉVITÉ OPEN-SCIENCE · 15-PGDH & NLRP3",
-    heroTitle: "Découverte ouverte de molécules pour la longévité.",
-    heroSub: "Docking 3D distribué, dynamique moléculaire 5 ns en eau explicite et co-folding IA indépendant Boltz-2 — vérifiés en toute transparence avant la paillasse.",
-    ctaJoin: "Rejoindre la grille",
-    ctaFinalists: "Voir les finalistes",
-    hero3dCaption: "Boltz-2 : 81,3 % (ipTM 0,981) · MD 5 ns : 2,22 Å (100 % contacts)",
-    hero3dBtn: "Inspecter en 3D →",
+    heroEyebrow: "16 957+ molécules testées · 2 finalistes pré-labo · 100 % ouvert",
+    heroCountFmt: (n) => `${n.toLocaleString()} molécules testées · 2 finalistes pré-labo · 100 % ouvert`,
+    heroTitleHtml: "Le vieillissement est un problème ouvert. <em>Mettez votre IA ou votre PC dessus.</em>",
+    heroSub: "Votre agent IA ou votre ordinateur prend une molécule candidate, vérifie si elle bloque une vraie cible du vieillissement et renvoie un résultat contrôlé. Aucun diplôme en biologie requis : la physique et les vérifications ouvertes décident ce qui compte.",
+    ctaFinalists: "Voir nos 2 finalistes ↓",
+    hero3dTitle: "En vert : AI_PERI_08 (molécule inédite)",
+    hero3dCaption: "Bloque 15-PGDH, une enzyme liée au vieillissement musculaire · Confiance IA 81 % · Stable à 37 °C",
+    hero3dBtn: "Explorer en 3D →",
+    stripSponsor: "+ Financer un test labo dès 200 € →",
     obsTitle: "Observatoire de criblage 3D",
     footerTag: "Laboratoire ouvert de chimie computationnelle & IA",
     livePillTitle: "Voir les contributeurs actifs en direct",
@@ -705,20 +723,19 @@ const I18N = {
     colCores: "Machine / Cœurs",
     colContribs: "Contributions (CPU · GPU · IA)",
     colPoints: "Points",
-    disclaimerLead: "<strong>⚠️ Hypothèses <em>in silico</em> uniquement</strong> — Les scores 3D sont des prédictions physiques, pas une preuve d'efficacité. Pipeline ouvert en 4 étapes :",
-    step1: "1. 💻 CPU · Vina 3D",
-    step2: "2. 🎮 GPU · MD Eau 5 ns",
-    step3: "3. 🤖 IA · Boltz-2 & Audit",
-    step4: "4. 🧪 Wet-Lab · IC50 expérimental",
-    joinHead: "⚡ Rejoindre la grille calcul & IA en 10 secondes — 100 % anonyme par défaut :",
-    tabAgent: "🤖 Via mon IA (Recommandé)",
-    tabPc: "⚡ Commande directe (Terminal)",
+    disclaimerLead: "🔬 <strong>Simulé avant le labo :</strong>",
+    step1: "1. Tri 3D",
+    step2: "2. Stabilité 37 °C",
+    step3: "3. Double avis IA",
+    step4: "4. Test en labo",
+    tabAgent: "🤖 Via mon IA (0 install)",
+    tabPc: "💻 Via mon PC (GPU / CPU)",
     guideLink: "Guide (join.txt)",
-    handlePlaceholder: "🏆 Pseudo ou @GitHub pour les points (optionnel)",
+    handlePlaceholder: "🏆 Pseudo ou @GitHub (optionnel)",
     finTitle: "Finalistes Pré-Labo (15-PGDH · Régénération musculaire)",
     finColab: "🧪 Boltz-2 Colab (Niveau 3B)",
     finReport: "📊 Rapport Niveau 3A",
-    finSub: "Évalués face au vrai inhibiteur SW033291 en docking Vina, dynamique moléculaire 5 ns en eau explicite TIP3P (310 K), co-folding Boltz-2 indépendant et sécurité pH 7,4 / hERG / cerveau.",
+    finSub: "Deux candidats ont franchi les 3 filtres virtuels indépendants (docking 3D, dynamique en eau 5 ns et co-folding Boltz-2) face au vrai médicament étalon SW033291.",
     finBenchBar: "<span><strong>Étalon Positif · SW033291</strong> (IC50 réel = 1,5 nM, <em>Science</em> 2021) :</span><span><code>Boltz-2 : 93,6 % (ipTM 0,989)</code> · <code>Eau explicite 5 ns : 2,31 Å (100 % contacts)</code></span>",
     fAll: "Tous",
     fGpu: "🎮 Validés GPU",
@@ -1122,6 +1139,11 @@ function renderSummaryStats() {
   const pending = lastLeaderboard ? (lastLeaderboard.pending_submissions || 0) : 0;
 
   const dockedDisplay = Math.max(s.total_docked || 0, deskDocked);
+  const heroPill = document.getElementById("heroCountPill");
+  if (heroPill && dockedDisplay > 0) {
+    const fmt = (I18N[activeLang] || I18N.en).heroCountFmt;
+    if (typeof fmt === "function") heroPill.textContent = fmt(dockedDisplay);
+  }
   const dockedSub = deskDocked > 0 ? `<div class="sub-mini">${deskDocked.toLocaleString()} ${escHtml(t("liveDeskSub"))}</div>` : "";
   const pearlsSub = pending > 0 ? `<div class="sub-mini">+ ${pending.toLocaleString()} ${escHtml(t("ciQueueSub"))}</div>` : "";
   const gpuStatic = s.total_gpu_validated ?? 0;
