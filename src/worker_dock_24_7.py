@@ -883,18 +883,18 @@ def main() -> None:
                             n_pearls += 1
 
                     conn.commit()
+                    if batch_submissions and not args.no_desk:
+                        desk_ok = 0
+                        for sp_json in batch_submissions:
+                            try:
+                                sub_payload = json.loads(sp_json.read_text(encoding="utf-8"))
+                                if submit_candidate_to_desk(sub_payload, state_dir=STATE_DIR):
+                                    desk_ok += 1
+                            except Exception:
+                                pass
+                        if desk_ok:
+                            print(f"[desk] Uploaded {desk_ok}/{len(batch_submissions)} PASS_PEARL submission(s) to Desk")
                     if args.auto_submit and batch_submissions:
-                        if not args.no_desk:
-                            desk_ok = 0
-                            for sp_json in batch_submissions:
-                                try:
-                                    sub_payload = json.loads(sp_json.read_text(encoding="utf-8"))
-                                    if submit_candidate_to_desk(sub_payload, state_dir=STATE_DIR):
-                                        desk_ok += 1
-                                except Exception:
-                                    pass
-                            if desk_ok:
-                                print(f"[desk] Uploaded {desk_ok}/{len(batch_submissions)} PASS_PEARL submission(s) to Desk")
                         for sp_json in batch_submissions:
                             pending_gh_submissions[sp_json.name] = sp_json
                         flush_gh_submissions(force=False)
