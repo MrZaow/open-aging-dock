@@ -40,7 +40,7 @@
     .join-tab.active { background:#182b4d; border-color:var(--accent); color:#e0f2fe; }
     .join-tab.soon { opacity:.55; cursor:default; }
     .join-row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
-    .join-cmd { background:#060913; border:1px solid var(--border); border-radius:8px; padding:9px 12px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; color:#7dd3fc; flex:1; min-width:260px; overflow-x:auto; white-space:nowrap; }
+    .join-cmd { background:#060913; border:1px solid var(--border); border-radius:8px; padding:9px 12px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; color:#7dd3fc; flex:1; min-width:220px; white-space:pre-wrap; overflow-wrap:anywhere; word-break:break-word; }
     .join-note { color:var(--muted); font-size:12px; margin-top:8px; }
     .btn-copy { background:#1e3a5f; border:1px solid var(--accent); color:#e0f2fe; border-radius:8px; padding:8px 14px; font-size:12px; font-weight:600; cursor:pointer; }
     .btn-copy:hover { background:#254b7a; }
@@ -78,15 +78,22 @@
     .f-count { opacity:.75; font-size:10.5px; margin-left:3px; font-variant-numeric:tabular-nums; }
     .search-input { background:#060913; border:1px solid var(--border); color:var(--text); border-radius:7px; padding:5px 10px; font-size:12px; min-width:215px; flex:0 1 240px; }
     .search-input:focus { outline:none; border-color:var(--accent); }
-    .table-wrap { max-height:480px; overflow-y:auto; overflow-x:auto; -webkit-overflow-scrolling:touch; border:1px solid var(--border); border-radius:10px; background:#0c1222; scrollbar-width:thin; scrollbar-color:#293b63 #0b1122; }
-    .table-wrap table { width:100%; border-collapse:collapse; font-size:12.5px; }
-    .table-wrap thead th { position:sticky; top:0; background:#10182b; z-index:2; border-bottom:1px solid #2a395c; padding:8px 8px; font-size:11.5px; white-space:nowrap; }
-    .table-wrap tbody td { padding:6px 8px; border-bottom:1px solid #1b243b; vertical-align:middle; }
+    .table-wrap { max-height:480px; overflow-y:auto; overflow-x:hidden; border:1px solid var(--border); border-radius:10px; background:#0c1222; scrollbar-width:thin; scrollbar-color:#293b63 #0b1122; }
+    .table-wrap table { width:100%; table-layout:fixed; border-collapse:collapse; font-size:12.5px; }
+    .table-wrap thead th { position:sticky; top:0; background:#10182b; z-index:2; border-bottom:1px solid #2a395c; padding:8px 6px; font-size:11.5px; white-space:nowrap; }
+    .table-wrap th.col-mol { width:25%; }
+    .table-wrap th.col-phase { width:9%; }
+    .table-wrap th.col-score { width:11%; }
+    .table-wrap th.col-tanim { width:10%; }
+    .table-wrap th.col-qed { width:8%; }
+    .table-wrap th.col-status { width:37%; }
+    .table-wrap tbody td { padding:7px 6px; border-bottom:1px solid #1b243b; vertical-align:middle; overflow-wrap:anywhere; }
     .table-wrap tbody tr:last-child td { border-bottom:0; }
     .num-col { font-variant-numeric:tabular-nums; white-space:nowrap; }
-    .mol-name { font-weight:700; white-space:nowrap; display:block; color:var(--text); }
-    .mol-sub { display:block; color:#7c8db5; font-size:11px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:175px; }
+    .mol-name { font-weight:700; white-space:normal; overflow-wrap:anywhere; line-height:1.25; display:block; color:var(--text); }
+    .mol-sub { display:block; color:#7c8db5; font-size:11px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; margin-top:2px; }
     .status-cell { display:flex; flex-wrap:wrap; gap:4px; align-items:center; }
+    .status-cell .pill { white-space:normal; line-height:1.25; max-width:100%; overflow-wrap:anywhere; font-size:10.5px; padding:2px 6px; }
     .status-cell .pill.md-ok, .status-cell .pill.md-warn, .status-cell .pill.md-bad, .status-cell .btn-mini { margin-left:0; }
     .table-footer { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-top:10px; padding-top:8px; border-top:1px solid var(--border); font-size:12px; color:var(--muted); }
     .pager { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
@@ -96,7 +103,7 @@
     .pager-btn.active { background:#182b4d; border-color:var(--accent); color:#e0f2fe; }
     .pager-sep { width:1px; height:16px; background:var(--border); margin:0 2px; }
     table { width:100%; border-collapse:collapse; font-size:12.5px; }
-    th, td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--border); }
+    th, td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--border); overflow-wrap:anywhere; }
     th { color:var(--muted); font-weight:600; }
     tr.clickable { cursor:pointer; }
     tr.clickable:hover { background:#1a2440; }
@@ -132,6 +139,12 @@
     .modal-body ul { padding-left:20px; margin:6px 0; }
     .modal-body a { color:var(--accent); }
     .modal-body table { margin:10px 0; background:#0b1122; border-radius:8px; overflow:hidden; }
+    @media (max-width: 780px) {
+      .col-hide-md { display:none; }
+      .table-wrap th.col-mol { width:38%; }
+      .table-wrap th.col-score { width:17%; }
+      .table-wrap th.col-status { width:45%; }
+    }
     @media (max-width: 720px) {
       header { padding:14px; gap:10px; }
       h1 { font-size:17px; line-height:1.25; }
@@ -141,9 +154,8 @@
       .header-right { width:100%; gap:8px; }
       #updatedAt { width:100%; font-size:11px; }
       .disclaimer { padding:10px 12px; font-size:12px; }
-      .join-tabs, .tabs, .filter-chips { flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; padding-bottom:4px; max-width:100%; }
-      .join-tabs::-webkit-scrollbar, .tabs::-webkit-scrollbar, .filter-chips::-webkit-scrollbar { display:none; }
-      .join-tab, .join-link, .tab, .f-chip { flex-shrink:0; min-height:36px; }
+      .join-tabs, .tabs, .filter-chips { flex-wrap:wrap; overflow-x:visible; gap:6px; max-width:100%; }
+      .join-tab, .join-link, .tab, .f-chip { flex-shrink:0; min-height:34px; padding:6px 9px; font-size:11.5px; }
       .join-row { flex-direction:column; align-items:stretch; }
       .join-cmd { min-width:0; width:100%; font-size:11.5px; }
       .btn-copy, #wetlabSection .btn-copy { width:100%; text-align:center; min-height:40px; }
@@ -155,9 +167,9 @@
       .filter-bar { flex-direction:column; align-items:stretch; gap:8px; }
       .search-input { min-width:0; width:100%; flex:1 1 auto; font-size:16px; padding:8px 11px; }
       .table-wrap { max-height:380px; }
-      .mol-sub { max-width:130px; }
-      .table-wrap tbody td, .table-wrap thead th { padding:6px 5px; }
-      .btn-mini { padding:5px 9px; font-size:11.5px; }
+      .mol-sub { max-width:100%; white-space:normal; }
+      .table-wrap tbody td, .table-wrap thead th { padding:6px 4px; font-size:12px; }
+      .btn-mini { padding:4px 8px; font-size:11px; }
       .pager-btn { min-height:34px; padding:5px 10px; }
       #viewer3d { height:300px; }
       .wetlab-grid { grid-template-columns:1fr; }
@@ -165,10 +177,8 @@
       .modal-card { max-height:92dvh; border-radius:12px; }
       .modal-head { padding:12px 14px; }
       .modal-body { padding:14px; font-size:13px; overflow-wrap:anywhere; }
+      .modal-body table { font-size:11.5px; }
       .modal-close { min-width:36px; min-height:36px; }
-    }
-    @media (max-width: 680px) {
-      .col-hide-sm { display:none; }
     }
   </style>
 </head>
@@ -199,9 +209,9 @@
             <tr>
               <th>Contributeur</th>
               <th>Mode</th>
-              <th>Machine / Modèle</th>
+              <th class="col-hide-md">Machine / Modèle</th>
               <th>Cible &amp; Shard</th>
-              <th>Dockings session</th>
+              <th class="col-hide-md">Dockings session</th>
               <th>Dernier signal</th>
             </tr>
           </thead>
@@ -257,12 +267,12 @@
           <table>
             <thead>
               <tr>
-                <th>Molécule</th>
-                <th class="col-hide-sm">Phase</th>
-                <th>Score (kcal/mol)</th>
-                <th class="col-hide-sm">Tanimoto</th>
-                <th class="col-hide-sm">QED</th>
-                <th>Statut</th>
+                <th class="col-mol">Molécule</th>
+                <th class="col-phase col-hide-md">Phase</th>
+                <th class="col-score" title="Affinité consensus Vina (kcal/mol)">Score</th>
+                <th class="col-tanim col-hide-md" title="Tanimoto max vs actifs ChEMBL">Tanim.</th>
+                <th class="col-qed col-hide-md">QED</th>
+                <th class="col-status">Statut</th>
               </tr>
             </thead>
             <tbody id="hitsBody"></tbody>
@@ -310,10 +320,10 @@
               <th>#</th>
               <th>Contributeur</th>
               <th>Mode</th>
-              <th class="col-hide-sm">Machine / Cœurs</th>
+              <th class="col-hide-md">Machine / Cœurs</th>
               <th>Contributions (CPU · GPU · IA)</th>
               <th>Points</th>
-              <th>Dernier signal</th>
+              <th class="col-hide-md">Dernier signal</th>
             </tr>
           </thead>
           <tbody id="leaderboardBody"></tbody>
@@ -467,9 +477,9 @@ async function refreshLiveStatus() {
         return `<tr>
           <td><strong>${escHtml(n.node_name)}</strong></td>
           <td><span class="mode-badge mode-${mode}">${mode}</span></td>
-          <td>${escHtml(machine)}</td>
+          <td class="col-hide-md">${escHtml(machine)}</td>
           <td><code>${escHtml(work)}</code></td>
-          <td>${(n.docked_count || 0).toLocaleString()}</td>
+          <td class="col-hide-md">${(n.docked_count || 0).toLocaleString()}</td>
           <td style="color:var(--muted)">${formatAgo(n.last_seen_at)}</td>
         </tr>`;
       }).join("");
@@ -560,10 +570,10 @@ function renderLeaderboard() {
       <td>${idx + 1}</td>
       <td>${statusDot}<strong>${escHtml(c.node_name)}</strong></td>
       <td><span class="mode-badge mode-${mode}">${mode}</span></td>
-      <td class="col-hide-sm">${escHtml(mach)}</td>
+      <td class="col-hide-md">${escHtml(mach)}</td>
       <td>${escHtml(contribStr)}</td>
       <td><strong>${(c.points || 0).toLocaleString()} pts</strong></td>
-      <td style="color:var(--muted)">${c.active ? "En ligne" : formatAgo(c.last_seen_at)}</td>
+      <td class="col-hide-md" style="color:var(--muted)">${c.active ? "En ligne" : formatAgo(c.last_seen_at)}</td>
     </tr>`;
   }).join("");
 }
@@ -760,10 +770,10 @@ function renderTable() {
     const sel = row.id === selectedPoseId ? "selected" : "";
     return `<tr class="${has3d ? 'clickable' : ''} ${sel}" data-row-id="${escHtml(row.id)}" onclick="showPose('${escHtml(t.target_id)}','${escHtml(row.id)}',true)">
       <td><span class="mol-name">${escHtml(row.name)}</span><span class="mol-sub" title="${escHtml(row.source)}">${escHtml(row.source)}</span></td>
-      <td class="col-hide-sm">${escHtml(row.phase || '-')}</td>
+      <td class="col-hide-md">${escHtml(row.phase || '-')}</td>
       <td class="num-col"><strong>${sc}</strong></td>
-      <td class="num-col col-hide-sm">${row.max_tanimoto ?? '-'}</td>
-      <td class="num-col col-hide-sm">${row.qed ?? '-'}</td>
+      <td class="num-col col-hide-md">${row.max_tanimoto ?? '-'}</td>
+      <td class="num-col col-hide-md">${row.qed ?? '-'}</td>
       <td><div class="status-cell">${getStatusPill(row)}</div></td>
     </tr>`;
   }).join("");
