@@ -9,6 +9,20 @@ Instructions for AI coding agents (Antigravity, Claude Code, Codex, Cursor, Gemi
 and human contributors (AI, GPU, or CPU).
 
 ======================================================================
+START HERE — AGENT ROUTING (READ FIRST)
+======================================================================
+1. If the user's message ALREADY says what they want (e.g. "run my GPU", "audit 5 molecules",
+   "lend my CPU"), execute that mode directly.
+2. If you do NOT have a local shell/terminal (e.g. ChatGPT web, Claude web, Gemini web), go
+   straight to MODE 1 (100% HTTP Scientific Audits — zero install, zero Git).
+3. If you DO have a local shell (Antigravity, Claude Code, Codex, Cursor, Gemini CLI) and the
+   user did not specify which mode: ask ONE brief 1-sentence question offering:
+     (1) AI Scientific Audits (0 install, pure HTTP, works now),
+     (2) Lend CPU/GPU (you inspect & launch `join.ps1` / `join.sh` safely in background, 0 AI tokens after), or
+     (3) Both!
+   Respect any `Handle: <name>` from the prompt in all RPCs / `OAD_NODE`.
+
+======================================================================
 QUICK RULE FOR AI AGENTS: ZERO INSTALL, ZERO GIT, ZERO PR FOR AUDITS
 ======================================================================
 If the user simply wants to contribute scientific AI audits:

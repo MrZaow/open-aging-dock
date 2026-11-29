@@ -649,8 +649,8 @@ _INDEX_HTML = r"""<!DOCTYPE html>
       <div class="join-top">
         <div style="font-size:13px;font-weight:600;color:#e2e8f0">⚡ Rejoindre la recherche en 10 secondes — 100 % anonyme par défaut :</div>
         <div class="join-tabs">
-          <button type="button" class="join-tab active" data-join="agent" onclick="setJoinMode('agent')">🤖 Prêter mon IA</button>
-          <button type="button" class="join-tab" data-join="pc" onclick="setJoinMode('pc')">⚡ Prêter mon ordinateur</button>
+          <button type="button" class="join-tab active" data-join="agent" onclick="setJoinMode('agent')">🤖 Via mon IA (Recommandé)</button>
+          <button type="button" class="join-tab" data-join="pc" onclick="setJoinMode('pc')">⚡ Commande directe (Terminal)</button>
           <a class="join-link" href="join.txt" target="_blank" style="margin-left:6px">Guide (join.txt)</a>
         </div>
       </div>
@@ -829,7 +829,7 @@ function renderJoinBox() {
   } else {
     cmd = handle ? `Read ${base}/join.txt and follow it. Handle: ${handle}` : `Read ${base}/join.txt and follow it.`;
     btn = "Copier pour mon IA";
-    note = "0 installation · 0 compte · Colle dans Claude, ChatGPT, Gemini, Cursor, Codex ou Antigravity. Laisse le pseudo vide pour rester 100 % anonyme.";
+    note = "Colle dans Claude Code, Antigravity, Codex, Cursor, ChatGPT ou Gemini : ton IA gère tout (audits IA 0 install, ou prêt CPU/GPU sécurisé en te demandant avant).";
     if (osWrap) osWrap.innerHTML = "";
   }
 
