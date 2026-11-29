@@ -118,14 +118,18 @@ def main() -> None:
             hb_state["target_id"] = tid
             hb_state["shard"] = f"md:{sub.get('name', mid)}"
             print(f"[gpu-worker {idx}/{len(candidates)}] Running {args.ps} ps MD at 310 K for {tid}_{mid}...")
-            res = validate_candidate_md(
-                target_id=tid,
-                mol_id=mid,
-                smiles=sub["smiles"],
-                name=sub.get("name", mid),
-                pose_pdbqt=sub.get("pose_pdbqt", ""),
-                ps=args.ps,
-            )
+            try:
+                res = validate_candidate_md(
+                    target_id=tid,
+                    mol_id=mid,
+                    smiles=sub["smiles"],
+                    name=sub.get("name", mid),
+                    pose_pdbqt=sub.get("pose_pdbqt", ""),
+                    ps=args.ps,
+                )
+            except Exception as exc:
+                print(f"  -> SKIP ({tid}_{mid}): {exc}")
+                continue
             save_gpu_md_result(res)
             hb_state["docked_count"] += 1
             if res["verdict"] == "STABLE_BINDER":

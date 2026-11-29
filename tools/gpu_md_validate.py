@@ -105,6 +105,7 @@ def _pdbqt_to_rdkit_3d(smiles: str, pose_pdbqt: str) -> Chem.Mol:
     if tmpl is None:
         raise ValueError("Invalid candidate SMILES")
     assigned = AllChem.AssignBondOrdersFromTemplate(tmpl, pmol)
+    Chem.SanitizeMol(assigned)
     mol_h = Chem.AddHs(assigned, addCoords=True)
     return mol_h
 
