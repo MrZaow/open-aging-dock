@@ -534,5 +534,455 @@
     "audited_by": "agent-8df1e0",
     "agent_tool": "claude-code",
     "model": "claude-opus-5"
+  },
+  "nlrp3_CHEMBL107719": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Inhibiteur de 5-alpha-reductase type 2 a 0.2 nM, soit 500 fois sous le seuil de 100 nM du projet. La similarite ChEMBL l'identifie comme 4-azasteroide (65,2 pourcent finasteride, 62,7 pourcent dutasteride). Deuxieme inhibiteur de 5-alpha-reductase de ce projet. Son mecanisme covalent dependant du cofacteur explique a lui seul le bon score d'amarrage dans une oxydoreductase.",
+    "dossier_path": "dossiers/nlrp3_CHEMBL107719.md",
+    "audited_at_utc": "2026-11-29T16:57:44.606987+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL109864": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Ce candidat est l'englitazone, glitazone PPAR-gamma de phase 2 : Tanimoto Morgan 1.0 et premier bloc d'InChIKey identique. Le filtre le dit nouveau (max Tanimoto 0.2639) car il ne compare qu'aux actifs 15-PGDH, jamais a la pharmacopee. Aucune donnee en nM, donc hors-cible invisible, alors que la base donne 100 pourcent de normalisation glycemique in vivo a 25 mg/kg.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL109864.md",
+    "audited_at_utc": "2026-11-29T16:57:45.169222+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL3317532": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Molecule la mieux classee de la file (-11.355 kcal/mol, 1re sur 40) et declaree propre par le filtre, car aucune de ses 11 mesures ChEMBL n'est en nM. En realite anticonvulsivant : MED50 30 mg/kg a l'electrochoc maximal chez la souris, et neurotoxicite au rotarod chez le rat des 100 mg/kg, facteur 3.3 seulement. Pharmacologie centrale et toxicite motrice, toutes deux hors-cible.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL3317532.md",
+    "audited_at_utc": "2026-11-29T16:57:45.737105+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL111627": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Affinite 5-HT2A de 7.079 nM mesuree chez le rat, soit 14 fois sous le seuil de 100 nM du projet. Le pharmacophore 4-fluorobenzoylpiperidine corrobore la mesure : Tanimoto 0.441 contre la ketanserine, au-dessus du seuil de nouveaute de 0,40 du projet. Troisieme ligand 5-HT2A nanomolaire de ces files : le motif benzoylpiperidine semble enrichi par l'amarrage sur cette poche.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL111627.md",
+    "audited_at_utc": "2026-11-29T16:57:46.246522+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_BROAD_03637": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Candidat nullement nouveau : similarite ChEMBL 100 pourcent avec la tigogenine et la sarsasapogenine, Tanimoto Morgan 1.0, meme premier bloc d'InChIKey, 215 publications. Sapogenine catalogue dite nouvelle (max Tanimoto 0.1067) faute de comparaison hors actifs 15-PGDH. Exclure l'agregation colloidale et le recouvrement avec les hydroxysteroides-deshydrogenases, meme superfamille SDR que la cible.",
+    "dossier_path": "dossiers/nlrp3_BROAD_03637.md",
+    "audited_at_utc": "2026-11-29T16:57:46.766537+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_BROAD_02032": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Ce candidat est GSK2656157, inhibiteur de PERK a 0.8 nM et de RIPK a 69.1 nM : deux cibles sous le seuil de 100 nM. Le dossier automatique annonce 0 mesure alors que ChEMBL en contient 90, parce que les candidats BroadHub n'ont pas de molecule_chembl_id et echappent tous au contre-criblage. La perte de fonction de PERK chez l'homme cause le syndrome de Wolcott-Rallison.",
+    "dossier_path": "dossiers/nlrp3_BROAD_02032.md",
+    "audited_at_utc": "2026-11-29T17:04:43.657155+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_BROAD_01742": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Ce candidat est exo-IWR-1, inhibiteur de tankyrase-2 a 63 nM et de Wnt-3a a 77 nM, invisible au contre-criblage car les candidats BroadHub n'ont pas de molecule_chembl_id. L'inhibition de Wnt s'oppose a la regeneration musculaire visee. Reserve : l'empreinte Morgan ignore la stereochimie, donc ces puissances peuvent etre celles de l'isomere endo, dont l'exo est le controle negatif.",
+    "dossier_path": "dossiers/nlrp3_BROAD_01742.md",
+    "audited_at_utc": "2026-11-29T17:04:44.27636+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL4301528": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Candidat sans aucune donnee ChEMBL ni PubMed, 2e au classement d'amarrage. Mais RDKit y confirme le pharmacophore du cinacalcet a un Tanimoto de 0.46, au-dessus du seuil de nouveaute de 0,40 du projet, qui ne compare qu'aux actifs 15-PGDH. TPSA de 15.27, la plus basse de la file, avec cLogP 5.79 et amine basique : amphiphile cationique. Contre-dosages CaSR et hERG requis.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL4301528.md",
+    "audited_at_utc": "2026-11-29T17:04:44.898242+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_CHEMBL125406": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Une seule mesure ChEMBL, faible et sans rapport : recepteur de l'ocytocine a 3 microM, soit 30 fois au-dessus du seuil du projet. Aucune alerte PAINS ni Brenk, aucune pharmacologie opposee a l'objectif, mais l'activite NLRP3 n'a jamais ete mesuree. Le sulfonamide aryle est tertiaire donc non ionisable : la crainte d'anhydrase carbonique est ecartee. Pose portee par 1 contact polaire sur 14.",
+    "dossier_path": "dossiers/nlrp3_CHEMBL125406.md",
+    "audited_at_utc": "2026-11-29T17:04:45.531208+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL109415": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Aucune donnee exploitable : l'unique ligne ChEMBL est un resultat negatif sur une cible sans rapport, donc le filtre la dit propre faute de quoi que ce soit a filtrer. RDKit y confirme un 1,3-dicarbonyle enolisable, chelateur de cations divalents et cause classique de faux positifs, que ni PAINS ni Brenk ne signalent. Un dosage avec et sans EDTA tranche.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL109415.md",
+    "audited_at_utc": "2026-11-29T17:04:46.217692+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL120903": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Antagoniste 5-HT2A a 0.631 nM, soit 158 fois sous le seuil de 100 nM : le hors-cible le plus puissant de cette file. Egalement 5-HT2B a 60.26 nM, recepteur associe a la valvulopathie cardiaque en cas d'engagement chronique, plus D2 et 5-HT2C sous le micromolaire. Quatrieme candidat de ces files a associer un fragment benzoylpiperidine et une affinite 5-HT2A nanomolaire.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL120903.md",
+    "audited_at_utc": "2026-11-29T17:10:34.009093+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL111352": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "5-HT2A a 6.761 nM (15 fois sous le seuil) et 5-HT2C a 69.18 nM. Le chassis est le 3-(piperidin-4-yl)-benzisoxazole de la risperidone : Tanimoto Morgan 0.494, au-dessus du seuil de nouveaute de 0,40 du projet, qui ne compare qu'aux actifs 15-PGDH et rapporte 0.1685. Cinquieme ligand 5-HT2A nanomolaire de ces files.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL111352.md",
+    "audited_at_utc": "2026-11-29T17:10:34.612761+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL112433": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Inhibiteur de CDK2/cycline A a 4 nM, 25 fois sous le seuil, avec effet antiproliferatif cellulaire confirme a 1468 nM. Bloquer la transition G1/S s'oppose directement a l'expansion des cellules satellites que l'inhibition de 15-PGDH cherche a stimuler. Deuxieme inhibiteur de CDK2 de ces files. Le chassis aminopyrazole est une charniere ATP, donc un liant de site a adenine.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL112433.md",
+    "audited_at_utc": "2026-11-29T17:10:35.185991+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL3318604": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Inhibiteur covalent de serine-hydrolases, pas une sonde selective : ABHD6 a 10 nM, FAAH a 130 nM, MGLL a 920 nM, mesures par sonde FP-rhodamine sur proteome cerebral, et essai FAAH decrit comme irreversible apres 3 h de preincubation. Une des mesures porte target_pref_name Unchecked alors que l'essai nomme la FAAH. Un score d'amarrage non covalent ne decrit pas cette molecule.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL3318604.md",
+    "audited_at_utc": "2026-11-29T17:10:35.819746+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL3318667": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Inhibiteur covalent de FAAH a 17 nM et de MGLL a 100 nM, du meme chassis N-acylpyrazole que CHEMBL3318604 present dans le meme lot. Sa mesure la plus puissante porte target_pref_name Unchecked alors que l'essai nomme la FAAH de rat : invisible a tout filtre lisant le champ cible. Le score d'amarrage modelise une liaison reversible alors que le mecanisme est covalent.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL3318667.md",
+    "audited_at_utc": "2026-11-29T17:10:36.40872+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL126437": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Deux motifs disqualifiants independants. Hors-cible mesure : sigma-1 a 23 nM, 4 fois sous le seuil, deuxieme ligand sigma-1 nanomolaire de ces files. Alerte structurale : RDKit confirme une 4-aryl-1,2,3,6-tetrahydropyridine, la sous-structure du MPTP, dont la bioactivation par la MAO-B en ion pyridinium est le mecanisme etabli du parkinsonisme induit. Deux candidats de cette file portent ce motif.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL126437.md",
+    "audited_at_utc": "2026-11-29T17:10:36.931335+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL119273": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Affinite D2 de 100 nM, soit exactement au seuil du projet et donc juste invisible au filtre. Mais RDKit confirme une 4-phenyl-1,2,3,6-tetrahydropyridine, la sous-structure du MPTP, dont la bioactivation par la MAO-B en MPP+ est le mecanisme etabli du parkinsonisme induit. Conjonction preoccupante : le toxicophore, un tropisme dopaminergique mesure, et un profil qui assure l'acces au SNC.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL119273.md",
+    "audited_at_utc": "2026-11-29T17:10:37.52549+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL104445": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Antagoniste TRPV1 humain a 38 nM, 3 fois sous le seuil. Les antagonistes de TRPV1 portent deux liabilites liees au mecanisme lui-meme : hyperthermie et elevation du seuil de douleur a la chaleur, donc perte d'un signal protecteur. S'y ajoute un conflit d'interpretation : la PGE2 que l'inhibition de 15-PGDH cherche a elever sensibilise precisement TRPV1, que ce composé bloque.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL104445.md",
+    "audited_at_utc": "2026-11-29T17:10:38.095738+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL91204": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Inhibiteur de PDE3 a 60 nM avec effet fonctionnel deja acquis : inhibition de l'agregation plaquettaire a 170 nM sur collagene et 420 nM sur ADP. Risque hemorragique en traitement chronique. La classe porte un signal de surmortalite documente en usage prolonge dans l'insuffisance cardiaque. Aucune parente de chassis avec les PDE3 connus : la conclusion repose sur les mesures seules.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL91204.md",
+    "audited_at_utc": "2026-11-29T17:10:38.668452+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL4300188": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Candidat sans aucune donnee ChEMBL ni PubMed. Je corrige une alerte produite par mon propre outil : le catechol signale est un faux positif, le motif strict a deux phenols ne correspond pas. La molecule porte un methylenedioxyphenyle, seul exemplaire de la file : c'est la vraie alerte, inhibiteur mecanistique du CYP3A4 par complexe avec l'heme, donc risque d'interactions en traitement chronique.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL4300188.md",
+    "audited_at_utc": "2026-11-29T17:10:39.358334+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_BROAD_02339": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Ce candidat est JNJ-38877605, inhibiteur de c-MET a 0.95 nM en phase 1, avec 360 mesures ChEMBL que le contre-criblage ne voit pas faute de molecule_chembl_id. c-MET est le recepteur de l'HGF, signal d'activation des cellules satellites : l'inhiber bloque en amont la regeneration que l'inhibition de 15-PGDH cherche a stimuler. L'opposition de mecanisme la plus directe de tous mes audits.",
+    "dossier_path": "dossiers/15pgdh_BROAD_02339.md",
+    "audited_at_utc": "2026-11-29T17:17:39.766515+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_BROAD_04396": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Ce candidat est le tivantinib, compose de phase 3 avec 2 mesures ChEMBL, declare nouveau et sans donnee par le pipeline. Son mecanisme reel est antitubuline (EC50 1000 nM, ligne annotee Unchecked), ce qui explique sa neutropenie clinique ; s'y ajoutent OPA1 a 17 nM et l'heme oxygenase 2 a 119 nM. Un antimitotique myelosuppresseur est incompatible avec un objectif de regeneration tissulaire.",
+    "dossier_path": "dossiers/15pgdh_BROAD_04396.md",
+    "audited_at_utc": "2026-11-29T17:17:40.430921+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_BROAD_00419": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Ce candidat est AR-12, compose de phase 1 avec 110 mesures ChEMBL invisibles au contre-criblage. Aucune valeur sous 100 nM, mais il est actif entre 200 et 600 nM contre Salmonella et six virus a ARN sans cible commune : la non-selectivite est un motif dans l'ensemble des mesures, qu'un seuil applique cible par cible ne detecte pas. Porte en outre un phenanthrene.",
+    "dossier_path": "dossiers/15pgdh_BROAD_00419.md",
+    "audited_at_utc": "2026-11-29T17:17:41.026965+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_BROAD_02338": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Ce candidat est JNJ-37822681, antagoniste D2 a 158 nM mene en phase 2 comme antipsychotique. La valeur passe le seuil de 100 nM du projet, mais un antagoniste D2 a cette affinite produit en traitement chronique les effets de classe connus. Un seuil fixe, identique pour une enzyme et pour un GPCR central a forte reserve de recepteurs, est le mauvais instrument.",
+    "dossier_path": "dossiers/15pgdh_BROAD_02338.md",
+    "audited_at_utc": "2026-11-29T17:17:41.574698+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_BROAD_01206": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Molecule portant deux groupes nitroaromatiques confirmes par RDKit, alerte genotoxique etablie via la reduction en nitroso puis hydroxylamine liant l'ADN. Aucune activite quantifiee pour mettre en balance : la structure resolue par le nom porte 0 cible mesuree. Le nom compound-w est generique, et les 58 resultats PubMed qui lui sont associes ne concernent pas ce compose.",
+    "dossier_path": "dossiers/15pgdh_BROAD_01206.md",
+    "audited_at_utc": "2026-11-29T17:17:42.194988+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL3317530": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Anticonvulsivant central actif a 300 mg/kg contre l'electrochoc maximal, dont aucune des 6 mesures n'est en nM : le filtre le declare donc propre. C'est le deuxieme membre, dans cette meme file, d'une serie N-aryl-succinimide dont le congenere CHEMBL3317532 presente une neurotoxicite au rotarod a 100 mg/kg. Sa propre neurotoxicite est annotee Not Determined, donc non mesuree.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL3317530.md",
+    "audited_at_utc": "2026-11-29T17:17:42.806229+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL3318025": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Incertain favorable. L'alerte catechol est un faux positif de mon propre SMARTS, deuxieme de cette file : la molecule porte un veratrole, deux ethers methyliques et non des phenols. Surtout, ce candidat a ete contre-crible sur huit kinases, 5 inactives au-dela de la borne et la plus touchee a 805 nM, et il n'est pas cytotoxique a 50 microM sur quatre lignees. L'activite 15-PGDH reste a mesurer.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL3318025.md",
+    "audited_at_utc": "2026-11-29T17:17:43.366972+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL120045": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Incertain favorable. Seul candidat de ces files explicitement contre-crible sur PPAR et negatif sur les trois isoformes, alpha, gamma et delta, inactif a 10 microM : c'est la pharmacologie pour laquelle j'ai rejete trois autres composes ici. Il porte de plus un acide carboxylique libre, mimetique par la charge du substrat PGE2. L'activite 15-PGDH reste a mesurer.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL120045.md",
+    "audited_at_utc": "2026-11-29T17:17:43.947244+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL106488": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Le filtre declare ce candidat propre parce que ses deux seules mesures sont des ratios sans unite. Ce sont en realite des mesures de vasodilatation in vivo chez le chien, sur deux lits vasculaires, rapportees a la nifedipine : 0.19 au debit femoral et 0.07 au debit coronaire, mais a dix fois la dose de reference, donc un effet faible. Contre-dosages Cav1.2 et hERG requis.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL106488.md",
+    "audited_at_utc": "2026-11-29T17:17:44.549012+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL120277": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Les quatre mesures de ce candidat sont des MIC antibacteriennes en microg/mL, donc invisibles au filtre nM. Mais converties elles valent environ 231 microM : ce sont des resultats negatifs, pas une alerte. Molecule petite, sans alerte PAINS ni Brenk, sans voisin nomme dans ChEMBL. Panel kinases requis, l'aminopyrazole pouvant servir de charniere ATP.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL120277.md",
+    "audited_at_utc": "2026-11-29T17:17:55.301986+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL111748": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Antagoniste du recepteur de la melatonine a 962 nM (Kd) et 2610 nM (IC50), donc au-dessus du seuil de 100 nM : je ne rejette pas. Le point utile est la forme de la mesure : ce Kd est enregistre comme 9.62E-7 avec le champ unite vide, alors que la valeur est molaire. L'unite n'est pas autre, elle est absente : c'est l'angle mort le plus difficile a detecter.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL111748.md",
+    "audited_at_utc": "2026-11-29T17:23:08.146301+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL3318652": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Candidat inactif sur la FAAH (Ki > 5000 nM) la ou deux autres membres de sa serie, dans cette meme file, sont a 17 et 130 nM. C'est le temoin negatif de la serie. Deux consequences : le filtre confond un resultat negatif explicite avec une absence de donnee, et les trois composes sont separes par moins d'un kcal/mol d'amarrage pour un rapport d'activite superieur a 290.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL3318652.md",
+    "audited_at_utc": "2026-11-29T17:23:08.803772+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL123458": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Inhibiteur de 5-LOX a 180 nM, au-dessus du seuil de 100 nM, avec 58 pourcent d'inhibition d'oedeme in vivo. Le probleme n'est pas la valeur mais la voie : inhiber la 5-LOX detourne l'arachidonate vers la COX et eleve donc la PGE2, l'effet meme que vise l'inhibition de 15-PGDH. Tout essai a lecture PGE2 sera ininterpretable. Au moins sept composes 5-LOX ont traverse ces files.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL123458.md",
+    "audited_at_utc": "2026-11-29T17:23:09.415869+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL122780": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Inhibiteur faible de 5-LOX (3.5 microM, soit 35 fois au-dessus du seuil) mais actif in vivo, avec 52 pourcent d'inhibition d'oedeme. Son congenere CHEMBL123458, dans cette meme file, est 19 fois plus puissant sur la 5-LOX pour un effet in vivo comparable et un ecart d'amarrage de 0.070 kcal/mol seulement.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL122780.md",
+    "audited_at_utc": "2026-11-29T17:23:10.029647+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL96744": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Antagoniste NMDA a preference GluN2B : 810 nM sur NR1A/2B, avec un rapport de 6.2 entre sous-types. Toutes les valeurs sont au-dessus du seuil de 100 nM, donc je ne rejette pas, mais une activite NMDA sub-micromolaire reste une charge serieuse pour une cible peripherique. Troisieme ligand NMDA de ces files. Mesurer le rapport de selectivite contre 15-PGDH.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL96744.md",
+    "audited_at_utc": "2026-11-29T17:23:10.636846+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL3314038": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Agoniste inverse de ROR-gamma, demontre fonctionnellement sur modele de peau humaine par suppression d'IL-17A et IL-17F, mais a puissance censuree (EC50 < 10 microM), donc non quantifiee. Pharmacologie ambivalente ici : reduire l'axe IL-17 va dans le sens de l'inflammation du vieillissement, mais son extinction prolongee expose aux infections muqueuses. Je ne tranche pas.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL3314038.md",
+    "audited_at_utc": "2026-11-29T17:23:11.230397+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL122009": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Agoniste dual PPAR-alpha/gamma a 2200 et 3000 nM, soit 30 fois au-dessus du seuil, PPAR-delta inactif. Quatrieme compose PPAR de ces files, mais environ cinq ordres de grandeur moins puissant que l'efatutazone que j'ai rejetee : appliquer le meme verdict serait incoherent. Un agoniste PPAR-gamma faible reste toutefois un agoniste. Mesurer le rapport de selectivite.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL122009.md",
+    "audited_at_utc": "2026-11-29T17:23:11.857041+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL3318275": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "L'incertitude porte ici sur l'annotation elle-meme : le champ dit Toxicite mais la description dit que la grandeur mesuree est la viabilite, et Activity > 90 pourcent signifie alors soit non cytotoxique, soit cytotoxique a 5 microM sur levure et cellules humaines. Je signale l'ambiguite plutot que de choisir en silence. L'inhibition d'ExoU a 45.4 pourcent plaide pour la lecture favorable.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL3318275.md",
+    "audited_at_utc": "2026-11-29T17:23:12.54507+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL14792": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Unique activite connue : protease du VIH-1 a 860 nM, soit 8.6 fois au-dessus du seuil, donc je ne rejette pas. Dossier autrement vide : une seule mesure, aucune publication, aucun voisin nomme dans ChEMBL, et l'activite 15-PGDH jamais mesuree. Inhiber une aspartyl-protease suppose un pharmacophore engageant la dyade d'aspartates, ce qui impose un contre-dosage BACE1.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL14792.md",
+    "audited_at_utc": "2026-11-29T17:23:13.226967+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL3318501": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Unique mesure : inactif sur la LDHA au-dela de 100 microM. C'est le seul contre-dosage sur une autre deshydrogenase a NAD+ que j'aie rencontre dans ces files, et il ecarte l'hypothese d'un liant generique de site a cofacteur, frequente ailleurs dans ce lot. L'alerte accepteur de Michael reste ouverte : piegeage au glutathion avant tout dosage.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL3318501.md",
+    "audited_at_utc": "2026-11-29T17:23:24.000641+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL108928": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Inhibiteur de MAO-B a IC50 3.02 nM, selectif 224x sur la MAO-A : 33 fois sous le seuil du projet. Au-dela de la securite, un effet comportemental chez l'animal age serait attribuable a la MAO-B et non a la 15-PGDH.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL108928.md",
+    "audited_at_utc": "2026-11-29T19:44:57.031356+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL13745": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Une seule mesure dans ChEMBL, exprimee en pourcentage (44 % d'inhibition de la cyclophiline A a 10 uM) : invisible pour un filtre qui ne lit que les nM. Septieme variete d'angle mort d'unite relevee. cLogP 5.43, aucune publication. Rien n'est caracterise.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL13745.md",
+    "audited_at_utc": "2026-11-29T19:44:57.429089+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL123031": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Ligand D4 a 5.4 nM, chassis coumarine + arylpiperazine chlorotoluyle — deux pharmacophores aminergiques cumules. Je signale que cette valeur vient d'un essai de mitogenese indirect et qu'une seconde entree donne 5882 nM : une liaison directe trancherait.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL123031.md",
+    "audited_at_utc": "2026-11-29T19:44:57.762304+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL97404": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Seul membre de la serie dont la valeur NR2B est reellement mesuree : 1100 nM, 11 fois au-dessus du seuil, avec 48x de selectivite sur NR2A/NR2C. Plus leger (MW 278) et meilleur QED (0.853) du vivier, score le plus reproductible. Manque sigma-1/2 et un dosage 15-PGDH direct.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL97404.md",
+    "audited_at_utc": "2026-11-29T19:44:58.156674+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL95277": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Le filtre la dit propre : aucune de ses 6 mesures n'est en nM. Ce sont en realite des donnees in vivo — anticonvulsivant chez la souris DBA/2, ED50 26 umol/kg, TD50 63.8, indice protecteur 2.2. Une fenetre therapeutique de 2.2 est inexploitable en prevention chronique.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL95277.md",
+    "audited_at_utc": "2026-11-29T19:44:58.541082+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL112037": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Ligand sigma a Ki 4 nM (25x sous le seuil) avec D2 a 160 nM : naphtalene-propyl-phenylpiperazine, le pharmacophore sigma canonique. Je signale que le radioligand employe, le [3H]DTG, ne distingue pas sigma-1 de sigma-2.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL112037.md",
+    "audited_at_utc": "2026-11-29T19:44:58.937329+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL112588": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Xanthine avec une seule mesure : A1 Ki 190 nM. Le chassis xanthine antagonise les quatre sous-types d'adenosine et inhibe les PDE ; une cible sur cinq a ete testee. Exiger A2A, A2B, A3 et un panel PDE avant de la dire propre.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL112588.md",
+    "audited_at_utc": "2026-11-29T19:49:54.497485+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL108697": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Inhibiteur de MAO-B a IC50 0.912 nM sur l'enzyme humaine, selectivite 109 000x sur la MAO-A, 18 mesures concordantes. C'est 110 fois sous le seuil du projet et le hors-cible le plus puissant rencontre en 110 audits.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL108697.md",
+    "audited_at_utc": "2026-11-29T19:49:54.881858+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL113919": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Le filtre la dit propre : son minimum est 104 nM, 4 % au-dessus du seuil. Mais cinq essais independants la situent entre 104 et 196 nM sur NR2B, avec 833x de selectivite sur NR2A. Je rejette ce que la regle du projet accepte, et je signale le seuil binaire comme le defaut le plus consequent observe.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL113919.md",
+    "audited_at_utc": "2026-11-29T19:49:55.270793+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL122538": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Signature d'antipsychotique atypique : sigma Ki 9 nM, D2 62 nM, 5-HT2 101 nM sur un chassis butyrophenone a N-benzylpiperidine. Deux valeurs sous le seuil du projet, et une classe associee a une surmortalite chez le sujet age.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL122538.md",
+    "audited_at_utc": "2026-11-29T19:49:55.628296+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
   }
 }
