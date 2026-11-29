@@ -214,7 +214,7 @@ def _merge_pending_audits(known_ids: set[str]) -> int:
             or not _AUDIT_EVIDENCE_RE.search(dossier_md)
         ):
             continue
-        if per_node_counts.get(node_name, 0) >= 20:
+        if per_node_counts.get(node_name, 0) >= 50:
             continue
         per_node_counts[node_name] = per_node_counts.get(node_name, 0) + 1
         dossier_rel = f"dossiers/{aid}.md"
@@ -246,6 +246,7 @@ def main() -> None:
     parser.add_argument("--exhaustiveness", type=int, default=12)
     parser.add_argument("--timeout", type=int, default=300)
     parser.add_argument("--dry-run", action="store_true", help="List pending items without verifying or writing files.")
+    parser.add_argument("--force-build", action="store_true", help="Rebuild docs even if no new Desk rows were merged.")
     args = parser.parse_args()
 
     SUBMISSIONS_DIR.mkdir(parents=True, exist_ok=True)
@@ -294,7 +295,7 @@ def main() -> None:
     gpu_merged = _merge_pending_gpu_md(known_ids)
     audits_merged = _merge_pending_audits(known_ids)
 
-    if accepted > 0 or gpu_merged > 0 or audits_merged > 0:
+    if accepted > 0 or gpu_merged > 0 or audits_merged > 0 or args.force_build:
         build_site()
 
     print(

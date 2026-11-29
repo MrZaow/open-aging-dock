@@ -1028,12 +1028,25 @@ function renderSummaryStats() {
     ? `${s.targets_validated} / ${s.targets_total}`
     : s.targets_active;
   const deskDocked = lastLeaderboard ? (lastLeaderboard.total_docked_desk || 0) : 0;
-  const dockedSub = deskDocked > 0 ? `<div class="sub-mini">+ ${deskDocked.toLocaleString()} live via Desk</div>` : "";
+  const deskGpu = lastLeaderboard ? (lastLeaderboard.total_gpu_md_desk || 0) : 0;
+  const deskAudits = lastLeaderboard ? (lastLeaderboard.total_audits_desk || 0) : 0;
+  const pending = lastLeaderboard ? (lastLeaderboard.pending_submissions || 0) : 0;
+
+  const dockedDisplay = Math.max(s.total_docked || 0, deskDocked);
+  const dockedSub = deskDocked > 0 ? `<div class="sub-mini">${deskDocked.toLocaleString()} live via Desk</div>` : "";
+  const pearlsSub = pending > 0 ? `<div class="sub-mini">+ ${pending.toLocaleString()} en file CI</div>` : "";
+  const gpuStatic = s.total_gpu_validated ?? 0;
+  const gpuDisplay = Math.max(gpuStatic, deskGpu);
+  const gpuSub = deskGpu > gpuStatic ? `<div class="sub-mini">+${(deskGpu - gpuStatic).toLocaleString()} en attente sync</div>` : "";
+  const audStatic = s.total_audited ?? 0;
+  const audDisplay = Math.max(audStatic, deskAudits);
+  const audSub = deskAudits > 0 ? `<div class="sub-mini">${deskAudits.toLocaleString()} via Desk HTTP</div>` : "";
+
   document.getElementById("summaryStats").innerHTML = [
-    ["Dockings 3D réalisés", s.total_docked.toLocaleString(), dockedSub],
-    ["Candidats 3D vérifiés", s.total_pearls.toLocaleString(), ""],
-    ["Validés GPU (MD 37 °C)", (s.total_gpu_validated ?? 0).toLocaleString(), ""],
-    ["Dossiers audités IA", (s.total_audited ?? 0).toLocaleString(), ""],
+    ["Dockings 3D réalisés", dockedDisplay.toLocaleString(), dockedSub],
+    ["Candidats 3D vérifiés", (s.total_pearls || 0).toLocaleString(), pearlsSub],
+    ["Validés GPU (MD 37 °C)", gpuDisplay.toLocaleString(), gpuSub],
+    ["Dossiers audités IA", audDisplay.toLocaleString(), audSub],
     ["Cibles validées (AUROC ≥ 0,70)", valLabel, ""]
   ].map(([k,v,sub]) => `<div class="stat"><div class="k">${k}</div><div class="v">${v}</div>${sub}</div>`).join("");
 }
