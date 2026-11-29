@@ -426,14 +426,14 @@ def write_index_html() -> None:
 
 
 _INDEX_HTML = r"""<!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OpenAgingDock — Résoudre le vieillissement ensemble</title>
-  <meta name="description" content="Découverte ouverte et distribuée de molécules anti-vieillissement : CPU (criblage 3D Vina), GPU (dynamique moléculaire 37 °C OpenMM) et Agents IA (audit &amp; chimie médicinale)." />
-  <meta property="og:title" content="OpenAgingDock — Résoudre le vieillissement ensemble" />
-  <meta property="og:description" content="Prêtez votre GPU, votre CPU ou votre Agent IA pour accélérer la recherche ouverte contre le vieillissement humain." />
+  <title>OpenAgingDock — Solve Aging Together (Open AI + GPU + CPU Drug Discovery)</title>
+  <meta name="description" content="Open, distributed anti-aging molecule discovery: lend idle CPU (AutoDock Vina 3D screening), GPU (310 K OpenMM molecular dynamics), or AI Agents (scientific audit &amp; de novo design)." />
+  <meta property="og:title" content="OpenAgingDock — Distributed AI, GPU &amp; CPU Anti-Aging Discovery" />
+  <meta property="og:description" content="Lend your AI agent (0 install), GPU, or CPU in 10 seconds to discover and validate anti-aging molecules in open science." />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
   <script src="https://3Dmol.org/build/3Dmol-min.js"></script>
@@ -454,6 +454,24 @@ _INDEX_HTML = r"""<!DOCTYPE html>
     .live-pill:hover { border-color:#34d399; background:#132742; }
     .lb-pill { display:inline-flex; align-items:center; gap:6px; background:#131a2e; border:1px solid var(--border); color:#e2e8f0; border-radius:999px; padding:6px 12px; font-size:12.5px; font-weight:600; cursor:pointer; }
     .lb-pill:hover { border-color:var(--accent); color:var(--accent); }
+    .lang-toggle { display:inline-flex; background:#0b1122; border:1px solid var(--border); border-radius:999px; padding:2px; gap:2px; }
+    .lang-btn { background:transparent; border:0; color:var(--muted); border-radius:999px; padding:4px 9px; font-size:11.5px; font-weight:700; cursor:pointer; }
+    .lang-btn.active { background:#182b4d; color:#e0f2fe; }
+    .finalists-panel { background:linear-gradient(180deg,#131c34 0%,#10172b 100%); border:1px solid #2b4475; border-radius:12px; padding:16px; margin-bottom:16px; }
+    .finalists-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(245px,1fr)); gap:12px; margin-top:12px; }
+    .fin-card { background:#0b1122; border:1px solid var(--border); border-radius:10px; padding:13px; display:flex; flex-direction:column; gap:8px; min-width:0; }
+    .fin-top { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
+    .fin-title { font-size:14px; font-weight:700; color:#f1f5f9; overflow-wrap:anywhere; }
+    .fin-role { font-size:10.5px; font-weight:700; padding:2px 7px; border-radius:999px; background:#1e293b; color:#93c5fd; white-space:nowrap; }
+    .fin-role.ai { background:#312e81; color:#c7d2fe; }
+    .fin-role.drug { background:#064e3b; color:#6ee7b7; }
+    .fin-desc { font-size:12px; color:var(--muted); line-height:1.45; }
+    .fin-metrics { display:flex; flex-wrap:wrap; gap:5px; }
+    .fin-chip { font-size:11px; padding:2px 7px; border-radius:6px; background:#131c34; border:1px solid #243356; color:#cbd5e1; font-variant-numeric:tabular-nums; }
+    .fin-chip.ok { border-color:#1e5c3a; color:#86efac; }
+    .fin-steps { font-size:11px; color:#94a3b8; display:flex; flex-wrap:wrap; gap:8px; }
+    .fin-actions { display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; padding-top:4px; }
+    .fin-actions .btn-mini { margin-left:0; }
     .live-dot { width:8px; height:8px; border-radius:50%; background:#22c55e; box-shadow:0 0 0 0 rgba(34,197,94,.7); animation:oadPulse 2s infinite; flex-shrink:0; }
     .live-dot.idle { background:#64748b; animation:none; box-shadow:none; }
     @keyframes oadPulse { 0%{box-shadow:0 0 0 0 rgba(34,197,94,.65)} 70%{box-shadow:0 0 0 7px rgba(34,197,94,0)} 100%{box-shadow:0 0 0 0 rgba(34,197,94,0)} }
@@ -602,6 +620,7 @@ _INDEX_HTML = r"""<!DOCTYPE html>
       .search-input { min-width:0; width:100%; flex:1 1 auto; font-size:16px; padding:8px 11px; }
       .table-wrap { max-height:380px; }
       .mol-sub { max-width:100%; white-space:normal; }
+      .finalists-grid { grid-template-columns:1fr; }
       .table-wrap tbody td, .table-wrap thead th { padding:6px 4px; font-size:12px; }
       .btn-mini { padding:4px 8px; font-size:11px; }
       .pager-btn { min-height:34px; padding:5px 10px; }
@@ -619,34 +638,38 @@ _INDEX_HTML = r"""<!DOCTYPE html>
 <body>
   <header>
     <div>
-      <h1>OpenAgingDock — Résoudre le vieillissement ensemble</h1>
-      <div class="sub">Découverte ouverte de molécules anti-vieillissement · CPU (criblage 3D) · GPU (dynamique moléculaire 37 °C) · Agents IA (audit &amp; design)</div>
+      <h1 data-i18n="siteTitle">OpenAgingDock — Solve Aging Together</h1>
+      <div class="sub" data-i18n="siteSub">Open distributed anti-aging discovery · CPU (3D screening) · GPU (37 °C molecular dynamics) · AI Agents (audit &amp; de novo design)</div>
     </div>
     <div class="header-right">
-      <button type="button" class="live-pill" id="livePill" onclick="toggleLivePanel()" title="Voir les contributeurs actifs en direct">
+      <div class="lang-toggle" id="langToggle" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+        <button type="button" class="lang-btn" data-lang="fr" onclick="setLang('fr')">FR</button>
+      </div>
+      <button type="button" class="live-pill" id="livePill" onclick="toggleLivePanel()" data-i18n-title="livePillTitle" title="View live active contributors">
         <span class="live-dot idle" id="liveDot"></span>
-        <span id="livePillText">Connexion au Desk…</span>
+        <span id="livePillText">Connecting to Desk…</span>
       </button>
-      <button type="button" class="lb-pill" onclick="scrollToLeaderboard()">🏆 Classement</button>
+      <button type="button" class="lb-pill" onclick="scrollToLeaderboard()" data-i18n="lbBtn">🏆 Leaderboard</button>
       <div class="sub" id="updatedAt"></div>
     </div>
   </header>
   <div class="wrap">
     <div class="live-panel" id="liveNodesPanel">
       <div class="live-panel-head">
-        <strong style="font-size:13.5px">Contributeurs actifs (20 dernières minutes)</strong>
+        <strong style="font-size:13.5px" data-i18n="liveHead">Active contributors (last 20 min)</strong>
         <span class="sub" id="livePanelSummary"></span>
       </div>
       <div class="h-scroll">
         <table>
           <thead>
             <tr>
-              <th>Contributeur</th>
-              <th>Mode</th>
-              <th class="col-hide-md">Machine / Modèle</th>
-              <th>Cible &amp; Shard</th>
-              <th class="col-hide-md">Dockings session</th>
-              <th>Dernier signal</th>
+              <th data-i18n="colContrib">Contributor</th>
+              <th data-i18n="colMode">Mode</th>
+              <th class="col-hide-md" data-i18n="colMachine">Machine / Model</th>
+              <th data-i18n="colWork">Target &amp; Shard</th>
+              <th class="col-hide-md" data-i18n="colSession">Session dockings</th>
+              <th data-i18n="colLastSeen">Last signal</th>
             </tr>
           </thead>
           <tbody id="liveNodesBody"></tbody>
@@ -654,34 +677,45 @@ _INDEX_HTML = r"""<!DOCTYPE html>
       </div>
     </div>
     <div class="disclaimer">
-      <span><strong>⚠️ Hypothèses <em>in silico</em> uniquement</strong> — Les scores 3D sont des prédictions physiques, pas une preuve d'efficacité. Pipeline ouvert en 4 étapes :</span>
+      <span data-i18n-html="disclaimerLead"><strong>⚠️ <em>In silico</em> hypotheses only</strong> — 3D scores are physical predictions, not proof of efficacy. 4-step open pipeline:</span>
       <span class="ladder">
-        <span class="step-chip">1. 💻 CPU · Candidat 3D</span> →
-        <span class="step-chip">2. 🎮 GPU · Stabilité 37 °C (MD)</span> →
-        <span class="step-chip">3. 🤖 Agent IA · Audit &amp; Design</span> →
-        <span class="step-chip">4. 🧪 Wet-Lab · IC50 expérimental</span>
+        <span class="step-chip" data-i18n="step1">1. 💻 CPU · 3D Hit</span> →
+        <span class="step-chip" data-i18n="step2">2. 🎮 GPU · 37 °C Stability (MD)</span> →
+        <span class="step-chip" data-i18n="step3">3. 🤖 AI Agent · Audit &amp; Design</span> →
+        <span class="step-chip" data-i18n="step4">4. 🧪 Wet-Lab · IC50 Assay</span>
       </span>
     </div>
     <div class="join-box">
       <div class="join-top">
-        <div style="font-size:13px;font-weight:600;color:#e2e8f0">⚡ Rejoindre la recherche en 10 secondes — 100 % anonyme par défaut :</div>
+        <div style="font-size:13px;font-weight:600;color:#e2e8f0" data-i18n="joinHead">⚡ Join in 10 seconds — 100% anonymous by default:</div>
         <div class="join-tabs">
-          <button type="button" class="join-tab active" data-join="agent" onclick="setJoinMode('agent')">🤖 Via mon IA (Recommandé)</button>
-          <button type="button" class="join-tab" data-join="pc" onclick="setJoinMode('pc')">⚡ Commande directe (Terminal)</button>
-          <a class="join-link" href="join.txt" target="_blank" style="margin-left:6px">Guide (join.txt)</a>
+          <button type="button" class="join-tab active" data-join="agent" onclick="setJoinMode('agent')" data-i18n="tabAgent">🤖 Via my AI (Recommended)</button>
+          <button type="button" class="join-tab" data-join="pc" onclick="setJoinMode('pc')" data-i18n="tabPc">⚡ Direct Terminal Command</button>
+          <a class="join-link" href="join.txt" target="_blank" style="margin-left:6px" data-i18n="guideLink">Guide (join.txt)</a>
         </div>
       </div>
       <div class="join-row">
         <div class="join-cmd" id="joinCmd"></div>
-        <button type="button" class="btn-copy" id="copyBtn" onclick="copyJoinCmd()">Copier pour mon IA</button>
+        <button type="button" class="btn-copy" id="copyBtn" onclick="copyJoinCmd()">Copy for my AI</button>
       </div>
       <div class="handle-row">
-        <input type="text" class="handle-input" id="joinHandle" maxlength="32" placeholder="🏆 Pseudo ou @GitHub pour les points (optionnel)" oninput="renderJoinBox()" />
+        <input type="text" class="handle-input" id="joinHandle" maxlength="32" data-i18n-placeholder="handlePlaceholder" placeholder="🏆 Handle or @GitHub for leaderboard points (optional)" oninput="renderJoinBox()" />
         <span class="sub-mini" id="osSwitchWrap" style="margin-top:0"></span>
       </div>
       <div class="join-note" id="joinNote"></div>
     </div>
     <div class="stats" id="summaryStats"></div>
+    <div class="finalists-panel" id="finalistsSection">
+      <div class="live-panel-head" style="margin-bottom:4px">
+        <h2 style="margin:0;font-size:16px" data-i18n="finTitle">🏆 Top Finalists — Ready for Independent Lab Validation (15-PGDH)</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a class="btn-mini" href="https://colab.research.google.com/github/MrZaow/open-aging-dock/blob/main/notebooks/boltz2_level3b_15pgdh.ipynb" target="_blank" rel="noopener noreferrer" style="text-decoration:none;margin-left:0" data-i18n="finColab">🧪 Boltz-2 Colab (Level 3B)</a>
+          <a class="btn-mini" href="https://github.com/MrZaow/open-aging-dock/blob/main/dossiers/_RAPPORT_niveau3A_pre_wetlab.md" target="_blank" rel="noopener noreferrer" style="text-decoration:none;margin-left:0" data-i18n="finReport">📊 Level-3A Report</a>
+        </div>
+      </div>
+      <div class="sub" style="margin-top:0" data-i18n="finSub">Passed multi-conformation Vina docking, 310 K RTX 3060 Molecular Dynamics, literature/ChEMBL AI audit, and pH 7.4 / hERG / BBB pre-wet-lab checks.</div>
+      <div class="finalists-grid" id="finalistsGrid"></div>
+    </div>
     <div class="tabs" id="targetTabs"></div>
     <div class="grid">
       <div class="panel">
@@ -690,25 +724,25 @@ _INDEX_HTML = r"""<!DOCTYPE html>
         <div class="badges" id="targetBadges"></div>
         <div class="filter-bar">
           <div class="filter-chips" id="filterChips">
-            <button type="button" class="f-chip active" data-filter="all" onclick="setFilter('all')">Tous <span class="f-count" id="fc-all"></span></button>
-            <button type="button" class="f-chip" data-filter="gpu" onclick="setFilter('gpu')">🎮 Validés GPU <span class="f-count" id="fc-gpu"></span></button>
-            <button type="button" class="f-chip" data-filter="audited" onclick="setFilter('audited')">Audités IA <span class="f-count" id="fc-audited"></span></button>
-            <button type="button" class="f-chip" data-filter="ai" onclick="setFilter('ai')">🤖 Design IA <span class="f-count" id="fc-ai"></span></button>
-            <button type="button" class="f-chip" data-filter="broadhub" onclick="setFilter('broadhub')">Médicaments <span class="f-count" id="fc-broadhub"></span></button>
-            <button type="button" class="f-chip" data-filter="chembl" onclick="setFilter('chembl')">Catalogue <span class="f-count" id="fc-chembl"></span></button>
+            <button type="button" class="f-chip active" data-filter="all" onclick="setFilter('all')"><span data-i18n="fAll">All</span> <span class="f-count" id="fc-all"></span></button>
+            <button type="button" class="f-chip" data-filter="gpu" onclick="setFilter('gpu')"><span data-i18n="fGpu">🎮 GPU Validated</span> <span class="f-count" id="fc-gpu"></span></button>
+            <button type="button" class="f-chip" data-filter="audited" onclick="setFilter('audited')"><span data-i18n="fAudited">AI Audited</span> <span class="f-count" id="fc-audited"></span></button>
+            <button type="button" class="f-chip" data-filter="ai" onclick="setFilter('ai')"><span data-i18n="fAi">🤖 AI Design</span> <span class="f-count" id="fc-ai"></span></button>
+            <button type="button" class="f-chip" data-filter="broadhub" onclick="setFilter('broadhub')"><span data-i18n="fDrugs">Drugs</span> <span class="f-count" id="fc-broadhub"></span></button>
+            <button type="button" class="f-chip" data-filter="chembl" onclick="setFilter('chembl')"><span data-i18n="fCatalog">Catalog</span> <span class="f-count" id="fc-chembl"></span></button>
           </div>
-          <input type="search" class="search-input" id="molSearch" placeholder="Rechercher molécule ou source…" oninput="onSearchInput()" />
+          <input type="search" class="search-input" id="molSearch" data-i18n-placeholder="searchPlaceholder" placeholder="Search molecule or source…" oninput="onSearchInput()" />
         </div>
         <div class="table-wrap" id="hitsTableWrap">
           <table>
             <thead>
               <tr>
-                <th class="col-mol">Molécule</th>
-                <th class="col-phase col-hide-md">Phase</th>
-                <th class="col-score" title="Affinité consensus Vina (kcal/mol)">Score</th>
-                <th class="col-tanim col-hide-md" title="Tanimoto max vs actifs ChEMBL">Tanim.</th>
+                <th class="col-mol" data-i18n="colMol">Molecule</th>
+                <th class="col-phase col-hide-md" data-i18n="colPhase">Phase</th>
+                <th class="col-score" title="Consensus Vina affinity (kcal/mol)" data-i18n="colScore">Score</th>
+                <th class="col-tanim col-hide-md" title="Max Tanimoto vs known ChEMBL actives" data-i18n="colTanim">Tanim.</th>
                 <th class="col-qed col-hide-md">QED</th>
-                <th class="col-status">Statut</th>
+                <th class="col-status" data-i18n="colStatus">Status</th>
               </tr>
             </thead>
             <tbody id="hitsBody"></tbody>
@@ -720,46 +754,46 @@ _INDEX_HTML = r"""<!DOCTYPE html>
         </div>
       </div>
       <div class="panel viewer-panel" id="viewerPanel">
-        <h2>Visualiseur 3D de la poche catalytique</h2>
+        <h2 data-i18n="viewerTitle">3D Catalytic Pocket Viewer</h2>
         <div id="viewer3d"></div>
-        <div class="pose-meta" id="poseMeta">Clique sur une molécule avec vue 3D pour l'inspecter dans la poche.</div>
+        <div class="pose-meta" id="poseMeta" data-i18n="posePlaceholder">Click any molecule with a 3D pose to inspect it in the binding pocket.</div>
       </div>
     </div>
     <div class="panel lb-panel" id="wetlabSection">
       <div class="live-panel-head">
-        <h2 style="margin:0">🧪 Financer les vrais tests Wet-Lab (Sponsors &amp; Mécénat Open-Science)</h2>
-        <a class="btn-copy" href="https://github.com/MrZaow/open-aging-dock/issues/new?title=Sponsoring+Wet-Lab" target="_blank" rel="noopener noreferrer" style="text-decoration:none">+ Sponsoriser un test labo →</a>
+        <h2 style="margin:0" data-i18n="wetlabTitle">🧪 Fund Real Wet-Lab Assays (Open-Science Sponsors)</h2>
+        <a class="btn-copy" href="https://github.com/MrZaow/open-aging-dock/issues/new?title=Sponsoring+Wet-Lab" target="_blank" rel="noopener noreferrer" style="text-decoration:none" data-i18n="wetlabCta">+ Sponsor a Lab Assay →</a>
       </div>
-      <div class="sub" style="margin-top:0">100 % des données, poses 3D et résultats expérimentaux (positifs comme négatifs) sont publiés en open-source. Zéro vente de compléments : les sponsors financent directement les essais indépendants en CRO.</div>
+      <div class="sub" style="margin-top:0" data-i18n="wetlabSub">100% of data, 3D poses, and experimental outcomes (positive or negative) are published open-source. Zero supplement sales: sponsors directly fund independent CRO testing.</div>
       <div class="wetlab-grid">
         <div class="wetlab-tier">
-          <div class="wetlab-price">~200 € · Sponsor Longévité</div>
-          <div style="font-size:12.5px;color:var(--text);font-weight:600">1 test automatisé sur <em>C. elegans</em></div>
-          <div class="sub-mini">Mesure de survie réelle sur organisme entier pour 1 molécule prioritaire + logo sur l'observatoire.</div>
+          <div class="wetlab-price" data-i18n="wl1Price">~€200 · Longevity Sponsor</div>
+          <div style="font-size:12.5px;color:var(--text);font-weight:600" data-i18n-html="wl1Title">1 automated assay in <em>C. elegans</em></div>
+          <div class="sub-mini" data-i18n="wl1Desc">Whole-organism lifespan measurement for 1 priority hit + sponsor recognition on the observatory.</div>
         </div>
         <div class="wetlab-tier">
-          <div class="wetlab-price">~1 200 € · Sponsor Enzymologie CRO</div>
-          <div style="font-size:12.5px;color:var(--text);font-weight:600">1 courbe dose-réponse <em>IC50</em> humaine (8 points)</div>
-          <div class="sub-mini">Validation biochimique en laboratoire indépendant (ex. 15-PGDH recombinante sur <code>losmapimod</code> ou <code>CHEMBL114536</code>) + facture et données brutes publiées.</div>
+          <div class="wetlab-price" data-i18n="wl2Price">~€1,200 · Enzymology CRO Sponsor</div>
+          <div style="font-size:12.5px;color:var(--text);font-weight:600" data-i18n-html="wl2Title">1 human recombinant <em>IC50</em> curve (8-point)</div>
+          <div class="sub-mini" data-i18n-html="wl2Desc">Independent biochemical validation (e.g. recombinant 15-PGDH on <code>AI_PERI_08</code>, <code>filgotinib</code>, or <code>losmapimod</code>) + published raw invoice &amp; data.</div>
         </div>
       </div>
     </div>
     <div class="panel lb-panel" id="leaderboardSection">
       <div class="live-panel-head">
-        <h2 style="margin:0">🏆 Classement des contributeurs (Live + Vérifiés)</h2>
-        <span class="sub" id="lbSummary">Chargement du classement…</span>
+        <h2 style="margin:0" data-i18n="lbTitle">🏆 Contributor Leaderboard (Live + Verified)</h2>
+        <span class="sub" id="lbSummary">Loading leaderboard…</span>
       </div>
       <div class="h-scroll">
         <table>
           <thead>
             <tr>
               <th>#</th>
-              <th>Contributeur</th>
-              <th>Mode</th>
-              <th class="col-hide-md">Machine / Cœurs</th>
-              <th>Contributions (CPU · GPU · IA)</th>
-              <th>Points</th>
-              <th class="col-hide-md">Dernier signal</th>
+              <th data-i18n="colContrib">Contributor</th>
+              <th data-i18n="colMode">Mode</th>
+              <th class="col-hide-md" data-i18n="colCores">Machine / Cores</th>
+              <th data-i18n="colContribs">Contributions (CPU · GPU · AI)</th>
+              <th data-i18n="colPoints">Points</th>
+              <th class="col-hide-md" data-i18n="colLastSeen">Last signal</th>
             </tr>
           </thead>
           <tbody id="leaderboardBody"></tbody>
@@ -771,8 +805,8 @@ _INDEX_HTML = r"""<!DOCTYPE html>
   <div class="modal-backdrop" id="dossierModal" onclick="if(event.target===this) closeDossier()">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="dossierTitle">
       <div class="modal-head">
-        <strong id="dossierTitle" style="font-size:15px">Dossier d'audit IA</strong>
-        <button type="button" class="modal-close" onclick="closeDossier()" aria-label="Fermer">✕</button>
+        <strong id="dossierTitle" style="font-size:15px">AI Audit Dossier</strong>
+        <button type="button" class="modal-close" onclick="closeDossier()" aria-label="Close">✕</button>
       </div>
       <div class="modal-body" id="dossierBody"></div>
     </div>
@@ -785,12 +819,282 @@ const OAD_DESK_KEY = __OAD_DESK_KEY__;
 let activeTargetIdx = 0;
 let activeJoinMode = "agent";
 let detectedOs = /Windows/i.test(navigator.userAgent || "") ? "win" : "unix";
+let activeLang = (() => {
+  try {
+    const saved = localStorage.getItem("oad_lang");
+    if (saved === "en" || saved === "fr") return saved;
+  } catch (_e) {}
+  return /^fr/i.test(navigator.language || "") ? "fr" : "en";
+})();
 let activeFilter = "all";
 let currentPage = 1;
 let pageSize = 15;
 let selectedPoseId = "";
 let viewer = null;
 let lastLeaderboard = null;
+let lastLiveStatus = null;
+
+const I18N = {
+  en: {
+    siteTitle: "OpenAgingDock — Solve Aging Together",
+    siteSub: "Open distributed anti-aging discovery · CPU (3D screening) · GPU (37 °C molecular dynamics) · AI Agents (audit & de novo design)",
+    livePillTitle: "View live active contributors",
+    lbBtn: "🏆 Leaderboard",
+    liveHead: "Active contributors (last 20 min)",
+    colContrib: "Contributor",
+    colMode: "Mode",
+    colMachine: "Machine / Model",
+    colWork: "Target & Shard",
+    colSession: "Session dockings",
+    colLastSeen: "Last signal",
+    colCores: "Machine / Cores",
+    colContribs: "Contributions (CPU · GPU · AI)",
+    colPoints: "Points",
+    disclaimerLead: "<strong>⚠️ <em>In silico</em> hypotheses only</strong> — 3D scores are physical predictions, not proof of efficacy. 4-step open pipeline:",
+    step1: "1. 💻 CPU · 3D Hit",
+    step2: "2. 🎮 GPU · 37 °C Stability (MD)",
+    step3: "3. 🤖 AI Agent · Audit & Design",
+    step4: "4. 🧪 Wet-Lab · IC50 Assay",
+    joinHead: "⚡ Join in 10 seconds — 100% anonymous by default:",
+    tabAgent: "🤖 Via my AI (Recommended)",
+    tabPc: "⚡ Direct Terminal Command",
+    guideLink: "Guide (join.txt)",
+    handlePlaceholder: "🏆 Handle or @GitHub for leaderboard points (optional)",
+    finTitle: "🏆 Top Finalists — Ready for Independent Lab Validation (15-PGDH)",
+    finColab: "🧪 Boltz-2 Colab (Level 3B)",
+    finReport: "📊 Level-3A Report",
+    finSub: "Passed multi-conformation Vina docking, 310 K RTX 3060 Molecular Dynamics, literature/ChEMBL AI audit, and pH 7.4 / hERG / BBB pre-wet-lab checks.",
+    fAll: "All",
+    fGpu: "🎮 GPU Validated",
+    fAudited: "AI Audited",
+    fAi: "🤖 AI Design",
+    fDrugs: "Drugs",
+    fCatalog: "Catalog",
+    searchPlaceholder: "Search molecule or source…",
+    colMol: "Molecule",
+    colPhase: "Phase",
+    colScore: "Score",
+    colTanim: "Tanim.",
+    colStatus: "Status",
+    viewerTitle: "3D Catalytic Pocket Viewer",
+    posePlaceholder: "Click any molecule with a 3D pose to inspect it in the binding pocket.",
+    wetlabTitle: "🧪 Fund Real Wet-Lab Assays (Open-Science Sponsors)",
+    wetlabCta: "+ Sponsor a Lab Assay →",
+    wetlabSub: "100% of data, 3D poses, and experimental outcomes (positive or negative) are published open-source. Zero supplement sales: sponsors directly fund independent CRO testing.",
+    wl1Price: "~€200 · Longevity Sponsor",
+    wl1Title: "1 automated assay in <em>C. elegans</em>",
+    wl1Desc: "Whole-organism lifespan measurement for 1 priority hit + sponsor recognition on the observatory.",
+    wl2Price: "~€1,200 · Enzymology CRO Sponsor",
+    wl2Title: "1 human recombinant <em>IC50</em> curve (8-point)",
+    wl2Desc: "Independent biochemical validation (e.g. recombinant 15-PGDH on <code>AI_PERI_08</code>, <code>filgotinib</code>, or <code>losmapimod</code>) + published raw invoice &amp; data.",
+    lbTitle: "🏆 Contributor Leaderboard (Live + Verified)",
+    btnAgent: "Copy for my AI",
+    noteAgent: "Paste into Claude Code, Antigravity, Codex, Cursor, ChatGPT, or Gemini: your AI handles everything (0-install HTTP audits, or safe CPU/GPU setup after asking you).",
+    btnWin: "Copy (Windows PowerShell)",
+    btnUnix: "Copy (Mac / Linux Terminal)",
+    notePc: "1 command · Auto-detects GPU (NVIDIA / AMD / Apple Silicon) + low-priority CPU · 0 account · Ctrl+C to stop.",
+    detectedWin: "Detected: Windows",
+    switchToUnix: "Switch to Mac / Linux",
+    detectedUnix: "Detected: Mac / Linux",
+    switchToWin: "Switch to Windows",
+    copied: "Copied ✓",
+    updatedPrefix: "Updated: ",
+    deskOffline: "Desk offline",
+    deskUnavail: "Live status unavailable",
+    zeroActivePill: "0 active node — be the first to join!",
+    zeroActiveSub: "No contributor connected in the last 20 minutes",
+    zeroActiveRow: "No active PC or agent right now. Run a command above to appear here within seconds.",
+    dockedKpi: "3D Dockings Run",
+    pearlsKpi: "Verified 3D Hits",
+    gpuKpi: "GPU Validated (37 °C MD)",
+    audKpi: "AI Audit Dossiers",
+    targetsKpi: "Validated Targets (AUROC ≥ 0.70)",
+    liveDeskSub: "live via Desk",
+    ciQueueSub: "in CI queue",
+    pendingSyncSub: "pending sync",
+    httpDeskSub: "via Desk HTTP",
+    dockedTabUnit: "docked",
+    emptyFilter: "No molecule matches this filter.",
+    showingFmt: (a, b, tot) => `Showing ${a}–${b} of ${tot} candidate${tot > 1 ? 's' : ''}`,
+    prevBtn: "← Prev",
+    nextBtn: "Next →",
+    allBtn: "All",
+    benchOk: "Benchmark PASSED",
+    benchWarn: "Benchmark BLOCKED (< 0.70)",
+    inProg: "pending",
+    cutoffBadge: "3D Hit Cutoff (Q25 actives):",
+    chemblActives: "ChEMBL actives:",
+    noPoseTarget: "No 3D pose available for this target yet.",
+    btn3d: "👁️ 3D View",
+    btnDossier: "📄 Dossier",
+    btnReadDossier: "📄 Read AI Audit Dossier",
+    btnSharePose: "🔗 Share 3D Pose",
+    onlineLabel: "Online",
+    lbLoading: "Loading leaderboard…",
+    lbEmpty: "Waiting for first contributors",
+    lbEmptyRow: "No contributor recorded yet.",
+    finStepsDone: "✅ CPU · ✅ GPU · ✅ AI · ⏳ Lab",
+    finCards: {
+      "15pgdh_AI_PERI_08": { role: "AI De Novo", cls: "ai", desc: "Alkyne-free non-BBB rational design (-COO⁻ at pH 7.4). Novel InChIKey (0 hits in PubChem/ChEMBL). Passed explicit-water TIP3P MD (2.24 Å)." },
+      "15pgdh_BROAD_01797": { role: "Approved Drug", cls: "drug", desc: "Filgotinib (JAK1 drug, Phase 4). #1 repurposing candidate: soluble (LogS -3.77), non-BBB, low hERG, 0.87 Å on 9PFM." },
+      "15pgdh_BROAD_02565": { role: "Phase 3 Drug", cls: "drug", desc: "Losmapimod (clinical p38 MAPK). Clean clinical safety profile, low hERG risk, strong pocket energy (ΔE -44.4 kcal/mol)." },
+      "15pgdh_AI_PERI_07": { role: "AI De Novo", cls: "ai", desc: "Neutral N-acylated amide (-CONH₂, QED 0.74, 5 polar contacts). Independently audited as PROMISING_NOVEL by Claude Opus." }
+    }
+  },
+  fr: {
+    siteTitle: "OpenAgingDock — Résoudre le vieillissement ensemble",
+    siteSub: "Découverte ouverte de molécules anti-vieillissement · CPU (criblage 3D) · GPU (dynamique moléculaire 37 °C) · Agents IA (audit & design)",
+    livePillTitle: "Voir les contributeurs actifs en direct",
+    lbBtn: "🏆 Classement",
+    liveHead: "Contributeurs actifs (20 dernières minutes)",
+    colContrib: "Contributeur",
+    colMode: "Mode",
+    colMachine: "Machine / Modèle",
+    colWork: "Cible & Shard",
+    colSession: "Dockings session",
+    colLastSeen: "Dernier signal",
+    colCores: "Machine / Cœurs",
+    colContribs: "Contributions (CPU · GPU · IA)",
+    colPoints: "Points",
+    disclaimerLead: "<strong>⚠️ Hypothèses <em>in silico</em> uniquement</strong> — Les scores 3D sont des prédictions physiques, pas une preuve d'efficacité. Pipeline ouvert en 4 étapes :",
+    step1: "1. 💻 CPU · Candidat 3D",
+    step2: "2. 🎮 GPU · Stabilité 37 °C (MD)",
+    step3: "3. 🤖 Agent IA · Audit & Design",
+    step4: "4. 🧪 Wet-Lab · IC50 expérimental",
+    joinHead: "⚡ Rejoindre la recherche en 10 secondes — 100 % anonyme par défaut :",
+    tabAgent: "🤖 Via mon IA (Recommandé)",
+    tabPc: "⚡ Commande directe (Terminal)",
+    guideLink: "Guide (join.txt)",
+    handlePlaceholder: "🏆 Pseudo ou @GitHub pour les points (optionnel)",
+    finTitle: "🏆 Top Finalistes — Prêts pour la validation Labo (15-PGDH)",
+    finColab: "🧪 Boltz-2 Colab (Niveau 3B)",
+    finReport: "📊 Rapport Niveau 3A",
+    finSub: "Validés en docking multi-conformations Vina, Dynamique Moléculaire GPU 310 K, audit IA ChEMBL/PubMed et contrôle pré-labo pH 7,4 / hERG / cerveau.",
+    fAll: "Tous",
+    fGpu: "🎮 Validés GPU",
+    fAudited: "Audités IA",
+    fAi: "🤖 Design IA",
+    fDrugs: "Médicaments",
+    fCatalog: "Catalogue",
+    searchPlaceholder: "Rechercher molécule ou source…",
+    colMol: "Molécule",
+    colPhase: "Phase",
+    colScore: "Score",
+    colTanim: "Tanim.",
+    colStatus: "Statut",
+    viewerTitle: "Visualiseur 3D de la poche catalytique",
+    posePlaceholder: "Clique sur une molécule avec vue 3D pour l'inspecter dans la poche.",
+    wetlabTitle: "🧪 Financer les vrais tests Wet-Lab (Sponsors & Mécénat Open-Science)",
+    wetlabCta: "+ Sponsoriser un test labo →",
+    wetlabSub: "100 % des données, poses 3D et résultats expérimentaux (positifs comme négatifs) sont publiés en open-source. Zéro vente de compléments : les sponsors financent directement les essais indépendants en CRO.",
+    wl1Price: "~200 € · Sponsor Longévité",
+    wl1Title: "1 test automatisé sur <em>C. elegans</em>",
+    wl1Desc: "Mesure de survie réelle sur organisme entier pour 1 molécule prioritaire + logo sur l'observatoire.",
+    wl2Price: "~1 200 € · Sponsor Enzymologie CRO",
+    wl2Title: "1 courbe dose-réponse <em>IC50</em> humaine (8 points)",
+    wl2Desc: "Validation biochimique en laboratoire indépendant (ex. 15-PGDH recombinante sur <code>AI_PERI_08</code>, <code>filgotinib</code> ou <code>losmapimod</code>) + facture et données brutes publiées.",
+    lbTitle: "🏆 Classement des contributeurs (Live + Vérifiés)",
+    btnAgent: "Copier pour mon IA",
+    noteAgent: "Colle dans Claude Code, Antigravity, Codex, Cursor, ChatGPT ou Gemini : ton IA gère tout (audits IA 0 install, ou prêt CPU/GPU sécurisé en te demandant avant).",
+    btnWin: "Copier (PowerShell Windows)",
+    btnUnix: "Copier (Terminal Mac / Linux)",
+    notePc: "1 seule commande · Détecte automatiquement GPU (NVIDIA / AMD / Mac Apple Silicon) + CPU en basse priorité · 0 compte · Ctrl+C pour arrêter.",
+    detectedWin: "Détecté : Windows",
+    switchToUnix: "Passer sur Mac / Linux",
+    detectedUnix: "Détecté : Mac / Linux",
+    switchToWin: "Passer sur Windows",
+    copied: "Copié ✓",
+    updatedPrefix: "Mis à jour : ",
+    deskOffline: "Desk hors-ligne",
+    deskUnavail: "Statut live indisponible",
+    zeroActivePill: "0 nœud actif — sois le premier à rejoindre !",
+    zeroActiveSub: "Aucun contributeur connecté ces 20 dernières minutes",
+    zeroActiveRow: "Aucun PC ou agent actif pour le moment. Lance une commande ci-dessus pour apparaître ici en quelques secondes.",
+    dockedKpi: "Dockings 3D réalisés",
+    pearlsKpi: "Candidats 3D vérifiés",
+    gpuKpi: "Validés GPU (MD 37 °C)",
+    audKpi: "Dossiers audités IA",
+    targetsKpi: "Cibles validées (AUROC ≥ 0,70)",
+    liveDeskSub: "live via Desk",
+    ciQueueSub: "en file CI",
+    pendingSyncSub: "en attente sync",
+    httpDeskSub: "via Desk HTTP",
+    dockedTabUnit: "dockés",
+    emptyFilter: "Aucune molécule ne correspond à ce filtre.",
+    showingFmt: (a, b, tot) => `Affichage ${a}–${b} sur ${tot} candidat${tot > 1 ? 's' : ''}`,
+    prevBtn: "← Préc.",
+    nextBtn: "Suiv. →",
+    allBtn: "Tous",
+    benchOk: "Benchmark VALIDÉ",
+    benchWarn: "Benchmark BLOQUÉ (< 0,70)",
+    inProg: "en cours",
+    cutoffBadge: "Seuil Candidat 3D (Q25 actifs) :",
+    chemblActives: "Actifs ChEMBL :",
+    noPoseTarget: "Aucune pose 3D disponible pour cette cible pour le moment.",
+    btn3d: "👁️ Vue 3D",
+    btnDossier: "📄 Dossier",
+    btnReadDossier: "📄 Lire le dossier d'audit IA",
+    btnSharePose: "🔗 Partager cette pose 3D",
+    onlineLabel: "En ligne",
+    lbLoading: "Chargement du classement…",
+    lbEmpty: "En attente des premiers contributeurs",
+    lbEmptyRow: "Aucun contributeur enregistré pour l'instant.",
+    finStepsDone: "✅ CPU · ✅ GPU · ✅ IA · ⏳ Labo",
+    finCards: {
+      "15pgdh_AI_PERI_08": { role: "AI De Novo", cls: "ai", desc: "Design rationnel sans alcyne ni passage cerveau (-COO⁻ pH 7,4). InChIKey inédit (absent de PubChem/ChEMBL). Validé en eau explicite TIP3P (2,24 Å)." },
+      "15pgdh_BROAD_01797": { role: "Approuvé", cls: "drug", desc: "Filgotinib (approuvé JAK1, Phase 4). N°1 du repositionnement : soluble (LogS -3,77), non-BHE, hERG faible, 0,87 Å sur 9PFM." },
+      "15pgdh_BROAD_02565": { role: "Phase 3", cls: "drug", desc: "Losmapimod (p38 MAPK clinique). Profil sécurité clinique solide, risque hERG faible, forte énergie d'interaction (ΔE -44,4 kcal/mol)." },
+      "15pgdh_AI_PERI_07": { role: "AI De Novo", cls: "ai", desc: "Amide N-acylé neutre (-CONH₂, QED 0,74, 5 contacts polaires). Approuvé indépendamment PROMISING_NOVEL par Claude Opus." }
+    }
+  }
+};
+
+function t(key) {
+  const dict = I18N[activeLang] || I18N.en;
+  return dict[key] !== undefined ? dict[key] : (I18N.en[key] ?? key);
+}
+
+function applyStaticI18n() {
+  document.documentElement.lang = activeLang;
+  document.querySelectorAll(".lang-btn[data-lang]").forEach(el => {
+    el.classList.toggle("active", el.getAttribute("data-lang") === activeLang);
+  });
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    el.textContent = t(el.getAttribute("data-i18n"));
+  });
+  document.querySelectorAll("[data-i18n-html]").forEach(el => {
+    el.innerHTML = t(el.getAttribute("data-i18n-html"));
+  });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+    el.placeholder = t(el.getAttribute("data-i18n-placeholder"));
+  });
+  document.querySelectorAll("[data-i18n-title]").forEach(el => {
+    el.title = t(el.getAttribute("data-i18n-title"));
+  });
+}
+
+function setLang(lang) {
+  activeLang = (lang === "fr") ? "fr" : "en";
+  try { localStorage.setItem("oad_lang", activeLang); } catch (_e) {}
+  applyStaticI18n();
+  renderJoinBox();
+  if (DATA) {
+    document.getElementById("updatedAt").textContent = t("updatedPrefix") + (DATA.generated_at_utc || "").replace("T"," ").slice(0,19) + " UTC";
+    renderSummaryStats();
+    renderFinalists();
+    renderTabs();
+    const curTarget = DATA.targets[activeTargetIdx];
+    if (curTarget) {
+      updateTargetHeader(curTarget);
+      renderTable();
+      if (selectedPoseId && DATA.poses[selectedPoseId]) {
+        showPose(curTarget.target_id, selectedPoseId, false);
+      }
+    }
+    renderLeaderboard();
+  }
+  if (lastLiveStatus) renderLivePanel(lastLiveStatus);
+}
 
 function escHtml(val) {
   return String(val ?? "").replace(/[&<>"']/g, c => ({
@@ -835,18 +1139,18 @@ function renderJoinBox() {
   if (activeJoinMode === "pc") {
     if (detectedOs === "win") {
       cmd = handle ? `$env:OAD_NODE="${handle}"; irm ${base}/join.ps1 | iex` : `irm ${base}/join.ps1 | iex`;
-      btn = "Copier (PowerShell Windows)";
-      if (osWrap) osWrap.innerHTML = `Détecté : Windows · <button type="button" class="os-switch" onclick="toggleJoinOs()">Passer sur Mac / Linux</button>`;
+      btn = t("btnWin");
+      if (osWrap) osWrap.innerHTML = `${escHtml(t("detectedWin"))} · <button type="button" class="os-switch" onclick="toggleJoinOs()">${escHtml(t("switchToUnix"))}</button>`;
     } else {
       cmd = handle ? `curl -sSL ${base}/join.sh | OAD_NODE="${handle}" bash` : `curl -sSL ${base}/join.sh | bash`;
-      btn = "Copier (Terminal Mac / Linux)";
-      if (osWrap) osWrap.innerHTML = `Détecté : Mac / Linux · <button type="button" class="os-switch" onclick="toggleJoinOs()">Passer sur Windows</button>`;
+      btn = t("btnUnix");
+      if (osWrap) osWrap.innerHTML = `${escHtml(t("detectedUnix"))} · <button type="button" class="os-switch" onclick="toggleJoinOs()">${escHtml(t("switchToWin"))}</button>`;
     }
-    note = "1 seule commande · Détecte automatiquement GPU (NVIDIA / AMD / Mac Apple Silicon) + CPU en basse priorité · 0 compte · Ctrl+C pour arrêter.";
+    note = t("notePc");
   } else {
     cmd = handle ? `Read ${base}/join.txt and follow it. Handle: ${handle}` : `Read ${base}/join.txt and follow it.`;
-    btn = "Copier pour mon IA";
-    note = "Colle dans Claude Code, Antigravity, Codex, Cursor, ChatGPT ou Gemini : ton IA gère tout (audits IA 0 install, ou prêt CPU/GPU sécurisé en te demandant avant).";
+    btn = t("btnAgent");
+    note = t("noteAgent");
     if (osWrap) osWrap.innerHTML = "";
   }
 
@@ -875,9 +1179,14 @@ function scrollToLeaderboard() {
 function formatAgo(isoStr) {
   if (!isoStr) return "-";
   const sec = Math.max(0, Math.round((Date.now() - Date.parse(isoStr)) / 1000));
-  if (sec < 60) return `il y a ${sec}s`;
-  if (sec < 3600) return `il y a ${Math.round(sec / 60)} min`;
-  return `il y a ${Math.round(sec / 3600)} h`;
+  if (activeLang === "fr") {
+    if (sec < 60) return `il y a ${sec}s`;
+    if (sec < 3600) return `il y a ${Math.round(sec / 60)} min`;
+    return `il y a ${Math.round(sec / 3600)} h`;
+  }
+  if (sec < 60) return `${sec}s ago`;
+  if (sec < 3600) return `${Math.round(sec / 60)}m ago`;
+  return `${Math.round(sec / 3600)}h ago`;
 }
 
 function deskHeaders() {
@@ -886,13 +1195,53 @@ function deskHeaders() {
   return headers;
 }
 
-async function refreshLiveStatus() {
+function renderLivePanel(st) {
   const dot = document.getElementById("liveDot");
   const pillText = document.getElementById("livePillText");
   const tbody = document.getElementById("liveNodesBody");
   const summaryEl = document.getElementById("livePanelSummary");
+  const total = st.active_total || 0;
+  const cores = st.total_cores || 0;
+  const agents = st.active_agent || 0;
+  const cpuNodes = st.active_cpu || 0;
+  if (total === 0) {
+    dot.classList.add("idle");
+    pillText.textContent = t("zeroActivePill");
+    summaryEl.textContent = t("zeroActiveSub");
+    tbody.innerHTML = `<tr><td colspan="6" style="color:var(--muted)">${escHtml(t("zeroActiveRow"))}</td></tr>`;
+    return;
+  }
+  dot.classList.remove("idle");
+  const fr = (activeLang === "fr");
+  const parts = [fr ? `${total} actif${total > 1 ? 's' : ''} en direct` : `${total} live active`];
+  if (cores > 0) parts.push(fr ? `${cores} cœurs CPU` : `${cores} CPU cores`);
+  if (agents > 0) parts.push(fr ? `${agents} agent${agents > 1 ? 's' : ''} IA` : `${agents} AI agent${agents > 1 ? 's' : ''}`);
+  pillText.textContent = parts.join(" · ");
+  summaryEl.textContent = fr
+    ? `${cpuNodes} CPU · ${agents} Agent(s) · ${st.pending_submissions || 0} soumission(s) Desk`
+    : `${cpuNodes} CPU · ${agents} Agent(s) · ${st.pending_submissions || 0} Desk queued`;
+  tbody.innerHTML = (st.nodes || []).map(n => {
+    const mode = ["cpu", "agent", "gpu"].includes(n.mode) ? n.mode : "cpu";
+    const machine = mode === "agent"
+      ? [n.agent_tool || "AI Agent", n.model].filter(Boolean).join(" · ")
+      : `${n.os || "-"} ${n.arch || ""} (${n.cores || 0} ${fr ? 'cœurs' : 'cores'})`.trim();
+    const work = [n.target_id, n.shard].filter(Boolean).join(" / ") || "-";
+    return `<tr>
+      <td>${formatContributorName(n.node_name)}</td>
+      <td><span class="mode-badge mode-${mode}">${mode}</span></td>
+      <td class="col-hide-md">${escHtml(machine)}</td>
+      <td><code>${escHtml(work)}</code></td>
+      <td class="col-hide-md">${(n.docked_count || 0).toLocaleString()}</td>
+      <td style="color:var(--muted)">${formatAgo(n.last_seen_at)}</td>
+    </tr>`;
+  }).join("");
+}
+
+async function refreshLiveStatus() {
+  const dot = document.getElementById("liveDot");
+  const pillText = document.getElementById("livePillText");
   if (!OAD_DESK_URL || !OAD_DESK_KEY) {
-    pillText.textContent = "Desk hors-ligne";
+    pillText.textContent = t("deskOffline");
     renderLeaderboard();
     return;
   }
@@ -907,46 +1256,16 @@ async function refreshLiveStatus() {
     ]);
     if (!liveResp.ok) throw new Error("HTTP " + liveResp.status);
     const st = await liveResp.json();
+    lastLiveStatus = st;
     if (lbResp.ok) {
       lastLeaderboard = await lbResp.json();
       renderSummaryStats();
       renderLeaderboard();
     }
-    const total = st.active_total || 0;
-    const cores = st.total_cores || 0;
-    const agents = st.active_agent || 0;
-    const cpuNodes = st.active_cpu || 0;
-    if (total === 0) {
-      dot.classList.add("idle");
-      pillText.textContent = "0 nœud actif — sois le premier à rejoindre !";
-      summaryEl.textContent = "Aucun contributeur connecté ces 20 dernières minutes";
-      tbody.innerHTML = `<tr><td colspan="6" style="color:var(--muted)">Aucun PC ou agent actif pour le moment. Lance une commande ci-dessous pour apparaître ici en quelques secondes.</td></tr>`;
-    } else {
-      dot.classList.remove("idle");
-      const parts = [`${total} actif${total > 1 ? 's' : ''} en direct`];
-      if (cores > 0) parts.push(`${cores} cœurs CPU`);
-      if (agents > 0) parts.push(`${agents} agent${agents > 1 ? 's' : ''} IA`);
-      pillText.textContent = parts.join(" · ");
-      summaryEl.textContent = `${cpuNodes} CPU · ${agents} Agent(s) · ${st.pending_submissions || 0} soumission(s) Desk`;
-      tbody.innerHTML = (st.nodes || []).map(n => {
-        const mode = ["cpu", "agent", "gpu"].includes(n.mode) ? n.mode : "cpu";
-        const machine = mode === "agent"
-          ? [n.agent_tool || "Agent IA", n.model].filter(Boolean).join(" · ")
-          : `${n.os || "-"} ${n.arch || ""} (${n.cores || 0} cœurs)`.trim();
-        const work = [n.target_id, n.shard].filter(Boolean).join(" / ") || "-";
-        return `<tr>
-          <td>${formatContributorName(n.node_name)}</td>
-          <td><span class="mode-badge mode-${mode}">${mode}</span></td>
-          <td class="col-hide-md">${escHtml(machine)}</td>
-          <td><code>${escHtml(work)}</code></td>
-          <td class="col-hide-md">${(n.docked_count || 0).toLocaleString()}</td>
-          <td style="color:var(--muted)">${formatAgo(n.last_seen_at)}</td>
-        </tr>`;
-      }).join("");
-    }
+    renderLivePanel(st);
   } catch (_err) {
     dot.classList.add("idle");
-    pillText.textContent = "Statut live indisponible";
+    pillText.textContent = t("deskUnavail");
     renderLeaderboard();
   }
 }
@@ -1006,26 +1325,29 @@ function renderLeaderboard() {
     return (b.docked_count || 0) - (a.docked_count || 0);
   });
   if (items.length === 0) {
-    summaryEl.textContent = "En attente des premiers contributeurs";
-    tbody.innerHTML = `<tr><td colspan="7" style="color:var(--muted)">Aucun contributeur enregistré pour l'instant.</td></tr>`;
+    summaryEl.textContent = t("lbEmpty");
+    tbody.innerHTML = `<tr><td colspan="7" style="color:var(--muted)">${escHtml(t("lbEmptyRow"))}</td></tr>`;
     return;
   }
   const deskDocked = lastLeaderboard ? (lastLeaderboard.total_docked_desk || 0) : 0;
   const deskGpu = lastLeaderboard ? (lastLeaderboard.total_gpu_md_desk || 0) : 0;
   const deskAudits = lastLeaderboard ? (lastLeaderboard.total_audits_desk || 0) : 0;
   const pending = lastLeaderboard ? (lastLeaderboard.pending_submissions || 0) : 0;
-  summaryEl.textContent = `${items.length} contributeur(s) · ${deskDocked.toLocaleString()} dockings · ${deskGpu} GPU MD · ${deskAudits} audits Desk · ${pending} en attente CI`;
+  const fr = (activeLang === "fr");
+  summaryEl.textContent = fr
+    ? `${items.length} contributeur(s) · ${deskDocked.toLocaleString()} dockings · ${deskGpu} GPU MD · ${deskAudits} audits Desk · ${pending} en attente CI`
+    : `${items.length} contributor(s) · ${deskDocked.toLocaleString()} dockings · ${deskGpu} GPU MD · ${deskAudits} Desk audits · ${pending} CI pending`;
   tbody.innerHTML = items.map((c, idx) => {
     const mode = ["cpu", "agent", "gpu"].includes(c.mode) ? c.mode : "cpu";
     const statusDot = `<span class="live-dot ${c.active ? '' : 'idle'}" style="display:inline-block;margin-right:6px"></span>`;
-    const mach = [c.os || "-", c.cores ? `${c.cores} cœurs` : ""].filter(Boolean).join(" · ");
+    const mach = [c.os || "-", c.cores ? `${c.cores} ${fr ? 'cœurs' : 'cores'}` : ""].filter(Boolean).join(" · ");
     const parts = [];
     if (c.docked_count > 0) parts.push(`${c.docked_count.toLocaleString()} dock`);
     const pTotal = Math.max(c.verified_subs || 0, c.pearls_desk || 0);
-    if (pTotal > 0) parts.push(`${pTotal} perles`);
+    if (pTotal > 0) parts.push(`${pTotal} ${fr ? 'perles' : 'hits'}`);
     if (c.gpu_md_count > 0) parts.push(`${c.gpu_md_count} GPU MD`);
-    if (c.audits_count > 0) parts.push(`${c.audits_count} audits IA`);
-    const contribStr = parts.length ? parts.join(" · ") : "0 contribution";
+    if (c.audits_count > 0) parts.push(`${c.audits_count} ${fr ? 'audits IA' : 'AI audits'}`);
+    const contribStr = parts.length ? parts.join(" · ") : "0";
     return `<tr>
       <td>${idx + 1}</td>
       <td>${statusDot}${formatContributorName(c.node_name)}</td>
@@ -1033,7 +1355,7 @@ function renderLeaderboard() {
       <td class="col-hide-md">${escHtml(mach)}</td>
       <td>${escHtml(contribStr)}</td>
       <td><strong>${(c.points || 0).toLocaleString()} pts</strong></td>
-      <td class="col-hide-md" style="color:var(--muted)">${c.active ? "En ligne" : formatAgo(c.last_seen_at)}</td>
+      <td class="col-hide-md" style="color:var(--muted)">${c.active ? t("onlineLabel") : formatAgo(c.last_seen_at)}</td>
     </tr>`;
   }).join("");
 }
@@ -1050,31 +1372,87 @@ function renderSummaryStats() {
   const pending = lastLeaderboard ? (lastLeaderboard.pending_submissions || 0) : 0;
 
   const dockedDisplay = Math.max(s.total_docked || 0, deskDocked);
-  const dockedSub = deskDocked > 0 ? `<div class="sub-mini">${deskDocked.toLocaleString()} live via Desk</div>` : "";
-  const pearlsSub = pending > 0 ? `<div class="sub-mini">+ ${pending.toLocaleString()} en file CI</div>` : "";
+  const dockedSub = deskDocked > 0 ? `<div class="sub-mini">${deskDocked.toLocaleString()} ${escHtml(t("liveDeskSub"))}</div>` : "";
+  const pearlsSub = pending > 0 ? `<div class="sub-mini">+ ${pending.toLocaleString()} ${escHtml(t("ciQueueSub"))}</div>` : "";
   const gpuStatic = s.total_gpu_validated ?? 0;
   const gpuDisplay = Math.max(gpuStatic, deskGpu);
-  const gpuSub = deskGpu > gpuStatic ? `<div class="sub-mini">+${(deskGpu - gpuStatic).toLocaleString()} en attente sync</div>` : "";
+  const gpuSub = deskGpu > gpuStatic ? `<div class="sub-mini">+${(deskGpu - gpuStatic).toLocaleString()} ${escHtml(t("pendingSyncSub"))}</div>` : "";
   const audStatic = s.total_audited ?? 0;
   const audDisplay = Math.max(audStatic, deskAudits);
-  const audSub = deskAudits > 0 ? `<div class="sub-mini">${deskAudits.toLocaleString()} via Desk HTTP</div>` : "";
+  const audSub = deskAudits > 0 ? `<div class="sub-mini">${deskAudits.toLocaleString()} ${escHtml(t("httpDeskSub"))}</div>` : "";
 
   document.getElementById("summaryStats").innerHTML = [
-    ["Dockings 3D réalisés", dockedDisplay.toLocaleString(), dockedSub],
-    ["Candidats 3D vérifiés", (s.total_pearls || 0).toLocaleString(), pearlsSub],
-    ["Validés GPU (MD 37 °C)", gpuDisplay.toLocaleString(), gpuSub],
-    ["Dossiers audités IA", audDisplay.toLocaleString(), audSub],
-    ["Cibles validées (AUROC ≥ 0,70)", valLabel, ""]
-  ].map(([k,v,sub]) => `<div class="stat"><div class="k">${k}</div><div class="v">${v}</div>${sub}</div>`).join("");
+    [t("dockedKpi"), dockedDisplay.toLocaleString(), dockedSub],
+    [t("pearlsKpi"), (s.total_pearls || 0).toLocaleString(), pearlsSub],
+    [t("gpuKpi"), gpuDisplay.toLocaleString(), gpuSub],
+    [t("audKpi"), audDisplay.toLocaleString(), audSub],
+    [t("targetsKpi"), valLabel, ""]
+  ].map(([k,v,sub]) => `<div class="stat"><div class="k">${escHtml(k)}</div><div class="v">${v}</div>${sub}</div>`).join("");
+}
+
+function renderFinalists() {
+  const grid = document.getElementById("finalistsGrid");
+  if (!grid || !DATA) return;
+  const cardsMeta = (I18N[activeLang] || I18N.en).finCards;
+  const order = ["15pgdh_AI_PERI_08", "15pgdh_BROAD_01797", "15pgdh_BROAD_02565", "15pgdh_AI_PERI_07"];
+  const allRows = [];
+  for (const trg of DATA.targets || []) {
+    for (const p of trg.pearls || []) allRows.push({ target_id: trg.target_id, row: p });
+  }
+  const byId = new Map(allRows.map(x => [x.row.id, x]));
+  const cards = [];
+  for (const id of order) {
+    const found = byId.get(id);
+    if (!found) continue;
+    const r = found.row;
+    const meta = cardsMeta[id] || { role: "Finalist", cls: "", desc: r.audit_reason || "" };
+    const sc = r.consensus_kcal ?? r.score_kcal;
+    const mdTxt = r.md_verdict
+      ? `MD ${r.md_replicates > 1 ? r.md_replicates + '×100ps' : '50ps'}: ${r.md_rmsd_mean_A} Å`
+      : "MD: -";
+    const deTxt = (r.md_interaction_kcal !== undefined && r.md_interaction_kcal !== null)
+      ? `ΔE ${r.md_interaction_kcal}` : "";
+    const hasDossier = !!(DATA.dossiers && DATA.dossiers[id]);
+    cards.push(`<div class="fin-card">
+      <div class="fin-top">
+        <div class="fin-title">${escHtml(r.name)}</div>
+        <span class="fin-role ${escHtml(meta.cls)}">${escHtml(meta.role)}</span>
+      </div>
+      <div class="fin-desc">${escHtml(meta.desc)}</div>
+      <div class="fin-metrics">
+        <span class="fin-chip ok">Vina ${sc} kcal/mol</span>
+        <span class="fin-chip ok">${escHtml(mdTxt)}</span>
+        ${deTxt ? `<span class="fin-chip">${escHtml(deTxt)} kcal</span>` : ""}
+      </div>
+      <div class="fin-steps">${escHtml(t("finStepsDone"))}</div>
+      <div class="fin-actions">
+        <button type="button" class="btn-mini" onclick="focusFinalist('${escHtml(found.target_id)}','${escHtml(id)}')">${escHtml(t("btn3d"))}</button>
+        ${hasDossier ? `<button type="button" class="btn-mini" onclick="openDossier('${escHtml(id)}')">${escHtml(t("btnDossier"))}</button>` : ""}
+      </div>
+    </div>`);
+  }
+  grid.innerHTML = cards.join("");
+}
+
+function focusFinalist(tid, molId) {
+  if (!DATA) return;
+  const idx = DATA.targets.findIndex(trg => trg.target_id === tid);
+  if (idx >= 0) {
+    setFilter("all");
+    selectTarget(idx, molId);
+    document.getElementById("viewerPanel")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
 }
 
 function init() {
+  applyStaticI18n();
   setJoinMode("agent");
   refreshLiveStatus();
   setInterval(refreshLiveStatus, 30000);
   if (!DATA) return;
-  document.getElementById("updatedAt").textContent = "Mis à jour : " + (DATA.generated_at_utc || "").replace("T"," ").slice(0,19) + " UTC";
+  document.getElementById("updatedAt").textContent = t("updatedPrefix") + (DATA.generated_at_utc || "").replace("T"," ").slice(0,19) + " UTC";
   renderSummaryStats();
+  renderFinalists();
   renderLeaderboard();
 
   const params = new URLSearchParams(window.location.search);
@@ -1082,7 +1460,7 @@ function init() {
   const reqMol = params.get("mol");
   let startIdx = 0;
   if (reqTarget) {
-    const foundIdx = DATA.targets.findIndex(t => t.target_id === reqTarget);
+    const foundIdx = DATA.targets.findIndex(trg => trg.target_id === reqTarget);
     if (foundIdx >= 0) startIdx = foundIdx;
   }
   renderTabs();
@@ -1091,9 +1469,9 @@ function init() {
 
 function renderTabs() {
   const el = document.getElementById("targetTabs");
-  el.innerHTML = DATA.targets.map((t, i) => {
-    const pil = t.pillar ? `<span class="pillar-tag">[${escHtml(t.pillar)}]</span>` : "";
-    return `<button class="tab ${i===activeTargetIdx?'active':''}" onclick="selectTarget(${i})">${pil}${escHtml(t.gene)} (${escHtml(t.target_id)}) — ${t.docked_count} dockés</button>`;
+  el.innerHTML = DATA.targets.map((trg, i) => {
+    const pil = trg.pillar ? `<span class="pillar-tag">[${escHtml(trg.pillar)}]</span>` : "";
+    return `<button class="tab ${i===activeTargetIdx?'active':''}" onclick="selectTarget(${i})">${pil}${escHtml(trg.gene)} (${escHtml(trg.target_id)}) — ${trg.docked_count} ${escHtml(t("dockedTabUnit"))}</button>`;
   }).join("");
 }
 
@@ -1180,26 +1558,27 @@ function updateFilterCounts(allRows) {
 }
 
 function getStatusPill(row) {
+  const fr = (activeLang === "fr");
   let pill = `<span class="pill s1">STAGE 1</span>`;
   if (row.audit_verdict === "PROMISING_NOVEL") {
-    pill = `<span class="pill audit-ok">AUDITÉ IA · PROMETTEUR</span>`;
+    pill = `<span class="pill audit-ok">${fr ? 'AUDITÉ IA · PROMETTEUR' : 'AI AUDITED · PROMISING'}</span>`;
   } else if (row.audit_verdict === "REJECTED_CLINICAL_SAFETY") {
-    pill = `<span class="pill audit-rej">AUDITÉ IA · ÉCARTÉ</span>`;
+    pill = `<span class="pill audit-rej">${fr ? 'AUDITÉ IA · ÉCARTÉ' : 'AI AUDITED · REJECTED'}</span>`;
   } else if (row.audit_verdict) {
-    pill = `<span class="pill audit-other">AUDITÉ IA</span>`;
+    pill = `<span class="pill audit-other">${fr ? 'AUDITÉ IA' : 'AI AUDITED'}</span>`;
   } else {
     const st = String(row.status || "");
     if (st === "CANDIDAT_3D" || st === "PASS_PEARL" || st === "PEARL") {
-      pill = `<span class="pill cand3d">CANDIDAT 3D</span>`;
+      pill = `<span class="pill cand3d">${fr ? 'CANDIDAT 3D' : '3D HIT'}</span>`;
     } else if (st === "PASS_STRONG_HIT") {
-      pill = `<span class="pill hit">HIT FORT 3D</span>`;
+      pill = `<span class="pill hit">${fr ? 'HIT FORT 3D' : 'STRONG HIT'}</span>`;
     } else if (st.startsWith("FAIL_")) {
-      pill = `<span class="pill fail">ÉCHEC STAGE 2</span>`;
+      pill = `<span class="pill fail">${fr ? 'ÉCHEC STAGE 2' : 'FAIL STAGE 2'}</span>`;
     }
   }
   const hasDossier = !!(DATA.dossiers && DATA.dossiers[row.id]);
   if (hasDossier) {
-    pill += `<button type="button" class="btn-mini" onclick="event.stopPropagation(); openDossier('${escHtml(row.id)}')">📄 Dossier</button>`;
+    pill += `<button type="button" class="btn-mini" onclick="event.stopPropagation(); openDossier('${escHtml(row.id)}')">${escHtml(t("btnDossier"))}</button>`;
   }
   if (row.md_verdict) {
     const reps = Number(row.md_replicates || 1);
@@ -1211,24 +1590,24 @@ function getStatusPill(row) {
     } else if (row.md_verdict === "MARGINAL_BINDER") {
       pill += `<span class="pill md-warn">🎮 MD${deepTxt} MARGINAL${rmsdTxt}</span>`;
     } else {
-      pill += `<span class="pill md-bad">🎮 MD${deepTxt} INSTABLE${rmsdTxt}</span>`;
+      pill += `<span class="pill md-bad">🎮 MD${deepTxt} ${fr ? 'INSTABLE' : 'UNSTABLE'}${rmsdTxt}</span>`;
     }
   }
   return pill;
 }
 
 function renderTable() {
-  const t = DATA.targets[activeTargetIdx];
-  if (!t) return;
-  const allRows = getSortedRows(t);
+  const trg = DATA.targets[activeTargetIdx];
+  if (!trg) return;
+  const allRows = getSortedRows(trg);
   updateFilterCounts(allRows);
   const rows = allRows.filter(rowMatchesFilter);
   const tbody = document.getElementById("hitsBody");
   const summaryEl = document.getElementById("tableSummary");
   const pagerEl = document.getElementById("tablePager");
   if (rows.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="6" style="color:var(--muted)">Aucune molécule ne correspond à ce filtre.</td></tr>`;
-    if (summaryEl) summaryEl.textContent = "0 candidat";
+    tbody.innerHTML = `<tr><td colspan="6" style="color:var(--muted)">${escHtml(t("emptyFilter"))}</td></tr>`;
+    if (summaryEl) summaryEl.textContent = "0";
     if (pagerEl) pagerEl.innerHTML = "";
     return;
   }
@@ -1241,7 +1620,7 @@ function renderTable() {
     const sc = row.consensus_kcal ?? row.score_kcal;
     const has3d = !!DATA.poses[row.id];
     const sel = row.id === selectedPoseId ? "selected" : "";
-    return `<tr class="${has3d ? 'clickable' : ''} ${sel}" data-row-id="${escHtml(row.id)}" onclick="showPose('${escHtml(t.target_id)}','${escHtml(row.id)}',true)">
+    return `<tr class="${has3d ? 'clickable' : ''} ${sel}" data-row-id="${escHtml(row.id)}" onclick="showPose('${escHtml(trg.target_id)}','${escHtml(row.id)}',true)">
       <td><span class="mol-name">${escHtml(row.name)}</span><span class="mol-sub" title="${escHtml(row.source)}">${escHtml(row.source)}</span></td>
       <td class="col-hide-md">${escHtml(row.phase || '-')}</td>
       <td class="num-col"><strong>${sc}</strong></td>
@@ -1251,39 +1630,43 @@ function renderTable() {
     </tr>`;
   }).join("");
   if (summaryEl) {
-    summaryEl.textContent = `Affichage ${startIdx + 1}–${startIdx + pageRows.length} sur ${rows.length} candidat${rows.length > 1 ? 's' : ''}`;
+    summaryEl.textContent = (I18N[activeLang] || I18N.en).showingFmt(startIdx + 1, startIdx + pageRows.length, rows.length);
   }
   if (pagerEl) {
     pagerEl.innerHTML = `
-      <button type="button" class="pager-btn" onclick="setPage(${currentPage - 1})" ${currentPage <= 1 ? 'disabled' : ''}>← Préc.</button>
+      <button type="button" class="pager-btn" onclick="setPage(${currentPage - 1})" ${currentPage <= 1 ? 'disabled' : ''}>${escHtml(t("prevBtn"))}</button>
       <span>Page ${currentPage} / ${totalPages}</span>
-      <button type="button" class="pager-btn" onclick="setPage(${currentPage + 1})" ${currentPage >= totalPages ? 'disabled' : ''}>Suiv. →</button>
+      <button type="button" class="pager-btn" onclick="setPage(${currentPage + 1})" ${currentPage >= totalPages ? 'disabled' : ''}>${escHtml(t("nextBtn"))}</button>
       <span class="pager-sep"></span>
       <button type="button" class="pager-btn ${pageSize === 15 ? 'active' : ''}" onclick="setPageSize(15)">15</button>
       <button type="button" class="pager-btn ${pageSize === 30 ? 'active' : ''}" onclick="setPageSize(30)">30</button>
-      <button type="button" class="pager-btn ${pageSize === 0 ? 'active' : ''}" onclick="setPageSize(0)">Tous</button>
+      <button type="button" class="pager-btn ${pageSize === 0 ? 'active' : ''}" onclick="setPageSize(0)">${escHtml(t("allBtn"))}</button>
     `;
   }
+}
+
+function updateTargetHeader(trg) {
+  document.getElementById("targetTitle").textContent = `${trg.name} [${trg.uniprot}]`;
+  document.getElementById("targetRationale").textContent = trg.aging_rationale;
+  const benchBadge = trg.benchmark_passed
+    ? `<span class="badge ok">${escHtml(t("benchOk"))} · AUROC : ${trg.auroc ?? '-'}</span>`
+    : `<span class="badge warn">${escHtml(t("benchWarn"))} · AUROC : ${trg.auroc ?? t("inProg")}</span>`;
+  document.getElementById("targetBadges").innerHTML = `
+    ${benchBadge}
+    <span class="badge ${trg.benchmark_passed ? 'ok' : 'warn'}">EF10% : ${trg.ef10 ?? '-'}x</span>
+    <span class="badge">${escHtml(t("cutoffBadge"))} ${trg.pearl_cutoff} kcal/mol</span>
+    <span class="badge">${escHtml(t("chemblActives"))} ${trg.n_known_actives}</span>
+  `;
 }
 
 function selectTarget(idx, requestedMol = "") {
   activeTargetIdx = idx;
   currentPage = 1;
   renderTabs();
-  const t = DATA.targets[idx];
-  document.getElementById("targetTitle").textContent = `${t.name} [${t.uniprot}]`;
-  document.getElementById("targetRationale").textContent = t.aging_rationale;
-  const benchBadge = t.benchmark_passed
-    ? `<span class="badge ok">Benchmark VALIDÉ · AUROC : ${t.auroc ?? '-'}</span>`
-    : `<span class="badge warn">Benchmark BLOQUÉ (&lt; 0,70) · AUROC : ${t.auroc ?? 'en cours'}</span>`;
-  document.getElementById("targetBadges").innerHTML = `
-    ${benchBadge}
-    <span class="badge ${t.benchmark_passed ? 'ok' : 'warn'}">EF10% : ${t.ef10 ?? '-'}x</span>
-    <span class="badge">Seuil Candidat 3D (Q25 actifs) : ${t.pearl_cutoff} kcal/mol</span>
-    <span class="badge">Actifs ChEMBL : ${t.n_known_actives}</span>
-  `;
+  const trg = DATA.targets[idx];
+  updateTargetHeader(trg);
 
-  const allRows = getSortedRows(t);
+  const allRows = getSortedRows(trg);
   let targetPose = null;
   if (requestedMol && DATA.poses[requestedMol]) {
     targetPose = allRows.find(r => r.id === requestedMol) || null;
@@ -1299,9 +1682,9 @@ function selectTarget(idx, requestedMol = "") {
   renderTable();
 
   if (targetPose) {
-    showPose(t.target_id, targetPose.id);
+    showPose(trg.target_id, targetPose.id);
   } else {
-    renderReceptorOnly(t);
+    renderReceptorOnly(trg);
   }
 }
 
@@ -1334,7 +1717,7 @@ function renderReceptorOnly(t) {
     viewer.zoomTo({ within: { distance: 12, sel: { x: t.box.center_x, y: t.box.center_y, z: t.box.center_z } } });
     viewer.render();
   }
-  document.getElementById("poseMeta").textContent = "Aucune pose 3D disponible pour cette cible pour le moment.";
+  document.getElementById("poseMeta").textContent = t("noPoseTarget");
 }
 
 const AD_ELEM = {
@@ -1429,9 +1812,10 @@ function showPose(tid, poseId, fromUser = false) {
   viewer.zoom(0.85, 450);
   viewer.render();
 
+  const fr = (activeLang === "fr");
   const confSpan = confLabel ? ` | Conformation : <code>${escHtml(confLabel)}</code>` : "";
   const auditLine = row.audit_verdict
-    ? `<br>Audit IA : <code>${escHtml(row.audit_verdict)}</code> — ${escHtml(row.audit_reason || '')}`
+    ? `<br>${fr ? 'Audit IA' : 'AI Audit'} : <code>${escHtml(row.audit_verdict)}</code> — ${escHtml(row.audit_reason || '')}`
     : '';
   const reps = Number(row.md_replicates || 1);
   const mdRunTxt = reps > 1 ? `${reps}×${row.md_ps || 100} ps` : `${row.md_ps || 50} ps`;
@@ -1439,20 +1823,20 @@ function showPose(tid, poseId, fromUser = false) {
   const mdDeTxt = (row.md_interaction_kcal !== undefined && row.md_interaction_kcal !== null) ? ` · ΔE OBC2 <code>${row.md_interaction_kcal} kcal/mol</code>` : "";
   const mdConfTxt = row.md_conformation ? ` · ${escHtml(row.md_conformation)}` : "";
   const mdLine = row.md_verdict
-    ? `<br>Validation GPU MD (310 K, ${mdRunTxt}${mdConfTxt}, ${escHtml(row.md_platform || 'GPU')}) : <code>${escHtml(row.md_verdict)}</code> · RMSD moyen <code>${row.md_rmsd_mean_A}${mdStdTxt} Å</code> · persistance contacts <code>${row.md_persistence_pct}%</code>${mdDeTxt}`
+    ? `<br>${fr ? 'Validation GPU MD' : 'GPU MD Validation'} (310 K, ${mdRunTxt}${mdConfTxt}, ${escHtml(row.md_platform || 'GPU')}) : <code>${escHtml(row.md_verdict)}</code> · ${fr ? 'RMSD moyen' : 'Mean RMSD'} <code>${row.md_rmsd_mean_A}${mdStdTxt} Å</code> · ${fr ? 'persistance contacts' : 'contact persistence'} <code>${row.md_persistence_pct}%</code>${mdDeTxt}`
     : '';
   const dossierBtn = (DATA.dossiers && DATA.dossiers[poseId])
-    ? `<button type="button" class="btn-mini" onclick="openDossier('${escHtml(poseId)}')">📄 Lire le dossier d'audit IA</button>`
+    ? `<button type="button" class="btn-mini" onclick="openDossier('${escHtml(poseId)}')">${escHtml(t("btnReadDossier"))}</button>`
     : '';
   document.getElementById("poseMeta").innerHTML = `
     <strong>${escHtml(row.name)}</strong> (${escHtml(row.phase || '-')}) — Score : <code>${row.consensus_kcal ?? row.score_kcal} kcal/mol</code> |
     Tanimoto max ChEMBL : <code>${row.max_tanimoto ?? '-'}</code> |
-    Contacts : <code>${row.contacts || '-'}</code> (polaires : <code>${row.polar || '-'}</code>)${confSpan}<br>
-    Résidus : <code>${escHtml(row.residues || 'calcul en Stage 2')}</code>
+    Contacts : <code>${row.contacts || '-'}</code> (${fr ? 'polaires' : 'polar'} : <code>${row.polar || '-'}</code>)${confSpan}<br>
+    ${fr ? 'Résidus' : 'Residues'} : <code>${escHtml(row.residues || '-')}</code>
     ${auditLine}${mdLine}<br>
     SMILES : <code>${escHtml(row.smiles)}</code>
     <div class="pose-actions">
-      <button type="button" class="btn-mini" id="sharePoseBtn" onclick="sharePoseLink('${escHtml(tid)}','${escHtml(poseId)}')">🔗 Partager cette pose 3D</button>
+      <button type="button" class="btn-mini" id="sharePoseBtn" onclick="sharePoseLink('${escHtml(tid)}','${escHtml(poseId)}')">${escHtml(t("btnSharePose"))}</button>
       ${dossierBtn}
     </div>
   `;
@@ -1472,8 +1856,8 @@ function sharePoseLink(tid, poseId) {
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(url).then(() => {
       if (btn) {
-        btn.textContent = "Lien copié ✓";
-        setTimeout(() => { btn.textContent = "🔗 Partager cette pose 3D"; }, 1800);
+        btn.textContent = t("copied");
+        setTimeout(() => { btn.textContent = t("btnSharePose"); }, 1800);
       }
     });
   }
@@ -1555,7 +1939,7 @@ function copyJoinCmd() {
   const prev = btn.textContent;
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(txt).then(() => {
-      btn.textContent = "Copié ✓";
+      btn.textContent = t("copied");
       setTimeout(() => { btn.textContent = prev; }, 1800);
     });
   }
