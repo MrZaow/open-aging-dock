@@ -42,6 +42,12 @@
     .join-row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
     .join-cmd { background:#060913; border:1px solid var(--border); border-radius:8px; padding:9px 12px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; color:#7dd3fc; flex:1; min-width:220px; white-space:pre-wrap; overflow-wrap:anywhere; word-break:break-word; }
     .join-note { color:var(--muted); font-size:12px; margin-top:8px; }
+    .handle-row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:8px; }
+    .handle-input { background:#060913; border:1px solid var(--border); color:var(--text); border-radius:7px; padding:6px 10px; font-size:12px; min-width:240px; flex:0 1 300px; }
+    .handle-input:focus { outline:none; border-color:var(--accent); }
+    .os-switch { background:none; border:0; color:var(--accent); cursor:pointer; font-size:12px; font-weight:600; padding:0; text-decoration:underline; }
+    .gh-handle { color:var(--accent); text-decoration:none; font-weight:700; }
+    .gh-handle:hover { text-decoration:underline; }
     .btn-copy { background:#1e3a5f; border:1px solid var(--accent); color:#e0f2fe; border-radius:8px; padding:8px 14px; font-size:12px; font-weight:600; cursor:pointer; }
     .btn-copy:hover { background:#254b7a; }
     .btn-mini { background:#172544; border:1px solid #355188; color:#bae6fd; border-radius:6px; padding:3px 8px; font-size:11px; font-weight:600; cursor:pointer; margin-left:4px; vertical-align:middle; }
@@ -158,6 +164,7 @@
       .join-tab, .join-link, .tab, .f-chip { flex-shrink:0; min-height:34px; padding:6px 9px; font-size:11.5px; }
       .join-row { flex-direction:column; align-items:stretch; }
       .join-cmd { min-width:0; width:100%; font-size:11.5px; }
+      .handle-input { min-width:0; width:100%; flex:1 1 100%; font-size:16px; padding:8px 11px; }
       .btn-copy, #wetlabSection .btn-copy { width:100%; text-align:center; min-height:40px; }
       .stats { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; margin-bottom:14px; }
       .stat { padding:10px 12px; }
@@ -230,18 +237,20 @@
     </div>
     <div class="join-box">
       <div class="join-top">
-        <div style="font-size:13px;font-weight:600;color:#e2e8f0">⚡ Rejoindre la recherche en 30 secondes (CPU, GPU ou Agent IA) :</div>
+        <div style="font-size:13px;font-weight:600;color:#e2e8f0">⚡ Rejoindre la recherche en 10 secondes — 100 % anonyme par défaut :</div>
         <div class="join-tabs">
-          <button type="button" class="join-tab active" data-join="agent" onclick="setJoinMode('agent')">🤖 Agent IA</button>
-          <button type="button" class="join-tab" data-join="gpu" onclick="setJoinMode('gpu')">🎮 GPU NVIDIA</button>
-          <button type="button" class="join-tab" data-join="win" onclick="setJoinMode('win')">💻 CPU Windows</button>
-          <button type="button" class="join-tab" data-join="unix" onclick="setJoinMode('unix')">💻 CPU Mac / Linux</button>
-          <a class="join-link" href="join.txt" target="_blank" style="margin-left:6px">Guide complet (join.txt)</a>
+          <button type="button" class="join-tab active" data-join="agent" onclick="setJoinMode('agent')">🤖 Prêter mon IA</button>
+          <button type="button" class="join-tab" data-join="pc" onclick="setJoinMode('pc')">⚡ Prêter mon ordinateur</button>
+          <a class="join-link" href="join.txt" target="_blank" style="margin-left:6px">Guide (join.txt)</a>
         </div>
       </div>
       <div class="join-row">
         <div class="join-cmd" id="joinCmd"></div>
-        <button type="button" class="btn-copy" id="copyBtn" onclick="copyJoinCmd()">Copier pour ton agent</button>
+        <button type="button" class="btn-copy" id="copyBtn" onclick="copyJoinCmd()">Copier pour mon IA</button>
+      </div>
+      <div class="handle-row">
+        <input type="text" class="handle-input" id="joinHandle" maxlength="32" placeholder="🏆 Pseudo ou @GitHub pour les points (optionnel)" oninput="renderJoinBox()" />
+        <span class="sub-mini" id="osSwitchWrap" style="margin-top:0"></span>
       </div>
       <div class="join-note" id="joinNote"></div>
     </div>
@@ -348,6 +357,7 @@ const OAD_DESK_URL = "https://rvqgaonrtfehgjzodpzc.supabase.co";
 const OAD_DESK_KEY = "sb_publishable_EikSBhBFGYwrd-xx7wzlKQ_DuoDEoNn";
 let activeTargetIdx = 0;
 let activeJoinMode = "agent";
+let detectedOs = /Windows/i.test(navigator.userAgent || "") ? "win" : "unix";
 let activeFilter = "all";
 let currentPage = 1;
 let pageSize = 15;
@@ -361,6 +371,19 @@ function escHtml(val) {
   }[c]));
 }
 
+function sanitizeHandle(raw) {
+  return String(raw || "").trim().replace(/[^A-Za-z0-9@._-]/g, "").slice(0, 32);
+}
+
+function formatContributorName(name) {
+  const s = String(name || "");
+  const m = /^@([A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?)$/.exec(s);
+  if (m) {
+    return `<a class="gh-handle" href="https://github.com/${encodeURIComponent(m[1])}" target="_blank" rel="noopener noreferrer">${escHtml(s)}</a>`;
+  }
+  return `<strong>${escHtml(s)}</strong>`;
+}
+
 function getSiteBase() {
   if (window.location.protocol === "http:" || window.location.protocol === "https:") {
     const cleanPath = window.location.pathname.replace(/\/index\.html$/, "").replace(/\/+$/, "");
@@ -369,38 +392,48 @@ function getSiteBase() {
   return "https://mrzaow.github.io/open-aging-dock";
 }
 
-function setJoinMode(mode) {
-  activeJoinMode = mode;
+function toggleJoinOs() {
+  detectedOs = (detectedOs === "win") ? "unix" : "win";
+  renderJoinBox();
+}
+
+function renderJoinBox() {
   const base = getSiteBase();
-  const configs = {
-    agent: {
-      cmd: `Read ${base}/join.txt and follow it.`,
-      btn: "Copier pour ton agent",
-      note: "0 installation · 0 Git · 0 compte GitHub · Colle cette phrase dans Claude, ChatGPT, Antigravity, Codex, Cursor ou Gemini (pseudo optionnel pour le classement)."
-    },
-    gpu: {
-      cmd: `irm ${base}/join_gpu.ps1 | iex`,
-      btn: "Copier PowerShell GPU",
-      note: "Dynamique moléculaire OpenMM 37 °C sur GPU (RTX / CUDA / OpenCL) — filtre les faux positifs Vina sur les meilleurs candidats."
-    },
-    win: {
-      cmd: `irm ${base}/join.ps1 | iex`,
-      btn: "Copier PowerShell",
-      note: "PowerShell Windows · 0 token IA · Laisse 2 cœurs CPU libres en basse priorité · Aucun compte GitHub requis · Ctrl+C pour arrêter."
-    },
-    unix: {
-      cmd: `curl -sSL ${base}/join.sh | bash`,
-      btn: "Copier Terminal",
-      note: "Terminal macOS / Linux · 0 token IA · Laisse 2 cœurs CPU libres en basse priorité · Aucun compte GitHub requis · Ctrl+C pour arrêter."
+  const handle = sanitizeHandle(document.getElementById("joinHandle")?.value || "");
+  const osWrap = document.getElementById("osSwitchWrap");
+  let cmd = "";
+  let btn = "";
+  let note = "";
+
+  if (activeJoinMode === "pc") {
+    if (detectedOs === "win") {
+      cmd = handle ? `$env:OAD_NODE="${handle}"; irm ${base}/join.ps1 | iex` : `irm ${base}/join.ps1 | iex`;
+      btn = "Copier (PowerShell Windows)";
+      if (osWrap) osWrap.innerHTML = `Détecté : Windows · <button type="button" class="os-switch" onclick="toggleJoinOs()">Passer sur Mac / Linux</button>`;
+    } else {
+      cmd = handle ? `curl -sSL ${base}/join.sh | OAD_NODE="${handle}" bash` : `curl -sSL ${base}/join.sh | bash`;
+      btn = "Copier (Terminal Mac / Linux)";
+      if (osWrap) osWrap.innerHTML = `Détecté : Mac / Linux · <button type="button" class="os-switch" onclick="toggleJoinOs()">Passer sur Windows</button>`;
     }
-  };
-  const cfg = configs[mode] || configs.agent;
-  document.getElementById("joinCmd").textContent = cfg.cmd;
-  document.getElementById("copyBtn").textContent = cfg.btn;
-  document.getElementById("joinNote").textContent = cfg.note;
+    note = "1 seule commande · Détecte automatiquement GPU (NVIDIA / AMD / Mac Apple Silicon) + CPU en basse priorité · 0 compte · Ctrl+C pour arrêter.";
+  } else {
+    cmd = handle ? `Read ${base}/join.txt and follow it. Handle: ${handle}` : `Read ${base}/join.txt and follow it.`;
+    btn = "Copier pour mon IA";
+    note = "0 installation · 0 compte · Colle dans Claude, ChatGPT, Gemini, Cursor, Codex ou Antigravity. Laisse le pseudo vide pour rester 100 % anonyme.";
+    if (osWrap) osWrap.innerHTML = "";
+  }
+
+  document.getElementById("joinCmd").textContent = cmd;
+  document.getElementById("copyBtn").textContent = btn;
+  document.getElementById("joinNote").textContent = note;
   document.querySelectorAll(".join-tab[data-join]").forEach(el => {
-    el.classList.toggle("active", el.getAttribute("data-join") === mode);
+    el.classList.toggle("active", el.getAttribute("data-join") === activeJoinMode);
   });
+}
+
+function setJoinMode(mode) {
+  activeJoinMode = (mode === "pc") ? "pc" : "agent";
+  renderJoinBox();
 }
 
 function toggleLivePanel() {
@@ -475,7 +508,7 @@ async function refreshLiveStatus() {
           : `${n.os || "-"} ${n.arch || ""} (${n.cores || 0} cœurs)`.trim();
         const work = [n.target_id, n.shard].filter(Boolean).join(" / ") || "-";
         return `<tr>
-          <td><strong>${escHtml(n.node_name)}</strong></td>
+          <td>${formatContributorName(n.node_name)}</td>
           <td><span class="mode-badge mode-${mode}">${mode}</span></td>
           <td class="col-hide-md">${escHtml(machine)}</td>
           <td><code>${escHtml(work)}</code></td>
@@ -568,7 +601,7 @@ function renderLeaderboard() {
     const contribStr = parts.length ? parts.join(" · ") : "0 contribution";
     return `<tr>
       <td>${idx + 1}</td>
-      <td>${statusDot}<strong>${escHtml(c.node_name)}</strong></td>
+      <td>${statusDot}${formatContributorName(c.node_name)}</td>
       <td><span class="mode-badge mode-${mode}">${mode}</span></td>
       <td class="col-hide-md">${escHtml(mach)}</td>
       <td>${escHtml(contribStr)}</td>

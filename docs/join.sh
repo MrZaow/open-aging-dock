@@ -74,16 +74,63 @@ if [ ! -x "bin/vina" ]; then
   chmod +x bin/vina
 fi
 
-# 5. Launch safe-by-default low-priority sharded worker (opt-in GitHub submit & auto-update)
+# 5. Safe-by-default node & shard settings
 NCPU="$(sysctl -n hw.ncpu 2>/dev/null || nproc 2>/dev/null || echo 4)"
 DEFAULT_WORKERS=$(( NCPU > 3 ? NCPU - 2 : 2 ))
 WORKERS="${OAD_WORKERS:-$DEFAULT_WORKERS}"
 NODE_NAME="${OAD_NODE:-}"
 SHARDS="${OAD_SHARDS:-auto}"
 
+# 6. Auto-detect GPU (Apple Silicon Mac or Linux NVIDIA/AMD) and run a GPU MD pass automatically
+OS_SYS="$(uname -s)"
+ARCH_SYS="$(uname -m)"
+if [ "${OAD_NO_GPU:-0}" != "1" ] && [ -f "src/worker_gpu_md.py" ]; then
+  GPU_CANDIDATE=0
+  if [ "${OS_SYS}_${ARCH_SYS}" = "Darwin_arm64" ]; then
+    GPU_CANDIDATE=1
+  elif command -v nvidia-smi >/dev/null 2>&1 || [ -e /dev/kfd ]; then
+    GPU_CANDIDATE=1
+  fi
+  if [ "$GPU_CANDIDATE" -eq 1 ]; then
+    set +e
+    .venv/bin/python -c "import openmm, pdbfixer" >/dev/null 2>&1
+    if [ "$?" -ne 0 ]; then
+      echo "[GPU] GPU détecté (${OS_SYS}/${ARCH_SYS}) — installation légère OpenMM + PDBFixer..."
+      uv pip install --python .venv/bin/python openmm pdbfixer >/dev/null 2>&1
+    fi
+    .venv/bin/python -c "import openmm; plats=[openmm.Platform.getPlatform(i).getName() for i in range(openmm.Platform.getNumPlatforms())]; assert any(p in ('CUDA','OpenCL') for p in plats)" >/dev/null 2>&1
+    if [ "$?" -eq 0 ]; then
+      GPU_MAX="${OAD_GPU_MAX:-10}"
+      GPU_PS="${OAD_GPU_PS:-50.0}"
+      GPU_ARGS=(-u src/worker_gpu_md.py --max-candidates "$GPU_MAX" --ps "$GPU_PS")
+      if [ -n "$NODE_NAME" ]; then
+        GPU_ARGS+=(--node-name "$NODE_NAME")
+      fi
+      if [ "${OAD_OFFLINE:-0}" = "1" ]; then
+        GPU_ARGS+=(--no-desk)
+      fi
+      echo "[GPU] Validation MD 310 K ($GPU_PS ps, max=$GPU_MAX candidats) sur ${NODE_NAME:-auto-anonyme}..."
+      if [ "$OS_SYS" = "Darwin" ]; then
+        caffeinate -is .venv/bin/python "${GPU_ARGS[@]}" || echo "[GPU] Bascule silencieuse vers CPU..."
+      else
+        .venv/bin/python "${GPU_ARGS[@]}" || echo "[GPU] Bascule silencieuse vers CPU..."
+      fi
+    else
+      echo "[GPU] Plateforme OpenCL/CUDA indisponible — bascule silencieuse vers CPU."
+    fi
+    set -e
+  fi
+  if [ "${OAD_MODE:-auto}" = "gpu" ]; then
+    exit 0
+  fi
+fi
+
 EXTRA_ARGS=()
 if [ -n "$NODE_NAME" ]; then
   EXTRA_ARGS+=(--node-name "$NODE_NAME")
+fi
+if [ "${OAD_OFFLINE:-0}" = "1" ]; then
+  EXTRA_ARGS+=(--no-desk)
 fi
 if [ "${OAD_GITHUB_SUBMIT:-0}" = "1" ]; then
   EXTRA_ARGS+=(--auto-submit)

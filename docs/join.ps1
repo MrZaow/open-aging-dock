@@ -1,4 +1,4 @@
-$ErrorActionPreference = "Stop"
+﻿$ErrorActionPreference = "Stop"
 
 $RepoUrl = "https://github.com/MrZaow/open-aging-dock.git"
 $ZipUrl = "https://github.com/MrZaow/open-aging-dock/archive/refs/heads/main.zip"
@@ -70,7 +70,7 @@ if (-not (Test-Path $VinaExe)) {
     Invoke-WebRequest -Uri $VinaUrl -OutFile $VinaExe -UseBasicParsing
 }
 
-# 5. Launch safe-by-default low-priority worker (leaves 2 CPU cores free, opt-in GitHub submit & auto-update)
+# 5. Safe-by-default node & shard settings
 $LogicalCpu = (Get-CimInstance Win32_ComputerSystem).NumberOfLogicalProcessors
 if (-not $LogicalCpu -or $LogicalCpu -lt 2) { $LogicalCpu = 4 }
 $DefaultWorkers = if ($LogicalCpu -gt 3) { $LogicalCpu - 2 } else { 2 }
@@ -81,8 +81,51 @@ $Shards = if ($env:OAD_SHARDS) { $env:OAD_SHARDS } else { "auto" }
 
 $env:OPENBLAS_CORETYPE = "SANDYBRIDGE"
 
+# 6. Auto-detect GPU (NVIDIA / AMD) and run a GPU MD validation pass automatically
+if ($env:OAD_NO_GPU -ne "1" -and (Test-Path "src\worker_gpu_md.py")) {
+    try {
+        $gpus = @(Get-CimInstance Win32_VideoController -ErrorAction SilentlyContinue | Where-Object {
+            $_.Name -match "NVIDIA|GeForce|RTX|GTX|Quadro|Radeon RX|AMD Radeon"
+        })
+        if ($gpus.Count -gt 0) {
+            Write-Host "[GPU] GPU detecte ($($gpus[0].Name)) — verification OpenMM..." -ForegroundColor Cyan
+            $hasOpenMM = $false
+            try {
+                & $VenvPython -c "import openmm, pdbfixer" 2>$null
+                if ($LASTEXITCODE -eq 0) { $hasOpenMM = $true }
+            } catch { $hasOpenMM = $false }
+            if (-not $hasOpenMM) {
+                Write-Host "[GPU] Installation OpenMM + PDBFixer..."
+                & $uvExe pip install --python $VenvPython openmm pdbfixer | Out-Null
+            }
+            $hasGpuPlat = $false
+            try {
+                & $VenvPython -c "import openmm; plats=[openmm.Platform.getPlatform(i).getName() for i in range(openmm.Platform.getNumPlatforms())]; assert any(p in ('CUDA','OpenCL') for p in plats)" 2>$null
+                if ($LASTEXITCODE -eq 0) { $hasGpuPlat = $true }
+            } catch { $hasGpuPlat = $false }
+            if ($hasGpuPlat) {
+                $GpuMax = if ($env:OAD_GPU_MAX) { [int]$env:OAD_GPU_MAX } else { 15 }
+                $GpuPs = if ($env:OAD_GPU_PS) { [double]$env:OAD_GPU_PS } else { 50.0 }
+                $GpuArgs = @("-u", "src\worker_gpu_md.py", "--max-candidates", "$GpuMax", "--ps", "$GpuPs")
+                if ($NodeName) { $GpuArgs += @("--node-name", $NodeName) }
+                if ($env:OAD_OFFLINE -eq "1") { $GpuArgs += "--no-desk" }
+                Write-Host "[GPU] Lancement MD 310 K ($GpuPs ps, max=$GpuMax candidats) sur $DisplayNode..." -ForegroundColor Green
+                & $VenvPython @GpuArgs
+            } else {
+                Write-Host "[GPU] OpenCL/CUDA indisponible — bascule silencieuse vers CPU."
+            }
+        }
+    } catch {
+        Write-Host "[GPU] Bascule silencieuse vers CPU..."
+    }
+    if ($env:OAD_MODE -eq "gpu") {
+        exit 0
+    }
+}
+
 $WorkerArgs = @("-u", "src\worker_dock_24_7.py", "--workers", "$Workers", "--shards", "$Shards", "--low-priority")
 if ($NodeName) { $WorkerArgs += @("--node-name", $NodeName) }
+if ($env:OAD_OFFLINE -eq "1") { $WorkerArgs += "--no-desk" }
 if ($env:OAD_GITHUB_SUBMIT -eq "1") { $WorkerArgs += "--auto-submit" }
 if ($env:OAD_AUTO_UPDATE -eq "1") { $WorkerArgs += "--auto-update" }
 

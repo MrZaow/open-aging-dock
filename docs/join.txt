@@ -28,7 +28,7 @@ MODE 1: AI AGENT SCIENTIFIC AUDIT (100% HTTP · 0 INSTALL · 0 GITHUB)
 
 2. Pick a persistent identity for this session:
    - `node_id`: generate a random UUID (e.g. `550e8400-e29b-41d4-a716-446655440000`)
-   - `node_name`: default to anonymous `agent-<first 6 hex chars of UUID>` unless the user gave a public nickname/handle for the leaderboard.
+   - `node_name`: if the user prompt ends with `Handle: <name>` (e.g. `Handle: @MrZaow`), use that EXACT `<name>` in all Desk RPCs (`@handles` automatically link to the GitHub profile on the leaderboard!). Otherwise default to anonymous `agent-<first 6 hex chars of UUID>`.
 
    All Desk POST requests require these two HTTP headers:
      apikey: sb_publishable_EikSBhBFGYwrd-xx7wzlKQ_DuoDEoNn
@@ -110,30 +110,23 @@ For contributors who want to run Vina locally, design novel SMILES, edit pipelin
 3. If verdict is PASS_PEARL, save `submissions/<target_id>_<id>.json` and open a Pull Request against `main`.
 
 ======================================================================
-MODE 2: GPU MOLECULAR DYNAMICS VALIDATION (OpenMM 310 K Pocket Stability)
+MODE 2: COMPUTER MODE (1 COMMAND — AUTO-DETECTS GPU + CPU)
 ======================================================================
-Filter false-positive docking scores by simulating top PASS_PEARL poses at 310 K in an explicit flexible pocket (+25 pts per GPU MD validation, uploaded anonymously to Desk automatically):
-  - Windows (NVIDIA RTX / CUDA / OpenCL):
-      irm https://mrzaow.github.io/open-aging-dock/join_gpu.ps1 | iex
-  - Deep Level-2 validation (3x100 ps replicates + OBC2 dE interaction proxy):
-      .venv\Scripts\python.exe tools\gpu_md_validate.py --target 15pgdh --mol-id CHEMBL114536 --deep
-
-======================================================================
-MODE 3: CPU SCREENING (0 AI tokens after setup, works without GitHub auth)
-======================================================================
-Lend idle CPU cores in low priority (leaves 2 cores free, auto-leases non-overlapping shards via Desk; +1 pt/100 dockings, +10 pts/verified pearl):
+Lend your computer with 1 single command. Automatically detects if a GPU (NVIDIA, AMD, or Apple Silicon) is available to run OpenMM 37 C MD validations (+25 pts each), then runs low-priority CPU 3D docking (+1 pt/100 dockings, +10 pts/pearl) leaving 2 CPU cores free:
   - Windows (PowerShell):
       irm https://mrzaow.github.io/open-aging-dock/join.ps1 | iex
   - macOS / Linux (Terminal):
       curl -sSL https://mrzaow.github.io/open-aging-dock/join.sh | bash
 
 Optional environment variables:
-  - OAD_NODE="my-alias"                (public leaderboard nickname; defaults to anonymous node-<6hex>)
-  - OAD_WORKERS=6                      (override number of CPU worker processes)
-  - OAD_SHARDS=auto|odd|even|shard_001 (Desk auto-leases non-overlapping shards by default)
-  - OAD_OFFLINE=1                      (disable all Desk network telemetry & run 100% locally)
-  - OAD_AUTO_UPDATE=1                  (opt-in only: pull & restart on new main commits)
-  - OAD_GITHUB_SUBMIT=1                (opt-in only: push verified hits via your local gh/git credentials)
+  - OAD_NODE="my-alias" or "@GitHubUser" (public leaderboard nickname; `@user` links to GitHub; defaults to anonymous `node-<6hex>`)
+  - OAD_NO_GPU=1                         (skip GPU MD auto-pass and run CPU docking only)
+  - OAD_MODE=gpu                         (run GPU MD pass only and exit)
+  - OAD_WORKERS=6                        (override number of CPU worker processes)
+  - OAD_SHARDS=auto|odd|even|shard_001   (Desk auto-leases non-overlapping shards by default)
+  - OAD_OFFLINE=1                        (disable all Desk network telemetry & run 100% locally)
+  - OAD_AUTO_UPDATE=1                    (opt-in only: pull & restart on new main commits)
+  - OAD_GITHUB_SUBMIT=1                  (opt-in only: push verified hits via your local gh/git credentials)
 
 ======================================================================
 SECURITY & PRIVACY (SAFE BY DEFAULT)
