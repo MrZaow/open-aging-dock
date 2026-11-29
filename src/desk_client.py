@@ -209,6 +209,31 @@ def submit_audit_to_desk(
     return bool(isinstance(res, dict) and res.get("ok"))
 
 
+def claim_audit(
+    candidate_ids: list[str],
+    node_name: str = "",
+    lease_minutes: int = 30,
+    state_dir: Path | None = None,
+) -> str | None:
+    """Reserve an unaudited PASS_PEARL ID on the Desk for 30 min to avoid duplicate AI work."""
+    if not candidate_ids:
+        return None
+    node_id = get_or_create_node_id(state_dir, mode="agent")
+    res = _rpc_call(
+        "oad_claim_audit",
+        {
+            "p_node_id": node_id,
+            "p_node_name": node_name or default_anonymous_node_name(state_dir, mode="agent"),
+            "p_candidate_ids": candidate_ids,
+            "p_lease_minutes": int(lease_minutes),
+        },
+        timeout_s=10.0,
+    )
+    if isinstance(res, dict) and res.get("ok") and res.get("audit_id"):
+        return str(res["audit_id"])
+    return None
+
+
 def fetch_pending_audits(
     limit: int = 20,
     exclude_ids: list[str] | None = None,

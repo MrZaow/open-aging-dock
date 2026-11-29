@@ -1,9 +1,16 @@
 {
-  "15pgdh_BROAD_02565": {
+  "15pgdh_AI_PERI_08": {
     "verdict": "PROMISING_NOVEL",
-    "one_line_reason": "Inhibiteur p38 alpha/beta MAPK (Phase 3, QED=0.82), 0 alerte ChEMBL majeure, aucun lien 15-PGDH publie.",
-    "dossier_path": "dossiers/15pgdh_BROAD_02565.md",
-    "audited_at_utc": "2026-11-28T15:21:00+00:00"
+    "one_line_reason": "Analogue IA sans alcyne (TPSA=93.63 A2, para-COOH non-BHE) : -10.974 kcal/mol, 4 contacts polaires et STABLE_BINDER GPU a 1.224 A.",
+    "dossier_path": "dossiers/15pgdh_AI_PERI_08.md",
+    "audited_at_utc": "2026-11-29T08:18:45+00:00"
+  },
+  "15pgdh_BROAD_00219": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "ADX-47273 : ago-potentiateur allosterique mGlu5 (EC50 55 nM rat / 157 nM humain), outil CNS documente par 19 publications, liabilite convulsivante de classe ; Tanimoto=0.3425 (nouveaute faible).",
+    "dossier_path": "dossiers/15pgdh_BROAD_00219.md",
+    "audited_at_utc": "2026-11-29T07:55:03+00:00",
+    "audited_by": "claude-code / claude-opus-5 (agent IA, node-60a6ba)"
   },
   "15pgdh_BROAD_01349": {
     "verdict": "REJECTED_CLINICAL_SAFETY",
@@ -17,6 +24,18 @@
     "dossier_path": "dossiers/15pgdh_BROAD_01442.md",
     "audited_at_utc": "2026-11-28T18:45:00+00:00"
   },
+  "15pgdh_BROAD_01797": {
+    "verdict": "PROMISING_NOVEL",
+    "one_line_reason": "Medicament approuve Phase 4 (filgotinib, TPSA=96.67 A2) avec record de rigidite GPU MD a 0.868 A sur 9PFM ; IC50 15-PGDH prioritaire sous controle selectivite JAK1.",
+    "dossier_path": "dossiers/15pgdh_BROAD_01797.md",
+    "audited_at_utc": "2026-11-29T07:57:50+00:00"
+  },
+  "15pgdh_BROAD_02565": {
+    "verdict": "PROMISING_NOVEL",
+    "one_line_reason": "Inhibiteur p38 alpha/beta MAPK (Phase 3, QED=0.82), 0 alerte ChEMBL majeure, aucun lien 15-PGDH publie.",
+    "dossier_path": "dossiers/15pgdh_BROAD_02565.md",
+    "audited_at_utc": "2026-11-28T15:21:00+00:00"
+  },
   "15pgdh_BROAD_03804": {
     "verdict": "REJECTED_CLINICAL_SAFETY",
     "one_line_reason": "Antipsychotique CNS nanomolaire (5-HT2A 7.5 nM, 5-HT1A 7.5 nM, Sigma-2 8.2 nM) : profil central incompatible avec une prevention chronique.",
@@ -29,11 +48,19 @@
     "dossier_path": "dossiers/15pgdh_BROAD_04077.md",
     "audited_at_utc": "2026-11-28T18:45:00+00:00"
   },
-  "15pgdh_CHEMBL116224": {
+  "15pgdh_CHEMBL113697": {
     "verdict": "UNCERTAIN_NEEDS_DATA",
-    "one_line_reason": "QED=0.865 mais antagoniste NMDA NR2B (IC50 110 nM), 1 seul contact polaire et PASS_STRONG_HIT en re-verification (-11.268 kcal/mol).",
-    "dossier_path": "dossiers/15pgdh_CHEMBL116224.md",
-    "audited_at_utc": "2026-11-28T18:45:00+00:00"
+    "one_line_reason": "NMDA NR1 a 120 nM (meme ordre que CHEMBL116224, traite par coherence comme reserve) ; hors-cible mono-cible donc desaffinisable, mais priorite basse derriere CHEMBL113750 et CHEMBL121967.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL113697.md",
+    "audited_at_utc": "2026-11-29T07:59:30+00:00",
+    "audited_by": "claude-code / claude-opus-5 (agent IA, node-60a6ba)"
+  },
+  "15pgdh_CHEMBL113750": {
+    "verdict": "PROMISING_NOVEL",
+    "one_line_reason": "Meilleure nouveaute du lot (Tanimoto=0.1519), seul hors-cible connu a 15 uM, contact NAD302 ; a confirmer par MD GPU (dispersion 0.925 kcal/mol) et contre-crible NLRP3.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL113750.md",
+    "audited_at_utc": "2026-11-29T07:55:03+00:00",
+    "audited_by": "claude-code / claude-opus-5 (agent IA, node-60a6ba)"
   },
   "15pgdh_CHEMBL114536": {
     "verdict": "PROMISING_NOVEL",
@@ -41,11 +68,33 @@
     "dossier_path": "dossiers/15pgdh_CHEMBL114536.md",
     "audited_at_utc": "2026-11-28T18:45:00+00:00"
   },
-  "15pgdh_CHEMBL124873": {
+  "15pgdh_CHEMBL114644": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Triple activite CNS nanomolaire : NMDA NR2B 11 nM, Sigma-2 11 nM, Sigma-1 26 nM ; meme motif de rejet que BROAD_03804.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL114644.md",
+    "audited_at_utc": "2026-11-29T07:59:30+00:00",
+    "audited_by": "claude-code / claude-opus-5 (agent IA, node-60a6ba)"
+  },
+  "15pgdh_CHEMBL114667": {
     "verdict": "UNCERTAIN_NEEDS_DATA",
-    "one_line_reason": "5 contacts polaires et STABLE_BINDER GPU (1.287 A sur 9PFM), mais antagoniste NMDA NR2B puissant (IC50 16-39 nM) nécessitant un analogue non-BHE.",
-    "dossier_path": "dossiers/15pgdh_CHEMBL124873.md",
-    "audited_at_utc": "2026-11-28T20:41:00+00:00"
+    "one_line_reason": "Meilleure reproductibilite inter-conformations du lot (delta=0.162 kcal/mol) et contact NAD302, mais antagoniste NMDA NR2C a 98 nM et 1 seul contact polaire : validation MD GPU prioritaire.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL114667.md",
+    "audited_at_utc": "2026-11-29T07:55:03+00:00",
+    "audited_by": "claude-code / claude-opus-5 (agent IA, node-60a6ba)"
+  },
+  "15pgdh_CHEMBL114718": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Inhibiteur CDK2/cycline A a 4 nM, cytotoxique A2780 182 nM ; a noter : meilleur ancrage polaire du lot (5 contacts dont SER138 et THR246), motif aminopyrazole a retenir pour la conception.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL114718.md",
+    "audited_at_utc": "2026-11-29T07:59:30+00:00",
+    "audited_by": "claude-code / claude-opus-5 (agent IA, node-60a6ba)"
+  },
+  "15pgdh_CHEMBL114790": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Inhibiteur CDK2/cycline A a 9 nM, cytotoxique sur A2780 (205 nM) : antimitotique antagoniste du mecanisme regeneratif recherche.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL114790.md",
+    "audited_at_utc": "2026-11-29T07:55:03+00:00",
+    "audited_by": "claude-code / claude-opus-5 (agent IA, node-60a6ba)"
   },
   "15pgdh_CHEMBL114823": {
     "verdict": "PROMISING_NOVEL",
@@ -53,11 +102,32 @@
     "dossier_path": "dossiers/15pgdh_CHEMBL114823.md",
     "audited_at_utc": "2026-11-28T20:41:00+00:00"
   },
-  "15pgdh_CHEMBL120066": {
+  "15pgdh_CHEMBL115933": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Inhibiteur CDK2 a 56 nM, cytotoxique A2780 111 nM ; ADMET par ailleurs propre (hERG 30 uM, CYP3A4 20 uM). SAR serie B : le fluor meta multiplie la puissance CDK2 par 14.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL115933.md",
+    "audited_at_utc": "2026-11-29T07:59:30+00:00",
+    "audited_by": "claude-code / claude-opus-5 (agent IA, node-60a6ba)"
+  },
+  "15pgdh_CHEMBL115992": {
     "verdict": "UNCERTAIN_NEEDS_DATA",
-    "one_line_reason": "Score Vina -11.159 kcal/mol mais dérive en GPU MD 37 °C (MARGINAL_BINDER 3.158 A) et forte lipophilie (cLogP=5.59) ; priorité secondaire.",
-    "dossier_path": "dossiers/15pgdh_CHEMBL120066.md",
-    "audited_at_utc": "2026-11-28T20:41:00+00:00"
+    "one_line_reason": "Hors-cible benin (LDLR 600 nM) mais cLogP=5.63 et QED=0.6384 hors bornes : score probablement porte par la surface hydrophobe, meme profil que CHEMBL120066 qui a derive en MD.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL115992.md",
+    "audited_at_utc": "2026-11-29T07:59:30+00:00",
+    "audited_by": "claude-code / claude-opus-5 (agent IA, node-60a6ba)"
+  },
+  "15pgdh_CHEMBL116224": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "QED=0.865 mais antagoniste NMDA NR2B (IC50 110 nM), 1 seul contact polaire et PASS_STRONG_HIT en re-verification (-11.268 kcal/mol).",
+    "dossier_path": "dossiers/15pgdh_CHEMBL116224.md",
+    "audited_at_utc": "2026-11-28T18:45:00+00:00"
+  },
+  "15pgdh_CHEMBL117260": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Antagoniste NMDA NR1 a 5.3 nM (hors-cible le plus puissant de la file) + alpha1-adrenergique 500 nM (risque hypotension/chutes) ; 1 seul contact polaire sur 19.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL117260.md",
+    "audited_at_utc": "2026-11-29T07:59:30+00:00",
+    "audited_by": "claude-code / claude-opus-5 (agent IA, node-60a6ba)"
   },
   "15pgdh_CHEMBL119639": {
     "verdict": "PROMISING_NOVEL",
@@ -65,16 +135,44 @@
     "dossier_path": "dossiers/15pgdh_CHEMBL119639.md",
     "audited_at_utc": "2026-11-29T07:57:50+00:00"
   },
-  "15pgdh_BROAD_01797": {
-    "verdict": "PROMISING_NOVEL",
-    "one_line_reason": "Medicament approuve Phase 4 (filgotinib, TPSA=96.67 A2) avec record de rigidite GPU MD a 0.868 A sur 9PFM ; IC50 15-PGDH prioritaire sous controle selectivite JAK1.",
-    "dossier_path": "dossiers/15pgdh_BROAD_01797.md",
-    "audited_at_utc": "2026-11-29T07:57:50+00:00"
+  "15pgdh_CHEMBL120066": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Score Vina -11.159 kcal/mol mais dérive en GPU MD 37 °C (MARGINAL_BINDER 3.158 A) et forte lipophilie (cLogP=5.59) ; priorité secondaire.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL120066.md",
+    "audited_at_utc": "2026-11-28T20:41:00+00:00"
   },
-  "15pgdh_AI_PERI_08": {
+  "15pgdh_CHEMBL121967": {
     "verdict": "PROMISING_NOVEL",
-    "one_line_reason": "Analogue IA sans alcyne (TPSA=93.63 A2, para-COOH non-BHE) : -10.974 kcal/mol, 4 contacts polaires et STABLE_BINDER GPU a 1.224 A.",
-    "dossier_path": "dossiers/15pgdh_AI_PERI_08.md",
-    "audited_at_utc": "2026-11-29T08:18:45+00:00"
+    "one_line_reason": "Profil hors-cible le plus propre du lot (D4 a 2700 nM seulement) et cLogP=3.11 le plus bas ; chassis coumarine-benzylpiperazine hors des deux series saturantes. Reserve : dispersion inter-conformations 1.304 kcal/mol, validation MD requise.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL121967.md",
+    "audited_at_utc": "2026-11-29T07:59:30+00:00",
+    "audited_by": "claude-code / claude-opus-5 (agent IA, node-60a6ba)"
+  },
+  "15pgdh_CHEMBL124873": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "5 contacts polaires et STABLE_BINDER GPU (1.287 A sur 9PFM), mais antagoniste NMDA NR2B puissant (IC50 16-39 nM) nécessitant un analogue non-BHE.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL124873.md",
+    "audited_at_utc": "2026-11-28T20:41:00+00:00"
+  },
+  "15pgdh_CHEMBL19404": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Antagoniste NMDA GluN1/GluN2B a 9 nM, QED=0.6635 (le plus faible de la serie A), 1 seul contact polaire.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL19404.md",
+    "audited_at_utc": "2026-11-29T07:59:30+00:00",
+    "audited_by": "claude-code / claude-opus-5 (agent IA, node-60a6ba)"
+  },
+  "15pgdh_CHEMBL94811": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Ligand dopaminergique D2 (Ki=29 nM) / D3 (Ki=36 nM) et 5-HT1A (180 nM) : profil neuroleptique incompatible avec une prevention chronique chez le sujet age.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL94811.md",
+    "audited_at_utc": "2026-11-29T07:55:03+00:00",
+    "audited_by": "claude-code / claude-opus-5 (agent IA, node-60a6ba)"
+  },
+  "15pgdh_CHEMBL95020": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Inhibiteur d'acetylcholinesterase a 3.6 nM (pharmacophore type donepezil, selectivite AChE/BChE 600x) ; egalement PASS_PEARL sur NLRP3 (frequent hitter).",
+    "dossier_path": "dossiers/15pgdh_CHEMBL95020.md",
+    "audited_at_utc": "2026-11-29T07:55:03+00:00",
+    "audited_by": "claude-code / claude-opus-5 (agent IA, node-60a6ba)"
   }
 }

@@ -9,9 +9,12 @@ if os.name == "nt":
 
 import argparse
 import json
+import os
+import re
 import sys
 from pathlib import Path
 
+import requests
 from rdkit import DataStructs
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -28,6 +31,70 @@ from dock_core import (
 
 TARGETS_DIR = ROOT_DIR / "targets"
 VINA_EXE = resolve_vina_exe(ROOT_DIR)
+_CHEMBL_ID_RE = re.compile(r"^CHEMBL\d+$", re.IGNORECASE)
+
+
+def check_chembl_offtarget(
+    mol_id: str,
+    target_chembl_id: str,
+    cutoff_nm: float = 100.0,
+    timeout_s: float = 10.0,
+) -> dict:
+    """Query ChEMBL live bioactivity to reject already-potent (<100 nM) foreign-target ligands."""
+    if os.environ.get("OAD_SKIP_OFFTARGET_CHECK", "").strip() in ("1", "true", "TRUE", "yes"):
+        return {"checked": False, "flagged": False}
+    clean_id = (mol_id or "").strip().upper()
+    if not _CHEMBL_ID_RE.match(clean_id):
+        return {"checked": False, "flagged": False}
+
+    screened_tid = (target_chembl_id or "").strip().upper()
+    try:
+        resp = requests.get(
+            "https://www.ebi.ac.uk/chembl/api/data/activity.json",
+            params={"molecule_chembl_id": clean_id, "standard_units": "nM", "limit": 200},
+            timeout=timeout_s,
+        )
+        if resp.status_code != 200:
+            return {"checked": False, "flagged": False, "error": f"HTTP {resp.status_code}"}
+        activities = (resp.json() or {}).get("activities") or []
+    except Exception as exc:
+        return {"checked": False, "flagged": False, "error": str(exc)}
+
+    hits: list[tuple[float, str, str, str]] = []
+    for act in activities:
+        stype = str(act.get("standard_type") or "").strip()
+        if stype not in ("IC50", "Ki", "Kd", "EC50"):
+            continue
+        rel = str(act.get("standard_relation") or "").strip()
+        if rel not in ("=", "<", "<="):
+            continue
+        tid = str(act.get("target_chembl_id") or "").strip().upper()
+        if not tid or tid == screened_tid:
+            continue
+        tname = str(act.get("target_pref_name") or "").strip()
+        if tname in ("", "ADMET", "Unchecked", "No relevant target"):
+            continue
+        try:
+            val = float(act.get("standard_value"))
+        except (TypeError, ValueError):
+            continue
+        if 0.0 < val < cutoff_nm:
+            hits.append((val, stype, tid, tname))
+
+    if not hits:
+        return {"checked": True, "flagged": False, "n_hits": 0}
+
+    hits.sort(key=lambda x: x[0])
+    best_val, best_type, best_tid, best_name = hits[0]
+    return {
+        "checked": True,
+        "flagged": True,
+        "best_nm": round(best_val, 3),
+        "standard_type": best_type,
+        "offtarget_chembl_id": best_tid,
+        "offtarget_name": best_name,
+        "n_hits": len(hits),
+    }
 
 
 def load_known_fps(actives_path: Path) -> list:
@@ -49,6 +116,7 @@ def verify_candidate(
     exhaustiveness: int = 12,
     save_pose: Path | None = None,
     timeout_s: int = 300,
+    check_offtarget: bool = True,
 ) -> dict:
     """Run full deterministic 3D verification for a candidate SMILES on `target_id`."""
     t_dir = TARGETS_DIR / target_id
@@ -74,6 +142,20 @@ def verify_candidate(
             "max_tanimoto": max_tan,
             "reason": f"Too similar to known ChEMBL active (Tanimoto={max_tan:.3f} >= 0.40)",
         }
+
+    if check_offtarget and source_id:
+        ot = check_chembl_offtarget(source_id, str(meta.get("chembl_target_id") or ""))
+        if ot.get("flagged"):
+            return {
+                "verdict": "FAIL_KNOWN_OFFTARGET",
+                "profile": prof,
+                "max_tanimoto": max_tan,
+                "offtarget": ot,
+                "reason": (
+                    f"Known potent off-target: {ot['offtarget_name']} "
+                    f"({ot['standard_type']}={ot['best_nm']} nM < 100 nM)"
+                ),
+            }
 
     pdbqt_str, err = prepare_ligand_pdbqt(mol, seed=42)
     if not pdbqt_str:
@@ -155,6 +237,7 @@ def main() -> None:
     parser.add_argument("--exhaustiveness", type=int, default=12)
     parser.add_argument("--timeout", type=int, default=300)
     parser.add_argument("--save-pose", type=str, default="", help="Optional path to save top pose PDBQT")
+    parser.add_argument("--skip-offtarget", action="store_true", help="Skip live ChEMBL <100 nM off-target counter-screen")
     args = parser.parse_args()
 
     res = verify_candidate(
@@ -165,6 +248,7 @@ def main() -> None:
         exhaustiveness=args.exhaustiveness,
         save_pose=Path(args.save_pose) if args.save_pose else None,
         timeout_s=args.timeout,
+        check_offtarget=not args.skip_offtarget,
     )
     print(json.dumps(res, indent=2))
     sys.exit(0 if res["verdict"].startswith("PASS_") else 1)

@@ -10,6 +10,7 @@ if os.name == "nt":
 import argparse
 from concurrent.futures import ProcessPoolExecutor, as_completed
 import json
+import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -84,14 +85,14 @@ def _verify_single_desk_row(task: tuple[dict, int, int]) -> dict:
     if res.get("verdict") != "PASS_PEARL":
         if pose_path.exists():
             pose_path.unlink(missing_ok=True)
-        return {"ok": False, "sub_id": sub_id}
+        return {"ok": False, "sub_id": sub_id, "verdict": res.get("verdict")}
 
     claimed = row.get("consensus_kcal")
     recomputed = float(res["consensus_kcal"])
     if claimed is not None and abs(recomputed - float(claimed)) > 0.75:
         if pose_path.exists():
             pose_path.unlink(missing_ok=True)
-        return {"ok": False, "sub_id": sub_id}
+        return {"ok": False, "sub_id": sub_id, "verdict": "FAIL_DELTA_MISMATCH"}
 
     confs = res.get("conformations", [])
     prof = res.get("profile") or {}
@@ -158,6 +159,29 @@ def _merge_pending_gpu_md(known_ids: set[str]) -> int:
     return merged_count
 
 
+_AUDIT_EVIDENCE_RE = re.compile(
+    r"(CHEMBL\d+|PMID|PubMed|10\.\d{4,9}/|\b\d+(?:\.\d+)?\s*(?:nM|µM|uM|kcal/mol)\b|IC50|EC50|\bKi\b|\bKd\b|UniProt)",
+    re.IGNORECASE,
+)
+
+
+def _load_known_pearl_ids() -> set[str]:
+    """Collect every verified pearl ID across submissions/ and docs/data.json."""
+    ids = {p.stem for p in SUBMISSIONS_DIR.glob("*.json")}
+    data_path = ROOT_DIR / "docs" / "data.json"
+    if data_path.exists():
+        try:
+            payload = json.loads(data_path.read_text(encoding="utf-8"))
+            for t in payload.get("targets", []):
+                for p in t.get("pearls", []):
+                    pid = str(p.get("id") or "").strip()
+                    if pid:
+                        ids.add(pid)
+        except Exception:
+            pass
+    return ids
+
+
 def _merge_pending_audits(known_ids: set[str]) -> int:
     """Merge anonymous Desk AI audits into dossiers/ and state/audited.json."""
     existing: dict[str, dict] = {}
@@ -173,11 +197,13 @@ def _merge_pending_audits(known_ids: set[str]) -> int:
 
     DOSSIERS_DIR.mkdir(parents=True, exist_ok=True)
     merged_count = 0
+    per_node_counts: dict[str, int] = {}
     for r in rows:
         aid = str(r.get("id") or "").strip()
         verdict = str(r.get("verdict") or "").strip()
         reason = str(r.get("one_line_reason") or "").strip()
         dossier_md = str(r.get("dossier_md") or "")
+        node_name = str(r.get("node_name") or "agent-node").strip() or "agent-node"
         if (
             not aid
             or aid not in known_ids
@@ -185,16 +211,26 @@ def _merge_pending_audits(known_ids: set[str]) -> int:
             or verdict not in ("PROMISING_NOVEL", "UNCERTAIN_NEEDS_DATA", "REJECTED_CLINICAL_SAFETY")
             or len(reason) < 10
             or len(dossier_md) < 200
+            or not _AUDIT_EVIDENCE_RE.search(dossier_md)
         ):
             continue
+        if per_node_counts.get(node_name, 0) >= 20:
+            continue
+        per_node_counts[node_name] = per_node_counts.get(node_name, 0) + 1
         dossier_rel = f"dossiers/{aid}.md"
         (ROOT_DIR / dossier_rel).write_text(dossier_md, encoding="utf-8")
-        existing[aid] = {
+        entry = {
             "verdict": verdict,
             "one_line_reason": reason[:400],
             "dossier_path": dossier_rel,
             "audited_at_utc": str(r.get("audited_at_utc") or datetime.now(timezone.utc).isoformat()),
+            "audited_by": node_name,
         }
+        if r.get("agent_tool"):
+            entry["agent_tool"] = str(r["agent_tool"])[:48]
+        if r.get("model"):
+            entry["model"] = str(r["model"])[:64]
+        existing[aid] = entry
         merged_count += 1
 
     if merged_count > 0:
@@ -234,6 +270,7 @@ def main() -> None:
 
     accepted = 0
     rejected = 0
+    rejected_offtarget = 0
     written_files: list[str] = []
 
     if pending:
@@ -243,6 +280,8 @@ def main() -> None:
                 res = fut.result()
                 if not res.get("ok"):
                     rejected += 1
+                    if res.get("verdict") == "FAIL_KNOWN_OFFTARGET":
+                        rejected_offtarget += 1
                     continue
                 sub_id = res["sub_id"]
                 out_path = SUBMISSIONS_DIR / f"{sub_id}.json"
@@ -251,7 +290,7 @@ def main() -> None:
                 accepted += 1
                 written_files.append(str(out_path.relative_to(ROOT_DIR)))
 
-    known_ids = {p.stem for p in SUBMISSIONS_DIR.glob("*.json")}
+    known_ids = _load_known_pearl_ids()
     gpu_merged = _merge_pending_gpu_md(known_ids)
     audits_merged = _merge_pending_audits(known_ids)
 
@@ -264,6 +303,7 @@ def main() -> None:
                 "checked": len(pending),
                 "accepted": accepted,
                 "rejected": rejected,
+                "rejected_offtarget": rejected_offtarget,
                 "gpu_md_merged": gpu_merged,
                 "audits_merged": audits_merged,
                 "written_files": written_files,

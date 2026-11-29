@@ -64,15 +64,17 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
 
     audited_map = _load_audited_map()
     gpu_md_map = _load_json_dict(GPU_MD_PATH)
-    dossier_count = len(list(DOSSIERS_DIR.glob("*.md"))) if DOSSIERS_DIR.exists() else 0
 
     dossiers_inline: dict[str, str] = {}
     if DOSSIERS_DIR.exists():
         for dp in sorted(DOSSIERS_DIR.glob("*.md")):
+            if dp.name.startswith("_"):
+                continue
             try:
                 dossiers_inline[dp.stem] = dp.read_text(encoding="utf-8", errors="replace")
             except Exception:
                 pass
+    dossier_count = len(dossiers_inline)
 
     prev_targets: dict[str, dict] = {}
     prev_poses: dict[str, str] = {}
@@ -338,6 +340,59 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
 
     (DOCS_DIR / "data.json").write_text(json.dumps(payload), encoding="utf-8")
     (DOCS_DIR / "site_data.js").write_text("window.OAD_DATA = " + json.dumps(payload) + ";\n", encoding="utf-8")
+
+    # Export lightweight unaudited PASS_PEARL queue for zero-install HTTP AI agents
+    unaudited_items: list[dict] = []
+    for t in targets_out:
+        if not t.get("benchmark_passed"):
+            continue
+        for p in t.get("pearls", []):
+            if p["id"] in audited_map:
+                continue
+            unaudited_items.append({
+                "id": p["id"],
+                "target_id": t["target_id"],
+                "target_name": t["name"],
+                "target_chembl_id": t["chembl_target_id"],
+                "mol_id": p["mol_id"],
+                "name": p["name"],
+                "smiles": p["smiles"],
+                "source": p["source"],
+                "phase": p["phase"],
+                "consensus_kcal": p["consensus_kcal"],
+                "conf1_kcal": p["conf1_kcal"],
+                "conf2_kcal": p["conf2_kcal"],
+                "max_tanimoto": p["max_tanimoto"],
+                "qed": p["qed"],
+                "contacts": p["contacts"],
+                "polar": p["polar"],
+                "residues": p["residues"],
+                "md_verdict": p.get("md_verdict"),
+                "md_rmsd_mean_A": p.get("md_rmsd_mean_A"),
+                "md_interaction_kcal": p.get("md_interaction_kcal"),
+            })
+    unaudited_items.sort(
+        key=lambda x: (
+            0 if x.get("md_verdict") == "STABLE_BINDER" else (1 if x.get("md_verdict") else 2),
+            0 if (x.get("polar") or 0) >= 2 else 1,
+            float(x["consensus_kcal"]) if x.get("consensus_kcal") is not None else 0.0,
+        )
+    )
+    desk_url, desk_key = get_desk_config()
+    next_audits_payload = {
+        "generated_at_utc": payload["generated_at_utc"],
+        "total_unaudited": len(unaudited_items),
+        "desk_url": desk_url,
+        "desk_key": desk_key,
+        "endpoints": {
+            "claim_audit": f"{desk_url}/rest/v1/rpc/oad_claim_audit",
+            "submit_audit": f"{desk_url}/rest/v1/rpc/oad_submit_audit",
+            "heartbeat": f"{desk_url}/rest/v1/rpc/oad_heartbeat",
+        },
+        "candidates": unaudited_items[:40],
+    }
+    (DOCS_DIR / "next_audits.json").write_text(json.dumps(next_audits_payload, indent=2), encoding="utf-8")
+
     write_index_html()
 
 
@@ -624,8 +679,8 @@ _INDEX_HTML = r"""<!DOCTYPE html>
             <th>Contributeur</th>
             <th>Mode</th>
             <th>Machine / Cœurs</th>
-            <th>Dockings Desk</th>
-            <th>Candidats 3D vérifiés</th>
+            <th>Contributions (CPU · GPU · IA)</th>
+            <th>Points</th>
             <th>Dernier signal</th>
           </tr>
         </thead>
@@ -678,7 +733,7 @@ function setJoinMode(mode) {
     agent: {
       cmd: `Read ${base}/join.txt and follow it.`,
       btn: "Copier pour ton agent",
-      note: "Colle cette phrase dans Antigravity, Claude Code, Codex, Cursor ou Gemini CLI. L'agent audite les hits, conçoit des analogues et pilote les workers."
+      note: "0 installation · 0 Git · 0 compte GitHub · Colle cette phrase dans Claude, ChatGPT, Antigravity, Codex, Cursor ou Gemini (pseudo optionnel pour le classement)."
     },
     gpu: {
       cmd: `irm ${base}/join_gpu.ps1 | iex`,
@@ -800,14 +855,18 @@ function renderLeaderboard() {
   const merged = new Map();
   if (DATA && Array.isArray(DATA.contributors)) {
     for (const c of DATA.contributors) {
+      const vsubs = c.verified_submissions || 0;
       merged.set(c.node_name, {
         node_name: c.node_name,
         mode: "cpu",
         os: "",
         cores: 0,
         docked_count: 0,
-        verified_subs: c.verified_submissions || 0,
+        verified_subs: vsubs,
         pearls_desk: 0,
+        gpu_md_count: 0,
+        audits_count: 0,
+        points: vsubs * 10,
         active: false,
         last_seen_at: ""
       });
@@ -815,15 +874,24 @@ function renderLeaderboard() {
   }
   if (lastLeaderboard && Array.isArray(lastLeaderboard.leaderboard)) {
     for (const row of lastLeaderboard.leaderboard) {
-      const prev = merged.get(row.node_name) || { verified_subs: 0 };
+      const prev = merged.get(row.node_name) || { verified_subs: 0, points: 0 };
+      const gpuCnt = row.gpu_md_count || 0;
+      const audCnt = row.audits_count || 0;
+      const dockCnt = row.docked_count || 0;
+      const pearlCnt = row.pearls_count || 0;
+      const fallbackPts = Math.floor(dockCnt / 100) + pearlCnt * 10 + gpuCnt * 25 + audCnt * 50;
+      const pts = (typeof row.points === "number" ? row.points : fallbackPts);
       merged.set(row.node_name, {
         node_name: row.node_name,
         mode: row.mode || "cpu",
         os: row.os || "",
         cores: row.cores || 0,
-        docked_count: row.docked_count || 0,
+        docked_count: dockCnt,
         verified_subs: prev.verified_subs || 0,
-        pearls_desk: row.pearls_count || 0,
+        pearls_desk: pearlCnt,
+        gpu_md_count: gpuCnt,
+        audits_count: audCnt,
+        points: Math.max(pts, prev.points || 0),
         active: !!row.active,
         last_seen_at: row.last_seen_at || ""
       });
@@ -831,9 +899,7 @@ function renderLeaderboard() {
   }
   const items = Array.from(merged.values()).sort((a, b) => {
     if (a.active !== b.active) return a.active ? -1 : 1;
-    const pa = Math.max(a.verified_subs, a.pearls_desk);
-    const pb = Math.max(b.verified_subs, b.pearls_desk);
-    if (pa !== pb) return pb - pa;
+    if ((b.points || 0) !== (a.points || 0)) return (b.points || 0) - (a.points || 0);
     return (b.docked_count || 0) - (a.docked_count || 0);
   });
   if (items.length === 0) {
@@ -842,22 +908,28 @@ function renderLeaderboard() {
     return;
   }
   const deskDocked = lastLeaderboard ? (lastLeaderboard.total_docked_desk || 0) : 0;
+  const deskGpu = lastLeaderboard ? (lastLeaderboard.total_gpu_md_desk || 0) : 0;
+  const deskAudits = lastLeaderboard ? (lastLeaderboard.total_audits_desk || 0) : 0;
   const pending = lastLeaderboard ? (lastLeaderboard.pending_submissions || 0) : 0;
-  summaryEl.textContent = `${items.length} contributeur(s) · ${deskDocked.toLocaleString()} dockings Desk · ${pending} soumission(s) en attente de CI`;
+  summaryEl.textContent = `${items.length} contributeur(s) · ${deskDocked.toLocaleString()} dockings · ${deskGpu} GPU MD · ${deskAudits} audits Desk · ${pending} en attente CI`;
   tbody.innerHTML = items.map((c, idx) => {
     const mode = ["cpu", "agent", "gpu"].includes(c.mode) ? c.mode : "cpu";
     const statusDot = `<span class="live-dot ${c.active ? '' : 'idle'}" style="display:inline-block;margin-right:6px"></span>`;
     const mach = [c.os || "-", c.cores ? `${c.cores} cœurs` : ""].filter(Boolean).join(" · ");
-    const pearls = c.verified_subs > 0
-      ? `${c.verified_subs} vérifié(s)` + (c.pearls_desk > c.verified_subs ? ` (${c.pearls_desk} Desk)` : "")
-      : `${c.pearls_desk} Desk`;
+    const parts = [];
+    if (c.docked_count > 0) parts.push(`${c.docked_count.toLocaleString()} dock`);
+    const pTotal = Math.max(c.verified_subs || 0, c.pearls_desk || 0);
+    if (pTotal > 0) parts.push(`${pTotal} perles`);
+    if (c.gpu_md_count > 0) parts.push(`${c.gpu_md_count} GPU MD`);
+    if (c.audits_count > 0) parts.push(`${c.audits_count} audits IA`);
+    const contribStr = parts.length ? parts.join(" · ") : "0 contribution";
     return `<tr>
       <td>${idx + 1}</td>
       <td>${statusDot}<strong>${escHtml(c.node_name)}</strong></td>
       <td><span class="mode-badge mode-${mode}">${mode}</span></td>
       <td>${escHtml(mach)}</td>
-      <td>${(c.docked_count || 0).toLocaleString()}</td>
-      <td>${escHtml(pearls)}</td>
+      <td>${escHtml(contribStr)}</td>
+      <td><strong>${(c.points || 0).toLocaleString()} pts</strong></td>
       <td style="color:var(--muted)">${c.active ? "En ligne" : formatAgo(c.last_seen_at)}</td>
     </tr>`;
   }).join("");
