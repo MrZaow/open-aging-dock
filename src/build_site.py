@@ -424,7 +424,8 @@ _INDEX_HTML = r"""<!DOCTYPE html>
   <style>
     :root { --bg:#0b1020; --card:#131a2e; --border:#253154; --text:#e8eefc; --muted:#95a4c9; --accent:#38bdf8; --ok:#22c55e; --warn:#f59e0b; }
     * { box-sizing:border-box; font-family:Inter,system-ui,-apple-system,sans-serif; }
-    body { margin:0; background:var(--bg); color:var(--text); }
+    html, body { margin:0; background:var(--bg); color:var(--text); overflow-x:clip; -webkit-tap-highlight-color:rgba(56,189,248,.18); }
+    .h-scroll { width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
     header { padding:20px 28px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
     h1 { margin:0; font-size:20px; letter-spacing:-0.02em; }
     .sub { color:var(--muted); font-size:13px; margin-top:4px; }
@@ -471,7 +472,7 @@ _INDEX_HTML = r"""<!DOCTYPE html>
     .tab.active { border-color:var(--accent); background:#182442; color:var(--accent); }
     .grid { display:grid; grid-template-columns: 1.15fr 0.85fr; gap:16px; align-items:start; }
     @media (max-width: 1000px) { .grid { grid-template-columns: 1fr; } }
-    .panel { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; }
+    .panel { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; min-width:0; }
     .viewer-panel { position:sticky; top:16px; }
     @media (max-width: 1000px) { .viewer-panel { position:static; } }
     .panel h2 { margin:0 0 10px; font-size:16px; }
@@ -487,7 +488,7 @@ _INDEX_HTML = r"""<!DOCTYPE html>
     .f-count { opacity:.75; font-size:10.5px; margin-left:3px; font-variant-numeric:tabular-nums; }
     .search-input { background:#060913; border:1px solid var(--border); color:var(--text); border-radius:7px; padding:5px 10px; font-size:12px; min-width:215px; flex:0 1 240px; }
     .search-input:focus { outline:none; border-color:var(--accent); }
-    .table-wrap { max-height:480px; overflow-y:auto; border:1px solid var(--border); border-radius:10px; background:#0c1222; scrollbar-width:thin; scrollbar-color:#293b63 #0b1122; }
+    .table-wrap { max-height:480px; overflow-y:auto; overflow-x:auto; -webkit-overflow-scrolling:touch; border:1px solid var(--border); border-radius:10px; background:#0c1222; scrollbar-width:thin; scrollbar-color:#293b63 #0b1122; }
     .table-wrap table { width:100%; border-collapse:collapse; font-size:12.5px; }
     .table-wrap thead th { position:sticky; top:0; background:#10182b; z-index:2; border-bottom:1px solid #2a395c; padding:8px 8px; font-size:11.5px; white-space:nowrap; }
     .table-wrap tbody td { padding:6px 8px; border-bottom:1px solid #1b243b; vertical-align:middle; }
@@ -541,6 +542,44 @@ _INDEX_HTML = r"""<!DOCTYPE html>
     .modal-body ul { padding-left:20px; margin:6px 0; }
     .modal-body a { color:var(--accent); }
     .modal-body table { margin:10px 0; background:#0b1122; border-radius:8px; overflow:hidden; }
+    @media (max-width: 720px) {
+      header { padding:14px; gap:10px; }
+      h1 { font-size:17px; line-height:1.25; }
+      .sub { font-size:12px; }
+      .wrap { padding:12px; }
+      .panel { padding:12px; border-radius:10px; }
+      .header-right { width:100%; gap:8px; }
+      #updatedAt { width:100%; font-size:11px; }
+      .disclaimer { padding:10px 12px; font-size:12px; }
+      .join-tabs, .tabs, .filter-chips { flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; padding-bottom:4px; max-width:100%; }
+      .join-tabs::-webkit-scrollbar, .tabs::-webkit-scrollbar, .filter-chips::-webkit-scrollbar { display:none; }
+      .join-tab, .join-link, .tab, .f-chip { flex-shrink:0; min-height:36px; }
+      .join-row { flex-direction:column; align-items:stretch; }
+      .join-cmd { min-width:0; width:100%; font-size:11.5px; }
+      .btn-copy, #wetlabSection .btn-copy { width:100%; text-align:center; min-height:40px; }
+      .stats { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; margin-bottom:14px; }
+      .stat { padding:10px 12px; }
+      .stat .k { font-size:10.5px; }
+      .stat .v { font-size:20px; }
+      .stat:last-child:nth-child(odd) { grid-column:1 / -1; }
+      .filter-bar { flex-direction:column; align-items:stretch; gap:8px; }
+      .search-input { min-width:0; width:100%; flex:1 1 auto; font-size:16px; padding:8px 11px; }
+      .table-wrap { max-height:380px; }
+      .mol-sub { max-width:130px; }
+      .table-wrap tbody td, .table-wrap thead th { padding:6px 5px; }
+      .btn-mini { padding:5px 9px; font-size:11.5px; }
+      .pager-btn { min-height:34px; padding:5px 10px; }
+      #viewer3d { height:300px; }
+      .wetlab-grid { grid-template-columns:1fr; }
+      .modal-backdrop { padding:8px; }
+      .modal-card { max-height:92dvh; border-radius:12px; }
+      .modal-head { padding:12px 14px; }
+      .modal-body { padding:14px; font-size:13px; overflow-wrap:anywhere; }
+      .modal-close { min-width:36px; min-height:36px; }
+    }
+    @media (max-width: 680px) {
+      .col-hide-sm { display:none; }
+    }
   </style>
 </head>
 <body>
@@ -564,19 +603,21 @@ _INDEX_HTML = r"""<!DOCTYPE html>
         <strong style="font-size:13.5px">Contributeurs actifs (20 dernières minutes)</strong>
         <span class="sub" id="livePanelSummary"></span>
       </div>
-      <table>
-        <thead>
-          <tr>
-            <th>Contributeur</th>
-            <th>Mode</th>
-            <th>Machine / Modèle</th>
-            <th>Cible &amp; Shard</th>
-            <th>Dockings session</th>
-            <th>Dernier signal</th>
-          </tr>
-        </thead>
-        <tbody id="liveNodesBody"></tbody>
-      </table>
+      <div class="h-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Contributeur</th>
+              <th>Mode</th>
+              <th>Machine / Modèle</th>
+              <th>Cible &amp; Shard</th>
+              <th>Dockings session</th>
+              <th>Dernier signal</th>
+            </tr>
+          </thead>
+          <tbody id="liveNodesBody"></tbody>
+        </table>
+      </div>
     </div>
     <div class="disclaimer">
       <span><strong>⚠️ Hypothèses <em>in silico</em> uniquement</strong> — Les scores 3D sont des prédictions physiques, pas une preuve d'efficacité. Pipeline ouvert en 4 étapes :</span>
@@ -627,10 +668,10 @@ _INDEX_HTML = r"""<!DOCTYPE html>
             <thead>
               <tr>
                 <th>Molécule</th>
-                <th>Phase</th>
+                <th class="col-hide-sm">Phase</th>
                 <th>Score (kcal/mol)</th>
-                <th>Tanimoto</th>
-                <th>QED</th>
+                <th class="col-hide-sm">Tanimoto</th>
+                <th class="col-hide-sm">QED</th>
                 <th>Statut</th>
               </tr>
             </thead>
@@ -642,7 +683,7 @@ _INDEX_HTML = r"""<!DOCTYPE html>
           <div class="pager" id="tablePager"></div>
         </div>
       </div>
-      <div class="panel viewer-panel">
+      <div class="panel viewer-panel" id="viewerPanel">
         <h2>Visualiseur 3D de la poche catalytique</h2>
         <div id="viewer3d"></div>
         <div class="pose-meta" id="poseMeta">Clique sur une molécule avec vue 3D pour l'inspecter dans la poche.</div>
@@ -672,20 +713,22 @@ _INDEX_HTML = r"""<!DOCTYPE html>
         <h2 style="margin:0">🏆 Classement des contributeurs (Live + Vérifiés)</h2>
         <span class="sub" id="lbSummary">Chargement du classement…</span>
       </div>
-      <table>
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>Contributeur</th>
-            <th>Mode</th>
-            <th>Machine / Cœurs</th>
-            <th>Contributions (CPU · GPU · IA)</th>
-            <th>Points</th>
-            <th>Dernier signal</th>
-          </tr>
-        </thead>
-        <tbody id="leaderboardBody"></tbody>
-      </table>
+      <div class="h-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Contributeur</th>
+              <th>Mode</th>
+              <th class="col-hide-sm">Machine / Cœurs</th>
+              <th>Contributions (CPU · GPU · IA)</th>
+              <th>Points</th>
+              <th>Dernier signal</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboardBody"></tbody>
+        </table>
+      </div>
     </div>
   </div>
 
@@ -927,7 +970,7 @@ function renderLeaderboard() {
       <td>${idx + 1}</td>
       <td>${statusDot}<strong>${escHtml(c.node_name)}</strong></td>
       <td><span class="mode-badge mode-${mode}">${mode}</span></td>
-      <td>${escHtml(mach)}</td>
+      <td class="col-hide-sm">${escHtml(mach)}</td>
       <td>${escHtml(contribStr)}</td>
       <td><strong>${(c.points || 0).toLocaleString()} pts</strong></td>
       <td style="color:var(--muted)">${c.active ? "En ligne" : formatAgo(c.last_seen_at)}</td>
@@ -1125,12 +1168,12 @@ function renderTable() {
     const sc = row.consensus_kcal ?? row.score_kcal;
     const has3d = !!DATA.poses[row.id];
     const sel = row.id === selectedPoseId ? "selected" : "";
-    return `<tr class="${has3d ? 'clickable' : ''} ${sel}" data-row-id="${escHtml(row.id)}" onclick="showPose('${escHtml(t.target_id)}','${escHtml(row.id)}')">
+    return `<tr class="${has3d ? 'clickable' : ''} ${sel}" data-row-id="${escHtml(row.id)}" onclick="showPose('${escHtml(t.target_id)}','${escHtml(row.id)}',true)">
       <td><span class="mol-name">${escHtml(row.name)}</span><span class="mol-sub" title="${escHtml(row.source)}">${escHtml(row.source)}</span></td>
-      <td>${escHtml(row.phase || '-')}</td>
+      <td class="col-hide-sm">${escHtml(row.phase || '-')}</td>
       <td class="num-col"><strong>${sc}</strong></td>
-      <td class="num-col">${row.max_tanimoto ?? '-'}</td>
-      <td class="num-col">${row.qed ?? '-'}</td>
+      <td class="num-col col-hide-sm">${row.max_tanimoto ?? '-'}</td>
+      <td class="num-col col-hide-sm">${row.qed ?? '-'}</td>
       <td><div class="status-cell">${getStatusPill(row)}</div></td>
     </tr>`;
   }).join("");
@@ -1261,7 +1304,7 @@ function pdbqtToCleanPdb(txt) {
   };
 }
 
-function showPose(tid, poseId) {
+function showPose(tid, poseId, fromUser = false) {
   const t = DATA.targets[activeTargetIdx];
   const allRows = getSortedRows(t);
   const row = allRows.find(r => r.id === poseId);
@@ -1340,6 +1383,9 @@ function showPose(tid, poseId) {
       ${dossierBtn}
     </div>
   `;
+  if (fromUser && window.innerWidth <= 1000) {
+    document.getElementById("viewerPanel")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
 }
 
 function sharePoseLink(tid, poseId) {
@@ -1376,7 +1422,7 @@ function renderMarkdown(md) {
   let inTable = false;
   const closeBlocks = () => {
     if (inList) { out.push("</ul>"); inList = false; }
-    if (inTable) { out.push("</tbody></table>"); inTable = false; }
+    if (inTable) { out.push("</tbody></table></div>"); inTable = false; }
   };
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
@@ -1393,7 +1439,7 @@ function renderMarkdown(md) {
         closeBlocks();
         const nextLine = (lines[i + 1] || "").trim();
         const isHeader = nextLine.startsWith("|") && /-{2,}/.test(nextLine);
-        out.push("<table>");
+        out.push('<div class="h-scroll"><table>');
         if (isHeader) {
           out.push("<thead><tr>" + cells.map(c => `<th>${formatInlineMd(c)}</th>`).join("") + "</tr></thead><tbody>");
         } else {
@@ -1406,7 +1452,7 @@ function renderMarkdown(md) {
       continue;
     }
     if (/^[-*]\s+/.test(trim)) {
-      if (inTable) { out.push("</tbody></table>"); inTable = false; }
+      if (inTable) { out.push("</tbody></table></div>"); inTable = false; }
       if (!inList) { out.push("<ul>"); inList = true; }
       out.push(`<li>${formatInlineMd(trim.replace(/^[-*]\s+/, ""))}</li>`);
       continue;
@@ -1442,6 +1488,12 @@ function copyJoinCmd() {
   }
 }
 
+let _resizeTimer = null;
+window.addEventListener("resize", () => {
+  if (!viewer) return;
+  clearTimeout(_resizeTimer);
+  _resizeTimer = setTimeout(() => { viewer.resize(); viewer.render(); }, 150);
+});
 window.addEventListener("keydown", e => { if (e.key === "Escape") closeDossier(); });
 window.addEventListener("DOMContentLoaded", init);
 </script>
