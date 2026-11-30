@@ -20,7 +20,8 @@ sys.path.insert(0, str(ROOT_DIR / "src"))
 sys.path.insert(0, str(ROOT_DIR / "tools"))
 
 from build_site import build_site
-from desk_client import default_anonymous_node_name, send_heartbeat, submit_gpu_md_to_desk
+from desk_client import claim_gpu_job, default_anonymous_node_name, send_heartbeat, submit_gpu_md_to_desk
+from gpu_md_explicit_water import run_explicit_water_md
 from gpu_md_validate import GPU_MD_PATH, save_gpu_md_result, validate_candidate_md
 
 STATE_DIR = ROOT_DIR / "state"
@@ -28,14 +29,31 @@ SUBMISSIONS_DIR = ROOT_DIR / "submissions"
 AUDITED_PATH = STATE_DIR / "audited.json"
 
 
-def _select_candidates(max_candidates: int) -> list[dict]:
-    """Select top un-validated PASS_PEARL submissions (PROMISING_NOVEL first, then best consensus_kcal)."""
-    done_ids: set[str] = set()
+def _load_submissions_map() -> dict[str, dict]:
+    subs: dict[str, dict] = {}
+    if not SUBMISSIONS_DIR.exists():
+        return subs
+    for sp in sorted(SUBMISSIONS_DIR.glob("*.json")):
+        try:
+            sub = json.loads(sp.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if sub.get("verdict") != "PASS_PEARL":
+            continue
+        sid = sub.get("submission_id") or f"{sub.get('target_id', '')}_{sub.get('mol_id', '')}"
+        if sid:
+            subs[sid] = sub
+    return subs
+
+
+def _build_gpu_job_queue(max_jobs: int = 20, allow_explicit: bool = False) -> list[dict]:
+    """Build prioritized 3-stage GPU MD jobs: Stage 1 (50ps) -> Stage 2 (3x100ps) -> Stage 3 (5ns TIP3P)."""
+    gpu_done: dict[str, dict] = {}
     if GPU_MD_PATH.exists():
         try:
-            done_ids = set(json.loads(GPU_MD_PATH.read_text(encoding="utf-8")).keys())
+            gpu_done = json.loads(GPU_MD_PATH.read_text(encoding="utf-8"))
         except Exception:
-            done_ids = set()
+            gpu_done = {}
 
     audited: dict[str, dict] = {}
     if AUDITED_PATH.exists():
@@ -44,24 +62,109 @@ def _select_candidates(max_candidates: int) -> list[dict]:
         except Exception:
             audited = {}
 
-    pool: list[tuple[int, float, dict]] = []
-    for sp in sorted(SUBMISSIONS_DIR.glob("*.json")):
-        try:
-            sub = json.loads(sp.read_text(encoding="utf-8"))
-        except Exception:
-            continue
-        if sub.get("verdict") != "PASS_PEARL":
-            continue
-        sid = sub.get("submission_id") or f"{sub.get('target_id','')}_{sub.get('mol_id','')}"
-        if not sid or sid in done_ids:
-            continue
-        verdict = (audited.get(sid) or {}).get("verdict", "")
-        tier = 0 if verdict == "PROMISING_NOVEL" else (2 if verdict == "REJECTED_CLINICAL_SAFETY" else 1)
-        score = float(sub.get("consensus_kcal") if sub.get("consensus_kcal") is not None else 0.0)
-        pool.append((tier, score, sub))
+    subs = _load_submissions_map()
+    stage1_jobs: list[tuple[int, float, dict]] = []
+    stage2_jobs: list[tuple[int, float, dict]] = []
+    stage3_jobs: list[tuple[int, float, dict]] = []
 
-    pool.sort(key=lambda item: (item[0], item[1]))
-    return [item[2] for item in pool[:max_candidates]]
+    for sid, sub in subs.items():
+        aud_verdict = (audited.get(sid) or {}).get("verdict", "")
+        tier = 0 if aud_verdict == "PROMISING_NOVEL" else (2 if aud_verdict == "REJECTED_CLINICAL_SAFETY" else 1)
+        score = float(sub.get("consensus_kcal") if sub.get("consensus_kcal") is not None else 0.0)
+        cur = gpu_done.get(sid)
+
+        if cur is None:
+            stage1_jobs.append((tier, score, {
+                "job_key": f"{sid}|50ps",
+                "stage": "50ps",
+                "ps": 50.0,
+                "replicates": 1,
+                "sub": sub,
+            }))
+            continue
+
+        dur = float(cur.get("duration_ps") or 0.0)
+        rep = int(cur.get("replicates") or 1)
+        verdict = str(cur.get("verdict") or "")
+        rmsd = float(cur.get("rmsd_mean_A") if cur.get("rmsd_mean_A") is not None else 99.0)
+
+        if aud_verdict != "REJECTED_CLINICAL_SAFETY" and verdict in ("STABLE_BINDER", "MARGINAL_BINDER") and rep < 3 and dur < 5000.0:
+            stage2_jobs.append((tier, rmsd, {
+                "job_key": f"{sid}|3x100ps",
+                "stage": "3x100ps",
+                "ps": 100.0,
+                "replicates": 3,
+                "sub": sub,
+            }))
+            continue
+
+        if allow_explicit and aud_verdict != "REJECTED_CLINICAL_SAFETY" and dur < 5000.0 and (
+            aud_verdict == "PROMISING_NOVEL" or (verdict == "STABLE_BINDER" and rep >= 3 and rmsd <= 2.5)
+        ):
+            stage3_jobs.append((tier, rmsd, {
+                "job_key": f"{sid}|5ns_explicit",
+                "stage": "5ns_explicit",
+                "ps": 5000.0,
+                "replicates": 1,
+                "sub": sub,
+            }))
+
+    stage1_jobs.sort(key=lambda x: (x[0], x[1]))
+    stage2_jobs.sort(key=lambda x: (x[0], x[1]))
+    stage3_jobs.sort(key=lambda x: (x[0], x[1]))
+    combined = [x[2] for x in stage1_jobs] + [x[2] for x in stage2_jobs] + [x[2] for x in stage3_jobs]
+    return combined[:max_jobs]
+
+
+def _run_gpu_job(job: dict, ps_override: float = 0.0, rep_override: int = 0) -> dict:
+    sub = job["sub"]
+    tid = sub["target_id"]
+    mid = sub["mol_id"]
+    sid = sub.get("submission_id") or f"{tid}_{mid}"
+    stage = job["stage"]
+
+    if stage == "5ns_explicit":
+        exp = run_explicit_water_md(
+            target_id=tid,
+            mol_id=mid,
+            smiles=sub["smiles"],
+            name=sub.get("name", mid),
+            ns=5.0,
+            platform_pref="auto",
+        )
+        return {
+            "id": sid,
+            "target_id": tid,
+            "mol_id": mid,
+            "name": exp.get("name", sub.get("name", mid)),
+            "conformation": exp.get("conformation", ""),
+            "verdict": exp["verdict"],
+            "rmsd_mean_A": exp["rmsd_mean_A"],
+            "rmsd_final_A": exp["rmsd_final_A"],
+            "rmsd_max_A": exp["rmsd_max_A"],
+            "rmsd_std_A": exp["rmsd_std_A"],
+            "contact_persistence_pct": exp["contact_persistence_pct"],
+            "contacts_mean": exp["contacts_mean"],
+            "duration_ps": float(exp.get("prod_ps", 5000.0)),
+            "replicates": 1,
+            "interaction_kcal": None,
+            "temp_k": float(exp.get("temp_k", 310.0)),
+            "platform": f"{exp.get('platform', 'OpenMM')} (TIP3P 5ns)",
+            "elapsed_s": float(exp.get("total_elapsed_s", 0.0)),
+            "validated_at_utc": exp.get("validated_at_utc"),
+        }
+
+    ps = max(float(ps_override or 0.0), float(job["ps"]))
+    reps = max(int(rep_override or 0), int(job["replicates"]))
+    return validate_candidate_md(
+        target_id=tid,
+        mol_id=mid,
+        smiles=sub["smiles"],
+        name=sub.get("name", mid),
+        pose_pdbqt=sub.get("pose_pdbqt", ""),
+        ps=ps,
+        replicates=reps,
+    )
 
 
 def main() -> None:
@@ -70,21 +173,25 @@ def main() -> None:
     parser.add_argument("--ps", type=float, default=50.0)
     parser.add_argument("--replicates", type=int, default=1)
     parser.add_argument("--deep", action="store_true", help="Level-2 validation (3x100 ps + ΔE interaction)")
+    parser.add_argument("--allow-explicit", action="store_true", help="Enable Stage 3 (5 ns explicit TIP3P water MD) when Stage 1/2 are done.")
+    parser.add_argument("--perpetual", action="store_true", help="Keep polling/running through Stages 1 -> 2 -> 3 continuously.")
     parser.add_argument("--node-name", default="")
     parser.add_argument("--no-desk", action="store_true")
     args = parser.parse_args()
     if args.deep:
         args.ps = max(args.ps, 100.0)
         args.replicates = max(args.replicates, 3)
+    if args.perpetual:
+        args.allow_explicit = True
     args.node_name = (args.node_name or os.environ.get("OAD_NODE", "")).strip() or default_anonymous_node_name(STATE_DIR, mode="gpu")
 
-    candidates = _select_candidates(args.max_candidates)
-    if not candidates:
+    queue = _build_gpu_job_queue(max_jobs=max(args.max_candidates, 30), allow_explicit=args.allow_explicit)
+    if not queue and not args.perpetual:
         print("[gpu-worker] All eligible PASS_PEARL candidates already have GPU MD validations.")
         return
 
     hb_state = {
-        "target_id": candidates[0]["target_id"],
+        "target_id": queue[0]["sub"]["target_id"] if queue else "15pgdh",
         "shard": "gpu-md-310K",
         "docked_count": 0,
         "pearls_count": 0,
@@ -116,42 +223,80 @@ def main() -> None:
 
         threading.Thread(target=_beat_loop, daemon=True).start()
 
+    done_count = 0
     try:
-        for idx, sub in enumerate(candidates, 1):
+        while True:
+            queue = _build_gpu_job_queue(max_jobs=max(args.max_candidates, 30), allow_explicit=args.allow_explicit)
+            if not queue:
+                if not args.perpetual:
+                    break
+                print("[gpu-worker] Queue empty across Stages 1-3 — waiting 60s for new CPU/AI hits...")
+                time.sleep(60.0)
+                continue
+
+            job = None
+            if not args.no_desk:
+                job_keys = [j["job_key"] for j in queue]
+                claimed_key = claim_gpu_job(job_keys, node_name=args.node_name, lease_minutes=90, state_dir=STATE_DIR)
+                if claimed_key:
+                    job = next((j for j in queue if j["job_key"] == claimed_key), None)
+            if job is None:
+                if not args.no_desk and not args.perpetual:
+                    print("[gpu-worker] All eligible GPU jobs are claimed/completed on Desk.")
+                    break
+                if not args.no_desk and args.perpetual:
+                    print("[gpu-worker] All eligible GPU jobs currently claimed — waiting 60s...")
+                    time.sleep(60.0)
+                    continue
+                job = queue[0]
+
+            sub = job["sub"]
             tid = sub["target_id"]
             mid = sub["mol_id"]
+            stage = job["stage"]
             hb_state["target_id"] = tid
-            hb_state["shard"] = f"md:{sub.get('name', mid)}"
-            print(f"[gpu-worker {idx}/{len(candidates)}] Running {args.ps} ps MD at 310 K for {tid}_{mid}...")
+            hb_state["shard"] = f"md:{stage}:{sub.get('name', mid)}"
+            print(f"[gpu-worker #{done_count + 1}] Stage={stage} at 310 K for {tid}_{mid}...")
             try:
-                res = validate_candidate_md(
-                    target_id=tid,
-                    mol_id=mid,
-                    smiles=sub["smiles"],
-                    name=sub.get("name", mid),
-                    pose_pdbqt=sub.get("pose_pdbqt", ""),
-                    ps=args.ps,
-                    replicates=args.replicates,
-                )
+                res = _run_gpu_job(job, ps_override=args.ps, rep_override=args.replicates)
             except Exception as exc:
-                print(f"  -> SKIP ({tid}_{mid}): {exc}")
+                print(f"  -> SKIP ({job['job_key']}): {exc}")
+                # Save a marker so local loop doesn't retry the same broken ligand infinitely
+                if stage == "50ps":
+                    save_gpu_md_result({
+                        "id": sub.get("submission_id") or f"{tid}_{mid}",
+                        "target_id": tid,
+                        "mol_id": mid,
+                        "name": sub.get("name", mid),
+                        "verdict": "UNSTABLE_EJECTED",
+                        "rmsd_mean_A": 99.0,
+                        "duration_ps": 1.0,
+                        "replicates": 1,
+                        "platform": "skip_error",
+                        "elapsed_s": 0.0,
+                    })
+                time.sleep(1.0)
                 continue
+
             save_gpu_md_result(res)
             if not args.no_desk:
-                submit_gpu_md_to_desk({**res, "node_name": args.node_name}, state_dir=STATE_DIR)
+                submit_gpu_md_to_desk({**res, "job_key": job["job_key"], "node_name": args.node_name}, state_dir=STATE_DIR)
             hb_state["docked_count"] += 1
-            if res["verdict"] == "STABLE_BINDER":
+            if res["verdict"] in ("STABLE_BINDER", "STABLE_EXPLICIT"):
                 hb_state["pearls_count"] += 1
+            done_count += 1
             print(
                 f"  -> {res['verdict']} | RMSD={res['rmsd_mean_A']} A | "
                 f"contacts={res['contact_persistence_pct']}% | {res['elapsed_s']}s ({res['platform']})"
             )
+            if not args.perpetual and done_count >= args.max_candidates:
+                break
             time.sleep(0.2)
     finally:
         hb_stop.set()
 
     build_site()
-    print("[gpu-worker] Finished and rebuilt observatory site.")
+    print(f"[gpu-worker] Finished ({done_count} jobs) and rebuilt observatory site.")
 
 
 if __name__ == "__main__":

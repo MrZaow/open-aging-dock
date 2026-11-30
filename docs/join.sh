@@ -103,6 +103,11 @@ if [ "${OAD_NO_GPU:-0}" != "1" ] && [ -f "src/worker_gpu_md.py" ]; then
       GPU_MAX="${OAD_GPU_MAX:-10}"
       GPU_PS="${OAD_GPU_PS:-50.0}"
       GPU_ARGS=(-u src/worker_gpu_md.py --max-candidates "$GPU_MAX" --ps "$GPU_PS")
+      if [ "${OAD_MODE:-auto}" = "gpu" ]; then
+        GPU_ARGS+=(--perpetual --allow-explicit)
+      elif [ "${OAD_GPU_EXPLICIT:-0}" = "1" ]; then
+        GPU_ARGS+=(--allow-explicit)
+      fi
       if [ -n "$NODE_NAME" ]; then
         GPU_ARGS+=(--node-name "$NODE_NAME")
       fi

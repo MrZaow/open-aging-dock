@@ -272,6 +272,92 @@ def fetch_pending_submissions(
     return res if isinstance(res, list) else []
 
 
+def claim_gpu_job(
+    job_keys: list[str],
+    node_name: str = "",
+    lease_minutes: int = 45,
+    state_dir: Path | None = None,
+) -> str | None:
+    """Reserve an unclaimed GPU MD job key ('<id>|<stage>') on the Desk."""
+    if not job_keys:
+        return None
+    node_id = get_or_create_node_id(state_dir, mode="gpu")
+    res = _rpc_call(
+        "oad_claim_gpu_job",
+        {
+            "p_node_id": node_id,
+            "p_node_name": node_name or default_anonymous_node_name(state_dir, mode="gpu"),
+            "p_job_keys": job_keys,
+            "p_lease_minutes": int(lease_minutes),
+        },
+        timeout_s=10.0,
+    )
+    if isinstance(res, dict) and res.get("ok") and res.get("job_key"):
+        return str(res["job_key"])
+    return None
+
+
+def claim_ai_task(
+    task_keys: list[str],
+    node_name: str = "",
+    lease_minutes: int = 30,
+    state_dir: Path | None = None,
+) -> dict[str, Any] | None:
+    """Reserve an AI task ('primary_audit:*', 'red_team_audit:*', 'de_novo_design:*', 'target_unblock:*')."""
+    if not task_keys:
+        return None
+    node_id = get_or_create_node_id(state_dir, mode="agent")
+    res = _rpc_call(
+        "oad_claim_ai_task",
+        {
+            "p_node_id": node_id,
+            "p_node_name": node_name or default_anonymous_node_name(state_dir, mode="agent"),
+            "p_task_keys": task_keys,
+            "p_lease_minutes": int(lease_minutes),
+        },
+        timeout_s=10.0,
+    )
+    return res if isinstance(res, dict) else None
+
+
+def submit_ai_design(
+    design_payload: dict[str, Any],
+    state_dir: Path | None = None,
+) -> dict[str, Any] | None:
+    """Submit a proposed de novo SMILES design for distributed CPU/CI verification."""
+    payload = dict(design_payload)
+    payload.setdefault("node_id", get_or_create_node_id(state_dir, mode="agent"))
+    payload.setdefault("node_name", default_anonymous_node_name(state_dir, mode="agent"))
+    res = _rpc_call("oad_submit_design", {"p_payload": payload}, timeout_s=10.0)
+    return res if isinstance(res, dict) else None
+
+
+def fetch_pending_designs(
+    limit: int = 25,
+    exclude_ids: list[str] | None = None,
+) -> list[dict[str, Any]]:
+    """Fetch pending de novo AI designs waiting for 3D docking verification."""
+    res = _rpc_call(
+        "oad_fetch_pending_designs",
+        {"p_limit": int(limit), "p_exclude_ids": list(exclude_ids or [])},
+        timeout_s=10.0,
+    )
+    return res if isinstance(res, list) else []
+
+
+def fetch_pending_task_reports(
+    limit: int = 30,
+    exclude_ids: list[str] | None = None,
+) -> list[dict[str, Any]]:
+    """Fetch unmerged AI red-team or target-unblock task reports from the Desk."""
+    res = _rpc_call(
+        "oad_fetch_pending_task_reports",
+        {"p_limit": int(limit), "p_exclude_ids": list(exclude_ids or [])},
+        timeout_s=10.0,
+    )
+    return res if isinstance(res, list) else []
+
+
 def _load_unaudited_candidates(limit: int = 5) -> list[dict[str, Any]]:
     """Collect top unaudited PASS_PEARL candidates from local brief and submissions/."""
     audited_path = DEFAULT_STATE_DIR / "audited.json"

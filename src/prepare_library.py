@@ -10,6 +10,7 @@ if os.name == "nt":
 import argparse
 import csv
 import gzip
+import re
 import sys
 from pathlib import Path
 
@@ -202,11 +203,106 @@ def build_chembl_shards(seen_ik: set[str], max_shards: int, shard_size: int = 10
     print(f"[done] Total ChEMBL shards written: {min(shard_idx, max_shards)} ({total_written:,} molecules)")
 
 
+def build_next_chembl_shards(
+    start_index: int | None = None,
+    count: int = 2,
+    shard_size: int = 5000,
+    max_shard_index: int = 200,
+) -> list[Path]:
+    """Append the next `count` non-overlapping ChEMBL 37 shards after existing shard_*.tsv files."""
+    SHARDS_DIR.mkdir(parents=True, exist_ok=True)
+    existing_smiles: set[str] = set()
+    max_existing_idx = 0
+    for sp in sorted(SHARDS_DIR.glob("shard_*.tsv")):
+        m = re.match(r"^shard_(\d+)\.tsv$", sp.name)
+        if m:
+            max_existing_idx = max(max_existing_idx, int(m.group(1)))
+        try:
+            with sp.open("r", encoding="utf-8", newline="") as fh:
+                for row in csv.DictReader(fh, delimiter="\t"):
+                    smi = (row.get("smiles") or "").strip()
+                    if smi:
+                        existing_smiles.add(smi)
+        except Exception:
+            pass
+
+    cur_idx = start_index if start_index is not None else (max_existing_idx + 1)
+    cur_idx = max(1, cur_idx)
+    target_end = min(max_shard_index, cur_idx + max(1, count) - 1)
+    if cur_idx > target_end:
+        return []
+
+    gz_path = ensure_chembl_chemreps()
+    written_paths: list[Path] = []
+    buf: list[list[str]] = []
+
+    def _flush_atomic(idx: int, rows: list[list[str]]) -> Path:
+        out_path = SHARDS_DIR / f"shard_{idx:03d}.tsv"
+        tmp_path = SHARDS_DIR / f".shard_{idx:03d}.tsv.tmp"
+        with tmp_path.open("w", encoding="utf-8", newline="") as fh:
+            w = csv.writer(fh, delimiter="\t")
+            w.writerow(["mol_id", "name", "smiles", "source", "clinical_phase", "moa", "mw", "clogp", "qed", "rotb"])
+            w.writerows(rows)
+        tmp_path.replace(out_path)
+        print(f"[auto-expand] Wrote {out_path.name} ({len(rows):,} molecules)")
+        return out_path
+
+    with gzip.open(gz_path, "rt", encoding="utf-8", errors="replace") as fh:
+        header = fh.readline().rstrip("\n").split("\t")
+        id_col = header.index("chembl_id") if "chembl_id" in header else 0
+        smi_col = header.index("canonical_smiles") if "canonical_smiles" in header else 1
+        for line in fh:
+            if cur_idx > target_end:
+                break
+            parts = line.rstrip("\n").split("\t")
+            if len(parts) <= max(id_col, smi_col):
+                continue
+            cid = parts[id_col].strip()
+            smi = parts[smi_col].strip()
+            if not smi or len(smi) > 120:
+                continue
+            mol, prof = standardize_and_profile(smi, skip_heavy_checks=True)
+            if mol is None or prof["pains_count"] > 0 or prof["brenk_count"] > 1:
+                continue
+            if not (220.0 <= prof["mw"] <= 480.0 and prof["qed"] >= 0.60 and prof["rotb"] <= 8):
+                continue
+            can_smi = prof["canonical_smiles"]
+            if can_smi in existing_smiles:
+                continue
+            existing_smiles.add(can_smi)
+            buf.append([
+                cid,
+                cid,
+                can_smi,
+                "ChEMBL37",
+                "Catalog",
+                "",
+                str(prof["mw"]),
+                str(prof["clogp"]),
+                str(prof["qed"]),
+                str(prof["rotb"]),
+            ])
+            if len(buf) >= shard_size:
+                written_paths.append(_flush_atomic(cur_idx, buf))
+                buf = []
+                cur_idx += 1
+
+    if buf and cur_idx <= target_end:
+        written_paths.append(_flush_atomic(cur_idx, buf))
+
+    return written_paths
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build sharded molecule libraries for 3D docking.")
     parser.add_argument("--max-shards", type=int, default=10, help="Number of 10k ChEMBL shards to build.")
     parser.add_argument("--shard-size", type=int, default=10000)
+    parser.add_argument("--next-chembl-shards", type=int, default=0, help="Append N new non-overlapping ChEMBL shards cleanly.")
+    parser.add_argument("--auto-shard-size", type=int, default=5000)
     args = parser.parse_args()
+    if args.next_chembl_shards > 0:
+        build_next_chembl_shards(count=args.next_chembl_shards, shard_size=args.auto_shard_size)
+        return
     seen_ik = build_approved_shard()
     if args.max_shards > 0:
         build_chembl_shards(seen_ik, max_shards=args.max_shards, shard_size=args.shard_size)

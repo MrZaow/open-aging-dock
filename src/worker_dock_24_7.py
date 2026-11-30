@@ -32,8 +32,16 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT_DIR / "src"))
 sys.path.insert(0, str(ROOT_DIR / "tools"))
 
-from desk_client import claim_shard, complete_shard, default_anonymous_node_name, send_heartbeat, submit_candidate_to_desk
-from dock_core import ORGANIC_ELEMENTS, max_tanimoto_to_fps, prepare_ligand_pdbqt, resolve_vina_exe, run_vina_dock
+from desk_client import (
+    claim_shard,
+    complete_shard,
+    default_anonymous_node_name,
+    fetch_pending_designs,
+    send_heartbeat,
+    submit_candidate_to_desk,
+)
+from dock_core import ORGANIC_ELEMENTS, max_tanimoto_to_fps, prepare_ligand_pdbqt, resolve_vina_exe, run_vina_dock, standardize_and_profile
+from prepare_library import build_next_chembl_shards
 from verify_candidate import verify_candidate
 
 TARGETS_DIR = ROOT_DIR / "targets"
@@ -610,6 +618,7 @@ def main() -> None:
     )
     parser.add_argument("--auto-update", action="store_true", help="Exit code 42 when origin/main has new commits.")
     parser.add_argument("--no-desk", action="store_true", help="Disable Supabase Desk live telemetry & shard leases.")
+    parser.add_argument("--no-auto-expand", action="store_true", help="Stop when local shards finish instead of downloading next ChEMBL shards.")
     parser.add_argument("--smoke-test", action="store_true", help="Fast bounded verification run.")
     parser.add_argument("--max-minutes", type=float, default=0.0)
     args = parser.parse_args()
@@ -746,7 +755,95 @@ def main() -> None:
     with ProcessPoolExecutor(max_workers=args.workers, initializer=init_dock_worker) as executor:
         shard_cursor = {tid: 0 for tid in target_ids}
         batches_done = 0
+
+        def _process_pending_ai_designs() -> int:
+            if args.no_desk or args.smoke_test:
+                return 0
+            designs = fetch_pending_designs(limit=8)
+            if not designs:
+                return 0
+            processed = 0
+            for d in designs:
+                tid = str(d.get("target_id") or "").strip()
+                did = str(d.get("design_id") or "").strip()
+                smi = str(d.get("smiles") or "").strip()
+                if not tid or not did or not smi or tid not in targets_meta:
+                    continue
+                exists = conn.execute(
+                    "SELECT 1 FROM dock_results WHERE target_id=? AND mol_id=?",
+                    (tid, did),
+                ).fetchone()
+                if exists:
+                    continue
+                _, prof = standardize_and_profile(smi, skip_heavy_checks=True)
+                src_label = f"AI-Design · {d.get('node_name') or 'agent'}"[:48]
+                m_row = {
+                    "mol_id": did,
+                    "name": str(d.get("name") or did)[:80],
+                    "smiles": smi,
+                    "source": src_label,
+                    "clinical_phase": "AI Design",
+                    "mw": float(prof["mw"]) if prof else 0.0,
+                    "clogp": float(prof["clogp"]) if prof else 0.0,
+                    "qed": float(prof["qed"]) if prof else 0.0,
+                }
+                try:
+                    s2 = verify_stage2_task((tid, m_row))
+                except Exception:
+                    continue
+                vr = s2["verify"]
+                confs_out = vr.get("conformations", [])
+                c1 = confs_out[0]["affinity_kcal"] if len(confs_out) >= 1 else None
+                c2 = confs_out[1]["affinity_kcal"] if len(confs_out) >= 2 else None
+                cons = vr.get("consensus_kcal")
+                n_pc = vr.get("min_pocket_contacts")
+                n_pol = vr.get("min_polar_contacts")
+                res_str = ", ".join((vr.get("best_pose_contacts") or {}).get("contacted_residues", [])[:10])
+                now_iso = datetime.now(timezone.utc).isoformat()
+                conn.execute(
+                    """INSERT OR REPLACE INTO dock_results(
+                        target_id, mol_id, name, smiles, source, clinical_phase, shard,
+                        qed, mw, clogp, max_tanimoto, stage1_kcal, stage2_conf1_kcal, stage2_conf2_kcal,
+                        consensus_kcal, n_pocket_contacts, n_polar_contacts, contacted_residues, status, docked_at
+                    ) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                    (
+                        tid, did, m_row["name"], smi, src_label, "AI Design", "ai-designs",
+                        m_row["qed"], m_row["mw"], m_row["clogp"], vr.get("max_tanimoto", 0.0),
+                        cons, c1, c2, cons, n_pc, n_pol, res_str, vr["verdict"], now_iso,
+                    ),
+                )
+                if vr.get("verdict") == "PASS_PEARL":
+                    pearl_id = f"{tid}_{did}"
+                    pose_rel = f"poses/{pearl_id}.pdbqt"
+                    conn.execute(
+                        """INSERT OR IGNORE INTO pearls(
+                            pearl_id, target_id, mol_id, name, smiles, source, clinical_phase,
+                            consensus_kcal, conf1_kcal, conf2_kcal, max_tanimoto, qed,
+                            n_pocket_contacts, n_polar_contacts, contacted_residues, pose_path, created_at
+                        ) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                        (
+                            pearl_id, tid, did, m_row["name"], smi, src_label, "AI Design",
+                            cons, c1, c2, vr["max_tanimoto"], m_row["qed"],
+                            n_pc, n_pol, res_str, pose_rel, now_iso,
+                        ),
+                    )
+                    sub_path = export_submission(tid, m_row, vr, ROOT_DIR / "docs" / pose_rel, args.node_name)
+                    try:
+                        sub_payload = json.loads(sub_path.read_text(encoding="utf-8"))
+                        submit_candidate_to_desk(sub_payload, state_dir=STATE_DIR)
+                    except Exception:
+                        pass
+                    print(f"[ai-design] {pearl_id} -> PASS_PEARL ({cons} kcal/mol) uploaded to Desk")
+                else:
+                    print(f"[ai-design] {tid}_{did} -> {vr.get('verdict')}")
+                conn.commit()
+                processed += 1
+            return processed
+
         while time.time() - t0 < max_seconds:
+            if _process_pending_ai_designs() > 0:
+                export_daily_pearl_brief(conn)
+                build_site(conn)
             progressed_any = False
             for tid in target_ids:
                 if time.time() - t0 >= max_seconds:
@@ -945,7 +1042,28 @@ def main() -> None:
                     conn.close()
                     sys.exit(42)
 
-            if not progressed_any or args.smoke_test:
+            if not progressed_any:
+                if (
+                    not args.smoke_test
+                    and not args.no_auto_expand
+                    and not args.no_desk
+                    and args.shards in ("auto", "all")
+                ):
+                    try:
+                        new_paths = build_next_chembl_shards(count=2, shard_size=5000)
+                        added = 0
+                        for np_path in new_paths:
+                            if np_path.name not in shard_by_name:
+                                shards.append(np_path)
+                                shard_by_name[np_path.name] = np_path
+                                added += 1
+                        if added > 0:
+                            print(f"[auto-expand] Added {added} fresh ChEMBL shard(s) -> total={len(shards)}")
+                            continue
+                    except Exception as exc:
+                        print(f"[auto-expand] Skipped cleanly: {exc}")
+                break
+            if args.smoke_test:
                 break
 
     flush_gh_submissions(force=True)

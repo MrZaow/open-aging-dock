@@ -107,6 +107,11 @@ if ($env:OAD_NO_GPU -ne "1" -and (Test-Path "src\worker_gpu_md.py")) {
                 $GpuMax = if ($env:OAD_GPU_MAX) { [int]$env:OAD_GPU_MAX } else { 15 }
                 $GpuPs = if ($env:OAD_GPU_PS) { [double]$env:OAD_GPU_PS } else { 50.0 }
                 $GpuArgs = @("-u", "src\worker_gpu_md.py", "--max-candidates", "$GpuMax", "--ps", "$GpuPs")
+                if ($env:OAD_MODE -eq "gpu") {
+                    $GpuArgs += @("--perpetual", "--allow-explicit")
+                } elseif ($env:OAD_GPU_EXPLICIT -eq "1") {
+                    $GpuArgs += "--allow-explicit"
+                }
                 if ($NodeName) { $GpuArgs += @("--node-name", $NodeName) }
                 if ($env:OAD_OFFLINE -eq "1") { $GpuArgs += "--no-desk" }
                 Write-Host "[GPU] Lancement MD 310 K ($GpuPs ps, max=$GpuMax candidats) sur $DisplayNode..." -ForegroundColor Green

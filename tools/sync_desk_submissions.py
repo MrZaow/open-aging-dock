@@ -24,10 +24,13 @@ sys.path.insert(0, str(ROOT_DIR / "tools"))
 from build_site import build_site
 from desk_client import (
     fetch_pending_audits,
+    fetch_pending_designs,
     fetch_pending_gpu_md,
     fetch_pending_submissions,
+    fetch_pending_task_reports,
     get_desk_config,
 )
+from dock_core import standardize_and_profile
 from verify_candidate import verify_candidate
 
 SUBMISSIONS_DIR = ROOT_DIR / "submissions"
@@ -138,7 +141,14 @@ def _merge_pending_gpu_md(known_ids: set[str]) -> int:
         if not gid or gid not in known_ids:
             continue
         verdict = str(r.get("verdict") or "")
-        if verdict not in ("STABLE_BINDER", "MARGINAL_BINDER", "UNSTABLE_EJECTED"):
+        if verdict not in (
+            "STABLE_BINDER",
+            "MARGINAL_BINDER",
+            "UNSTABLE_EJECTED",
+            "STABLE_EXPLICIT",
+            "MARGINAL_EXPLICIT",
+            "UNSTABLE_EXPLICIT",
+        ):
             continue
         rep_new = int(r.get("replicates") or 1)
         dur_new = float(r.get("duration_ps") or 50.0)
@@ -239,6 +249,153 @@ def _merge_pending_audits(known_ids: set[str]) -> int:
     return merged_count
 
 
+def _patch_desk_table(table: str, key_col: str, key_val: str, patch_body: dict) -> None:
+    """Optionally update Desk table status when OAD_SUPABASE_SERVICE_KEY is available."""
+    service_key = os.environ.get("OAD_SUPABASE_SERVICE_KEY", "").strip()
+    if not service_key:
+        return
+    url, _ = get_desk_config()
+    if not url:
+        return
+    try:
+        requests.patch(
+            f"{url}/rest/v1/{table}",
+            params={key_col: f"eq.{key_val}"},
+            headers={
+                "apikey": service_key,
+                "Authorization": f"Bearer {service_key}",
+                "Content-Type": "application/json",
+            },
+            json=patch_body,
+            timeout=8,
+        )
+    except Exception:
+        pass
+
+
+def _verify_single_ai_design(task: tuple[dict, int, int]) -> dict:
+    """Deterministically verify one pending de novo AI design from oad_ai_designs."""
+    row, exhaustiveness, timeout_s = task
+    did = str(row.get("design_id") or "").strip()
+    tid = str(row.get("target_id") or "").strip()
+    smi = str(row.get("smiles") or "").strip()
+    name = str(row.get("name") or did).strip()
+    if not did or not tid or not smi:
+        return {"ok": False, "design_id": did, "verdict": "INVALID"}
+
+    sub_id = f"{tid}_{did}"
+    pose_path = POSES_DIR / f"{sub_id}.pdbqt"
+    try:
+        res = verify_candidate(
+            target_id=tid,
+            smiles=smi,
+            name=name,
+            source_id=did,
+            exhaustiveness=exhaustiveness,
+            save_pose=pose_path,
+            timeout_s=timeout_s,
+        )
+    except Exception as exc:
+        return {"ok": False, "design_id": did, "verdict": f"ERR:{exc}"}
+
+    verdict = str(res.get("verdict") or "FAIL")
+    if verdict != "PASS_PEARL":
+        if pose_path.exists():
+            pose_path.unlink(missing_ok=True)
+        return {"ok": False, "design_id": did, "verdict": verdict, "consensus_kcal": res.get("consensus_kcal")}
+
+    _, prof_fast = standardize_and_profile(smi, skip_heavy_checks=True)
+    confs = res.get("conformations", [])
+    prof = res.get("profile") or prof_fast or {}
+    payload = {
+        "submission_id": sub_id,
+        "target_id": tid,
+        "mol_id": did,
+        "name": name,
+        "smiles": smi,
+        "source": "AI-Design",
+        "clinical_phase": "AI Design",
+        "node_name": row.get("node_name") or "agent-node",
+        "verdict": verdict,
+        "consensus_kcal": res.get("consensus_kcal"),
+        "conf1_kcal": confs[0]["affinity_kcal"] if len(confs) >= 1 else None,
+        "conf2_kcal": confs[1]["affinity_kcal"] if len(confs) >= 2 else None,
+        "max_tanimoto": res.get("max_tanimoto"),
+        "qed": prof.get("qed"),
+        "n_pocket_contacts": res.get("min_pocket_contacts"),
+        "n_polar_contacts": res.get("min_polar_contacts"),
+        "contacted_residues": ", ".join((res.get("best_pose_contacts") or {}).get("contacted_residues", [])[:10]),
+        "pose_pdbqt": pose_path.read_text(encoding="utf-8", errors="replace") if pose_path.exists() else "",
+        "created_at_utc": row.get("created_at") or datetime.now(timezone.utc).isoformat(),
+    }
+    return {"ok": True, "design_id": did, "sub_id": sub_id, "payload": payload, "consensus_kcal": res.get("consensus_kcal")}
+
+
+def _verify_pending_ai_designs(existing_sub_ids: list[str], exhaustiveness: int, timeout_s: int, workers: int) -> int:
+    """Verify pending AI-proposed de novo SMILES and promote PASS_PEARL hits into submissions/."""
+    existing_design_ids = []
+    for sid in existing_sub_ids:
+        if "_AI_DES_" in sid:
+            existing_design_ids.append("AI_DES_" + sid.split("_AI_DES_", 1)[1])
+    pending = fetch_pending_designs(limit=20, exclude_ids=existing_design_ids)
+    if not pending:
+        return 0
+
+    accepted = 0
+    tasks = [(row, exhaustiveness, timeout_s) for row in pending]
+    with ProcessPoolExecutor(max_workers=max(1, workers)) as pool:
+        for fut in as_completed([pool.submit(_verify_single_ai_design, t) for t in tasks]):
+            res = fut.result()
+            did = res["design_id"]
+            if res.get("ok"):
+                sub_id = res["sub_id"]
+                out_path = SUBMISSIONS_DIR / f"{sub_id}.json"
+                out_path.write_text(json.dumps(res["payload"], indent=2), encoding="utf-8")
+                _patch_desk_table(
+                    "oad_ai_designs",
+                    "design_id",
+                    did,
+                    {"ci_status": "PASS_PEARL", "consensus_kcal": res.get("consensus_kcal")},
+                )
+                accepted += 1
+            else:
+                _patch_desk_table(
+                    "oad_ai_designs",
+                    "design_id",
+                    did,
+                    {"ci_status": str(res.get("verdict") or "REJECTED")[:48], "consensus_kcal": res.get("consensus_kcal")},
+                )
+    return accepted
+
+
+def _merge_pending_task_reports() -> int:
+    """Save unmerged red-team audit and target-unblock AI reports into dossiers/reports/."""
+    reports_dir = DOSSIERS_DIR / "reports"
+    reports_dir.mkdir(parents=True, exist_ok=True)
+    existing_ids = [p.stem for p in reports_dir.glob("*.md")]
+    rows = fetch_pending_task_reports(limit=30, exclude_ids=existing_ids)
+    if not rows:
+        return 0
+
+    merged = 0
+    for r in rows:
+        rid = re.sub(r"[^A-Za-z0-9_.-]+", "_", str(r.get("report_id") or "").strip())
+        md = str(r.get("report_md") or "")
+        summary = str(r.get("summary") or "").strip()
+        if not rid or len(md) < 200 or len(summary) < 15:
+            continue
+        out_path = reports_dir / f"{rid}.md"
+        if not out_path.exists():
+            header = (
+                f"<!-- task_key={r.get('task_key','')} | type={r.get('task_type','')} "
+                f"| verdict={r.get('verdict','')} | by={r.get('node_name','')} ({r.get('model','')}) -->\n\n"
+            )
+            out_path.write_text(header + md, encoding="utf-8")
+            merged += 1
+        _patch_desk_table("oad_task_reports", "report_id", str(r.get("report_id") or ""), {"merged": True})
+    return merged
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Verify pending Supabase Desk submissions deterministically.")
     parser.add_argument("--limit", type=int, default=40)
@@ -292,10 +449,14 @@ def main() -> None:
                 written_files.append(str(out_path.relative_to(ROOT_DIR)))
 
     known_ids = _load_known_pearl_ids()
+    designs_accepted = _verify_pending_ai_designs(existing_ids, args.exhaustiveness, args.timeout, args.workers)
+    if designs_accepted > 0:
+        known_ids = _load_known_pearl_ids()
     gpu_merged = _merge_pending_gpu_md(known_ids)
     audits_merged = _merge_pending_audits(known_ids)
+    reports_merged = _merge_pending_task_reports()
 
-    if accepted > 0 or gpu_merged > 0 or audits_merged > 0 or args.force_build:
+    if accepted > 0 or designs_accepted > 0 or gpu_merged > 0 or audits_merged > 0 or reports_merged > 0 or args.force_build:
         build_site()
 
     print(
@@ -303,10 +464,12 @@ def main() -> None:
             {
                 "checked": len(pending),
                 "accepted": accepted,
+                "designs_accepted": designs_accepted,
                 "rejected": rejected,
                 "rejected_offtarget": rejected_offtarget,
                 "gpu_md_merged": gpu_merged,
                 "audits_merged": audits_merged,
+                "reports_merged": reports_merged,
                 "written_files": written_files,
             },
             indent=2,
