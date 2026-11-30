@@ -417,7 +417,7 @@ def export_submission(
         "n_pocket_contacts": vr.get("min_pocket_contacts"),
         "n_polar_contacts": vr.get("min_polar_contacts"),
         "contacted_residues": ", ".join((vr.get("best_pose_contacts") or {}).get("contacted_residues", [])[:10]),
-        "pose_pdbqt": pose_path.read_text(encoding="utf-8", errors="replace") if pose_path.exists() else "",
+        "pose_pdbqt": pose_path.read_text(encoding="utf-8", errors="replace").replace("\x00", "") if pose_path.exists() else "",
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
     }
     out_path = SUBMISSIONS_DIR / f"{sub_id}.json"
@@ -992,8 +992,10 @@ def main() -> None:
                                     desk_ok += 1
                             except Exception:
                                 pass
-                        if desk_ok:
+                        if desk_ok == len(batch_submissions):
                             print(f"[desk] Uploaded {desk_ok}/{len(batch_submissions)} PASS_PEARL submission(s) to Desk")
+                        else:
+                            print(f"[desk] Warning: only {desk_ok}/{len(batch_submissions)} PASS_PEARL submission(s) uploaded to Desk")
                     if args.auto_submit and batch_submissions:
                         for sp_json in batch_submissions:
                             pending_gh_submissions[sp_json.name] = sp_json

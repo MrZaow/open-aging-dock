@@ -160,6 +160,9 @@ def prepare_ligand_pdbqt(mol: Chem.Mol, seed: int = 42) -> tuple[str | None, str
 
 def extract_first_model_pdbqt(out_pdbqt: str) -> tuple[float | None, str]:
     """Extract best Vina affinity (kcal/mol) and MODEL 1 PDBQT block."""
+    # Windows Vina builds can pad output PDBQT buffers with trailing NUL bytes,
+    # which PostgreSQL JSONB strictly rejects (`22P05`).
+    out_pdbqt = out_pdbqt.replace("\x00", "")
     best_kcal: float | None = None
     model_lines: list[str] = []
     in_model_1 = False
@@ -185,7 +188,7 @@ def extract_first_model_pdbqt(out_pdbqt: str) -> tuple[float | None, str]:
         if line.startswith("ENDMDL") and in_model_1:
             break
 
-    return best_kcal, "".join(model_lines)
+    return best_kcal, "".join(model_lines).replace("\x00", "")
 
 
 def run_vina_dock(

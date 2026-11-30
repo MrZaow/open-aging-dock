@@ -7,6 +7,7 @@ import json
 import os
 import platform
 import socket
+import sys
 import uuid
 from pathlib import Path
 from typing import Any
@@ -57,6 +58,17 @@ def default_anonymous_node_name(state_dir: Path | None = None, mode: str = "") -
     return f"node-{nid[:6]}"
 
 
+def _strip_nul(obj: Any) -> Any:
+    """Recursively strip NUL bytes from strings before sending JSONB payloads to Postgres."""
+    if isinstance(obj, str):
+        return obj.replace("\x00", "")
+    if isinstance(obj, dict):
+        return {k: _strip_nul(v) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [_strip_nul(v) for v in obj]
+    return obj
+
+
 def _rpc_call(fn_name: str, payload: dict[str, Any], timeout_s: float = 6.0) -> Any | None:
     """Call a Supabase PostgREST RPC endpoint safely without crashing the caller."""
     if not desk_enabled():
@@ -68,15 +80,21 @@ def _rpc_call(fn_name: str, payload: dict[str, Any], timeout_s: float = 6.0) -> 
     }
     if key.startswith("eyJ"):
         headers["Authorization"] = f"Bearer {key}"
+    clean_payload = _strip_nul(payload)
     try:
         resp = requests.post(
             f"{url}/rest/v1/rpc/{fn_name}",
             headers=headers,
-            json=payload,
+            json=clean_payload,
             timeout=timeout_s,
         )
         if 200 <= resp.status_code < 300:
             return resp.json()
+        if resp.status_code >= 400:
+            print(
+                f"[desk] {fn_name} HTTP {resp.status_code}: {resp.text[:160]}",
+                file=sys.stderr,
+            )
     except Exception:
         return None
     return None
