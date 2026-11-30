@@ -161,6 +161,11 @@ def run_boltz2_stage(out_root: Path) -> Path:
         }
         (in_dir / f"{name}.yaml").write_text(_dump_yaml(spec), encoding="utf-8")
 
+    try:
+        import gemmi  # noqa: F401
+    except ImportError:
+        _run([sys.executable, "-m", "pip", "install", "-q", "gemmi"])
+
     _run([
         str(boltz_bin),
         "predict",
@@ -172,6 +177,7 @@ def run_boltz2_stage(out_root: Path) -> Path:
         "3",
         "--diffusion_samples",
         "1",
+        "--no_kernels",
     ])
 
     rows = []
