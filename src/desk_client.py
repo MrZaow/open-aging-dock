@@ -277,6 +277,43 @@ def fetch_leaderboard(limit: int = 20) -> dict[str, Any] | None:
     return res if isinstance(res, dict) else None
 
 
+def report_target_progress(
+    target_id: str,
+    docked_count: int,
+    pearls_count: int = 0,
+    node_name: str = "",
+    state_dir: Path | None = None,
+) -> bool:
+    """Report monotonic per-target docking progress for this CPU node to Supabase Desk."""
+    if not target_id:
+        return False
+    node_id = get_or_create_node_id(state_dir, mode="cpu")
+    res = _rpc_call(
+        "oad_report_target_progress",
+        {
+            "p_node_id": node_id,
+            "p_node_name": node_name or default_anonymous_node_name(state_dir, mode="cpu"),
+            "p_target_id": target_id,
+            "p_docked_count": int(max(0, docked_count)),
+            "p_pearls_count": int(max(0, pearls_count)),
+        },
+        timeout_s=8.0,
+    )
+    return bool(isinstance(res, dict) and res.get("ok"))
+
+
+def fetch_target_totals() -> dict[str, dict[str, Any]]:
+    """Fetch aggregated per-target docked/pearl totals from the Desk keyed by target_id."""
+    res = _rpc_call("oad_target_totals", {}, timeout_s=8.0)
+    if not isinstance(res, list):
+        return {}
+    out: dict[str, dict[str, Any]] = {}
+    for row in res:
+        if isinstance(row, dict) and row.get("target_id"):
+            out[str(row["target_id"])] = row
+    return out
+
+
 def fetch_pending_submissions(
     limit: int = 15,
     exclude_ids: list[str] | None = None,

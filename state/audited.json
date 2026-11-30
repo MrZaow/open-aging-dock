@@ -1434,5 +1434,446 @@
     "audited_by": "agent-8df1e0",
     "agent_tool": "claude-code",
     "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL118413": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Agoniste PPAR a EC50 1300 nM, quatrieme compose PPAR du projet apres l'englitazone, declaree nouvelle par le filtre a Tanimoto 0.2639. Mais c'est aussi la molecule aux meilleurs contacts polaires du vivier (7 sur 19) et elle porte un acide carboxylique libre, tete de reconnaissance plausible pour la PGE2.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL118413.md",
+    "audited_at_utc": "2026-11-29T20:17:33.66135+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL102986": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Une seule mesure quantifiee, negative (thymidine kinase a 27000 nM). Analogue nucleosidique acyclique a chaine cis contrainte : classe exposee a la toxicite mitochondriale en exposition prolongee, non testee ici. Point favorable : cLogP 2.35 et un heterocycle thymine, reconnaissance plausible pour une poche a NAD+.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL102986.md",
+    "audited_at_utc": "2026-11-29T20:17:34.104209+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL124199": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Antagoniste des quatre recepteurs de la PGE2 : EP2 Ki 150 nM, EP1 230, EP4 440, EP3 2300. Le filtre le dit propre car 150 > 100 nM. Or elever la PGE2 n'a de sens que si ses recepteurs repondent, et EP2 est indispensable aux cellules souches musculaires. Ce candidat annule le mecanisme meme du programme.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL124199.md",
+    "audited_at_utc": "2026-11-29T20:22:07.375988+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL126228": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Antagoniste NMDA NR2B a IC50 25 nM, etabli par quatre essais independants sur deux especes tenant dans un facteur 1.6. Quatre fois sous le seuil. Neuvieme membre mesure de la serie 4-benzylpiperidine du vivier, qui s'etend de 9 a 1100 nM pour 1.5 kcal/mol d'ecart au score.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL126228.md",
+    "audited_at_utc": "2026-11-29T20:22:07.743843+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL101751": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Ligand TRPV1 a Ki 1.3 nM, 77 fois sous le seuil, sur le pharmacophore uree des antagonistes de seconde generation. La classe a echoue en clinique par hyperthermie et abolition de la perception de la chaleur nocive — effets a la cible, non contournables, et graves chez le sujet age.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL101751.md",
+    "audited_at_utc": "2026-11-29T20:22:08.147001+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL96524": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Ligand sigma a Ki 10.3 nM, 10 fois sous le seuil. Porte une 4-(indol-3-yl)-tetrahydropyridine, soit le toxicophore MPTP avec un aryle plus facilement oxydable. Je corrige mon propre chiffre : le vivier en compte 11 et non 10 — mon SMARTS exigeait un phenyle carbocyclique.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL96524.md",
+    "audited_at_utc": "2026-11-29T20:22:08.507188+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL97743": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Antagoniste du recepteur CysLT1 a Ki 110 nM, confirme fonctionnellement sur bandelette pulmonaire a 450 nM. La valeur passe le seuil de 10 % seulement, et l'activite est demontree sur tissu vivant. Cinquieme cible de la cascade des eicosanoides du vivier : confondant maximal pour tout essai in vivo.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL97743.md",
+    "audited_at_utc": "2026-11-29T20:22:08.853165+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL101765": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Le filtre la dit propre : ses 11 mesures sont des MIC en ug/mL. Antibacterien a 1-4 ug/mL sur cinq Gram-positives sans parente, inactif sur les Gram-negatives, cLogP 5.51 : signature d'un perturbateur de membrane, qu'aucun seuil par cible ne peut detecter. Microbiote et dosage enzymatique tous deux menaces.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL101765.md",
+    "audited_at_utc": "2026-11-29T20:22:09.193686+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL3318513": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Une seule mesure, mais c'est un vrai negatif : inactive sur la LDHA, autre deshydrogenase a NAD+, au-dela de 100 uM — argument de selectivite que le filtre ne distingue pas d'une absence de test. QED 0.845. Reserve : chassis 2-(benzylthio)cyclohexene-1,3-dione, chelateur et echangeur de thiol.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL3318513.md",
+    "audited_at_utc": "2026-11-29T20:22:09.542812+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL3318537": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Meme sous-serie dione que CHEMBL3318513 et meme negatif utile sur la LDHA. Mais son groupe partant est un 2-mercaptobenzimidazole, thiol aromatique bien plus labile : probable agent de modification covalente non selectif qu'un dosage classique ne distinguerait pas d'un inhibiteur reversible. Aucune alerte PAINS ne le detecte.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL3318537.md",
+    "audited_at_utc": "2026-11-29T20:22:09.907331+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL96138": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Une seule mesure, negative (C3aR a 32000 nM). Mais la molecule porte une imine exocyclique non stabilisee, donc hydrolysable : l'espece amarree n'est peut-etre pas celle presente en solution, et l'hydrolyse libererait un aldehyde reactif. Verifier la stabilite avant toute depense d'essai.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL96138.md",
+    "audited_at_utc": "2026-11-29T20:22:10.284289+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL81123": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Deux mesures seulement, ni l'une ni l'autre en nM : 18 % d'inhibition tumorale in vivo et 18.6 ug/mL en cytotoxicite. Chassis de sulfonyluree diarylique, famille associee au decouplage mitochondrial et au canal KATP — ni l'un ni l'autre teste. Mais 4 contacts polaires et un bioisostere acide : dosage direct justifie.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL81123.md",
+    "audited_at_utc": "2026-11-29T20:22:10.653399+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL124516": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Antagoniste NMDA NR2B a IC50 31 nM, confirme par trois essais sur deux especes dans un facteur 3.4. Deux valeurs sous le seuil. Version bis-phenolique de deux autres membres du vivier a 25 et 77 nM. Le resorcinol ajoute un risque d'interference redox sur un dosage suivi au NADH.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL124516.md",
+    "audited_at_utc": "2026-11-29T20:26:21.65087+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL94717": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Antagoniste NR2B a IC50 74 nM avec 905x de selectivite sur NR2A — l'un des rares du vivier dont les trois sous-unites sont mesurees. C'est aussi le meilleur QED du lot (0.879), MW 293, cLogP 3.11, sans alerte : excellent sur toutes les colonnes affichees, et centralement actif.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL94717.md",
+    "audited_at_utc": "2026-11-29T20:26:22.053954+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL119138": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Inhibiteur de la 5-alpha-reductase de type 1 a 83.18 nM, sous le seuil. Deuxieme de cette serie dans le vivier avec CHEMBL118943 (93 nM). Reduire la signalisation androgenique provoque perte musculaire et osseuse chez le sujet age, soit l'inverse de l'effet recherche. cLogP 5.28.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL119138.md",
+    "audited_at_utc": "2026-11-29T20:26:22.512504+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL3318670": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Carbamate active a groupe partant pyrazolique : agent d'acylation covalent des serine-hydrolases, pas un inhibiteur reversible. Sa seule mesure, FAAH 145 nM, est cachee sous une cible annotee Unchecked, et un Ki n'a pas de sens absolu pour un covalent. La serie entiere du vivier passe sans alerte.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL3318670.md",
+    "audited_at_utc": "2026-11-29T20:26:22.904162+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL120456": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Agoniste PPAR a EC50 240 nM, au-dessus du seuil mais 5.4 fois plus puissant que son analogue du meme vivier. Cinquieme compose PPAR du projet, apres l'englitazone declaree nouvelle par le filtre. C'est aussi, avec 7 contacts polaires sur 17, le meilleur profil de reconnaissance des 176 audits.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL120456.md",
+    "audited_at_utc": "2026-11-29T20:26:23.3697+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL116731": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Le filtre la dit propre : ses trois mesures sont sans unite. Ce sont des resultats in vivo — 5 guerisons et 8.9 jours de survie gagnes chez la souris impaludee. Molecule biodisponible et puissamment bioactive sur cible inconnue. Son congener direct, inactif in vivo, en est separe par 0.013 kcal/mol.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL116731.md",
+    "audited_at_utc": "2026-11-29T20:26:23.925071+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL115061": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Trois mesures in vivo, toutes negatives et toutes sans unite : aucune guerison, 0 a 0.4 jour de survie gagne chez la souris impaludee. Un vrai negatif, que le filtre ne distingue pas d'une absence de test. Son congener guerit 5 souris pour 0.013 kcal/mol d'ecart. Dispersion inter-conformations de 1.415.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL115061.md",
+    "audited_at_utc": "2026-11-29T20:26:24.337402+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL121928": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "5-LOX a 40000 nM et 16 % d'inhibition d'oedeme auriculaire in vivo, donnee sans unite que le filtre ignore. C'est le plus faible des cinq naphtols du vivier, qui s'etendent sur un facteur 1667 pour 0.34 kcal/mol d'ecart au score. Son carbinol explique la perte d'activite et leve l'alerte redox.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL121928.md",
+    "audited_at_utc": "2026-11-29T20:26:24.786156+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL102650": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Thymidine kinase a 4100 nM, micromolaire donc propre pour le filtre. Mais son congener du meme vivier est a 27000 nM : la serie gagne un facteur 6.6 vers une enzyme du metabolisme des nucleotides pour 0.139 kcal/mol d'ecart au score. Toxicite mitochondriale de classe non testee.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL102650.md",
+    "audited_at_utc": "2026-11-29T20:26:25.174594+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL101133": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "QED 0.858 et une seule mesure : H1 a 832 nM. Mais c'est une 4-benzylpiperidine, fragment porte par 26 molecules du vivier dont les valeurs mesurees vont de 0.36 nM (D3) a 1100 nM (NR2B), en passant par sigma-1 2.6 nM et AChE 3.6 nM. Aucune de ces cibles n'a ete testee ici.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL101133.md",
+    "audited_at_utc": "2026-11-29T20:26:25.538139+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL91315": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "C'est un profene, de la famille de l'ibuprofene : COX-1 a 2400 nM et COX-2 a 3500 nM. Micromolaire, donc propre pour le filtre. Or la COX produit la PGE2 que l'inhibition de 15-PGDH cherche a preserver. Son acide carboxylique lui donne a la fois son bon score et sa mauvaise pharmacologie.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL91315.md",
+    "audited_at_utc": "2026-11-29T20:30:50.437194+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL120546": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Double ligand NK1 (19 nM) et SERT (25 nM), les deux sous le seuil, sur recepteurs humains recombinants. Profil concu, pas accidentel. Verifie : ce n'est pas un medicament connu (similarite 0.180 avec l'aprepitant, aucun voisin nomme a 70 %). cLogP 5.56.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL120546.md",
+    "audited_at_utc": "2026-11-29T20:30:50.821687+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL16501": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Le filtre la dit propre : sa seule mesure a un champ de valeur et un champ d'unite tous deux vides. Mais son type, kobs/[I] sur l'elastase du neutrophile, revele un inactivateur covalent — et la structure, un ester sulfonique de N-hydroxyquinazolinedione, est un agent acylant latent.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL16501.md",
+    "audited_at_utc": "2026-11-29T20:30:51.220844+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL115074": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Inhibiteur de la LTA4 hydrolase a 130 nM, confirme en sang total a 640 nM : au-dessus du seuil mais actif en milieu physiologique. Troisieme de cette serie dans le vivier, dont l'ordre d'activite (55, 130, 280 nM) n'est pas reproduit par les scores d'amarrage. cLogP 2.85, QED 0.845.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL115074.md",
+    "audited_at_utc": "2026-11-29T20:30:51.609392+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL122747": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "5-LOX a 230 nM, au-dessus du seuil. Sixieme naphtol du vivier mesure sur cette enzyme : la serie s'etend de 24 a 40000 nM, soit un facteur 1667, pour 0.40 kcal/mol d'ecart au score. Phenol redox-actif pouvant fausser un dosage suivi au NADH : format orthogonal requis.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL122747.md",
+    "audited_at_utc": "2026-11-29T20:30:51.974043+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL123987": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Aminoacetonitrile, ogive covalente reversible des cysteine-proteases, mais teste et negatif sur quatre cathepsines a 10 uM : un vrai negatif, que le filtre ne distingue pas d'une absence de test. La reserve porte sur les cysteine-proteases non testees. cLogP 2.29, QED 0.843.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL123987.md",
+    "audited_at_utc": "2026-11-29T20:30:52.331035+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL118168": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "DHODH a 6200 nM avec une immunosuppression coherente en reaction lymphocytaire mixte (3400 nM) : micromolaire, donc propre pour le filtre, mais attribue et reel. Septieme enzyme a cofacteur nucleotidique ou flavinique touchee dans ce vivier, ce qui etaye l'hypothese d'un enrichissement par le site a NAD+.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL118168.md",
+    "audited_at_utc": "2026-11-29T20:30:52.723751+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL3318655": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Temoin negatif de la serie des carbamates FAAH du vivier : Ki 5000 nM contre 145 nM pour son congener, soit un facteur 34 pour 0.025 kcal/mol d'ecart au score. Sa cible reste annotee Unchecked. L'ogive carbamate active demeure : moins bien ajustee, pas inerte.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL3318655.md",
+    "audited_at_utc": "2026-11-29T20:30:53.12059+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL121885": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Quatre MIC entre 64 et 128 ug/mL, donc negatives, mais exprimees dans une unite que le filtre ne lit pas : meme verdict propre que pour une molecule du vivier active a 1 ug/mL. Aucune cible humaine testee, alors que son amine secondaire libre en fait un ligand aminergique generique.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL121885.md",
+    "audited_at_utc": "2026-11-29T20:30:53.513252+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL113945": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Une seule mesure, cytotoxicite a 5260 nM sur une lignee gastrique : ni cible ni selectivite. Chassis flavone, inhibiteur promiscue documente des kinases et des oxydoreductases — famille de la cible elle-meme — et ether allylique, substrat d'inhibition mecanistique des CYP. cLogP 5.04.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL113945.md",
+    "audited_at_utc": "2026-11-29T20:30:53.884132+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL115105": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Inhibiteur de la LTA4 hydrolase a 30 nM, confirme en sang total a 190 nM : 3.3 fois sous le seuil. Le plus puissant des quatre de cette serie dans le vivier — et le classement d'amarrage le place dernier des quatre, ordre inverse de l'activite reelle. QED 0.890.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL115105.md",
+    "audited_at_utc": "2026-11-29T20:39:51.462544+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL110627": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Inhibiteur d'acetylcholinesterase a IC50 28 nM, 3.6 fois sous le seuil. Troisieme du vivier, et les trois sont des N-benzylpiperidines : sur les 10 que compte le vivier, les 3 testees sur l'AChE y sont nanomolaires et les 7 autres n'ont jamais ete testees. cLogP 5.16.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL110627.md",
+    "audited_at_utc": "2026-11-29T20:39:51.853542+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL114477": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Ligand sigma a Ki 5.4 nM, 18 fois sous le seuil. Arylpiperazine la plus depouillee du vivier : la puissance vient du chassis, pas des substituants. Le [3H]DTG employe ne separe pas sigma-1 de sigma-2. Aucun panel hERG ni CYP n'existe.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL114477.md",
+    "audited_at_utc": "2026-11-29T20:39:52.243841+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL100599": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Le filtre la dit propre : ses 5 mesures sont en mg/kg ou en pourcentage. Ce sont des essais comportementaux in vivo — antagonisme de l'apomorphine a ED50 12.6 mg/kg chez la souris, le test de reference de l'activite antipsychotique. Activite centrale demontree, pas supposee.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL100599.md",
+    "audited_at_utc": "2026-11-29T20:39:52.630627+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL19325": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Aucune mesure, meme par requete sur le parent. Mais c'est un sel de pyridinium quaternaire : charge permanente, donc inaccessible a une enzyme cytosolique — aucun filtre de permeabilite n'intervient avant l'amarrage. Et c'est un analogue 4-styryl du MPP+, deja sous forme oxydee.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL19325.md",
+    "audited_at_utc": "2026-11-29T20:39:53.00193+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL106969": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "QED 0.909, le meilleur des 198 molecules du vivier. Mais ses auteurs publient un indice therapeutique de 0.43 : elle est 2.3 fois plus puissante sur l'alpha-1 que sur sa cible voulue, valeur sans unite donc invisible. Et elle ressort active dans huit campagnes qHTS sans parente.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL106969.md",
+    "audited_at_utc": "2026-11-29T20:39:53.374018+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL107529": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Ligand D4 a Ki 130 nM, au-dessus du seuil, avec les quatre sous-types dopaminergiques reellement mesures — selectivite 25x sur D2. Mais c'est une N-benzylpiperidine, et les trois du vivier testees sur l'AChE y sont nanomolaires. Ni AChE, ni sigma, ni hERG testes ici.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL107529.md",
+    "audited_at_utc": "2026-11-29T20:39:53.739795+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL105802": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Inhibiteur faible de p38-alpha (1540 nM), donc propre pour le filtre. Mais c'est la cible du losmapimod, que le projet a promu PROMISING_NOVEL avec la mention 0 alerte ChEMBL — alors qu'il est a 7.2 nM sur p38. Or p38 est requise pour l'activation des cellules satellites que le programme vise.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL105802.md",
+    "audited_at_utc": "2026-11-29T20:39:54.130066+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL124589": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Deux mesures, negatives et en pourcentage : la molecule n'inhibe pas la transcriptase inverse du VIH. Mais c'est une 2,4-diaminopyrimidine, pharmacophore des antifolates, et la DHFR — oxydoreductase a NADPH, famille vers laquelle ce criblage converge — n'a jamais ete testee.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL124589.md",
+    "audited_at_utc": "2026-11-29T20:39:54.486969+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL120957": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Une seule mesure, negative (CCR3 a 7800 nM). N-benzylpiperidine non testee sur l'AChE, alors que les trois du vivier qui l'ont ete y sont nanomolaires. cLogP 5.67 avec une amine basique : profil de cation amphiphile. Et 20 contacts de poche, le maximum du vivier, dont un seul polaire.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL120957.md",
+    "audited_at_utc": "2026-11-29T20:39:54.853667+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL96620": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Le filtre la dit propre : ses six mesures sont en mmHg, en minutes et en pourcentage. Elles decrivent une chute de pression arterielle de 44 mmHg chez le chat — chez le sujet age, cela se traduit en chutes. S'y ajoute un N,O-acetal hydrolysable qui libere du formaldehyde.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL96620.md",
+    "audited_at_utc": "2026-11-29T20:43:46.597813+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL113293": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Ligand sigma a Ki 7.5 nM, 13 fois sous le seuil. Homologue direct de CHEMBL114477 (5.4 nM) du meme vivier : deux carbones de difference, facteur 1.4 d'affinite, 0.088 kcal/mol d'ecart au score. Quatrieme fragment du vivier dont le chassis predit entierement le hors-cible.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL113293.md",
+    "audited_at_utc": "2026-11-29T20:43:47.02248+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL103063": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Antagoniste TRPV1 a IC50 19 nM en essai fonctionnel, 5 fois sous le seuil. Deuxieme de cette serie uree-isoquinoline dans le vivier avec CHEMBL101751 (1.3 nM). La classe a echoue en clinique par hyperthermie et perte de la perception de la chaleur nocive — effets a la cible.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL103063.md",
+    "audited_at_utc": "2026-11-29T20:43:47.390288+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL102452": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Ligand H3 a Ki 128.82 nM chez le rat, au-dessus du seuil de 29 %, avec les quatre sous-types mesures et 18x de selectivite sur H1. Les antagonistes H3 modifient vigilance et tonus cholinergique, soit des criteres comportementaux qu'un essai de longevite mesure. 4 contacts polaires sur 16.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL102452.md",
+    "audited_at_utc": "2026-11-29T20:43:47.799824+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL122625": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "5-LOX a 140 nM, au-dessus du seuil. Isomere de position pur de CHEMBL122747 (230 nM) : un azote deplace dans la pyridine, facteur 1.6 d'activite, et le classement met en tete le moins actif. Septieme naphtol du vivier, serie etendue sur un facteur 1667 pour 0.49 kcal/mol.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL122625.md",
+    "audited_at_utc": "2026-11-29T20:43:48.172051+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL3318509": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Teste et negatif sur la LDHA (>100 uM), autre deshydrogenase a NAD+ : argument de selectivite que le filtre ne distingue pas d'une absence de test. QED 0.878. Mais le chassis 2-(benzylthio)cyclohexene-1,3-dione reste un chelateur bidente et un echangeur de thiol, qu'aucune alerte PAINS ne detecte.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL3318509.md",
+    "audited_at_utc": "2026-11-29T20:43:48.563469+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL100212": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Beta-lactame, donc agent d'acylation covalent latent — quatrieme chimiotype covalent du vivier, et aucun ne declenche d'alerte PAINS. Je signale aussi que sa seule mesure est contradictoire : la cible annotee est une protease de rhinovirus, le descriptif d'essai parle de cytomegalovirus.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL100212.md",
+    "audited_at_utc": "2026-11-29T20:43:48.990926+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
   }
 }

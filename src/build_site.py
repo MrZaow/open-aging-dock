@@ -18,7 +18,13 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(ROOT_DIR / "src") not in sys.path:
     sys.path.insert(0, str(ROOT_DIR / "src"))
 
-from desk_client import get_desk_config
+try:
+    from desk_client import fetch_target_totals, get_desk_config
+except Exception:
+    from desk_client import get_desk_config
+
+    def fetch_target_totals() -> dict[str, dict]:
+        return {}
 
 TARGETS_DIR = ROOT_DIR / "targets"
 RESULTS_DIR = ROOT_DIR / "results"
@@ -64,6 +70,10 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
 
     audited_map = _load_audited_map()
     gpu_md_map = _load_json_dict(GPU_MD_PATH)
+    try:
+        desk_target_totals = fetch_target_totals()
+    except Exception:
+        desk_target_totals = {}
 
     dossiers_inline: dict[str, str] = {}
     if DOSSIERS_DIR.exists():
@@ -279,7 +289,8 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
                 _apply_audit(row_sub, pid)
                 pearls.append(row_sub)
         pearls.sort(key=lambda x: x.get("consensus_kcal") if x.get("consensus_kcal") is not None else 0.0)
-        docked_cnt = max(docked_cnt, len(pearls))
+        desk_tid_docked = int((desk_target_totals.get(tid) or {}).get("docked_total") or 0)
+        docked_cnt = max(docked_cnt, desk_tid_docked, len(pearls))
 
         if pearls or hits:
             for conf in meta.get("conformations", []):
@@ -1020,6 +1031,42 @@ function deskHeaders() {
   return headers;
 }
 
+async function refreshTargetTotals() {
+  if (!DATA || !OAD_DESK_URL || !OAD_DESK_KEY) return;
+  try {
+    const resp = await fetch(`${OAD_DESK_URL}/rest/v1/rpc/oad_target_totals`, {
+      method: "POST",
+      headers: deskHeaders(),
+      body: "{}"
+    });
+    if (!resp.ok) return;
+    const rows = await resp.json();
+    if (!Array.isArray(rows)) return;
+    const byTid = new Map(rows.map(r => [r.target_id, r]));
+    let changed = false;
+    for (const trg of DATA.targets || []) {
+      const row = byTid.get(trg.target_id);
+      if (row && (row.docked_total || 0) > (trg.docked_count || 0)) {
+        trg.docked_count = row.docked_total;
+        changed = true;
+      }
+    }
+    if (DATA.summary && Array.isArray(DATA.targets)) {
+      const sumTargets = DATA.targets.reduce((acc, trg) => acc + (trg.docked_count || 0), 0);
+      if (sumTargets > (DATA.summary.total_docked || 0)) {
+        DATA.summary.total_docked = sumTargets;
+        changed = true;
+      }
+    }
+    if (changed) {
+      if (typeof renderTabs === "function") renderTabs();
+      if (typeof renderNlrp3Card === "function") renderNlrp3Card();
+      if (typeof renderNlrp3Summary === "function") renderNlrp3Summary();
+      if (typeof renderSummaryStats === "function") renderSummaryStats();
+    }
+  } catch (_e) {}
+}
+
 const AD_ELEM = {
   A: "C", C: "C",
   N: "N", NA: "N", NS: "N",
@@ -1595,6 +1642,7 @@ async function refreshLiveStatus() {
     return;
   }
   try {
+    refreshTargetTotals();
     const [liveResp, lbResp] = await Promise.all([
       fetch(`${OAD_DESK_URL}/rest/v1/rpc/oad_live_status`, {
         method: "POST", headers: deskHeaders(), body: JSON.stringify({ p_window_minutes: 20 })
@@ -1966,7 +2014,7 @@ function renderTabs() {
   const el = document.getElementById("targetTabs");
   el.innerHTML = DATA.targets.map((trg, i) => {
     const pil = trg.pillar ? `<span class="pillar-tag">[${escHtml(trg.pillar)}]</span>` : "";
-    return `<button class="tab ${i===activeTargetIdx?'active':''}" onclick="selectTarget(${i})">${pil}${escHtml(trg.gene)} (${escHtml(trg.target_id)}) — ${trg.docked_count} ${escHtml(t("dockedTabUnit"))}</button>`;
+    return `<button class="tab ${i===activeTargetIdx?'active':''}" onclick="selectTarget(${i})">${pil}${escHtml(trg.gene)} (${escHtml(trg.target_id)}) — ${(trg.docked_count || 0).toLocaleString()} ${escHtml(t("dockedTabUnit"))}</button>`;
   }).join("");
 }
 
@@ -2338,6 +2386,7 @@ function init() {
   }
   renderTabs();
   selectTarget(startIdx, reqMol || "");
+  refreshTargetTotals();
 }
 
 let _resizeTimer = null;
@@ -2580,6 +2629,7 @@ function init() {
   document.getElementById("updatedAt").textContent = t("updatedPrefix") + (DATA.generated_at_utc || "").replace("T"," ").slice(0,19) + " UTC";
   renderFinalists();
   renderNlrp3Summary();
+  refreshTargetTotals();
 }
 
 window.addEventListener("DOMContentLoaded", init);

@@ -37,6 +37,7 @@ from desk_client import (
     complete_shard,
     default_anonymous_node_name,
     fetch_pending_designs,
+    report_target_progress,
     send_heartbeat,
     submit_candidate_to_desk,
 )
@@ -1039,6 +1040,16 @@ def main() -> None:
                     complete_shard(tid, cur_shard_name, tot_tid[0], state_dir=STATE_DIR)
 
                 if not args.no_desk:
+                    tid_pearls = conn.execute(
+                        "SELECT COUNT(*) FROM pearls WHERE target_id=?", (tid,)
+                    ).fetchone()[0]
+                    report_target_progress(
+                        target_id=tid,
+                        docked_count=tot_tid[0],
+                        pearls_count=tid_pearls,
+                        node_name=args.node_name,
+                        state_dir=STATE_DIR,
+                    )
                     total_docked_all = conn.execute("SELECT COUNT(*) FROM dock_results").fetchone()[0]
                     total_pearls_all = conn.execute("SELECT COUNT(*) FROM pearls").fetchone()[0]
                     hb_state.update({
