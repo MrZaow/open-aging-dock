@@ -619,6 +619,9 @@ def main() -> None:
     parser.add_argument("--auto-update", action="store_true", help="Exit code 42 when origin/main has new commits.")
     parser.add_argument("--no-desk", action="store_true", help="Disable Supabase Desk live telemetry & shard leases.")
     parser.add_argument("--no-auto-expand", action="store_true", help="Stop when local shards finish instead of downloading next ChEMBL shards.")
+    parser.add_argument("--clinical-first", action="store_true", help="Prioritize Launched/Phase 3/Phase 2 clinical molecules before preclinical rows.")
+    parser.add_argument("--stage1-margin", type=float, default=0.6, help="Margin above pearl_affinity_cutoff (kcal/mol) to queue Stage-2 verification (default: 0.6).")
+    parser.add_argument("--batch-size", type=int, default=0, help="Override batch size per target cycle (default: 50, or 10 in smoke test).")
     parser.add_argument("--smoke-test", action="store_true", help="Fast bounded verification run.")
     parser.add_argument("--max-minutes", type=float, default=0.0)
     args = parser.parse_args()
@@ -678,7 +681,7 @@ def main() -> None:
         target_ids = target_ids[rot:] + target_ids[:rot]
     t0 = time.time()
     max_seconds = 60.0 if args.smoke_test else (args.max_minutes * 60.0 if args.max_minutes > 0 else float("inf"))
-    batch_size = 10 if args.smoke_test else 50
+    batch_size = 10 if args.smoke_test else (args.batch_size if args.batch_size > 0 else 50)
     stage1_exh = 4
     rng = np.random.default_rng(node_seed if args.shards == "auto" else 42)
 
@@ -851,7 +854,7 @@ def main() -> None:
                 meta = targets_meta[tid]
                 conf0 = meta["conformations"][0]
                 cutoff = float(meta["pearl_affinity_cutoff"])
-                stage1_thresh = cutoff + 0.6
+                stage1_thresh = cutoff + float(args.stage1_margin)
 
                 # Find first shard with undocked molecules for `tid` (prefer Desk shard lease in auto mode)
                 undocked: list[dict] = []
@@ -899,10 +902,20 @@ def main() -> None:
                 hb_state["target_id"] = tid
                 hb_state["shard"] = cur_shard_name
                 progressed_any = True
-                batch = select_active_learning_batch(conn, tid, undocked, batch_size, rng)
+                pool = undocked
+                if args.clinical_first:
+                    for tier in ("launched", "phase 3", "phase 2/phase 3", "phase 2", "phase 1/phase 2", "phase 1"):
+                        tier_rows = [
+                            r for r in undocked
+                            if str(r.get("clinical_phase", "")).strip().lower() == tier
+                        ]
+                        if tier_rows:
+                            pool = tier_rows
+                            break
+                batch = select_active_learning_batch(conn, tid, pool, batch_size, rng)
                 tasks = [(m, tid, conf0, known_bitstrings_by_target[tid], stage1_exh) for m in batch]
 
-                stage2_queue: list[dict] = []
+                stage2_queue: list[tuple[float, dict]] = []
                 now_iso = datetime.now(timezone.utc).isoformat()
                 for fut in as_completed([executor.submit(dock_stage1_task, t) for t in tasks]):
                     res = fut.result()
@@ -934,14 +947,16 @@ def main() -> None:
                         ),
                     )
                     if s1_kcal is not None and s1_kcal <= stage1_thresh and res["max_tanimoto"] < 0.40:
-                        stage2_queue.append(m)
+                        stage2_queue.append((float(s1_kcal), m))
 
                 conn.commit()
+                stage2_queue.sort(key=lambda item: item[0])
                 n_s2 = 0
                 n_pearls = 0
+                desk_ok = 0
                 batch_submissions: list[Path] = []
                 if stage2_queue:
-                    s2_futs = [executor.submit(verify_stage2_task, (tid, m)) for m in stage2_queue]
+                    s2_futs = [executor.submit(verify_stage2_task, (tid, m)) for _, m in stage2_queue]
                     for fut in as_completed(s2_futs):
                         s2 = fut.result()
                         m = s2["mol_row"]
@@ -981,17 +996,28 @@ def main() -> None:
                             sub_path = export_submission(tid, m, vr, ROOT_DIR / "docs" / pose_rel, args.node_name)
                             batch_submissions.append(sub_path)
                             n_pearls += 1
+                            uploaded = False
+                            if not args.no_desk:
+                                try:
+                                    sub_payload = json.loads(sub_path.read_text(encoding="utf-8"))
+                                    if submit_candidate_to_desk(sub_payload, state_dir=STATE_DIR):
+                                        desk_ok += 1
+                                        uploaded = True
+                                except Exception:
+                                    pass
+                            print(
+                                f"[stage2 {n_s2}/{len(stage2_queue)}] {pearl_id} ({m['name']} | {m['clinical_phase']}) "
+                                f"-> PASS_PEARL ({float(cons):.3f} kcal/mol) [desk={uploaded}]"
+                            )
 
-                    conn.commit()
+                        conn.commit()
+                        if time.time() - t0 >= max_seconds:
+                            for pending_fut in s2_futs:
+                                pending_fut.cancel()
+                            print(f"[stage2] Time budget reached ({n_s2}/{len(stage2_queue)} verified); stopping batch cleanly.")
+                            break
+
                     if batch_submissions and not args.no_desk:
-                        desk_ok = 0
-                        for sp_json in batch_submissions:
-                            try:
-                                sub_payload = json.loads(sp_json.read_text(encoding="utf-8"))
-                                if submit_candidate_to_desk(sub_payload, state_dir=STATE_DIR):
-                                    desk_ok += 1
-                            except Exception:
-                                pass
                         if desk_ok == len(batch_submissions):
                             print(f"[desk] Uploaded {desk_ok}/{len(batch_submissions)} PASS_PEARL submission(s) to Desk")
                         else:
