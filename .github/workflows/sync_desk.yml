@@ -2,7 +2,7 @@ name: Sync Verified Desk Submissions
 
 on:
   schedule:
-    - cron: "*/30 * * * *"
+    - cron: "17 */2 * * *"
   workflow_dispatch:
 
 concurrency:
@@ -39,7 +39,7 @@ jobs:
       - name: Verify pending Desk submissions, GPU MD runs, and AI audits
         env:
           OAD_SUPABASE_SERVICE_KEY: ${{ secrets.OAD_SUPABASE_SERVICE_KEY }}
-        run: .venv/bin/python tools/sync_desk_submissions.py --limit 40 --workers 4
+        run: .venv/bin/python tools/sync_desk_submissions.py --limit 25 --workers 4
 
       - name: Commit and push newly verified Desk data
         id: commit_push

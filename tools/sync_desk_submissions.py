@@ -125,15 +125,20 @@ def _verify_single_desk_row(task: tuple[dict, int, int]) -> dict:
 
 def _merge_pending_gpu_md(known_ids: set[str]) -> int:
     """Merge anonymous Desk GPU MD validations into state/gpu_md_results.json."""
-    rows = fetch_pending_gpu_md(limit=100, exclude_ids=[])
-    if not rows:
-        return 0
     existing: dict[str, dict] = {}
     if GPU_MD_PATH.exists():
         try:
             existing = json.loads(GPU_MD_PATH.read_text(encoding="utf-8"))
         except Exception:
             existing = {}
+
+    already_explicit = [
+        gid for gid, v in existing.items()
+        if str(v.get("verdict") or "").endswith("_EXPLICIT") or float(v.get("duration_ps") or 0.0) >= 1000.0
+    ]
+    rows = fetch_pending_gpu_md(limit=200, exclude_ids=already_explicit)
+    if not rows:
+        return 0
 
     merged_count = 0
     for r in rows:
@@ -157,10 +162,12 @@ def _merge_pending_gpu_md(known_ids: set[str]) -> int:
         if cur:
             budget_cur = int(cur.get("replicates") or 1) * float(cur.get("duration_ps") or 0.0)
             if budget_new <= budget_cur:
+                _patch_desk_table("oad_gpu_md", "id", gid, {"merged": True})
                 continue
         existing[gid] = {
             k: v for k, v in r.items() if k not in ("merged",) and v is not None
         }
+        _patch_desk_table("oad_gpu_md", "id", gid, {"merged": True})
         merged_count += 1
 
     if merged_count > 0:
@@ -241,6 +248,7 @@ def _merge_pending_audits(known_ids: set[str]) -> int:
         if r.get("model"):
             entry["model"] = str(r["model"])[:64]
         existing[aid] = entry
+        _patch_desk_table("oad_audits", "id", aid, {"merged": True})
         merged_count += 1
 
     if merged_count > 0:

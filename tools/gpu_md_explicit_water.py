@@ -20,6 +20,7 @@ import openmm.app as app
 import openmm.unit as unit
 from pdbfixer import PDBFixer
 from rdkit import Chem
+from rdkit.Chem import AllChem
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT_DIR / "src"))
@@ -39,6 +40,37 @@ from gpu_md_validate import (  # noqa: E402
 RESULTS_DIR = ROOT_DIR / "results"
 
 
+_ADP_SMILES_CANDIDATES = [
+    "Nc1ncnc2c1ncn2[C@@H]1O[C@H](COP(=O)([O-])OP(=O)([O-])[O-])[C@@H](O)[C@H]1O",
+    "Nc1ncnc2c1ncn2[C@@H]1O[C@H](COP(=O)(O)OP(=O)(O)O)[C@@H](O)[C@H]1O",
+]
+
+
+def _extract_adp_cofactor(rec_pdb: Path) -> tuple[Chem.Mol, np.ndarray] | tuple[None, None]:
+    """Extract bound ADP from receptor PDB and assign RDKit 3D bond orders + Hs."""
+    adp_lines = [
+        ln for ln in rec_pdb.read_text(encoding="utf-8", errors="replace").splitlines()
+        if ln.startswith(("ATOM  ", "HETATM")) and ln[17:20].strip() == "ADP"
+    ]
+    if not adp_lines:
+        return None, None
+    pmol = Chem.MolFromPDBBlock("\n".join(adp_lines) + "\nEND\n", sanitize=False, removeHs=True)
+    if pmol is None:
+        return None, None
+    for smi in _ADP_SMILES_CANDIDATES:
+        try:
+            tmpl = Chem.MolFromSmiles(smi)
+            assigned = AllChem.AssignBondOrdersFromTemplate(tmpl, pmol)
+            Chem.SanitizeMol(assigned)
+            adp_h = Chem.AddHs(assigned, addCoords=True)
+            conf = adp_h.GetConformer()
+            xyz_nm = np.array([list(conf.GetAtomPosition(i)) for i in range(adp_h.GetNumAtoms())], dtype=float) * 0.1
+            return adp_h, xyz_nm
+        except Exception:
+            continue
+    return None, None
+
+
 def run_explicit_water_md(
     target_id: str,
     mol_id: str,
@@ -49,6 +81,7 @@ def run_explicit_water_md(
     temp_k: float = 310.0,
     platform_pref: str = "auto",
     benchmark_speed: bool = False,
+    keep_cofactors: bool = True,
 ) -> dict:
     """Simulate docked pose in explicit TIP3P water + 150 mM NaCl NPT at 310 K."""
     t0 = time.time()
@@ -107,6 +140,11 @@ def run_explicit_water_md(
     )
     rec_pdb = ROOT_DIR / best_conf["receptor_pdb"]
 
+    adp_h, adp_xyz_nm = (None, None)
+    kept_cof = [str(c).upper() for c in (best_conf.get("kept_cofactors") or [])]
+    if keep_cofactors and any(c.startswith("ADP") for c in kept_cof):
+        adp_h, adp_xyz_nm = _extract_adp_cofactor(rec_pdb)
+
     fixer = PDBFixer(filename=str(rec_pdb))
     fixer.removeHeterogens(keepWater=False)
     fixer.findMissingResidues()
@@ -125,7 +163,11 @@ def run_explicit_water_md(
         ionicStrength=0.15 * unit.molar,
     )
 
-    # Remove water molecules whose oxygen overlaps docked ligand heavy atoms (< 0.24 nm)
+    # Remove water molecules whose oxygen overlaps docked ligand or cofactor heavy atoms (< 0.24 nm)
+    clash_pts_nm = lig_heavy_nm
+    if adp_h is not None and adp_xyz_nm is not None:
+        adp_heavy_mask = np.array([adp_h.GetAtomWithIdx(i).GetSymbol() != "H" for i in range(adp_h.GetNumAtoms())], dtype=bool)
+        clash_pts_nm = np.vstack([lig_heavy_nm, adp_xyz_nm[adp_heavy_mask]])
     pos_nm = np.array(modeller.positions.value_in_unit(unit.nanometer), dtype=float)
     clashing_waters = []
     for res in modeller.topology.residues():
@@ -133,7 +175,7 @@ def run_explicit_water_md(
             continue
         for at in res.atoms():
             if at.element is not None and at.element.symbol == "O":
-                d = np.linalg.norm(lig_heavy_nm - pos_nm[at.index], axis=1)
+                d = np.linalg.norm(clash_pts_nm - pos_nm[at.index], axis=1)
                 if float(d.min()) < 0.24:
                     clashing_waters.append(res)
                 break
@@ -152,6 +194,21 @@ def run_explicit_water_md(
 
     solv_pos_nm = np.array(modeller.positions.value_in_unit(unit.nanometer), dtype=float)
     lig_xyz_nm = lig_xyz_A * 0.1
+    cofactor_retained = None
+    if adp_h is not None and adp_xyz_nm is not None:
+        adp_indices = _append_mmff94_ligand(system, adp_h, adp_xyz_nm)
+        adp_restraint = openmm.CustomExternalForce("0.5*k_adp*((x-x0)^2+(y-y0)^2+(z-z0)^2)")
+        adp_restraint.addGlobalParameter("k_adp", 200.0)
+        adp_restraint.addPerParticleParameter("x0")
+        adp_restraint.addPerParticleParameter("y0")
+        adp_restraint.addPerParticleParameter("z0")
+        for i_local, sys_idx in enumerate(adp_indices):
+            if adp_h.GetAtomWithIdx(i_local).GetSymbol() != "H":
+                xyz = adp_xyz_nm[i_local]
+                adp_restraint.addParticle(sys_idx, [float(xyz[0]), float(xyz[1]), float(xyz[2])])
+        system.addForce(adp_restraint)
+        cofactor_retained = "ADP"
+
     lig_indices = _append_mmff94_ligand(system, mol_h, lig_xyz_nm)
 
     # Soft harmonic restraint on CA atoms keeps protein folded gently during simulation
@@ -167,7 +224,11 @@ def run_explicit_water_md(
     system.addForce(restraint)
     system.addForce(openmm.MonteCarloBarostat(1.0 * unit.bar, temp_k * unit.kelvin, 25))
 
-    all_pos_nm = np.vstack([solv_pos_nm, lig_xyz_nm])
+    pos_blocks = [solv_pos_nm]
+    if adp_h is not None and adp_xyz_nm is not None:
+        pos_blocks.append(adp_xyz_nm)
+    pos_blocks.append(lig_xyz_nm)
+    all_pos_nm = np.vstack(pos_blocks)
     total_atoms = int(all_pos_nm.shape[0])
 
     plat, props = _select_platform(platform_pref)
@@ -184,6 +245,16 @@ def run_explicit_water_md(
                 atom_map[at] = ext_top.addAtom(at.name, at.element, nr)
     for b in modeller.topology.bonds():
         ext_top.addBond(atom_map[b[0]], atom_map[b[1]])
+    if adp_h is not None:
+        adp_ch = ext_top.addChain("B")
+        adp_res = ext_top.addResidue("ADP", adp_ch, "1")
+        adp_atoms_top = []
+        for i in range(adp_h.GetNumAtoms()):
+            sym = adp_h.GetAtomWithIdx(i).GetSymbol()
+            elem = app.Element.getBySymbol(sym)
+            adp_atoms_top.append(ext_top.addAtom(f"{sym}{i+1}", elem, adp_res))
+        for b in adp_h.GetBonds():
+            ext_top.addBond(adp_atoms_top[b.GetBeginAtomIdx()], adp_atoms_top[b.GetEndAtomIdx()])
     lig_ch = ext_top.addChain("Z")
     lig_res = ext_top.addResidue("UNL", lig_ch, "1")
     lig_atoms_top = []
@@ -287,6 +358,7 @@ def run_explicit_water_md(
         "mol_id": mol_id,
         "name": name or mol_id,
         "conformation": best_conf.get("pdb_id", ""),
+        "cofactor_retained": cofactor_retained,
         "solvent": "TIP3P_explicit_PME_150mM_NaCl",
         "total_atoms": total_atoms,
         "n_waters_removed_clash": len(clashing_waters),
@@ -320,6 +392,8 @@ def main() -> None:
     parser.add_argument("--ns", type=float, default=5.0)
     parser.add_argument("--benchmark-speed", action="store_true", help="Run 50 ps speed test to measure ns/day and 5 ns ETA.")
     parser.add_argument("--platform", default="auto")
+    parser.add_argument("--keep-cofactors", action="store_true", help="Retain bound cofactors (e.g. ADP) when present (default behavior).")
+    parser.add_argument("--no-keep-cofactors", action="store_true", help="Strip bound cofactors (e.g. ADP) instead of retaining them.")
     parser.add_argument("--out", default="")
     args = parser.parse_args()
 
@@ -331,6 +405,7 @@ def main() -> None:
         ns=args.ns,
         platform_pref=args.platform,
         benchmark_speed=args.benchmark_speed,
+        keep_cofactors=not args.no_keep_cofactors,
     )
     out_path = Path(args.out) if args.out else (RESULTS_DIR / f"md_explicit_{args.target}_{args.mol_id}.json")
     out_path.parent.mkdir(parents=True, exist_ok=True)
