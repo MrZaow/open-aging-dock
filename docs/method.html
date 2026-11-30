@@ -53,10 +53,14 @@
     .nav-inner { max-width:1280px; margin:0 auto; padding:12px 28px; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
     .brand { display:inline-flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); font-weight:700; font-size:16.5px; letter-spacing:-0.02em; }
     .brand svg { width:28px; height:28px; flex-shrink:0; }
-    .nav-links { display:flex; align-items:center; gap:20px; flex-wrap:wrap; }
+    .nav-links { display:flex; align-items:center; gap:22px; flex-wrap:wrap; }
     .nav-links a { color:var(--text-2); text-decoration:none; font-size:13.5px; font-weight:500; }
     .nav-links a:hover, .nav-links a.active { color:var(--accent-dark); font-weight:600; }
     .header-right { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+    .nav-btn { padding:6px 13px !important; font-size:12.5px !important; border-radius:9px !important; }
+    .mobile-nav { display:none; border-top:1px solid var(--border); padding:7px 14px; gap:14px; overflow-x:auto; background:rgba(249,249,246,.98); }
+    .mobile-nav a { color:var(--text-2); text-decoration:none; font-size:12.5px; font-weight:500; white-space:nowrap; }
+    .mobile-nav a.active { color:var(--accent-dark); font-weight:700; }
     .lang-toggle { display:inline-flex; background:var(--surface-alt); border:1px solid var(--border); border-radius:999px; padding:2px; gap:2px; }
     .lang-btn { background:transparent; border:0; color:var(--muted); border-radius:999px; padding:4px 9px; font-size:11.5px; font-weight:700; cursor:pointer; }
     .lang-btn.active { background:var(--card); color:var(--text); box-shadow:0 1px 2px rgba(17,24,39,.08); }
@@ -101,9 +105,13 @@
     .footer-links a { color:var(--text-2); text-decoration:none; font-weight:500; }
     .footer-links a:hover { color:var(--accent-dark); text-decoration:underline; }
 
+    @media (max-width: 960px) {
+      .nav-links { display:none; }
+      .mobile-nav { display:flex; }
+    }
     @media (max-width: 780px) {
       .nav-inner { padding:10px 14px; }
-      .nav-links { display:none; }
+      .nav-btn { padding:5px 10px !important; font-size:11.5px !important; }
       .wrap { padding:18px 14px 40px; }
       .card { padding:16px; }
       .two-col { grid-template-columns:1fr; }
@@ -123,18 +131,25 @@
         <span>OpenAgingLab</span>
       </a>
       <div class="nav-links">
-        <a href="./#finalistsSection" data-i18n="navFinalists">Finalists</a>
-        <a href="./#observatorySection" data-i18n="navObservatory">Observatory</a>
+        <a href="observatory.html" data-i18n="navObservatory">Observatory</a>
+        <a href="results.html" data-i18n="navResults">Results</a>
         <a href="method.html" class="active" data-i18n="navMethod">Method</a>
-        <a href="./#wetlabSection" data-i18n="navWetlab">Wet-Lab</a>
       </div>
       <div class="header-right">
-        <a class="btn-secondary" href="./#joinSection" style="padding:5px 12px;font-size:12px" data-i18n="navBackJoin">Join Grid</a>
+        <a class="btn-secondary nav-btn" href="./#joinSection" data-i18n="navContribute">Contribute</a>
+        <a class="btn-primary nav-btn" href="wetlab.html" data-i18n="navWetlab">Support Wet-Lab</a>
         <div class="lang-toggle" id="langToggle" role="group" aria-label="Language">
           <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
           <button type="button" class="lang-btn" data-lang="fr" onclick="setLang('fr')">FR</button>
         </div>
       </div>
+    </div>
+    <div class="mobile-nav">
+      <a href="./" data-i18n="navHome">Home</a>
+      <a href="observatory.html" data-i18n="navObservatory">Observatory</a>
+      <a href="results.html" data-i18n="navResults">Results</a>
+      <a href="method.html" class="active" data-i18n="navMethod">Method</a>
+      <a href="wetlab.html" data-i18n="navWetlabShort">Wet-Lab</a>
     </div>
   </nav>
 
@@ -266,7 +281,7 @@
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
         <a class="btn-primary" href="./#joinSection" data-i18n="ctaJoin">Point your AI or PC →</a>
-        <a class="btn-secondary" href="./#wetlabSection" data-i18n="ctaLab">Sponsor Wet-Lab</a>
+        <a class="btn-secondary" href="wetlab.html" data-i18n="ctaLab">Sponsor Wet-Lab</a>
       </div>
     </div>
 
@@ -277,6 +292,10 @@
       </div>
       <div class="footer-links">
         <a href="./" data-i18n="navHome">Home</a>
+        <a href="observatory.html" data-i18n="navObservatory">Observatory</a>
+        <a href="results.html" data-i18n="navResults">Results</a>
+        <a href="method.html" data-i18n="navMethod">Method</a>
+        <a href="wetlab.html" data-i18n="navWetlabShort">Wet-Lab</a>
         <a href="mailto:contact@openaginglab.org">contact@openaginglab.org</a>
         <a href="https://github.com/MrZaow/open-aging-dock" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="join.txt" target="_blank">join.txt</a>
@@ -295,12 +314,13 @@ let activeLang = (() => {
 
 const COPY = {
   en: {
-    navFinalists: "Finalists",
-    navObservatory: "Observatory",
-    navMethod: "Method",
-    navWetlab: "Wet-Lab",
-    navBackJoin: "Join Grid",
     navHome: "Home",
+    navObservatory: "Observatory",
+    navResults: "Results",
+    navMethod: "Method",
+    navContribute: "Contribute",
+    navWetlab: "Support Wet-Lab",
+    navWetlabShort: "Wet-Lab",
     eyebrow: "METHODOLOGY · TRANSPARENT & REPRODUCIBLE",
     heroTitle: "Physics simulations first. <em>AI cross-checks second.</em>",
     heroLead: "Every molecule on OpenAgingLab passes through independent physical, chemical, and deep-learning filters before anyone spends a single euro in a wet lab.",
@@ -355,12 +375,13 @@ const COPY = {
     footerTag: "Open-source computational & AI longevity lab"
   },
   fr: {
-    navFinalists: "Finalistes",
-    navObservatory: "Observatoire",
-    navMethod: "Méthode",
-    navWetlab: "Labo",
-    navBackJoin: "Participer",
     navHome: "Accueil",
+    navObservatory: "Observatoire",
+    navResults: "Résultats",
+    navMethod: "Méthode",
+    navContribute: "Participer",
+    navWetlab: "Soutenir le Labo",
+    navWetlabShort: "Labo",
     eyebrow: "MÉTHODOLOGIE · TRANSPARENTE & REPRODUCTIBLE",
     heroTitle: "Simulations physiques d’abord. <em>Contre-vérification IA ensuite.</em>",
     heroLead: "Chaque molécule sur OpenAgingLab passe plusieurs filtres physiques, chimiques et d’apprentissage profond totalement indépendants avant de dépenser le moindre euro en laboratoire.",

@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Observatory & 6 Aging Targets — OpenAgingLab</title>
+  <meta name="description" content="Inspect every crystal pocket, verified 3D ligand pose, 310 K GPU MD score, and AI audit dossier across all 6 aging targets." />
+  <link rel="canonical" href="https://openaginglab.org/observatory.html" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <meta property="og:url" content="https://openaginglab.org/observatory.html" />
+  <meta property="og:title" content="3D Observatory & 6 Aging Targets — OpenAgingLab" />
+  <meta property="og:description" content="Inspect every crystal pocket, verified 3D ligand pose, 310 K GPU MD score, and AI audit dossier across all 6 aging targets." />
+  <meta property="og:image" content="https://openaginglab.org/og-image.jpg" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://openaginglab.org/og-image.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <script src="https://3Dmol.org/build/3Dmol-min.js"></script>
+  <script src="site_data.js"></script>
+  <style>
+    :root {
+      --bg:#F9F9F6;
+      --card:#FFFFFF;
+      --surface-alt:#F3F4F0;
+      --border:#E5E7EB;
+      --border-strong:#D1D5DB;
+      --text:#111827;
+      --text-2:#374151;
+      --muted:#6B7280;
+      --accent:#059669;
+      --accent-dark:#047857;
+      --accent-soft:#ECFDF5;
+      --accent-border:#A7F3D0;
+      --indigo:#4F46E5;
+      --indigo-soft:#EEF2FF;
+      --indigo-border:#C7D2FE;
+      --warn:#B45309;
+      --warn-soft:#FFFBEB;
+      --warn-border:#FDE68A;
+      --bad:#B91C1C;
+      --bad-soft:#FEF2F2;
+      --bad-border:#FECACA;
+      --sans:'Inter',system-ui,-apple-system,sans-serif;
+      --serif:'Newsreader',Georgia,serif;
+      --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    html, body { margin:0; background:var(--bg); color:var(--text); font-family:var(--sans); -webkit-font-smoothing:antialiased; overflow-x:clip; -webkit-tap-highlight-color:rgba(5,150,105,.15); }
+    .h-scroll { width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+    code, .mono { font-family:var(--mono); }
+    code { background:var(--surface-alt); border:1px solid var(--border); padding:1px 6px; border-radius:5px; font-size:11.5px; color:#1F2937; }
+    .sub { color:var(--muted); font-size:13px; line-height:1.5; }
+    .sub-mini { color:var(--muted); font-size:11.5px; margin-top:4px; line-height:1.45; }
+    .wrap { max-width:1280px; margin:0 auto; padding:24px 28px 48px; }
+
+    /* Sticky Editorial Topbar */
+    .nav { position:sticky; top:0; z-index:80; background:rgba(249,249,246,.94); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); }
+    .nav-inner { max-width:1280px; margin:0 auto; padding:11px 28px; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
+    .brand { display:inline-flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); font-weight:700; font-size:16.5px; letter-spacing:-0.02em; flex-shrink:0; }
+    .brand svg { width:28px; height:28px; flex-shrink:0; }
+    .nav-links { display:flex; align-items:center; gap:22px; flex-wrap:wrap; }
+    .nav-links a { color:var(--text-2); text-decoration:none; font-size:13.5px; font-weight:500; transition:color .15s; }
+    .nav-links a:hover, .nav-links a.active { color:var(--accent-dark); font-weight:600; }
+    .header-right { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+    .nav-btn { padding:6px 13px !important; font-size:12.5px !important; border-radius:9px !important; }
+    .mobile-nav { display:none; border-top:1px solid var(--border); padding:7px 14px; gap:14px; overflow-x:auto; background:rgba(249,249,246,.98); }
+    .mobile-nav a { color:var(--text-2); text-decoration:none; font-size:12.5px; font-weight:500; white-space:nowrap; }
+    .mobile-nav a.active { color:var(--accent-dark); font-weight:700; }
+
+    .btn-primary { display:inline-flex; align-items:center; justify-content:center; gap:7px; background:var(--accent-dark); color:#FFFFFF; border:1px solid var(--accent-dark); border-radius:10px; padding:10px 18px; font-size:13.5px; font-weight:600; cursor:pointer; text-decoration:none; transition:background .15s; white-space:nowrap; }
+    .btn-primary:hover { background:#065F46; }
+    .btn-primary.active { box-shadow:0 0 0 2px #A7F3D0; }
+    .btn-secondary { display:inline-flex; align-items:center; justify-content:center; gap:7px; background:var(--card); color:var(--text); border:1px solid var(--border-strong); border-radius:10px; padding:10px 16px; font-size:13.5px; font-weight:600; cursor:pointer; text-decoration:none; transition:background .15s, border-color .15s; white-space:nowrap; }
+    .btn-secondary:hover { background:var(--surface-alt); border-color:#9CA3AF; }
+    .btn-mini { display:inline-flex; align-items:center; gap:4px; background:var(--card); border:1px solid var(--border-strong); color:var(--text-2); border-radius:7px; padding:4px 9px; font-size:11.5px; font-weight:600; cursor:pointer; text-decoration:none; vertical-align:middle; transition:border-color .15s, color .15s, background .15s; white-space:nowrap; }
+    .btn-mini:hover { background:var(--accent-soft); border-color:var(--accent); color:var(--accent-dark); }
+
+    .lang-toggle { display:inline-flex; background:var(--surface-alt); border:1px solid var(--border); border-radius:999px; padding:2px; gap:2px; }
+    .lang-btn { background:transparent; border:0; color:var(--muted); border-radius:999px; padding:4px 9px; font-size:11.5px; font-weight:700; cursor:pointer; }
+    .lang-btn.active { background:var(--card); color:var(--text); box-shadow:0 1px 2px rgba(17,24,39,.08); }
+
+    .live-pill { display:inline-flex; align-items:center; gap:7px; background:var(--accent-soft); border:1px solid var(--accent-border); color:#065F46; border-radius:999px; padding:4px 11px; font-size:11.5px; font-weight:600; cursor:pointer; transition:background .15s, border-color .15s; }
+    .live-pill:hover { background:#D1FAE5; border-color:#6EE7B7; }
+    .live-dot { width:8px; height:8px; border-radius:50%; background:#10B981; box-shadow:0 0 0 0 rgba(16,185,129,.6); animation:oadPulse 2s infinite; flex-shrink:0; }
+    .live-dot.idle { background:#9CA3AF; animation:none; box-shadow:none; }
+    @keyframes oadPulse { 0%{box-shadow:0 0 0 0 rgba(16,185,129,.55)} 70%{box-shadow:0 0 0 6px rgba(16,185,129,0)} 100%{box-shadow:0 0 0 0 rgba(16,185,129,0)} }
+
+    /* Page Banner (Subpages) */
+    .page-head { padding:14px 0 22px; border-bottom:1px solid var(--border); margin-bottom:22px; display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; }
+    .hero-eyebrow { display:inline-flex; align-items:center; gap:7px; font-family:var(--mono); font-size:11px; font-weight:600; color:var(--accent-dark); background:var(--accent-soft); border:1px solid var(--accent-border); padding:4px 11px; border-radius:999px; }
+    .page-head h1 { margin:10px 0 8px; font-family:var(--serif); font-weight:500; font-size:clamp(30px, 3.8vw, 44px); line-height:1.08; letter-spacing:-0.025em; }
+    .page-head h1 em { font-style:italic; color:var(--accent-dark); font-weight:500; }
+    .page-lead { font-size:15px; line-height:1.6; color:var(--text-2); margin:0; max-width:740px; }
+
+    /* Home Split Hero */
+    .hero { display:grid; grid-template-columns:1.18fr 0.82fr; gap:34px; align-items:center; padding:22px 0 20px; }
+    .hero-pills { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:14px; }
+    .hero h1 { margin:0 0 14px; font-family:var(--serif); font-weight:500; font-size:clamp(34px, 4.3vw, 54px); line-height:1.05; letter-spacing:-0.025em; color:var(--text); }
+    .hero h1 em { font-style:italic; color:var(--accent-dark); font-weight:500; }
+    .hero-sub { font-size:15.5px; line-height:1.6; color:var(--text-2); margin:0 0 18px; max-width:590px; }
+    .hero-join { margin-bottom:10px; scroll-margin-top:88px; }
+    .join-tabs { display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-bottom:8px; }
+    .join-tab { background:var(--surface-alt); border:1px solid var(--border); color:var(--text-2); border-radius:8px; padding:7px 12px; font-size:12.5px; font-weight:600; cursor:pointer; }
+    .join-tab.active { background:var(--text); border-color:var(--text); color:#FFFFFF; }
+    .hero-cmd-bar { display:flex; align-items:stretch; background:var(--card); border:1px solid var(--border-strong); border-radius:11px; overflow:hidden; box-shadow:0 4px 16px rgba(17,24,39,.05); }
+    .hero-cmd-text { flex:1; min-width:0; padding:12px 14px; font-family:var(--mono); font-size:12.5px; color:var(--text); white-space:pre-wrap; overflow-wrap:anywhere; word-break:break-word; display:flex; align-items:center; background:#FFFFFF; }
+    .hero-cmd-btn { background:var(--accent-dark); border:0; color:#FFFFFF; padding:12px 18px; font-size:13px; font-weight:600; cursor:pointer; white-space:nowrap; flex-shrink:0; transition:background .15s; }
+    .hero-cmd-btn:hover { background:#065F46; }
+    .join-note { color:var(--muted); font-size:12.5px; margin-top:8px; line-height:1.5; }
+    .hero-meta-row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:9px; }
+    .handle-input { background:var(--bg); border:1px solid var(--border-strong); color:var(--text); border-radius:8px; padding:6px 10px; font-size:12px; min-width:200px; flex:0 1 250px; }
+    .handle-input:focus { outline:none; border-color:var(--accent); background:var(--card); }
+    .os-switch { background:none; border:0; color:var(--accent-dark); cursor:pointer; font-size:12px; font-weight:600; padding:0; text-decoration:underline; }
+    .join-link { color:var(--indigo); font-size:12.5px; text-decoration:none; font-weight:600; }
+    .join-link:hover { text-decoration:underline; }
+    .hero-fin-link { font-size:12.5px; font-weight:600; color:var(--accent-dark); text-decoration:none; margin-left:auto; }
+    .hero-fin-link:hover { text-decoration:underline; }
+
+    .hero-3d-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:12px; box-shadow:0 12px 32px rgba(17,24,39,.05); }
+    #heroViewer3d { width:100%; height:345px; position:relative; border-radius:12px; overflow:hidden; border:1px solid var(--border); background:#F3F7F6; }
+    .hero-3d-foot { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; padding:10px 4px 2px; font-size:12px; color:var(--muted); }
+    .hero-3d-foot strong { color:var(--text); font-size:12.5px; }
+
+    .hero-strip { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:12px 16px; background:var(--card); border:1px solid var(--border); border-radius:12px; margin-bottom:22px; font-size:12px; color:var(--text-2); }
+    .ladder { display:inline-flex; gap:6px; align-items:center; flex-wrap:wrap; }
+    .step-chip { background:var(--surface-alt); border:1px solid var(--border); border-radius:6px; padding:3px 8px; font-size:11px; font-weight:600; color:var(--text-2); }
+    .strip-cta { color:var(--accent-dark); font-weight:600; text-decoration:none; white-space:nowrap; font-size:12px; }
+    .strip-cta:hover { text-decoration:underline; }
+
+    .live-panel { background:var(--card); border:1px solid var(--border-strong); border-radius:12px; padding:16px 18px; margin-bottom:20px; display:none; box-shadow:0 8px 24px rgba(17,24,39,.05); }
+    .live-panel.open { display:block; }
+    .live-panel-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:10px; flex-wrap:wrap; }
+
+    /* KPI Strip & Campaigns */
+    .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; margin-bottom:24px; }
+    .stat { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:15px 18px; }
+    .stat .k { color:var(--muted); font-size:11px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; }
+    .stat .v { font-family:var(--mono); font-size:24px; font-weight:600; margin-top:6px; color:var(--text); letter-spacing:-0.02em; }
+
+    .campaigns-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:24px; }
+    .camp-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px 22px; display:flex; flex-direction:column; gap:10px; }
+    .camp-top { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+    .camp-card h2 { margin:0; font-family:var(--serif); font-weight:500; font-size:23px; letter-spacing:-0.015em; }
+    .camp-card p { margin:0; font-size:13.5px; line-height:1.58; color:var(--text-2); }
+    .camp-meta { display:flex; flex-wrap:wrap; gap:6px; }
+    .camp-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:auto; padding-top:6px; }
+
+    .sec-head { display:flex; justify-content:space-between; align-items:flex-end; gap:12px; flex-wrap:wrap; margin-bottom:12px; }
+    .sec-title { margin:0; font-family:var(--serif); font-weight:500; font-size:25px; letter-spacing:-0.015em; color:var(--text); }
+
+    /* Finalists & Reports */
+    .finalists-panel { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:22px; margin-bottom:22px; }
+    .benchmark-strip { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; background:var(--accent-soft); border:1px solid var(--accent-border); color:#065F46; border-radius:10px; padding:10px 14px; font-size:12.5px; margin:12px 0 16px; }
+    .benchmark-strip code { background:#FFFFFF; border-color:#A7F3D0; color:#065F46; }
+    .finalists-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; }
+    .fin-card { background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:9px; min-width:0; }
+    .fin-card:hover { border-color:var(--border-strong); box-shadow:0 4px 14px rgba(17,24,39,.04); }
+    .fin-top { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
+    .fin-title { font-size:15px; font-weight:700; color:var(--text); overflow-wrap:anywhere; }
+    .fin-role { font-size:10.5px; font-weight:700; padding:3px 8px; border-radius:999px; background:var(--surface-alt); color:var(--text-2); border:1px solid var(--border); white-space:nowrap; }
+    .fin-role.ai { background:var(--indigo-soft); color:var(--indigo); border-color:var(--indigo-border); }
+    .fin-role.drug { background:var(--accent-soft); color:var(--accent-dark); border-color:var(--accent-border); }
+    .fin-desc { font-size:12.5px; color:var(--text-2); line-height:1.5; }
+    .fin-metrics { display:flex; flex-wrap:wrap; gap:5px; }
+    .fin-chip { font-family:var(--mono); font-size:11px; padding:3px 8px; border-radius:6px; background:var(--card); border:1px solid var(--border); color:var(--text-2); font-variant-numeric:tabular-nums; }
+    .fin-chip.ok { background:var(--accent-soft); border-color:var(--accent-border); color:#065F46; font-weight:600; }
+    .fin-chip.ai { background:var(--indigo-soft); border-color:var(--indigo-border); color:#3730A3; font-weight:600; }
+    .fin-chip.warn { background:var(--warn-soft); border-color:var(--warn-border); color:#92400E; font-weight:600; }
+    .fin-steps { font-size:11.5px; color:var(--muted); }
+    .fin-actions { display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; padding-top:4px; }
+
+    .reports-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin-top:12px; }
+    .report-link-card { display:flex; flex-direction:column; gap:6px; background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:14px 16px; text-decoration:none; color:var(--text); transition:border-color .15s, background .15s; }
+    .report-link-card:hover { border-color:var(--accent); background:var(--accent-soft); }
+    .report-link-card strong { font-size:13.5px; color:var(--text); }
+    .report-link-card span { font-size:12px; color:var(--text-2); line-height:1.45; }
+
+    /* Observatory */
+    .tabs { display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap; }
+    .tab { background:var(--card); border:1px solid var(--border); color:var(--text-2); padding:8px 14px; border-radius:9px; cursor:pointer; font-weight:600; font-size:12.5px; transition:border-color .15s, background .15s; }
+    .tab:hover { border-color:var(--border-strong); background:var(--surface-alt); }
+    .tab.active { border-color:var(--accent-dark); background:var(--accent-soft); color:#065F46; }
+    .grid { display:grid; grid-template-columns: 1.15fr 0.85fr; gap:18px; align-items:start; }
+    @media (max-width: 1000px) { .grid { grid-template-columns: 1fr; } }
+    .panel { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:18px 20px; min-width:0; margin-bottom:20px; }
+    .viewer-panel { position:sticky; top:74px; scroll-margin-top:80px; }
+    @media (max-width: 1000px) { .viewer-panel { position:static; } }
+    .panel h2 { margin:0 0 8px; font-size:17px; font-weight:700; color:var(--text); }
+    .rationale { color:var(--text-2); font-size:13px; line-height:1.5; margin-bottom:12px; }
+    .badges { display:flex; gap:7px; flex-wrap:wrap; margin-bottom:12px; }
+    .badge { font-family:var(--mono); font-size:11.5px; padding:4px 10px; border-radius:999px; border:1px solid var(--border); background:var(--surface-alt); color:var(--text-2); }
+    .badge.ok { background:var(--accent-soft); border-color:var(--accent-border); color:#065F46; font-weight:600; }
+    .badge.warn { background:var(--warn-soft); border-color:var(--warn-border); color:var(--warn); font-weight:600; }
+    .filter-bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; margin-bottom:10px; }
+    .filter-chips { display:flex; gap:6px; flex-wrap:wrap; }
+    .f-chip { background:var(--surface-alt); border:1px solid var(--border); color:var(--text-2); border-radius:8px; padding:5px 10px; font-size:11.5px; font-weight:600; cursor:pointer; }
+    .f-chip.active { background:var(--text); border-color:var(--text); color:#FFFFFF; }
+    .f-count { opacity:.75; font-size:10.5px; margin-left:3px; font-variant-numeric:tabular-nums; }
+    .search-input { background:var(--bg); border:1px solid var(--border-strong); color:var(--text); border-radius:8px; padding:6px 10px; font-size:12.5px; min-width:215px; flex:0 1 240px; }
+    .search-input:focus { outline:none; border-color:var(--accent); background:var(--card); }
+    .table-wrap { max-height:480px; overflow-y:auto; overflow-x:hidden; border:1px solid var(--border); border-radius:10px; background:var(--card); scrollbar-width:thin; scrollbar-color:#D1D5DB #F3F4F0; }
+    .table-wrap table { width:100%; table-layout:fixed; border-collapse:collapse; font-size:12.5px; }
+    .table-wrap thead th { position:sticky; top:0; background:var(--surface-alt); z-index:2; border-bottom:1px solid var(--border-strong); padding:9px 8px; font-size:11px; text-transform:uppercase; letter-spacing:0.03em; white-space:nowrap; }
+    .table-wrap th.col-mol { width:25%; }
+    .table-wrap th.col-phase { width:9%; }
+    .table-wrap th.col-score { width:11%; }
+    .table-wrap th.col-tanim { width:10%; }
+    .table-wrap th.col-qed { width:8%; }
+    .table-wrap th.col-status { width:37%; }
+    .table-wrap tbody td { padding:8px 8px; border-bottom:1px solid var(--border); vertical-align:middle; overflow-wrap:anywhere; }
+    .table-wrap tbody tr:last-child td { border-bottom:0; }
+    .num-col { font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap; }
+    .mol-name { font-weight:700; white-space:normal; overflow-wrap:anywhere; line-height:1.25; display:block; color:var(--text); }
+    .mol-sub { display:block; color:var(--muted); font-size:11px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; margin-top:2px; }
+    .status-cell { display:flex; flex-wrap:wrap; gap:4px; align-items:center; }
+    .status-cell .pill { white-space:normal; line-height:1.25; max-width:100%; overflow-wrap:anywhere; font-size:10.5px; padding:2px 6px; }
+    .status-cell .pill.md-ok, .status-cell .pill.md-warn, .status-cell .pill.md-bad, .status-cell .btn-mini { margin-left:0; }
+    .table-footer { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-top:10px; padding-top:8px; border-top:1px solid var(--border); font-size:12px; color:var(--muted); }
+    .pager { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+    .pager-btn { background:var(--card); border:1px solid var(--border-strong); color:var(--text-2); border-radius:7px; padding:4px 10px; font-size:11.5px; font-weight:600; cursor:pointer; }
+    .pager-btn:hover:not(:disabled) { border-color:var(--accent); background:var(--accent-soft); color:var(--accent-dark); }
+    .pager-btn:disabled { opacity:.4; cursor:not-allowed; }
+    .pager-btn.active { background:var(--text); border-color:var(--text); color:#FFFFFF; }
+    .pager-sep { width:1px; height:16px; background:var(--border); margin:0 2px; }
+
+    table { width:100%; border-collapse:collapse; font-size:12.5px; }
+    th, td { text-align:left; padding:8px 8px; border-bottom:1px solid var(--border); overflow-wrap:anywhere; }
+    th { color:var(--muted); font-weight:600; font-size:11.5px; }
+    tr.clickable { cursor:pointer; }
+    tr.clickable:hover { background:#F8FAFC; }
+    tr.selected { background:var(--accent-soft); }
+    .pill { display:inline-block; padding:2px 7px; border-radius:6px; font-size:11px; font-weight:600; white-space:nowrap; }
+    .pill.audit-ok { background:var(--accent-soft); color:#065F46; border:1px solid var(--accent-border); }
+    .pill.audit-rej { background:var(--bad-soft); color:var(--bad); border:1px solid var(--bad-border); }
+    .pill.audit-other { background:var(--indigo-soft); color:var(--indigo); border:1px solid var(--indigo-border); }
+    .pill.cand3d { background:var(--accent-soft); color:#065F46; border:1px solid var(--accent-border); }
+    .pill.hit { background:#EFF6FF; color:#1D4ED8; border:1px solid #BFDBFE; }
+    .pill.fail { background:var(--warn-soft); color:var(--warn); border:1px solid var(--warn-border); }
+    .pill.s1 { background:var(--surface-alt); color:var(--text-2); border:1px solid var(--border); }
+    .pill.md-ok { background:var(--accent-soft); color:#065F46; border:1px solid var(--accent-border); margin-left:4px; }
+    .pill.md-warn { background:var(--warn-soft); color:var(--warn); border:1px solid var(--warn-border); margin-left:4px; }
+    .pill.md-bad { background:var(--bad-soft); color:var(--bad); border:1px solid var(--bad-border); margin-left:4px; }
+    .pillar-tag { font-size:10.5px; color:var(--indigo); font-weight:600; margin-right:5px; }
+
+    #viewer3d { width:100%; height:440px; position:relative; border-radius:12px; overflow:hidden; border:1px solid var(--border); background:#F3F7F6; }
+    .pose-meta { margin-top:10px; font-size:12px; color:var(--text-2); line-height:1.6; word-break:break-word; }
+    .pose-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+    .mode-badge { display:inline-block; padding:2px 8px; border-radius:6px; font-size:11px; font-weight:700; text-transform:uppercase; }
+    .mode-cpu { background:#EFF6FF; color:#1D4ED8; border:1px solid #BFDBFE; }
+    .mode-agent { background:var(--indigo-soft); color:var(--indigo); border:1px solid var(--indigo-border); }
+    .mode-gpu { background:var(--accent-soft); color:var(--accent-dark); border:1px solid var(--accent-border); }
+    .gh-handle { color:var(--indigo); text-decoration:none; font-weight:700; }
+    .gh-handle:hover { text-decoration:underline; }
+
+    .cta-box { background:var(--card); border:1px solid var(--border-strong); border-radius:16px; padding:20px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; margin-top:8px; }
+
+    /* Modal */
+    .modal-backdrop { position:fixed; inset:0; background:rgba(17,24,39,.55); backdrop-filter:blur(4px); display:none; align-items:center; justify-content:center; padding:20px; z-index:999; }
+    .modal-backdrop.open { display:flex; }
+    .modal-card { background:var(--card); border:1px solid var(--border-strong); border-radius:16px; max-width:860px; width:100%; max-height:85vh; display:flex; flex-direction:column; box-shadow:0 24px 64px rgba(17,24,39,.22); }
+    .modal-head { padding:15px 20px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; gap:10px; }
+    .modal-close { background:var(--surface-alt); border:1px solid var(--border); color:var(--text); border-radius:8px; padding:5px 10px; font-size:14px; cursor:pointer; }
+    .modal-close:hover { background:var(--border); }
+    .modal-body { padding:20px 24px; overflow-y:auto; font-size:13.5px; line-height:1.65; color:var(--text-2); }
+    .modal-body h1, .modal-body h2, .modal-body h3 { color:var(--text); font-family:var(--serif); margin:16px 0 8px; }
+    .modal-body hr { border:0; border-top:1px solid var(--border); margin:14px 0; }
+    .modal-body ul { padding-left:20px; margin:6px 0; }
+    .modal-body a { color:var(--indigo); }
+    .modal-body table { margin:10px 0; background:var(--bg); border:1px solid var(--border); border-radius:8px; overflow:hidden; }
+
+    /* Footer */
+    .site-footer { margin-top:34px; padding-top:20px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; font-size:12.5px; color:var(--muted); }
+    .footer-links { display:flex; flex-wrap:wrap; gap:16px; align-items:center; }
+    .footer-links a { color:var(--text-2); text-decoration:none; font-weight:500; }
+    .footer-links a:hover { color:var(--accent-dark); text-decoration:underline; }
+
+    @media (max-width: 960px) {
+      .hero { grid-template-columns:1fr; gap:20px; padding:14px 0 20px; }
+      .campaigns-grid { grid-template-columns:1fr; }
+      .nav-links { display:none; }
+      .mobile-nav { display:flex; }
+    }
+    @media (max-width: 780px) {
+      .col-hide-md { display:none; }
+      .table-wrap th.col-mol { width:38%; }
+      .table-wrap th.col-score { width:17%; }
+      .table-wrap th.col-status { width:45%; }
+    }
+    @media (max-width: 720px) {
+      .nav-inner { padding:10px 14px; gap:8px; }
+      .wrap { padding:14px 12px 32px; }
+      .panel, .finalists-panel, .camp-card { padding:14px; border-radius:12px; }
+      .header-right { gap:6px; }
+      .nav-btn { padding:5px 10px !important; font-size:11.5px !important; }
+      #heroViewer3d { height:240px; }
+      .hero-cmd-bar { flex-direction:column; }
+      .hero-cmd-text { font-size:11.5px; padding:10px 12px; }
+      .hero-cmd-btn { width:100%; min-height:42px; }
+      .hero-fin-link { margin-left:0; }
+      .hero-strip { padding:11px 12px; }
+      .handle-input { min-width:0; width:100%; flex:1 1 100%; font-size:16px; padding:8px 11px; }
+      .stats { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; margin-bottom:16px; }
+      .stat { padding:11px 12px; }
+      .stat .k { font-size:10px; }
+      .stat .v { font-size:20px; }
+      .stat:last-child:nth-child(odd) { grid-column:1 / -1; }
+      .filter-bar { flex-direction:column; align-items:stretch; gap:8px; }
+      .search-input { min-width:0; width:100%; flex:1 1 auto; font-size:16px; padding:8px 11px; }
+      .table-wrap { max-height:380px; }
+      .mol-sub { max-width:100%; white-space:normal; }
+      .finalists-grid { grid-template-columns:1fr; }
+      .table-wrap tbody td, .table-wrap thead th { padding:7px 5px; font-size:12px; }
+      .pager-btn { min-height:34px; padding:5px 10px; }
+      #viewer3d { height:300px; }
+      .modal-backdrop { padding:8px; }
+      .modal-card { max-height:92dvh; border-radius:12px; }
+      .modal-head { padding:12px 14px; }
+      .modal-body { padding:14px; font-size:13px; overflow-wrap:anywhere; }
+      .modal-body table { font-size:11.5px; }
+      .modal-close { min-width:36px; min-height:36px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="./">
+        <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <path d="M29.9 13.8A13 13 0 1 1 25.4 7.7" stroke="#111827" stroke-width="2.2" stroke-linecap="round"/>
+          <polygon points="18,11.6 23.5,14.8 23.5,21.2 18,24.4 12.5,21.2 12.5,14.8" stroke="#111827" stroke-width="1.75" stroke-linejoin="round"/>
+          <circle cx="18" cy="18" r="2.9" stroke="#059669" stroke-width="1.4"/>
+          <circle cx="28.3" cy="10.2" r="2.6" fill="#059669"/>
+        </svg>
+        <span>OpenAgingLab</span>
+      </a>
+      <div class="nav-links">
+        <a href="observatory.html" class="active" data-i18n="navObservatory">Observatory</a>
+        <a href="results.html" data-i18n="navResults">Results</a>
+        <a href="method.html" data-i18n="navMethod">Method</a>
+      </div>
+      <div class="header-right">
+        <a class="btn-secondary nav-btn" href="./#joinSection" data-i18n="navContribute">Contribute</a>
+        <a class="btn-primary nav-btn" href="wetlab.html" data-i18n="navWetlab">Support Wet-Lab</a>
+        <div class="lang-toggle" id="langToggle" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+          <button type="button" class="lang-btn" data-lang="fr" onclick="setLang('fr')">FR</button>
+        </div>
+      </div>
+    </div>
+    <div class="mobile-nav">
+      <a href="./" data-i18n="navHome">Home</a>
+      <a href="observatory.html" class="active" data-i18n="navObservatory">Observatory</a>
+      <a href="results.html" data-i18n="navResults">Results</a>
+      <a href="method.html" data-i18n="navMethod">Method</a>
+      <a href="wetlab.html" data-i18n="navWetlabShort">Wet-Lab</a>
+    </div>
+  </nav>
+  <main class="wrap">
+    <section class="page-head">
+      <div>
+        <div class="hero-eyebrow" data-i18n="obsEyebrow">3D OBSERVATORY · 6 AGING TARGETS</div>
+        <h1 data-i18n-html="obsPageTitle">Explore every target and <em>molecule in 3D</em></h1>
+        <p class="page-lead" data-i18n-html="obsPageLead">Switch targets below to inspect benchmark metrics, filter by GPU MD or AI audit status, and rotate each candidate inside its crystal pocket. <a href="method.html" style="color:var(--accent-dark);font-weight:600">Why 4 / 6 targets stay blocked →</a></p>
+      </div>
+      <div class="sub-mini" id="updatedAt"></div>
+    </section>
+
+    <div class="tabs" id="targetTabs"></div>
+    <div class="grid">
+      <div class="panel">
+        <h2 id="targetTitle"></h2>
+        <div class="rationale" id="targetRationale"></div>
+        <div class="badges" id="targetBadges"></div>
+        <div class="filter-bar">
+          <div class="filter-chips" id="filterChips">
+            <button type="button" class="f-chip active" data-filter="all" onclick="setFilter('all')"><span data-i18n="fAll">All</span> <span class="f-count" id="fc-all"></span></button>
+            <button type="button" class="f-chip" data-filter="gpu" onclick="setFilter('gpu')"><span data-i18n="fGpu">🎮 GPU Validated</span> <span class="f-count" id="fc-gpu"></span></button>
+            <button type="button" class="f-chip" data-filter="audited" onclick="setFilter('audited')"><span data-i18n="fAudited">AI Audited</span> <span class="f-count" id="fc-audited"></span></button>
+            <button type="button" class="f-chip" data-filter="ai" onclick="setFilter('ai')"><span data-i18n="fAi">🤖 AI Design</span> <span class="f-count" id="fc-ai"></span></button>
+            <button type="button" class="f-chip" data-filter="broadhub" onclick="setFilter('broadhub')"><span data-i18n="fDrugs">Drugs</span> <span class="f-count" id="fc-broadhub"></span></button>
+            <button type="button" class="f-chip" data-filter="chembl" onclick="setFilter('chembl')"><span data-i18n="fCatalog">Catalog</span> <span class="f-count" id="fc-chembl"></span></button>
+          </div>
+          <input type="search" class="search-input" id="molSearch" data-i18n-placeholder="searchPlaceholder" placeholder="Search molecule or source…" oninput="onSearchInput()" />
+        </div>
+        <div class="table-wrap" id="hitsTableWrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="col-mol" data-i18n="colMol">Molecule</th>
+                <th class="col-phase col-hide-md" data-i18n="colPhase">Phase</th>
+                <th class="col-score" title="Consensus Vina affinity (kcal/mol)" data-i18n="colScore">Score</th>
+                <th class="col-tanim col-hide-md" title="Max Tanimoto vs known ChEMBL actives" data-i18n="colTanim">Tanim.</th>
+                <th class="col-qed col-hide-md">QED</th>
+                <th class="col-status" data-i18n="colStatus">Status</th>
+              </tr>
+            </thead>
+            <tbody id="hitsBody"></tbody>
+          </table>
+        </div>
+        <div class="table-footer" id="tableFooter">
+          <span id="tableSummary"></span>
+          <div class="pager" id="tablePager"></div>
+        </div>
+      </div>
+      <div class="panel viewer-panel" id="viewerPanel">
+        <h2 data-i18n="viewerTitle">3D Catalytic Pocket Viewer</h2>
+        <div id="viewer3d"></div>
+        <div class="pose-meta" id="poseMeta" data-i18n="posePlaceholder">Click any molecule with a 3D pose to inspect it in the binding pocket.</div>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div style="display:inline-flex;align-items:center;gap:8px">
+        <img src="logo.svg" alt="OpenAgingLab logo" width="22" height="22" />
+        <strong style="color:var(--text)">OpenAgingLab</strong> · <span data-i18n="footerTag">Open-source computational &amp; AI longevity lab</span>
+      </div>
+      <div class="footer-links">
+        <a href="./" data-i18n="navHome">Home</a>
+        <a href="observatory.html" data-i18n="navObservatory">Observatory</a>
+        <a href="results.html" data-i18n="navResults">Results</a>
+        <a href="method.html" data-i18n="navMethod">Method</a>
+        <a href="wetlab.html" data-i18n="navWetlabShort">Wet-Lab</a>
+        <a href="mailto:contact@openaginglab.org">contact@openaginglab.org</a>
+        <a href="https://github.com/MrZaow/open-aging-dock" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="join.txt" target="_blank">join.txt</a>
+      </div>
+    </footer>
+  </main>
+
+  <div class="modal-backdrop" id="dossierModal" onclick="if(event.target===this) closeDossier()">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="dossierTitle">
+      <div class="modal-head">
+        <strong id="dossierTitle" style="font-size:15px">AI Audit Dossier</strong>
+        <button type="button" class="modal-close" onclick="closeDossier()" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="dossierBody"></div>
+    </div>
+  </div>
+
+<script>
+const DATA = window.OAD_DATA;
+const OAD_DESK_URL = "https://rvqgaonrtfehgjzodpzc.supabase.co";
+const OAD_DESK_KEY = "sb_publishable_EikSBhBFGYwrd-xx7wzlKQ_DuoDEoNn";
+let activeLang = (() => {
+  try {
+    const saved = localStorage.getItem("oad_lang");
+    if (saved === "en" || saved === "fr") return saved;
+  } catch (_e) {}
+  return /^fr/i.test(navigator.language || "") ? "fr" : "en";
+})();
+
+const COMMON_I18N = {
+  en: {
+    navHome: "Home",
+    navObservatory: "Observatory",
+    navResults: "Results",
+    navMethod: "Method",
+    navContribute: "Contribute",
+    navWetlab: "Support Wet-Lab",
+    navWetlabShort: "Wet-Lab",
+    footerTag: "Open-source computational & AI longevity lab",
+    updatedPrefix: "Updated: ",
+    copied: "Copied ✓",
+    btnDossier: "📄 Dossier",
+    btnReadDossier: "📄 Read AI Audit Dossier",
+    btnSharePose: "🔗 Share 3D Pose"
+  },
+  fr: {
+    navHome: "Accueil",
+    navObservatory: "Observatoire",
+    navResults: "Résultats",
+    navMethod: "Méthode",
+    navContribute: "Participer",
+    navWetlab: "Soutenir le Labo",
+    navWetlabShort: "Labo",
+    footerTag: "Laboratoire ouvert de chimie computationnelle & IA",
+    updatedPrefix: "Mis à jour : ",
+    copied: "Copié ✓",
+    btnDossier: "📄 Dossier",
+    btnReadDossier: "📄 Lire le dossier d'audit IA",
+    btnSharePose: "🔗 Partager cette pose 3D"
+  }
+};
+
+function mergeI18n(pageDict) {
+  return {
+    en: Object.assign({}, COMMON_I18N.en, pageDict.en || {}),
+    fr: Object.assign({}, COMMON_I18N.fr, pageDict.fr || {})
+  };
+}
+
+function t(key) {
+  const dict = I18N[activeLang] || I18N.en;
+  return dict[key] !== undefined ? dict[key] : (I18N.en[key] ?? key);
+}
+
+function applyStaticI18n() {
+  document.documentElement.lang = activeLang;
+  document.querySelectorAll(".lang-btn[data-lang]").forEach(el => {
+    el.classList.toggle("active", el.getAttribute("data-lang") === activeLang);
+  });
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    el.textContent = t(el.getAttribute("data-i18n"));
+  });
+  document.querySelectorAll("[data-i18n-html]").forEach(el => {
+    el.innerHTML = t(el.getAttribute("data-i18n-html"));
+  });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+    el.placeholder = t(el.getAttribute("data-i18n-placeholder"));
+  });
+  document.querySelectorAll("[data-i18n-title]").forEach(el => {
+    el.title = t(el.getAttribute("data-i18n-title"));
+  });
+}
+
+function setLang(lang) {
+  activeLang = (lang === "fr") ? "fr" : "en";
+  try { localStorage.setItem("oad_lang", activeLang); } catch (_e) {}
+  applyStaticI18n();
+  if (typeof onLangChanged === "function") onLangChanged();
+}
+
+function escHtml(val) {
+  return String(val ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
+}
+
+function sanitizeHandle(raw) {
+  return String(raw || "").trim().replace(/[^A-Za-z0-9@._-]/g, "").slice(0, 32);
+}
+
+function formatContributorName(name) {
+  const s = String(name || "");
+  const m = /^@([A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?)$/.exec(s);
+  if (m) {
+    return `<a class="gh-handle" href="https://github.com/${encodeURIComponent(m[1])}" target="_blank" rel="noopener noreferrer">${escHtml(s)}</a>`;
+  }
+  return `<strong>${escHtml(s)}</strong>`;
+}
+
+function getSiteBase() {
+  if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+    const cleanPath = window.location.pathname
+      .replace(/\/(?:index|observatory|results|method|wetlab)\.html$/, "")
+      .replace(/\/+$/, "");
+    return window.location.origin + cleanPath;
+  }
+  return "https://openaginglab.org";
+}
+
+function formatAgo(isoStr) {
+  if (!isoStr) return "-";
+  const sec = Math.max(0, Math.round((Date.now() - Date.parse(isoStr)) / 1000));
+  if (activeLang === "fr") {
+    if (sec < 60) return `il y a ${sec}s`;
+    if (sec < 3600) return `il y a ${Math.round(sec / 60)} min`;
+    return `il y a ${Math.round(sec / 3600)} h`;
+  }
+  if (sec < 60) return `${sec}s ago`;
+  if (sec < 3600) return `${Math.round(sec / 60)}m ago`;
+  return `${Math.round(sec / 3600)}h ago`;
+}
+
+function deskHeaders() {
+  const headers = { "apikey": OAD_DESK_KEY, "Content-Type": "application/json" };
+  if (OAD_DESK_KEY.startsWith("eyJ")) headers["Authorization"] = "Bearer " + OAD_DESK_KEY;
+  return headers;
+}
+
+const AD_ELEM = {
+  A: "C", C: "C",
+  N: "N", NA: "N", NS: "N",
+  O: "O", OA: "O", OS: "O",
+  S: "S", SA: "S",
+  H: "H", HD: "H", HS: "H",
+  P: "P", F: "F",
+  CL: "CL", Cl: "CL",
+  BR: "BR", Br: "BR",
+  I: "I", FE: "FE", ZN: "ZN", MG: "MG", CA: "CA", MN: "MN"
+};
+
+function pdbqtToCleanPdb(txt) {
+  const lines = String(txt || "").split(/\r?\n/);
+  const out = [];
+  let sx = 0, sy = 0, sz = 0, count = 0;
+  for (const raw of lines) {
+    const head = raw.slice(0, 6);
+    if (head === "ENDMDL") break;
+    if (head !== "ATOM  " && head !== "HETATM") continue;
+    const x = parseFloat(raw.slice(30, 38));
+    const y = parseFloat(raw.slice(38, 46));
+    const z = parseFloat(raw.slice(46, 54));
+    if (Number.isFinite(x) && Number.isFinite(y) && Number.isFinite(z)) {
+      sx += x; sy += y; sz += z; count += 1;
+    }
+    const rawType = raw.slice(76, 79).trim().toUpperCase();
+    const fallback = raw.slice(12, 16).replace(/[^A-Za-z]/g, "").slice(0, 2).toUpperCase();
+    const elem = AD_ELEM[rawType] || AD_ELEM[fallback] || (rawType ? rawType.slice(0, 2) : "C");
+    const fixed = ("HETATM" + raw.slice(6, 66)).padEnd(76, " ") + elem.padStart(2, " ");
+    out.push(fixed);
+  }
+  out.push("END");
+  return {
+    pdb: out.join("\n"),
+    count,
+    center: count > 0 ? { x: sx / count, y: sy / count, z: sz / count } : null
+  };
+}
+
+function formatInlineMd(raw) {
+  let s = escHtml(raw);
+  s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
+  s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+  s = s.replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, '$1<a href="$2" target="_blank" rel="noopener noreferrer">$2</a>');
+  return s;
+}
+
+function renderMarkdown(md) {
+  const lines = String(md || "").replace(/\r\n/g, "\n").split("\n");
+  let out = [];
+  let inList = false;
+  let inTable = false;
+  const closeBlocks = () => {
+    if (inList) { out.push("</ul>"); inList = false; }
+    if (inTable) { out.push("</tbody></table></div>"); inTable = false; }
+  };
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    const trim = line.trim();
+    if (!trim) { closeBlocks(); continue; }
+    if (/^---+$/.test(trim)) { closeBlocks(); out.push("<hr>"); continue; }
+    if (trim.startsWith("### ")) { closeBlocks(); out.push(`<h3>${formatInlineMd(trim.slice(4))}</h3>`); continue; }
+    if (trim.startsWith("## ")) { closeBlocks(); out.push(`<h2>${formatInlineMd(trim.slice(3))}</h2>`); continue; }
+    if (trim.startsWith("# ")) { closeBlocks(); out.push(`<h1>${formatInlineMd(trim.slice(2))}</h1>`); continue; }
+    if (trim.startsWith("|") && trim.endsWith("|")) {
+      const cells = trim.slice(1, -1).split("|").map(c => c.trim());
+      if (cells.every(c => /^:?-{2,}:?$/.test(c))) continue;
+      if (!inTable) {
+        closeBlocks();
+        const nextLine = (lines[i + 1] || "").trim();
+        const isHeader = nextLine.startsWith("|") && /-{2,}/.test(nextLine);
+        out.push('<div class="h-scroll"><table>');
+        if (isHeader) {
+          out.push("<thead><tr>" + cells.map(c => `<th>${formatInlineMd(c)}</th>`).join("") + "</tr></thead><tbody>");
+        } else {
+          out.push("<tbody><tr>" + cells.map(c => `<td>${formatInlineMd(c)}</td>`).join("") + "</tr>");
+        }
+        inTable = true;
+      } else {
+        out.push("<tr>" + cells.map(c => `<td>${formatInlineMd(c)}</td>`).join("") + "</tr>");
+      }
+      continue;
+    }
+    if (/^[-*]\s+/.test(trim)) {
+      if (inTable) { out.push("</tbody></table></div>"); inTable = false; }
+      if (!inList) { out.push("<ul>"); inList = true; }
+      out.push(`<li>${formatInlineMd(trim.replace(/^[-*]\s+/, ""))}</li>`);
+      continue;
+    }
+    closeBlocks();
+    out.push(`<p>${formatInlineMd(trim)}</p>`);
+  }
+  closeBlocks();
+  return out.join("\n");
+}
+
+function openDossier(molId) {
+  const md = DATA && DATA.dossiers ? DATA.dossiers[molId] : "";
+  if (!md) return;
+  document.getElementById("dossierTitle").textContent = `Dossier d'audit IA — ${molId}`;
+  document.getElementById("dossierBody").innerHTML = renderMarkdown(md);
+  document.getElementById("dossierModal").classList.add("open");
+}
+
+function closeDossier() {
+  const el = document.getElementById("dossierModal");
+  if (el) el.classList.remove("open");
+}
+window.addEventListener("keydown", e => { if (e.key === "Escape") closeDossier(); });
+let activeTargetIdx = 0;
+let activeFilter = "all";
+let currentPage = 1;
+let pageSize = 15;
+let selectedPoseId = "";
+let viewer = null;
+
+const I18N = mergeI18n({
+  en: {
+    obsEyebrow: "3D OBSERVATORY · 6 AGING TARGETS",
+    obsPageTitle: "Explore every target and <em>molecule in 3D</em>",
+    obsPageLead: "Switch targets below to inspect benchmark metrics, filter by GPU MD or AI audit status, and rotate each candidate inside its crystal pocket. <a href=\"method.html\" style=\"color:var(--accent-dark);font-weight:600\">Why 4 / 6 targets stay blocked →</a>",
+    fAll: "All",
+    fGpu: "🎮 GPU Validated",
+    fAudited: "AI Audited",
+    fAi: "🤖 AI Design",
+    fDrugs: "Drugs",
+    fCatalog: "Catalog",
+    searchPlaceholder: "Search molecule or source…",
+    colMol: "Molecule",
+    colPhase: "Phase",
+    colScore: "Score",
+    colTanim: "Tanim.",
+    colStatus: "Status",
+    viewerTitle: "3D Catalytic Pocket Viewer",
+    posePlaceholder: "Click any molecule with a 3D pose to inspect it in the binding pocket.",
+    dockedTabUnit: "docked",
+    emptyFilter: "No molecule matches this filter.",
+    showingFmt: (a, b, tot) => `Showing ${a}–${b} of ${tot} candidate${tot > 1 ? 's' : ''}`,
+    prevBtn: "← Prev",
+    nextBtn: "Next →",
+    allBtn: "All",
+    benchOk: "Benchmark PASSED",
+    benchWarn: "Benchmark BLOCKED (< 0.70)",
+    inProg: "pending",
+    cutoffBadge: "3D Hit Cutoff (Q25 actives):",
+    chemblActives: "ChEMBL actives:",
+    noPoseTarget: "No 3D pose available for this target yet."
+  },
+  fr: {
+    obsEyebrow: "OBSERVATOIRE 3D · 6 CIBLES DU VIEILLISSEMENT",
+    obsPageTitle: "Explorez chaque cible et <em>molécule en 3D</em>",
+    obsPageLead: "Sélectionnez une cible pour consulter son benchmark, filtrer par validation GPU MD ou audit IA, et inspecter chaque ligand dans sa poche cristalline. <a href=\"method.html\" style=\"color:var(--accent-dark);font-weight:600\">Pourquoi 4 / 6 cibles restent bloquées →</a>",
+    fAll: "Tous",
+    fGpu: "🎮 Validés GPU",
+    fAudited: "Audités IA",
+    fAi: "🤖 Design IA",
+    fDrugs: "Médicaments",
+    fCatalog: "Catalogue",
+    searchPlaceholder: "Rechercher molécule ou source…",
+    colMol: "Molécule",
+    colPhase: "Phase",
+    colScore: "Score",
+    colTanim: "Tanim.",
+    colStatus: "Statut",
+    viewerTitle: "Visualiseur 3D de la poche catalytique",
+    posePlaceholder: "Clique sur une molécule avec vue 3D pour l'inspecter dans la poche.",
+    dockedTabUnit: "dockés",
+    emptyFilter: "Aucune molécule ne correspond à ce filtre.",
+    showingFmt: (a, b, tot) => `Affichage ${a}–${b} sur ${tot} candidat${tot > 1 ? 's' : ''}`,
+    prevBtn: "← Préc.",
+    nextBtn: "Suiv. →",
+    allBtn: "Tous",
+    benchOk: "Benchmark VALIDÉ",
+    benchWarn: "Benchmark BLOQUÉ (< 0,70)",
+    inProg: "en cours",
+    cutoffBadge: "Seuil Candidat 3D (Q25 actifs) :",
+    chemblActives: "Actifs ChEMBL :",
+    noPoseTarget: "Aucune pose 3D disponible pour cette cible pour le moment."
+  }
+});
+
+function renderTabs() {
+  const el = document.getElementById("targetTabs");
+  el.innerHTML = DATA.targets.map((trg, i) => {
+    const pil = trg.pillar ? `<span class="pillar-tag">[${escHtml(trg.pillar)}]</span>` : "";
+    return `<button class="tab ${i===activeTargetIdx?'active':''}" onclick="selectTarget(${i})">${pil}${escHtml(trg.gene)} (${escHtml(trg.target_id)}) — ${trg.docked_count} ${escHtml(t("dockedTabUnit"))}</button>`;
+  }).join("");
+}
+
+function getTierRank(row) {
+  if (row.audit_verdict === "PROMISING_NOVEL") return 0;
+  if (row.audit_verdict === "REJECTED_CLINICAL_SAFETY") return 4;
+  if (row.audit_verdict) return 3;
+  const st = String(row.status || "");
+  if (st === "CANDIDAT_3D" || st === "PASS_PEARL" || st === "PEARL") return 1;
+  if (st === "PASS_STRONG_HIT") return 2;
+  if (st.startsWith("FAIL_")) return 5;
+  return 3;
+}
+
+function getSortedRows(trg) {
+  const merged = [...trg.pearls, ...trg.top_hits.filter(h => !trg.pearls.some(p => p.id === h.id))];
+  return merged.sort((a, b) => {
+    const ra = getTierRank(a);
+    const rb = getTierRank(b);
+    if (ra !== rb) return ra - rb;
+    const sa = Number(a.consensus_kcal ?? a.score_kcal ?? 0);
+    const sb = Number(b.consensus_kcal ?? b.score_kcal ?? 0);
+    return sa - sb;
+  });
+}
+
+function setFilter(f) {
+  activeFilter = f;
+  currentPage = 1;
+  document.querySelectorAll(".f-chip").forEach(el => {
+    el.classList.toggle("active", el.getAttribute("data-filter") === f);
+  });
+  renderTable();
+}
+
+function onSearchInput() {
+  currentPage = 1;
+  renderTable();
+}
+
+function setPage(p) {
+  currentPage = Math.max(1, p);
+  renderTable();
+  const wrap = document.getElementById("hitsTableWrap");
+  if (wrap) wrap.scrollTop = 0;
+}
+
+function setPageSize(sz) {
+  pageSize = sz;
+  currentPage = 1;
+  renderTable();
+  const wrap = document.getElementById("hitsTableWrap");
+  if (wrap) wrap.scrollTop = 0;
+}
+
+function rowMatchesFilter(row) {
+  const src = String(row.source || "").toLowerCase();
+  if (activeFilter === "gpu" && !row.md_verdict) return false;
+  if (activeFilter === "ai" && !src.includes("ai-design")) return false;
+  if (activeFilter === "broadhub" && !src.includes("broadhub")) return false;
+  if (activeFilter === "chembl" && !src.includes("chembl")) return false;
+  if (activeFilter === "audited" && !row.audit_verdict) return false;
+  const q = (document.getElementById("molSearch")?.value || "").trim().toLowerCase();
+  if (q) {
+    const hay = `${row.name || ""} ${row.source || ""} ${row.phase || ""} ${row.id || ""}`.toLowerCase();
+    if (!hay.includes(q)) return false;
+  }
+  return true;
+}
+
+function updateFilterCounts(allRows) {
+  const counts = {
+    all: allRows.length,
+    gpu: allRows.filter(r => !!r.md_verdict).length,
+    audited: allRows.filter(r => !!r.audit_verdict).length,
+    ai: allRows.filter(r => String(r.source || "").toLowerCase().includes("ai-design")).length,
+    broadhub: allRows.filter(r => String(r.source || "").toLowerCase().includes("broadhub")).length,
+    chembl: allRows.filter(r => String(r.source || "").toLowerCase().includes("chembl")).length
+  };
+  for (const [k, v] of Object.entries(counts)) {
+    const el = document.getElementById("fc-" + k);
+    if (el) el.textContent = `(${v})`;
+  }
+}
+
+function getStatusPill(row) {
+  const fr = (activeLang === "fr");
+  let pill = `<span class="pill s1">STAGE 1</span>`;
+  if (row.audit_verdict === "PROMISING_NOVEL") {
+    pill = `<span class="pill audit-ok">${fr ? 'AUDITÉ IA · PROMETTEUR' : 'AI AUDITED · PROMISING'}</span>`;
+  } else if (row.audit_verdict === "REJECTED_CLINICAL_SAFETY") {
+    pill = `<span class="pill audit-rej">${fr ? 'AUDITÉ IA · ÉCARTÉ' : 'AI AUDITED · REJECTED'}</span>`;
+  } else if (row.audit_verdict) {
+    pill = `<span class="pill audit-other">${fr ? 'AUDITÉ IA' : 'AI AUDITED'}</span>`;
+  } else {
+    const st = String(row.status || "");
+    if (st === "CANDIDAT_3D" || st === "PASS_PEARL" || st === "PEARL") {
+      pill = `<span class="pill cand3d">${fr ? 'CANDIDAT 3D' : '3D HIT'}</span>`;
+    } else if (st === "PASS_STRONG_HIT") {
+      pill = `<span class="pill hit">${fr ? 'HIT FORT 3D' : 'STRONG HIT'}</span>`;
+    } else if (st.startsWith("FAIL_")) {
+      pill = `<span class="pill fail">${fr ? 'ÉCHEC STAGE 2' : 'FAIL STAGE 2'}</span>`;
+    }
+  }
+  const hasDossier = !!(DATA.dossiers && DATA.dossiers[row.id]);
+  if (hasDossier) {
+    pill += `<button type="button" class="btn-mini" onclick="event.stopPropagation(); openDossier('${escHtml(row.id)}')">${escHtml(t("btnDossier"))}</button>`;
+  }
+  if (row.md_verdict) {
+    const reps = Number(row.md_replicates || 1);
+    const stdTxt = (reps > 1 && row.md_rmsd_std_A !== undefined && row.md_rmsd_std_A !== null) ? `±${row.md_rmsd_std_A}` : "";
+    const rmsdTxt = row.md_rmsd_mean_A !== undefined && row.md_rmsd_mean_A !== null ? ` · ${row.md_rmsd_mean_A}${stdTxt} Å` : "";
+    const deepTxt = reps > 1 ? ` ${reps}×${Math.round(row.md_ps || 100)}ps` : "";
+    if (row.md_verdict === "STABLE_BINDER") {
+      pill += `<span class="pill md-ok">🎮 MD${deepTxt} STABLE${rmsdTxt}</span>`;
+    } else if (row.md_verdict === "MARGINAL_BINDER") {
+      pill += `<span class="pill md-warn">🎮 MD${deepTxt} MARGINAL${rmsdTxt}</span>`;
+    } else {
+      pill += `<span class="pill md-bad">🎮 MD${deepTxt} ${fr ? 'INSTABLE' : 'UNSTABLE'}${rmsdTxt}</span>`;
+    }
+  }
+  return pill;
+}
+
+function renderTable() {
+  const trg = DATA.targets[activeTargetIdx];
+  if (!trg) return;
+  const allRows = getSortedRows(trg);
+  updateFilterCounts(allRows);
+  const rows = allRows.filter(rowMatchesFilter);
+  const tbody = document.getElementById("hitsBody");
+  const summaryEl = document.getElementById("tableSummary");
+  const pagerEl = document.getElementById("tablePager");
+  if (rows.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="6" style="color:var(--muted)">${escHtml(t("emptyFilter"))}</td></tr>`;
+    if (summaryEl) summaryEl.textContent = "0";
+    if (pagerEl) pagerEl.innerHTML = "";
+    return;
+  }
+  const effectiveSize = pageSize === 0 ? rows.length : pageSize;
+  const totalPages = Math.max(1, Math.ceil(rows.length / effectiveSize));
+  if (currentPage > totalPages) currentPage = totalPages;
+  const startIdx = (currentPage - 1) * effectiveSize;
+  const pageRows = rows.slice(startIdx, startIdx + effectiveSize);
+  tbody.innerHTML = pageRows.map(row => {
+    const sc = row.consensus_kcal ?? row.score_kcal;
+    const has3d = !!DATA.poses[row.id];
+    const sel = row.id === selectedPoseId ? "selected" : "";
+    return `<tr class="${has3d ? 'clickable' : ''} ${sel}" data-row-id="${escHtml(row.id)}" onclick="showPose('${escHtml(trg.target_id)}','${escHtml(row.id)}',true)">
+      <td><span class="mol-name">${escHtml(row.name)}</span><span class="mol-sub" title="${escHtml(row.source)}">${escHtml(row.source)}</span></td>
+      <td class="col-hide-md">${escHtml(row.phase || '-')}</td>
+      <td class="num-col"><strong>${sc}</strong></td>
+      <td class="num-col col-hide-md">${row.max_tanimoto ?? '-'}</td>
+      <td class="num-col col-hide-md">${row.qed ?? '-'}</td>
+      <td><div class="status-cell">${getStatusPill(row)}</div></td>
+    </tr>`;
+  }).join("");
+  if (summaryEl) {
+    summaryEl.textContent = (I18N[activeLang] || I18N.en).showingFmt(startIdx + 1, startIdx + pageRows.length, rows.length);
+  }
+  if (pagerEl) {
+    pagerEl.innerHTML = `
+      <button type="button" class="pager-btn" onclick="setPage(${currentPage - 1})" ${currentPage <= 1 ? 'disabled' : ''}>${escHtml(t("prevBtn"))}</button>
+      <span>Page ${currentPage} / ${totalPages}</span>
+      <button type="button" class="pager-btn" onclick="setPage(${currentPage + 1})" ${currentPage >= totalPages ? 'disabled' : ''}>${escHtml(t("nextBtn"))}</button>
+      <span class="pager-sep"></span>
+      <button type="button" class="pager-btn ${pageSize === 15 ? 'active' : ''}" onclick="setPageSize(15)">15</button>
+      <button type="button" class="pager-btn ${pageSize === 30 ? 'active' : ''}" onclick="setPageSize(30)">30</button>
+      <button type="button" class="pager-btn ${pageSize === 0 ? 'active' : ''}" onclick="setPageSize(0)">${escHtml(t("allBtn"))}</button>
+    `;
+  }
+}
+
+function updateTargetHeader(trg) {
+  document.getElementById("targetTitle").textContent = `${trg.name} [${trg.uniprot}]`;
+  document.getElementById("targetRationale").textContent = trg.aging_rationale;
+  const benchBadge = trg.benchmark_passed
+    ? `<span class="badge ok">${escHtml(t("benchOk"))} · AUROC : ${trg.auroc ?? '-'}</span>`
+    : `<span class="badge warn">${escHtml(t("benchWarn"))} · AUROC : ${trg.auroc ?? t("inProg")}</span>`;
+  document.getElementById("targetBadges").innerHTML = `
+    ${benchBadge}
+    <span class="badge ${trg.benchmark_passed ? 'ok' : 'warn'}">EF10% : ${trg.ef10 ?? '-'}x</span>
+    <span class="badge">${escHtml(t("cutoffBadge"))} ${trg.pearl_cutoff} kcal/mol</span>
+    <span class="badge">${escHtml(t("chemblActives"))} ${trg.n_known_actives}</span>
+  `;
+}
+
+function selectTarget(idx, requestedMol = "") {
+  activeTargetIdx = idx;
+  currentPage = 1;
+  renderTabs();
+  const trg = DATA.targets[idx];
+  updateTargetHeader(trg);
+  const allRows = getSortedRows(trg);
+  let targetPose = null;
+  if (requestedMol && DATA.poses[requestedMol]) {
+    targetPose = allRows.find(r => r.id === requestedMol) || null;
+  }
+  if (!targetPose) {
+    targetPose = allRows.find(r => !!DATA.poses[r.id]) || null;
+  }
+  selectedPoseId = targetPose ? targetPose.id : "";
+  if (requestedMol && pageSize > 0) {
+    const pos = allRows.filter(rowMatchesFilter).findIndex(r => r.id === requestedMol);
+    if (pos >= 0) currentPage = Math.floor(pos / pageSize) + 1;
+  }
+  renderTable();
+  if (targetPose) {
+    showPose(trg.target_id, targetPose.id, false);
+  } else {
+    renderReceptorOnly(trg);
+  }
+}
+
+function ensureViewer() {
+  const el = document.getElementById("viewer3d");
+  if (!viewer) {
+    viewer = $3Dmol.createViewer(el, { backgroundColor: "#F3F7F6" });
+    el.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (!viewer) return;
+      const dy = e.deltaY !== 0 ? e.deltaY : -(e.wheelDelta || 0);
+      if (!dy) return;
+      const step = Math.min(2.5, Math.max(0.35, Math.abs(dy) / 100));
+      const factor = dy < 0 ? Math.pow(1.12, step) : Math.pow(1 / 1.12, step);
+      viewer.zoom(factor);
+      viewer.render();
+    }, { passive: false, capture: true });
+  }
+  return viewer;
+}
+
+function renderReceptorOnly(trg) {
+  ensureViewer();
+  viewer.clear();
+  const rec = DATA.receptors[trg.target_id];
+  if (rec) {
+    viewer.addModel(rec, "pdb");
+    viewer.setStyle({}, { cartoon: { color: "spectrum", opacity: 0.85 } });
+    viewer.zoomTo({ within: { distance: 12, sel: { x: trg.box.center_x, y: trg.box.center_y, z: trg.box.center_z } } });
+    viewer.render();
+  }
+  document.getElementById("poseMeta").textContent = t("noPoseTarget");
+}
+
+function showPose(tid, poseId, fromUser = false) {
+  const trg = DATA.targets[activeTargetIdx];
+  const allRows = getSortedRows(trg);
+  const row = allRows.find(r => r.id === poseId);
+  const pose = DATA.poses[poseId];
+  if (!row || !pose) return;
+  const parsed = pdbqtToCleanPdb(pose);
+  if (parsed.count === 0) return;
+  let rec = DATA.receptors[tid];
+  let confLabel = "";
+  const confs = Array.isArray(trg.conformations) ? trg.conformations : [];
+  if (parsed.center && confs.length > 0) {
+    let bestDist = Infinity;
+    let bestCid = "";
+    for (const c of confs) {
+      const b = c.box;
+      if (!b) continue;
+      const dx = parsed.center.x - b.center_x;
+      const dy = parsed.center.y - b.center_y;
+      const dz = parsed.center.z - b.center_z;
+      const d2 = dx * dx + dy * dy + dz * dz;
+      if (d2 < bestDist) { bestDist = d2; bestCid = c.pdb_id || ""; }
+    }
+    if (bestCid) {
+      confLabel = bestCid;
+      if (DATA.receptors[`${tid}_${bestCid}`]) rec = DATA.receptors[`${tid}_${bestCid}`];
+    }
+  }
+  if (!rec) return;
+
+  selectedPoseId = poseId;
+  document.querySelectorAll("#hitsBody tr").forEach(tr => {
+    tr.classList.toggle("selected", tr.getAttribute("data-row-id") === poseId);
+  });
+  ensureViewer();
+  viewer.clear();
+  const mRec = viewer.addModel(rec, "pdb");
+  viewer.setStyle({ model: mRec }, { cartoon: { color: "#5F7D8A", opacity: 0.72 } });
+  const mLig = viewer.addModel(parsed.pdb, "pdb");
+  viewer.setStyle({ model: mRec, within: { distance: 4.5, sel: { model: mLig } } }, { cartoon: { color: "#475569", opacity: 0.78 }, stick: { colorscheme: "Jmol", radius: 0.12 } });
+  viewer.setStyle({ model: mRec, resn: ["NAD", "ADP", "ZN"] }, { stick: { colorscheme: "orangeCarbon", radius: 0.17 } });
+  viewer.setStyle({ model: mLig }, { stick: { color: "#059669", radius: 0.25 }, sphere: { color: "#059669", scale: 0.30 } });
+  viewer.zoomTo({ model: mLig }, 450);
+  viewer.zoom(0.85, 450);
+  viewer.render();
+
+  const fr = (activeLang === "fr");
+  const confSpan = confLabel ? ` | Conformation : <code>${escHtml(confLabel)}</code>` : "";
+  const auditLine = row.audit_verdict
+    ? `<br>${fr ? 'Audit IA' : 'AI Audit'} : <code>${escHtml(row.audit_verdict)}</code> — ${escHtml(row.audit_reason || '')}`
+    : '';
+  const reps = Number(row.md_replicates || 1);
+  const mdRunTxt = reps > 1 ? `${reps}×${row.md_ps || 100} ps` : `${row.md_ps || 50} ps`;
+  const mdStdTxt = (reps > 1 && row.md_rmsd_std_A !== undefined && row.md_rmsd_std_A !== null) ? ` ± ${row.md_rmsd_std_A}` : "";
+  const mdDeTxt = (row.md_interaction_kcal !== undefined && row.md_interaction_kcal !== null) ? ` · ΔE OBC2 <code>${row.md_interaction_kcal} kcal/mol</code>` : "";
+  const mdConfTxt = row.md_conformation ? ` · ${escHtml(row.md_conformation)}` : "";
+  const mdLine = row.md_verdict
+    ? `<br>${fr ? 'Validation GPU MD' : 'GPU MD Validation'} (310 K, ${mdRunTxt}${mdConfTxt}, ${escHtml(row.md_platform || 'GPU')}) : <code>${escHtml(row.md_verdict)}</code> · ${fr ? 'RMSD moyen' : 'Mean RMSD'} <code>${row.md_rmsd_mean_A}${mdStdTxt} Å</code> · ${fr ? 'persistance contacts' : 'contact persistence'} <code>${row.md_persistence_pct}%</code>${mdDeTxt}`
+    : '';
+  const dossierBtn = (DATA.dossiers && DATA.dossiers[poseId])
+    ? `<button type="button" class="btn-mini" onclick="openDossier('${escHtml(poseId)}')">${escHtml(t("btnReadDossier"))}</button>`
+    : '';
+  document.getElementById("poseMeta").innerHTML = `
+    <strong>${escHtml(row.name)}</strong> (${escHtml(row.phase || '-')}) — Score : <code>${row.consensus_kcal ?? row.score_kcal} kcal/mol</code> |
+    Tanimoto max ChEMBL : <code>${row.max_tanimoto ?? '-'}</code> |
+    Contacts : <code>${row.contacts || '-'}</code> (${fr ? 'polaires' : 'polar'} : <code>${row.polar || '-'}</code>)${confSpan}<br>
+    ${fr ? 'Résidus' : 'Residues'} : <code>${escHtml(row.residues || '-')}</code>
+    ${auditLine}${mdLine}<br>
+    SMILES : <code>${escHtml(row.smiles)}</code>
+    <div class="pose-actions">
+      <button type="button" class="btn-mini" id="sharePoseBtn" onclick="sharePoseLink('${escHtml(tid)}','${escHtml(poseId)}')">${escHtml(t("btnSharePose"))}</button>
+      ${dossierBtn}
+    </div>
+  `;
+  if (fromUser && window.innerWidth <= 1000) {
+    document.getElementById("viewerPanel")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
+function sharePoseLink(tid, poseId) {
+  const url = `${getSiteBase()}/observatory.html?target=${encodeURIComponent(tid)}&mol=${encodeURIComponent(poseId)}`;
+  try {
+    if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+      window.history.replaceState(null, "", `observatory.html?target=${encodeURIComponent(tid)}&mol=${encodeURIComponent(poseId)}`);
+    }
+  } catch (_e) {}
+  const btn = document.getElementById("sharePoseBtn");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(() => {
+      if (btn) {
+        btn.textContent = t("copied");
+        setTimeout(() => { btn.textContent = t("btnSharePose"); }, 1800);
+      }
+    });
+  }
+}
+
+function onLangChanged() {
+  if (!DATA) return;
+  document.getElementById("updatedAt").textContent = t("updatedPrefix") + (DATA.generated_at_utc || "").replace("T"," ").slice(0,19) + " UTC";
+  renderTabs();
+  const curTarget = DATA.targets[activeTargetIdx];
+  if (curTarget) {
+    updateTargetHeader(curTarget);
+    renderTable();
+    if (selectedPoseId && DATA.poses[selectedPoseId]) {
+      showPose(curTarget.target_id, selectedPoseId, false);
+    }
+  }
+}
+
+function init() {
+  applyStaticI18n();
+  if (!DATA) return;
+  document.getElementById("updatedAt").textContent = t("updatedPrefix") + (DATA.generated_at_utc || "").replace("T"," ").slice(0,19) + " UTC";
+  const params = new URLSearchParams(window.location.search);
+  const reqTarget = params.get("target");
+  const reqMol = params.get("mol");
+  let startIdx = 0;
+  if (reqTarget) {
+    const foundIdx = DATA.targets.findIndex(trg => trg.target_id === reqTarget);
+    if (foundIdx >= 0) startIdx = foundIdx;
+  }
+  renderTabs();
+  selectTarget(startIdx, reqMol || "");
+}
+
+let _resizeTimer = null;
+window.addEventListener("resize", () => {
+  clearTimeout(_resizeTimer);
+  _resizeTimer = setTimeout(() => { if (viewer) { viewer.resize(); viewer.render(); } }, 150);
+});
+window.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>
