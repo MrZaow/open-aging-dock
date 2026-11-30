@@ -172,19 +172,7 @@ def run_explicit_water_md(
 
     plat, props = _select_platform(platform_pref)
     plat_name = plat.getName()
-    try:
-        dev = plat.getPropertyValue if False else ""
-    except Exception:
-        dev = ""
 
-    integrator = openmm.LangevinMiddleIntegrator(
-        temp_k * unit.kelvin, 1.0 / unit.picosecond, 0.002 * unit.picosecond
-    )
-    sim = app.Simulation(modeller.topology, system, integrator, plat, props)
-    # Add dummy topology atoms for OpenMM Simulation? Wait: system has n_solv_prot + n_lig particles,
-    # whereas modeller.topology has only n_solv_prot atoms! OpenMM allows Simulation when Topology matches
-    # only if we don't call PDBReporter; build extended Topology cleanly to stay 100% consistent:
-    del sim
     ext_top = app.Topology()
     ext_top.setPeriodicBoxVectors(modeller.topology.getPeriodicBoxVectors())
     atom_map = {}
@@ -220,8 +208,9 @@ def run_explicit_water_md(
     prod_ps = 50.0 if benchmark_speed else float(ns) * 1000.0
     dt_ps = 0.002
     total_steps = max(5000, int(round(prod_ps / dt_ps)))
-    sample_interval = max(250, min(2500, total_steps // 20))
+    sample_interval = max(250, total_steps // 100)
     n_blocks = max(1, total_steps // sample_interval)
+    log_every = max(1, n_blocks // 10)
 
     ref_ca_A = solv_pos_nm[ca_indices] * 10.0
     ref_lig_A = lig_xyz_A[heavy_mask]
@@ -246,7 +235,7 @@ def run_explicit_water_md(
     rmsd_series = []
     contact_counts = []
     t_prod0 = time.time()
-    for _ in range(n_blocks):
+    for blk_idx in range(n_blocks):
         sim.step(sample_interval)
         st = sim.context.getState(getPositions=True, enforcePeriodicBox=False)
         coords_A = np.array(st.getPositions(asNumpy=True).value_in_unit(unit.angstrom), dtype=float)
@@ -261,6 +250,7 @@ def run_explicit_water_md(
         aligned_lig = _kabsch_align(coords_A[ca_indices], ref_ca_A, lig_coords_unwrapped_A)
         rmsd = float(np.sqrt(((aligned_lig - ref_lig_A) ** 2).sum(axis=1).mean()))
         rmsd_series.append(round(rmsd, 3))
+        n_c = 0
         if pocket_heavy_idx:
             dmat = np.linalg.norm(
                 coords_A[pocket_heavy_idx][:, None, :] - lig_coords_unwrapped_A[None, :, :],
@@ -269,11 +259,25 @@ def run_explicit_water_md(
             n_c = int((dmat.min(axis=1) <= 4.5).sum())
             contact_counts.append(n_c)
 
+        if (blk_idx + 1) % log_every == 0 or (blk_idx + 1) == n_blocks:
+            elapsed_ps_cur = (blk_idx + 1) * sample_interval * dt_ps
+            elapsed_s_cur = max(0.01, time.time() - t_prod0)
+            speed_ns_day = (elapsed_ps_cur / 1000.0) / (elapsed_s_cur / 86400.0)
+            rem_ps = max(0.0, prod_ps - elapsed_ps_cur)
+            eta_min = (rem_ps / 1000.0) / max(0.01, speed_ns_day) * 1440.0
+            print(
+                f"[{sub_id}] {elapsed_ps_cur:.0f}/{prod_ps:.0f} ps | RMSD={rmsd:.2f} A | contacts={n_c} | {speed_ns_day:.1f} ns/day | ETA {eta_min:.1f} min",
+                flush=True,
+            )
+
     t_prod = max(0.01, time.time() - t_prod0)
     ns_per_day = round((prod_ps / 1000.0) / (t_prod / 86400.0), 2)
     eta_5ns_hours = round((5.0 / max(0.01, ns_per_day)) * 24.0, 2)
 
     rmsd_mean = round(float(np.mean(rmsd_series)), 3)
+    rmsd_std = round(float(np.std(rmsd_series)), 3)
+    tail_idx = max(0, int(len(rmsd_series) * 0.8))
+    rmsd_last1ns = round(float(np.mean(rmsd_series[tail_idx:])), 3)
     rmsd_final = float(rmsd_series[-1])
     persist_pct = round(100.0 * sum(1 for c in contact_counts if c >= 4) / max(1, len(contact_counts)), 1)
     verdict = "STABLE_EXPLICIT" if (rmsd_mean <= 3.0 and persist_pct >= 80.0) else ("MARGINAL_EXPLICIT" if rmsd_mean <= 4.5 else "UNSTABLE_EXPLICIT")
@@ -295,11 +299,14 @@ def run_explicit_water_md(
         "eta_5ns_hours": eta_5ns_hours,
         "verdict": verdict,
         "rmsd_mean_A": rmsd_mean,
+        "rmsd_std_A": rmsd_std,
+        "rmsd_last1ns_mean_A": rmsd_last1ns,
         "rmsd_final_A": rmsd_final,
         "rmsd_max_A": round(float(max(rmsd_series)), 3),
         "contact_persistence_pct": persist_pct,
         "contacts_mean": round(float(np.mean(contact_counts)) if contact_counts else 0.0, 1),
         "heavy_lig_atoms": heavy_lig_count,
+        "rmsd_series": rmsd_series,
         "validated_at_utc": datetime.now(timezone.utc).isoformat(),
     }
 

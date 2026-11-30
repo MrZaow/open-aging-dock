@@ -241,11 +241,15 @@
               <td><strong>AI_PERI_07</strong></td>
               <td data-i18n="rAi7">AI De Novo (-CONH₂)</td>
               <td class="num">51.5% · 0.970</td>
-              <td class="num" data-i18n="vRunning">5 ns running…</td>
-              <td><span class="badge-warn" data-i18n="vMid">Intermediate</span></td>
+              <td class="num" data-i18n="vDrift">4.40 Å at 1 ns (stopped)</td>
+              <td><span class="badge-warn" data-i18n="vSuperseded">Superseded</span></td>
             </tr>
           </tbody>
         </table>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+        <a class="btn-secondary" href="https://github.com/MrZaow/open-aging-dock/blob/main/dossiers/_RAPPORT_niveau3BC_boltz2_explicit5ns.md" target="_blank" rel="noopener noreferrer" data-i18n="btnReport3BC">📄 Full Level-3B &amp; 3C Report</a>
+        <a class="btn-secondary" href="https://github.com/MrZaow/open-aging-dock/blob/main/dossiers/_RAPPORT_niveau3A_pre_wetlab.md" target="_blank" rel="noopener noreferrer" data-i18n="btnReport3A">📊 Level-3A Pre-Wet-Lab Report</a>
       </div>
     </section>
 
@@ -337,8 +341,10 @@ const COPY = {
     vTopRep: "Top Repurposing",
     vTopNov: "Top Novel Candidate",
     vSplit: "Divergent (Boltz-2 Low)",
-    vMid: "Intermediate",
-    vRunning: "5 ns running…",
+    vSuperseded: "Superseded",
+    vDrift: "4.40 Å at 1 ns (stopped)",
+    btnReport3BC: "📄 Full Level-3B & 3C Report",
+    btnReport3A: "📊 Level-3A Pre-Wet-Lab Report",
     s5Num: "05 / Honest Limits & Next Step",
     s5Title: "What computers cannot prove alone",
     s5Body: "Even 5 ns explicit-water MD and Boltz-2 are still <em>in silico</em> predictions — not proof that a molecule inhibits an enzyme in a test tube or extends healthspan in an organism. Our next milestone is an open, independently run 8-point recombinant human <code>15-PGDH</code> <strong>IC50 assay</strong> comparing <code>losmapimod</code> and <code>AI_PERI_08</code> directly against <code>SW033291</code> (plus an NMDA GluN2B selectivity check on <code>AI_PERI_08</code>), publishing every raw curve whether positive or negative.",
@@ -395,8 +401,10 @@ const COPY = {
     vTopRep: "N°1 Repositionnement",
     vTopNov: "N°1 Molécule inédite",
     vSplit: "Divergent (Boltz-2 bas)",
-    vMid: "Intermédiaire",
-    vRunning: "5 ns en cours…",
+    vSuperseded: "Surclassé",
+    vDrift: "Dérive 4,40 Å à 1 ns (interrompu)",
+    btnReport3BC: "📄 Rapport complet Niveau 3B+3C",
+    btnReport3A: "📊 Rapport Niveau 3A Pré-Labo",
     s5Num: "05 / Limites honnêtes & suite",
     s5Title: "Ce que l’ordinateur seul ne peut pas prouver",
     s5Body: "Même 5 ns d’eau explicite et Boltz-2 restent des prédictions <em>in silico</em> — pas une preuve d’inhibition réelle en éprouvette ni de gain de longévité. Notre prochain jalon est un test indépendant <strong>IC50 en 8 points</strong> sur enzyme humaine recombinante <code>15-PGDH</code> comparant <code>losmapimod</code> et <code>AI_PERI_08</code> directement à <code>SW033291</code> (avec contre-criblage NMDA GluN2B pour <code>AI_PERI_08</code>), en publiant toutes les courbes brutes positives comme négatives.",

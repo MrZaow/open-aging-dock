@@ -423,6 +423,7 @@
       <div class="live-panel-head" style="margin-bottom:4px">
         <h2 class="sec-title" data-i18n="finTitle">Pre-Lab Finalists (15-PGDH Muscle Regeneration)</h2>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a class="btn-mini" href="https://github.com/MrZaow/open-aging-dock/blob/main/dossiers/_RAPPORT_niveau3BC_boltz2_explicit5ns.md" target="_blank" rel="noopener noreferrer" style="text-decoration:none;margin-left:0" data-i18n="finReport3bc">📄 Level-3B/3C Report</a>
           <a class="btn-mini" href="https://colab.research.google.com/github/MrZaow/open-aging-dock/blob/main/notebooks/boltz2_level3b_15pgdh.ipynb" target="_blank" rel="noopener noreferrer" style="text-decoration:none;margin-left:0" data-i18n="finColab">🧪 Boltz-2 Colab (Level 3B)</a>
           <a class="btn-mini" href="https://github.com/MrZaow/open-aging-dock/blob/main/dossiers/_RAPPORT_niveau3A_pre_wetlab.md" target="_blank" rel="noopener noreferrer" style="text-decoration:none;margin-left:0" data-i18n="finReport">📊 Level-3A Report</a>
         </div>
@@ -617,6 +618,7 @@ const I18N = {
     guideLink: "Guide (join.txt)",
     handlePlaceholder: "🏆 Handle or @GitHub (optional)",
     finTitle: "Pre-Lab Finalists (15-PGDH Muscle Regeneration)",
+    finReport3bc: "📄 Level-3B/3C Report",
     finColab: "🧪 Boltz-2 Colab (Level 3B)",
     finReport: "📊 Level-3A Report",
     finSub: "Two top candidates survived all 3 independent virtual checks (3D docking, 5 ns water MD, and Boltz-2 co-folding) head-to-head against the real drug SW033291.",
@@ -694,7 +696,7 @@ const I18N = {
     finCards: {
       "15pgdh_AI_PERI_08": { role: "AI De Novo · #1 Novel", cls: "ai", desc: "Alkyne-free non-BBB design (-COO⁻ at pH 7.4). Novel InChIKey (0 hits in PubChem/ChEMBL). Tighter than SW033291 in 5 ns explicit water (2.22 Å, 52.5 contacts).", boltz: "Boltz-2: 81.3% (ipTM 0.981)", md5ns: "5 ns MD: 2.22 Å (100%)", mdClass: "ok" },
       "15pgdh_BROAD_02565": { role: "Phase 3 · #1 Repurposing", cls: "drug", desc: "Losmapimod (clinical p38 MAPK). Clean clinical safety, low hERG, passed BOTH Boltz-2 co-folding (86.6%, #1 finalist) and 5 ns explicit water MD (2.51 Å).", boltz: "Boltz-2: 86.6% (ipTM 0.970)", md5ns: "5 ns MD: 2.51 Å (100%)", mdClass: "ok" },
-      "15pgdh_AI_PERI_07": { role: "AI De Novo", cls: "ai", desc: "Neutral N-acylated amide (-CONH₂, QED 0.74, 5 polar contacts). Independently audited PROMISING_NOVEL by Claude Opus; intermediate in Boltz-2 (51.5%).", boltz: "Boltz-2: 51.5% (ipTM 0.970)", md5ns: "MD 50ps: 1.98 Å", mdClass: "ok" },
+      "15pgdh_AI_PERI_07": { role: "AI De Novo · Superseded", cls: "ai", desc: "Neutral N-acylated amide (-CONH₂, QED 0.74). Intermediate in Boltz-2 (51.5%) and drifted to 4.40 Å at 1 ns in explicit water (stopped; superseded by AI_PERI_08_COO).", boltz: "Boltz-2: 51.5% (ipTM 0.970)", md5ns: "1 ns MD: 4.40 Å drift (stopped)", mdClass: "warn" },
       "15pgdh_BROAD_01797": { role: "Approved Drug", cls: "drug", desc: "Filgotinib (JAK1, Phase 4). Very tight in pure 5 ns water MD (1.50 Å, 100% contacts), but downgraded by Boltz-2 affinity (31.1% p_bind) — kept transparently as a divergent case.", boltz: "Boltz-2: 31.1% (flagged)", boltzWarn: true, md5ns: "5 ns MD: 1.50 Å (100%)", mdClass: "ok" }
     }
   },
@@ -740,6 +742,7 @@ const I18N = {
     guideLink: "Guide (join.txt)",
     handlePlaceholder: "🏆 Pseudo ou @GitHub (optionnel)",
     finTitle: "Finalistes Pré-Labo (15-PGDH · Régénération musculaire)",
+    finReport3bc: "📄 Rapport 3B+3C",
     finColab: "🧪 Boltz-2 Colab (Niveau 3B)",
     finReport: "📊 Rapport Niveau 3A",
     finSub: "Deux candidats ont franchi les 3 filtres virtuels indépendants (docking 3D, dynamique en eau 5 ns et co-folding Boltz-2) face au vrai médicament étalon SW033291.",
@@ -817,7 +820,7 @@ const I18N = {
     finCards: {
       "15pgdh_AI_PERI_08": { role: "AI De Novo · N°1 Inédit", cls: "ai", desc: "Design sans alcyne ni passage cerveau (-COO⁻ à pH 7,4). InChIKey inédit (absent de PubChem/ChEMBL). Fait jeu égal et dépasse SW033291 sur 5 ns en eau explicite (2,22 Å, 52,5 contacts).", boltz: "Boltz-2 : 81,3 % (ipTM 0,981)", md5ns: "MD 5 ns : 2,22 Å (100 %)", mdClass: "ok" },
       "15pgdh_BROAD_02565": { role: "Phase 3 · N°1 Repositionnement", cls: "drug", desc: "Losmapimod (p38 MAPK clinique). Profil sécurité solide, hERG faible, valide à la fois Boltz-2 (86,6 %, n°1 finaliste) et 5 ns d'eau explicite (2,51 Å, 100 % contacts).", boltz: "Boltz-2 : 86,6 % (ipTM 0,970)", md5ns: "MD 5 ns : 2,51 Å (100 %)", mdClass: "ok" },
-      "15pgdh_AI_PERI_07": { role: "AI De Novo", cls: "ai", desc: "Amide N-acylé neutre (-CONH₂, QED 0,74, 5 contacts polaires). Approuvé PROMISING_NOVEL par Claude Opus ; score intermédiaire sous Boltz-2 (51,5 %).", boltz: "Boltz-2 : 51,5 % (ipTM 0,970)", md5ns: "MD 50ps : 1,98 Å", mdClass: "ok" },
+      "15pgdh_AI_PERI_07": { role: "AI De Novo · Surclassé", cls: "ai", desc: "Amide N-acylé neutre (-CONH₂, QED 0,74). Score intermédiaire sous Boltz-2 (51,5 %) et dérive à 4,40 Å dès 1 ns en eau explicite (interrompu ; surclassé par AI_PERI_08_COO).", boltz: "Boltz-2 : 51,5 % (ipTM 0,970)", md5ns: "MD 1 ns : dérive 4,40 Å (stoppé)", mdClass: "warn" },
       "15pgdh_BROAD_01797": { role: "Médicament", cls: "drug", desc: "Filgotinib (JAK1, Phase 4). Très stable en physique pure sur 5 ns (1,50 Å, 100 % contacts), mais déclassé par l'affinité Boltz-2 (31,1 % p_bind) — conservé en toute transparence comme cas divergent.", boltz: "Boltz-2 : 31,1 % (signalé)", boltzWarn: true, md5ns: "MD 5 ns : 1,50 Å (100 %)", mdClass: "ok" }
     }
   }
