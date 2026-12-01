@@ -1875,5 +1875,86 @@
     "audited_by": "agent-8df1e0",
     "agent_tool": "claude-code",
     "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL113346": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Une seule mesure, negative (endotheline a 32000 nM). Mais c'est un N-(isoxazolyl)sulfanilamide, chassis du sulfaphenazole : inhibition du CYP2C9 et aniline primaire generatrice de metabolite reactif, ni l'une ni l'autre testee. Point favorable : cLogP 2.72 et un sulfonamide acide, bioisostere du carboxylate.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL113346.md",
+    "audited_at_utc": "2026-11-29T20:43:49.379833+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL121745": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Une seule mesure, negative (nicotinique alpha3-beta4 a 5200 nM). La reserve est pharmacocinetique : c'est un ester benzoique d'alcool primaire, substrat rapide des esterases plasmatiques — l'espece amarree ne circulera pas. Et sa partie amine est un pharmacophore aminergique non teste.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL121745.md",
+    "audited_at_utc": "2026-11-29T20:43:49.769678+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL123947": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Quatre MIC entre 32 et 128 ug/mL, donc negatives, dans une unite que le filtre ne lit pas : meme verdict propre que pour la molecule du vivier active a 1 ug/mL. Aucune cible humaine testee, alors que son amine secondaire libre entre deux aromatiques est un pharmacophore aminergique.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL123947.md",
+    "audited_at_utc": "2026-11-29T20:43:50.168147+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL115994": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Inhibiteur de CDK2 a 67 nM, deux essais concordants, cinquieme de la serie des aminopyrazoles du vivier — serie dont la puissance s'etend sur un facteur 17 pour 1.235 kcal/mol d'ecart au score. Un blocage G1/S nanomolaire contredit la finalite regenerative du programme.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL115994.md",
+    "audited_at_utc": "2026-11-29T20:48:08.080891+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL101312": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "QED 0.877 et cLogP 2.97, parmi les plus bas du projet, pour une seule mesure : H1 a 1318 nM. Troisieme d'un trio du vivier teste sur H1 et sur rien d'autre. Sa benzylpiperazine est portee par 10 molecules du vivier dont les mesurees sont nanomolaires sur D4.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL101312.md",
+    "audited_at_utc": "2026-11-29T20:48:09.441529+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL3317848": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Inhibiteur de TASK-1 a 3000 nM avec 10x de selectivite sur TASK-3 : micromolaire, donc propre pour le filtre, mais c'est un canal potassique du myocarde auriculaire. Aucun hERG n'existe. Et le chassis bis-anilide est un liant proteique non specifique frequent.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL3317848.md",
+    "audited_at_utc": "2026-11-29T20:48:09.901604+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL3317853": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Memes valeurs que son congener du vivier sur TASK-1 (3000 nM) : le trifluoromethyle ajoute ne change rien a la puissance et porte le cLogP de 4.50 a 5.52. Canal potassique du myocarde auriculaire, aucun hERG teste. Dispersion inter-conformations de 1.014 contre 0.382 pour son jumeau.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL3317853.md",
+    "audited_at_utc": "2026-11-29T20:48:10.307026+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_BROAD_01432": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Prototype des antivitamines K, commercialise, 922 mesures dans ChEMBL — et le filtre annonce 0. NQO1 a 1 nM, GPR35 39 nM, CYP2C9 300 nM. La NQO1 est une oxydoreductase a NAD(P)H, nouvelle instance de la convergence vers les sites a dinucleotide. Rejet sur le risque hemorragique.",
+    "dossier_path": "dossiers/15pgdh_BROAD_01432.md",
+    "audited_at_utc": "2026-11-30T08:08:02.688407+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_BROAD_02086": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Antagoniste du recepteur LPA1 a Ki 48 nM — le filtre annonce 0 mesure, et aucune publication ne porte son nom : seule la resolution par le nom pouvait reveler cette activite. C'est aussi le mieux score des 20. LPA1 est un recepteur de mediateur lipidique, comme les recepteurs EP de la PGE2.",
+    "dossier_path": "dossiers/15pgdh_BROAD_02086.md",
+    "audited_at_utc": "2026-11-30T08:08:05.126698+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
   }
 }
