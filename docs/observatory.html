@@ -357,6 +357,26 @@
       .kpi-strip { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:14px 10px; padding:14px 4px; margin-bottom:26px; }
       .kpi-num { font-size:24px; }
     }
+
+    /* Observatory Plain-Language Viewer Card */
+    .pose-legend { display:flex; flex-wrap:wrap; align-items:center; gap:10px; font-size:11.5px; color:var(--muted); margin-bottom:10px; padding-bottom:8px; border-bottom:1px solid var(--border); }
+    .leg-item { display:inline-flex; align-items:center; gap:5px; }
+    .leg-dot { width:8px; height:8px; border-radius:50%; display:inline-block; flex-shrink:0; }
+    .pose-title-row { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:8px; }
+    .pose-title-row strong { font-size:15px; color:var(--text); }
+    .pose-cards { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; margin:8px 0 10px; }
+    .pose-card { background:var(--surface-alt); border:1px solid var(--border); border-radius:10px; padding:8px 10px; }
+    .pose-card.ok { background:var(--accent-soft); border-color:var(--accent-border); }
+    .pose-card.warn { background:var(--warn-soft); border-color:var(--warn-border); }
+    .pose-card.bad { background:var(--bad-soft); border-color:var(--bad-border); }
+    .pose-card-k { font-size:10.5px; text-transform:uppercase; letter-spacing:0.03em; color:var(--muted); font-weight:600; }
+    .pose-card-v { font-size:12.5px; font-weight:700; color:var(--text); margin-top:2px; line-height:1.25; }
+    .pose-card-sub { font-family:var(--mono); font-size:11px; color:var(--text-2); margin-top:3px; }
+    .pose-audit-box { font-size:12.5px; line-height:1.45; color:var(--text-2); background:var(--bg); border:1px solid var(--border); border-radius:9px; padding:8px 10px; margin-bottom:10px; }
+    .pose-details { margin-top:10px; border:1px solid var(--border); border-radius:10px; background:var(--bg); padding:8px 11px; font-size:12px; }
+    .pose-details summary { cursor:pointer; font-weight:600; color:var(--text-2); }
+    .pose-tech { margin-top:8px; line-height:1.6; color:var(--text-2); overflow-wrap:anywhere; }
+    @media (max-width: 600px) { .pose-cards { grid-template-columns:1fr; } }
   </style>
 </head>
 <body>
@@ -397,7 +417,7 @@
       <div>
         <div class="hero-eyebrow" data-i18n="obsEyebrow">3D OBSERVATORY · 6 AGING TARGETS</div>
         <h1 data-i18n-html="obsPageTitle">Explore every target and <em>molecule in 3D</em></h1>
-        <p class="page-lead" data-i18n-html="obsPageLead">Switch targets below to inspect benchmark metrics, filter by GPU MD or AI audit status, and rotate each candidate inside its crystal pocket. <a href="method.html" style="color:var(--accent-dark);font-weight:600">Why 4 / 6 targets stay blocked →</a></p>
+        <p class="page-lead" data-i18n-html="obsPageLead">Switch targets below to inspect benchmark metrics, filter by GPU MD or AI audit status, and rotate each candidate inside its crystal pocket. <a href="method.html" style="color:var(--accent-dark);font-weight:600">Why 3 / 6 targets stay blocked →</a></p>
       </div>
       <div class="sub-mini" id="updatedAt"></div>
     </section>
@@ -764,7 +784,7 @@ const I18N = mergeI18n({
   en: {
     obsEyebrow: "3D OBSERVATORY · 6 AGING TARGETS",
     obsPageTitle: "Explore every target and <em>molecule in 3D</em>",
-    obsPageLead: "Switch targets below to inspect benchmark metrics, filter by GPU MD or AI audit status, and rotate each candidate inside its crystal pocket. <a href=\"method.html\" style=\"color:var(--accent-dark);font-weight:600\">Why 4 / 6 targets stay blocked →</a>",
+    obsPageLead: "Switch targets below to inspect benchmark metrics, filter by GPU MD or AI audit status, and rotate each candidate inside its crystal pocket. <a href=\"method.html\" style=\"color:var(--accent-dark);font-weight:600\">Why 3 / 6 targets stay blocked →</a>",
     fAll: "All",
     fGpu: "🎮 GPU Validated",
     fAudited: "AI Audited",
@@ -795,7 +815,7 @@ const I18N = mergeI18n({
   fr: {
     obsEyebrow: "OBSERVATOIRE 3D · 6 CIBLES DU VIEILLISSEMENT",
     obsPageTitle: "Explorez chaque cible et <em>molécule en 3D</em>",
-    obsPageLead: "Sélectionnez une cible pour consulter son benchmark, filtrer par validation GPU MD ou audit IA, et inspecter chaque ligand dans sa poche cristalline. <a href=\"method.html\" style=\"color:var(--accent-dark);font-weight:600\">Pourquoi 4 / 6 cibles restent bloquées →</a>",
+    obsPageLead: "Sélectionnez une cible pour consulter son benchmark, filtrer par validation GPU MD ou audit IA, et inspecter chaque ligand dans sa poche cristalline. <a href=\"method.html\" style=\"color:var(--accent-dark);font-weight:600\">Pourquoi 3 / 6 cibles restent bloquées →</a>",
     fAll: "Tous",
     fGpu: "🎮 Validés GPU",
     fAudited: "Audités IA",
@@ -1116,17 +1136,50 @@ function showPose(tid, poseId, fromUser = false) {
   viewer.setStyle({ model: mRec }, { cartoon: { color: "#5F7D8A", opacity: 0.72 } });
   const mLig = viewer.addModel(parsed.pdb, "pdb");
   viewer.setStyle({ model: mRec, within: { distance: 4.5, sel: { model: mLig } } }, { cartoon: { color: "#475569", opacity: 0.78 }, stick: { colorscheme: "Jmol", radius: 0.12 } });
-  viewer.setStyle({ model: mRec, resn: ["NAD", "ADP", "ZN"] }, { stick: { colorscheme: "orangeCarbon", radius: 0.17 } });
+  viewer.setStyle({ model: mRec, resn: ["NAD", "ADP", "ZN", "NA7", "HSX"] }, { stick: { colorscheme: "orangeCarbon", radius: 0.17 } });
   viewer.setStyle({ model: mLig }, { stick: { color: "#059669", radius: 0.25 }, sphere: { color: "#059669", scale: 0.30 } });
   viewer.zoomTo({ model: mLig }, 450);
   viewer.zoom(0.85, 450);
   viewer.render();
 
   const fr = (activeLang === "fr");
+  const scoreVal = Number(row.consensus_kcal ?? row.score_kcal ?? 0);
+  const bindTxt = scoreVal <= -10.5
+    ? (fr ? "Très forte" : "Very strong")
+    : (scoreVal <= -9.5 ? (fr ? "Forte" : "Strong") : (fr ? "Bonne" : "Good"));
+  const tanim = row.max_tanimoto;
+  const novTxt = (tanim === null || tanim === undefined || tanim === "")
+    ? "-"
+    : (Number(tanim) < 0.20 ? (fr ? "Très inédite" : "Highly novel") : (Number(tanim) < 0.35 ? (fr ? "Structure nouvelle" : "Novel scaffold") : (fr ? "Proche d'actifs" : "Known-like")));
+
+  let mdCardCls = "";
+  let mdValTxt = fr ? "Non testée" : "Not tested yet";
+  let mdSubTxt = "—";
+  if (row.md_verdict) {
+    const v = String(row.md_verdict);
+    if (v.startsWith("STABLE")) {
+      mdCardCls = "ok";
+      mdValTxt = fr ? "Stable dans la poche" : "Stable in pocket";
+    } else if (v.startsWith("MARGINAL")) {
+      mdCardCls = "warn";
+      mdValTxt = fr ? "Tenue moyenne" : "Moderate hold";
+    } else {
+      mdCardCls = "bad";
+      mdValTxt = fr ? "Instable" : "Unstable";
+    }
+    mdSubTxt = `RMSD ${row.md_rmsd_mean_A ?? '-'} Å · ${row.md_persistence_pct ?? '-'}%`;
+  }
+
+  let auditBlock = "";
+  if (row.audit_verdict) {
+    const av = String(row.audit_verdict);
+    const avLabel = av === "PROMISING_NOVEL"
+      ? (fr ? "Prometteur" : "Promising")
+      : (av === "REJECTED_CLINICAL_SAFETY" ? (fr ? "Rejet sécurité" : "Safety flag") : (fr ? "À approfondir" : "Needs data"));
+    auditBlock = `<div class="pose-audit-box"><strong>${fr ? "Avis IA" : "AI Verdict"} · ${escHtml(avLabel)} :</strong> ${escHtml(row.audit_reason || '')}</div>`;
+  }
+
   const confSpan = confLabel ? ` | Conformation : <code>${escHtml(confLabel)}</code>` : "";
-  const auditLine = row.audit_verdict
-    ? `<br>${fr ? 'Audit IA' : 'AI Audit'} : <code>${escHtml(row.audit_verdict)}</code> — ${escHtml(row.audit_reason || '')}`
-    : '';
   const reps = Number(row.md_replicates || 1);
   const mdRunTxt = reps > 1 ? `${reps}×${row.md_ps || 100} ps` : `${row.md_ps || 50} ps`;
   const mdStdTxt = (reps > 1 && row.md_rmsd_std_A !== undefined && row.md_rmsd_std_A !== null) ? ` ± ${row.md_rmsd_std_A}` : "";
@@ -1138,17 +1191,47 @@ function showPose(tid, poseId, fromUser = false) {
   const dossierBtn = (DATA.dossiers && DATA.dossiers[poseId])
     ? `<button type="button" class="btn-mini" onclick="openDossier('${escHtml(poseId)}')">${escHtml(t("btnReadDossier"))}</button>`
     : '';
+  const legendHtml = fr
+    ? `<span class="leg-item"><span class="leg-dot" style="background:#059669"></span>Vert : molécule candidate</span><span class="leg-item"><span class="leg-dot" style="background:#EA580C"></span>Orange : cofacteur naturel</span><span class="leg-item"><span class="leg-dot" style="background:#64748B"></span>Gris : enzyme cible</span>`
+    : `<span class="leg-item"><span class="leg-dot" style="background:#059669"></span>Green: candidate molecule</span><span class="leg-item"><span class="leg-dot" style="background:#EA580C"></span>Orange: natural cofactor</span><span class="leg-item"><span class="leg-dot" style="background:#64748B"></span>Gray: target enzyme</span>`;
+
   document.getElementById("poseMeta").innerHTML = `
-    <strong>${escHtml(row.name)}</strong> (${escHtml(row.phase || '-')}) — Score : <code>${row.consensus_kcal ?? row.score_kcal} kcal/mol</code> |
-    Tanimoto max ChEMBL : <code>${row.max_tanimoto ?? '-'}</code> |
-    Contacts : <code>${row.contacts || '-'}</code> (${fr ? 'polaires' : 'polar'} : <code>${row.polar || '-'}</code>)${confSpan}<br>
-    ${fr ? 'Résidus' : 'Residues'} : <code>${escHtml(row.residues || '-')}</code>
-    ${auditLine}${mdLine}<br>
-    SMILES : <code>${escHtml(row.smiles)}</code>
+    <div class="pose-legend">${legendHtml}</div>
+    <div class="pose-title-row">
+      <strong>${escHtml(row.name)}</strong>
+      <span class="badge">${escHtml(row.phase || '-')}</span>
+    </div>
+    <div class="pose-cards">
+      <div class="pose-card ok">
+        <div class="pose-card-k">${fr ? "Accroche 3D" : "3D Binding"}</div>
+        <div class="pose-card-v">${escHtml(bindTxt)}</div>
+        <div class="pose-card-sub">${row.consensus_kcal ?? row.score_kcal} kcal/mol</div>
+      </div>
+      <div class="pose-card">
+        <div class="pose-card-k">${fr ? "Originalité" : "Novelty"}</div>
+        <div class="pose-card-v">${escHtml(novTxt)}</div>
+        <div class="pose-card-sub">Tanimoto ${tanim ?? '-'}</div>
+      </div>
+      <div class="pose-card ${mdCardCls}">
+        <div class="pose-card-k">${fr ? "Tenue à 37 °C" : "37 °C Stability"}</div>
+        <div class="pose-card-v">${escHtml(mdValTxt)}</div>
+        <div class="pose-card-sub">${escHtml(mdSubTxt)}</div>
+      </div>
+    </div>
+    ${auditBlock}
     <div class="pose-actions">
       <button type="button" class="btn-mini" id="sharePoseBtn" onclick="sharePoseLink('${escHtml(tid)}','${escHtml(poseId)}')">${escHtml(t("btnSharePose"))}</button>
       ${dossierBtn}
     </div>
+    <details class="pose-details">
+      <summary>${fr ? "Détails techniques &amp; SMILES" : "Technical details &amp; SMILES"}</summary>
+      <div class="pose-tech">
+        Contacts : <code>${row.contacts || '-'}</code> (${fr ? 'polaires' : 'polar'} : <code>${row.polar || '-'}</code>)${confSpan}<br>
+        ${fr ? 'Résidus' : 'Residues'} : <code>${escHtml(row.residues || '-')}</code>
+        ${mdLine}<br>
+        SMILES : <code>${escHtml(row.smiles)}</code>
+      </div>
+    </details>
   `;
   if (fromUser && window.innerWidth <= 1000) {
     document.getElementById("viewerPanel")?.scrollIntoView({ behavior: "smooth", block: "start" });
