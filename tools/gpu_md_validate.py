@@ -114,6 +114,7 @@ def _append_mmff94_ligand(
     system: openmm.System,
     mol_h: Chem.Mol,
     lig_xyz_nm: np.ndarray,
+    constrain_hbonds: bool = True,
 ) -> list[int]:
     """Parameterize RDKit ligand with MMFF94 + OBC2 and append to OpenMM System."""
     mp = AllChem.MMFFGetMoleculeProperties(mol_h, mmffVariant="MMFF94")
@@ -170,7 +171,14 @@ def _append_mmff94_ligand(
         if bp is not None:
             kb_openmm = float(bp[1]) * 60221.4  # mdyne/A -> kJ/(mol*nm^2)
             r0_nm = float(bp[2]) * 0.1
-            bond_force.addBond(lig_indices[u], lig_indices[v], r0_nm, kb_openmm)
+            is_hbond = (
+                mol_h.GetAtomWithIdx(u).GetSymbol() == "H"
+                or mol_h.GetAtomWithIdx(v).GetSymbol() == "H"
+            )
+            if constrain_hbonds and is_hbond:
+                system.addConstraint(lig_indices[u], lig_indices[v], r0_nm)
+            else:
+                bond_force.addBond(lig_indices[u], lig_indices[v], r0_nm, kb_openmm)
 
     for j in range(n_lig):
         nbrs = adj[j]

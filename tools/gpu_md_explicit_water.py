@@ -270,7 +270,7 @@ def run_explicit_water_md(
     )
     sim = app.Simulation(ext_top, system, integrator, plat, props)
     sim.context.setPositions(all_pos_nm * unit.nanometer)
-    sim.minimizeEnergy(maxIterations=400)
+    sim.minimizeEnergy(maxIterations=1000)
     sim.context.setVelocitiesToTemperature(temp_k * unit.kelvin)
 
     # 10 ps NPT equilibration
