@@ -81,10 +81,10 @@ TARGET_SPECS = {
             "driving systemic NAD+ decline; inhibiting CD38 restores NAD+ levels and metabolic healthspan "
             "(Camacho-Pereira et al., Cell Metabolism 2016)."
         ),
-        "box_size": 22.0,
+        "box_size": 20.0,
         "conformations": [
-            {"pdb_id": "6VUA", "ligand_resname": "ROJ", "keep_cofactors": [], "resolution": 1.50},
-            {"pdb_id": "3ROK", "ligand_resname": "27C", "keep_cofactors": [], "resolution": 1.65},
+            {"pdb_id": "4XJT", "ligand_resname": "41Z", "keep_cofactors": ["NA7"], "resolution": 2.60},
+            {"pdb_id": "4XJS", "ligand_resname": "733", "keep_cofactors": ["HSX"], "resolution": 2.80},
         ],
     },
     "sirt2": {
