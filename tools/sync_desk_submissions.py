@@ -208,7 +208,7 @@ def _merge_pending_audits(known_ids: set[str]) -> int:
         except Exception:
             existing = {}
 
-    rows = fetch_pending_audits(limit=50, exclude_ids=list(existing.keys()))
+    rows = fetch_pending_audits(limit=250, exclude_ids=list(existing.keys()))
     if not rows:
         return 0
 
@@ -231,7 +231,7 @@ def _merge_pending_audits(known_ids: set[str]) -> int:
             or not _AUDIT_EVIDENCE_RE.search(dossier_md)
         ):
             continue
-        if per_node_counts.get(node_name, 0) >= 50:
+        if per_node_counts.get(node_name, 0) >= 250:
             continue
         per_node_counts[node_name] = per_node_counts.get(node_name, 0) + 1
         dossier_rel = f"dossiers/{aid}.md"
@@ -406,6 +406,7 @@ def _merge_pending_task_reports() -> int:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Verify pending Supabase Desk submissions deterministically.")
+    parser.add_argument("--target", default="", help="Optional target_id filter for pending submissions.")
     parser.add_argument("--limit", type=int, default=40)
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--exhaustiveness", type=int, default=12)
@@ -418,7 +419,13 @@ def main() -> None:
     POSES_DIR.mkdir(parents=True, exist_ok=True)
 
     existing_ids = [p.stem for p in SUBMISSIONS_DIR.glob("*.json")]
-    pending = fetch_pending_submissions(limit=args.limit, exclude_ids=existing_ids)
+    target_filter = args.target.strip().lower()
+    fetch_lim = 250 if target_filter else args.limit
+    pending = fetch_pending_submissions(limit=fetch_lim, exclude_ids=existing_ids)
+    if target_filter:
+        pending = [
+            r for r in pending if str(r.get("target_id") or "").strip().lower() == target_filter
+        ][: args.limit]
 
     if args.dry_run:
         pending_gpu = fetch_pending_gpu_md(limit=50, exclude_ids=[])

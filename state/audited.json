@@ -1956,5 +1956,1364 @@
     "audited_by": "agent-8df1e0",
     "agent_tool": "claude-code",
     "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL39975": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "0 cible en nM, donc invisible au contre-criblage. Mais les 2 seules mesures sont une normalisation du glucose chez la souris EN POURCENTAGE DE LA CIGLITAZONE (75 %, 13 %) : c'est un sensibilisateur a l'insuline de classe glitazone (tete 2,4-oxazolidinedione C5, PMID 11906293). Troisieme membre de cette serie dans la file. Classe hepatotoxique et confondante sur tout critere musculaire.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL39975.md",
+    "audited_at_utc": "2026-12-01T07:18:26.471005+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL39865": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Meme serie que CHEMBL39975 (Tanimoto 0.738), meme tete 2,4-oxazolidinedione C5, et il atteint 100 % de l'effet de la ciglitazone sur la normalisation du glucose : c'est un sensibilisateur a l'insuline pleinement actif. 0 cible en nM, donc invisible au contre-criblage. Agoniste PPARgamma presume : il ameliorerait tout critere musculaire sans toucher la 15-PGDH.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL39865.md",
+    "audited_at_utc": "2026-12-01T07:18:26.090211+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL37319": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Trois mesures, toutes au-dessus du seuil : transporteurs de la noradrenaline 3500 nM, de la serotonine 4100 nM, de la dopamine 4700 nM. Non disqualifiant en l'etat. Mais le squelette est celui de la sertraline - une 4-aryl-tetrahydronaphtalen-1-amine, Tanimoto 0.333 - avec un amine primaire a la place de la methylamine. L'inhibition triple non selective a quelques micromolaires reste a surveiller.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL37319.md",
+    "audited_at_utc": "2026-12-01T07:18:25.689323+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL37093": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Une seule mesure : recepteur 5-HT3, IC50 1479 nM, huit fois au-dessus du seuil donc non disqualifiante. Mais le chemotype est exactement celui de la classe : quinuclidine portee par un oxadiazole, confirme par sous-structure, l'architecture des antagonistes 5-HT3. Une seule mesure ne prouve pas la selectivite, elle prouve l'absence de panel. A contre-cribler avant tout engagement.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL37093.md",
+    "audited_at_utc": "2026-12-01T07:18:25.310789+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL120180": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Recepteur 5-HT1A, IC50 20.2 nM : cinq fois sous le seuil de 100 nM. Un ligand 5-HT1A a cette puissance modifie la locomotion (360 articles) et la temperature corporelle (226 articles) de l'animal. Or la 15-PGDH est poursuivie pour la fonction musculaire : tout critere moteur serait lu comme un effet 15-PGDH alors qu'il viendrait de la serotonine, sans que le signe de l'effet soit previsible.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL120180.md",
+    "audited_at_utc": "2026-12-01T07:18:24.93675+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL118535": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Recepteur 5-HT1A, IC50 28 nM, soit 3.5 fois sous le seuil. C'est le jumeau de CHEMBL120180 (Tanimoto 0.667, meme squelette, meme cible, meme puissance) : les deux membres de la paire ont ete amarres. Ligand 5-HT1A penetrant qui modifierait la locomotion et la temperature, donc tout critere moteur servant a juger l'effet 15-PGDH.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL118535.md",
+    "audited_at_utc": "2026-12-01T07:18:24.536671+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL117204": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Endoperoxyde de type trioxolane, pharmacophore antipaludique reactif : alertes BRENK 'peroxide' et 'isolated_alkene'. Les 9 mesures sont in vivo chez la souris infectee : la parasitemie chute de 81 a 100 %, mais seules 0 a 1 souris sur 5 survivent a 28 jours, temps de survie moyen 10 a 15 jours. Efficace et pourtant letal. Aucune donnee d'affinite, aucune cible moleculaire.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL117204.md",
+    "audited_at_utc": "2026-12-01T07:18:24.151839+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL117004": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Alerte BRENK 'phenol_ester' : la molecule amarree est un ester d'aryle hydrolysable qui libere un amide d'aminophenol (toxicite hepatique et renale de classe, 164 articles). Ce n'est donc pas elle qui circulerait. Et sa seule mesure est un IC50 CETP annote > 300000 nM, c'est-a-dire une INACTIVITE : cette entree est un resultat negatif d'une serie CETP, pas un point de depart.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL117004.md",
+    "audited_at_utc": "2026-12-01T07:18:23.790699+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL114199": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Deux mesures seulement : regulation a la hausse du recepteur des LDL, EC50 2000 nM, et 111 % d'activite sur cellules HepG2. Vingt fois au-dessus du seuil, donc non disqualifiant, mais c'est une activite metabolique hepatique reelle dans un programme ou les criteres sont metaboliques. S'y ajoute un logP de 5.58, au-dela de la regle de Lipinski. Contre-criblage necessaire.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL114199.md",
+    "audited_at_utc": "2026-12-01T07:18:23.417323+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_CHEMBL31645": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Une seule mesure existe : recepteur de l'ocytocine, Ki 794.33 nM, au-dessus du seuil donc non disqualifiant, mais c'est la SEULE pharmacologie connue et elle designe un GPCR. Le motif benzoxazin-2-one sur piperidine est un chemotype classique d'antagoniste ocytocine/vasopressine : la selectivite V1a/V2 n'est pas mesuree et devrait l'etre.",
+    "dossier_path": "dossiers/nlrp3_CHEMBL31645.md",
+    "audited_at_utc": "2026-12-01T07:01:22.497282+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_BROAD_01591": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "ELN-441958 est un antagoniste du recepteur B1 de la bradykinine a Ki 0.26 nM, 385 fois sous le seuil, avec une efficacite anti-hyperalgesique demontree chez le primate (ED50 3 mg/kg, PMID 17470643). Or le B1 est le recepteur INDUIT de la bradykinine, surexprime par l'IL-1beta, la cytokine meme que NLRP3 libere. Il eteindrait tout modele inflammatoire sans toucher NLRP3.",
+    "dossier_path": "dossiers/nlrp3_BROAD_01591.md",
+    "audited_at_utc": "2026-12-01T07:01:22.133252+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_CHEMBL36383": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "0 cible en nM, mais les 2 seules mesures sont une normalisation du glucose chez la souris exprimee EN POURCENTAGE DE LA CIGLITAZONE (91 %, 64 %). La tete 2,4-oxazolidinedione en C5 en fait un sensibilisateur a l'insuline de classe glitazone (PMID 11906293). Or les agonistes PPARgamma repriment NLRP3 (100 articles) : il scorerait positif sans toucher NLRP3. Classe hepatotoxique.",
+    "dossier_path": "dossiers/nlrp3_CHEMBL36383.md",
+    "audited_at_utc": "2026-12-01T07:01:21.736154+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL4300759": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "1 mesures dans ChEMBL, et 4,4'-diapophytoene desaturase (4,4'-diap a 8.8 nM — sous le seuil de 100 nM du projet. Le vivier est enrichi en ligands du systeme des eicosanoides : 18 molecules, 7 sous 100 nM.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL4300759.md",
+    "audited_at_utc": "2026-11-30T17:39:48.548794+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL119476": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "1 mesure(s) dans ChEMBL, meilleure cible Dihydrofolate reductase a 128.82 nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL119476.md",
+    "audited_at_utc": "2026-11-30T17:39:48.205271+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL113125": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "1 mesure(s) dans ChEMBL, aucune en nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL113125.md",
+    "audited_at_utc": "2026-11-30T17:39:47.825275+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL115976": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "4 mesures dans ChEMBL, et Integrin alpha-V/beta-3 a 0.72 nM — sous le seuil de 100 nM du projet. Le vivier est enrichi en ligands du systeme des eicosanoides : 18 molecules, 7 sous 100 nM.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL115976.md",
+    "audited_at_utc": "2026-11-30T17:39:47.438442+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL112738": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "1 mesure(s) dans ChEMBL, meilleure cible Acyl-CoA:cholesterol acyltrans a 470 nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL112738.md",
+    "audited_at_utc": "2026-11-30T17:39:47.099491+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL127558": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "14 mesure(s) dans ChEMBL, aucune en nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Alerte BRENK/PAINS : phthalimide. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL127558.md",
+    "audited_at_utc": "2026-11-30T17:39:46.768722+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL114705": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "2 mesure(s) dans ChEMBL, meilleure cible Low-density lipoprotein recept a 1200 nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL114705.md",
+    "audited_at_utc": "2026-11-30T17:39:46.420571+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL112269": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "1 mesure(s) dans ChEMBL, meilleure cible Acyl-CoA:cholesterol acyltrans a 1300 nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL112269.md",
+    "audited_at_utc": "2026-11-30T17:39:46.065619+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL4301136": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "3 mesure(s) dans ChEMBL, aucune en nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL4301136.md",
+    "audited_at_utc": "2026-11-30T17:39:45.682352+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL114724": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "2 mesure(s) dans ChEMBL, meilleure cible Histone deacetylase a 2200 nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Alerte BRENK/PAINS : Michael_acceptor_1. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL114724.md",
+    "audited_at_utc": "2026-11-30T17:39:45.3386+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL99479": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "1 mesure(s) dans ChEMBL, aucune en nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Alerte BRENK/PAINS : Michael_acceptor_1. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL99479.md",
+    "audited_at_utc": "2026-11-30T17:39:44.965528+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL102229": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "3 mesure(s) dans ChEMBL, aucune en nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Alerte BRENK/PAINS : thioester. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL102229.md",
+    "audited_at_utc": "2026-11-30T17:39:44.612037+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL117767": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "3 mesure(s) dans ChEMBL, meilleure cible Cruzipain a 2800 nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Alerte BRENK/PAINS : diketo_group. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL117767.md",
+    "audited_at_utc": "2026-11-30T17:39:44.275047+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL98915": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "1 mesure(s) dans ChEMBL, aucune en nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Alerte BRENK/PAINS : Michael_acceptor_1. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL98915.md",
+    "audited_at_utc": "2026-11-30T17:39:43.917603+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL3318026": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "15 mesure(s) dans ChEMBL, meilleure cible Aurora kinase B a 227 nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL3318026.md",
+    "audited_at_utc": "2026-11-30T17:39:43.533901+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL123174": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "3 mesure(s) dans ChEMBL, meilleure cible Polyunsaturated fatty acid 5-l a 1900 nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL123174.md",
+    "audited_at_utc": "2026-11-30T17:39:43.185224+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL113493": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "1 mesure(s) dans ChEMBL, meilleure cible Acyl-CoA:cholesterol acyltrans a 4500 nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL113493.md",
+    "audited_at_utc": "2026-11-30T17:39:42.856568+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL102214": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "3 mesure(s) dans ChEMBL, aucune en nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Alerte BRENK/PAINS : thioester. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL102214.md",
+    "audited_at_utc": "2026-11-30T17:39:42.49352+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL103112": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "2 mesure(s) dans ChEMBL, meilleure cible Glycogen synthase kinase-3 alp a 1000 nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL103112.md",
+    "audited_at_utc": "2026-11-30T17:39:41.803022+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL112537": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "2 mesure(s) dans ChEMBL, meilleure cible Low-density lipoprotein recept a 2000 nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL112537.md",
+    "audited_at_utc": "2026-11-30T17:39:41.453291+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL123130": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "1 mesure(s) dans ChEMBL, aucune en nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL123130.md",
+    "audited_at_utc": "2026-11-30T17:39:41.09594+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL109916": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "2 mesure(s) dans ChEMBL, meilleure cible Nociceptin receptor a 692 nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL109916.md",
+    "audited_at_utc": "2026-11-30T17:39:39.987045+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL95876": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "1 mesure(s) dans ChEMBL, aucune en nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Alerte BRENK/PAINS : Michael_acceptor_1. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL95876.md",
+    "audited_at_utc": "2026-11-30T17:39:39.630739+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL106713": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "9 mesure(s) dans ChEMBL, aucune en nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL106713.md",
+    "audited_at_utc": "2026-11-30T17:39:39.270063+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL3317623": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "4 mesure(s) dans ChEMBL, meilleure cible Unchecked a 414 nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL3317623.md",
+    "audited_at_utc": "2026-11-30T17:39:38.914368+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL122425": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "4 mesure(s) dans ChEMBL, meilleure cible Neuronal acetylcholine recepto a 110 nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL122425.md",
+    "audited_at_utc": "2026-11-30T17:39:38.562906+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL117779": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "2 mesure(s) dans ChEMBL, meilleure cible Cyclin-dependent kinase 5/CDK5 a 16000 nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Alerte BRENK/PAINS : Oxygen-nitrogen_single_bond. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL117779.md",
+    "audited_at_utc": "2026-11-30T17:39:38.187056+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL121634": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "3 mesure(s) dans ChEMBL, aucune en nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL121634.md",
+    "audited_at_utc": "2026-11-30T17:39:37.797927+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL3318024": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "22 mesure(s) dans ChEMBL, meilleure cible Aurora kinase B a 624 nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL3318024.md",
+    "audited_at_utc": "2026-11-30T17:39:37.421747+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL3317899": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "2 mesure(s) dans ChEMBL, meilleure cible Poly [ADP-ribose] polymerase 1 a 123.6 nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL3317899.md",
+    "audited_at_utc": "2026-11-30T17:39:37.06707+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL123219": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "3 mesures dans ChEMBL, et Polyunsaturated fatty acid 5-lipoxygenas a 20 nM — sous le seuil de 100 nM du projet. Le vivier est enrichi en ligands du systeme des eicosanoides : 18 molecules, 7 sous 100 nM.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL123219.md",
+    "audited_at_utc": "2026-11-30T17:39:36.725621+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL95923": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "2 mesure(s) dans ChEMBL, aucune en nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Alerte BRENK/PAINS : triple_bond. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL95923.md",
+    "audited_at_utc": "2026-11-30T17:39:36.344709+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL3318023": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "13 mesure(s) dans ChEMBL, meilleure cible Mitogen-activated protein kina a 1130 nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL3318023.md",
+    "audited_at_utc": "2026-11-30T17:39:35.985851+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL105112": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "4 mesure(s) dans ChEMBL, aucune en nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Alerte BRENK/PAINS : phthalimide. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL105112.md",
+    "audited_at_utc": "2026-11-30T17:39:35.633232+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL115692": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "5 mesure(s) dans ChEMBL, aucune en nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Alerte BRENK/PAINS : het-C-het_not_in_ring. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL115692.md",
+    "audited_at_utc": "2026-11-30T17:39:35.248917+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL3318664": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "2 mesures dans ChEMBL, et Unchecked a 60 nM — sous le seuil de 100 nM du projet. Le vivier est enrichi en ligands du systeme des eicosanoides : 18 molecules, 7 sous 100 nM.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL3318664.md",
+    "audited_at_utc": "2026-11-30T17:39:34.865458+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL95875": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "1 mesure(s) dans ChEMBL, aucune en nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Alerte BRENK/PAINS : Michael_acceptor_1. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL95875.md",
+    "audited_at_utc": "2026-11-30T17:39:34.521147+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL97852": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "2 mesure(s) dans ChEMBL, aucune en nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL97852.md",
+    "audited_at_utc": "2026-11-30T17:39:33.706381+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL95242": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "2 mesure(s) dans ChEMBL, aucune en nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Alerte BRENK/PAINS : triple_bond. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL95242.md",
+    "audited_at_utc": "2026-11-30T17:39:33.33742+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL3318565": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "1 mesure(s) dans ChEMBL, meilleure cible Sodium-dependent proline trans a 2700 nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL3318565.md",
+    "audited_at_utc": "2026-11-30T17:39:32.96478+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL95563": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "1 mesure(s) dans ChEMBL, aucune en nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL95563.md",
+    "audited_at_utc": "2026-11-30T17:39:32.550033+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL115993": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "2 mesure(s) dans ChEMBL, meilleure cible Low-density lipoprotein recept a 3800 nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Alerte BRENK/PAINS : aniline. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL115993.md",
+    "audited_at_utc": "2026-11-30T17:39:32.135342+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL4300893": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "1 mesures dans ChEMBL, et Staphylococcus aureus a 17.9 nM — sous le seuil de 100 nM du projet. Alerte structurale : triple_bond. Le vivier est enrichi en ligands du systeme des eicosanoides : 18 molecules, 7 sous 100 nM.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL4300893.md",
+    "audited_at_utc": "2026-11-30T17:39:31.781492+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL96045": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "2 mesure(s) dans ChEMBL, aucune en nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL96045.md",
+    "audited_at_utc": "2026-11-30T17:39:31.316064+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL4300972": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "7 mesure(s) dans ChEMBL, meilleure cible Extracellular calcium-sensing  a 8800 nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL4300972.md",
+    "audited_at_utc": "2026-11-30T17:39:30.905368+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL4300340": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "1 mesure(s) dans ChEMBL, meilleure cible 4,4'-diapophytoene desaturase  a 1000 nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL4300340.md",
+    "audited_at_utc": "2026-11-30T17:39:30.563374+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL114849": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "60 mesure(s) dans ChEMBL, meilleure cible Tubulin a 720 nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL114849.md",
+    "audited_at_utc": "2026-11-30T17:39:30.184839+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL118595": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "29 mesure(s) dans ChEMBL, meilleure cible Ataxin-2 a 158.5 nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL118595.md",
+    "audited_at_utc": "2026-11-30T17:39:29.781838+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL106417": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "2 mesure(s) dans ChEMBL, aucune en nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL106417.md",
+    "audited_at_utc": "2026-11-30T17:39:29.404747+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL98854": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "3 mesure(s) dans ChEMBL, aucune en nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Alerte BRENK/PAINS : phthalimide. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL98854.md",
+    "audited_at_utc": "2026-11-30T17:39:28.995861+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL96440": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "2 mesure(s) dans ChEMBL, meilleure cible Rattus norvegicus a 110 nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL96440.md",
+    "audited_at_utc": "2026-11-30T17:39:28.614728+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL3318330": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "8 mesure(s) dans ChEMBL, meilleure cible Indoleamine 2,3-dioxygenase 1 a 6300 nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Alerte BRENK/PAINS : Thiocarbonyl_group. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL3318330.md",
+    "audited_at_utc": "2026-11-30T17:39:28.240022+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL106742": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "3 mesures dans ChEMBL, et D(4) dopamine receptor a 4 nM — sous le seuil de 100 nM du projet. Le vivier est enrichi en ligands du systeme des eicosanoides : 18 molecules, 7 sous 100 nM.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL106742.md",
+    "audited_at_utc": "2026-11-30T17:39:27.838106+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL125978": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Aucune mesure dans ChEMBL, pas une seule : le contre-criblage rendra 0 hors-cible, exactement et sans information. 82 % des 86 candidats de catalogue restants ont moins de 5 mesures. Ni rejet ni promesse : il faut d'abord mesurer l'inhibition de la 15-PGDH, qui n'a jamais ete testee sur ce compose.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL125978.md",
+    "audited_at_utc": "2026-11-30T17:39:27.453191+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL115768": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "1 mesure(s) dans ChEMBL, aucune en nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL115768.md",
+    "audited_at_utc": "2026-11-30T17:39:27.083321+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL124677": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "1 mesure(s) dans ChEMBL, aucune en nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Alerte BRENK/PAINS : Thiocarbonyl_group. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL124677.md",
+    "audited_at_utc": "2026-11-30T17:39:26.728673+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL104150": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "4 mesure(s) dans ChEMBL, meilleure cible CCRF-CEM a 9770 nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Alerte BRENK/PAINS : Michael_acceptor_1. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL104150.md",
+    "audited_at_utc": "2026-11-30T17:39:26.318325+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL105350": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "178 mesures dans ChEMBL, et Orphan methyltransferase M.SssI a 30 nM — sous le seuil de 100 nM du projet. 2 cibles sous le seuil au total. Alerte structurale : beta-keto/anhydride. Le vivier est enrichi en ligands du systeme des eicosanoides : 18 molecules, 7 sous 100 nM.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL105350.md",
+    "audited_at_utc": "2026-11-30T17:39:25.923313+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL115779": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "2 mesure(s) dans ChEMBL, meilleure cible Low-density lipoprotein recept a 2000 nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL115779.md",
+    "audited_at_utc": "2026-11-30T17:39:25.569578+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL123764": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "1 mesure(s) dans ChEMBL, meilleure cible Substance-P receptor a 2691.53 nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL123764.md",
+    "audited_at_utc": "2026-11-30T17:39:25.203363+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL124717": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "2 mesures dans ChEMBL, et Leukotriene B4 receptor a 5.3 nM — sous le seuil de 100 nM du projet. 2 cibles sous le seuil au total. Alerte structurale : Michael_acceptor_1. Le vivier est enrichi en ligands du systeme des eicosanoides : 18 molecules, 7 sous 100 nM.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL124717.md",
+    "audited_at_utc": "2026-11-30T17:39:24.828762+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL102322": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "1 mesure(s) dans ChEMBL, aucune en nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL102322.md",
+    "audited_at_utc": "2026-11-30T17:39:24.485086+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL96209": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "2 mesure(s) dans ChEMBL, meilleure cible Rattus norvegicus a 300 nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL96209.md",
+    "audited_at_utc": "2026-11-30T17:39:24.127353+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL3317534": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "6 mesure(s) dans ChEMBL, aucune en nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Alerte BRENK/PAINS : phthalimide. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL3317534.md",
+    "audited_at_utc": "2026-11-30T17:39:23.74822+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL97979": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "7 mesure(s) dans ChEMBL, meilleure cible Mu-type opioid receptor a 210 nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL97979.md",
+    "audited_at_utc": "2026-11-30T17:39:23.36282+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL101869": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "3 mesures dans ChEMBL, et Alpha-1B adrenergic receptor a 48 nM — sous le seuil de 100 nM du projet. 3 cibles sous le seuil au total. Le vivier est enrichi en ligands du systeme des eicosanoides : 18 molecules, 7 sous 100 nM.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL101869.md",
+    "audited_at_utc": "2026-11-30T17:39:22.989566+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL120011": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "2 mesures dans ChEMBL, et Unchecked a 50.12 nM — sous le seuil de 100 nM du projet. Le vivier est enrichi en ligands du systeme des eicosanoides : 18 molecules, 7 sous 100 nM.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL120011.md",
+    "audited_at_utc": "2026-11-30T17:39:22.621161+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL4301463": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "4 mesures dans ChEMBL, et Staphylococcus aureus a 4 nM — sous le seuil de 100 nM du projet. Le vivier est enrichi en ligands du systeme des eicosanoides : 18 molecules, 7 sous 100 nM.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL4301463.md",
+    "audited_at_utc": "2026-11-30T17:39:22.246067+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL96126": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "2 mesure(s) dans ChEMBL, meilleure cible Rattus norvegicus a 330 nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL96126.md",
+    "audited_at_utc": "2026-11-30T17:39:21.855141+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL97701": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "1 mesures dans ChEMBL, et Cysteinyl leukotriene receptor a 43 nM — sous le seuil de 100 nM du projet. Le vivier est enrichi en ligands du systeme des eicosanoides : 18 molecules, 7 sous 100 nM.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL97701.md",
+    "audited_at_utc": "2026-11-30T17:39:21.482991+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL109548": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "16 mesures dans ChEMBL, et 5-hydroxytryptamine receptor 2A a 7.413 nM — sous le seuil de 100 nM du projet. 2 cibles sous le seuil au total. Le vivier est enrichi en ligands du systeme des eicosanoides : 18 molecules, 7 sous 100 nM.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL109548.md",
+    "audited_at_utc": "2026-11-30T17:39:21.056022+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL126322": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "3 mesures dans ChEMBL, et Adrenergic receptor alpha-1 a 9 nM — sous le seuil de 100 nM du projet. 3 cibles sous le seuil au total. Le vivier est enrichi en ligands du systeme des eicosanoides : 18 molecules, 7 sous 100 nM.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL126322.md",
+    "audited_at_utc": "2026-11-30T17:39:20.654982+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL112032": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "1 mesure(s) dans ChEMBL, meilleure cible Acyl-CoA:cholesterol acyltrans a 2300 nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL112032.md",
+    "audited_at_utc": "2026-11-30T17:39:20.25706+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL109171": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "4 mesures dans ChEMBL, et D(2) dopamine receptor a 53.7 nM — sous le seuil de 100 nM du projet. Alerte structurale : triple_bond. Le vivier est enrichi en ligands du systeme des eicosanoides : 18 molecules, 7 sous 100 nM.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL109171.md",
+    "audited_at_utc": "2026-11-30T17:39:19.851289+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL119259": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "3 mesures dans ChEMBL, et 3-oxo-5-alpha-steroid 4-dehydrogenase 1 a 14.13 nM — sous le seuil de 100 nM du projet. Alerte structurale : stilbene. Le vivier est enrichi en ligands du systeme des eicosanoides : 18 molecules, 7 sous 100 nM.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL119259.md",
+    "audited_at_utc": "2026-11-30T17:39:19.443299+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL112449": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "2 mesure(s) dans ChEMBL, meilleure cible Low-density lipoprotein recept a 1000 nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Alerte BRENK/PAINS : conjugated_nitrile_group. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL112449.md",
+    "audited_at_utc": "2026-11-30T17:39:19.003149+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL104816": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "1 mesure(s) dans ChEMBL, aucune en nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Alerte BRENK/PAINS : hydantoin. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL104816.md",
+    "audited_at_utc": "2026-11-30T17:39:18.57514+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL109967": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "7 mesure(s) dans ChEMBL, aucune en nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Alerte BRENK/PAINS : thioester. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL109967.md",
+    "audited_at_utc": "2026-11-30T17:39:18.129414+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL109941": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "8 mesure(s) dans ChEMBL, aucune en nM. Avec si peu de donnees, l'absence de hors-cible mesure l'effort de caracterisation, pas la proprete. Alerte BRENK/PAINS : thioester. Sur 86 candidats de catalogue, 82 % ont moins de 5 mesures.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL109941.md",
+    "audited_at_utc": "2026-11-30T17:39:17.648466+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_BROAD_04269": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Le filtre annonce 0 mesure. C'est le TC-S-7005, inhibiteur des kinases Polo-like : PLK2 a 4 nM, PLK3 a 24 nM, PLK1 a 214 nM — selectivite inversee par rapport a la classe, qui vise PLK1. Douze mesures seulement, zero article PubMed, aucun mecanisme declare : trop peu pour rejeter. Mais une perturbation mitotique partielle suffit a faire chuter l'IL-1beta. Test de viabilite non negociable.",
+    "dossier_path": "dossiers/nlrp3_BROAD_04269.md",
+    "audited_at_utc": "2026-11-30T17:22:14.744079+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_BROAD_02833": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Zero cible sous 100 nM : le candidat passe le filtre. C'est le ML193, sonde dirigee contre le GPR55, dont l'activite de reference est 136 nM — invisible uniquement parce que 136 > 100. Le GPR55 module l'inflammation (100 articles), donc confondant possible en amont de NLRP3. Et 43 cibles quantifiees entre 136 nM et 10 uM, sans famille dominante : profil etale, pas profil propre.",
+    "dossier_path": "dossiers/nlrp3_BROAD_02833.md",
+    "audited_at_utc": "2026-11-30T17:22:14.288328+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_BROAD_02159": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Le filtre annonce 0 mesure. C'est l'I-BRD9, inhibiteur du bromodomaine BRD9 a Kd = 1.995 nM, sonde tres selective (70 fois sur BRD7). Pas de toxicite documentee, donc pas de rejet. Mais un article unique (PMID 42349121) relie le BRD9 a la PTGES, l'enzyme de synthese de la PGE2 : si le lien tient, le candidat agit sur la meme molecule que la cible, par l'autre bout de la chaine.",
+    "dossier_path": "dossiers/15pgdh_BROAD_02159.md",
+    "audited_at_utc": "2026-11-30T17:22:13.932038+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_BROAD_03109": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Le filtre annonce 0 mesure. C'est le NVP-ADW742, inhibiteur du recepteur de l'IGF-1 a 50 nM — et le meme BROAD_03109 figure AUSSI dans la liste 15-PGDH, donc compte deux fois dans la file. Candidat sur la voie canonique de la longevite (1643 articles) : un benefice ne pourrait pas etre attribue a NLRP3, et l'IGF-1 est le moteur anabolique du muscle.",
+    "dossier_path": "dossiers/nlrp3_BROAD_03109.md",
+    "audited_at_utc": "2026-11-30T17:22:13.237822+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_BROAD_02045": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Mille mesures etaient cachees : l'InChIKey complet ne resout pas, stereochimie non appariee, et seul le repli sur le bloc de connectivite retrouve CHEMBL375312 — second cas apres le troglitazone. C'est le GSK429286A, inhibiteur de ROCK1 a 14 nM. L'inhibition de ROCK provoque vasodilatation et hypotension (203 articles), facteur direct de chutes chez le sujet age.",
+    "dossier_path": "dossiers/nlrp3_BROAD_02045.md",
+    "audited_at_utc": "2026-11-30T17:22:12.885985+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_BROAD_00743": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Le filtre annonce 0 mesure. C'est le BMS-626531, phase 1 : p38-alpha a Kd = 3.3 nM et p38-beta a 4 nM — ses trois seules cibles sont la meme famille. Or p38 est requise pour la differenciation myogenique (114 articles) : il bloque l'etape terminale de la regeneration que l'elevation de PGE2 doit relancer. Troisieme anti-p38 du vivier, tous invisibles au filtre.",
+    "dossier_path": "dossiers/15pgdh_BROAD_00743.md",
+    "audited_at_utc": "2026-11-30T17:22:12.540454+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_BROAD_00506": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Le filtre annonce 0 mesure. C'est l'AZ-628, inhibiteur de B-RAF a 0.6 nM avec 22 cibles sous 100 nM sur 462 mesures. Les inhibiteurs de RAF provoquent dans les cellules a RAS sauvage une activation PARADOXALE de la voie MAPK (106 articles), d'ou des carcinomes epidermoides cutanes secondaires. Second anti-RAF du vivier apres le lifirafenib, tous deux declares sans donnee.",
+    "dossier_path": "dossiers/15pgdh_BROAD_00506.md",
+    "audited_at_utc": "2026-11-30T17:22:12.147392+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_BROAD_03114": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Le filtre annonce 0 mesure. C'est le NVP-BSK805, inhibiteur pan-JAK : JAK2 a 0.48 nM, TYK2 a 10.76, JAK3 a 18.68, JAK1 a 31.63, ABL1 a 80. Toucher les quatre isoformes cumule les toxicites de classe — thrombose, infections, seconds cancers (163 articles) — et l'inhibition de JAK2 touche l'hematopoiese. Second anti-JAK du vivier apres l'AZ960.",
+    "dossier_path": "dossiers/nlrp3_BROAD_03114.md",
+    "audited_at_utc": "2026-11-30T17:22:11.799096+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_BROAD_02952": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Le filtre annonce 0 mesure. C'est le naltriben : recepteur opioide delta a Ki = 0.013 nM, treize picomolaires, l'affinite la plus elevee de tout ce vivier, et mu a 19 nM. Antagoniste derive de la naltrexone : il precipiterait un sevrage chez tout sujet sous opioides, frequents chez la personne agee. Second derive du squelette morphinane que le filtre de nouveaute ne reconnait pas.",
+    "dossier_path": "dossiers/nlrp3_BROAD_02952.md",
+    "audited_at_utc": "2026-11-30T17:22:11.382893+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_BROAD_01890": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Le filtre annonce 0 mesure. C'est le funapide (TV-45070), phase 2, bloqueur de Nav1.7 a 3 nM — mais aussi du canal sodique CARDIAQUE Nav1.5 a 84 nM, sous le seuil. Seulement 28 fois de selectivite entre la cible antalgique et le canal du myocarde, dont le blocage est le mecanisme des antiarythmiques de classe I. Inacceptable en chronique chez le sujet age.",
+    "dossier_path": "dossiers/nlrp3_BROAD_01890.md",
+    "audited_at_utc": "2026-11-30T17:22:10.990519+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_BROAD_01278": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Six mesures, aucune cible quantifiee, aucun mecanisme declare : le dossier est vide. Mais la litterature primaire identifie le CW-008 comme un activateur de la voie AMPc/PKA/CREB — voie qui reprime NLRP3. Il ferait donc baisser l'IL-1beta sans se lier a NLRP3, et par le mecanisme meme qui relie les deux cibles du projet. Un dosage d'AMPc trancherait en une experience.",
+    "dossier_path": "dossiers/nlrp3_BROAD_01278.md",
+    "audited_at_utc": "2026-11-30T17:22:10.283749+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_BROAD_02075": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Le filtre annonce 0 mesure. C'est le GW-788388, inhibiteur d'ALK5 a 18 nM — le second inhibiteur du recepteur du TGF-beta de ce seul lot, avec le meme risque valvulaire de classe. Cinq anti-c-MET, quatre anti-VEGFR2, deux anti-p38 et maintenant deux anti-ALK5, tous declares sans donnee : ces repetitions mesurent la composition reelle de la chimiotheque BroadHub.",
+    "dossier_path": "dossiers/nlrp3_BROAD_02075.md",
+    "audited_at_utc": "2026-11-30T17:13:23.072853+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_BROAD_02595": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Le filtre annonce 0 mesure. C'est le LY2109761, inhibiteur double des recepteurs du TGF-beta : ALK5 a 3.7 nM, type 2 a 190 nM. La classe porte un risque de lesions valvulaires et aortiques en toxicologie reglementaire (221 articles), incompatible avec une prevention chronique. Et son effet antifibrotique ameliorerait la fonction musculaire par une voie etrangere a NLRP3.",
+    "dossier_path": "dossiers/nlrp3_BROAD_02595.md",
+    "audited_at_utc": "2026-11-30T17:13:22.641362+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_BROAD_04681": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Le filtre annonce 0 mesure. C'est le WAY-600, inhibiteur de mTOR a 9 nM. L'inhibition de mTOR est l'intervention de longevite la mieux documentee (1662 articles) : un benefice ne pourrait pas etre attribue a NLRP3. mTOR controle de plus l'autophagie, donc l'inflammasome en amont, et la synthese proteique musculaire. Second candidat sur la voie canonique de la longevite apres l'anti-IGF1R.",
+    "dossier_path": "dossiers/nlrp3_BROAD_04681.md",
+    "audited_at_utc": "2026-11-30T17:13:22.196584+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_AI_PERI_05": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Molecule de novo : 0 mesure, et le contre-criblage a raison. Dispersion inter-conformations de 0.727 kcal/mol, la plus large de la serie. Le motif N-propargyle de AI_PERI_01/02 a disparu ici — vrai progres —, mais l'azote basique et l'alerte BRENK restent, et l'oxindole impose un criblage kinase. Voisin reel a 77 % : ligand NMDA deja dans le vivier, deja declare PROMISING_NOVEL.",
+    "dossier_path": "dossiers/15pgdh_AI_PERI_05.md",
+    "audited_at_utc": "2026-11-30T16:57:50.036396+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_AI_PERI_02": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Molecule de novo : 0 mesure, et le contre-criblage a raison pour une fois. Variante carboxamide de AI_PERI_01 (Tanimoto 0.847) : progres reel en permeabilite, mais les trois alertes restent — motif N-propargyle (pharmacophore MAO), azote basique, alerte BRENK triple_bond. Squelette 4-benzylpiperidine = pharmacophore NR2B ; voisin reel a 74.6 %, ligand NMDA, deja dans le vivier.",
+    "dossier_path": "dossiers/15pgdh_AI_PERI_02.md",
+    "audited_at_utc": "2026-11-30T16:57:49.619835+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_AI_PERI_01": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Molecule de novo : 0 mesure, et pour une fois le contre-criblage a raison. Mais elle porte le motif N-propargyle, pharmacophore des inactivateurs suicides de la MAO, sur un azote basique, plus une alerte BRENK triple_bond. Son squelette 4-benzylpiperidine est celui des antagonistes NR2B : 20 des 27 benzylpiperidines du vivier sont des ligands NMDA, 10 sous 100 nM.",
+    "dossier_path": "dossiers/15pgdh_AI_PERI_01.md",
+    "audited_at_utc": "2026-11-30T16:57:49.231728+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_BROAD_02380": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "La molecule la MIEUX classee du vivier (-11.012 kcal/mol sur 401) est aussi l'une des moins connues : 16 mesures ChEMBL, zero article PubMed, entree sans nom. Lck a 44 nM, sous le seuil, mais mesure une seule fois sur quatre kinases testees. Ni rejet ni promesse. L'amarrage sur-represente les composes peu documentes : le silence de la base n'est pas une preuve de proprete.",
+    "dossier_path": "dossiers/nlrp3_BROAD_02380.md",
+    "audited_at_utc": "2026-11-30T16:47:39.544496+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_BROAD_04655": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Le filtre annonce 0 mesure. C'est le VU0364739, inhibiteur allosterique selectif de la phospholipase D2 a 20 nM (confirme par PMID 23762931). Aucun risque de securite documente, donc pas de rejet. Mais la PLD2 gouverne le trafic vesiculaire dont depend l'assemblage de l'inflammasome : l'effet pourrait etre indirect. Aucun article ne relie directement PLD2 et inflammasome.",
+    "dossier_path": "dossiers/nlrp3_BROAD_04655.md",
+    "audited_at_utc": "2026-11-30T16:47:39.155149+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_BROAD_03367": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Le filtre annonce 0 mesure. C'est le PF-3845, inhibiteur selectif de la FAAH a 2 nM (5000 fois de selectivite sur FAAH2). Pas de signal de securite alarmant, donc pas de rejet. Mais l'inhibition de la FAAH eleve l'anandamide, qui module l'inflammasome par la voie endocannabinoide (70 articles) : un resultat positif serait ininterpretable. Il faudrait un essai avec antagoniste CB1/CB2.",
+    "dossier_path": "dossiers/nlrp3_BROAD_03367.md",
+    "audited_at_utc": "2026-11-30T16:47:38.742142+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_BROAD_01983": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Le filtre annonce 0 mesure. C'est le 5'-guanidinonaltrindole, ligand des trois recepteurs opioides : kappa a Ki = 0.03 nM, mu a 0.09 nM, delta a 1.1 nM sur 180 mesures. Aucune dose ne peut etre administree sans effet opioide complet — dysphorie, sedation, depression respiratoire —, inacceptable chez le sujet age. Squelette morphinane que le filtre de nouveaute ne reconnait pas.",
+    "dossier_path": "dossiers/nlrp3_BROAD_01983.md",
+    "audited_at_utc": "2026-11-30T16:47:38.304244+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_BROAD_00598": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Le filtre annonce 0 mesure. C'est le BAY-8002, inhibiteur du transporteur du lactate MCT1 a Ki = 5.02 nM, avec 10 000 fois de selectivite sur MCT4. Le MCT1 est le pivot de la navette du lactate dans le muscle (1306 articles) : le bloquer desorganise le metabolisme energetique musculaire a l'effort, soit le critere d'efficacite meme du programme.",
+    "dossier_path": "dossiers/15pgdh_BROAD_00598.md",
+    "audited_at_utc": "2026-11-30T16:47:37.879014+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_BROAD_00511": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Le filtre annonce 0 mesure. C'est l'AZ960 : JAK2 a Ki = 0.45 nM et JAK3 a 9 nM. Les inhibiteurs de JAK portent un risque de classe de thrombose, d'infections graves et de seconds cancers (163 articles), et l'inhibition de JAK2 touche l'hematopoiese (580 articles) donc l'anemie du sujet age. Inacceptable en prevention chronique dans cette population.",
+    "dossier_path": "dossiers/15pgdh_BROAD_00511.md",
+    "audited_at_utc": "2026-11-30T16:47:37.499841+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_BROAD_03109": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Le filtre annonce 0 mesure. C'est un inhibiteur du recepteur de l'IGF-1 a 50 nM (CHEMBL399021). Cas ambigu assume : reduire le signal IGF-1 prolonge la duree de vie (1643 articles), mais l'IGF-1 est le moteur anabolique du muscle (632 articles) et le critere du programme est musculaire. Un candidat sur la voie canonique de la longevite n'est pas evaluable dans un essai de longevite.",
+    "dossier_path": "dossiers/15pgdh_BROAD_03109.md",
+    "audited_at_utc": "2026-11-30T16:47:37.061812+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_BROAD_03345": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Zero cible sous 100 nM : le candidat passe tous les filtres. C'est le nerigliatin (PF-04937319), activateur de glucokinase porte jusqu'en phase 2, EC50 = 174 nM — pleinement actif en clinique, invisible seulement parce que 174 > 100. Classe a risque d'hypoglycemie (53 articles), facteur direct de chutes chez le sujet age. Je recommande un second seuil d'examen manuel a 1 uM.",
+    "dossier_path": "dossiers/15pgdh_BROAD_03345.md",
+    "audited_at_utc": "2026-11-30T16:47:36.67901+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_BROAD_00318": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Le filtre annonce 0 mesure. C'est l'AMG-517, antagoniste tres selectif de TRPV1 a 0.5 nM, dont le developpement de phase 1 a ete arrete pour hyperthermie (307 articles sur TRPV1 et temperature corporelle). Son profil est le plus propre possible — deux cibles, une proteine — ce qui montre que la selectivite n'est pas la securite : le risque tient a la cible, pas a la promiscuite.",
+    "dossier_path": "dossiers/15pgdh_BROAD_00318.md",
+    "audited_at_utc": "2026-11-30T16:47:36.237273+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_BROAD_04004": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Le filtre annonce 0 mesure. C'est le SGX-523, phase 1, inhibiteur de c-MET a Kd = 0.19 nM sur 801 mesures — le cinquieme anti-c-MET du projet, apres capmatinib, merestinib, JNJ-38877605 et tivantinib, tous declares sans donnee. Son developpement a ete arrete pour toxicite renale due a un metabolite peu soluble, liability qu'aucun contre-criblage d'affinite ne peut voir.",
+    "dossier_path": "dossiers/15pgdh_BROAD_04004.md",
+    "audited_at_utc": "2026-11-30T16:47:35.840291+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_BROAD_02051": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Le filtre annonce 0 mesure. C'est un ligand du recepteur des glucocorticoides a 10 nM (CHEMBL1086484, confirme par PMID 20469868). La suppression de l'IL-1beta est l'effet canonique des glucocorticoides (801 articles) : ce candidat garantit un faux positif en essai d'inflammasome. Et ils provoquent l'atrophie musculaire (772 articles), l'inverse du critere d'efficacite.",
+    "dossier_path": "dossiers/nlrp3_BROAD_02051.md",
+    "audited_at_utc": "2026-11-30T16:47:35.461726+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_BROAD_04733": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "1000 mesures dans ChEMBL et AUCUNE sous 100 nM : le candidat passe. Or 920 de ces 1000 mesures sont en pourcentage et forment un panel de cytotoxicite : les noyaux sains tombent de 65 a 28 %, les noyaux fragmentes passent de 9 a 28 %, le phenotype mitochondrial est anormal dans 46 % des cellules contre 9 %. Pour NLRP3, dont la lecture est l'IL-1beta, c'est non interpretable.",
+    "dossier_path": "dossiers/nlrp3_BROAD_04733.md",
+    "audited_at_utc": "2026-11-30T16:47:34.940084+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_BROAD_04405": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Le filtre annonce 0 mesure. C'est le toceranib (Palladia), medicament VETERINAIRE pour le mastocytome canin, sans aucune autorisation humaine — alors que le vivier l'annonce Launched. PDGFR-beta 1 nM, VEGFR2 60 nM : quatrieme anti-VEGFR2 du projet, bloquant l'angiogenese dont depend la regeneration que l'elevation de PGE2 doit declencher.",
+    "dossier_path": "dossiers/15pgdh_BROAD_04405.md",
+    "audited_at_utc": "2026-11-30T16:36:27.966539+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_BROAD_00360": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Le filtre annonce 0 mesure. C'est l'amuvatinib (MP-470), phase 2 : KIT 10 nM, PDGFR-alpha 40 nM sur 593 mesures. Surtout, son mecanisme declare est la suppression de RAD51, donc la degradation de la reparation des cassures double-brin de l'ADN — frontalement oppose a un programme de longevite, et invisible pour un contre-criblage par affinite puisqu'il ne s'agit pas d'une liaison de poche.",
+    "dossier_path": "dossiers/nlrp3_BROAD_00360.md",
+    "audited_at_utc": "2026-11-30T16:36:27.519627+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_BROAD_00320": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Le filtre annonce 0 mesure. C'est l'AMG-837, agoniste du recepteur FFAR1/GPR40 a 1.3 nM (209 mesures). Le chef de file de cette classe, le fasiglifam, a ete arrete en phase 3 pour hepatotoxicite. C'est de plus un AGONISTE, distinction que ni l'amarrage ni le contre-criblage ne font, et son effet sur la secretion d'insuline confondrait toute lecture d'efficacite en biologie du vieillissement.",
+    "dossier_path": "dossiers/nlrp3_BROAD_00320.md",
+    "audited_at_utc": "2026-11-30T16:36:27.069668+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_BROAD_02517": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Le filtre annonce 0 mesure. C'est le lifirafenib (BGB-283), phase 1/2, inhibiteur de B-RAF a 23 nM. Les inhibiteurs de RAF provoquent dans les cellules a RAS sauvage une activation PARADOXALE de la voie MAPK (106 articles), d'ou des carcinomes epidermoides cutanes secondaires. Un risque agoniste qu'un contre-criblage par affinite ne peut structurellement pas detecter.",
+    "dossier_path": "dossiers/nlrp3_BROAD_02517.md",
+    "audited_at_utc": "2026-11-30T16:36:26.661515+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_BROAD_03264": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Le filtre annonce 0 mesure. C'est la paroxetine, antidepresseur approuve, avec un SERT a Ki = 0.04 nM — le hors-cible le plus puissant de tous les BroadHub que j'ai traites. Quatre recepteurs muscariniques entre 34 et 89 nM : la charge anticholinergique est un facteur etabli de chutes et de declin cognitif chez le sujet age, soit la population meme que vise le programme.",
+    "dossier_path": "dossiers/15pgdh_BROAD_03264.md",
+    "audited_at_utc": "2026-11-30T16:36:26.243345+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_BROAD_00257": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Le filtre annonce 0 mesure. C'est l'alectinib, medicament approuve (max_phase 4) : ALK 0.59 nM, RET 4.8 nM, SRPK1 11 nM sur 695 mesures. Il provoque en clinique myalgies et elevations de CPK — un signal musculaire direct qui rendrait ininterpretable le critere d'efficacite d'un programme de longevite. Blocage de la signalisation neurotrophique via RET, comme le larotrectinib du meme lot.",
+    "dossier_path": "dossiers/nlrp3_BROAD_00257.md",
+    "audited_at_utc": "2026-11-30T16:36:25.830635+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_BROAD_02610": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Le filtre annonce 0 mesure. C'est le merestinib (LY2801653), phase 2 : AXL 0.5 nM, MerTK 0.5 nM, RON 1.2 nM, c-MET 1.9 nM. Quatrieme anti-c-MET du projet. AXL et MerTK commandent l'efferocytose, donc la bascule des macrophages vers le phenotype reparateur : le candidat bloque la resolution de l'inflammation que la cible NLRP3 doit obtenir.",
+    "dossier_path": "dossiers/nlrp3_BROAD_02610.md",
+    "audited_at_utc": "2026-11-30T16:36:25.433307+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_BROAD_03022": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Le filtre annonce 0 mesure. C'est le nilotinib, medicament approuve (max_phase 4) avec mise en garde encadree pour allongement du QT et mort subite, plus une arteriopathie peripherique documentee. 1000 mesures, 27 cibles sous 100 nM : ABL1 2.54 nM, PDGFR-alpha 2.54 nM, KIT 10 nM, PDGFR-beta 16 nM. Inacceptable en prevention chronique chez le sujet age.",
+    "dossier_path": "dossiers/nlrp3_BROAD_03022.md",
+    "audited_at_utc": "2026-11-30T16:36:25.022204+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_BROAD_02457": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Le filtre annonce 0 mesure. C'est le larotrectinib, medicament approuve (max_phase 4), qui bloque TrkC a 0.2 nM, TrkB a 0.33 nM et TrkA a 0.4 nM. TrkB est le recepteur du BDNF, requis au maintien de la jonction neuromusculaire dont la degradation est un mecanisme central de la sarcopenie. Contre-indication mecanistique dans un programme de longevite.",
+    "dossier_path": "dossiers/nlrp3_BROAD_02457.md",
+    "audited_at_utc": "2026-11-30T16:36:24.555396+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_BROAD_03654": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Zero cible sous 100 nM : le candidat passe tous les filtres. C'est le quinestrol, oestrogene approuve, prodrogue a liberation lente de l'ethinylestradiol dont le metabolite se lie au recepteur des oestrogenes a 0.128 nM (CHEMBL691, verifie). Douzieme variete d'angle mort : le pipeline profile la molecule dessinee, jamais le fragment que l'organisme libere.",
+    "dossier_path": "dossiers/nlrp3_BROAD_03654.md",
+    "audited_at_utc": "2026-11-30T16:36:24.101844+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_BROAD_04499": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "La file annonce elle-meme phase=Withdrawn : le troglitazone a ete retire du marche mondial pour insuffisances hepatiques mortelles. Il a quand meme ete amarre et mis en file d'audit. Deux angles morts cumules : son InChIKey complet ne resout pas (stereochimie non appariee, repli bloc-1 necessaire), et son PPAR-gamma a 89.1 nM est en standard_type=Potency, categorie ignoree par le filtre.",
+    "dossier_path": "dossiers/nlrp3_BROAD_04499.md",
+    "audited_at_utc": "2026-11-30T16:36:23.516494+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_BROAD_03240": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Le filtre annonce 0 mesure. C'est le palbociclib, medicament approuve (max_phase 4), inhibiteur de CDK4/6 a 2 nM sur 1000 mesures. Les inhibiteurs de CDK4/6 sont l'outil standard pour FABRIQUER des cellules senescentes (149 articles PubMed). Dans un programme anti-inflammaging, ce candidat alimente la source de SASP qu'il doit tarir, et confond toute lecture d'IL-1beta par arret du cycle.",
+    "dossier_path": "dossiers/nlrp3_BROAD_03240.md",
+    "audited_at_utc": "2026-11-30T16:36:23.022585+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_BROAD_02858": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Phase 2 antimalarial PfPI4K inhibitor (CHEMBL2041980, IC50=1-3.4 nM) with human MINK1/MAP4K4/PI4KB off-targets (740-1000 nM), hERG IC50=4.7 uM, and rat diaphragmatic hernia teratogenicity (PMID 35416431).",
+    "dossier_path": "dossiers/15pgdh_BROAD_02858.md",
+    "audited_at_utc": "2026-11-30T10:21:07.179146+00:00",
+    "audited_by": "agent-add577",
+    "agent_tool": "antigravity",
+    "model": "Gemini 4"
+  },
+  "15pgdh_BROAD_02831": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Known MLPCN CLK4 kinase inhibitor (CHEMBL1604618, IC50=136 nM, PMID 21450467) with bis-furan DILI/reactive-metabolite alert, fibroblast growth inhibition (CHEMBL5303304), and no 15-PGDH biochemical data.",
+    "dossier_path": "dossiers/15pgdh_BROAD_02831.md",
+    "audited_at_utc": "2026-11-30T10:20:11.807604+00:00",
+    "audited_by": "agent-add577",
+    "agent_tool": "antigravity",
+    "model": "Gemini 4"
+  },
+  "15pgdh_BROAD_02840": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Known MLPCN GIRK1/2 activator (CHEMBL2409106, EC50=160 nM, PMID 23838260) & cardiac GIRK1/4 activator (EC50=1.8 uM) with high mouse hepatocyte CL (88 mL/min/kg) and no 15-PGDH activity data.",
+    "dossier_path": "dossiers/15pgdh_BROAD_02840.md",
+    "audited_at_utc": "2026-11-30T10:18:24.842308+00:00",
+    "audited_by": "agent-add577",
+    "agent_tool": "antigravity",
+    "model": "Gemini 4"
+  },
+  "nlrp3_CHEMBL125343": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Camphorsulfonamide spiro-indène propre (<100 nM absent sur ChEMBL : Oxytocin IC50 = 10 000 nM), 0 alerte PAINS/Brenk, mais cLogP élevé (5,19) et sans MD GPU.",
+    "dossier_path": "dossiers/nlrp3_CHEMBL125343.md",
+    "audited_at_utc": "2026-11-30T08:58:51.98385+00:00",
+    "audited_by": "antigravity-audit",
+    "agent_tool": "antigravity",
+    "model": "gemini-3.1-pro"
+  },
+  "nlrp3_CHEMBL122019": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Antagoniste très puissant du récepteur Substance-K / NK2 (Ki = 6,31 nM, pChEMBL = 8,20 dans ChEMBL), soit 16x sous le seuil hors-cible de 100 nM.",
+    "dossier_path": "dossiers/nlrp3_CHEMBL122019.md",
+    "audited_at_utc": "2026-11-30T08:58:51.842137+00:00",
+    "audited_by": "antigravity-audit",
+    "agent_tool": "antigravity",
+    "model": "gemini-3.1-pro"
+  },
+  "nlrp3_CHEMBL97238": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Inhibiteur DHFR nanomolaire (~4,7 nM, Log 1/C = 8,33 ; cousin CHEMBL33697 Ki = 1,02 nM) portant en plus un groupement réactif fluorure de sulfonyle (-SO2F).",
+    "dossier_path": "dossiers/nlrp3_CHEMBL97238.md",
+    "audited_at_utc": "2026-11-30T08:58:51.731045+00:00",
+    "audited_by": "antigravity-audit",
+    "agent_tool": "antigravity",
+    "model": "gemini-3.1-pro"
+  },
+  "nlrp3_CHEMBL47240": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Antagoniste/ligand opioïde pan-récepteurs (Delta Ki = 2,3 nM, Kappa Ki = 36 nM, Mu Ki = 66 nM dans ChEMBL), invisible au filtre faute d'unité 'nM' renseignée.",
+    "dossier_path": "dossiers/nlrp3_CHEMBL47240.md",
+    "audited_at_utc": "2026-11-30T08:58:51.606433+00:00",
+    "audited_by": "antigravity-audit",
+    "agent_tool": "antigravity",
+    "model": "gemini-3.1-pro"
+  },
+  "15pgdh_BROAD_02340": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Phase 1, present dans ChEMBL mais avec zero mesure : le verdict propre est juste, mais par accident. Son code de laboratoire le rattache a la serie du JNJ-38877605, inhibiteur de c-MET a 0.95 nM deja audite ici. Inference de nomenclature, non verifiable : exiger un IC50 c-MET avant toute suite.",
+    "dossier_path": "dossiers/15pgdh_BROAD_02340.md",
+    "audited_at_utc": "2026-11-30T08:35:35.540681+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_BROAD_01625": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Une seule mesure, 50 nM, sur une cible annotee NON-PROTEIN TARGET : sous le seuil mais sans nom. Le suffixe -bulin designe un agent antitubuline, ce qui expliquerait l'annotation et imposerait le rejet. Je classe incertain parce que je rejette sur des donnees, pas sur un suffixe.",
+    "dossier_path": "dossiers/15pgdh_BROAD_01625.md",
+    "audited_at_utc": "2026-11-30T08:35:35.180413+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_BROAD_04391": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Le filtre annonce 0 mesure. C'est le tiplaxtinine, phase 2, inhibiteur de PAI-1 : 108 mesures dont deux nanomolaires — mais de type Potency, donc ecartees une seconde fois par le filtre de type, et sur des cibles annotees Unchecked. Trois angles morts cumules. PAI-1 etant une cible du vieillissement, le confondant est maximal.",
+    "dossier_path": "dossiers/15pgdh_BROAD_04391.md",
+    "audited_at_utc": "2026-11-30T08:35:34.815467+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_BROAD_02848": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Inhibiteur de TASK-1 a 4 nM, confirme par deux essais — le filtre annonce 0 mesure. Il confirme une serie que j'avais signalee : le vivier contient trois ligands de TASK-1. Canal du myocarde auriculaire et des corps carotidiens, sans aucune donnee hERG.",
+    "dossier_path": "dossiers/15pgdh_BROAD_02848.md",
+    "audited_at_utc": "2026-11-30T08:35:34.311771+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_BROAD_03507": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Inhibiteur double KIT (16 nM) et CSF1R (28 nM), les deux sous le seuil — le filtre annonce 0 mesure. Le CSF1R gouverne les macrophages, dont l'infiltration est indispensable a la regeneration musculaire : le candidat supprime le compartiment cellulaire qui execute la reparation visee.",
+    "dossier_path": "dossiers/15pgdh_BROAD_03507.md",
+    "audited_at_utc": "2026-11-30T08:35:33.949756+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_BROAD_04062": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Inhibiteur de JAK1 a 6.6 nM et de JAK2 a 67 nM — les deux sous le seuil, et une selectivite de seulement 10 : l'inhibition de JAK2 produit anemie et neutropenie. Le filtre annonce 0 mesure. Classe a risque infectieux et thrombotique chez le sujet age, et confondant anti-inflammatoire majeur.",
+    "dossier_path": "dossiers/15pgdh_BROAD_04062.md",
+    "audited_at_utc": "2026-11-30T08:35:33.578493+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_BROAD_03913": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Antagoniste 5-HT2C a 0.7 nM (143 fois sous le seuil) et 5-HT2A a 32.4 nM — le filtre annonce 0 mesure. Aucune de ses 14 cibles n'est le 5-HT2B, recepteur des valvulopathies, qu'un compose de cette famille doit etre presume toucher. Exiger un Ki 5-HT2B.",
+    "dossier_path": "dossiers/15pgdh_BROAD_03913.md",
+    "audited_at_utc": "2026-11-30T08:35:33.208977+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_BROAD_02332": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Antagoniste mGluR1 a Ki 0.34 nM, 294 fois sous le seuil, avec liaison, fonction et cellule concordantes — et le filtre annonce 0 mesure. Le blocage du mGluR1 cerebelleux provoque une ataxie : chez le sujet age, cela se traduit en chutes, l'inverse de l'objectif du programme.",
+    "dossier_path": "dossiers/15pgdh_BROAD_02332.md",
+    "audited_at_utc": "2026-11-30T08:35:32.841221+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_BROAD_01979": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Le filtre annonce 0 mesure : la molecule en a mille, le dossier le plus volumineux du projet, avec 381 cibles quantifiees. C'est le GNF-2, inhibiteur allosterique de BCR-ABL, ABL1 a 9 nM. Bonne selectivite, mais ABL1 est un regulateur ubiquitaire de l'actine et de la reponse aux dommages de l'ADN.",
+    "dossier_path": "dossiers/15pgdh_BROAD_01979.md",
+    "audited_at_utc": "2026-11-30T08:35:32.47446+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_BROAD_04208": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Le filtre annonce 0 mesure. C'est le TAK-593, phase 1 : VEGFR2 a 0.093 nM, soit 93 picomolaires, sur 326 mesures et 9 cibles sous le seuil. Troisieme anti-VEGFR2 du projet. Bloquer l'angiogenese empeche la revascularisation dont depend la regeneration musculaire.",
+    "dossier_path": "dossiers/15pgdh_BROAD_04208.md",
+    "audited_at_utc": "2026-11-30T08:35:32.094462+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_BROAD_00783": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Le filtre annonce 0 mesure. C'est le brequinar, phase 2 : 384 mesures et 17 cibles sous 100 nM, dont DHODH a 0.48 nM et DHFR a 1.8 nM. Immunosuppresseur a toxicite medullaire. Deux enzymes a cofacteur nucleotidique touchees sous 2 nM : la convergence vers les sites a dinucleotide, encore.",
+    "dossier_path": "dossiers/15pgdh_BROAD_00783.md",
+    "audited_at_utc": "2026-11-30T08:35:31.68077+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "15pgdh_BROAD_02232": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Le filtre annonce 0 mesure. C'est le capmatinib, medicament approuve (max_phase 4), inhibiteur de c-MET a 0.13 nM sur 354 mesures. Le c-MET est le recepteur de l'HGF, signal d'activation des cellules satellites : il bloque l'etape que l'elevation de PGE2 doit declencher. Troisieme anti-c-MET du projet.",
+    "dossier_path": "dossiers/15pgdh_BROAD_02232.md",
+    "audited_at_utc": "2026-11-30T08:35:31.297628+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
   }
 }
