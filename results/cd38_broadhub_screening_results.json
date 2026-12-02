@@ -1,0 +1,3617 @@
+{
+  "target_id": "cd38",
+  "broadhub_scope": "Launched (FDA/EMA approved)",
+  "execution_host": "local_cpu_only_0pct_gpu",
+  "conformations": [
+    "4XJT",
+    "4XJS"
+  ],
+  "pearl_affinity_cutoff": -10.48,
+  "summary_counts": {
+    "broadhub_total": 4795,
+    "broadhub_launched_total": 1595,
+    "rejected_non_launched": 3200,
+    "rejected_invalid": 4,
+    "rejected_mw_rotb": 0,
+    "rejected_pains": 0,
+    "rejected_qed": 209,
+    "rejected_tanimoto_known_active": 0,
+    "rejected_duplicate_inchikey": 0,
+    "passed_prefilter": 1382,
+    "prep_pdbqt_succeeded": 1374,
+    "prep_pdbqt_failed": 8,
+    "stage1_succeeded": 1374,
+    "stage1_failed": 0,
+    "stage2_attempted": 60,
+    "stage2_succeeded": 30,
+    "pass_pearl": 6,
+    "pass_strong_hit": 11,
+    "fail_affinity_or_contacts": 13
+  },
+  "controls": [
+    {
+      "is_control": true,
+      "mol_id": "CHEMBL3426065",
+      "name": "CHEMBL3426065 (control, IC50=1.4 nM)",
+      "smiles": "CNC(=O)[C@H]1CC[C@H](Nc2cc(=O)[nH]c3c(C)cc(-c4cncs4)cc23)CC1",
+      "raw_smiles": "CNC(=O)[C@H]1CC[C@H](Nc2cc(=O)[nH]c3c(C)cc(-c4cncs4)cc23)CC1",
+      "source": "ChEMBL Control",
+      "clinical_phase": "Preclinical Control",
+      "moa": "CD38 inhibitor (reference analog)",
+      "stage1_kcal": null,
+      "consensus_kcal": -9.823,
+      "worst_conf_kcal": -9.1,
+      "conf1_4xjt_kcal": -10.547,
+      "conf2_4xjs_kcal": -9.1,
+      "min_pocket_contacts": 9,
+      "min_polar_contacts": 2,
+      "contacted_residues": [
+        "ASP155_A",
+        "ASP156_A",
+        "GLU146_A",
+        "LYS129_A",
+        "LYS190_A",
+        "NA7402_A",
+        "SER186_A",
+        "THR221_A",
+        "TRP189_A",
+        "VAL185_A"
+      ],
+      "polar_residues": [
+        "ASN183_A",
+        "ASP156_A",
+        "LYS129_A",
+        "NA7402_A",
+        "PRO174_A",
+        "THR221_A"
+      ],
+      "max_tanimoto": 1.0,
+      "mw": 396.52,
+      "clogp": 3.68,
+      "qed": 0.6279,
+      "rotb": 4,
+      "pains_count": 0,
+      "brenk_count": 0,
+      "verdict": "FAIL_AFFINITY_OR_CONTACTS",
+      "conformations": [
+        {
+          "pdb_id": "4XJT",
+          "affinity_kcal": -10.547,
+          "n_pocket_contacts": 10,
+          "n_polar_contacts": 6,
+          "contacted_residues": [
+            "ASP155_A",
+            "ASP156_A",
+            "GLU146_A",
+            "LYS129_A",
+            "LYS190_A",
+            "NA7402_A",
+            "SER186_A",
+            "THR221_A",
+            "TRP189_A",
+            "VAL185_A"
+          ],
+          "polar_residues": [
+            "ASN183_A",
+            "ASP156_A",
+            "LYS129_A",
+            "NA7402_A",
+            "PRO174_A",
+            "THR221_A"
+          ]
+        },
+        {
+          "pdb_id": "4XJS",
+          "affinity_kcal": -9.1,
+          "n_pocket_contacts": 9,
+          "n_polar_contacts": 2,
+          "contacted_residues": [
+            "ASP156_A",
+            "GLU146_A",
+            "HSX402_A",
+            "LYS190_A",
+            "SER186_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A"
+          ],
+          "polar_residues": [
+            "GLU146_A",
+            "HSX402_A"
+          ]
+        }
+      ]
+    }
+  ],
+  "stage2_top60": [
+    {
+      "is_control": false,
+      "mol_id": "BROAD_00695",
+      "name": "bictegravir",
+      "smiles": "O=C(NCc1c(F)cc(F)cc1F)c1cn2c(c(O)c1=O)C(=O)N1[C@H]3CC[C@H](C3)O[C@@H]1C2",
+      "raw_smiles": "O=C(NCc1c(F)cc(F)cc1F)c1cn2c(c(O)c1=O)C(=O)N1[C@H]3CC[C@H](C3)O[C@@H]1C2",
+      "source": "BroadHub",
+      "clinical_phase": "Launched",
+      "moa": "HIV integrase inhibitor",
+      "stage1_kcal": -11.407,
+      "consensus_kcal": -10.916,
+      "worst_conf_kcal": -10.252,
+      "conf1_4xjt_kcal": -11.581,
+      "conf2_4xjs_kcal": -10.252,
+      "min_pocket_contacts": 10,
+      "min_polar_contacts": 4,
+      "contacted_residues": [
+        "GLU146_A",
+        "LYS190_A",
+        "NA7402_A",
+        "SER186_A",
+        "SER220_A",
+        "SER224_A",
+        "THR221_A",
+        "TRP125_A",
+        "TRP189_A",
+        "VAL185_A",
+        "VAL225_A"
+      ],
+      "polar_residues": [
+        "GLU146_A",
+        "NA7402_A",
+        "SER224_A",
+        "THR221_A"
+      ],
+      "max_tanimoto": 0.1739,
+      "mw": 449.39,
+      "clogp": 1.63,
+      "qed": 0.7422,
+      "rotb": 3,
+      "pains_count": 0,
+      "brenk_count": 0,
+      "verdict": "PASS_PEARL",
+      "conformations": [
+        {
+          "pdb_id": "4XJT",
+          "affinity_kcal": -11.581,
+          "n_pocket_contacts": 11,
+          "n_polar_contacts": 4,
+          "contacted_residues": [
+            "GLU146_A",
+            "LYS190_A",
+            "NA7402_A",
+            "SER186_A",
+            "SER220_A",
+            "SER224_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A",
+            "VAL225_A"
+          ],
+          "polar_residues": [
+            "GLU146_A",
+            "NA7402_A",
+            "SER224_A",
+            "THR221_A"
+          ]
+        },
+        {
+          "pdb_id": "4XJS",
+          "affinity_kcal": -10.252,
+          "n_pocket_contacts": 10,
+          "n_polar_contacts": 5,
+          "contacted_residues": [
+            "ASP219_A",
+            "GLU146_A",
+            "LYS190_A",
+            "SER186_A",
+            "SER220_A",
+            "SER224_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A"
+          ],
+          "polar_residues": [
+            "ASP219_A",
+            "GLU146_A",
+            "SER186_A",
+            "SER224_A",
+            "THR221_A"
+          ]
+        }
+      ]
+    },
+    {
+      "is_control": false,
+      "mol_id": "BROAD_01500",
+      "name": "dolutegravir",
+      "smiles": "C[C@@H]1CCO[C@H]2Cn3cc(C(=O)NCc4ccc(F)cc4F)c(=O)c(O)c3C(=O)N12",
+      "raw_smiles": "C[C@@H]1CCO[C@H]2Cn3cc(C(=O)NCc4ccc(F)cc4F)c(=O)c(O)c3C(=O)N12",
+      "source": "BroadHub",
+      "clinical_phase": "Launched",
+      "moa": "HIV integrase inhibitor",
+      "stage1_kcal": -11.792,
+      "consensus_kcal": -10.711,
+      "worst_conf_kcal": -9.649,
+      "conf1_4xjt_kcal": -11.774,
+      "conf2_4xjs_kcal": -9.649,
+      "min_pocket_contacts": 11,
+      "min_polar_contacts": 3,
+      "contacted_residues": [
+        "ASP155_A",
+        "GLU146_A",
+        "LYS190_A",
+        "NA7402_A",
+        "SER186_A",
+        "SER220_A",
+        "SER224_A",
+        "THR221_A",
+        "TRP125_A",
+        "TRP189_A",
+        "VAL185_A",
+        "VAL225_A"
+      ],
+      "polar_residues": [
+        "GLU146_A",
+        "NA7402_A",
+        "SER224_A",
+        "THR221_A"
+      ],
+      "max_tanimoto": 0.1848,
+      "mw": 419.38,
+      "clogp": 1.35,
+      "qed": 0.7825,
+      "rotb": 3,
+      "pains_count": 0,
+      "brenk_count": 0,
+      "verdict": "PASS_PEARL",
+      "conformations": [
+        {
+          "pdb_id": "4XJT",
+          "affinity_kcal": -11.774,
+          "n_pocket_contacts": 12,
+          "n_polar_contacts": 4,
+          "contacted_residues": [
+            "ASP155_A",
+            "GLU146_A",
+            "LYS190_A",
+            "NA7402_A",
+            "SER186_A",
+            "SER220_A",
+            "SER224_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A",
+            "VAL225_A"
+          ],
+          "polar_residues": [
+            "GLU146_A",
+            "NA7402_A",
+            "SER224_A",
+            "THR221_A"
+          ]
+        },
+        {
+          "pdb_id": "4XJS",
+          "affinity_kcal": -9.649,
+          "n_pocket_contacts": 11,
+          "n_polar_contacts": 3,
+          "contacted_residues": [
+            "ASP219_A",
+            "GLU146_A",
+            "HSX402_A",
+            "LEU145_A",
+            "LYS190_A",
+            "SER186_A",
+            "SER193_A",
+            "SER224_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A"
+          ],
+          "polar_residues": [
+            "ASP219_A",
+            "GLU146_A",
+            "THR221_A"
+          ]
+        }
+      ]
+    },
+    {
+      "is_control": false,
+      "mol_id": "BROAD_00202",
+      "name": "adapalene",
+      "smiles": "COc1ccc(-c2ccc3cc(C(=O)O)ccc3c2)cc1C12CC3CC(CC(C3)C1)C2",
+      "raw_smiles": "COc1ccc(-c2ccc3cc(C(=O)O)ccc3c2)cc1C12CC3CC(CC(C3)C1)C2",
+      "source": "BroadHub",
+      "clinical_phase": "Launched",
+      "moa": "retinoid receptor agonist",
+      "stage1_kcal": -10.895,
+      "consensus_kcal": -10.68,
+      "worst_conf_kcal": -10.478,
+      "conf1_4xjt_kcal": -10.882,
+      "conf2_4xjs_kcal": -10.478,
+      "min_pocket_contacts": 9,
+      "min_polar_contacts": 3,
+      "contacted_residues": [
+        "GLU146_A",
+        "LEU145_A",
+        "LYS129_A",
+        "NA7402_A",
+        "SER193_A",
+        "THR221_A",
+        "TRP125_A",
+        "TRP189_A",
+        "VAL185_A"
+      ],
+      "polar_residues": [
+        "GLU146_A",
+        "NA7402_A",
+        "SER193_A"
+      ],
+      "max_tanimoto": 0.1566,
+      "mw": 412.53,
+      "clogp": 6.68,
+      "qed": 0.5197,
+      "rotb": 4,
+      "pains_count": 0,
+      "brenk_count": 0,
+      "verdict": "PASS_PEARL",
+      "conformations": [
+        {
+          "pdb_id": "4XJT",
+          "affinity_kcal": -10.882,
+          "n_pocket_contacts": 9,
+          "n_polar_contacts": 3,
+          "contacted_residues": [
+            "GLU146_A",
+            "LEU145_A",
+            "LYS129_A",
+            "NA7402_A",
+            "SER193_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A"
+          ],
+          "polar_residues": [
+            "GLU146_A",
+            "NA7402_A",
+            "SER193_A"
+          ]
+        },
+        {
+          "pdb_id": "4XJS",
+          "affinity_kcal": -10.478,
+          "n_pocket_contacts": 10,
+          "n_polar_contacts": 4,
+          "contacted_residues": [
+            "ASP156_A",
+            "GLU146_A",
+            "GLU226_A",
+            "HSX402_A",
+            "LEU145_A",
+            "SER193_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A"
+          ],
+          "polar_residues": [
+            "GLU146_A",
+            "HSX402_A",
+            "SER193_A",
+            "THR158_A"
+          ]
+        }
+      ]
+    },
+    {
+      "is_control": false,
+      "mol_id": "BROAD_01542",
+      "name": "duvelisib",
+      "smiles": "C[C@H](Nc1ncnc2nc[nH]c12)c1cc2cccc(Cl)c2c(=O)n1-c1ccccc1",
+      "raw_smiles": "C[C@H](Nc1ncnc2nc[nH]c12)c1cc2cccc(Cl)c2c(=O)n1-c1ccccc1",
+      "source": "BroadHub",
+      "clinical_phase": "Launched",
+      "moa": "PI3K inhibitor",
+      "stage1_kcal": -11.194,
+      "consensus_kcal": -10.643,
+      "worst_conf_kcal": -10.09,
+      "conf1_4xjt_kcal": -11.196,
+      "conf2_4xjs_kcal": -10.09,
+      "min_pocket_contacts": 10,
+      "min_polar_contacts": 1,
+      "contacted_residues": [
+        "ASP155_A",
+        "GLU146_A",
+        "LEU145_A",
+        "LYS129_A",
+        "LYS190_A",
+        "NA7402_A",
+        "SER186_A",
+        "THR221_A",
+        "TRP125_A",
+        "TRP189_A",
+        "VAL185_A"
+      ],
+      "polar_residues": [
+        "NA7402_A",
+        "SER186_A",
+        "THR221_A"
+      ],
+      "max_tanimoto": 0.1807,
+      "mw": 416.87,
+      "clogp": 4.48,
+      "qed": 0.4505,
+      "rotb": 4,
+      "pains_count": 0,
+      "brenk_count": 0,
+      "verdict": "PASS_PEARL",
+      "conformations": [
+        {
+          "pdb_id": "4XJT",
+          "affinity_kcal": -11.196,
+          "n_pocket_contacts": 11,
+          "n_polar_contacts": 3,
+          "contacted_residues": [
+            "ASP155_A",
+            "GLU146_A",
+            "LEU145_A",
+            "LYS129_A",
+            "LYS190_A",
+            "NA7402_A",
+            "SER186_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A"
+          ],
+          "polar_residues": [
+            "NA7402_A",
+            "SER186_A",
+            "THR221_A"
+          ]
+        },
+        {
+          "pdb_id": "4XJS",
+          "affinity_kcal": -10.09,
+          "n_pocket_contacts": 10,
+          "n_polar_contacts": 1,
+          "contacted_residues": [
+            "ASP155_A",
+            "GLU146_A",
+            "HSX402_A",
+            "LYS129_A",
+            "LYS190_A",
+            "SER186_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A"
+          ],
+          "polar_residues": [
+            "SER186_A"
+          ]
+        }
+      ]
+    },
+    {
+      "is_control": false,
+      "mol_id": "BROAD_03242",
+      "name": "paliperidone",
+      "smiles": "Cc1nc2n(c(=O)c1CCN1CCC(c3noc4cc(F)ccc34)CC1)CCC[C@@H]2O",
+      "raw_smiles": "Cc1nc2n(c(=O)c1CCN1CCC(c3noc4cc(F)ccc34)CC1)CCC[C@@H]2O",
+      "source": "BroadHub",
+      "clinical_phase": "Launched",
+      "moa": "dopamine receptor antagonist|serotonin receptor antagonist",
+      "stage1_kcal": -10.197,
+      "consensus_kcal": -10.634,
+      "worst_conf_kcal": -10.398,
+      "conf1_4xjt_kcal": -10.871,
+      "conf2_4xjs_kcal": -10.398,
+      "min_pocket_contacts": 11,
+      "min_polar_contacts": 3,
+      "contacted_residues": [
+        "ASP155_A",
+        "GLU146_A",
+        "LYS129_A",
+        "LYS190_A",
+        "NA7402_A",
+        "SER186_A",
+        "SER224_A",
+        "THR221_A",
+        "TRP125_A",
+        "TRP189_A",
+        "VAL185_A",
+        "VAL225_A"
+      ],
+      "polar_residues": [
+        "ASP155_A",
+        "GLU146_A",
+        "NA7402_A"
+      ],
+      "max_tanimoto": 0.1771,
+      "mw": 426.49,
+      "clogp": 3.08,
+      "qed": 0.6903,
+      "rotb": 4,
+      "pains_count": 0,
+      "brenk_count": 0,
+      "verdict": "PASS_PEARL",
+      "conformations": [
+        {
+          "pdb_id": "4XJT",
+          "affinity_kcal": -10.871,
+          "n_pocket_contacts": 12,
+          "n_polar_contacts": 3,
+          "contacted_residues": [
+            "ASP155_A",
+            "GLU146_A",
+            "LYS129_A",
+            "LYS190_A",
+            "NA7402_A",
+            "SER186_A",
+            "SER224_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A",
+            "VAL225_A"
+          ],
+          "polar_residues": [
+            "ASP155_A",
+            "GLU146_A",
+            "NA7402_A"
+          ]
+        },
+        {
+          "pdb_id": "4XJS",
+          "affinity_kcal": -10.398,
+          "n_pocket_contacts": 11,
+          "n_polar_contacts": 4,
+          "contacted_residues": [
+            "GLU146_A",
+            "HSX402_A",
+            "LEU145_A",
+            "LYS190_A",
+            "SER186_A",
+            "SER220_A",
+            "SER224_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL225_A"
+          ],
+          "polar_residues": [
+            "GLU146_A",
+            "SER186_A",
+            "SER224_A",
+            "THR221_A"
+          ]
+        }
+      ]
+    },
+    {
+      "is_control": false,
+      "mol_id": "BROAD_04290",
+      "name": "tecovirimat",
+      "smiles": "O=C(NN1C(=O)[C@@H]2[C@@H]3C=C[C@@H]([C@H]4C[C@@H]34)[C@@H]2C1=O)c1ccc(C(F)(F)F)cc1",
+      "raw_smiles": "O=C(NN1C(=O)[C@@H]2[C@@H]3C=C[C@@H]([C@H]4C[C@@H]34)[C@@H]2C1=O)c1ccc(C(F)(F)F)cc1",
+      "source": "BroadHub",
+      "clinical_phase": "Launched",
+      "moa": "orthopoxvirus egress inhibitor",
+      "stage1_kcal": -10.727,
+      "consensus_kcal": -10.578,
+      "worst_conf_kcal": -10.509,
+      "conf1_4xjt_kcal": -10.509,
+      "conf2_4xjs_kcal": -10.647,
+      "min_pocket_contacts": 8,
+      "min_polar_contacts": 2,
+      "contacted_residues": [
+        "ASP155_A",
+        "ASP156_A",
+        "GLU146_A",
+        "LYS129_A",
+        "LYS190_A",
+        "SER186_A",
+        "SER224_A",
+        "THR221_A",
+        "TRP125_A",
+        "TRP189_A",
+        "VAL225_A"
+      ],
+      "polar_residues": [
+        "ASP155_A",
+        "GLU146_A",
+        "LYS129_A",
+        "LYS190_A",
+        "SER186_A",
+        "THR221_A"
+      ],
+      "max_tanimoto": 0.1625,
+      "mw": 376.33,
+      "clogp": 2.4,
+      "qed": 0.6368,
+      "rotb": 2,
+      "pains_count": 0,
+      "brenk_count": 2,
+      "verdict": "PASS_PEARL",
+      "conformations": [
+        {
+          "pdb_id": "4XJT",
+          "affinity_kcal": -10.509,
+          "n_pocket_contacts": 8,
+          "n_polar_contacts": 2,
+          "contacted_residues": [
+            "GLU146_A",
+            "LEU145_A",
+            "NA7402_A",
+            "SER186_A",
+            "SER193_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A"
+          ],
+          "polar_residues": [
+            "GLU146_A",
+            "NA7402_A"
+          ]
+        },
+        {
+          "pdb_id": "4XJS",
+          "affinity_kcal": -10.647,
+          "n_pocket_contacts": 11,
+          "n_polar_contacts": 6,
+          "contacted_residues": [
+            "ASP155_A",
+            "ASP156_A",
+            "GLU146_A",
+            "LYS129_A",
+            "LYS190_A",
+            "SER186_A",
+            "SER224_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL225_A"
+          ],
+          "polar_residues": [
+            "ASP155_A",
+            "GLU146_A",
+            "LYS129_A",
+            "LYS190_A",
+            "SER186_A",
+            "THR221_A"
+          ]
+        }
+      ]
+    },
+    {
+      "is_control": false,
+      "mol_id": "BROAD_01534",
+      "name": "drospirenone",
+      "smiles": "C[C@]12CCC(=O)C=C1[C@@H]1C[C@@H]1[C@H]1[C@@H]3[C@@H]4C[C@@H]4[C@@]4(CCC(=O)O4)[C@@]3(C)CC[C@@H]12",
+      "raw_smiles": "C[C@]12CCC(=O)C=C1[C@@H]1C[C@@H]1[C@H]1[C@@H]3[C@@H]4C[C@@H]4[C@@]4(CCC(=O)O4)[C@@]3(C)CC[C@@H]12",
+      "source": "BroadHub",
+      "clinical_phase": "Launched",
+      "moa": "mineralocorticoid receptor antagonist",
+      "stage1_kcal": -11.015,
+      "consensus_kcal": -10.442,
+      "worst_conf_kcal": -9.87,
+      "conf1_4xjt_kcal": -11.015,
+      "conf2_4xjs_kcal": -9.87,
+      "min_pocket_contacts": 7,
+      "min_polar_contacts": 2,
+      "contacted_residues": [
+        "ASP155_A",
+        "ASP156_A",
+        "GLU146_A",
+        "LYS129_A",
+        "NA7402_A",
+        "SER186_A",
+        "TRP125_A",
+        "TRP189_A",
+        "VAL185_A"
+      ],
+      "polar_residues": [
+        "ASP175_A",
+        "GLU146_A",
+        "TRP176_A"
+      ],
+      "max_tanimoto": 0.1087,
+      "mw": 366.5,
+      "clogp": 4.31,
+      "qed": 0.6003,
+      "rotb": 0,
+      "pains_count": 0,
+      "brenk_count": 0,
+      "verdict": "PASS_STRONG_HIT",
+      "conformations": [
+        {
+          "pdb_id": "4XJT",
+          "affinity_kcal": -11.015,
+          "n_pocket_contacts": 9,
+          "n_polar_contacts": 3,
+          "contacted_residues": [
+            "ASP155_A",
+            "ASP156_A",
+            "GLU146_A",
+            "LYS129_A",
+            "NA7402_A",
+            "SER186_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A"
+          ],
+          "polar_residues": [
+            "ASP175_A",
+            "GLU146_A",
+            "TRP176_A"
+          ]
+        },
+        {
+          "pdb_id": "4XJS",
+          "affinity_kcal": -9.87,
+          "n_pocket_contacts": 7,
+          "n_polar_contacts": 2,
+          "contacted_residues": [
+            "GLU146_A",
+            "HSX402_A",
+            "SER186_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A"
+          ],
+          "polar_residues": [
+            "GLU146_A",
+            "TRP176_A"
+          ]
+        }
+      ]
+    },
+    {
+      "is_control": false,
+      "mol_id": "BROAD_04219",
+      "name": "talazoparib",
+      "smiles": "Cn1ncnc1[C@H]1c2n[nH]c(=O)c3cc(F)cc(c23)N[C@@H]1c1ccc(F)cc1",
+      "raw_smiles": "Cn1ncnc1[C@H]1c2n[nH]c(=O)c3cc(F)cc(c23)N[C@@H]1c1ccc(F)cc1",
+      "source": "BroadHub",
+      "clinical_phase": "Launched",
+      "moa": "PARP inhibitor",
+      "stage1_kcal": -10.518,
+      "consensus_kcal": -10.345,
+      "worst_conf_kcal": -10.192,
+      "conf1_4xjt_kcal": -10.497,
+      "conf2_4xjs_kcal": -10.192,
+      "min_pocket_contacts": 10,
+      "min_polar_contacts": 4,
+      "contacted_residues": [
+        "ASP155_A",
+        "ASP156_A",
+        "GLU146_A",
+        "LYS129_A",
+        "NA7402_A",
+        "SER186_A",
+        "THR221_A",
+        "TRP125_A",
+        "TRP189_A",
+        "VAL185_A"
+      ],
+      "polar_residues": [
+        "ASP155_A",
+        "GLU146_A",
+        "LEU157_A",
+        "LYS129_A",
+        "NA7402_A",
+        "THR221_A"
+      ],
+      "max_tanimoto": 0.1619,
+      "mw": 380.36,
+      "clogp": 2.63,
+      "qed": 0.5582,
+      "rotb": 2,
+      "pains_count": 0,
+      "brenk_count": 0,
+      "verdict": "PASS_STRONG_HIT",
+      "conformations": [
+        {
+          "pdb_id": "4XJT",
+          "affinity_kcal": -10.497,
+          "n_pocket_contacts": 10,
+          "n_polar_contacts": 6,
+          "contacted_residues": [
+            "ASP155_A",
+            "ASP156_A",
+            "GLU146_A",
+            "LYS129_A",
+            "NA7402_A",
+            "SER186_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A"
+          ],
+          "polar_residues": [
+            "ASP155_A",
+            "GLU146_A",
+            "LEU157_A",
+            "LYS129_A",
+            "NA7402_A",
+            "THR221_A"
+          ]
+        },
+        {
+          "pdb_id": "4XJS",
+          "affinity_kcal": -10.192,
+          "n_pocket_contacts": 11,
+          "n_polar_contacts": 4,
+          "contacted_residues": [
+            "ASP155_A",
+            "ASP156_A",
+            "GLU146_A",
+            "HSX402_A",
+            "LEU145_A",
+            "LYS129_A",
+            "SER186_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A"
+          ],
+          "polar_residues": [
+            "ASP155_A",
+            "GLU146_A",
+            "LYS129_A",
+            "THR221_A"
+          ]
+        }
+      ]
+    },
+    {
+      "is_control": false,
+      "mol_id": "BROAD_03765",
+      "name": "risperidone",
+      "smiles": "Cc1nc2n(c(=O)c1CCN1CCC(c3noc4cc(F)ccc34)CC1)CCCC2",
+      "raw_smiles": "Cc1nc2n(c(=O)c1CCN1CCC(c3noc4cc(F)ccc34)CC1)CCCC2",
+      "source": "BroadHub",
+      "clinical_phase": "Launched",
+      "moa": "dopamine receptor antagonist|serotonin receptor antagonist",
+      "stage1_kcal": -10.391,
+      "consensus_kcal": -10.34,
+      "worst_conf_kcal": -10.294,
+      "conf1_4xjt_kcal": -10.294,
+      "conf2_4xjs_kcal": -10.386,
+      "min_pocket_contacts": 11,
+      "min_polar_contacts": 3,
+      "contacted_residues": [
+        "GLU146_A",
+        "HSX402_A",
+        "LEU145_A",
+        "LYS190_A",
+        "SER186_A",
+        "SER220_A",
+        "THR221_A",
+        "TRP125_A",
+        "TRP189_A",
+        "VAL185_A",
+        "VAL225_A"
+      ],
+      "polar_residues": [
+        "GLU146_A",
+        "SER186_A",
+        "THR221_A"
+      ],
+      "max_tanimoto": 0.165,
+      "mw": 410.49,
+      "clogp": 3.59,
+      "qed": 0.6577,
+      "rotb": 4,
+      "pains_count": 0,
+      "brenk_count": 0,
+      "verdict": "PASS_STRONG_HIT",
+      "conformations": [
+        {
+          "pdb_id": "4XJT",
+          "affinity_kcal": -10.294,
+          "n_pocket_contacts": 11,
+          "n_polar_contacts": 5,
+          "contacted_residues": [
+            "ASP155_A",
+            "GLU146_A",
+            "LYS190_A",
+            "NA7402_A",
+            "SER186_A",
+            "SER220_A",
+            "SER224_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL225_A"
+          ],
+          "polar_residues": [
+            "ASP155_A",
+            "GLU146_A",
+            "NA7402_A",
+            "SER186_A",
+            "SER224_A"
+          ]
+        },
+        {
+          "pdb_id": "4XJS",
+          "affinity_kcal": -10.386,
+          "n_pocket_contacts": 11,
+          "n_polar_contacts": 3,
+          "contacted_residues": [
+            "GLU146_A",
+            "HSX402_A",
+            "LEU145_A",
+            "LYS190_A",
+            "SER186_A",
+            "SER220_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A",
+            "VAL225_A"
+          ],
+          "polar_residues": [
+            "GLU146_A",
+            "SER186_A",
+            "THR221_A"
+          ]
+        }
+      ]
+    },
+    {
+      "is_control": false,
+      "mol_id": "BROAD_02457",
+      "name": "larotrectinib",
+      "smiles": "O=C(Nc1cnn2ccc(N3CCC[C@@H]3c3cc(F)ccc3F)nc12)N1CC[C@H](O)C1",
+      "raw_smiles": "O=C(Nc1cnn2ccc(N3CCC[C@@H]3c3cc(F)ccc3F)nc12)N1CC[C@H](O)C1",
+      "source": "BroadHub",
+      "clinical_phase": "Launched",
+      "moa": "tropomyosin receptor kinase inhibitor",
+      "stage1_kcal": -10.552,
+      "consensus_kcal": -10.331,
+      "worst_conf_kcal": -10.109,
+      "conf1_4xjt_kcal": -10.552,
+      "conf2_4xjs_kcal": -10.109,
+      "min_pocket_contacts": 10,
+      "min_polar_contacts": 5,
+      "contacted_residues": [
+        "ASP155_A",
+        "ASP156_A",
+        "GLU146_A",
+        "LYS129_A",
+        "NA7402_A",
+        "SER186_A",
+        "THR221_A",
+        "TRP125_A",
+        "TRP189_A",
+        "VAL185_A"
+      ],
+      "polar_residues": [
+        "ASP155_A",
+        "GLU146_A",
+        "LEU157_A",
+        "NA7402_A",
+        "SER186_A",
+        "THR221_A"
+      ],
+      "max_tanimoto": 0.1753,
+      "mw": 428.44,
+      "clogp": 2.95,
+      "qed": 0.6701,
+      "rotb": 3,
+      "pains_count": 0,
+      "brenk_count": 0,
+      "verdict": "PASS_STRONG_HIT",
+      "conformations": [
+        {
+          "pdb_id": "4XJT",
+          "affinity_kcal": -10.552,
+          "n_pocket_contacts": 10,
+          "n_polar_contacts": 6,
+          "contacted_residues": [
+            "ASP155_A",
+            "ASP156_A",
+            "GLU146_A",
+            "LYS129_A",
+            "NA7402_A",
+            "SER186_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A"
+          ],
+          "polar_residues": [
+            "ASP155_A",
+            "GLU146_A",
+            "LEU157_A",
+            "NA7402_A",
+            "SER186_A",
+            "THR221_A"
+          ]
+        },
+        {
+          "pdb_id": "4XJS",
+          "affinity_kcal": -10.109,
+          "n_pocket_contacts": 13,
+          "n_polar_contacts": 5,
+          "contacted_residues": [
+            "ASP155_A",
+            "ASP219_A",
+            "GLU146_A",
+            "HSX402_A",
+            "LYS129_A",
+            "LYS190_A",
+            "SER186_A",
+            "SER220_A",
+            "SER224_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL225_A"
+          ],
+          "polar_residues": [
+            "ASP219_A",
+            "HSX402_A",
+            "LYS129_A",
+            "SER186_A",
+            "THR221_A"
+          ]
+        }
+      ]
+    },
+    {
+      "is_control": false,
+      "mol_id": "BROAD_01815",
+      "name": "flibanserin",
+      "smiles": "O=c1[nH]c2ccccc2n1CCN1CCN(c2cccc(C(F)(F)F)c2)CC1",
+      "raw_smiles": "O=c1[nH]c2ccccc2n1CCN1CCN(c2cccc(C(F)(F)F)c2)CC1",
+      "source": "BroadHub",
+      "clinical_phase": "Launched",
+      "moa": "serotonin receptor agonist",
+      "stage1_kcal": -10.186,
+      "consensus_kcal": -10.222,
+      "worst_conf_kcal": -10.037,
+      "conf1_4xjt_kcal": -10.406,
+      "conf2_4xjs_kcal": -10.037,
+      "min_pocket_contacts": 10,
+      "min_polar_contacts": 4,
+      "contacted_residues": [
+        "ASP155_A",
+        "GLU146_A",
+        "LEU145_A",
+        "LYS129_A",
+        "NA7402_A",
+        "SER193_A",
+        "THR221_A",
+        "TRP125_A",
+        "TRP189_A",
+        "VAL185_A"
+      ],
+      "polar_residues": [
+        "ASP175_A",
+        "GLU146_A",
+        "NA7402_A",
+        "THR221_A"
+      ],
+      "max_tanimoto": 0.1735,
+      "mw": 390.41,
+      "clogp": 3.17,
+      "qed": 0.7444,
+      "rotb": 4,
+      "pains_count": 0,
+      "brenk_count": 0,
+      "verdict": "PASS_STRONG_HIT",
+      "conformations": [
+        {
+          "pdb_id": "4XJT",
+          "affinity_kcal": -10.406,
+          "n_pocket_contacts": 10,
+          "n_polar_contacts": 4,
+          "contacted_residues": [
+            "ASP155_A",
+            "GLU146_A",
+            "LEU145_A",
+            "LYS129_A",
+            "NA7402_A",
+            "SER193_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A"
+          ],
+          "polar_residues": [
+            "ASP175_A",
+            "GLU146_A",
+            "NA7402_A",
+            "THR221_A"
+          ]
+        },
+        {
+          "pdb_id": "4XJS",
+          "affinity_kcal": -10.037,
+          "n_pocket_contacts": 11,
+          "n_polar_contacts": 4,
+          "contacted_residues": [
+            "ASP155_A",
+            "GLU146_A",
+            "HSX402_A",
+            "LYS129_A",
+            "LYS190_A",
+            "SER186_A",
+            "SER220_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL225_A"
+          ],
+          "polar_residues": [
+            "ASP155_A",
+            "GLU146_A",
+            "LYS129_A",
+            "THR221_A"
+          ]
+        }
+      ]
+    },
+    {
+      "is_control": false,
+      "mol_id": "BROAD_00148",
+      "name": "abiraterone",
+      "smiles": "C[C@]12CC[C@H](O)CC1=CC[C@@H]1[C@@H]2CC[C@]2(C)C(c3cccnc3)=CC[C@@H]12",
+      "raw_smiles": "C[C@]12CC[C@H](O)CC1=CC[C@@H]1[C@@H]2CC[C@]2(C)C(c3cccnc3)=CC[C@@H]12",
+      "source": "BroadHub",
+      "clinical_phase": "Launched",
+      "moa": "androgen biosynthesis inhibitor",
+      "stage1_kcal": -10.691,
+      "consensus_kcal": -10.2,
+      "worst_conf_kcal": -9.708,
+      "conf1_4xjt_kcal": -10.691,
+      "conf2_4xjs_kcal": -9.708,
+      "min_pocket_contacts": 9,
+      "min_polar_contacts": 1,
+      "contacted_residues": [
+        "ASP155_A",
+        "ASP156_A",
+        "GLU146_A",
+        "LEU145_A",
+        "LYS129_A",
+        "NA7402_A",
+        "TRP125_A",
+        "TRP189_A",
+        "VAL185_A"
+      ],
+      "polar_residues": [
+        "GLU146_A"
+      ],
+      "max_tanimoto": 0.1687,
+      "mw": 349.52,
+      "clogp": 5.4,
+      "qed": 0.6888,
+      "rotb": 1,
+      "pains_count": 0,
+      "brenk_count": 1,
+      "verdict": "PASS_STRONG_HIT",
+      "conformations": [
+        {
+          "pdb_id": "4XJT",
+          "affinity_kcal": -10.691,
+          "n_pocket_contacts": 9,
+          "n_polar_contacts": 1,
+          "contacted_residues": [
+            "ASP155_A",
+            "ASP156_A",
+            "GLU146_A",
+            "LEU145_A",
+            "LYS129_A",
+            "NA7402_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A"
+          ],
+          "polar_residues": [
+            "GLU146_A"
+          ]
+        },
+        {
+          "pdb_id": "4XJS",
+          "affinity_kcal": -9.708,
+          "n_pocket_contacts": 10,
+          "n_polar_contacts": 1,
+          "contacted_residues": [
+            "ASP155_A",
+            "ASP156_A",
+            "GLU146_A",
+            "HSX402_A",
+            "LEU145_A",
+            "LYS129_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A"
+          ],
+          "polar_residues": [
+            "GLU146_A"
+          ]
+        }
+      ]
+    },
+    {
+      "is_control": false,
+      "mol_id": "BROAD_04767",
+      "name": "ziprasidone",
+      "smiles": "O=C1Cc2cc(CCN3CCN(c4nsc5ccccc45)CC3)c(Cl)cc2N1",
+      "raw_smiles": "O=C1Cc2cc(CCN3CCN(c4nsc5ccccc45)CC3)c(Cl)cc2N1",
+      "source": "BroadHub",
+      "clinical_phase": "Launched",
+      "moa": "dopamine receptor antagonist|serotonin receptor antagonist",
+      "stage1_kcal": -10.196,
+      "consensus_kcal": -10.145,
+      "worst_conf_kcal": -10.117,
+      "conf1_4xjt_kcal": -10.172,
+      "conf2_4xjs_kcal": -10.117,
+      "min_pocket_contacts": 7,
+      "min_polar_contacts": 1,
+      "contacted_residues": [
+        "GLU146_A",
+        "NA7402_A",
+        "SER186_A",
+        "THR221_A",
+        "TRP125_A",
+        "TRP189_A",
+        "VAL185_A"
+      ],
+      "polar_residues": [
+        "ASN183_A",
+        "PRO174_A",
+        "TRP176_A"
+      ],
+      "max_tanimoto": 0.1609,
+      "mw": 412.95,
+      "clogp": 3.81,
+      "qed": 0.7075,
+      "rotb": 4,
+      "pains_count": 0,
+      "brenk_count": 0,
+      "verdict": "PASS_STRONG_HIT",
+      "conformations": [
+        {
+          "pdb_id": "4XJT",
+          "affinity_kcal": -10.172,
+          "n_pocket_contacts": 7,
+          "n_polar_contacts": 3,
+          "contacted_residues": [
+            "GLU146_A",
+            "NA7402_A",
+            "SER186_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A"
+          ],
+          "polar_residues": [
+            "ASN183_A",
+            "PRO174_A",
+            "TRP176_A"
+          ]
+        },
+        {
+          "pdb_id": "4XJS",
+          "affinity_kcal": -10.117,
+          "n_pocket_contacts": 11,
+          "n_polar_contacts": 1,
+          "contacted_residues": [
+            "ASP155_A",
+            "ASP219_A",
+            "GLU146_A",
+            "HSX402_A",
+            "LYS129_A",
+            "LYS190_A",
+            "SER186_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A"
+          ],
+          "polar_residues": [
+            "THR221_A"
+          ]
+        }
+      ]
+    },
+    {
+      "is_control": false,
+      "mol_id": "BROAD_03442",
+      "name": "piketoprofen",
+      "smiles": "Cc1ccnc(NC(=O)[C@H](C)c2cccc(C(=O)c3ccccc3)c2)c1",
+      "raw_smiles": "Cc1ccnc(NC(=O)[C@H](C)c2cccc(C(=O)c3ccccc3)c2)c1",
+      "source": "BroadHub",
+      "clinical_phase": "Launched",
+      "moa": "cyclooxygenase inhibitor",
+      "stage1_kcal": -10.474,
+      "consensus_kcal": -10.139,
+      "worst_conf_kcal": -9.814,
+      "conf1_4xjt_kcal": -10.464,
+      "conf2_4xjs_kcal": -9.814,
+      "min_pocket_contacts": 8,
+      "min_polar_contacts": 2,
+      "contacted_residues": [
+        "ASP155_A",
+        "ASP156_A",
+        "GLU146_A",
+        "LYS129_A",
+        "LYS190_A",
+        "NA7402_A",
+        "SER220_A",
+        "SER224_A",
+        "THR221_A",
+        "TRP189_A",
+        "VAL225_A"
+      ],
+      "polar_residues": [
+        "ASP155_A",
+        "THR221_A"
+      ],
+      "max_tanimoto": 0.1867,
+      "mw": 344.41,
+      "clogp": 4.36,
+      "qed": 0.6996,
+      "rotb": 5,
+      "pains_count": 0,
+      "brenk_count": 0,
+      "verdict": "PASS_STRONG_HIT",
+      "conformations": [
+        {
+          "pdb_id": "4XJT",
+          "affinity_kcal": -10.464,
+          "n_pocket_contacts": 11,
+          "n_polar_contacts": 2,
+          "contacted_residues": [
+            "ASP155_A",
+            "ASP156_A",
+            "GLU146_A",
+            "LYS129_A",
+            "LYS190_A",
+            "NA7402_A",
+            "SER220_A",
+            "SER224_A",
+            "THR221_A",
+            "TRP189_A",
+            "VAL225_A"
+          ],
+          "polar_residues": [
+            "ASP155_A",
+            "THR221_A"
+          ]
+        },
+        {
+          "pdb_id": "4XJS",
+          "affinity_kcal": -9.814,
+          "n_pocket_contacts": 8,
+          "n_polar_contacts": 4,
+          "contacted_residues": [
+            "ASP155_A",
+            "GLU146_A",
+            "HSX402_A",
+            "LYS190_A",
+            "SER186_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A"
+          ],
+          "polar_residues": [
+            "HSX402_A",
+            "LYS190_A",
+            "SER186_A",
+            "THR221_A"
+          ]
+        }
+      ]
+    },
+    {
+      "is_control": false,
+      "mol_id": "BROAD_03031",
+      "name": "niraparib",
+      "smiles": "NC(=O)c1cccc2cn(-c3ccc([C@@H]4CCCNC4)cc3)nc12",
+      "raw_smiles": "NC(=O)c1cccc2cn(-c3ccc([C@@H]4CCCNC4)cc3)nc12",
+      "source": "BroadHub",
+      "clinical_phase": "Launched",
+      "moa": "PARP inhibitor",
+      "stage1_kcal": -10.529,
+      "consensus_kcal": -10.047,
+      "worst_conf_kcal": -9.565,
+      "conf1_4xjt_kcal": -10.529,
+      "conf2_4xjs_kcal": -9.565,
+      "min_pocket_contacts": 8,
+      "min_polar_contacts": 3,
+      "contacted_residues": [
+        "ASP155_A",
+        "ASP156_A",
+        "GLU146_A",
+        "LYS129_A",
+        "NA7402_A",
+        "SER186_A",
+        "THR221_A",
+        "TRP125_A",
+        "TRP189_A",
+        "VAL185_A"
+      ],
+      "polar_residues": [
+        "ASP155_A",
+        "GLU146_A",
+        "LYS129_A",
+        "PRO174_A",
+        "TRP176_A"
+      ],
+      "max_tanimoto": 0.25,
+      "mw": 320.4,
+      "clogp": 2.59,
+      "qed": 0.7789,
+      "rotb": 3,
+      "pains_count": 0,
+      "brenk_count": 0,
+      "verdict": "PASS_STRONG_HIT",
+      "conformations": [
+        {
+          "pdb_id": "4XJT",
+          "affinity_kcal": -10.529,
+          "n_pocket_contacts": 10,
+          "n_polar_contacts": 5,
+          "contacted_residues": [
+            "ASP155_A",
+            "ASP156_A",
+            "GLU146_A",
+            "LYS129_A",
+            "NA7402_A",
+            "SER186_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A"
+          ],
+          "polar_residues": [
+            "ASP155_A",
+            "GLU146_A",
+            "LYS129_A",
+            "PRO174_A",
+            "TRP176_A"
+          ]
+        },
+        {
+          "pdb_id": "4XJS",
+          "affinity_kcal": -9.565,
+          "n_pocket_contacts": 8,
+          "n_polar_contacts": 3,
+          "contacted_residues": [
+            "ASP155_A",
+            "GLU146_A",
+            "HSX402_A",
+            "LYS129_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A"
+          ],
+          "polar_residues": [
+            "HSX402_A",
+            "PRO174_A",
+            "THR221_A"
+          ]
+        }
+      ]
+    },
+    {
+      "is_control": false,
+      "mol_id": "BROAD_01800",
+      "name": "finasteride",
+      "smiles": "CC(C)(C)NC(=O)[C@H]1CC[C@H]2[C@@H]3CC[C@H]4NC(=O)C=C[C@]4(C)[C@H]3CC[C@]12C",
+      "raw_smiles": "CC(C)(C)NC(=O)[C@H]1CC[C@H]2[C@@H]3CC[C@H]4NC(=O)C=C[C@]4(C)[C@H]3CC[C@]12C",
+      "source": "BroadHub",
+      "clinical_phase": "Launched",
+      "moa": "5 alpha reductase inhibitor",
+      "stage1_kcal": -10.401,
+      "consensus_kcal": -9.995,
+      "worst_conf_kcal": -9.544,
+      "conf1_4xjt_kcal": -10.445,
+      "conf2_4xjs_kcal": -9.544,
+      "min_pocket_contacts": 10,
+      "min_polar_contacts": 1,
+      "contacted_residues": [
+        "ASP155_A",
+        "ASP156_A",
+        "GLU146_A",
+        "LEU145_A",
+        "LYS129_A",
+        "NA7402_A",
+        "SER186_A",
+        "TRP125_A",
+        "TRP189_A",
+        "VAL185_A"
+      ],
+      "polar_residues": [
+        "GLU146_A",
+        "NA7402_A"
+      ],
+      "max_tanimoto": 0.1556,
+      "mw": 372.55,
+      "clogp": 3.81,
+      "qed": 0.7351,
+      "rotb": 1,
+      "pains_count": 0,
+      "brenk_count": 0,
+      "verdict": "PASS_STRONG_HIT",
+      "conformations": [
+        {
+          "pdb_id": "4XJT",
+          "affinity_kcal": -10.445,
+          "n_pocket_contacts": 10,
+          "n_polar_contacts": 2,
+          "contacted_residues": [
+            "ASP155_A",
+            "ASP156_A",
+            "GLU146_A",
+            "LEU145_A",
+            "LYS129_A",
+            "NA7402_A",
+            "SER186_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A"
+          ],
+          "polar_residues": [
+            "GLU146_A",
+            "NA7402_A"
+          ]
+        },
+        {
+          "pdb_id": "4XJS",
+          "affinity_kcal": -9.544,
+          "n_pocket_contacts": 11,
+          "n_polar_contacts": 1,
+          "contacted_residues": [
+            "ASP155_A",
+            "ASP156_A",
+            "GLU146_A",
+            "HSX402_A",
+            "LEU145_A",
+            "LYS129_A",
+            "SER186_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A"
+          ],
+          "polar_residues": [
+            "GLU146_A"
+          ]
+        }
+      ]
+    },
+    {
+      "is_control": false,
+      "mol_id": "BROAD_01499",
+      "name": "dolasetron",
+      "smiles": "O=C(O[C@@H]1C[C@@H]2C[C@@H]3C[C@H](C1)N2CC3=O)c1c[nH]c2ccccc12",
+      "raw_smiles": "O=C(O[C@@H]1C[C@@H]2C[C@@H]3C[C@H](C1)N2CC3=O)c1c[nH]c2ccccc12",
+      "source": "BroadHub",
+      "clinical_phase": "Launched",
+      "moa": "serotonin receptor antagonist",
+      "stage1_kcal": -10.461,
+      "consensus_kcal": -9.983,
+      "worst_conf_kcal": -9.505,
+      "conf1_4xjt_kcal": -10.461,
+      "conf2_4xjs_kcal": -9.505,
+      "min_pocket_contacts": 6,
+      "min_polar_contacts": 1,
+      "contacted_residues": [
+        "GLU146_A",
+        "NA7402_A",
+        "SER186_A",
+        "THR221_A",
+        "TRP189_A",
+        "VAL185_A"
+      ],
+      "polar_residues": [
+        "PRO174_A",
+        "THR221_A"
+      ],
+      "max_tanimoto": 0.1538,
+      "mw": 324.38,
+      "clogp": 2.52,
+      "qed": 0.8624,
+      "rotb": 2,
+      "pains_count": 0,
+      "brenk_count": 0,
+      "verdict": "PASS_STRONG_HIT",
+      "conformations": [
+        {
+          "pdb_id": "4XJT",
+          "affinity_kcal": -10.461,
+          "n_pocket_contacts": 6,
+          "n_polar_contacts": 2,
+          "contacted_residues": [
+            "GLU146_A",
+            "NA7402_A",
+            "SER186_A",
+            "THR221_A",
+            "TRP189_A",
+            "VAL185_A"
+          ],
+          "polar_residues": [
+            "PRO174_A",
+            "THR221_A"
+          ]
+        },
+        {
+          "pdb_id": "4XJS",
+          "affinity_kcal": -9.505,
+          "n_pocket_contacts": 10,
+          "n_polar_contacts": 1,
+          "contacted_residues": [
+            "GLU146_A",
+            "HSX402_A",
+            "LYS190_A",
+            "SER186_A",
+            "SER193_A",
+            "SER224_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL225_A"
+          ],
+          "polar_residues": [
+            "THR221_A"
+          ]
+        }
+      ]
+    },
+    {
+      "is_control": false,
+      "mol_id": "BROAD_00850",
+      "name": "butenafine",
+      "smiles": "CN(Cc1ccc(C(C)(C)C)cc1)Cc1cccc2ccccc12",
+      "raw_smiles": "CN(Cc1ccc(C(C)(C)C)cc1)Cc1cccc2ccccc12",
+      "source": "BroadHub",
+      "clinical_phase": "Launched",
+      "moa": "fungal squalene epoxidase inhibitor",
+      "stage1_kcal": -10.301,
+      "consensus_kcal": -9.887,
+      "worst_conf_kcal": -9.484,
+      "conf1_4xjt_kcal": -10.29,
+      "conf2_4xjs_kcal": -9.484,
+      "min_pocket_contacts": 9,
+      "min_polar_contacts": 0,
+      "contacted_residues": [
+        "ASP156_A",
+        "GLU146_A",
+        "LEU145_A",
+        "NA7402_A",
+        "SER186_A",
+        "THR221_A",
+        "TRP125_A",
+        "TRP189_A",
+        "VAL185_A"
+      ],
+      "polar_residues": [],
+      "max_tanimoto": 0.1765,
+      "mw": 317.48,
+      "clogp": 5.77,
+      "qed": 0.5903,
+      "rotb": 4,
+      "pains_count": 0,
+      "brenk_count": 0,
+      "verdict": "FAIL_AFFINITY_OR_CONTACTS",
+      "conformations": [
+        {
+          "pdb_id": "4XJT",
+          "affinity_kcal": -10.29,
+          "n_pocket_contacts": 9,
+          "n_polar_contacts": 0,
+          "contacted_residues": [
+            "ASP156_A",
+            "GLU146_A",
+            "LEU145_A",
+            "NA7402_A",
+            "SER186_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A"
+          ],
+          "polar_residues": []
+        },
+        {
+          "pdb_id": "4XJS",
+          "affinity_kcal": -9.484,
+          "n_pocket_contacts": 9,
+          "n_polar_contacts": 0,
+          "contacted_residues": [
+            "ASP219_A",
+            "GLU146_A",
+            "HSX402_A",
+            "SER186_A",
+            "SER224_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A"
+          ],
+          "polar_residues": []
+        }
+      ]
+    },
+    {
+      "is_control": false,
+      "mol_id": "BROAD_01444",
+      "name": "difloxacin",
+      "smiles": "CN1CCN(c2cc3c(cc2F)c(=O)c(C(=O)O)cn3-c2ccc(F)cc2)CC1",
+      "raw_smiles": "CN1CCN(c2cc3c(cc2F)c(=O)c(C(=O)O)cn3-c2ccc(F)cc2)CC1",
+      "source": "BroadHub",
+      "clinical_phase": "Launched",
+      "moa": "bacterial DNA gyrase inhibitor",
+      "stage1_kcal": -10.483,
+      "consensus_kcal": -9.869,
+      "worst_conf_kcal": -9.232,
+      "conf1_4xjt_kcal": -10.506,
+      "conf2_4xjs_kcal": -9.232,
+      "min_pocket_contacts": 10,
+      "min_polar_contacts": 4,
+      "contacted_residues": [
+        "ASP155_A",
+        "ASP156_A",
+        "GLU146_A",
+        "LYS129_A",
+        "LYS190_A",
+        "NA7402_A",
+        "SER186_A",
+        "THR221_A",
+        "TRP125_A",
+        "TRP189_A",
+        "VAL185_A"
+      ],
+      "polar_residues": [
+        "ASP155_A",
+        "GLU146_A",
+        "LYS190_A",
+        "SER186_A",
+        "THR221_A"
+      ],
+      "max_tanimoto": 0.1839,
+      "mw": 399.4,
+      "clogp": 2.72,
+      "qed": 0.7338,
+      "rotb": 3,
+      "pains_count": 0,
+      "brenk_count": 0,
+      "verdict": "FAIL_AFFINITY_OR_CONTACTS",
+      "conformations": [
+        {
+          "pdb_id": "4XJT",
+          "affinity_kcal": -10.506,
+          "n_pocket_contacts": 11,
+          "n_polar_contacts": 5,
+          "contacted_residues": [
+            "ASP155_A",
+            "ASP156_A",
+            "GLU146_A",
+            "LYS129_A",
+            "LYS190_A",
+            "NA7402_A",
+            "SER186_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A"
+          ],
+          "polar_residues": [
+            "ASP155_A",
+            "GLU146_A",
+            "LYS190_A",
+            "SER186_A",
+            "THR221_A"
+          ]
+        },
+        {
+          "pdb_id": "4XJS",
+          "affinity_kcal": -9.232,
+          "n_pocket_contacts": 10,
+          "n_polar_contacts": 4,
+          "contacted_residues": [
+            "ASP156_A",
+            "GLU146_A",
+            "HSX402_A",
+            "LEU145_A",
+            "SER186_A",
+            "SER193_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A"
+          ],
+          "polar_residues": [
+            "ASP156_A",
+            "GLU146_A",
+            "HSX402_A",
+            "SER193_A"
+          ]
+        }
+      ]
+    },
+    {
+      "is_control": false,
+      "mol_id": "BROAD_01535",
+      "name": "droxicam",
+      "smiles": "CN1c2c(oc(=O)n(-c3ccccn3)c2=O)-c2ccccc2S1(=O)=O",
+      "raw_smiles": "CN1c2c(oc(=O)n(-c3ccccn3)c2=O)-c2ccccc2S1(=O)=O",
+      "source": "BroadHub",
+      "clinical_phase": "Launched",
+      "moa": "cyclooxygenase inhibitor",
+      "stage1_kcal": -10.735,
+      "consensus_kcal": -9.838,
+      "worst_conf_kcal": -8.944,
+      "conf1_4xjt_kcal": -10.733,
+      "conf2_4xjs_kcal": -8.944,
+      "min_pocket_contacts": 5,
+      "min_polar_contacts": 3,
+      "contacted_residues": [
+        "ASP156_A",
+        "LYS129_A",
+        "LYS190_A",
+        "NA7402_A",
+        "SER186_A",
+        "THR221_A",
+        "TRP125_A",
+        "TRP189_A",
+        "VAL185_A"
+      ],
+      "polar_residues": [
+        "LYS129_A",
+        "NA7402_A",
+        "SER186_A",
+        "THR221_A"
+      ],
+      "max_tanimoto": 0.119,
+      "mw": 357.35,
+      "clogp": 0.99,
+      "qed": 0.6435,
+      "rotb": 1,
+      "pains_count": 0,
+      "brenk_count": 0,
+      "verdict": "FAIL_AFFINITY_OR_CONTACTS",
+      "conformations": [
+        {
+          "pdb_id": "4XJT",
+          "affinity_kcal": -10.733,
+          "n_pocket_contacts": 9,
+          "n_polar_contacts": 4,
+          "contacted_residues": [
+            "ASP156_A",
+            "LYS129_A",
+            "LYS190_A",
+            "NA7402_A",
+            "SER186_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A"
+          ],
+          "polar_residues": [
+            "LYS129_A",
+            "NA7402_A",
+            "SER186_A",
+            "THR221_A"
+          ]
+        },
+        {
+          "pdb_id": "4XJS",
+          "affinity_kcal": -8.944,
+          "n_pocket_contacts": 5,
+          "n_polar_contacts": 3,
+          "contacted_residues": [
+            "LYS190_A",
+            "SER186_A",
+            "THR221_A",
+            "TRP189_A",
+            "VAL185_A"
+          ],
+          "polar_residues": [
+            "LYS190_A",
+            "SER186_A",
+            "THR221_A"
+          ]
+        }
+      ]
+    },
+    {
+      "is_control": false,
+      "mol_id": "BROAD_03261",
+      "name": "parecoxib",
+      "smiles": "CCC(=O)NS(=O)(=O)c1ccc(-c2c(-c3ccccc3)noc2C)cc1",
+      "raw_smiles": "CCC(=O)NS(=O)(=O)c1ccc(-c2c(-c3ccccc3)noc2C)cc1",
+      "source": "BroadHub",
+      "clinical_phase": "Launched",
+      "moa": "cyclooxygenase inhibitor",
+      "stage1_kcal": -10.568,
+      "consensus_kcal": -9.831,
+      "worst_conf_kcal": -9.08,
+      "conf1_4xjt_kcal": -10.582,
+      "conf2_4xjs_kcal": -9.08,
+      "min_pocket_contacts": 8,
+      "min_polar_contacts": 1,
+      "contacted_residues": [
+        "ASP155_A",
+        "GLU146_A",
+        "LYS129_A",
+        "LYS190_A",
+        "NA7402_A",
+        "SER186_A",
+        "THR221_A",
+        "TRP125_A",
+        "TRP189_A",
+        "VAL185_A",
+        "VAL187_A"
+      ],
+      "polar_residues": [
+        "LYS190_A",
+        "THR221_A"
+      ],
+      "max_tanimoto": 0.1744,
+      "mw": 370.43,
+      "clogp": 3.53,
+      "qed": 0.742,
+      "rotb": 5,
+      "pains_count": 0,
+      "brenk_count": 0,
+      "verdict": "FAIL_AFFINITY_OR_CONTACTS",
+      "conformations": [
+        {
+          "pdb_id": "4XJT",
+          "affinity_kcal": -10.582,
+          "n_pocket_contacts": 11,
+          "n_polar_contacts": 2,
+          "contacted_residues": [
+            "ASP155_A",
+            "GLU146_A",
+            "LYS129_A",
+            "LYS190_A",
+            "NA7402_A",
+            "SER186_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A",
+            "VAL187_A"
+          ],
+          "polar_residues": [
+            "LYS190_A",
+            "THR221_A"
+          ]
+        },
+        {
+          "pdb_id": "4XJS",
+          "affinity_kcal": -9.08,
+          "n_pocket_contacts": 8,
+          "n_polar_contacts": 1,
+          "contacted_residues": [
+            "GLU146_A",
+            "HSX402_A",
+            "LYS190_A",
+            "SER186_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A"
+          ],
+          "polar_residues": [
+            "THR221_A"
+          ]
+        }
+      ]
+    },
+    {
+      "is_control": false,
+      "mol_id": "BROAD_02889",
+      "name": "moxifloxacin",
+      "smiles": "COc1c(N2C[C@@H]3CCCN[C@@H]3C2)c(F)cc2c(=O)c(C(=O)O)cn(C3CC3)c12",
+      "raw_smiles": "COc1c(N2C[C@@H]3CCCN[C@@H]3C2)c(F)cc2c(=O)c(C(=O)O)cn(C3CC3)c12",
+      "source": "BroadHub",
+      "clinical_phase": "Launched",
+      "moa": "bacterial DNA gyrase inhibitor",
+      "stage1_kcal": -10.577,
+      "consensus_kcal": -9.779,
+      "worst_conf_kcal": -8.98,
+      "conf1_4xjt_kcal": -10.577,
+      "conf2_4xjs_kcal": -8.98,
+      "min_pocket_contacts": 11,
+      "min_polar_contacts": 5,
+      "contacted_residues": [
+        "ASP155_A",
+        "ASP156_A",
+        "GLU146_A",
+        "LYS129_A",
+        "LYS190_A",
+        "NA7402_A",
+        "SER186_A",
+        "THR221_A",
+        "TRP125_A",
+        "TRP189_A",
+        "VAL185_A",
+        "VAL225_A"
+      ],
+      "polar_residues": [
+        "ALA154_A",
+        "ASP156_A",
+        "LEU157_A",
+        "NA7402_A",
+        "SER186_A",
+        "THR221_A"
+      ],
+      "max_tanimoto": 0.1504,
+      "mw": 401.44,
+      "clogp": 2.37,
+      "qed": 0.8185,
+      "rotb": 4,
+      "pains_count": 0,
+      "brenk_count": 0,
+      "verdict": "FAIL_AFFINITY_OR_CONTACTS",
+      "conformations": [
+        {
+          "pdb_id": "4XJT",
+          "affinity_kcal": -10.577,
+          "n_pocket_contacts": 12,
+          "n_polar_contacts": 6,
+          "contacted_residues": [
+            "ASP155_A",
+            "ASP156_A",
+            "GLU146_A",
+            "LYS129_A",
+            "LYS190_A",
+            "NA7402_A",
+            "SER186_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A",
+            "VAL225_A"
+          ],
+          "polar_residues": [
+            "ALA154_A",
+            "ASP156_A",
+            "LEU157_A",
+            "NA7402_A",
+            "SER186_A",
+            "THR221_A"
+          ]
+        },
+        {
+          "pdb_id": "4XJS",
+          "affinity_kcal": -8.98,
+          "n_pocket_contacts": 11,
+          "n_polar_contacts": 5,
+          "contacted_residues": [
+            "ALA154_A",
+            "ASP155_A",
+            "ASP156_A",
+            "GLU146_A",
+            "HSX402_A",
+            "LYS190_A",
+            "SER186_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A"
+          ],
+          "polar_residues": [
+            "ALA154_A",
+            "ASP156_A",
+            "LEU157_A",
+            "SER186_A",
+            "THR221_A"
+          ]
+        }
+      ]
+    },
+    {
+      "is_control": false,
+      "mol_id": "BROAD_01374",
+      "name": "dehydroepiandrosterone-sulfate",
+      "smiles": "C[C@]12CC[C@H](OS(=O)(=O)O)CC1=CC[C@@H]1[C@@H]2CC[C@]2(C)C(=O)CC[C@@H]12",
+      "raw_smiles": "C[C@]12CC[C@H](OS(=O)(=O)O)CC1=CC[C@@H]1[C@@H]2CC[C@]2(C)C(=O)CC[C@@H]12",
+      "source": "BroadHub",
+      "clinical_phase": "Launched",
+      "moa": "androgen receptor agonist|estrogen receptor agonist",
+      "stage1_kcal": -10.433,
+      "consensus_kcal": -9.777,
+      "worst_conf_kcal": -9.067,
+      "conf1_4xjt_kcal": -10.488,
+      "conf2_4xjs_kcal": -9.067,
+      "min_pocket_contacts": 7,
+      "min_polar_contacts": 4,
+      "contacted_residues": [
+        "ASP155_A",
+        "ASP156_A",
+        "GLU146_A",
+        "LYS129_A",
+        "NA7402_A",
+        "TRP125_A",
+        "TRP189_A",
+        "VAL185_A"
+      ],
+      "polar_residues": [
+        "ASN183_A",
+        "ASP155_A",
+        "GLU146_A",
+        "PRO174_A",
+        "TRP176_A"
+      ],
+      "max_tanimoto": 0.1279,
+      "mw": 368.5,
+      "clogp": 3.71,
+      "qed": 0.5935,
+      "rotb": 2,
+      "pains_count": 0,
+      "brenk_count": 2,
+      "verdict": "FAIL_AFFINITY_OR_CONTACTS",
+      "conformations": [
+        {
+          "pdb_id": "4XJT",
+          "affinity_kcal": -10.488,
+          "n_pocket_contacts": 8,
+          "n_polar_contacts": 5,
+          "contacted_residues": [
+            "ASP155_A",
+            "ASP156_A",
+            "GLU146_A",
+            "LYS129_A",
+            "NA7402_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A"
+          ],
+          "polar_residues": [
+            "ASN183_A",
+            "ASP155_A",
+            "GLU146_A",
+            "PRO174_A",
+            "TRP176_A"
+          ]
+        },
+        {
+          "pdb_id": "4XJS",
+          "affinity_kcal": -9.067,
+          "n_pocket_contacts": 7,
+          "n_polar_contacts": 4,
+          "contacted_residues": [
+            "ASP155_A",
+            "ASP156_A",
+            "GLU146_A",
+            "LYS129_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A"
+          ],
+          "polar_residues": [
+            "ASN183_A",
+            "GLU146_A",
+            "PRO174_A",
+            "TRP176_A"
+          ]
+        }
+      ]
+    },
+    {
+      "is_control": false,
+      "mol_id": "BROAD_04228",
+      "name": "tamibarotene",
+      "smiles": "CC1(C)CCC(C)(C)c2cc(NC(=O)c3ccc(C(=O)O)cc3)ccc21",
+      "raw_smiles": "CC1(C)CCC(C)(C)c2cc(NC(=O)c3ccc(C(=O)O)cc3)ccc21",
+      "source": "BroadHub",
+      "clinical_phase": "Launched",
+      "moa": "retinoid receptor agonist",
+      "stage1_kcal": -10.191,
+      "consensus_kcal": -9.759,
+      "worst_conf_kcal": -9.338,
+      "conf1_4xjt_kcal": -10.181,
+      "conf2_4xjs_kcal": -9.338,
+      "min_pocket_contacts": 9,
+      "min_polar_contacts": 2,
+      "contacted_residues": [
+        "LYS129_A",
+        "LYS190_A",
+        "NA7402_A",
+        "SER224_A",
+        "THR221_A",
+        "TRP125_A",
+        "TRP189_A",
+        "VAL185_A",
+        "VAL225_A"
+      ],
+      "polar_residues": [
+        "NA7402_A",
+        "SER224_A",
+        "THR221_A"
+      ],
+      "max_tanimoto": 0.1714,
+      "mw": 351.45,
+      "clogp": 4.99,
+      "qed": 0.8188,
+      "rotb": 3,
+      "pains_count": 0,
+      "brenk_count": 0,
+      "verdict": "FAIL_AFFINITY_OR_CONTACTS",
+      "conformations": [
+        {
+          "pdb_id": "4XJT",
+          "affinity_kcal": -10.181,
+          "n_pocket_contacts": 9,
+          "n_polar_contacts": 3,
+          "contacted_residues": [
+            "LYS129_A",
+            "LYS190_A",
+            "NA7402_A",
+            "SER224_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A",
+            "VAL225_A"
+          ],
+          "polar_residues": [
+            "NA7402_A",
+            "SER224_A",
+            "THR221_A"
+          ]
+        },
+        {
+          "pdb_id": "4XJS",
+          "affinity_kcal": -9.338,
+          "n_pocket_contacts": 10,
+          "n_polar_contacts": 2,
+          "contacted_residues": [
+            "HSX402_A",
+            "LYS129_A",
+            "LYS190_A",
+            "SER186_A",
+            "SER224_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A",
+            "VAL225_A"
+          ],
+          "polar_residues": [
+            "SER186_A",
+            "SER224_A"
+          ]
+        }
+      ]
+    },
+    {
+      "is_control": false,
+      "mol_id": "BROAD_01337",
+      "name": "danofloxacin",
+      "smiles": "CN1C[C@@H]2C[C@H]1CN2c1cc2c(cc1F)c(=O)c(C(=O)O)cn2C1CC1",
+      "raw_smiles": "CN1C[C@@H]2C[C@H]1CN2c1cc2c(cc1F)c(=O)c(C(=O)O)cn2C1CC1",
+      "source": "BroadHub",
+      "clinical_phase": "Launched",
+      "moa": "bacterial DNA gyrase inhibitor",
+      "stage1_kcal": -10.315,
+      "consensus_kcal": -9.755,
+      "worst_conf_kcal": -9.195,
+      "conf1_4xjt_kcal": -10.315,
+      "conf2_4xjs_kcal": -9.195,
+      "min_pocket_contacts": 13,
+      "min_polar_contacts": 4,
+      "contacted_residues": [
+        "ASP155_A",
+        "ASP156_A",
+        "GLU146_A",
+        "LYS129_A",
+        "LYS190_A",
+        "NA7402_A",
+        "SER186_A",
+        "SER193_A",
+        "THR221_A",
+        "TRP125_A",
+        "TRP189_A",
+        "VAL185_A",
+        "VAL225_A"
+      ],
+      "polar_residues": [
+        "ASP156_A",
+        "NA7402_A",
+        "SER186_A",
+        "THR221_A"
+      ],
+      "max_tanimoto": 0.1818,
+      "mw": 357.39,
+      "clogp": 2.07,
+      "qed": 0.911,
+      "rotb": 3,
+      "pains_count": 0,
+      "brenk_count": 0,
+      "verdict": "FAIL_AFFINITY_OR_CONTACTS",
+      "conformations": [
+        {
+          "pdb_id": "4XJT",
+          "affinity_kcal": -10.315,
+          "n_pocket_contacts": 13,
+          "n_polar_contacts": 4,
+          "contacted_residues": [
+            "ASP155_A",
+            "ASP156_A",
+            "GLU146_A",
+            "LYS129_A",
+            "LYS190_A",
+            "NA7402_A",
+            "SER186_A",
+            "SER193_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A",
+            "VAL225_A"
+          ],
+          "polar_residues": [
+            "ASP156_A",
+            "NA7402_A",
+            "SER186_A",
+            "THR221_A"
+          ]
+        },
+        {
+          "pdb_id": "4XJS",
+          "affinity_kcal": -9.195,
+          "n_pocket_contacts": 13,
+          "n_polar_contacts": 5,
+          "contacted_residues": [
+            "ASP155_A",
+            "ASP156_A",
+            "ASP219_A",
+            "GLU146_A",
+            "HSX402_A",
+            "LYS129_A",
+            "SER186_A",
+            "SER193_A",
+            "SER220_A",
+            "SER224_A",
+            "THR221_A",
+            "TRP189_A",
+            "VAL185_A"
+          ],
+          "polar_residues": [
+            "ASP155_A",
+            "ASP156_A",
+            "LYS129_A",
+            "SER186_A",
+            "THR221_A"
+          ]
+        }
+      ]
+    },
+    {
+      "is_control": false,
+      "mol_id": "BROAD_04405",
+      "name": "toceranib",
+      "smiles": "Cc1[nH]c(/C=C2\\C(=O)Nc3ccc(F)cc32)c(C)c1C(=O)NCCN1CCCC1",
+      "raw_smiles": "Cc1[nH]c(/C=C2\\C(=O)Nc3ccc(F)cc32)c(C)c1C(=O)NCCN1CCCC1",
+      "source": "BroadHub",
+      "clinical_phase": "Launched",
+      "moa": "protein tyrosine kinase inhibitor",
+      "stage1_kcal": -10.32,
+      "consensus_kcal": -9.683,
+      "worst_conf_kcal": -9.174,
+      "conf1_4xjt_kcal": -10.191,
+      "conf2_4xjs_kcal": -9.174,
+      "min_pocket_contacts": 6,
+      "min_polar_contacts": 4,
+      "contacted_residues": [
+        "LYS190_A",
+        "NA7402_A",
+        "SER186_A",
+        "THR221_A",
+        "TRP189_A",
+        "VAL185_A"
+      ],
+      "polar_residues": [
+        "LYS190_A",
+        "NA7402_A",
+        "SER181_A",
+        "THR221_A",
+        "TRP189_A"
+      ],
+      "max_tanimoto": 0.1743,
+      "mw": 396.47,
+      "clogp": 3.09,
+      "qed": 0.68,
+      "rotb": 5,
+      "pains_count": 0,
+      "brenk_count": 1,
+      "verdict": "FAIL_AFFINITY_OR_CONTACTS",
+      "conformations": [
+        {
+          "pdb_id": "4XJT",
+          "affinity_kcal": -10.191,
+          "n_pocket_contacts": 6,
+          "n_polar_contacts": 5,
+          "contacted_residues": [
+            "LYS190_A",
+            "NA7402_A",
+            "SER186_A",
+            "THR221_A",
+            "TRP189_A",
+            "VAL185_A"
+          ],
+          "polar_residues": [
+            "LYS190_A",
+            "NA7402_A",
+            "SER181_A",
+            "THR221_A",
+            "TRP189_A"
+          ]
+        },
+        {
+          "pdb_id": "4XJS",
+          "affinity_kcal": -9.174,
+          "n_pocket_contacts": 11,
+          "n_polar_contacts": 4,
+          "contacted_residues": [
+            "ASP155_A",
+            "GLU146_A",
+            "HSX402_A",
+            "LYS129_A",
+            "LYS190_A",
+            "SER186_A",
+            "SER224_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL225_A"
+          ],
+          "polar_residues": [
+            "LYS190_A",
+            "SER186_A",
+            "SER224_A",
+            "THR221_A"
+          ]
+        }
+      ]
+    },
+    {
+      "is_control": false,
+      "mol_id": "BROAD_03613",
+      "name": "prulifloxacin",
+      "smiles": "Cc1oc(=O)oc1CN1CCN(c2cc3c(cc2F)c(=O)c(C(=O)O)c2n3[C@@H](C)S2)CC1",
+      "raw_smiles": "Cc1oc(=O)oc1CN1CCN(c2cc3c(cc2F)c(=O)c(C(=O)O)c2n3[C@@H](C)S2)CC1",
+      "source": "BroadHub",
+      "clinical_phase": "Launched",
+      "moa": "bacterial DNA gyrase inhibitor",
+      "stage1_kcal": -10.233,
+      "consensus_kcal": -9.68,
+      "worst_conf_kcal": -9.122,
+      "conf1_4xjt_kcal": -10.237,
+      "conf2_4xjs_kcal": -9.122,
+      "min_pocket_contacts": 10,
+      "min_polar_contacts": 5,
+      "contacted_residues": [
+        "ASP156_A",
+        "LYS129_A",
+        "LYS190_A",
+        "NA7402_A",
+        "SER186_A",
+        "SER224_A",
+        "THR221_A",
+        "TRP189_A",
+        "VAL185_A",
+        "VAL225_A"
+      ],
+      "polar_residues": [
+        "ASP156_A",
+        "LEU157_A",
+        "NA7402_A",
+        "SER224_A",
+        "THR221_A"
+      ],
+      "max_tanimoto": 0.1683,
+      "mw": 461.47,
+      "clogp": 2.64,
+      "qed": 0.627,
+      "rotb": 4,
+      "pains_count": 0,
+      "brenk_count": 0,
+      "verdict": "FAIL_AFFINITY_OR_CONTACTS",
+      "conformations": [
+        {
+          "pdb_id": "4XJT",
+          "affinity_kcal": -10.237,
+          "n_pocket_contacts": 10,
+          "n_polar_contacts": 5,
+          "contacted_residues": [
+            "ASP156_A",
+            "LYS129_A",
+            "LYS190_A",
+            "NA7402_A",
+            "SER186_A",
+            "SER224_A",
+            "THR221_A",
+            "TRP189_A",
+            "VAL185_A",
+            "VAL225_A"
+          ],
+          "polar_residues": [
+            "ASP156_A",
+            "LEU157_A",
+            "NA7402_A",
+            "SER224_A",
+            "THR221_A"
+          ]
+        },
+        {
+          "pdb_id": "4XJS",
+          "affinity_kcal": -9.122,
+          "n_pocket_contacts": 12,
+          "n_polar_contacts": 5,
+          "contacted_residues": [
+            "ASP155_A",
+            "ASP156_A",
+            "ASP219_A",
+            "GLU146_A",
+            "HSX402_A",
+            "LYS129_A",
+            "SER186_A",
+            "SER224_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A"
+          ],
+          "polar_residues": [
+            "ASP155_A",
+            "ASP156_A",
+            "LYS129_A",
+            "SER186_A",
+            "SER224_A"
+          ]
+        }
+      ]
+    },
+    {
+      "is_control": false,
+      "mol_id": "BROAD_03891",
+      "name": "sarafloxacin",
+      "smiles": "O=C(O)c1cn(-c2ccc(F)cc2)c2cc(N3CCNCC3)c(F)cc2c1=O",
+      "raw_smiles": "O=C(O)c1cn(-c2ccc(F)cc2)c2cc(N3CCNCC3)c(F)cc2c1=O",
+      "source": "BroadHub",
+      "clinical_phase": "Launched",
+      "moa": "bacterial DNA gyrase inhibitor",
+      "stage1_kcal": -10.408,
+      "consensus_kcal": -9.633,
+      "worst_conf_kcal": -8.89,
+      "conf1_4xjt_kcal": -10.376,
+      "conf2_4xjs_kcal": -8.89,
+      "min_pocket_contacts": 11,
+      "min_polar_contacts": 4,
+      "contacted_residues": [
+        "ASP155_A",
+        "ASP156_A",
+        "GLU146_A",
+        "LYS129_A",
+        "LYS190_A",
+        "NA7402_A",
+        "SER186_A",
+        "THR221_A",
+        "TRP125_A",
+        "TRP189_A",
+        "VAL185_A"
+      ],
+      "polar_residues": [
+        "ASP155_A",
+        "GLU146_A",
+        "LYS190_A",
+        "NA7402_A",
+        "SER186_A",
+        "THR221_A"
+      ],
+      "max_tanimoto": 0.16,
+      "mw": 385.37,
+      "clogp": 2.38,
+      "qed": 0.7243,
+      "rotb": 3,
+      "pains_count": 0,
+      "brenk_count": 0,
+      "verdict": "FAIL_AFFINITY_OR_CONTACTS",
+      "conformations": [
+        {
+          "pdb_id": "4XJT",
+          "affinity_kcal": -10.376,
+          "n_pocket_contacts": 11,
+          "n_polar_contacts": 6,
+          "contacted_residues": [
+            "ASP155_A",
+            "ASP156_A",
+            "GLU146_A",
+            "LYS129_A",
+            "LYS190_A",
+            "NA7402_A",
+            "SER186_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A"
+          ],
+          "polar_residues": [
+            "ASP155_A",
+            "GLU146_A",
+            "LYS190_A",
+            "NA7402_A",
+            "SER186_A",
+            "THR221_A"
+          ]
+        },
+        {
+          "pdb_id": "4XJS",
+          "affinity_kcal": -8.89,
+          "n_pocket_contacts": 11,
+          "n_polar_contacts": 4,
+          "contacted_residues": [
+            "ASP156_A",
+            "GLU146_A",
+            "HSX402_A",
+            "LEU145_A",
+            "LYS129_A",
+            "SER186_A",
+            "SER193_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A"
+          ],
+          "polar_residues": [
+            "ASP156_A",
+            "GLU146_A",
+            "HSX402_A",
+            "SER193_A"
+          ]
+        }
+      ]
+    },
+    {
+      "is_control": false,
+      "mol_id": "BROAD_00400",
+      "name": "apixaban",
+      "smiles": "COc1ccc(-n2nc(C(N)=O)c3c2C(=O)N(c2ccc(N4CCCCC4=O)cc2)CC3)cc1",
+      "raw_smiles": "COc1ccc(-n2nc(C(N)=O)c3c2C(=O)N(c2ccc(N4CCCCC4=O)cc2)CC3)cc1",
+      "source": "BroadHub",
+      "clinical_phase": "Launched",
+      "moa": "coagulation factor inhibitor",
+      "stage1_kcal": -10.233,
+      "consensus_kcal": -9.539,
+      "worst_conf_kcal": -8.848,
+      "conf1_4xjt_kcal": -10.23,
+      "conf2_4xjs_kcal": -8.848,
+      "min_pocket_contacts": 6,
+      "min_polar_contacts": 4,
+      "contacted_residues": [
+        "GLU146_A",
+        "LEU145_A",
+        "LYS190_A",
+        "NA7402_A",
+        "SER186_A",
+        "SER193_A",
+        "THR221_A",
+        "TRP125_A",
+        "TRP189_A",
+        "VAL185_A",
+        "VAL225_A"
+      ],
+      "polar_residues": [
+        "ASP175_A",
+        "NA7402_A",
+        "SER186_A",
+        "SER193_A",
+        "THR221_A"
+      ],
+      "max_tanimoto": 0.1495,
+      "mw": 459.51,
+      "clogp": 2.7,
+      "qed": 0.6307,
+      "rotb": 5,
+      "pains_count": 0,
+      "brenk_count": 0,
+      "verdict": "FAIL_AFFINITY_OR_CONTACTS",
+      "conformations": [
+        {
+          "pdb_id": "4XJT",
+          "affinity_kcal": -10.23,
+          "n_pocket_contacts": 11,
+          "n_polar_contacts": 5,
+          "contacted_residues": [
+            "GLU146_A",
+            "LEU145_A",
+            "LYS190_A",
+            "NA7402_A",
+            "SER186_A",
+            "SER193_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A",
+            "VAL225_A"
+          ],
+          "polar_residues": [
+            "ASP175_A",
+            "NA7402_A",
+            "SER186_A",
+            "SER193_A",
+            "THR221_A"
+          ]
+        },
+        {
+          "pdb_id": "4XJS",
+          "affinity_kcal": -8.848,
+          "n_pocket_contacts": 6,
+          "n_polar_contacts": 4,
+          "contacted_residues": [
+            "SER186_A",
+            "SER224_A",
+            "THR221_A",
+            "TRP189_A",
+            "VAL185_A",
+            "VAL225_A"
+          ],
+          "polar_residues": [
+            "PRO174_A",
+            "SER186_A",
+            "SER224_A",
+            "TRP176_A"
+          ]
+        }
+      ]
+    },
+    {
+      "is_control": false,
+      "mol_id": "BROAD_02210",
+      "name": "iguratimod",
+      "smiles": "CS(=O)(=O)Nc1cc2occ(NC=O)c(=O)c2cc1Oc1ccccc1",
+      "raw_smiles": "CS(=O)(=O)Nc1cc2occ(NC=O)c(=O)c2cc1Oc1ccccc1",
+      "source": "BroadHub",
+      "clinical_phase": "Launched",
+      "moa": "cyclooxygenase inhibitor|NFkB pathway inhibitor",
+      "stage1_kcal": -10.42,
+      "consensus_kcal": -9.354,
+      "worst_conf_kcal": -8.41,
+      "conf1_4xjt_kcal": -10.299,
+      "conf2_4xjs_kcal": -8.41,
+      "min_pocket_contacts": 7,
+      "min_polar_contacts": 4,
+      "contacted_residues": [
+        "GLU146_A",
+        "LEU145_A",
+        "NA7402_A",
+        "SER186_A",
+        "THR221_A",
+        "TRP125_A",
+        "TRP189_A",
+        "VAL185_A",
+        "VAL225_A"
+      ],
+      "polar_residues": [
+        "NA7402_A",
+        "SER186_A",
+        "THR158_A",
+        "THR221_A"
+      ],
+      "max_tanimoto": 0.175,
+      "mw": 374.37,
+      "clogp": 2.53,
+      "qed": 0.6409,
+      "rotb": 6,
+      "pains_count": 0,
+      "brenk_count": 1,
+      "verdict": "FAIL_AFFINITY_OR_CONTACTS",
+      "conformations": [
+        {
+          "pdb_id": "4XJT",
+          "affinity_kcal": -10.299,
+          "n_pocket_contacts": 9,
+          "n_polar_contacts": 4,
+          "contacted_residues": [
+            "GLU146_A",
+            "LEU145_A",
+            "NA7402_A",
+            "SER186_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A",
+            "VAL225_A"
+          ],
+          "polar_residues": [
+            "NA7402_A",
+            "SER186_A",
+            "THR158_A",
+            "THR221_A"
+          ]
+        },
+        {
+          "pdb_id": "4XJS",
+          "affinity_kcal": -8.41,
+          "n_pocket_contacts": 7,
+          "n_polar_contacts": 6,
+          "contacted_residues": [
+            "ASP219_A",
+            "GLU146_A",
+            "SER186_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A"
+          ],
+          "polar_residues": [
+            "ASN183_A",
+            "GLU146_A",
+            "PRO174_A",
+            "SER186_A",
+            "THR221_A",
+            "TRP176_A"
+          ]
+        }
+      ]
+    }
+  ],
+  "selected_for_boltz2": [
+    {
+      "is_control": false,
+      "mol_id": "BROAD_00695",
+      "name": "bictegravir",
+      "smiles": "O=C(NCc1c(F)cc(F)cc1F)c1cn2c(c(O)c1=O)C(=O)N1[C@H]3CC[C@H](C3)O[C@@H]1C2",
+      "raw_smiles": "O=C(NCc1c(F)cc(F)cc1F)c1cn2c(c(O)c1=O)C(=O)N1[C@H]3CC[C@H](C3)O[C@@H]1C2",
+      "source": "BroadHub",
+      "clinical_phase": "Launched",
+      "moa": "HIV integrase inhibitor",
+      "stage1_kcal": -11.407,
+      "consensus_kcal": -10.916,
+      "worst_conf_kcal": -10.252,
+      "conf1_4xjt_kcal": -11.581,
+      "conf2_4xjs_kcal": -10.252,
+      "min_pocket_contacts": 10,
+      "min_polar_contacts": 4,
+      "contacted_residues": [
+        "GLU146_A",
+        "LYS190_A",
+        "NA7402_A",
+        "SER186_A",
+        "SER220_A",
+        "SER224_A",
+        "THR221_A",
+        "TRP125_A",
+        "TRP189_A",
+        "VAL185_A",
+        "VAL225_A"
+      ],
+      "polar_residues": [
+        "GLU146_A",
+        "NA7402_A",
+        "SER224_A",
+        "THR221_A"
+      ],
+      "max_tanimoto": 0.1739,
+      "mw": 449.39,
+      "clogp": 1.63,
+      "qed": 0.7422,
+      "rotb": 3,
+      "pains_count": 0,
+      "brenk_count": 0,
+      "verdict": "PASS_PEARL",
+      "conformations": [
+        {
+          "pdb_id": "4XJT",
+          "affinity_kcal": -11.581,
+          "n_pocket_contacts": 11,
+          "n_polar_contacts": 4,
+          "contacted_residues": [
+            "GLU146_A",
+            "LYS190_A",
+            "NA7402_A",
+            "SER186_A",
+            "SER220_A",
+            "SER224_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A",
+            "VAL225_A"
+          ],
+          "polar_residues": [
+            "GLU146_A",
+            "NA7402_A",
+            "SER224_A",
+            "THR221_A"
+          ]
+        },
+        {
+          "pdb_id": "4XJS",
+          "affinity_kcal": -10.252,
+          "n_pocket_contacts": 10,
+          "n_polar_contacts": 5,
+          "contacted_residues": [
+            "ASP219_A",
+            "GLU146_A",
+            "LYS190_A",
+            "SER186_A",
+            "SER220_A",
+            "SER224_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A"
+          ],
+          "polar_residues": [
+            "ASP219_A",
+            "GLU146_A",
+            "SER186_A",
+            "SER224_A",
+            "THR221_A"
+          ]
+        }
+      ]
+    },
+    {
+      "is_control": false,
+      "mol_id": "BROAD_01500",
+      "name": "dolutegravir",
+      "smiles": "C[C@@H]1CCO[C@H]2Cn3cc(C(=O)NCc4ccc(F)cc4F)c(=O)c(O)c3C(=O)N12",
+      "raw_smiles": "C[C@@H]1CCO[C@H]2Cn3cc(C(=O)NCc4ccc(F)cc4F)c(=O)c(O)c3C(=O)N12",
+      "source": "BroadHub",
+      "clinical_phase": "Launched",
+      "moa": "HIV integrase inhibitor",
+      "stage1_kcal": -11.792,
+      "consensus_kcal": -10.711,
+      "worst_conf_kcal": -9.649,
+      "conf1_4xjt_kcal": -11.774,
+      "conf2_4xjs_kcal": -9.649,
+      "min_pocket_contacts": 11,
+      "min_polar_contacts": 3,
+      "contacted_residues": [
+        "ASP155_A",
+        "GLU146_A",
+        "LYS190_A",
+        "NA7402_A",
+        "SER186_A",
+        "SER220_A",
+        "SER224_A",
+        "THR221_A",
+        "TRP125_A",
+        "TRP189_A",
+        "VAL185_A",
+        "VAL225_A"
+      ],
+      "polar_residues": [
+        "GLU146_A",
+        "NA7402_A",
+        "SER224_A",
+        "THR221_A"
+      ],
+      "max_tanimoto": 0.1848,
+      "mw": 419.38,
+      "clogp": 1.35,
+      "qed": 0.7825,
+      "rotb": 3,
+      "pains_count": 0,
+      "brenk_count": 0,
+      "verdict": "PASS_PEARL",
+      "conformations": [
+        {
+          "pdb_id": "4XJT",
+          "affinity_kcal": -11.774,
+          "n_pocket_contacts": 12,
+          "n_polar_contacts": 4,
+          "contacted_residues": [
+            "ASP155_A",
+            "GLU146_A",
+            "LYS190_A",
+            "NA7402_A",
+            "SER186_A",
+            "SER220_A",
+            "SER224_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A",
+            "VAL225_A"
+          ],
+          "polar_residues": [
+            "GLU146_A",
+            "NA7402_A",
+            "SER224_A",
+            "THR221_A"
+          ]
+        },
+        {
+          "pdb_id": "4XJS",
+          "affinity_kcal": -9.649,
+          "n_pocket_contacts": 11,
+          "n_polar_contacts": 3,
+          "contacted_residues": [
+            "ASP219_A",
+            "GLU146_A",
+            "HSX402_A",
+            "LEU145_A",
+            "LYS190_A",
+            "SER186_A",
+            "SER193_A",
+            "SER224_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A"
+          ],
+          "polar_residues": [
+            "ASP219_A",
+            "GLU146_A",
+            "THR221_A"
+          ]
+        }
+      ]
+    },
+    {
+      "is_control": false,
+      "mol_id": "BROAD_00202",
+      "name": "adapalene",
+      "smiles": "COc1ccc(-c2ccc3cc(C(=O)O)ccc3c2)cc1C12CC3CC(CC(C3)C1)C2",
+      "raw_smiles": "COc1ccc(-c2ccc3cc(C(=O)O)ccc3c2)cc1C12CC3CC(CC(C3)C1)C2",
+      "source": "BroadHub",
+      "clinical_phase": "Launched",
+      "moa": "retinoid receptor agonist",
+      "stage1_kcal": -10.895,
+      "consensus_kcal": -10.68,
+      "worst_conf_kcal": -10.478,
+      "conf1_4xjt_kcal": -10.882,
+      "conf2_4xjs_kcal": -10.478,
+      "min_pocket_contacts": 9,
+      "min_polar_contacts": 3,
+      "contacted_residues": [
+        "GLU146_A",
+        "LEU145_A",
+        "LYS129_A",
+        "NA7402_A",
+        "SER193_A",
+        "THR221_A",
+        "TRP125_A",
+        "TRP189_A",
+        "VAL185_A"
+      ],
+      "polar_residues": [
+        "GLU146_A",
+        "NA7402_A",
+        "SER193_A"
+      ],
+      "max_tanimoto": 0.1566,
+      "mw": 412.53,
+      "clogp": 6.68,
+      "qed": 0.5197,
+      "rotb": 4,
+      "pains_count": 0,
+      "brenk_count": 0,
+      "verdict": "PASS_PEARL",
+      "conformations": [
+        {
+          "pdb_id": "4XJT",
+          "affinity_kcal": -10.882,
+          "n_pocket_contacts": 9,
+          "n_polar_contacts": 3,
+          "contacted_residues": [
+            "GLU146_A",
+            "LEU145_A",
+            "LYS129_A",
+            "NA7402_A",
+            "SER193_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A"
+          ],
+          "polar_residues": [
+            "GLU146_A",
+            "NA7402_A",
+            "SER193_A"
+          ]
+        },
+        {
+          "pdb_id": "4XJS",
+          "affinity_kcal": -10.478,
+          "n_pocket_contacts": 10,
+          "n_polar_contacts": 4,
+          "contacted_residues": [
+            "ASP156_A",
+            "GLU146_A",
+            "GLU226_A",
+            "HSX402_A",
+            "LEU145_A",
+            "SER193_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A"
+          ],
+          "polar_residues": [
+            "GLU146_A",
+            "HSX402_A",
+            "SER193_A",
+            "THR158_A"
+          ]
+        }
+      ]
+    },
+    {
+      "is_control": false,
+      "mol_id": "BROAD_01542",
+      "name": "duvelisib",
+      "smiles": "C[C@H](Nc1ncnc2nc[nH]c12)c1cc2cccc(Cl)c2c(=O)n1-c1ccccc1",
+      "raw_smiles": "C[C@H](Nc1ncnc2nc[nH]c12)c1cc2cccc(Cl)c2c(=O)n1-c1ccccc1",
+      "source": "BroadHub",
+      "clinical_phase": "Launched",
+      "moa": "PI3K inhibitor",
+      "stage1_kcal": -11.194,
+      "consensus_kcal": -10.643,
+      "worst_conf_kcal": -10.09,
+      "conf1_4xjt_kcal": -11.196,
+      "conf2_4xjs_kcal": -10.09,
+      "min_pocket_contacts": 10,
+      "min_polar_contacts": 1,
+      "contacted_residues": [
+        "ASP155_A",
+        "GLU146_A",
+        "LEU145_A",
+        "LYS129_A",
+        "LYS190_A",
+        "NA7402_A",
+        "SER186_A",
+        "THR221_A",
+        "TRP125_A",
+        "TRP189_A",
+        "VAL185_A"
+      ],
+      "polar_residues": [
+        "NA7402_A",
+        "SER186_A",
+        "THR221_A"
+      ],
+      "max_tanimoto": 0.1807,
+      "mw": 416.87,
+      "clogp": 4.48,
+      "qed": 0.4505,
+      "rotb": 4,
+      "pains_count": 0,
+      "brenk_count": 0,
+      "verdict": "PASS_PEARL",
+      "conformations": [
+        {
+          "pdb_id": "4XJT",
+          "affinity_kcal": -11.196,
+          "n_pocket_contacts": 11,
+          "n_polar_contacts": 3,
+          "contacted_residues": [
+            "ASP155_A",
+            "GLU146_A",
+            "LEU145_A",
+            "LYS129_A",
+            "LYS190_A",
+            "NA7402_A",
+            "SER186_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A"
+          ],
+          "polar_residues": [
+            "NA7402_A",
+            "SER186_A",
+            "THR221_A"
+          ]
+        },
+        {
+          "pdb_id": "4XJS",
+          "affinity_kcal": -10.09,
+          "n_pocket_contacts": 10,
+          "n_polar_contacts": 1,
+          "contacted_residues": [
+            "ASP155_A",
+            "GLU146_A",
+            "HSX402_A",
+            "LYS129_A",
+            "LYS190_A",
+            "SER186_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A"
+          ],
+          "polar_residues": [
+            "SER186_A"
+          ]
+        }
+      ]
+    },
+    {
+      "is_control": false,
+      "mol_id": "BROAD_03242",
+      "name": "paliperidone",
+      "smiles": "Cc1nc2n(c(=O)c1CCN1CCC(c3noc4cc(F)ccc34)CC1)CCC[C@@H]2O",
+      "raw_smiles": "Cc1nc2n(c(=O)c1CCN1CCC(c3noc4cc(F)ccc34)CC1)CCC[C@@H]2O",
+      "source": "BroadHub",
+      "clinical_phase": "Launched",
+      "moa": "dopamine receptor antagonist|serotonin receptor antagonist",
+      "stage1_kcal": -10.197,
+      "consensus_kcal": -10.634,
+      "worst_conf_kcal": -10.398,
+      "conf1_4xjt_kcal": -10.871,
+      "conf2_4xjs_kcal": -10.398,
+      "min_pocket_contacts": 11,
+      "min_polar_contacts": 3,
+      "contacted_residues": [
+        "ASP155_A",
+        "GLU146_A",
+        "LYS129_A",
+        "LYS190_A",
+        "NA7402_A",
+        "SER186_A",
+        "SER224_A",
+        "THR221_A",
+        "TRP125_A",
+        "TRP189_A",
+        "VAL185_A",
+        "VAL225_A"
+      ],
+      "polar_residues": [
+        "ASP155_A",
+        "GLU146_A",
+        "NA7402_A"
+      ],
+      "max_tanimoto": 0.1771,
+      "mw": 426.49,
+      "clogp": 3.08,
+      "qed": 0.6903,
+      "rotb": 4,
+      "pains_count": 0,
+      "brenk_count": 0,
+      "verdict": "PASS_PEARL",
+      "conformations": [
+        {
+          "pdb_id": "4XJT",
+          "affinity_kcal": -10.871,
+          "n_pocket_contacts": 12,
+          "n_polar_contacts": 3,
+          "contacted_residues": [
+            "ASP155_A",
+            "GLU146_A",
+            "LYS129_A",
+            "LYS190_A",
+            "NA7402_A",
+            "SER186_A",
+            "SER224_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A",
+            "VAL225_A"
+          ],
+          "polar_residues": [
+            "ASP155_A",
+            "GLU146_A",
+            "NA7402_A"
+          ]
+        },
+        {
+          "pdb_id": "4XJS",
+          "affinity_kcal": -10.398,
+          "n_pocket_contacts": 11,
+          "n_polar_contacts": 4,
+          "contacted_residues": [
+            "GLU146_A",
+            "HSX402_A",
+            "LEU145_A",
+            "LYS190_A",
+            "SER186_A",
+            "SER220_A",
+            "SER224_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL225_A"
+          ],
+          "polar_residues": [
+            "GLU146_A",
+            "SER186_A",
+            "SER224_A",
+            "THR221_A"
+          ]
+        }
+      ]
+    },
+    {
+      "is_control": false,
+      "mol_id": "BROAD_04290",
+      "name": "tecovirimat",
+      "smiles": "O=C(NN1C(=O)[C@@H]2[C@@H]3C=C[C@@H]([C@H]4C[C@@H]34)[C@@H]2C1=O)c1ccc(C(F)(F)F)cc1",
+      "raw_smiles": "O=C(NN1C(=O)[C@@H]2[C@@H]3C=C[C@@H]([C@H]4C[C@@H]34)[C@@H]2C1=O)c1ccc(C(F)(F)F)cc1",
+      "source": "BroadHub",
+      "clinical_phase": "Launched",
+      "moa": "orthopoxvirus egress inhibitor",
+      "stage1_kcal": -10.727,
+      "consensus_kcal": -10.578,
+      "worst_conf_kcal": -10.509,
+      "conf1_4xjt_kcal": -10.509,
+      "conf2_4xjs_kcal": -10.647,
+      "min_pocket_contacts": 8,
+      "min_polar_contacts": 2,
+      "contacted_residues": [
+        "ASP155_A",
+        "ASP156_A",
+        "GLU146_A",
+        "LYS129_A",
+        "LYS190_A",
+        "SER186_A",
+        "SER224_A",
+        "THR221_A",
+        "TRP125_A",
+        "TRP189_A",
+        "VAL225_A"
+      ],
+      "polar_residues": [
+        "ASP155_A",
+        "GLU146_A",
+        "LYS129_A",
+        "LYS190_A",
+        "SER186_A",
+        "THR221_A"
+      ],
+      "max_tanimoto": 0.1625,
+      "mw": 376.33,
+      "clogp": 2.4,
+      "qed": 0.6368,
+      "rotb": 2,
+      "pains_count": 0,
+      "brenk_count": 2,
+      "verdict": "PASS_PEARL",
+      "conformations": [
+        {
+          "pdb_id": "4XJT",
+          "affinity_kcal": -10.509,
+          "n_pocket_contacts": 8,
+          "n_polar_contacts": 2,
+          "contacted_residues": [
+            "GLU146_A",
+            "LEU145_A",
+            "NA7402_A",
+            "SER186_A",
+            "SER193_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A"
+          ],
+          "polar_residues": [
+            "GLU146_A",
+            "NA7402_A"
+          ]
+        },
+        {
+          "pdb_id": "4XJS",
+          "affinity_kcal": -10.647,
+          "n_pocket_contacts": 11,
+          "n_polar_contacts": 6,
+          "contacted_residues": [
+            "ASP155_A",
+            "ASP156_A",
+            "GLU146_A",
+            "LYS129_A",
+            "LYS190_A",
+            "SER186_A",
+            "SER224_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL225_A"
+          ],
+          "polar_residues": [
+            "ASP155_A",
+            "GLU146_A",
+            "LYS129_A",
+            "LYS190_A",
+            "SER186_A",
+            "THR221_A"
+          ]
+        }
+      ]
+    },
+    {
+      "is_control": false,
+      "mol_id": "BROAD_01534",
+      "name": "drospirenone",
+      "smiles": "C[C@]12CCC(=O)C=C1[C@@H]1C[C@@H]1[C@H]1[C@@H]3[C@@H]4C[C@@H]4[C@@]4(CCC(=O)O4)[C@@]3(C)CC[C@@H]12",
+      "raw_smiles": "C[C@]12CCC(=O)C=C1[C@@H]1C[C@@H]1[C@H]1[C@@H]3[C@@H]4C[C@@H]4[C@@]4(CCC(=O)O4)[C@@]3(C)CC[C@@H]12",
+      "source": "BroadHub",
+      "clinical_phase": "Launched",
+      "moa": "mineralocorticoid receptor antagonist",
+      "stage1_kcal": -11.015,
+      "consensus_kcal": -10.442,
+      "worst_conf_kcal": -9.87,
+      "conf1_4xjt_kcal": -11.015,
+      "conf2_4xjs_kcal": -9.87,
+      "min_pocket_contacts": 7,
+      "min_polar_contacts": 2,
+      "contacted_residues": [
+        "ASP155_A",
+        "ASP156_A",
+        "GLU146_A",
+        "LYS129_A",
+        "NA7402_A",
+        "SER186_A",
+        "TRP125_A",
+        "TRP189_A",
+        "VAL185_A"
+      ],
+      "polar_residues": [
+        "ASP175_A",
+        "GLU146_A",
+        "TRP176_A"
+      ],
+      "max_tanimoto": 0.1087,
+      "mw": 366.5,
+      "clogp": 4.31,
+      "qed": 0.6003,
+      "rotb": 0,
+      "pains_count": 0,
+      "brenk_count": 0,
+      "verdict": "PASS_STRONG_HIT",
+      "conformations": [
+        {
+          "pdb_id": "4XJT",
+          "affinity_kcal": -11.015,
+          "n_pocket_contacts": 9,
+          "n_polar_contacts": 3,
+          "contacted_residues": [
+            "ASP155_A",
+            "ASP156_A",
+            "GLU146_A",
+            "LYS129_A",
+            "NA7402_A",
+            "SER186_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A"
+          ],
+          "polar_residues": [
+            "ASP175_A",
+            "GLU146_A",
+            "TRP176_A"
+          ]
+        },
+        {
+          "pdb_id": "4XJS",
+          "affinity_kcal": -9.87,
+          "n_pocket_contacts": 7,
+          "n_polar_contacts": 2,
+          "contacted_residues": [
+            "GLU146_A",
+            "HSX402_A",
+            "SER186_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A"
+          ],
+          "polar_residues": [
+            "GLU146_A",
+            "TRP176_A"
+          ]
+        }
+      ]
+    },
+    {
+      "is_control": false,
+      "mol_id": "BROAD_04219",
+      "name": "talazoparib",
+      "smiles": "Cn1ncnc1[C@H]1c2n[nH]c(=O)c3cc(F)cc(c23)N[C@@H]1c1ccc(F)cc1",
+      "raw_smiles": "Cn1ncnc1[C@H]1c2n[nH]c(=O)c3cc(F)cc(c23)N[C@@H]1c1ccc(F)cc1",
+      "source": "BroadHub",
+      "clinical_phase": "Launched",
+      "moa": "PARP inhibitor",
+      "stage1_kcal": -10.518,
+      "consensus_kcal": -10.345,
+      "worst_conf_kcal": -10.192,
+      "conf1_4xjt_kcal": -10.497,
+      "conf2_4xjs_kcal": -10.192,
+      "min_pocket_contacts": 10,
+      "min_polar_contacts": 4,
+      "contacted_residues": [
+        "ASP155_A",
+        "ASP156_A",
+        "GLU146_A",
+        "LYS129_A",
+        "NA7402_A",
+        "SER186_A",
+        "THR221_A",
+        "TRP125_A",
+        "TRP189_A",
+        "VAL185_A"
+      ],
+      "polar_residues": [
+        "ASP155_A",
+        "GLU146_A",
+        "LEU157_A",
+        "LYS129_A",
+        "NA7402_A",
+        "THR221_A"
+      ],
+      "max_tanimoto": 0.1619,
+      "mw": 380.36,
+      "clogp": 2.63,
+      "qed": 0.5582,
+      "rotb": 2,
+      "pains_count": 0,
+      "brenk_count": 0,
+      "verdict": "PASS_STRONG_HIT",
+      "conformations": [
+        {
+          "pdb_id": "4XJT",
+          "affinity_kcal": -10.497,
+          "n_pocket_contacts": 10,
+          "n_polar_contacts": 6,
+          "contacted_residues": [
+            "ASP155_A",
+            "ASP156_A",
+            "GLU146_A",
+            "LYS129_A",
+            "NA7402_A",
+            "SER186_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A"
+          ],
+          "polar_residues": [
+            "ASP155_A",
+            "GLU146_A",
+            "LEU157_A",
+            "LYS129_A",
+            "NA7402_A",
+            "THR221_A"
+          ]
+        },
+        {
+          "pdb_id": "4XJS",
+          "affinity_kcal": -10.192,
+          "n_pocket_contacts": 11,
+          "n_polar_contacts": 4,
+          "contacted_residues": [
+            "ASP155_A",
+            "ASP156_A",
+            "GLU146_A",
+            "HSX402_A",
+            "LEU145_A",
+            "LYS129_A",
+            "SER186_A",
+            "THR221_A",
+            "TRP125_A",
+            "TRP189_A",
+            "VAL185_A"
+          ],
+          "polar_residues": [
+            "ASP155_A",
+            "GLU146_A",
+            "LYS129_A",
+            "THR221_A"
+          ]
+        }
+      ]
+    }
+  ],
+  "stage1_sample_errors": [],
+  "elapsed_s": 4877.1
+}

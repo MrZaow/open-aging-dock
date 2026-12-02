@@ -1,0 +1,898 @@
+{
+  "target_id": "cd38",
+  "uniprot": "P28907",
+  "sequence_range": "46-300",
+  "pocket_anchors": {
+    "TRP125": 80,
+    "GLU146": 101,
+    "ASP155": 110,
+    "ASP156": 111,
+    "TRP189": 144,
+    "SER193": 148,
+    "THR221": 176,
+    "GLU226": 181
+  },
+  "selected_cofactor_mode": "apo",
+  "calibration_controls": [
+    {
+      "stem": "78c_with_APR",
+      "ipTM": 0.9789,
+      "ligand_ipTM": 0.9789,
+      "complex_pLDDT": 0.9486,
+      "confidence_score": 0.9547,
+      "affinity_pred_logIC50_uM": -2.0902,
+      "binder_probability": 0.7702,
+      "pocket_distances_A": {
+        "TRP125": 4.13,
+        "GLU146": 3.69,
+        "ASP155": 3.09,
+        "ASP156": 3.85,
+        "TRP189": 3.31,
+        "SER193": 4.2,
+        "THR221": 2.61,
+        "GLU226": 5.47,
+        "COFACTOR": 2.6
+      },
+      "pocket_status": "IN_POCKET",
+      "cif_file": "/content/cd38_boltz_cal/boltz_out/boltz_results_inputs/predictions/78c_with_APR/78c_with_APR_model_0.cif",
+      "raw_confidence": {
+        "confidence_score": 0.9546809196472168,
+        "ptm": 0.977360725402832,
+        "iptm": 0.9788681268692017,
+        "ligand_iptm": 0.9788681268692017,
+        "protein_iptm": 0.0,
+        "complex_plddt": 0.948634147644043,
+        "complex_iplddt": 0.916132390499115,
+        "complex_pde": 0.3346557319164276,
+        "complex_ipde": 0.42632973194122314,
+        "chains_ptm": {
+          "0": 0.9770959615707397,
+          "1": 0.9353686571121216,
+          "2": 0.9541070461273193
+        },
+        "pair_chains_iptm": {
+          "0": {
+            "0": 0.9770959615707397,
+            "1": 0.7826091051101685,
+            "2": 0.7737409472465515
+          },
+          "1": {
+            "0": 0.9787363409996033,
+            "1": 0.9353686571121216,
+            "2": 0.8886390328407288
+          },
+          "2": {
+            "0": 0.9813339710235596,
+            "1": 0.8831357359886169,
+            "2": 0.9541070461273193
+          }
+        }
+      },
+      "raw_affinity": {
+        "affinity_pred_value": -2.0902259349823,
+        "affinity_probability_binary": 0.7702019214630127,
+        "affinity_pred_value1": -2.6978769302368164,
+        "affinity_probability_binary1": 0.9999562501907349,
+        "affinity_pred_value2": -1.4825749397277832,
+        "affinity_probability_binary2": 0.5404476523399353
+      },
+      "mode": "APR",
+      "candidate": "78c_with_APR",
+      "smiles": "COCCO[C@H]1CC[C@H](Nc2cc(=O)[nH]c3c(C)cc(-c4cncs4)cc23)CC1"
+    },
+    {
+      "stem": "78c_with_NAD",
+      "ipTM": 0.9624,
+      "ligand_ipTM": 0.9624,
+      "complex_pLDDT": 0.9459,
+      "confidence_score": 0.9492,
+      "affinity_pred_logIC50_uM": -0.7384,
+      "binder_probability": 0.4786,
+      "pocket_distances_A": {
+        "TRP125": 5.29,
+        "GLU146": 6.73,
+        "ASP155": 5.53,
+        "ASP156": 4.54,
+        "TRP189": 3.94,
+        "SER193": 6.58,
+        "THR221": 2.93,
+        "GLU226": 7.66,
+        "COFACTOR": 2.41
+      },
+      "pocket_status": "OUTSIDE_POCKET",
+      "cif_file": "/content/cd38_boltz_cal/boltz_out/boltz_results_inputs/predictions/78c_with_NAD/78c_with_NAD_model_0.cif",
+      "raw_confidence": {
+        "confidence_score": 0.9492077231407166,
+        "ptm": 0.9729084968566895,
+        "iptm": 0.9624454975128174,
+        "ligand_iptm": 0.9624454975128174,
+        "protein_iptm": 0.0,
+        "complex_plddt": 0.945898175239563,
+        "complex_iplddt": 0.9094201922416687,
+        "complex_pde": 0.3891941010951996,
+        "complex_ipde": 0.5822612047195435,
+        "chains_ptm": {
+          "0": 0.9764561653137207,
+          "1": 0.9295713305473328,
+          "2": 0.9249138236045837
+        },
+        "pair_chains_iptm": {
+          "0": {
+            "0": 0.9764561653137207,
+            "1": 0.7738320827484131,
+            "2": 0.6918722987174988
+          },
+          "1": {
+            "0": 0.9722673892974854,
+            "1": 0.9295713305473328,
+            "2": 0.8265063166618347
+          },
+          "2": {
+            "0": 0.9494814276695251,
+            "1": 0.8425992727279663,
+            "2": 0.9249138236045837
+          }
+        }
+      },
+      "raw_affinity": {
+        "affinity_pred_value": -0.7383650541305542,
+        "affinity_probability_binary": 0.4785780906677246,
+        "affinity_pred_value1": -1.0108171701431274,
+        "affinity_probability_binary1": 0.6371509432792664,
+        "affinity_pred_value2": -0.4659128785133362,
+        "affinity_probability_binary2": 0.3200052082538605
+      },
+      "mode": "NAD",
+      "candidate": "78c_with_NAD",
+      "smiles": "COCCO[C@H]1CC[C@H](Nc2cc(=O)[nH]c3c(C)cc(-c4cncs4)cc23)CC1"
+    },
+    {
+      "stem": "78c_apo",
+      "ipTM": 0.9479,
+      "ligand_ipTM": 0.9479,
+      "complex_pLDDT": 0.951,
+      "confidence_score": 0.9503,
+      "affinity_pred_logIC50_uM": -2.2545,
+      "binder_probability": 0.878,
+      "pocket_distances_A": {
+        "TRP125": 3.22,
+        "GLU146": 2.88,
+        "ASP155": 3.42,
+        "ASP156": 4.49,
+        "TRP189": 3.33,
+        "SER193": 2.96,
+        "THR221": 2.74,
+        "GLU226": 2.0,
+        "COFACTOR": null
+      },
+      "pocket_status": "IN_POCKET",
+      "cif_file": "/content/cd38_boltz_cal/boltz_out/boltz_results_inputs/predictions/78c_apo/78c_apo_model_0.cif",
+      "raw_confidence": {
+        "confidence_score": 0.9503456354141235,
+        "ptm": 0.9670961499214172,
+        "iptm": 0.9478681683540344,
+        "ligand_iptm": 0.9478681683540344,
+        "protein_iptm": 0.0,
+        "complex_plddt": 0.9509649276733398,
+        "complex_iplddt": 0.9201011061668396,
+        "complex_pde": 0.3372238576412201,
+        "complex_ipde": 0.6667190194129944,
+        "chains_ptm": {
+          "0": 0.9694739580154419,
+          "1": 0.9478631615638733
+        },
+        "pair_chains_iptm": {
+          "0": {
+            "0": 0.9694739580154419,
+            "1": 0.6904838681221008
+          },
+          "1": {
+            "0": 0.9478681683540344,
+            "1": 0.9478631615638733
+          }
+        }
+      },
+      "raw_affinity": {
+        "affinity_pred_value": -2.2544822692871094,
+        "affinity_probability_binary": 0.8780040740966797,
+        "affinity_pred_value1": -2.6402554512023926,
+        "affinity_probability_binary1": 0.9976263642311096,
+        "affinity_pred_value2": -1.8687092065811157,
+        "affinity_probability_binary2": 0.758381724357605
+      },
+      "mode": "apo",
+      "candidate": "78c_apo",
+      "smiles": "COCCO[C@H]1CC[C@H](Nc2cc(=O)[nH]c3c(C)cc(-c4cncs4)cc23)CC1"
+    }
+  ],
+  "positive_controls": [
+    {
+      "stem": "78c_apo",
+      "ipTM": 0.9479,
+      "ligand_ipTM": 0.9479,
+      "complex_pLDDT": 0.951,
+      "confidence_score": 0.9503,
+      "affinity_pred_logIC50_uM": -2.2545,
+      "binder_probability": 0.878,
+      "pocket_distances_A": {
+        "TRP125": 3.22,
+        "GLU146": 2.88,
+        "ASP155": 3.42,
+        "ASP156": 4.49,
+        "TRP189": 3.33,
+        "SER193": 2.96,
+        "THR221": 2.74,
+        "GLU226": 2.0,
+        "COFACTOR": null
+      },
+      "pocket_status": "IN_POCKET",
+      "cif_file": "/content/cd38_boltz_cal/boltz_out/boltz_results_inputs/predictions/78c_apo/78c_apo_model_0.cif",
+      "raw_confidence": {
+        "confidence_score": 0.9503456354141235,
+        "ptm": 0.9670961499214172,
+        "iptm": 0.9478681683540344,
+        "ligand_iptm": 0.9478681683540344,
+        "protein_iptm": 0.0,
+        "complex_plddt": 0.9509649276733398,
+        "complex_iplddt": 0.9201011061668396,
+        "complex_pde": 0.3372238576412201,
+        "complex_ipde": 0.6667190194129944,
+        "chains_ptm": {
+          "0": 0.9694739580154419,
+          "1": 0.9478631615638733
+        },
+        "pair_chains_iptm": {
+          "0": {
+            "0": 0.9694739580154419,
+            "1": 0.6904838681221008
+          },
+          "1": {
+            "0": 0.9478681683540344,
+            "1": 0.9478631615638733
+          }
+        }
+      },
+      "raw_affinity": {
+        "affinity_pred_value": -2.2544822692871094,
+        "affinity_probability_binary": 0.8780040740966797,
+        "affinity_pred_value1": -2.6402554512023926,
+        "affinity_probability_binary1": 0.9976263642311096,
+        "affinity_pred_value2": -1.8687092065811157,
+        "affinity_probability_binary2": 0.758381724357605
+      },
+      "mode": "apo",
+      "candidate": "78c (apo)",
+      "smiles": "COCCO[C@H]1CC[C@H](Nc2cc(=O)[nH]c3c(C)cc(-c4cncs4)cc23)CC1",
+      "name": "78c / CHEMBL3426033 (control, IC50=3.9 nM)"
+    },
+    {
+      "stem": "CHEMBL3426065",
+      "ipTM": 0.9625,
+      "ligand_ipTM": 0.9625,
+      "complex_pLDDT": 0.9484,
+      "confidence_score": 0.9512,
+      "affinity_pred_logIC50_uM": -2.3057,
+      "binder_probability": 0.8143,
+      "pocket_distances_A": {
+        "TRP125": 3.0,
+        "GLU146": 3.79,
+        "ASP155": 3.15,
+        "ASP156": 3.44,
+        "TRP189": 3.24,
+        "SER193": 3.41,
+        "THR221": 3.13,
+        "GLU226": 2.75,
+        "COFACTOR": null
+      },
+      "pocket_status": "IN_POCKET",
+      "cif_file": "/content/cd38_boltz_w1/boltz_out/boltz_results_inputs/predictions/CHEMBL3426065/CHEMBL3426065_model_0.cif",
+      "raw_confidence": {
+        "confidence_score": 0.9512254595756531,
+        "ptm": 0.9633082747459412,
+        "iptm": 0.9624779224395752,
+        "ligand_iptm": 0.9624779224395752,
+        "protein_iptm": 0.0,
+        "complex_plddt": 0.9484123587608337,
+        "complex_iplddt": 0.9117979407310486,
+        "complex_pde": 0.33084362745285034,
+        "complex_ipde": 0.573851466178894,
+        "chains_ptm": {
+          "0": 0.9636240601539612,
+          "1": 0.9467380046844482
+        },
+        "pair_chains_iptm": {
+          "0": {
+            "0": 0.9636240601539612,
+            "1": 0.7473385334014893
+          },
+          "1": {
+            "0": 0.9624779224395752,
+            "1": 0.9467380046844482
+          }
+        }
+      },
+      "raw_affinity": {
+        "affinity_pred_value": -2.3057260513305664,
+        "affinity_probability_binary": 0.8142536878585815,
+        "affinity_pred_value1": -2.763424873352051,
+        "affinity_probability_binary1": 0.9998819828033447,
+        "affinity_pred_value2": -1.8480274677276611,
+        "affinity_probability_binary2": 0.6286253333091736
+      },
+      "candidate": "CHEMBL3426065",
+      "name": "CHEMBL3426065 (control, IC50=1.4 nM)",
+      "mode": "apo",
+      "smiles": "CNC(=O)[C@H]1CC[C@H](Nc2cc(=O)[nH]c3c(C)cc(-c4cncs4)cc23)CC1"
+    }
+  ],
+  "candidates": [
+    {
+      "candidate": "BROAD_01534",
+      "name": "drospirenone",
+      "clinical_phase": "Launched",
+      "moa": "mineralocorticoid receptor antagonist",
+      "smiles": "C[C@]12CCC(=O)C=C1[C@@H]1C[C@@H]1[C@H]1[C@@H]3[C@@H]4C[C@@H]4[C@@]4(CCC(=O)O4)[C@@]3(C)CC[C@@H]12",
+      "vina_verdict": "PASS_STRONG_HIT",
+      "vina_consensus_kcal": -10.442,
+      "vina_4xjt_kcal": -11.015,
+      "vina_4xjs_kcal": -9.87,
+      "min_pocket_contacts": 7,
+      "min_polar_contacts": 2,
+      "max_tanimoto": 0.1087,
+      "mw": 366.5,
+      "clogp": 4.31,
+      "qed": 0.6003,
+      "mode": "apo",
+      "stem": "BROAD_01534",
+      "ipTM": 0.8953,
+      "ligand_ipTM": 0.8953,
+      "complex_pLDDT": 0.9423,
+      "confidence_score": 0.9329,
+      "affinity_pred_logIC50_uM": 0.6048,
+      "binder_probability": 0.392,
+      "pocket_distances_A": {
+        "TRP125": 3.91,
+        "GLU146": 3.25,
+        "ASP155": 2.47,
+        "ASP156": 3.09,
+        "TRP189": 3.16,
+        "SER193": 5.27,
+        "THR221": 2.4,
+        "GLU226": 7.71,
+        "COFACTOR": null
+      },
+      "pocket_status": "IN_POCKET",
+      "cif_file": "/content/cd38_boltz_w1/boltz_out/boltz_results_inputs/predictions/BROAD_01534/BROAD_01534_model_0.cif",
+      "raw_confidence": {
+        "confidence_score": 0.9328867793083191,
+        "ptm": 0.947644829750061,
+        "iptm": 0.8952875733375549,
+        "ligand_iptm": 0.8952875733375549,
+        "protein_iptm": 0.0,
+        "complex_plddt": 0.9422866106033325,
+        "complex_iplddt": 0.8817529678344727,
+        "complex_pde": 0.3918270468711853,
+        "complex_ipde": 1.0566259622573853,
+        "chains_ptm": {
+          "0": 0.9537805318832397,
+          "1": 0.8593664169311523
+        },
+        "pair_chains_iptm": {
+          "0": {
+            "0": 0.9537805318832397,
+            "1": 0.4306090474128723
+          },
+          "1": {
+            "0": 0.8952875733375549,
+            "1": 0.8593664169311523
+          }
+        }
+      },
+      "raw_affinity": {
+        "affinity_pred_value": 0.6048029065132141,
+        "affinity_probability_binary": 0.39202773571014404,
+        "affinity_pred_value1": 0.09349684417247772,
+        "affinity_probability_binary1": 0.5062187314033508,
+        "affinity_pred_value2": 1.116109013557434,
+        "affinity_probability_binary2": 0.27783671021461487
+      }
+    },
+    {
+      "candidate": "BROAD_01500",
+      "name": "dolutegravir",
+      "clinical_phase": "Launched",
+      "moa": "HIV integrase inhibitor",
+      "smiles": "C[C@@H]1CCO[C@H]2Cn3cc(C(=O)NCc4ccc(F)cc4F)c(=O)c(O)c3C(=O)N12",
+      "vina_verdict": "PASS_PEARL",
+      "vina_consensus_kcal": -10.711,
+      "vina_4xjt_kcal": -11.774,
+      "vina_4xjs_kcal": -9.649,
+      "min_pocket_contacts": 11,
+      "min_polar_contacts": 3,
+      "max_tanimoto": 0.1848,
+      "mw": 419.38,
+      "clogp": 1.35,
+      "qed": 0.7825,
+      "mode": "apo",
+      "stem": "BROAD_01500",
+      "ipTM": 0.8874,
+      "ligand_ipTM": 0.8874,
+      "complex_pLDDT": 0.9091,
+      "confidence_score": 0.9048,
+      "affinity_pred_logIC50_uM": 0.0488,
+      "binder_probability": 0.3421,
+      "pocket_distances_A": {
+        "TRP125": 3.52,
+        "GLU146": 2.66,
+        "ASP155": 3.48,
+        "ASP156": 4.37,
+        "TRP189": 2.87,
+        "SER193": 5.52,
+        "THR221": 2.36,
+        "GLU226": 6.51,
+        "COFACTOR": null
+      },
+      "pocket_status": "IN_POCKET",
+      "cif_file": "/content/cd38_boltz_w1/boltz_out/boltz_results_inputs/predictions/BROAD_01500/BROAD_01500_model_0.cif",
+      "raw_confidence": {
+        "confidence_score": 0.9047949910163879,
+        "ptm": 0.9521939754486084,
+        "iptm": 0.8874498605728149,
+        "ligand_iptm": 0.8874498605728149,
+        "protein_iptm": 0.0,
+        "complex_plddt": 0.9091312885284424,
+        "complex_iplddt": 0.7654385566711426,
+        "complex_pde": 0.4002092182636261,
+        "complex_ipde": 1.138947606086731,
+        "chains_ptm": {
+          "0": 0.9601060152053833,
+          "1": 0.940859317779541
+        },
+        "pair_chains_iptm": {
+          "0": {
+            "0": 0.9601060152053833,
+            "1": 0.5482848286628723
+          },
+          "1": {
+            "0": 0.8874498605728149,
+            "1": 0.940859317779541
+          }
+        }
+      },
+      "raw_affinity": {
+        "affinity_pred_value": 0.04882460832595825,
+        "affinity_probability_binary": 0.3421207070350647,
+        "affinity_pred_value1": 0.6168267726898193,
+        "affinity_probability_binary1": 0.3635604679584503,
+        "affinity_pred_value2": -0.5191775560379028,
+        "affinity_probability_binary2": 0.3206809163093567
+      }
+    },
+    {
+      "candidate": "BROAD_01542",
+      "name": "duvelisib",
+      "clinical_phase": "Launched",
+      "moa": "PI3K inhibitor",
+      "smiles": "C[C@H](Nc1ncnc2nc[nH]c12)c1cc2cccc(Cl)c2c(=O)n1-c1ccccc1",
+      "vina_verdict": "PASS_PEARL",
+      "vina_consensus_kcal": -10.643,
+      "vina_4xjt_kcal": -11.196,
+      "vina_4xjs_kcal": -10.09,
+      "min_pocket_contacts": 10,
+      "min_polar_contacts": 1,
+      "max_tanimoto": 0.1807,
+      "mw": 416.87,
+      "clogp": 4.48,
+      "qed": 0.4505,
+      "mode": "apo",
+      "stem": "BROAD_01542",
+      "ipTM": 0.9514,
+      "ligand_ipTM": 0.9514,
+      "complex_pLDDT": 0.9296,
+      "confidence_score": 0.9339,
+      "affinity_pred_logIC50_uM": 0.3134,
+      "binder_probability": 0.3211,
+      "pocket_distances_A": {
+        "TRP125": 3.58,
+        "GLU146": 2.78,
+        "ASP155": 2.75,
+        "ASP156": 3.39,
+        "TRP189": 3.13,
+        "SER193": 3.28,
+        "THR221": 2.83,
+        "GLU226": 5.64,
+        "COFACTOR": null
+      },
+      "pocket_status": "IN_POCKET",
+      "cif_file": "/content/cd38_boltz_w1/boltz_out/boltz_results_inputs/predictions/BROAD_01542/BROAD_01542_model_0.cif",
+      "raw_confidence": {
+        "confidence_score": 0.933938205242157,
+        "ptm": 0.9606009721755981,
+        "iptm": 0.9514355063438416,
+        "ligand_iptm": 0.9514355063438416,
+        "protein_iptm": 0.0,
+        "complex_plddt": 0.9295639395713806,
+        "complex_iplddt": 0.8458614349365234,
+        "complex_pde": 0.3436759114265442,
+        "complex_ipde": 0.684249758720398,
+        "chains_ptm": {
+          "0": 0.9620909094810486,
+          "1": 0.9297692179679871
+        },
+        "pair_chains_iptm": {
+          "0": {
+            "0": 0.9620909094810486,
+            "1": 0.7117021679878235
+          },
+          "1": {
+            "0": 0.9514355063438416,
+            "1": 0.9297692179679871
+          }
+        }
+      },
+      "raw_affinity": {
+        "affinity_pred_value": 0.3133520781993866,
+        "affinity_probability_binary": 0.32110634446144104,
+        "affinity_pred_value1": 1.4832592010498047,
+        "affinity_probability_binary1": 0.2332828789949417,
+        "affinity_pred_value2": -0.8565550446510315,
+        "affinity_probability_binary2": 0.40892982482910156
+      }
+    },
+    {
+      "candidate": "BROAD_00695",
+      "name": "bictegravir",
+      "clinical_phase": "Launched",
+      "moa": "HIV integrase inhibitor",
+      "smiles": "O=C(NCc1c(F)cc(F)cc1F)c1cn2c(c(O)c1=O)C(=O)N1[C@H]3CC[C@H](C3)O[C@@H]1C2",
+      "vina_verdict": "PASS_PEARL",
+      "vina_consensus_kcal": -10.916,
+      "vina_4xjt_kcal": -11.581,
+      "vina_4xjs_kcal": -10.252,
+      "min_pocket_contacts": 10,
+      "min_polar_contacts": 4,
+      "max_tanimoto": 0.1739,
+      "mw": 449.39,
+      "clogp": 1.63,
+      "qed": 0.7422,
+      "mode": "apo",
+      "stem": "BROAD_00695",
+      "ipTM": 0.9235,
+      "ligand_ipTM": 0.9235,
+      "complex_pLDDT": 0.908,
+      "confidence_score": 0.9111,
+      "affinity_pred_logIC50_uM": -0.2736,
+      "binder_probability": 0.2865,
+      "pocket_distances_A": {
+        "TRP125": 1.73,
+        "GLU146": 2.17,
+        "ASP155": 2.77,
+        "ASP156": 2.87,
+        "TRP189": 3.44,
+        "SER193": 2.82,
+        "THR221": 3.03,
+        "GLU226": 2.56,
+        "COFACTOR": null
+      },
+      "pocket_status": "IN_POCKET",
+      "cif_file": "/content/cd38_boltz_w1/boltz_out/boltz_results_inputs/predictions/BROAD_00695/BROAD_00695_model_0.cif",
+      "raw_confidence": {
+        "confidence_score": 0.9111244082450867,
+        "ptm": 0.9539566040039062,
+        "iptm": 0.9235206246376038,
+        "ligand_iptm": 0.9235206246376038,
+        "protein_iptm": 0.0,
+        "complex_plddt": 0.908025324344635,
+        "complex_iplddt": 0.7679763436317444,
+        "complex_pde": 0.38136953115463257,
+        "complex_ipde": 0.9062804579734802,
+        "chains_ptm": {
+          "0": 0.9580314755439758,
+          "1": 0.9522078037261963
+        },
+        "pair_chains_iptm": {
+          "0": {
+            "0": 0.9580314755439758,
+            "1": 0.6696913242340088
+          },
+          "1": {
+            "0": 0.9235206246376038,
+            "1": 0.9522078037261963
+          }
+        }
+      },
+      "raw_affinity": {
+        "affinity_pred_value": -0.27362561225891113,
+        "affinity_probability_binary": 0.2865135073661804,
+        "affinity_pred_value1": -0.1422572135925293,
+        "affinity_probability_binary1": 0.357148677110672,
+        "affinity_pred_value2": -0.40499404072761536,
+        "affinity_probability_binary2": 0.21587835252285004
+      }
+    },
+    {
+      "candidate": "BROAD_00202",
+      "name": "adapalene",
+      "clinical_phase": "Launched",
+      "moa": "retinoid receptor agonist",
+      "smiles": "COc1ccc(-c2ccc3cc(C(=O)O)ccc3c2)cc1C12CC3CC(CC(C3)C1)C2",
+      "vina_verdict": "PASS_PEARL",
+      "vina_consensus_kcal": -10.68,
+      "vina_4xjt_kcal": -10.882,
+      "vina_4xjs_kcal": -10.478,
+      "min_pocket_contacts": 9,
+      "min_polar_contacts": 3,
+      "max_tanimoto": 0.1566,
+      "mw": 412.53,
+      "clogp": 6.68,
+      "qed": 0.5197,
+      "mode": "apo",
+      "stem": "BROAD_00202",
+      "ipTM": 0.8786,
+      "ligand_ipTM": 0.8786,
+      "complex_pLDDT": 0.9356,
+      "confidence_score": 0.9242,
+      "affinity_pred_logIC50_uM": 0.3256,
+      "binder_probability": 0.2572,
+      "pocket_distances_A": {
+        "TRP125": 2.94,
+        "GLU146": 3.16,
+        "ASP155": 3.68,
+        "ASP156": 5.27,
+        "TRP189": 3.34,
+        "SER193": 2.88,
+        "THR221": 2.94,
+        "GLU226": 2.57,
+        "COFACTOR": null
+      },
+      "pocket_status": "IN_POCKET",
+      "cif_file": "/content/cd38_boltz_w1/boltz_out/boltz_results_inputs/predictions/BROAD_00202/BROAD_00202_model_0.cif",
+      "raw_confidence": {
+        "confidence_score": 0.9242187738418579,
+        "ptm": 0.9449419975280762,
+        "iptm": 0.8786236047744751,
+        "ligand_iptm": 0.8786236047744751,
+        "protein_iptm": 0.0,
+        "complex_plddt": 0.9356175065040588,
+        "complex_iplddt": 0.864166259765625,
+        "complex_pde": 0.5710596442222595,
+        "complex_ipde": 2.4123997688293457,
+        "chains_ptm": {
+          "0": 0.9530041813850403,
+          "1": 0.911058783531189
+        },
+        "pair_chains_iptm": {
+          "0": {
+            "0": 0.9530041813850403,
+            "1": 0.4892390966415405
+          },
+          "1": {
+            "0": 0.8786236047744751,
+            "1": 0.911058783531189
+          }
+        }
+      },
+      "raw_affinity": {
+        "affinity_pred_value": 0.3256479501724243,
+        "affinity_probability_binary": 0.2572304606437683,
+        "affinity_pred_value1": 0.7303862571716309,
+        "affinity_probability_binary1": 0.37586483359336853,
+        "affinity_pred_value2": -0.07909034192562103,
+        "affinity_probability_binary2": 0.13859611749649048
+      }
+    },
+    {
+      "candidate": "BROAD_03242",
+      "name": "paliperidone",
+      "clinical_phase": "Launched",
+      "moa": "dopamine receptor antagonist|serotonin receptor antagonist",
+      "smiles": "Cc1nc2n(c(=O)c1CCN1CCC(c3noc4cc(F)ccc34)CC1)CCC[C@@H]2O",
+      "vina_verdict": "PASS_PEARL",
+      "vina_consensus_kcal": -10.634,
+      "vina_4xjt_kcal": -10.871,
+      "vina_4xjs_kcal": -10.398,
+      "min_pocket_contacts": 11,
+      "min_polar_contacts": 3,
+      "max_tanimoto": 0.1771,
+      "mw": 426.49,
+      "clogp": 3.08,
+      "qed": 0.6903,
+      "mode": "apo",
+      "stem": "BROAD_03242",
+      "ipTM": 0.9025,
+      "ligand_ipTM": 0.9025,
+      "complex_pLDDT": 0.9293,
+      "confidence_score": 0.9239,
+      "affinity_pred_logIC50_uM": -0.6685,
+      "binder_probability": 0.1907,
+      "pocket_distances_A": {
+        "TRP125": 2.24,
+        "GLU146": 2.52,
+        "ASP155": 6.3,
+        "ASP156": 7.77,
+        "TRP189": 3.29,
+        "SER193": 3.99,
+        "THR221": 2.92,
+        "GLU226": 3.98,
+        "COFACTOR": null
+      },
+      "pocket_status": "IN_POCKET",
+      "cif_file": "/content/cd38_boltz_w1/boltz_out/boltz_results_inputs/predictions/BROAD_03242/BROAD_03242_model_0.cif",
+      "raw_confidence": {
+        "confidence_score": 0.9239075779914856,
+        "ptm": 0.949568510055542,
+        "iptm": 0.9024747610092163,
+        "ligand_iptm": 0.9024747610092163,
+        "protein_iptm": 0.0,
+        "complex_plddt": 0.9292657971382141,
+        "complex_iplddt": 0.8488171696662903,
+        "complex_pde": 0.4029509425163269,
+        "complex_ipde": 1.0451269149780273,
+        "chains_ptm": {
+          "0": 0.9558933973312378,
+          "1": 0.8729179501533508
+        },
+        "pair_chains_iptm": {
+          "0": {
+            "0": 0.9558933973312378,
+            "1": 0.5598893165588379
+          },
+          "1": {
+            "0": 0.9024747610092163,
+            "1": 0.8729179501533508
+          }
+        }
+      },
+      "raw_affinity": {
+        "affinity_pred_value": -0.6685165166854858,
+        "affinity_probability_binary": 0.19065949320793152,
+        "affinity_pred_value1": -1.3148192167282104,
+        "affinity_probability_binary1": 0.28634127974510193,
+        "affinity_pred_value2": -0.022213786840438843,
+        "affinity_probability_binary2": 0.0949777141213417
+      }
+    },
+    {
+      "candidate": "BROAD_04290",
+      "name": "tecovirimat",
+      "clinical_phase": "Launched",
+      "moa": "orthopoxvirus egress inhibitor",
+      "smiles": "O=C(NN1C(=O)[C@@H]2[C@@H]3C=C[C@@H]([C@H]4C[C@@H]34)[C@@H]2C1=O)c1ccc(C(F)(F)F)cc1",
+      "vina_verdict": "PASS_PEARL",
+      "vina_consensus_kcal": -10.578,
+      "vina_4xjt_kcal": -10.509,
+      "vina_4xjs_kcal": -10.647,
+      "min_pocket_contacts": 8,
+      "min_polar_contacts": 2,
+      "max_tanimoto": 0.1625,
+      "mw": 376.33,
+      "clogp": 2.4,
+      "qed": 0.6368,
+      "mode": "apo",
+      "stem": "BROAD_04290",
+      "ipTM": 0.8947,
+      "ligand_ipTM": 0.8947,
+      "complex_pLDDT": 0.9477,
+      "confidence_score": 0.9371,
+      "affinity_pred_logIC50_uM": 0.5815,
+      "binder_probability": 0.1906,
+      "pocket_distances_A": {
+        "TRP125": 3.43,
+        "GLU146": 3.26,
+        "ASP155": 2.75,
+        "ASP156": 4.1,
+        "TRP189": 3.23,
+        "SER193": 3.59,
+        "THR221": 1.9,
+        "GLU226": 5.39,
+        "COFACTOR": null
+      },
+      "pocket_status": "IN_POCKET",
+      "cif_file": "/content/cd38_boltz_w1/boltz_out/boltz_results_inputs/predictions/BROAD_04290/BROAD_04290_model_0.cif",
+      "raw_confidence": {
+        "confidence_score": 0.9371181726455688,
+        "ptm": 0.9525737166404724,
+        "iptm": 0.8946526646614075,
+        "ligand_iptm": 0.8946526646614075,
+        "protein_iptm": 0.0,
+        "complex_plddt": 0.947734534740448,
+        "complex_iplddt": 0.9142807126045227,
+        "complex_pde": 0.3978540003299713,
+        "complex_ipde": 1.1475062370300293,
+        "chains_ptm": {
+          "0": 0.9597839117050171,
+          "1": 0.9461753964424133
+        },
+        "pair_chains_iptm": {
+          "0": {
+            "0": 0.9597839117050171,
+            "1": 0.5603139996528625
+          },
+          "1": {
+            "0": 0.8946526646614075,
+            "1": 0.9461753964424133
+          }
+        }
+      },
+      "raw_affinity": {
+        "affinity_pred_value": 0.581497073173523,
+        "affinity_probability_binary": 0.19064736366271973,
+        "affinity_pred_value1": 0.9922269582748413,
+        "affinity_probability_binary1": 0.17434775829315186,
+        "affinity_pred_value2": 0.17076724767684937,
+        "affinity_probability_binary2": 0.2069469541311264
+      }
+    },
+    {
+      "candidate": "BROAD_04219",
+      "name": "talazoparib",
+      "clinical_phase": "Launched",
+      "moa": "PARP inhibitor",
+      "smiles": "Cn1ncnc1[C@H]1c2n[nH]c(=O)c3cc(F)cc(c23)N[C@@H]1c1ccc(F)cc1",
+      "vina_verdict": "PASS_STRONG_HIT",
+      "vina_consensus_kcal": -10.345,
+      "vina_4xjt_kcal": -10.497,
+      "vina_4xjs_kcal": -10.192,
+      "min_pocket_contacts": 10,
+      "min_polar_contacts": 4,
+      "max_tanimoto": 0.1619,
+      "mw": 380.36,
+      "clogp": 2.63,
+      "qed": 0.5582,
+      "mode": "apo",
+      "stem": "BROAD_04219",
+      "ipTM": 0.9551,
+      "ligand_ipTM": 0.9551,
+      "complex_pLDDT": 0.9461,
+      "confidence_score": 0.9479,
+      "affinity_pred_logIC50_uM": 0.8426,
+      "binder_probability": 0.1508,
+      "pocket_distances_A": {
+        "TRP125": 3.11,
+        "GLU146": 2.0,
+        "ASP155": 3.37,
+        "ASP156": 3.17,
+        "TRP189": 3.32,
+        "SER193": 5.06,
+        "THR221": 3.06,
+        "GLU226": 6.13,
+        "COFACTOR": null
+      },
+      "pocket_status": "IN_POCKET",
+      "cif_file": "/content/cd38_boltz_w1/boltz_out/boltz_results_inputs/predictions/BROAD_04219/BROAD_04219_model_0.cif",
+      "raw_confidence": {
+        "confidence_score": 0.9478697180747986,
+        "ptm": 0.9632648229598999,
+        "iptm": 0.9550713300704956,
+        "ligand_iptm": 0.9550713300704956,
+        "protein_iptm": 0.0,
+        "complex_plddt": 0.9460693001747131,
+        "complex_iplddt": 0.9013004899024963,
+        "complex_pde": 0.33819758892059326,
+        "complex_ipde": 0.657412052154541,
+        "chains_ptm": {
+          "0": 0.9647102355957031,
+          "1": 0.9458453059196472
+        },
+        "pair_chains_iptm": {
+          "0": {
+            "0": 0.9647102355957031,
+            "1": 0.6900275349617004
+          },
+          "1": {
+            "0": 0.9550713300704956,
+            "1": 0.9458453059196472
+          }
+        }
+      },
+      "raw_affinity": {
+        "affinity_pred_value": 0.8425910472869873,
+        "affinity_probability_binary": 0.15080389380455017,
+        "affinity_pred_value1": 0.6455917358398438,
+        "affinity_probability_binary1": 0.11366910487413406,
+        "affinity_pred_value2": 1.0395903587341309,
+        "affinity_probability_binary2": 0.18793869018554688
+      }
+    }
+  ]
+}
