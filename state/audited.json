@@ -3315,5 +3315,365 @@
     "audited_by": "agent-8df1e0",
     "agent_tool": "claude-code",
     "model": "claude-opus-5"
+  },
+  "nlrp3_CHEMBL97524": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Transporteur vesiculaire de l'acetylcholine a 0.3 nM. Une affinite sub-nanomolaire sur le stockage vesiculaire de l'acetylcholine est une intervention cholinergique centrale et peripherique majeure, incompatible avec une exposition longue et avec la lecture d'un essai inflammatoire.",
+    "dossier_path": "dossiers/nlrp3_CHEMBL97524.md",
+    "audited_at_utc": "2026-12-01T09:32:58.878591+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_CHEMBL95326": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Cytotoxicite LC50 de 13 a 20 uM sur trois lignees de tumeurs cerebrales (medulloblastome, deux glioblastomes). Micromolaire, donc pas disqualifiant, mais c'est la seule donnee disponible : aucune cible moleculaire, aucun article. logP 5.22 et une violation de Lipinski.",
+    "dossier_path": "dossiers/nlrp3_CHEMBL95326.md",
+    "audited_at_utc": "2026-12-01T09:32:58.496572+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_CHEMBL61952": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Cyclo-oxygenase a 500 nM : au-dessus du seuil de 100 nM, mais la COX est l'enzyme qui produit la PGE2 que la 15-PGDH degrade. C'est un confondant direct de la voie etudiee, pas une responsabilite clinique. Le protocole n'offre aucun verdict pour cette situation.",
+    "dossier_path": "dossiers/nlrp3_CHEMBL61952.md",
+    "audited_at_utc": "2026-12-01T09:32:58.133359+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_CHEMBL60499": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "5-lipoxygenase a 1400 nM et cyclo-oxygenase a 3500 nM : un inhibiteur double faible des deux branches de la cascade eicosanoide, c'est-a-dire de la voie meme que la 15-PGDH regule. Trop faible pour disqualifier, mais toute mesure de PGE2 sur cette molecule serait ininterpretable.",
+    "dossier_path": "dossiers/nlrp3_CHEMBL60499.md",
+    "audited_at_utc": "2026-12-01T09:32:57.79015+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_CHEMBL59756": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Une seule mesure exploitable a 5000 nM sur une cible non nommee dans ChEMBL. Micromolaire et non identifiee : ni disqualifiante ni rassurante. Alerte BRENK beta-keto, et appartenance au meme groupe structurel que CHEMBL61952 et CHEMBL60499 du meme lot.",
+    "dossier_path": "dossiers/nlrp3_CHEMBL59756.md",
+    "audited_at_utc": "2026-12-01T09:32:57.458444+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_CHEMBL57325": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Oxindole 3-methylidene : CDK2 a 5.7 uM, mesure unique et faible, mais le chimiotype est celui du sunitinib et porte une alerte BRENK d'accepteur de Michael. La reactivite covalente non selective et la promiscuite de charniere ne sont evaluees par aucune mesure disponible.",
+    "dossier_path": "dossiers/nlrp3_CHEMBL57325.md",
+    "audited_at_utc": "2026-12-01T09:32:57.087382+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_CHEMBL57114": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Recepteur de l'ecdysone a 870 nM : cible d'insecte, sans pertinence clinique humaine directe. Mais le squelette tetrahydroquinoline 2,2-dimethyl N-acyle est celui du torcetrapib et des inhibiteurs de CETP, et aucune mesure CETP ne figure dans ChEMBL pour cette molecule.",
+    "dossier_path": "dossiers/nlrp3_CHEMBL57114.md",
+    "audited_at_utc": "2026-12-01T09:32:56.72181+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_CHEMBL52539": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Canaux sodiques neuronaux a 5.3 uM, jumeau de CHEMBL51777 (2.6 uM) dans le meme lot et sur le meme squelette. Meme reserve : aucune mesure hERG, alors que le chimiotype amine basique lipophile y est typiquement sensible.",
+    "dossier_path": "dossiers/nlrp3_CHEMBL52539.md",
+    "audited_at_utc": "2026-12-01T09:32:56.352928+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_CHEMBL51777": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Canaux sodiques neuronaux a 2.6 uM, et son jumeau CHEMBL52539 du meme lot a 5.3 uM. Faible, donc pas disqualifiant, mais une activite sur les canaux sodiques centraux merite une mesure hERG qui n'existe pas : les deux pharmacologies partagent souvent les memes chimiotypes.",
+    "dossier_path": "dossiers/nlrp3_CHEMBL51777.md",
+    "audited_at_utc": "2026-12-01T09:32:55.998954+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_CHEMBL4301528": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Recepteur sensible au calcium extracellulaire a 9.7 nM. Les ligands du CaSR modifient directement la secretion de parathormone et la calcemie ; c'est un axe endocrinien dont le dereglement est dangereux chez le sujet age, et qui perturberait de surcroit la signalisation calcique de l'inflammasome.",
+    "dossier_path": "dossiers/nlrp3_CHEMBL4301528.md",
+    "audited_at_utc": "2026-12-01T09:32:55.61601+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_CHEMBL42038": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Analogue de camptothecine : GI50 de 210 a 790 nM sur sept lignees tumorales de sept tissus differents, dont une lignee multiresistante. Cytotoxicite pan-lignees sub-micromolaire, signature d'un poison de la topoisomerase I. Invisible au contre-criblage parce que le type de mesure est GI50, pas IC50.",
+    "dossier_path": "dossiers/nlrp3_CHEMBL42038.md",
+    "audited_at_utc": "2026-12-01T09:32:55.213242+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_CHEMBL39033": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "IC50 440 nM sur la lignee A549 : une cytotoxicite sub-micromolaire sur une lignee pulmonaire, pas une cible moleculaire. Sous le seuil du projet en valeur, mais le projet ne distingue pas une mesure sur proteine d'une mesure sur cellule entiere — distinction qui change tout le sens du chiffre.",
+    "dossier_path": "dossiers/nlrp3_CHEMBL39033.md",
+    "audited_at_utc": "2026-12-01T09:32:54.839543+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_CHEMBL34331": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Flavanone prenylee : IC50 0.7 ug/mL avec une CC50 a 16.8 ug/mL, soit un index de selectivite de seulement 24. Aucune mesure en nM, donc invisible au contre-criblage. Les flavonoides prenyles sont des interferents frequents des essais ; logP 5.79 et alerte BRENK.",
+    "dossier_path": "dossiers/nlrp3_CHEMBL34331.md",
+    "audited_at_utc": "2026-12-01T09:32:54.479822+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_CHEMBL3318549": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Transporteur de proline sodium-dependant SLC6A7 a 71 nM, sous le seuil de 100 nM du projet. Transporteur neuronal de la famille SLC6 ; a cette puissance la promiscuite sur les autres transporteurs monoaminergiques de la famille est probable et n'est pas mesuree.",
+    "dossier_path": "dossiers/nlrp3_CHEMBL3318549.md",
+    "audited_at_utc": "2026-12-01T09:32:54.138052+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_CHEMBL3318317": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Monoacylglycerol lipase a 39 nM. La MAGL hydrolyse le 2-AG en acide arachidonique, c'est-a-dire qu'elle alimente la synthese des prostaglandines. L'inhiber modifie directement le flux eicosanoide que les deux cibles du projet regulent : confondant mecanistique sur la voie meme etudiee.",
+    "dossier_path": "dossiers/nlrp3_CHEMBL3318317.md",
+    "audited_at_utc": "2026-12-01T09:32:53.778413+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_CHEMBL3317853": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Bis-anilide de 1,3-phenylenediamine avec le plus haut max_tanimoto du lot (0.339) : une seule mesure a 3 uM sur une cible non nommee. Le chimiotype diaryl-amide est celui des inhibiteurs de kinases de type II, dont aucun n'est mesure ici. logP 5.52 et une violation de Lipinski.",
+    "dossier_path": "dossiers/nlrp3_CHEMBL3317853.md",
+    "audited_at_utc": "2026-12-01T09:32:53.421017+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_CHEMBL32740": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Recepteur de l'ocytocine a 125.89 nM, soit 26 nM au-dessus du seuil du projet. Jumeau de CHEMBL31823 (398 nM) dans le meme lot. Si la selectivite vis-a-vis de la vasopressine n'est pas mesuree, cette valeur est trop proche du seuil pour conclure dans un sens ou dans l'autre.",
+    "dossier_path": "dossiers/nlrp3_CHEMBL32740.md",
+    "audited_at_utc": "2026-12-01T09:32:52.964508+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_CHEMBL31823": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Recepteur de l'ocytocine a 398 nM, et son jumeau CHEMBL32740 du meme lot a 126 nM. Les deux tombent dans la bande 100-1000 nM que le seuil binaire du projet ne traite pas. Il manque une mesure de selectivite vis-a-vis des recepteurs de la vasopressine, homologues proches.",
+    "dossier_path": "dossiers/nlrp3_CHEMBL31823.md",
+    "audited_at_utc": "2026-12-01T09:32:52.605466+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_CHEMBL126050": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Antagoniste du recepteur NK2 (substance K) a 1.0 nM, sur un squelette 5-fluorotryptamine spiro-piperidine. Troisieme membre de ce chimiotype dans le meme lot, tous entre 1 et 5 nM. Modulation digestive, bronchique et nociceptive incompatible avec la lecture d'un essai inflammatoire.",
+    "dossier_path": "dossiers/nlrp3_CHEMBL126050.md",
+    "audited_at_utc": "2026-12-01T09:32:52.236311+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_CHEMBL126043": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Antagoniste du recepteur NK2 (substance K) a 5.012 nM, sur un squelette 5-fluorotryptamine spiro-piperidine. Troisieme membre de ce chimiotype dans le meme lot, tous entre 1 et 5 nM. Modulation digestive, bronchique et nociceptive incompatible avec la lecture d'un essai inflammatoire.",
+    "dossier_path": "dossiers/nlrp3_CHEMBL126043.md",
+    "audited_at_utc": "2026-12-01T09:32:51.862977+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_CHEMBL125696": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Antagoniste du recepteur NK2 (substance K) a 1.585 nM, sur un squelette 5-fluorotryptamine spiro-piperidine. Troisieme membre de ce chimiotype dans le meme lot, tous entre 1 et 5 nM. Modulation digestive, bronchique et nociceptive incompatible avec la lecture d'un essai inflammatoire.",
+    "dossier_path": "dossiers/nlrp3_CHEMBL125696.md",
+    "audited_at_utc": "2026-12-01T09:32:51.479246+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_CHEMBL117309": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Lck a 11 uM, seule mesure dans ChEMBL. Trop faible pour disqualifier, mais la structure est une quinazoline-dione portant une aniline difluoree, chimiotype de charniere de kinase : une puissance de 11 uM sur une kinase de ce type suggere un profil non teste plutot qu'une selectivite.",
+    "dossier_path": "dossiers/nlrp3_CHEMBL117309.md",
+    "audited_at_utc": "2026-12-01T09:32:51.141524+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_CHEMBL116731": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Quinolinone antiparasitaire : 5 souris gueries et un gain de survie de 8.9 jours, mais aucune mesure sur cible moleculaire et aucune mesure en nM. Le chimiotype 4-hydroxyquinolinone est celui des inhibiteurs du complexe bc1 mitochondrial, hypothese non verifiee faute de donnee.",
+    "dossier_path": "dossiers/nlrp3_CHEMBL116731.md",
+    "audited_at_utc": "2026-12-01T09:32:50.7621+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_CHEMBL115061": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Meme squelette que CHEMBL116731 du meme lot, mais inactif in vivo : gain de survie de 0.0 a 0.4 jour contre 8.9 pour son jumeau. Aucune cible moleculaire, aucune mesure en nM. L'ecart d'amarrage entre les deux est de 0.032 kcal/mol, treize fois sous le bruit.",
+    "dossier_path": "dossiers/nlrp3_CHEMBL115061.md",
+    "audited_at_utc": "2026-12-01T09:32:50.406152+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_CHEMBL114984": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Une seule mesure dans ChEMBL : une hausse du HDL de 21 % chez le rat a 100 mg/kg pendant 8 jours. Donnee in vivo, en pourcentage, sans cible moleculaire — invisible au contre-criblage. Une molecule qui modifie le metabolisme lipidique a cette dose appartient a un programme lipidique non identifie.",
+    "dossier_path": "dossiers/nlrp3_CHEMBL114984.md",
+    "audited_at_utc": "2026-12-01T09:32:50.028242+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_CHEMBL113811": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Recepteur kappa-opioide a 2280 nM, seule mesure disponible. Trop faible pour disqualifier, mais le squelette spiro-hydantoine-piperidine portant un benzodioxole est un chimiotype aminergique dont la promiscuite n'est pas evaluee : six mesures seulement dans ChEMBL.",
+    "dossier_path": "dossiers/nlrp3_CHEMBL113811.md",
+    "audited_at_utc": "2026-12-01T09:32:49.477932+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_CHEMBL112656": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Morphinane : Delta-opioide a 6.48 nM. Le squelette est celui de la naltrexone et de l'oxymorphone. Responsabilite de classe (depression respiratoire, dependance, constipation) et effets immunomodulateurs opioides qui confondraient directement un essai inflammatoire.",
+    "dossier_path": "dossiers/nlrp3_CHEMBL112656.md",
+    "audited_at_utc": "2026-12-01T09:32:49.10731+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_CHEMBL111713": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Ligand 5-HT1A a 2.3 nM sur un squelette aryloxypropanolamine spiro-isochromane. Un agent serotoninergique a quelques nanomolaires produit des effets centraux qui rendent ininterpretable tout essai d'inflammation chronique, et porte les responsabilites de classe des aminergiques.",
+    "dossier_path": "dossiers/nlrp3_CHEMBL111713.md",
+    "audited_at_utc": "2026-12-01T09:32:48.736068+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_CHEMBL111021": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Ligand 5-HT1A a 2.8 nM sur un squelette aryloxypropanolamine spiro-isochromane. Un agent serotoninergique a quelques nanomolaires produit des effets centraux qui rendent ininterpretable tout essai d'inflammation chronique, et porte les responsabilites de classe des aminergiques.",
+    "dossier_path": "dossiers/nlrp3_CHEMBL111021.md",
+    "audited_at_utc": "2026-12-01T09:32:48.371283+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_CHEMBL110288": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "4-azasteroide : 5-alpha-reductase de type 2 a 0.1 nM, le pharmacophore du finasteride et du dutasteride. Intervention endocrinienne majeure, incompatible avec une exposition longue. Troisieme membre de ce squelette dans le meme lot de 40, score -9.950 kcal/mol.",
+    "dossier_path": "dossiers/nlrp3_CHEMBL110288.md",
+    "audited_at_utc": "2026-12-01T09:32:47.982978+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_CHEMBL109835": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "IC50 8 uM sur cytomegalovirus humain, seule mesure disponible. Activite antivirale faible, sans cible moleculaire ni donnee de cytotoxicite : impossible de savoir si les 8 uM traduisent un effet antiviral ou une toxicite cellulaire sur les cellules hotes.",
+    "dossier_path": "dossiers/nlrp3_CHEMBL109835.md",
+    "audited_at_utc": "2026-12-01T09:32:47.615301+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_CHEMBL108625": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "4-azasteroide : 5-alpha-reductase de type 2 a 0.1 nM, le pharmacophore du finasteride et du dutasteride. Intervention endocrinienne majeure, incompatible avec une exposition longue. Troisieme membre de ce squelette dans le meme lot de 40, score -10.055 kcal/mol.",
+    "dossier_path": "dossiers/nlrp3_CHEMBL108625.md",
+    "audited_at_utc": "2026-12-01T09:32:47.228399+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_CHEMBL107565": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "4-azasteroide : 5-alpha-reductase de type 2 a 0.1 nM, le pharmacophore du finasteride et du dutasteride. Intervention endocrinienne majeure, incompatible avec une exposition longue. Troisieme membre de ce squelette dans le meme lot de 40, score -9.994 kcal/mol.",
+    "dossier_path": "dossiers/nlrp3_CHEMBL107565.md",
+    "audited_at_utc": "2026-12-01T09:32:46.87815+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_CHEMBL104159": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Morphinane : Mu-opioide a 2.8 nM. Le squelette est celui de la naltrexone et de l'oxymorphone. Responsabilite de classe (depression respiratoire, dependance, constipation) et effets immunomodulateurs opioides qui confondraient directement un essai inflammatoire.",
+    "dossier_path": "dossiers/nlrp3_CHEMBL104159.md",
+    "audited_at_utc": "2026-12-01T09:32:46.43848+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_CHEMBL102173": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Recepteur de l'endotheline-1 a 2.2 nM. Les antagonistes ETA portent une hepatotoxicite et une teratogenicite de classe qui imposent des programmes de surveillance ; le controle du tonus vasculaire a cette puissance exclut une exposition longue chez des sujets ages.",
+    "dossier_path": "dossiers/nlrp3_CHEMBL102173.md",
+    "audited_at_utc": "2026-12-01T09:32:46.07574+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_BROAD_04075": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Sotrastaurine : PKC-theta 0.22 nM, PKC-beta 0.64, PKC-alpha 0.8, PKC-delta 1.3, et 20 cibles sous 100 nM sur 370 mesurees. Immunosuppresseur declare, Phase 2. PKC-delta phosphoryle NLRP3 : c'est a la fois un risque clinique et un confondant d'essai parfait.",
+    "dossier_path": "dossiers/nlrp3_BROAD_04075.md",
+    "audited_at_utc": "2026-12-01T09:32:45.71621+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_BROAD_01724": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "ETP-46464 : mTOR 0.6 nM, ATR 14 nM, ATM 36 nM, DNA-PK 36 nM. Inhibiteur pan-PIKK qui bloque la signalisation de reparation des dommages a l'ADN — exactement le contraire de ce qu'un programme sur le vieillissement cherche. Le contre-criblage rendait 0 mesure.",
+    "dossier_path": "dossiers/nlrp3_BROAD_01724.md",
+    "audited_at_utc": "2026-12-01T09:32:45.30639+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_BROAD_00575": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Baloxavir : antiviral approuve, endonuclease PA de la grippe a 1 nM. Les cibles mesurees sont virales, pas humaines, donc aucune responsabilite clinique directe — mais son pharmacophore est un chelateur de Mg2+ concu pour les sites nucleotidiques, et la poche NLRP3 visee lie l'ADP. Confondant mecanistique a lever.",
+    "dossier_path": "dossiers/nlrp3_BROAD_00575.md",
+    "audited_at_utc": "2026-12-01T09:32:44.95008+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_BROAD_00533": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "AZD3839 : BACE1 IC50 0.6 nM et BACE2 0.9 nM, Phase 1 arretee. La classe des inhibiteurs de BACE a echoue en Phase 3 avec aggravation cognitive documentee. Le contre-criblage du projet rendait 0 mesure pour ce candidat.",
+    "dossier_path": "dossiers/nlrp3_BROAD_00533.md",
+    "audited_at_utc": "2026-12-01T09:32:44.587925+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
+  },
+  "nlrp3_BROAD_00234": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "AGN-195183 : agoniste du recepteur alpha de l'acide retinoique, Kd 3 nM, mecanisme declare dans ChEMBL, Phase 2. Les retinoides agonistes de RAR-alpha sont teratogenes de classe et cytotoxiques ici a 1.4 et 11 nM sur deux lignees. Le contre-criblage rendait 0 mesure.",
+    "dossier_path": "dossiers/nlrp3_BROAD_00234.md",
+    "audited_at_utc": "2026-12-01T09:32:44.191278+00:00",
+    "audited_by": "agent-8df1e0",
+    "agent_tool": "claude-code",
+    "model": "claude-opus-5"
   }
 }
