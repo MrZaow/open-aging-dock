@@ -548,7 +548,7 @@ def _render_nav(active_page: str) -> str:
         <a href="method.html"{cls("method")} data-i18n="navMethod">Method</a>
       </div>
       <div class="header-right">
-        <a class="{cls_wet}" href="wetlab.html" data-i18n="navWetlab">Support Wet-Lab</a>
+        <a class="{cls_wet}" href="results.html#lab-ready" data-i18n="navWetlab">For Research Labs</a>
         <div class="lang-toggle" id="langToggle" role="group" aria-label="Language">
           <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
           <button type="button" class="lang-btn" data-lang="fr" onclick="setLang('fr')">FR</button>
@@ -560,7 +560,7 @@ def _render_nav(active_page: str) -> str:
       <a href="observatory.html"{cls_mob("observatory")} data-i18n="navObservatory">Observatory</a>
       <a href="results.html"{cls_mob("results")} data-i18n="navResults">Results</a>
       <a href="method.html"{cls_mob("method")} data-i18n="navMethod">Method</a>
-      <a href="wetlab.html"{cls_mob("wetlab")} data-i18n="navWetlabShort">Wet-Lab</a>
+      <a href="results.html#lab-ready"{cls_mob("wetlab")} data-i18n="navWetlabShort">For Labs</a>
     </div>
   </nav>"""
 
@@ -576,7 +576,7 @@ def _render_footer() -> str:
         <a href="observatory.html" data-i18n="navObservatory">Observatory</a>
         <a href="results.html" data-i18n="navResults">Results</a>
         <a href="method.html" data-i18n="navMethod">Method</a>
-        <a href="wetlab.html" data-i18n="navWetlabShort">Wet-Lab</a>
+        <a href="results.html#lab-ready" data-i18n="navWetlabShort">For Labs</a>
         <a href="mailto:contact@openaginglab.org">contact@openaginglab.org</a>
         <a href="https://github.com/MrZaow/open-aging-dock" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="join.txt" target="_blank">join.txt</a>
@@ -952,7 +952,35 @@ _COMMON_CSS = r"""    :root {
     .pose-details { margin-top:10px; border:1px solid var(--border); border-radius:10px; background:var(--bg); padding:8px 11px; font-size:12px; }
     .pose-details summary { cursor:pointer; font-weight:600; color:var(--text-2); }
     .pose-tech { margin-top:8px; line-height:1.6; color:var(--text-2); overflow-wrap:anywhere; }
-    @media (max-width: 600px) { .pose-cards { grid-template-columns:1fr; } }"""
+    @media (max-width: 600px) { .pose-cards { grid-template-columns:1fr; } }
+
+    /* Lab-Ready Packs & Honest Negative Benchmarks */
+    .lab-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:14px; margin-top:14px; }
+    .lab-card { background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:15px 16px; display:flex; flex-direction:column; gap:10px; }
+    .lab-card-head { display:flex; align-items:flex-start; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+    .lab-card-head strong { font-size:15.5px; color:var(--text); }
+    .lab-target-tag { font-family:var(--mono); font-size:11px; color:var(--muted); margin-top:2px; }
+    .lab-status { font-size:11.5px; font-weight:600; padding:3px 9px; border-radius:999px; white-space:nowrap; }
+    .lab-status.stock { background:var(--accent-soft); color:var(--accent-dark); border:1px solid var(--accent-border); }
+    .lab-status.custom { background:var(--warn-soft); color:var(--warn); border:1px solid var(--warn-border); }
+    .lab-kv { display:flex; flex-direction:column; gap:7px; font-size:12.5px; line-height:1.48; color:var(--text-2); }
+    .lab-kv-row strong { color:var(--text); font-weight:600; }
+    .lab-kv-row code { font-size:11px; overflow-wrap:anywhere; }
+    .lab-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:auto; padding-top:6px; border-top:1px solid var(--border); }
+    .lab-neg-box { margin-top:16px; background:var(--warn-soft); border:1px solid var(--warn-border); border-radius:12px; padding:14px 16px; }
+    .lab-neg-title { font-size:14px; font-weight:700; color:var(--text); margin-bottom:4px; }
+    .lab-neg-sub { font-size:12.5px; color:var(--text-2); line-height:1.5; margin-bottom:10px; }
+    .lab-neg-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; }
+    .lab-neg-item { background:var(--card); border:1px solid var(--border); border-radius:9px; padding:9px 11px; text-decoration:none; color:var(--text); display:flex; flex-direction:column; gap:2px; font-size:12px; line-height:1.4; }
+    .lab-neg-item:hover { border-color:var(--border-strong); }
+    .lab-neg-item strong { color:var(--text); font-size:12.5px; }
+    .lab-neg-item span { color:var(--text-2); }
+    .pose-lab-box { background:var(--surface-alt); border:1px solid var(--border); border-radius:9px; padding:9px 11px; margin-bottom:10px; font-size:12px; line-height:1.45; color:var(--text-2); }
+    .pose-lab-head { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:4px; }
+    .pose-lab-links { display:flex; gap:10px; flex-wrap:wrap; margin-top:5px; font-weight:600; }
+    .pose-lab-links a { color:var(--accent-dark); text-decoration:none; }
+    .pose-lab-links a:hover { text-decoration:underline; }
+    @media (max-width: 960px) { .lab-grid { grid-template-columns:1fr; } .lab-neg-grid { grid-template-columns:1fr; } }"""
 
 
 _COMMON_JS = r"""const DATA = window.OAD_DATA;
@@ -973,8 +1001,8 @@ const COMMON_I18N = {
     navResults: "Results",
     navMethod: "Method",
     navContribute: "Contribute",
-    navWetlab: "Support Wet-Lab",
-    navWetlabShort: "Wet-Lab",
+    navWetlab: "For Research Labs",
+    navWetlabShort: "For Labs",
     footerTag: "Open-source computational & AI longevity lab",
     updatedPrefix: "Updated: ",
     copied: "Copied ✓",
@@ -988,8 +1016,8 @@ const COMMON_I18N = {
     navResults: "Résultats",
     navMethod: "Méthode",
     navContribute: "Participer",
-    navWetlab: "Soutenir le Labo",
-    navWetlabShort: "Labo",
+    navWetlab: "Pour les labos",
+    navWetlabShort: "Labos",
     footerTag: "Laboratoire ouvert de chimie computationnelle & IA",
     updatedPrefix: "Mis à jour : ",
     copied: "Copié ✓",
@@ -1403,8 +1431,8 @@ def _build_index_html() -> str:
     </div>
 
     <div class="wetlab-strip">
-      <span data-i18n="wetlabLine">100% open simulations before the lab — help fund the first independent recombinant enzyme assays.</span>
-      <a class="camp-link" href="wetlab.html" data-i18n="ctaSponsorLab">Support Wet-Lab →</a>
+      <span data-i18n="wetlabLine">100% open simulations — pre-packaged for academic labs (commercial availability, assay protocols &amp; honest negative benchmarks).</span>
+      <a class="camp-link" href="results.html#lab-ready" data-i18n="ctaSponsorLab">Lab-Ready Packs →</a>
     </div>
 
 """ + _render_footer() + r"""
@@ -1475,8 +1503,8 @@ const I18N = mergeI18n({
     lbLoading: "Loading contributors…",
     lbEmpty: "Waiting for contributors",
     lbEmptyRow: "No contributor recorded yet.",
-    wetlabLine: "100% open simulations before the lab — help fund the first independent recombinant enzyme assays.",
-    ctaSponsorLab: "Support Wet-Lab →"
+    wetlabLine: "100% open simulations — pre-packaged for academic labs (commercial availability, assay protocols & honest negative benchmarks).",
+    ctaSponsorLab: "Lab-Ready Packs →"
   },
   fr: {
     livePillTitle: "Voir les contributeurs actifs en direct",
@@ -1535,8 +1563,8 @@ const I18N = mergeI18n({
     lbLoading: "Chargement des contributeurs…",
     lbEmpty: "En attente de contributeurs",
     lbEmptyRow: "Aucun contributeur enregistré pour l'instant.",
-    wetlabLine: "100 % de simulations ouvertes avant le labo — aidez à financer les premiers tests enzymatiques indépendants.",
-    ctaSponsorLab: "Soutenir le Wet-Lab →"
+    wetlabLine: "Simulations 100 % ouvertes — dossiers pré-mâchés pour labos de recherche (disponibilité commerciale, protocoles et benchmarks négatifs assumés).",
+    ctaSponsorLab: "Dossiers Prêt-à-la-paillasse →"
   }
 });
 
@@ -2332,6 +2360,50 @@ function showPose(tid, poseId, fromUser = false) {
     auditBlock = `<div class="pose-audit-box"><strong>${fr ? "Avis IA" : "AI Verdict"} · ${escHtml(avLabel)} :</strong> ${escHtml(row.audit_reason || '')}</div>`;
   }
 
+  const LAB_READY_OBS = {
+    "15pgdh_BROAD_02565": {
+      enStatus: "In stock (MedChemExpress, Ambeed, LGC)",
+      frStatus: "En stock (MedChemExpress, Ambeed, LGC)",
+      enAssay: "15-PGDH recombinant assay (PGE2 + NAD+ -> NADH fluo) vs SW033291 (IC50 1.5 nM); check p38 MAPK selectivity.",
+      frAssay: "Essai 15-PGDH recombinante (PGE2 + NAD+ -> fluo NADH) face à SW033291 (IC50 1,5 nM) ; vérifier la sélectivité p38 MAPK.",
+      pubchem: "https://pubchem.ncbi.nlm.nih.gov/compound/11552706#section=Chemical-Vendors"
+    },
+    "15pgdh_AI_PERI_08": {
+      enStatus: "Custom synthesis (AI de novo · CID 0)",
+      frStatus: "Synthèse à façon (IA de novo · inédit PubChem)",
+      enAssay: "15-PGDH recombinant assay (PGE2 + NAD+ -> NADH fluo) vs SW033291; verify aqueous solubility at pH 7.4.",
+      frAssay: "Essai 15-PGDH recombinante (PGE2 + NAD+ -> fluo NADH) face à SW033291 ; vérifier solubilité à pH 7,4.",
+      pubchem: ""
+    },
+    "nlrp3_CHEMBL125343": {
+      enStatus: "Custom synthesis / ChEMBL catalog (CID 44351048)",
+      frStatus: "Synthèse à façon / ChEMBL (CID 44351048)",
+      enAssay: "THP-1 or BMDM macrophages (LPS + nigericin -> IL-1β ELISA) vs MCC950 (~7.5 nM); note marginal 5 ns MD tail drift (5.20 Å).",
+      frAssay: "Macrophages THP-1 ou BMDM (LPS + nigéricine -> ELISA IL-1β) face à MCC950 (~7,5 nM) ; noter la dérive MD 5 ns (5,20 Å).",
+      pubchem: "https://pubchem.ncbi.nlm.nih.gov/compound/44351048"
+    }
+  };
+  let labReadyBlock = "";
+  const lr = LAB_READY_OBS[poseId];
+  if (lr) {
+    const lrStatus = fr ? lr.frStatus : lr.enStatus;
+    const lrAssay = fr ? lr.frAssay : lr.enAssay;
+    const pcLink = lr.pubchem
+      ? `<a href="${escHtml(lr.pubchem)}" target="_blank" rel="noopener noreferrer">${fr ? "Fiche PubChem ↗" : "PubChem Vendors ↗"}</a>`
+      : "";
+    labReadyBlock = `<div class="pose-lab-box">
+      <div class="pose-lab-head">
+        <strong>🧪 ${fr ? "Prêt-à-la-paillasse" : "Wet-Lab Ready"}</strong>
+        <span class="badge">${escHtml(lrStatus)}</span>
+      </div>
+      <div>${escHtml(lrAssay)}</div>
+      <div class="pose-lab-links">
+        <a href="results.html#lab-ready">${fr ? "Dossier complet &amp; benchmarks négatifs →" : "Full pack &amp; negative benchmarks →"}</a>
+        ${pcLink}
+      </div>
+    </div>`;
+  }
+
   const confSpan = confLabel ? ` | Conformation : <code>${escHtml(confLabel)}</code>` : "";
   const reps = Number(row.md_replicates || 1);
   const mdRunTxt = reps > 1 ? `${reps}×${row.md_ps || 100} ps` : `${row.md_ps || 50} ps`;
@@ -2372,6 +2444,7 @@ function showPose(tid, poseId, fromUser = false) {
       </div>
     </div>
     ${auditBlock}
+    ${labReadyBlock}
     <div class="pose-actions">
       <button type="button" class="btn-mini" id="sharePoseBtn" onclick="sharePoseLink('${escHtml(tid)}','${escHtml(poseId)}')">${escHtml(t("btnSharePose"))}</button>
       ${dossierBtn}
@@ -2488,6 +2561,15 @@ def _build_results_html() -> str:
       <div class="finalists-grid" id="finalistsGrid"></div>
     </section>
 
+    <section class="panel" id="lab-ready">
+      <div class="live-panel-head" style="margin-bottom:4px">
+        <h2 class="sec-title" data-i18n="labReadyTitle">🧪 Wet-Lab Ready Packs · Top 3 Verified Leads</h2>
+      </div>
+      <p class="sub" style="margin:0" data-i18n="labReadySub">OpenAgingLab runs computational triage only — everything below is pre-packaged (commercial sourcing, assay protocol, positive control, and honest negative benchmarks) so academic or clinical research teams can plug directly into an existing assay.</p>
+      <div class="lab-grid" id="labReadyGrid"></div>
+      <div class="lab-neg-box" id="labNegBox"></div>
+    </section>
+
     <section class="panel">
       <div class="live-panel-head" style="margin-bottom:4px">
         <h2 class="sec-title" style="font-size:22px" data-i18n="repTitle">Published Scientific Reports &amp; Raw Archives</h2>
@@ -2520,11 +2602,11 @@ def _build_results_html() -> str:
 
     <div class="cta-box">
       <div>
-        <strong style="font-size:16px" data-i18n="ctaResTitle">Want to fund the first 8-point recombinant human 15-PGDH IC50 assay?</strong>
-        <div class="sub" style="margin-top:4px" data-i18n="ctaResSub">Comparing losmapimod + AI_PERI_08 directly against SW033291, with open publication of all raw curves.</div>
+        <strong style="font-size:16px" data-i18n="ctaResTitle">Working in an academic, clinical, or pharma research lab on aging?</strong>
+        <div class="sub" style="margin-top:4px" data-i18n="ctaResSub">Already running one of these assays or studying another aging protein? We run open 3D virtual screening, Boltz-2 co-folding, and MD triage at zero cost.</div>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn-primary" href="wetlab.html" data-i18n="ctaWetlabBtn">Support Wet-Lab →</a>
+        <a class="btn-primary" href="mailto:contact@openaginglab.org" data-i18n="ctaWetlabBtn">Propose a target or test a lead →</a>
         <a class="btn-secondary" href="method.html" data-i18n="ctaMethodBtn">Read Methodology</a>
       </div>
     </div>
@@ -2565,10 +2647,12 @@ const I18N = mergeI18n({
     rep3Desc: "Download boltz2_level3b_results.json, md_explicit_5ns_SW033291.json, and md_explicit_5ns_AI_PERI_08_COO.json directly from the repository.",
     camp2Heading: "Active Campaign #2 · NLRP3 Inflammasome",
     camp2Btn: "Explore NLRP3 in 3D →",
-    camp2Desc: "Chronic IL-1β/IL-18 inflammasome screening (conformations 7ALV & 7PZC). Next steps: calibrate against clinical reference MCC950, audit fresh ChEMBL hits, and sweep the Broad Repurposing Hub.",
-    ctaResTitle: "Want to fund the first 8-point recombinant human 15-PGDH IC50 assay?",
-    ctaResSub: "Comparing losmapimod + AI_PERI_08 directly against SW033291, with open publication of all raw curves.",
-    ctaWetlabBtn: "Support Wet-Lab →",
+    camp2Desc: "Chronic IL-1β/IL-18 inflammasome screening (7ALV & 7PZC + ADP). Calibrated on MCC950 (69.0% p_bind); CHEMBL125343 cleared Boltz-2 (61.7%) and 5 ns MD (marginal tail 5.20 Å), while Wave 2 passed 0/8.",
+    labReadyTitle: "🧪 Wet-Lab Ready Packs · Top 3 Verified Leads",
+    labReadySub: "OpenAgingLab runs computational triage only — everything below is pre-packaged (commercial sourcing, assay protocol, positive control, and honest negative benchmarks) so academic or clinical research teams can plug directly into an existing assay.",
+    ctaResTitle: "Working in an academic, clinical, or pharma research lab on aging?",
+    ctaResSub: "Already running one of these assays or studying another aging protein? We run open 3D virtual screening, Boltz-2 co-folding, and MD triage at zero cost.",
+    ctaWetlabBtn: "Propose a target or test a lead →",
     ctaMethodBtn: "Read Methodology"
   },
   fr: {
@@ -2599,10 +2683,12 @@ const I18N = mergeI18n({
     rep3Desc: "Télécharger boltz2_level3b_results.json, md_explicit_5ns_SW033291.json et md_explicit_5ns_AI_PERI_08_COO.json directement depuis le dépôt.",
     camp2Heading: "Campagne active n°2 · Inflammasome NLRP3",
     camp2Btn: "Explorer NLRP3 en 3D →",
-    camp2Desc: "Criblage de l'inflammasome chronique IL-1β/IL-18 (conformations 7ALV & 7PZC). Prochaines étapes : calibration face à l'étalon MCC950, audit des nouveaux hits ChEMBL et balayage BroadHub.",
-    ctaResTitle: "Envie de financer le premier test IC50 en 8 points sur 15-PGDH recombinante ?",
-    ctaResSub: "Comparaison directe losmapimod + AI_PERI_08 face à SW033291, avec publication brute de toutes les courbes.",
-    ctaWetlabBtn: "Soutenir le Wet-Lab →",
+    camp2Desc: "Criblage de l'inflammasome IL-1β/IL-18 (7ALV & 7PZC + ADP). Calibré sur MCC950 (69,0 % p_bind) ; CHEMBL125343 valide Boltz-2 (61,7 %) et 5 ns MD (tenue marginale 5,20 Å), alors que la Vague 2 passe à 0/8.",
+    labReadyTitle: "🧪 Dossiers Prêt-à-la-paillasse · Top 3 candidats vérifiés",
+    labReadySub: "OpenAgingLab ne réalise pas de tests en laboratoire en interne : tout est pré-mâché ci-dessous (disponibilité commerciale, protocole de dosage, contrôle positif et benchmarks négatifs assumés) pour une équipe de recherche qui dispose déjà de l'essai.",
+    ctaResTitle: "Vous travaillez dans un laboratoire universitaire, hospitalier ou R&D sur le vieillissement ?",
+    ctaResSub: "Vous avez déjà l'un de ces tests à la paillasse ou une autre protéine d'intérêt ? Nous pouvons exécuter gratuitement le criblage 3D, Boltz-2 et le tri MD.",
+    ctaWetlabBtn: "Proposer une cible ou tester une piste →",
     ctaMethodBtn: "Lire la Méthode"
   }
 });
@@ -2649,6 +2735,145 @@ function renderFinalists() {
   grid.innerHTML = cards.join("");
 }
 
+function renderLabReady() {
+  const grid = document.getElementById("labReadyGrid");
+  const negBox = document.getElementById("labNegBox");
+  if (!grid || !negBox) return;
+  const fr = (activeLang === "fr");
+
+  const packs = [
+    {
+      name: "losmapimod",
+      target: fr ? "15-PGDH · Repositionnement Phase 3" : "15-PGDH · Phase 3 Repurposing",
+      statusCls: "stock",
+      statusLabel: fr ? "🟢 En stock commercial" : "🟢 In stock (vendors)",
+      sourcing: fr
+        ? "PubChem CID 11552706 · Fournisseurs actifs vérifiés : MedChemExpress, Ambeed, LGC Standards, AChemBlock. InChIKey : <code>KKYABQBFGDZVNQ-UHFFFAOYSA-N</code>."
+        : "PubChem CID 11552706 · Active catalog vendors: MedChemExpress, Ambeed, LGC Standards, AChemBlock. InChIKey: <code>KKYABQBFGDZVNQ-UHFFFAOYSA-N</code>.",
+      assay: fr
+        ? "Enzyme 15-PGDH humaine recombinante (substrat PGE2 + NAD+ -> fluorescence NADH 340/460 nm, 8 points). Contrôle positif : <strong>SW033291</strong> (IC50 1,5 nM). Vérifier la fenêtre vs p38 MAPK."
+        : "Recombinant human 15-PGDH (PGE2 + NAD+ -> NADH fluorescence 340/460 nm, 8-point curve). Positive control: <strong>SW033291</strong> (IC50 1.5 nM). Counter-check p38 MAPK selectivity.",
+      evidence: fr
+        ? "Vina -9,92 kcal/mol · Boltz-2 86,6 % (ipTM 0,970, logIC50 -1,16) · MD 5 ns eau explicite 2,51 Å (100 % contacts)."
+        : "Vina -9.92 kcal/mol · Boltz-2 86.6% (ipTM 0.970, logIC50 -1.16) · 5 ns explicit MD 2.51 Å (100% contacts).",
+      actions: [
+        { label: fr ? "👁️ Vue 3D" : "👁️ 3D View", href: "observatory.html?target=15pgdh&mol=15pgdh_BROAD_02565", ext: false },
+        { label: fr ? "🛒 Fournisseurs PubChem ↗" : "🛒 PubChem Vendors ↗", href: "https://pubchem.ncbi.nlm.nih.gov/compound/11552706#section=Chemical-Vendors", ext: true }
+      ]
+    },
+    {
+      name: "AI_PERI_08",
+      target: fr ? "15-PGDH · Design IA de novo" : "15-PGDH · AI De Novo Lead",
+      statusCls: "custom",
+      statusLabel: fr ? "🟡 Synthèse à façon" : "🟡 Custom synthesis",
+      sourcing: fr
+        ? "Molécule originale absente de PubChem (CID 0) et ChEMBL · Devis à la demande (Enamine / WuXi / Chemspace). SMILES : <code>O=C(O)c1ccc(CC2CCN(C(=O)c3cc4c(O)cccc4[nH]3)CC2)cc1</code>."
+        : "Novel structure absent from PubChem (CID 0) and ChEMBL · Custom synthesis quote (Enamine / WuXi / Chemspace). SMILES: <code>O=C(O)c1ccc(CC2CCN(C(=O)c3cc4c(O)cccc4[nH]3)CC2)cc1</code>.",
+      assay: fr
+        ? "Même essai 15-PGDH recombinante (PGE2 + NAD+ -> NADH fluo) face à <strong>SW033291</strong> (IC50 1,5 nM) ; contrôler d'abord la solubilité aqueuse à pH 7,4 (-COO⁻)."
+        : "Same recombinant 15-PGDH assay (PGE2 + NAD+ -> NADH fluo) vs <strong>SW033291</strong> (IC50 1.5 nM); verify pH 7.4 aqueous solubility (-COO⁻) first.",
+      evidence: fr
+        ? "Vina -10,97 kcal/mol · Boltz-2 81,3 % (ipTM 0,981, logIC50 -1,03) · MD 5 ns eau explicite 2,22 Å (52,5 contacts/frame vs SW033291 2,31 Å)."
+        : "Vina -10.97 kcal/mol · Boltz-2 81.3% (ipTM 0.981, logIC50 -1.03) · 5 ns explicit MD 2.22 Å (52.5 contacts/frame vs SW033291 2.31 Å).",
+      actions: [
+        { label: fr ? "👁️ Vue 3D" : "👁️ 3D View", href: "observatory.html?target=15pgdh&mol=15pgdh_AI_PERI_08", ext: false },
+        { label: fr ? "📄 JSON MD 5 ns ↗" : "📄 5 ns MD JSON ↗", href: "https://github.com/MrZaow/open-aging-dock/blob/main/results/md_explicit_5ns_AI_PERI_08_COO.json", ext: true }
+      ]
+    },
+    {
+      name: "CHEMBL125343",
+      target: fr ? "NLRP3 · Échafaudage inédit" : "NLRP3 · Novel Scaffold",
+      statusCls: "custom",
+      statusLabel: fr ? "🟡 Synthèse / Sourçage ChEMBL" : "🟡 Custom / ChEMBL Sourcing",
+      sourcing: fr
+        ? "PubChem CID 44351048 · 0 fournisseur actif listé sur PubChem → synthèse à façon ou sourçage ChEMBL. InChIKey : <code>ZMZIELBWSYWKMY-OLVCOQPYSA-N</code>."
+        : "PubChem CID 44351048 · 0 active catalog vendors listed on PubChem → custom synthesis / ChEMBL sourcing. InChIKey: <code>ZMZIELBWSYWKMY-OLVCOQPYSA-N</code>.",
+      assay: fr
+        ? "Macrophages THP-1 ou BMDM (amorçage LPS + activation nigéricine, dosage IL-1β ELISA). Contrôle positif : <strong>MCC950</strong> (IC50 ~7,5 nM)."
+        : "THP-1 or BMDM macrophages (LPS prime + nigericin trigger, IL-1β ELISA readout). Positive control: <strong>MCC950</strong> (IC50 ~7.5 nM).",
+      evidence: fr
+        ? "Vina -10,07 kcal/mol · Boltz-2 (+ADP) 61,7 % (ARG578 2,92 Å, ALA228 2,85 Å) · <strong>Avertissement MD 5 ns :</strong> tenue marginale (moy. 3,49 Å, fin 5,20 Å vs MCC950 2,44 Å)."
+        : "Vina -10.07 kcal/mol · Boltz-2 (+ADP) 61.7% (ARG578 2.92 Å, ALA228 2.85 Å) · <strong>5 ns MD caveat:</strong> marginal stability (3.49 Å mean, 5.20 Å tail vs MCC950 2.44 Å).",
+      actions: [
+        { label: fr ? "👁️ Vue 3D" : "👁️ 3D View", href: "observatory.html?target=nlrp3&mol=nlrp3_CHEMBL125343", ext: false },
+        { label: "PubChem ↗", href: "https://pubchem.ncbi.nlm.nih.gov/compound/44351048", ext: true },
+        { label: fr ? "📄 JSON MD 5 ns ↗" : "📄 5 ns MD JSON ↗", href: "https://github.com/MrZaow/open-aging-dock/blob/main/results/md_explicit_5ns_nlrp3_CHEMBL125343.json", ext: true }
+      ]
+    }
+  ];
+
+  grid.innerHTML = packs.map(p => `
+    <div class="lab-card">
+      <div class="lab-card-head">
+        <div>
+          <strong>${escHtml(p.name)}</strong>
+          <div class="lab-target-tag">${escHtml(p.target)}</div>
+        </div>
+        <span class="lab-status ${p.statusCls}">${escHtml(p.statusLabel)}</span>
+      </div>
+      <div class="lab-kv">
+        <div class="lab-kv-row"><strong>${fr ? "Disponibilité" : "Sourcing"} :</strong> ${p.sourcing}</div>
+        <div class="lab-kv-row"><strong>${fr ? "Protocole paillasse" : "Assay protocol"} :</strong> ${p.assay}</div>
+        <div class="lab-kv-row"><strong>${fr ? "Preuves &amp; limites" : "Evidence &amp; caveats"} :</strong> ${p.evidence}</div>
+      </div>
+      <div class="lab-actions">
+        ${p.actions.map(a => `<a class="btn-mini" href="${escHtml(a.href)}"${a.ext ? ' target="_blank" rel="noopener noreferrer"' : ''}>${escHtml(a.label)}</a>`).join("")}
+      </div>
+    </div>
+  `).join("");
+
+  const negItems = [
+    {
+      title: fr ? "NLRP3 · Vague 2 Boltz-2 : 0/8 retenus" : "NLRP3 · Boltz-2 Wave 2: 0/8 passed",
+      desc: fr
+        ? "8 candidats dans la poche ADP (ALA228/ARG578), mais p_bind max 36,0 % (VU0364739) face à MCC950 (69,0 %). Aucun envoyé en MD 5 ns."
+        : "8 candidates docked in the ADP pocket (ALA228/ARG578), yet max p_bind 36.0% (VU0364739) vs MCC950 (69.0%). None promoted to 5 ns MD.",
+      href: "https://github.com/MrZaow/open-aging-dock/blob/main/results/nlrp3_boltz2_level3b_wave2_results.json",
+      ext: true
+    },
+    {
+      title: fr ? "CD38 · BroadHub Launched : 0/8 retenus" : "CD38 · BroadHub Launched: 0/8 passed",
+      desc: fr
+        ? "1 374 médicaments approuvés dockés sur 4XJT/4XJS ; Boltz-2 valide 78c (87,8 %) et CHEMBL3426065 (81,4 %) mais plafonne les hits Vina à 39,2 % (drospirenone)."
+        : "1,374 approved drugs docked on 4XJT/4XJS; Boltz-2 separated 78c (87.8%) & CHEMBL3426065 (81.4%) while capping Vina hits at 39.2% (drospirenone).",
+      href: "https://github.com/MrZaow/open-aging-dock/blob/main/results/cd38_boltz2_level3b_results.json",
+      ext: true
+    },
+    {
+      title: fr ? "15-PGDH · Cas divergents documentés" : "15-PGDH · Documented Divergent Cases",
+      desc: fr
+        ? "Filgotinib (MD 1,50 Å mais rejeté par Boltz-2 à 31,1 %) et AI_PERI_07 (51,5 % Boltz-2, dérive MD 4,40 Å à 1 ns) exclus en toute transparence."
+        : "Filgotinib (1.50 Å MD hold but rejected by Boltz-2 at 31.1%) and AI_PERI_07 (51.5% Boltz-2, drifted 4.40 Å at 1 ns MD) transparently excluded.",
+      href: "https://github.com/MrZaow/open-aging-dock/blob/main/results/boltz2_level3b_results.json",
+      ext: true
+    },
+    {
+      title: fr ? "Cibles bloquées · SIRT2, cGAS, USP7" : "Blocked Targets · SIRT2, cGAS, USP7",
+      desc: fr
+        ? "Criblage suspendu dès que le benchmark AUROC < 0,68 échoue à séparer les vrais actifs connus des leurres DUD-E."
+        : "Screening halted whenever benchmark AUROC < 0.68 fails to separate known actives from DUD-E decoys.",
+      href: "method.html",
+      ext: false
+    }
+  ];
+
+  negBox.innerHTML = `
+    <div class="lab-neg-title">${fr ? "⚠️ Benchmarks négatifs assumés (ce que nos filtres ont rejeté)" : "⚠️ Honest Negative Benchmarks (what our filters rejected)"}</div>
+    <div class="lab-neg-sub">${fr
+      ? "Pour éviter aux labos de gaspiller des réactifs, chaque vague négative et chaque divergence entre docking Vina, Boltz-2 et MD est publiée brute."
+      : "To save labs from testing false positives, every negative wave and Vina vs. Boltz-2 vs. MD disagreement is published openly."
+    }</div>
+    <div class="lab-neg-grid">
+      ${negItems.map(item => `
+        <a class="lab-neg-item" href="${escHtml(item.href)}"${item.ext ? ' target="_blank" rel="noopener noreferrer"' : ''}>
+          <strong>${escHtml(item.title)} ↗</strong>
+          <span>${escHtml(item.desc)}</span>
+        </a>
+      `).join("")}
+    </div>
+  `;
+}
+
 function renderNlrp3Summary() {
   if (!DATA) return;
   const nlrp3 = (DATA.targets || []).find(trg => trg.target_id === "nlrp3");
@@ -2671,6 +2896,7 @@ function onLangChanged() {
   if (!DATA) return;
   document.getElementById("updatedAt").textContent = t("updatedPrefix") + (DATA.generated_at_utc || "").replace("T"," ").slice(0,19) + " UTC";
   renderFinalists();
+  renderLabReady();
   renderNlrp3Summary();
 }
 
@@ -2679,6 +2905,7 @@ function init() {
   if (!DATA) return;
   document.getElementById("updatedAt").textContent = t("updatedPrefix") + (DATA.generated_at_utc || "").replace("T"," ").slice(0,19) + " UTC";
   renderFinalists();
+  renderLabReady();
   renderNlrp3Summary();
   refreshTargetTotals();
 }

@@ -377,6 +377,34 @@
     .pose-details summary { cursor:pointer; font-weight:600; color:var(--text-2); }
     .pose-tech { margin-top:8px; line-height:1.6; color:var(--text-2); overflow-wrap:anywhere; }
     @media (max-width: 600px) { .pose-cards { grid-template-columns:1fr; } }
+
+    /* Lab-Ready Packs & Honest Negative Benchmarks */
+    .lab-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:14px; margin-top:14px; }
+    .lab-card { background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:15px 16px; display:flex; flex-direction:column; gap:10px; }
+    .lab-card-head { display:flex; align-items:flex-start; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+    .lab-card-head strong { font-size:15.5px; color:var(--text); }
+    .lab-target-tag { font-family:var(--mono); font-size:11px; color:var(--muted); margin-top:2px; }
+    .lab-status { font-size:11.5px; font-weight:600; padding:3px 9px; border-radius:999px; white-space:nowrap; }
+    .lab-status.stock { background:var(--accent-soft); color:var(--accent-dark); border:1px solid var(--accent-border); }
+    .lab-status.custom { background:var(--warn-soft); color:var(--warn); border:1px solid var(--warn-border); }
+    .lab-kv { display:flex; flex-direction:column; gap:7px; font-size:12.5px; line-height:1.48; color:var(--text-2); }
+    .lab-kv-row strong { color:var(--text); font-weight:600; }
+    .lab-kv-row code { font-size:11px; overflow-wrap:anywhere; }
+    .lab-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:auto; padding-top:6px; border-top:1px solid var(--border); }
+    .lab-neg-box { margin-top:16px; background:var(--warn-soft); border:1px solid var(--warn-border); border-radius:12px; padding:14px 16px; }
+    .lab-neg-title { font-size:14px; font-weight:700; color:var(--text); margin-bottom:4px; }
+    .lab-neg-sub { font-size:12.5px; color:var(--text-2); line-height:1.5; margin-bottom:10px; }
+    .lab-neg-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; }
+    .lab-neg-item { background:var(--card); border:1px solid var(--border); border-radius:9px; padding:9px 11px; text-decoration:none; color:var(--text); display:flex; flex-direction:column; gap:2px; font-size:12px; line-height:1.4; }
+    .lab-neg-item:hover { border-color:var(--border-strong); }
+    .lab-neg-item strong { color:var(--text); font-size:12.5px; }
+    .lab-neg-item span { color:var(--text-2); }
+    .pose-lab-box { background:var(--surface-alt); border:1px solid var(--border); border-radius:9px; padding:9px 11px; margin-bottom:10px; font-size:12px; line-height:1.45; color:var(--text-2); }
+    .pose-lab-head { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:4px; }
+    .pose-lab-links { display:flex; gap:10px; flex-wrap:wrap; margin-top:5px; font-weight:600; }
+    .pose-lab-links a { color:var(--accent-dark); text-decoration:none; }
+    .pose-lab-links a:hover { text-decoration:underline; }
+    @media (max-width: 960px) { .lab-grid { grid-template-columns:1fr; } .lab-neg-grid { grid-template-columns:1fr; } }
   </style>
 </head>
 <body>
@@ -397,7 +425,7 @@
         <a href="method.html" data-i18n="navMethod">Method</a>
       </div>
       <div class="header-right">
-        <a class="btn-primary nav-btn" href="wetlab.html" data-i18n="navWetlab">Support Wet-Lab</a>
+        <a class="btn-primary nav-btn" href="results.html#lab-ready" data-i18n="navWetlab">For Research Labs</a>
         <div class="lang-toggle" id="langToggle" role="group" aria-label="Language">
           <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
           <button type="button" class="lang-btn" data-lang="fr" onclick="setLang('fr')">FR</button>
@@ -409,7 +437,7 @@
       <a href="observatory.html" class="active" data-i18n="navObservatory">Observatory</a>
       <a href="results.html" data-i18n="navResults">Results</a>
       <a href="method.html" data-i18n="navMethod">Method</a>
-      <a href="wetlab.html" data-i18n="navWetlabShort">Wet-Lab</a>
+      <a href="results.html#lab-ready" data-i18n="navWetlabShort">For Labs</a>
     </div>
   </nav>
   <main class="wrap">
@@ -476,7 +504,7 @@
         <a href="observatory.html" data-i18n="navObservatory">Observatory</a>
         <a href="results.html" data-i18n="navResults">Results</a>
         <a href="method.html" data-i18n="navMethod">Method</a>
-        <a href="wetlab.html" data-i18n="navWetlabShort">Wet-Lab</a>
+        <a href="results.html#lab-ready" data-i18n="navWetlabShort">For Labs</a>
         <a href="mailto:contact@openaginglab.org">contact@openaginglab.org</a>
         <a href="https://github.com/MrZaow/open-aging-dock" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="join.txt" target="_blank">join.txt</a>
@@ -513,8 +541,8 @@ const COMMON_I18N = {
     navResults: "Results",
     navMethod: "Method",
     navContribute: "Contribute",
-    navWetlab: "Support Wet-Lab",
-    navWetlabShort: "Wet-Lab",
+    navWetlab: "For Research Labs",
+    navWetlabShort: "For Labs",
     footerTag: "Open-source computational & AI longevity lab",
     updatedPrefix: "Updated: ",
     copied: "Copied ✓",
@@ -528,8 +556,8 @@ const COMMON_I18N = {
     navResults: "Résultats",
     navMethod: "Méthode",
     navContribute: "Participer",
-    navWetlab: "Soutenir le Labo",
-    navWetlabShort: "Labo",
+    navWetlab: "Pour les labos",
+    navWetlabShort: "Labos",
     footerTag: "Laboratoire ouvert de chimie computationnelle & IA",
     updatedPrefix: "Mis à jour : ",
     copied: "Copié ✓",
@@ -1179,6 +1207,50 @@ function showPose(tid, poseId, fromUser = false) {
     auditBlock = `<div class="pose-audit-box"><strong>${fr ? "Avis IA" : "AI Verdict"} · ${escHtml(avLabel)} :</strong> ${escHtml(row.audit_reason || '')}</div>`;
   }
 
+  const LAB_READY_OBS = {
+    "15pgdh_BROAD_02565": {
+      enStatus: "In stock (MedChemExpress, Ambeed, LGC)",
+      frStatus: "En stock (MedChemExpress, Ambeed, LGC)",
+      enAssay: "15-PGDH recombinant assay (PGE2 + NAD+ -> NADH fluo) vs SW033291 (IC50 1.5 nM); check p38 MAPK selectivity.",
+      frAssay: "Essai 15-PGDH recombinante (PGE2 + NAD+ -> fluo NADH) face à SW033291 (IC50 1,5 nM) ; vérifier la sélectivité p38 MAPK.",
+      pubchem: "https://pubchem.ncbi.nlm.nih.gov/compound/11552706#section=Chemical-Vendors"
+    },
+    "15pgdh_AI_PERI_08": {
+      enStatus: "Custom synthesis (AI de novo · CID 0)",
+      frStatus: "Synthèse à façon (IA de novo · inédit PubChem)",
+      enAssay: "15-PGDH recombinant assay (PGE2 + NAD+ -> NADH fluo) vs SW033291; verify aqueous solubility at pH 7.4.",
+      frAssay: "Essai 15-PGDH recombinante (PGE2 + NAD+ -> fluo NADH) face à SW033291 ; vérifier solubilité à pH 7,4.",
+      pubchem: ""
+    },
+    "nlrp3_CHEMBL125343": {
+      enStatus: "Custom synthesis / ChEMBL catalog (CID 44351048)",
+      frStatus: "Synthèse à façon / ChEMBL (CID 44351048)",
+      enAssay: "THP-1 or BMDM macrophages (LPS + nigericin -> IL-1β ELISA) vs MCC950 (~7.5 nM); note marginal 5 ns MD tail drift (5.20 Å).",
+      frAssay: "Macrophages THP-1 ou BMDM (LPS + nigéricine -> ELISA IL-1β) face à MCC950 (~7,5 nM) ; noter la dérive MD 5 ns (5,20 Å).",
+      pubchem: "https://pubchem.ncbi.nlm.nih.gov/compound/44351048"
+    }
+  };
+  let labReadyBlock = "";
+  const lr = LAB_READY_OBS[poseId];
+  if (lr) {
+    const lrStatus = fr ? lr.frStatus : lr.enStatus;
+    const lrAssay = fr ? lr.frAssay : lr.enAssay;
+    const pcLink = lr.pubchem
+      ? `<a href="${escHtml(lr.pubchem)}" target="_blank" rel="noopener noreferrer">${fr ? "Fiche PubChem ↗" : "PubChem Vendors ↗"}</a>`
+      : "";
+    labReadyBlock = `<div class="pose-lab-box">
+      <div class="pose-lab-head">
+        <strong>🧪 ${fr ? "Prêt-à-la-paillasse" : "Wet-Lab Ready"}</strong>
+        <span class="badge">${escHtml(lrStatus)}</span>
+      </div>
+      <div>${escHtml(lrAssay)}</div>
+      <div class="pose-lab-links">
+        <a href="results.html#lab-ready">${fr ? "Dossier complet &amp; benchmarks négatifs →" : "Full pack &amp; negative benchmarks →"}</a>
+        ${pcLink}
+      </div>
+    </div>`;
+  }
+
   const confSpan = confLabel ? ` | Conformation : <code>${escHtml(confLabel)}</code>` : "";
   const reps = Number(row.md_replicates || 1);
   const mdRunTxt = reps > 1 ? `${reps}×${row.md_ps || 100} ps` : `${row.md_ps || 50} ps`;
@@ -1219,6 +1291,7 @@ function showPose(tid, poseId, fromUser = false) {
       </div>
     </div>
     ${auditBlock}
+    ${labReadyBlock}
     <div class="pose-actions">
       <button type="button" class="btn-mini" id="sharePoseBtn" onclick="sharePoseLink('${escHtml(tid)}','${escHtml(poseId)}')">${escHtml(t("btnSharePose"))}</button>
       ${dossierBtn}
