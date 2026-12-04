@@ -74,9 +74,33 @@ if [ ! -x "bin/vina" ]; then
   chmod +x bin/vina
 fi
 
-# 5. Safe-by-default node & shard settings
+# 5. Safe-by-default node, intensity level (light/balanced/max), & shard settings
 NCPU="$(sysctl -n hw.ncpu 2>/dev/null || nproc 2>/dev/null || echo 4)"
-DEFAULT_WORKERS=$(( NCPU > 3 ? NCPU - 2 : 2 ))
+LEVEL="$(printf '%s' "${OAD_LEVEL:-balanced}" | tr '[:upper:]' '[:lower:]')"
+case "$LEVEL" in
+  light|low|eco)
+    DEFAULT_WORKERS=$(( (NCPU + 2) / 4 ))
+    [ "$DEFAULT_WORKERS" -lt 1 ] && DEFAULT_WORKERS=1
+    DEFAULT_GPU_MAX=5
+    DEFAULT_GPU_EXPLICIT=0
+    ;;
+  max|full|turbo)
+    DEFAULT_WORKERS=$(( (NCPU * 8 + 5) / 10 ))
+    [ "$NCPU" -gt 3 ] && [ "$DEFAULT_WORKERS" -gt $((NCPU - 2)) ] && DEFAULT_WORKERS=$((NCPU - 2))
+    [ "$DEFAULT_WORKERS" -lt 2 ] && DEFAULT_WORKERS=2
+    DEFAULT_GPU_MAX=20
+    DEFAULT_GPU_EXPLICIT=1
+    ;;
+  *)
+    LEVEL="balanced"
+    DEFAULT_WORKERS=$(( (NCPU + 1) / 2 ))
+    [ "$NCPU" -gt 3 ] && [ "$DEFAULT_WORKERS" -gt $((NCPU - 2)) ] && DEFAULT_WORKERS=$((NCPU - 2))
+    [ "$DEFAULT_WORKERS" -lt 2 ] && DEFAULT_WORKERS=2
+    DEFAULT_GPU_MAX=10
+    DEFAULT_GPU_EXPLICIT=0
+    ;;
+esac
+[ "$DEFAULT_WORKERS" -gt "$NCPU" ] && DEFAULT_WORKERS="$NCPU"
 WORKERS="${OAD_WORKERS:-$DEFAULT_WORKERS}"
 NODE_NAME="${OAD_NODE:-}"
 SHARDS="${OAD_SHARDS:-auto}"
@@ -100,12 +124,13 @@ if [ "${OAD_NO_GPU:-0}" != "1" ] && [ -f "src/worker_gpu_md.py" ]; then
     fi
     .venv/bin/python -c "import openmm; plats=[openmm.Platform.getPlatform(i).getName() for i in range(openmm.Platform.getNumPlatforms())]; assert any(p in ('CUDA','OpenCL') for p in plats)" >/dev/null 2>&1
     if [ "$?" -eq 0 ]; then
-      GPU_MAX="${OAD_GPU_MAX:-10}"
+      GPU_MAX="${OAD_GPU_MAX:-$DEFAULT_GPU_MAX}"
       GPU_PS="${OAD_GPU_PS:-50.0}"
+      GPU_EXPLICIT_EFFECTIVE="${OAD_GPU_EXPLICIT:-$DEFAULT_GPU_EXPLICIT}"
       GPU_ARGS=(-u src/worker_gpu_md.py --max-candidates "$GPU_MAX" --ps "$GPU_PS")
       if [ "${OAD_MODE:-auto}" = "gpu" ]; then
         GPU_ARGS+=(--perpetual --allow-explicit)
-      elif [ "${OAD_GPU_EXPLICIT:-0}" = "1" ]; then
+      elif [ "$GPU_EXPLICIT_EFFECTIVE" = "1" ]; then
         GPU_ARGS+=(--allow-explicit)
       fi
       if [ -n "$NODE_NAME" ]; then
@@ -114,7 +139,7 @@ if [ "${OAD_NO_GPU:-0}" != "1" ] && [ -f "src/worker_gpu_md.py" ]; then
       if [ "${OAD_OFFLINE:-0}" = "1" ]; then
         GPU_ARGS+=(--no-desk)
       fi
-      echo "[GPU] Validation MD 310 K ($GPU_PS ps, max=$GPU_MAX candidats) sur ${NODE_NAME:-auto-anonyme}..."
+      echo "[GPU] Validation MD 310 K ($GPU_PS ps, niveau=$LEVEL, max=$GPU_MAX candidats) sur ${NODE_NAME:-auto-anonyme}..."
       if [ "$OS_SYS" = "Darwin" ]; then
         caffeinate -is .venv/bin/python "${GPU_ARGS[@]}" || echo "[GPU] Bascule silencieuse vers CPU..."
       else
@@ -134,6 +159,9 @@ EXTRA_ARGS=()
 if [ -n "$NODE_NAME" ]; then
   EXTRA_ARGS+=(--node-name "$NODE_NAME")
 fi
+if [ -n "${OAD_TARGETS:-}" ]; then
+  EXTRA_ARGS+=(--targets "$OAD_TARGETS")
+fi
 if [ "${OAD_OFFLINE:-0}" = "1" ]; then
   EXTRA_ARGS+=(--no-desk)
 fi
@@ -145,7 +173,7 @@ if [ "${OAD_AUTO_UPDATE:-0}" = "1" ]; then
 fi
 
 echo ""
-echo "[4/4] Lancement du worker : node=${NODE_NAME:-auto-anonyme} | coeurs=$WORKERS/$NCPU | shards=$SHARDS"
+echo "[4/4] Lancement du worker : node=${NODE_NAME:-auto-anonyme} | niveau=$LEVEL | coeurs=$WORKERS/$NCPU | shards=$SHARDS"
 echo "      Mode sûr par défaut : alias anonyme · 0 accès GitHub · 0 auto-update distant (OAD_OFFLINE=1 supporté)."
 echo "      Ctrl+C pour arrêter proprement."
 echo ""

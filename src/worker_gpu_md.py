@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT_DIR / "src"))
 sys.path.insert(0, str(ROOT_DIR / "tools"))
 
 from build_site import build_site
-from desk_client import claim_gpu_job, default_anonymous_node_name, send_heartbeat, submit_gpu_md_to_desk
+from desk_client import claim_gpu_job, default_anonymous_node_name, fetch_dispatch_policy, send_heartbeat, submit_gpu_md_to_desk
 from gpu_md_explicit_water import run_explicit_water_md
 from gpu_md_validate import GPU_MD_PATH, save_gpu_md_result, validate_candidate_md
 
@@ -46,7 +46,23 @@ def _load_submissions_map() -> dict[str, dict]:
     return subs
 
 
-def _build_gpu_job_queue(max_jobs: int = 20, allow_explicit: bool = False) -> list[dict]:
+def _resolve_gpu_policy(no_desk: bool, node_name: str) -> tuple[list[str] | None, int]:
+    """Fetch ordered GPU-eligible targets from Desk policy, or None for offline/fallback."""
+    if no_desk:
+        return None, 60
+    pol = fetch_dispatch_policy(mode="gpu", node_name=node_name)
+    if isinstance(pol, dict) and "gpu_targets" in pol:
+        targets = [str(t) for t in (pol.get("gpu_targets") or []) if str(t).strip()]
+        sleep_s = max(30, min(900, int(pol.get("idle_sleep_seconds") or 300)))
+        return targets, sleep_s
+    return None, 60
+
+
+def _build_gpu_job_queue(
+    max_jobs: int = 20,
+    allow_explicit: bool = False,
+    allowed_targets: list[str] | None = None,
+) -> list[dict]:
     """Build prioritized 3-stage GPU MD jobs: Stage 1 (50ps) -> Stage 2 (3x100ps) -> Stage 3 (5ns TIP3P)."""
     gpu_done: dict[str, dict] = {}
     if GPU_MD_PATH.exists():
@@ -63,18 +79,23 @@ def _build_gpu_job_queue(max_jobs: int = 20, allow_explicit: bool = False) -> li
             audited = {}
 
     subs = _load_submissions_map()
-    stage1_jobs: list[tuple[int, float, dict]] = []
-    stage2_jobs: list[tuple[int, float, dict]] = []
-    stage3_jobs: list[tuple[int, float, dict]] = []
+    target_rank = {t: i for i, t in enumerate(allowed_targets)} if allowed_targets is not None else {}
+    stage1_jobs: list[tuple[int, int, float, dict]] = []
+    stage2_jobs: list[tuple[int, int, float, dict]] = []
+    stage3_jobs: list[tuple[int, int, float, dict]] = []
 
     for sid, sub in subs.items():
+        tid = str(sub.get("target_id") or "")
+        if allowed_targets is not None and tid not in target_rank:
+            continue
+        trank = target_rank.get(tid, 0)
         aud_verdict = (audited.get(sid) or {}).get("verdict", "")
         tier = 0 if aud_verdict == "PROMISING_NOVEL" else (2 if aud_verdict == "REJECTED_CLINICAL_SAFETY" else 1)
         score = float(sub.get("consensus_kcal") if sub.get("consensus_kcal") is not None else 0.0)
         cur = gpu_done.get(sid)
 
         if cur is None:
-            stage1_jobs.append((tier, score, {
+            stage1_jobs.append((trank, tier, score, {
                 "job_key": f"{sid}|50ps",
                 "stage": "50ps",
                 "ps": 50.0,
@@ -89,7 +110,7 @@ def _build_gpu_job_queue(max_jobs: int = 20, allow_explicit: bool = False) -> li
         rmsd = float(cur.get("rmsd_mean_A") if cur.get("rmsd_mean_A") is not None else 99.0)
 
         if aud_verdict != "REJECTED_CLINICAL_SAFETY" and verdict in ("STABLE_BINDER", "MARGINAL_BINDER") and rep < 3 and dur < 5000.0:
-            stage2_jobs.append((tier, rmsd, {
+            stage2_jobs.append((trank, tier, rmsd, {
                 "job_key": f"{sid}|3x100ps",
                 "stage": "3x100ps",
                 "ps": 100.0,
@@ -101,7 +122,7 @@ def _build_gpu_job_queue(max_jobs: int = 20, allow_explicit: bool = False) -> li
         if allow_explicit and aud_verdict != "REJECTED_CLINICAL_SAFETY" and dur < 5000.0 and (
             aud_verdict == "PROMISING_NOVEL" or (verdict == "STABLE_BINDER" and rep >= 3 and rmsd <= 2.5)
         ):
-            stage3_jobs.append((tier, rmsd, {
+            stage3_jobs.append((trank, tier, rmsd, {
                 "job_key": f"{sid}|5ns_explicit",
                 "stage": "5ns_explicit",
                 "ps": 5000.0,
@@ -109,10 +130,10 @@ def _build_gpu_job_queue(max_jobs: int = 20, allow_explicit: bool = False) -> li
                 "sub": sub,
             }))
 
-    stage1_jobs.sort(key=lambda x: (x[0], x[1]))
-    stage2_jobs.sort(key=lambda x: (x[0], x[1]))
-    stage3_jobs.sort(key=lambda x: (x[0], x[1]))
-    combined = [x[2] for x in stage1_jobs] + [x[2] for x in stage2_jobs] + [x[2] for x in stage3_jobs]
+    stage1_jobs.sort(key=lambda x: (x[0], x[1], x[2]))
+    stage2_jobs.sort(key=lambda x: (x[0], x[1], x[2]))
+    stage3_jobs.sort(key=lambda x: (x[0], x[1], x[2]))
+    combined = [x[3] for x in stage1_jobs] + [x[3] for x in stage2_jobs] + [x[3] for x in stage3_jobs]
     return combined[:max_jobs]
 
 
@@ -185,13 +206,22 @@ def main() -> None:
         args.allow_explicit = True
     args.node_name = (args.node_name or os.environ.get("OAD_NODE", "")).strip() or default_anonymous_node_name(STATE_DIR, mode="gpu")
 
-    queue = _build_gpu_job_queue(max_jobs=max(args.max_candidates, 30), allow_explicit=args.allow_explicit)
+    allowed_targets, _ = _resolve_gpu_policy(args.no_desk, args.node_name)
+    if allowed_targets == [] and not args.perpetual:
+        print("[gpu-worker] GPU targets paused by Desk policy — skipping MD pass cleanly.")
+        return
+
+    queue = _build_gpu_job_queue(
+        max_jobs=max(args.max_candidates, 30),
+        allow_explicit=args.allow_explicit,
+        allowed_targets=allowed_targets,
+    )
     if not queue and not args.perpetual:
         print("[gpu-worker] All eligible PASS_PEARL candidates already have GPU MD validations.")
         return
 
     hb_state = {
-        "target_id": queue[0]["sub"]["target_id"] if queue else "15pgdh",
+        "target_id": queue[0]["sub"]["target_id"] if queue else (allowed_targets[0] if allowed_targets else "cd38"),
         "shard": "gpu-md-310K",
         "docked_count": 0,
         "pearls_count": 0,
@@ -226,7 +256,20 @@ def main() -> None:
     done_count = 0
     try:
         while True:
-            queue = _build_gpu_job_queue(max_jobs=max(args.max_candidates, 30), allow_explicit=args.allow_explicit)
+            allowed_targets, idle_sleep_s = _resolve_gpu_policy(args.no_desk, args.node_name)
+            if allowed_targets == []:
+                hb_state["shard"] = "idle:gpu-paused"
+                if not args.perpetual:
+                    print("[gpu-worker] GPU targets paused by Desk policy.")
+                    break
+                print(f"[gpu-worker] GPU targets paused by Desk policy — sleeping {idle_sleep_s}s (0% GPU)...")
+                time.sleep(idle_sleep_s)
+                continue
+            queue = _build_gpu_job_queue(
+                max_jobs=max(args.max_candidates, 30),
+                allow_explicit=args.allow_explicit,
+                allowed_targets=allowed_targets,
+            )
             if not queue:
                 if not args.perpetual:
                     break

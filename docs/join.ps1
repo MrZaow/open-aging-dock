@@ -70,10 +70,26 @@ if (-not (Test-Path $VinaExe)) {
     Invoke-WebRequest -Uri $VinaUrl -OutFile $VinaExe -UseBasicParsing
 }
 
-# 5. Safe-by-default node & shard settings
+# 5. Safe-by-default node, intensity level (light/balanced/max), & shard settings
 $LogicalCpu = (Get-CimInstance Win32_ComputerSystem).NumberOfLogicalProcessors
 if (-not $LogicalCpu -or $LogicalCpu -lt 2) { $LogicalCpu = 4 }
-$DefaultWorkers = if ($LogicalCpu -gt 3) { $LogicalCpu - 2 } else { 2 }
+$Level = if ($env:OAD_LEVEL) { $env:OAD_LEVEL.Trim().ToLower() } else { "balanced" }
+if ($Level -in @("light", "low", "eco")) {
+    $DefaultWorkers = [Math]::Max(1, [Math]::Min($LogicalCpu - 1, [int][Math]::Round($LogicalCpu * 0.25)))
+    $DefaultGpuMax = 5
+    $DefaultGpuExplicit = $false
+} elseif ($Level -in @("max", "full", "turbo")) {
+    $MaxCap = if ($LogicalCpu -gt 3) { $LogicalCpu - 2 } else { $LogicalCpu }
+    $DefaultWorkers = [Math]::Max(2, [Math]::Min($MaxCap, [int][Math]::Round($LogicalCpu * 0.80)))
+    $DefaultGpuMax = 20
+    $DefaultGpuExplicit = $true
+} else {
+    $Level = "balanced"
+    $MaxCap = if ($LogicalCpu -gt 3) { $LogicalCpu - 2 } else { [Math]::Max(1, $LogicalCpu - 1) }
+    $DefaultWorkers = [Math]::Max(2, [Math]::Min($MaxCap, [int][Math]::Round($LogicalCpu * 0.50)))
+    $DefaultGpuMax = 10
+    $DefaultGpuExplicit = $false
+}
 $Workers = if ($env:OAD_WORKERS) { [int]$env:OAD_WORKERS } else { $DefaultWorkers }
 $NodeName = if ($env:OAD_NODE) { $env:OAD_NODE } else { "" }
 $DisplayNode = if ($NodeName) { $NodeName } else { "auto-anonyme" }
@@ -104,17 +120,17 @@ if ($env:OAD_NO_GPU -ne "1" -and (Test-Path "src\worker_gpu_md.py")) {
                 if ($LASTEXITCODE -eq 0) { $hasGpuPlat = $true }
             } catch { $hasGpuPlat = $false }
             if ($hasGpuPlat) {
-                $GpuMax = if ($env:OAD_GPU_MAX) { [int]$env:OAD_GPU_MAX } else { 15 }
+                $GpuMax = if ($env:OAD_GPU_MAX) { [int]$env:OAD_GPU_MAX } else { $DefaultGpuMax }
                 $GpuPs = if ($env:OAD_GPU_PS) { [double]$env:OAD_GPU_PS } else { 50.0 }
                 $GpuArgs = @("-u", "src\worker_gpu_md.py", "--max-candidates", "$GpuMax", "--ps", "$GpuPs")
                 if ($env:OAD_MODE -eq "gpu") {
                     $GpuArgs += @("--perpetual", "--allow-explicit")
-                } elseif ($env:OAD_GPU_EXPLICIT -eq "1") {
+                } elseif ($env:OAD_GPU_EXPLICIT -eq "1" -or $DefaultGpuExplicit) {
                     $GpuArgs += "--allow-explicit"
                 }
                 if ($NodeName) { $GpuArgs += @("--node-name", $NodeName) }
                 if ($env:OAD_OFFLINE -eq "1") { $GpuArgs += "--no-desk" }
-                Write-Host "[GPU] Lancement MD 310 K ($GpuPs ps, max=$GpuMax candidats) sur $DisplayNode..." -ForegroundColor Green
+                Write-Host "[GPU] Lancement MD 310 K ($GpuPs ps, niveau=$Level, max=$GpuMax candidats) sur $DisplayNode..." -ForegroundColor Green
                 & $VenvPython @GpuArgs
             } else {
                 Write-Host "[GPU] OpenCL/CUDA indisponible — bascule silencieuse vers CPU."
@@ -130,12 +146,13 @@ if ($env:OAD_NO_GPU -ne "1" -and (Test-Path "src\worker_gpu_md.py")) {
 
 $WorkerArgs = @("-u", "src\worker_dock_24_7.py", "--workers", "$Workers", "--shards", "$Shards", "--low-priority")
 if ($NodeName) { $WorkerArgs += @("--node-name", $NodeName) }
+if ($env:OAD_TARGETS) { $WorkerArgs += @("--targets", $env:OAD_TARGETS) }
 if ($env:OAD_OFFLINE -eq "1") { $WorkerArgs += "--no-desk" }
 if ($env:OAD_GITHUB_SUBMIT -eq "1") { $WorkerArgs += "--auto-submit" }
 if ($env:OAD_AUTO_UPDATE -eq "1") { $WorkerArgs += "--auto-update" }
 
 Write-Host ""
-Write-Host "[4/4] Lancement du worker : node=$DisplayNode | coeurs=$Workers/$LogicalCpu | shards=$Shards" -ForegroundColor Green
+Write-Host "[4/4] Lancement du worker : node=$DisplayNode | niveau=$Level | coeurs=$Workers/$LogicalCpu | shards=$Shards" -ForegroundColor Green
 Write-Host "      Mode sur par defaut : alias anonyme | 0 acces GitHub | 0 auto-update distant (OAD_OFFLINE=1 supporte)."
 Write-Host "      Appuie sur Ctrl+C a tout moment pour arreter proprement."
 Write-Host ""

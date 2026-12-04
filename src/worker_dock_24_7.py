@@ -36,6 +36,7 @@ from desk_client import (
     claim_shard,
     complete_shard,
     default_anonymous_node_name,
+    fetch_dispatch_policy,
     fetch_pending_designs,
     report_target_progress,
     send_heartbeat,
@@ -603,6 +604,23 @@ def auto_submit_to_github(sub_paths: list[Path], node_name: str) -> None:
         print(f"[auto-submit] Non-fatal submission skipped ({exc})")
 
 
+def _resolve_dynamic_targets(
+    local_target_ids: list[str],
+    cli_targets: str,
+    no_desk: bool,
+    node_name: str,
+) -> tuple[list[str], int, bool]:
+    """Resolve active target priority order from Desk policy, or fallback cleanly."""
+    if cli_targets != "all" or no_desk:
+        return list(local_target_ids), 60, False
+    pol = fetch_dispatch_policy(mode="cpu", node_name=node_name)
+    if isinstance(pol, dict) and "cpu_targets" in pol:
+        raw_targets = [str(t) for t in (pol.get("cpu_targets") or []) if str(t) in local_target_ids]
+        sleep_s = max(30, min(900, int(pol.get("idle_sleep_seconds") or 300)))
+        return raw_targets, sleep_s, True
+    return list(local_target_ids), 60, False
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="OpenAgingDock 24/7 sharded 3D docking worker.")
     parser.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 4) - 2))
@@ -680,6 +698,9 @@ def main() -> None:
     if len(target_ids) > 1:
         rot = node_seed % len(target_ids)
         target_ids = target_ids[rot:] + target_ids[:rot]
+    initial_targets, _, initial_from_policy = _resolve_dynamic_targets(
+        target_ids, args.targets, args.no_desk, args.node_name
+    )
     t0 = time.time()
     max_seconds = 60.0 if args.smoke_test else (args.max_minutes * 60.0 if args.max_minutes > 0 else float("inf"))
     batch_size = 10 if args.smoke_test else (args.batch_size if args.batch_size > 0 else 50)
@@ -687,15 +708,17 @@ def main() -> None:
     rng = np.random.default_rng(node_seed if args.shards == "auto" else 42)
 
     print(
-        f"[worker] Starting node={args.node_name} with {args.workers} workers | targets={target_ids} | "
+        f"[worker] Starting node={args.node_name} with {args.workers} workers | "
+        f"targets={initial_targets if initial_from_policy else target_ids} "
+        f"(policy={'desk' if initial_from_policy else 'local'}) | "
         f"shards={len(shards)} ({args.shards}) | smoke_test={args.smoke_test}"
     )
 
     total_docked_all = conn.execute("SELECT COUNT(*) FROM dock_results").fetchone()[0]
     total_pearls_all = conn.execute("SELECT COUNT(*) FROM pearls").fetchone()[0]
     hb_state = {
-        "target_id": target_ids[0],
-        "shard": shards[0].name,
+        "target_id": (initial_targets[0] if initial_targets else target_ids[0]),
+        "shard": (shards[0].name if initial_targets else "idle:all-targets-paused"),
         "docked_count": total_docked_all,
         "pearls_count": total_pearls_all,
     }
@@ -844,12 +867,38 @@ def main() -> None:
                 processed += 1
             return processed
 
+        last_dispatched_tid: str | None = None
         while time.time() - t0 < max_seconds:
             if _process_pending_ai_designs() > 0:
                 export_daily_pearl_brief(conn)
                 build_site(conn)
+            active_targets, idle_sleep_s, from_policy = _resolve_dynamic_targets(
+                target_ids, args.targets, args.no_desk, args.node_name
+            )
+            if from_policy and not active_targets:
+                hb_state["shard"] = "idle:all-targets-paused"
+                print(f"[dispatch] All targets paused/capped by Desk policy — sleeping {idle_sleep_s}s (0% CPU)...")
+                if time.time() - last_beat_ts >= 30.0:
+                    send_heartbeat(
+                        node_name=args.node_name,
+                        mode="cpu",
+                        cores=args.workers,
+                        target_id=hb_state["target_id"],
+                        shard=hb_state["shard"],
+                        docked_count=hb_state["docked_count"],
+                        pearls_count=hb_state["pearls_count"],
+                        state_dir=STATE_DIR,
+                    )
+                    last_beat_ts = time.time()
+                sleep_left = min(float(idle_sleep_s), max(0.0, max_seconds - (time.time() - t0)))
+                while sleep_left > 0 and time.time() - t0 < max_seconds:
+                    time.sleep(min(5.0, sleep_left))
+                    sleep_left -= 5.0
+                if args.smoke_test:
+                    break
+                continue
             progressed_any = False
-            for tid in target_ids:
+            for tid in active_targets:
                 if time.time() - t0 >= max_seconds:
                     break
                 meta = targets_meta[tid]
@@ -900,6 +949,9 @@ def main() -> None:
                 if not undocked:
                     continue
 
+                if tid != last_dispatched_tid:
+                    print(f"[dispatch] Active focus -> {tid} (order={active_targets})")
+                    last_dispatched_tid = tid
                 hb_state["target_id"] = tid
                 hb_state["shard"] = cur_shard_name
                 progressed_any = True
@@ -1080,6 +1132,8 @@ def main() -> None:
                     print("[auto-update] New commit detected on origin/main — exiting with code 42 for automatic restart.")
                     conn.close()
                     sys.exit(42)
+                if from_policy:
+                    break
 
             if not progressed_any:
                 if (

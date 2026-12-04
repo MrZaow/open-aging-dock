@@ -271,6 +271,16 @@ def fetch_live_status(window_minutes: int = 5) -> dict[str, Any] | None:
     return res if isinstance(res, dict) else None
 
 
+def fetch_dispatch_policy(mode: str = "cpu", node_name: str = "") -> dict[str, Any] | None:
+    """Fetch dynamic per-target dispatch policy (priorities, caps, active counts)."""
+    res = _rpc_call(
+        "oad_get_dispatch_policy",
+        {"p_mode": (mode or "cpu").strip(), "p_node_name": (node_name or "").strip()},
+        timeout_s=8.0,
+    )
+    return res if isinstance(res, dict) else None
+
+
 def fetch_leaderboard(limit: int = 20) -> dict[str, Any] | None:
     """Fetch all-time + live contributor leaderboard from the Desk."""
     res = _rpc_call("oad_leaderboard", {"p_limit": int(limit)})
@@ -476,6 +486,10 @@ def main() -> None:
     p_status = subparsers.add_parser("status", help="Show live active contributors")
     p_status.add_argument("--window", type=int, default=5)
 
+    p_pol = subparsers.add_parser("policy", help="Show dynamic Desk dispatch policy")
+    p_pol.add_argument("--mode", default="cpu", choices=["cpu", "gpu", "agent"])
+    p_pol.add_argument("--node-name", default="")
+
     p_beat = subparsers.add_parser("beat", help="Send an agent/worker heartbeat")
     p_beat.add_argument("--mode", default="agent", choices=["cpu", "agent", "gpu"])
     p_beat.add_argument("--node-name", default="")
@@ -505,6 +519,9 @@ def main() -> None:
     args = parser.parse_args()
     if args.cmd == "status":
         data = fetch_live_status(args.window)
+        print(json.dumps(data or {"error": "desk_unreachable"}, indent=2))
+    elif args.cmd == "policy":
+        data = fetch_dispatch_policy(args.mode, args.node_name)
         print(json.dumps(data or {"error": "desk_unreachable"}, indent=2))
     elif args.cmd == "leaderboard":
         data = fetch_leaderboard(args.limit)
