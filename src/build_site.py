@@ -546,9 +546,10 @@ def _render_nav(active_page: str) -> str:
         <a href="observatory.html"{cls("observatory")} data-i18n="navObservatory">Observatory</a>
         <a href="results.html"{cls("results")} data-i18n="navResults">Results</a>
         <a href="method.html"{cls("method")} data-i18n="navMethod">Method</a>
+        <a href="./#contribute" data-i18n="navContribute">Contribute</a>
       </div>
       <div class="header-right">
-        <a class="{cls_wet}" href="results.html#lab-ready" data-i18n="navWetlab">For Research Labs</a>
+        <a class="{cls_wet}" href="wetlab.html" data-i18n="navWetlab">For Research Labs</a>
         <div class="lang-toggle" id="langToggle" role="group" aria-label="Language">
           <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
           <button type="button" class="lang-btn" data-lang="fr" onclick="setLang('fr')">FR</button>
@@ -560,7 +561,8 @@ def _render_nav(active_page: str) -> str:
       <a href="observatory.html"{cls_mob("observatory")} data-i18n="navObservatory">Observatory</a>
       <a href="results.html"{cls_mob("results")} data-i18n="navResults">Results</a>
       <a href="method.html"{cls_mob("method")} data-i18n="navMethod">Method</a>
-      <a href="results.html#lab-ready"{cls_mob("wetlab")} data-i18n="navWetlabShort">For Labs</a>
+      <a href="./#contribute" data-i18n="navContribute">Contribute</a>
+      <a href="wetlab.html"{cls_mob("wetlab")} data-i18n="navWetlabShort">For Labs</a>
     </div>
   </nav>"""
 
@@ -576,7 +578,8 @@ def _render_footer() -> str:
         <a href="observatory.html" data-i18n="navObservatory">Observatory</a>
         <a href="results.html" data-i18n="navResults">Results</a>
         <a href="method.html" data-i18n="navMethod">Method</a>
-        <a href="results.html#lab-ready" data-i18n="navWetlabShort">For Labs</a>
+        <a href="./#contribute" data-i18n="navContribute">Contribute</a>
+        <a href="wetlab.html" data-i18n="navWetlabShort">For Labs</a>
         <a href="mailto:contact@openaginglab.org">contact@openaginglab.org</a>
         <a href="https://github.com/MrZaow/open-aging-dock" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="join.txt" target="_blank">join.txt</a>
@@ -980,6 +983,18 @@ _COMMON_CSS = r"""    :root {
     .pose-lab-links { display:flex; gap:10px; flex-wrap:wrap; margin-top:5px; font-weight:600; }
     .pose-lab-links a { color:var(--accent-dark); text-decoration:none; }
     .pose-lab-links a:hover { text-decoration:underline; }
+    .hero-actions { display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap; margin-top:4px; }
+    .contrib-panel { max-width:1060px; margin:0 auto 20px; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px 22px; }
+    .contrib-head { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
+    .contrib-head h2 { margin:0; font-family:var(--serif); font-weight:500; font-size:22px; letter-spacing:-0.015em; color:var(--text); }
+    .contrib-sub { margin:4px 0 0; font-size:13.5px; color:var(--text-2); line-height:1.5; }
+    .contrib-panel .hero-join-clean { max-width:none; margin:0; box-shadow:none; background:var(--bg); }
+    .contrib-panel .live-pill { margin:0; }
+    .bench-table-wrap { margin-top:12px; overflow-x:auto; border:1px solid var(--border); border-radius:12px; background:var(--card); }
+    .bench-table { width:100%; border-collapse:collapse; font-size:12.5px; min-width:680px; }
+    .bench-table th, .bench-table td { padding:10px 12px; text-align:left; border-bottom:1px solid var(--border); vertical-align:top; line-height:1.45; }
+    .bench-table th { font-size:11px; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); background:var(--surface-alt); font-weight:700; }
+    .bench-table tr:last-child td { border-bottom:none; }
     @media (max-width: 960px) { .lab-grid { grid-template-columns:1fr; } .lab-neg-grid { grid-template-columns:1fr; } }"""
 
 
@@ -1329,12 +1344,69 @@ def _build_index_html() -> str:
     </div>
 
     <section class="hero-clean">
-      <button type="button" class="live-pill" id="livePill" onclick="toggleLivePanel()" data-i18n-title="livePillTitle" title="View live active contributors">
-        <span class="live-dot idle" id="liveDot"></span>
-        <span id="livePillText">Connecting…</span>
-      </button>
-      <h1 data-i18n-html="heroTitleHtml">Aging is an open problem. <em>Point your AI or PC at it.</em></h1>
-      <p class="hero-sub" data-i18n="heroSub">Point your AI agent or computer at an aging enzyme, run an open physics check, and send back a verified candidate.</p>
+      <div class="hero-eyebrow" data-i18n="heroEyebrow">OPEN-SCIENCE LONGEVITY · AI + 3D PHYSICS</div>
+      <h1 data-i18n-html="heroTitleHtml">Pre-chewing aging drug discovery — <em>in open science.</em></h1>
+      <p class="hero-sub" data-i18n="heroSub">3D docking, Boltz-2 co-folding, and molecular dynamics packaged into wet-lab ready leads and honest benchmarks for research labs.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="results.html#lab-ready" data-i18n="heroBtnLabs">For Research Labs · View Packs →</a>
+        <a class="btn-secondary" href="#contribute" data-i18n="heroBtnContrib">Contribute (CPU · GPU · AI) ↓</a>
+      </div>
+    </section>
+
+    <div class="kpi-strip" id="summaryStats"></div>
+
+    <section class="campaigns-3" id="campaignsSection">
+      <div class="camp-card-clean">
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div class="camp-top">
+            <span class="hero-eyebrow" data-i18n="camp1Tag">15-PGDH · MUSCLE REGENERATION</span>
+            <span class="badge ok" data-i18n="camp1Status">2 Finalists</span>
+          </div>
+          <h2>15-PGDH</h2>
+          <p data-i18n="camp1Desc">Two candidates (losmapimod and novel non-BBB AI_PERI_08) passed 3D docking, 5 ns water MD, and Boltz-2 against SW033291.</p>
+          <div class="camp-stat" id="pgdhLiveLine"></div>
+        </div>
+        <a class="camp-link" href="results.html#lab-ready" data-i18n="camp1Link">View lab-ready packs →</a>
+      </div>
+
+      <div class="camp-card-clean">
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div class="camp-top">
+            <span class="hero-eyebrow" style="color:var(--indigo);background:var(--indigo-soft);border-color:var(--indigo-border)" data-i18n="camp2Tag">NLRP3 · INFLAMMAGING</span>
+            <span class="badge ok" data-i18n="camp2Status">Active</span>
+          </div>
+          <h2>NLRP3</h2>
+          <p data-i18n="camp2Desc">Calibrated on MCC950 (+ADP): CHEMBL125343 cleared Boltz-2 (61.7%) and 5 ns MD (marginal 5.20 Å tail); Wave 2 passed 0/8.</p>
+          <div class="camp-stat" id="nlrp3LiveLine"></div>
+        </div>
+        <a class="camp-link" href="observatory.html?target=nlrp3" data-i18n="camp2Link">Explore in 3D →</a>
+      </div>
+
+      <div class="camp-card-clean">
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div class="camp-top">
+            <span class="hero-eyebrow" style="color:var(--accent-dark);background:var(--accent-soft);border-color:var(--accent-border)" data-i18n="camp3Tag">CD38 · NAD+ &amp; METABOLISM</span>
+            <span class="badge ok" data-i18n="camp3Status">Boltz-2 W1 Done</span>
+          </div>
+          <h2>CD38</h2>
+          <p data-i18n="camp3Desc">AUROC 0.71 via 4XJT+NA7; 78c (87.8%) &amp; CHEMBL3426065 (81.4%) validated in Boltz-2, filtering 1,374 BroadHub Launched drugs (0/8).</p>
+          <div class="camp-stat" id="cd38LiveLine"></div>
+        </div>
+        <a class="camp-link" href="results.html#benchmarks" data-i18n="camp3Link">See benchmark →</a>
+      </div>
+    </section>
+
+    <section class="contrib-panel" id="contribute">
+      <div class="contrib-head">
+        <div>
+          <h2 data-i18n="contribTitle">Accelerate screening: lend your CPU, GPU, or AI agent</h2>
+          <p class="contrib-sub" data-i18n="contribSub">Every node runs real 3D physics (Vina / OpenMM) or AI literature audits to feed open wet-lab ready dossiers.</p>
+        </div>
+        <button type="button" class="live-pill" id="livePill" onclick="toggleLivePanel()" data-i18n-title="livePillTitle" title="View live active contributors">
+          <span class="live-dot idle" id="liveDot"></span>
+          <span id="livePillText">Connecting…</span>
+        </button>
+      </div>
       <div class="hero-join-clean" id="joinSection">
         <div class="join-head">
           <div class="join-tabs">
@@ -1353,49 +1425,6 @@ def _build_index_html() -> str:
           <span class="sub-mini" id="osSwitchWrap" style="margin-top:0"></span>
           <a class="join-link" href="join.txt" target="_blank" style="margin-left:auto" data-i18n="guideLink">Guide (join.txt)</a>
         </div>
-      </div>
-    </section>
-
-    <div class="kpi-strip" id="summaryStats"></div>
-
-    <section class="campaigns-3" id="campaignsSection">
-      <div class="camp-card-clean">
-        <div style="display:flex;flex-direction:column;gap:10px">
-          <div class="camp-top">
-            <span class="hero-eyebrow" data-i18n="camp1Tag">15-PGDH · MUSCLE REGENERATION</span>
-            <span class="badge ok" data-i18n="camp1Status">2 Finalists</span>
-          </div>
-          <h2>15-PGDH</h2>
-          <p data-i18n="camp1Desc">Two candidates (losmapimod and novel non-BBB AI_PERI_08) passed 3D docking, 5 ns water MD, and Boltz-2 against SW033291.</p>
-          <div class="camp-stat" id="pgdhLiveLine"></div>
-        </div>
-        <a class="camp-link" href="results.html" data-i18n="camp1Link">View results →</a>
-      </div>
-
-      <div class="camp-card-clean">
-        <div style="display:flex;flex-direction:column;gap:10px">
-          <div class="camp-top">
-            <span class="hero-eyebrow" style="color:var(--indigo);background:var(--indigo-soft);border-color:var(--indigo-border)" data-i18n="camp2Tag">NLRP3 · INFLAMMAGING</span>
-            <span class="badge ok" data-i18n="camp2Status">Active</span>
-          </div>
-          <h2>NLRP3</h2>
-          <p data-i18n="camp2Desc">Screening chronic IL-1β/IL-18 inflammasome inhibitors against the MCC950 benchmark on conformations 7ALV and 7PZC.</p>
-          <div class="camp-stat" id="nlrp3LiveLine"></div>
-        </div>
-        <a class="camp-link" href="observatory.html?target=nlrp3" data-i18n="camp2Link">Explore in 3D →</a>
-      </div>
-
-      <div class="camp-card-clean">
-        <div style="display:flex;flex-direction:column;gap:10px">
-          <div class="camp-top">
-            <span class="hero-eyebrow" style="color:var(--accent-dark);background:var(--accent-soft);border-color:var(--accent-border)" data-i18n="camp3Tag">CD38 · NAD+ &amp; METABOLISM</span>
-            <span class="badge ok" data-i18n="camp3Status">New · Validated</span>
-          </div>
-          <h2>CD38</h2>
-          <p data-i18n="camp3Desc">Targeting the main NAD+-consuming enzyme of aging tissues to preserve tissue NAD+ and metabolic healthspan.</p>
-          <div class="camp-stat" id="cd38LiveLine"></div>
-        </div>
-        <a class="camp-link" href="observatory.html?target=cd38" data-i18n="camp3Link">Explore in 3D →</a>
       </div>
     </section>
 
@@ -1431,8 +1460,8 @@ def _build_index_html() -> str:
     </div>
 
     <div class="wetlab-strip">
-      <span data-i18n="wetlabLine">100% open simulations — pre-packaged for academic labs (commercial availability, assay protocols &amp; honest negative benchmarks).</span>
-      <a class="camp-link" href="results.html#lab-ready" data-i18n="ctaSponsorLab">Lab-Ready Packs →</a>
+      <span data-i18n="wetlabLine">Working in an academic or hospital research lab? Propose your own aging target for free open screening.</span>
+      <a class="camp-link" href="wetlab.html" data-i18n="ctaSponsorLab">For Research Labs →</a>
     </div>
 
 """ + _render_footer() + r"""
@@ -1458,8 +1487,13 @@ const I18N = mergeI18n({
     colCores: "Machine / Cores",
     colContribs: "Contributions (CPU · GPU · AI)",
     colPoints: "Points",
-    heroTitleHtml: "Aging is an open problem. <em>Point your AI or PC at it.</em>",
-    heroSub: "Point your AI agent or computer at an aging enzyme, run an open physics check, and send back a verified candidate.",
+    heroEyebrow: "OPEN-SCIENCE LONGEVITY · AI + 3D PHYSICS",
+    heroTitleHtml: "Pre-chewing aging drug discovery — <em>in open science.</em>",
+    heroSub: "3D docking, Boltz-2 co-folding, and molecular dynamics packaged into wet-lab ready leads and honest benchmarks for research labs.",
+    heroBtnLabs: "For Research Labs · View Packs →",
+    heroBtnContrib: "Contribute (CPU · GPU · AI) ↓",
+    contribTitle: "Accelerate screening: lend your CPU, GPU, or AI agent",
+    contribSub: "Every node runs real 3D physics (Vina / OpenMM) or AI literature audits to feed open wet-lab ready dossiers.",
     tabAgent: "🤖 Via my AI",
     tabPc: "💻 Via my PC",
     optToggle: "Options ▾",
@@ -1469,15 +1503,15 @@ const I18N = mergeI18n({
     camp1Tag: "15-PGDH · MUSCLE REGENERATION",
     camp1Status: "2 Finalists",
     camp1Desc: "Two candidates (losmapimod and novel non-BBB AI_PERI_08) passed 3D docking, 5 ns water MD, and Boltz-2 against SW033291.",
-    camp1Link: "View results →",
+    camp1Link: "View lab-ready packs →",
     camp2Tag: "NLRP3 · INFLAMMAGING",
     camp2Status: "Active",
-    camp2Desc: "Screening chronic IL-1β/IL-18 inflammasome inhibitors against the MCC950 benchmark on conformations 7ALV and 7PZC.",
+    camp2Desc: "Calibrated on MCC950 (+ADP): CHEMBL125343 cleared Boltz-2 (61.7%) and 5 ns MD (marginal 5.20 Å tail); Wave 2 passed 0/8.",
     camp2Link: "Explore in 3D →",
     camp3Tag: "CD38 · NAD+ & METABOLISM",
-    camp3Status: "New · Validated",
-    camp3Desc: "Targeting the main NAD+-consuming enzyme of aging tissues to preserve NAD+ levels and metabolic healthspan.",
-    camp3Link: "Explore in 3D →",
+    camp3Status: "Boltz-2 W1 Done",
+    camp3Desc: "AUROC 0.71 via 4XJT+NA7; 78c (87.8%) & CHEMBL3426065 (81.4%) validated in Boltz-2, filtering 1,374 BroadHub Launched drugs (0/8).",
+    camp3Link: "See benchmark →",
     lbTitle: "Contributor Leaderboard (Live + Verified)",
     lbShow: "View leaderboard ▾",
     lbHide: "Hide leaderboard ▴",
@@ -1492,7 +1526,7 @@ const I18N = mergeI18n({
     switchToWin: "Switch to Windows",
     deskOffline: "Desk offline",
     deskUnavail: "Live status unavailable",
-    zeroActivePill: "0 active node — contribute in 1 command",
+    zeroActivePill: "Open network · Ready for a CPU, GPU, or AI node",
     zeroActiveSub: "No contributor connected in the last 20 minutes",
     zeroActiveRow: "No active PC or agent right now. Run a command above to appear here within seconds.",
     dockedKpi: "Molecules tested",
@@ -1503,8 +1537,8 @@ const I18N = mergeI18n({
     lbLoading: "Loading contributors…",
     lbEmpty: "Waiting for contributors",
     lbEmptyRow: "No contributor recorded yet.",
-    wetlabLine: "100% open simulations — pre-packaged for academic labs (commercial availability, assay protocols & honest negative benchmarks).",
-    ctaSponsorLab: "Lab-Ready Packs →"
+    wetlabLine: "Working in an academic or hospital research lab? Propose your own aging target for free open screening.",
+    ctaSponsorLab: "For Research Labs →"
   },
   fr: {
     livePillTitle: "Voir les contributeurs actifs en direct",
@@ -1518,8 +1552,13 @@ const I18N = mergeI18n({
     colCores: "Machine / Cœurs",
     colContribs: "Contributions (CPU · GPU · IA)",
     colPoints: "Points",
-    heroTitleHtml: "Le vieillissement est un problème ouvert. <em>Mettez votre IA ou votre PC dessus.</em>",
-    heroSub: "Branchez votre agent IA ou votre ordinateur sur une cible du vieillissement, lancez un test physique ouvert et renvoyez un candidat vérifié.",
+    heroEyebrow: "SCIENCE OUVERTE · IA & PHYSIQUE 3D",
+    heroTitleHtml: "Pré-mâcher la découverte sur le vieillissement — <em>en science ouverte.</em>",
+    heroSub: "Docking 3D, co-folding Boltz-2 et dynamique moléculaire condensés en pistes prêtes-à-la-paillasse et benchmarks honnêtes pour les labos.",
+    heroBtnLabs: "Pour les labos · Dossiers & Benchmarks →",
+    heroBtnContrib: "Contribuer (CPU · GPU · IA) ↓",
+    contribTitle: "Accélérer le criblage : prêtez votre CPU, GPU ou agent IA",
+    contribSub: "Chaque nœud exécute de vraies simulations physiques (Vina / OpenMM) ou des audits IA pour alimenter ces dossiers ouverts.",
     tabAgent: "🤖 Via mon IA",
     tabPc: "💻 Via mon PC",
     optToggle: "Options ▾",
@@ -1529,15 +1568,15 @@ const I18N = mergeI18n({
     camp1Tag: "15-PGDH · RÉGÉNÉRATION MUSCULAIRE",
     camp1Status: "2 finalistes",
     camp1Desc: "Deux candidats (losmapimod et AI_PERI_08 inédit) validés en docking 3D, eau explicite 5 ns et Boltz-2 face à SW033291.",
-    camp1Link: "Voir les résultats →",
+    camp1Link: "Voir les fiches paillasse →",
     camp2Tag: "NLRP3 · INFLAMMAGING",
     camp2Status: "Actif",
-    camp2Desc: "Criblage d'inhibiteurs de l'inflammasome IL-1β/IL-18 face à l'étalon MCC950 sur les conformations 7ALV et 7PZC.",
+    camp2Desc: "Calibré sur MCC950 (+ADP) : CHEMBL125343 valide Boltz-2 (61,7 %) et MD 5 ns (tenue marginale 5,20 Å) ; Vague 2 à 0/8.",
     camp2Link: "Explorer en 3D →",
     camp3Tag: "CD38 · MÉTABOLISME & NAD+",
-    camp3Status: "Nouvelle cible",
-    camp3Desc: "Ciblage de la principale enzyme destructrice de NAD+ dans les tissus âgés pour préserver le métabolisme.",
-    camp3Link: "Explorer en 3D →",
+    camp3Status: "Boltz-2 V1 fait",
+    camp3Desc: "AUROC 0,71 via 4XJT+NA7 ; 78c (87,8 %) et CHEMBL3426065 (81,4 %) validés sous Boltz-2, tri de 1 374 médicaments BroadHub (0/8).",
+    camp3Link: "Voir le benchmark →",
     lbTitle: "Classement des contributeurs (Live + Vérifiés)",
     lbShow: "Voir le classement ▾",
     lbHide: "Masquer le classement ▴",
@@ -1552,7 +1591,7 @@ const I18N = mergeI18n({
     switchToWin: "Passer sur Windows",
     deskOffline: "Desk hors-ligne",
     deskUnavail: "Statut live indisponible",
-    zeroActivePill: "0 nœud actif — rejoignez en 1 commande",
+    zeroActivePill: "Réseau ouvert · Prêt pour un nœud CPU, GPU ou IA",
     zeroActiveSub: "Aucun contributeur connecté ces 20 dernières minutes",
     zeroActiveRow: "Aucun PC ou agent actif pour le moment. Lancez une commande ci-dessus pour apparaître ici.",
     dockedKpi: "Molécules testées",
@@ -1563,8 +1602,8 @@ const I18N = mergeI18n({
     lbLoading: "Chargement des contributeurs…",
     lbEmpty: "En attente de contributeurs",
     lbEmptyRow: "Aucun contributeur enregistré pour l'instant.",
-    wetlabLine: "Simulations 100 % ouvertes — dossiers pré-mâchés pour labos de recherche (disponibilité commerciale, protocoles et benchmarks négatifs assumés).",
-    ctaSponsorLab: "Dossiers Prêt-à-la-paillasse →"
+    wetlabLine: "Vous travaillez dans un labo universitaire ou hospitalier ? Proposez votre cible du vieillissement pour un criblage ouvert gratuit.",
+    ctaSponsorLab: "Page Pour les labos →"
   }
 });
 
@@ -2570,6 +2609,15 @@ def _build_results_html() -> str:
       <div class="lab-neg-box" id="labNegBox"></div>
     </section>
 
+    <section class="panel" id="benchmarks">
+      <div class="live-panel-head" style="margin-bottom:4px">
+        <h2 class="sec-title" style="font-size:22px" data-i18n="benchTitle">🧭 6-Target AI &amp; 3D Benchmark Matrix (Reproducible Setups)</h2>
+        <a class="btn-mini" href="wetlab.html" data-i18n="benchProposeBtn">+ Propose a target →</a>
+      </div>
+      <p class="sub" style="margin:0" data-i18n="benchSub">Exact crystal conformations, mandatory cofactors, Vina AUROC gating, and Boltz-2 positive-control calibrations across all 6 aging targets.</p>
+      <div class="bench-table-wrap" id="benchmarksWrap"></div>
+    </section>
+
     <section class="panel">
       <div class="live-panel-head" style="margin-bottom:4px">
         <h2 class="sec-title" style="font-size:22px" data-i18n="repTitle">Published Scientific Reports &amp; Raw Archives</h2>
@@ -2606,7 +2654,7 @@ def _build_results_html() -> str:
         <div class="sub" style="margin-top:4px" data-i18n="ctaResSub">Already running one of these assays or studying another aging protein? We run open 3D virtual screening, Boltz-2 co-folding, and MD triage at zero cost.</div>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn-primary" href="mailto:contact@openaginglab.org" data-i18n="ctaWetlabBtn">Propose a target or test a lead →</a>
+        <a class="btn-primary" href="wetlab.html" data-i18n="ctaWetlabBtn">Propose a target / For Labs →</a>
         <a class="btn-secondary" href="method.html" data-i18n="ctaMethodBtn">Read Methodology</a>
       </div>
     </div>
@@ -2650,9 +2698,12 @@ const I18N = mergeI18n({
     camp2Desc: "Chronic IL-1β/IL-18 inflammasome screening (7ALV & 7PZC + ADP). Calibrated on MCC950 (69.0% p_bind); CHEMBL125343 cleared Boltz-2 (61.7%) and 5 ns MD (marginal tail 5.20 Å), while Wave 2 passed 0/8.",
     labReadyTitle: "🧪 Wet-Lab Ready Packs · Top 3 Verified Leads",
     labReadySub: "OpenAgingLab runs computational triage only — everything below is pre-packaged (commercial sourcing, assay protocol, positive control, and honest negative benchmarks) so academic or clinical research teams can plug directly into an existing assay.",
+    benchTitle: "🧭 6-Target AI & 3D Benchmark Matrix (Reproducible Setups)",
+    benchProposeBtn: "+ Propose a target →",
+    benchSub: "Exact crystal conformations, mandatory cofactors, Vina AUROC gating, and Boltz-2 positive-control calibrations across all 6 aging targets.",
     ctaResTitle: "Working in an academic, clinical, or pharma research lab on aging?",
     ctaResSub: "Already running one of these assays or studying another aging protein? We run open 3D virtual screening, Boltz-2 co-folding, and MD triage at zero cost.",
-    ctaWetlabBtn: "Propose a target or test a lead →",
+    ctaWetlabBtn: "Propose a target / For Labs →",
     ctaMethodBtn: "Read Methodology"
   },
   fr: {
@@ -2686,9 +2737,12 @@ const I18N = mergeI18n({
     camp2Desc: "Criblage de l'inflammasome IL-1β/IL-18 (7ALV & 7PZC + ADP). Calibré sur MCC950 (69,0 % p_bind) ; CHEMBL125343 valide Boltz-2 (61,7 %) et 5 ns MD (tenue marginale 5,20 Å), alors que la Vague 2 passe à 0/8.",
     labReadyTitle: "🧪 Dossiers Prêt-à-la-paillasse · Top 3 candidats vérifiés",
     labReadySub: "OpenAgingLab ne réalise pas de tests en laboratoire en interne : tout est pré-mâché ci-dessous (disponibilité commerciale, protocole de dosage, contrôle positif et benchmarks négatifs assumés) pour une équipe de recherche qui dispose déjà de l'essai.",
+    benchTitle: "🧭 Matrice des 6 cibles : Benchmarks IA & 3D (Setups reproductibles)",
+    benchProposeBtn: "+ Proposer une cible →",
+    benchSub: "Conformations cristallines, cofacteurs obligatoires, seuils AUROC Vina et calibrations Boltz-2 sur nos 6 cibles du vieillissement.",
     ctaResTitle: "Vous travaillez dans un laboratoire universitaire, hospitalier ou R&D sur le vieillissement ?",
     ctaResSub: "Vous avez déjà l'un de ces tests à la paillasse ou une autre protéine d'intérêt ? Nous pouvons exécuter gratuitement le criblage 3D, Boltz-2 et le tri MD.",
-    ctaWetlabBtn: "Proposer une cible ou tester une piste →",
+    ctaWetlabBtn: "Proposer une cible / Pour les labos →",
     ctaMethodBtn: "Lire la Méthode"
   }
 });
@@ -2874,6 +2928,93 @@ function renderLabReady() {
   `;
 }
 
+function renderBenchmarks() {
+  const wrap = document.getElementById("benchmarksWrap");
+  if (!wrap) return;
+  const fr = (activeLang === "fr");
+  const rows = [
+    {
+      target: "15-PGDH",
+      pillar: fr ? "Régénération musculaire" : "Muscle regeneration",
+      setup: "<code>9PFL / 9PFM</code> + <code>NAD+</code>",
+      auroc: "<span class='badge ok'>0.7679 (PASS)</span>",
+      boltz: fr ? "SW033291 : 93,6 % · ipTM 0,989" : "SW033291: 93.6% · ipTM 0.989",
+      outcome: fr
+        ? "<strong>2 finalistes validés</strong> (<code>losmapimod</code> 86,6 %, <code>AI_PERI_08</code> 81,3 % · MD 5 ns OK)"
+        : "<strong>2 validated leads</strong> (<code>losmapimod</code> 86.6%, <code>AI_PERI_08</code> 81.3% · 5 ns MD OK)"
+    },
+    {
+      target: "NLRP3",
+      pillar: fr ? "Inflammaging (IL-1β)" : "Inflammaging (IL-1β)",
+      setup: "<code>7ALV / 7PZC</code> + <code>ADP</code>",
+      auroc: "<span class='badge ok'>0.7192 (PASS)</span>",
+      boltz: fr ? "MCC950 (+ADP) : 69,0 % · 2,44 Å" : "MCC950 (+ADP): 69.0% · 2.44 Å",
+      outcome: fr
+        ? "<code>CHEMBL125343</code> 61,7 % (MD marginale 3,49 Å / fin 5,20 Å) ; Vague 2 BroadHub : 0/8"
+        : "<code>CHEMBL125343</code> 61.7% (marginal MD 3.49 Å / 5.20 Å tail); Wave 2 BroadHub: 0/8"
+    },
+    {
+      target: "CD38",
+      pillar: fr ? "Métabolisme &amp; NAD+" : "Metabolism &amp; NAD+",
+      setup: "<code>4XJT+NA7 / 4XJS+HSX</code> (Vina) · <code>apo</code> (Boltz-2)",
+      auroc: "<span class='badge ok'>0.7128 (EF10% 2.46×)</span>",
+      boltz: fr ? "78c : 87,8 % · CHEMBL3426065 : 81,4 %" : "78c: 87.8% · CHEMBL3426065: 81.4%",
+      outcome: fr
+        ? "1 374 médicaments Launched dockés → <strong>0/8 retenus</strong> sous Boltz-2 (max 39,2 %)"
+        : "1,374 Launched drugs docked → <strong>0/8 passed</strong> Boltz-2 (max 39.2%)"
+    },
+    {
+      target: "SIRT2",
+      pillar: fr ? "Neuroprotection" : "Neuroprotection",
+      setup: "<code>4RMG / 5DY4</code> + <code>NAD+</code>",
+      auroc: "<span class='badge bad'>0.6921 (BLOCKED)</span>",
+      boltz: "—",
+      outcome: fr ? "Criblage suspendu (sous le seuil AUROC 0,70)" : "Halted (below 0.70 AUROC cutoff)"
+    },
+    {
+      target: "cGAS",
+      pillar: "Inflammaging (STING)",
+      setup: "<code>9ELX / 9MDC</code> + <code>ANP / Mn²⁺</code>",
+      auroc: "<span class='badge bad'>0.6437 (BLOCKED)</span>",
+      boltz: "—",
+      outcome: fr ? "Criblage suspendu (poche ouverte trop bruitée en Vina)" : "Halted (open pocket too noisy in Vina)"
+    },
+    {
+      target: "USP7",
+      pillar: fr ? "Sénolytique" : "Senolytic",
+      setup: "<code>5N9T / 6F5H</code>",
+      auroc: "<span class='badge bad'>0.5464 (BLOCKED)</span>",
+      boltz: "—",
+      outcome: fr ? "Criblage suspendu (séparation actifs/leurres insuffisante)" : "Halted (insufficient active/decoy separation)"
+    }
+  ];
+
+  wrap.innerHTML = `
+    <table class="bench-table">
+      <thead>
+        <tr>
+          <th>${fr ? "Cible" : "Target"}</th>
+          <th>${fr ? "Structure &amp; Cofacteur" : "Structure &amp; Cofactor"}</th>
+          <th>${fr ? "Benchmark Vina" : "Vina Benchmark"}</th>
+          <th>${fr ? "Étalon Boltz-2" : "Boltz-2 Control"}</th>
+          <th>${fr ? "Verdict &amp; Résultat" : "Honest Outcome"}</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${rows.map(r => `
+          <tr>
+            <td><strong>${escHtml(r.target)}</strong><div class="mol-sub">${r.pillar}</div></td>
+            <td>${r.setup}</td>
+            <td>${r.auroc}</td>
+            <td>${escHtml(r.boltz)}</td>
+            <td>${r.outcome}</td>
+          </tr>
+        `).join("")}
+      </tbody>
+    </table>
+  `;
+}
+
 function renderNlrp3Summary() {
   if (!DATA) return;
   const nlrp3 = (DATA.targets || []).find(trg => trg.target_id === "nlrp3");
@@ -2897,6 +3038,7 @@ function onLangChanged() {
   document.getElementById("updatedAt").textContent = t("updatedPrefix") + (DATA.generated_at_utc || "").replace("T"," ").slice(0,19) + " UTC";
   renderFinalists();
   renderLabReady();
+  renderBenchmarks();
   renderNlrp3Summary();
 }
 
@@ -2906,6 +3048,7 @@ function init() {
   document.getElementById("updatedAt").textContent = t("updatedPrefix") + (DATA.generated_at_utc || "").replace("T"," ").slice(0,19) + " UTC";
   renderFinalists();
   renderLabReady();
+  renderBenchmarks();
   renderNlrp3Summary();
   refreshTargetTotals();
 }

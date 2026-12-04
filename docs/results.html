@@ -403,6 +403,18 @@
     .pose-lab-links { display:flex; gap:10px; flex-wrap:wrap; margin-top:5px; font-weight:600; }
     .pose-lab-links a { color:var(--accent-dark); text-decoration:none; }
     .pose-lab-links a:hover { text-decoration:underline; }
+    .hero-actions { display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap; margin-top:4px; }
+    .contrib-panel { max-width:1060px; margin:0 auto 20px; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px 22px; }
+    .contrib-head { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
+    .contrib-head h2 { margin:0; font-family:var(--serif); font-weight:500; font-size:22px; letter-spacing:-0.015em; color:var(--text); }
+    .contrib-sub { margin:4px 0 0; font-size:13.5px; color:var(--text-2); line-height:1.5; }
+    .contrib-panel .hero-join-clean { max-width:none; margin:0; box-shadow:none; background:var(--bg); }
+    .contrib-panel .live-pill { margin:0; }
+    .bench-table-wrap { margin-top:12px; overflow-x:auto; border:1px solid var(--border); border-radius:12px; background:var(--card); }
+    .bench-table { width:100%; border-collapse:collapse; font-size:12.5px; min-width:680px; }
+    .bench-table th, .bench-table td { padding:10px 12px; text-align:left; border-bottom:1px solid var(--border); vertical-align:top; line-height:1.45; }
+    .bench-table th { font-size:11px; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); background:var(--surface-alt); font-weight:700; }
+    .bench-table tr:last-child td { border-bottom:none; }
     @media (max-width: 960px) { .lab-grid { grid-template-columns:1fr; } .lab-neg-grid { grid-template-columns:1fr; } }
   </style>
 </head>
@@ -422,9 +434,10 @@
         <a href="observatory.html" data-i18n="navObservatory">Observatory</a>
         <a href="results.html" class="active" data-i18n="navResults">Results</a>
         <a href="method.html" data-i18n="navMethod">Method</a>
+        <a href="./#contribute" data-i18n="navContribute">Contribute</a>
       </div>
       <div class="header-right">
-        <a class="btn-primary nav-btn" href="results.html#lab-ready" data-i18n="navWetlab">For Research Labs</a>
+        <a class="btn-primary nav-btn" href="wetlab.html" data-i18n="navWetlab">For Research Labs</a>
         <div class="lang-toggle" id="langToggle" role="group" aria-label="Language">
           <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
           <button type="button" class="lang-btn" data-lang="fr" onclick="setLang('fr')">FR</button>
@@ -436,7 +449,8 @@
       <a href="observatory.html" data-i18n="navObservatory">Observatory</a>
       <a href="results.html" class="active" data-i18n="navResults">Results</a>
       <a href="method.html" data-i18n="navMethod">Method</a>
-      <a href="results.html#lab-ready" data-i18n="navWetlabShort">For Labs</a>
+      <a href="./#contribute" data-i18n="navContribute">Contribute</a>
+      <a href="wetlab.html" data-i18n="navWetlabShort">For Labs</a>
     </div>
   </nav>
   <main class="wrap">
@@ -475,6 +489,15 @@
       <div class="lab-neg-box" id="labNegBox"></div>
     </section>
 
+    <section class="panel" id="benchmarks">
+      <div class="live-panel-head" style="margin-bottom:4px">
+        <h2 class="sec-title" style="font-size:22px" data-i18n="benchTitle">🧭 6-Target AI &amp; 3D Benchmark Matrix (Reproducible Setups)</h2>
+        <a class="btn-mini" href="wetlab.html" data-i18n="benchProposeBtn">+ Propose a target →</a>
+      </div>
+      <p class="sub" style="margin:0" data-i18n="benchSub">Exact crystal conformations, mandatory cofactors, Vina AUROC gating, and Boltz-2 positive-control calibrations across all 6 aging targets.</p>
+      <div class="bench-table-wrap" id="benchmarksWrap"></div>
+    </section>
+
     <section class="panel">
       <div class="live-panel-head" style="margin-bottom:4px">
         <h2 class="sec-title" style="font-size:22px" data-i18n="repTitle">Published Scientific Reports &amp; Raw Archives</h2>
@@ -511,7 +534,7 @@
         <div class="sub" style="margin-top:4px" data-i18n="ctaResSub">Already running one of these assays or studying another aging protein? We run open 3D virtual screening, Boltz-2 co-folding, and MD triage at zero cost.</div>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn-primary" href="mailto:contact@openaginglab.org" data-i18n="ctaWetlabBtn">Propose a target or test a lead →</a>
+        <a class="btn-primary" href="wetlab.html" data-i18n="ctaWetlabBtn">Propose a target / For Labs →</a>
         <a class="btn-secondary" href="method.html" data-i18n="ctaMethodBtn">Read Methodology</a>
       </div>
     </div>
@@ -526,7 +549,8 @@
         <a href="observatory.html" data-i18n="navObservatory">Observatory</a>
         <a href="results.html" data-i18n="navResults">Results</a>
         <a href="method.html" data-i18n="navMethod">Method</a>
-        <a href="results.html#lab-ready" data-i18n="navWetlabShort">For Labs</a>
+        <a href="./#contribute" data-i18n="navContribute">Contribute</a>
+        <a href="wetlab.html" data-i18n="navWetlabShort">For Labs</a>
         <a href="mailto:contact@openaginglab.org">contact@openaginglab.org</a>
         <a href="https://github.com/MrZaow/open-aging-dock" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="join.txt" target="_blank">join.txt</a>
@@ -855,9 +879,12 @@ const I18N = mergeI18n({
     camp2Desc: "Chronic IL-1β/IL-18 inflammasome screening (7ALV & 7PZC + ADP). Calibrated on MCC950 (69.0% p_bind); CHEMBL125343 cleared Boltz-2 (61.7%) and 5 ns MD (marginal tail 5.20 Å), while Wave 2 passed 0/8.",
     labReadyTitle: "🧪 Wet-Lab Ready Packs · Top 3 Verified Leads",
     labReadySub: "OpenAgingLab runs computational triage only — everything below is pre-packaged (commercial sourcing, assay protocol, positive control, and honest negative benchmarks) so academic or clinical research teams can plug directly into an existing assay.",
+    benchTitle: "🧭 6-Target AI & 3D Benchmark Matrix (Reproducible Setups)",
+    benchProposeBtn: "+ Propose a target →",
+    benchSub: "Exact crystal conformations, mandatory cofactors, Vina AUROC gating, and Boltz-2 positive-control calibrations across all 6 aging targets.",
     ctaResTitle: "Working in an academic, clinical, or pharma research lab on aging?",
     ctaResSub: "Already running one of these assays or studying another aging protein? We run open 3D virtual screening, Boltz-2 co-folding, and MD triage at zero cost.",
-    ctaWetlabBtn: "Propose a target or test a lead →",
+    ctaWetlabBtn: "Propose a target / For Labs →",
     ctaMethodBtn: "Read Methodology"
   },
   fr: {
@@ -891,9 +918,12 @@ const I18N = mergeI18n({
     camp2Desc: "Criblage de l'inflammasome IL-1β/IL-18 (7ALV & 7PZC + ADP). Calibré sur MCC950 (69,0 % p_bind) ; CHEMBL125343 valide Boltz-2 (61,7 %) et 5 ns MD (tenue marginale 5,20 Å), alors que la Vague 2 passe à 0/8.",
     labReadyTitle: "🧪 Dossiers Prêt-à-la-paillasse · Top 3 candidats vérifiés",
     labReadySub: "OpenAgingLab ne réalise pas de tests en laboratoire en interne : tout est pré-mâché ci-dessous (disponibilité commerciale, protocole de dosage, contrôle positif et benchmarks négatifs assumés) pour une équipe de recherche qui dispose déjà de l'essai.",
+    benchTitle: "🧭 Matrice des 6 cibles : Benchmarks IA & 3D (Setups reproductibles)",
+    benchProposeBtn: "+ Proposer une cible →",
+    benchSub: "Conformations cristallines, cofacteurs obligatoires, seuils AUROC Vina et calibrations Boltz-2 sur nos 6 cibles du vieillissement.",
     ctaResTitle: "Vous travaillez dans un laboratoire universitaire, hospitalier ou R&D sur le vieillissement ?",
     ctaResSub: "Vous avez déjà l'un de ces tests à la paillasse ou une autre protéine d'intérêt ? Nous pouvons exécuter gratuitement le criblage 3D, Boltz-2 et le tri MD.",
-    ctaWetlabBtn: "Proposer une cible ou tester une piste →",
+    ctaWetlabBtn: "Proposer une cible / Pour les labos →",
     ctaMethodBtn: "Lire la Méthode"
   }
 });
@@ -1079,6 +1109,93 @@ function renderLabReady() {
   `;
 }
 
+function renderBenchmarks() {
+  const wrap = document.getElementById("benchmarksWrap");
+  if (!wrap) return;
+  const fr = (activeLang === "fr");
+  const rows = [
+    {
+      target: "15-PGDH",
+      pillar: fr ? "Régénération musculaire" : "Muscle regeneration",
+      setup: "<code>9PFL / 9PFM</code> + <code>NAD+</code>",
+      auroc: "<span class='badge ok'>0.7679 (PASS)</span>",
+      boltz: fr ? "SW033291 : 93,6 % · ipTM 0,989" : "SW033291: 93.6% · ipTM 0.989",
+      outcome: fr
+        ? "<strong>2 finalistes validés</strong> (<code>losmapimod</code> 86,6 %, <code>AI_PERI_08</code> 81,3 % · MD 5 ns OK)"
+        : "<strong>2 validated leads</strong> (<code>losmapimod</code> 86.6%, <code>AI_PERI_08</code> 81.3% · 5 ns MD OK)"
+    },
+    {
+      target: "NLRP3",
+      pillar: fr ? "Inflammaging (IL-1β)" : "Inflammaging (IL-1β)",
+      setup: "<code>7ALV / 7PZC</code> + <code>ADP</code>",
+      auroc: "<span class='badge ok'>0.7192 (PASS)</span>",
+      boltz: fr ? "MCC950 (+ADP) : 69,0 % · 2,44 Å" : "MCC950 (+ADP): 69.0% · 2.44 Å",
+      outcome: fr
+        ? "<code>CHEMBL125343</code> 61,7 % (MD marginale 3,49 Å / fin 5,20 Å) ; Vague 2 BroadHub : 0/8"
+        : "<code>CHEMBL125343</code> 61.7% (marginal MD 3.49 Å / 5.20 Å tail); Wave 2 BroadHub: 0/8"
+    },
+    {
+      target: "CD38",
+      pillar: fr ? "Métabolisme &amp; NAD+" : "Metabolism &amp; NAD+",
+      setup: "<code>4XJT+NA7 / 4XJS+HSX</code> (Vina) · <code>apo</code> (Boltz-2)",
+      auroc: "<span class='badge ok'>0.7128 (EF10% 2.46×)</span>",
+      boltz: fr ? "78c : 87,8 % · CHEMBL3426065 : 81,4 %" : "78c: 87.8% · CHEMBL3426065: 81.4%",
+      outcome: fr
+        ? "1 374 médicaments Launched dockés → <strong>0/8 retenus</strong> sous Boltz-2 (max 39,2 %)"
+        : "1,374 Launched drugs docked → <strong>0/8 passed</strong> Boltz-2 (max 39.2%)"
+    },
+    {
+      target: "SIRT2",
+      pillar: fr ? "Neuroprotection" : "Neuroprotection",
+      setup: "<code>4RMG / 5DY4</code> + <code>NAD+</code>",
+      auroc: "<span class='badge bad'>0.6921 (BLOCKED)</span>",
+      boltz: "—",
+      outcome: fr ? "Criblage suspendu (sous le seuil AUROC 0,70)" : "Halted (below 0.70 AUROC cutoff)"
+    },
+    {
+      target: "cGAS",
+      pillar: "Inflammaging (STING)",
+      setup: "<code>9ELX / 9MDC</code> + <code>ANP / Mn²⁺</code>",
+      auroc: "<span class='badge bad'>0.6437 (BLOCKED)</span>",
+      boltz: "—",
+      outcome: fr ? "Criblage suspendu (poche ouverte trop bruitée en Vina)" : "Halted (open pocket too noisy in Vina)"
+    },
+    {
+      target: "USP7",
+      pillar: fr ? "Sénolytique" : "Senolytic",
+      setup: "<code>5N9T / 6F5H</code>",
+      auroc: "<span class='badge bad'>0.5464 (BLOCKED)</span>",
+      boltz: "—",
+      outcome: fr ? "Criblage suspendu (séparation actifs/leurres insuffisante)" : "Halted (insufficient active/decoy separation)"
+    }
+  ];
+
+  wrap.innerHTML = `
+    <table class="bench-table">
+      <thead>
+        <tr>
+          <th>${fr ? "Cible" : "Target"}</th>
+          <th>${fr ? "Structure &amp; Cofacteur" : "Structure &amp; Cofactor"}</th>
+          <th>${fr ? "Benchmark Vina" : "Vina Benchmark"}</th>
+          <th>${fr ? "Étalon Boltz-2" : "Boltz-2 Control"}</th>
+          <th>${fr ? "Verdict &amp; Résultat" : "Honest Outcome"}</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${rows.map(r => `
+          <tr>
+            <td><strong>${escHtml(r.target)}</strong><div class="mol-sub">${r.pillar}</div></td>
+            <td>${r.setup}</td>
+            <td>${r.auroc}</td>
+            <td>${escHtml(r.boltz)}</td>
+            <td>${r.outcome}</td>
+          </tr>
+        `).join("")}
+      </tbody>
+    </table>
+  `;
+}
+
 function renderNlrp3Summary() {
   if (!DATA) return;
   const nlrp3 = (DATA.targets || []).find(trg => trg.target_id === "nlrp3");
@@ -1102,6 +1219,7 @@ function onLangChanged() {
   document.getElementById("updatedAt").textContent = t("updatedPrefix") + (DATA.generated_at_utc || "").replace("T"," ").slice(0,19) + " UTC";
   renderFinalists();
   renderLabReady();
+  renderBenchmarks();
   renderNlrp3Summary();
 }
 
@@ -1111,6 +1229,7 @@ function init() {
   document.getElementById("updatedAt").textContent = t("updatedPrefix") + (DATA.generated_at_utc || "").replace("T"," ").slice(0,19) + " UTC";
   renderFinalists();
   renderLabReady();
+  renderBenchmarks();
   renderNlrp3Summary();
   refreshTargetTotals();
 }

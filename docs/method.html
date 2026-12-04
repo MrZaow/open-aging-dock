@@ -134,10 +134,10 @@
         <a href="observatory.html" data-i18n="navObservatory">Observatory</a>
         <a href="results.html" data-i18n="navResults">Results</a>
         <a href="method.html" class="active" data-i18n="navMethod">Method</a>
+        <a href="./#contribute" data-i18n="navContribute">Contribute</a>
       </div>
       <div class="header-right">
-        <a class="btn-secondary nav-btn" href="./#joinSection" data-i18n="navContribute">Contribute</a>
-        <a class="btn-primary nav-btn" href="wetlab.html" data-i18n="navWetlab">Support Wet-Lab</a>
+        <a class="btn-primary nav-btn" href="wetlab.html" data-i18n="navWetlab">For Research Labs</a>
         <div class="lang-toggle" id="langToggle" role="group" aria-label="Language">
           <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
           <button type="button" class="lang-btn" data-lang="fr" onclick="setLang('fr')">FR</button>
@@ -149,7 +149,8 @@
       <a href="observatory.html" data-i18n="navObservatory">Observatory</a>
       <a href="results.html" data-i18n="navResults">Results</a>
       <a href="method.html" class="active" data-i18n="navMethod">Method</a>
-      <a href="wetlab.html" data-i18n="navWetlabShort">Wet-Lab</a>
+      <a href="./#contribute" data-i18n="navContribute">Contribute</a>
+      <a href="wetlab.html" data-i18n="navWetlabShort">For Labs</a>
     </div>
   </nav>
 
@@ -280,8 +281,8 @@
         <div style="font-size:13px;color:var(--muted);margin-top:4px" data-i18n="ctaBoxSub">Point your AI agent or computer at the grid in 10 seconds, or support the first recombinant wet-lab assay.</div>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn-primary" href="./#joinSection" data-i18n="ctaJoin">Point your AI or PC →</a>
-        <a class="btn-secondary" href="wetlab.html" data-i18n="ctaLab">Sponsor Wet-Lab</a>
+        <a class="btn-primary" href="./#contribute" data-i18n="ctaJoin">Contribute (CPU · GPU · AI) →</a>
+        <a class="btn-secondary" href="wetlab.html" data-i18n="ctaLab">For Research Labs</a>
       </div>
     </div>
 
@@ -295,7 +296,8 @@
         <a href="observatory.html" data-i18n="navObservatory">Observatory</a>
         <a href="results.html" data-i18n="navResults">Results</a>
         <a href="method.html" data-i18n="navMethod">Method</a>
-        <a href="wetlab.html" data-i18n="navWetlabShort">Wet-Lab</a>
+        <a href="./#contribute" data-i18n="navContribute">Contribute</a>
+        <a href="wetlab.html" data-i18n="navWetlabShort">For Labs</a>
         <a href="mailto:contact@openaginglab.org">contact@openaginglab.org</a>
         <a href="https://github.com/MrZaow/open-aging-dock" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="join.txt" target="_blank">join.txt</a>
@@ -319,8 +321,8 @@ const COPY = {
     navResults: "Results",
     navMethod: "Method",
     navContribute: "Contribute",
-    navWetlab: "Support Wet-Lab",
-    navWetlabShort: "Wet-Lab",
+    navWetlab: "For Research Labs",
+    navWetlabShort: "For Labs",
     eyebrow: "METHODOLOGY · TRANSPARENT & REPRODUCIBLE",
     heroTitle: "Physics simulations first. <em>AI cross-checks second.</em>",
     heroLead: "Every molecule on OpenAgingLab passes through independent physical, chemical, and deep-learning filters before anyone spends a single euro in a wet lab.",
@@ -369,9 +371,9 @@ const COPY = {
     s5Title: "What computers cannot prove alone",
     s5Body: "Even 5 ns explicit-water MD and Boltz-2 are still <em>in silico</em> predictions — not proof that a molecule inhibits an enzyme in a test tube or extends healthspan in an organism. Our next milestone is an open, independently run 8-point recombinant human <code>15-PGDH</code> <strong>IC50 assay</strong> comparing <code>losmapimod</code> and <code>AI_PERI_08</code> directly against <code>SW033291</code> (plus an NMDA GluN2B selectivity check on <code>AI_PERI_08</code>), publishing every raw curve whether positive or negative.",
     ctaBoxTitle: "Ready to help test the next targets?",
-    ctaBoxSub: "Point your AI agent or computer at the grid in 10 seconds, or support the first recombinant wet-lab assay.",
-    ctaJoin: "Point your AI or PC →",
-    ctaLab: "Sponsor Wet-Lab",
+    ctaBoxSub: "Point your AI agent or computer at the grid in 10 seconds, or propose an aging target from your lab.",
+    ctaJoin: "Contribute (CPU · GPU · AI) →",
+    ctaLab: "For Research Labs",
     footerTag: "Open-source computational & AI longevity lab"
   },
   fr: {
@@ -380,8 +382,8 @@ const COPY = {
     navResults: "Résultats",
     navMethod: "Méthode",
     navContribute: "Participer",
-    navWetlab: "Soutenir le Labo",
-    navWetlabShort: "Labo",
+    navWetlab: "Pour les labos",
+    navWetlabShort: "Labos",
     eyebrow: "MÉTHODOLOGIE · TRANSPARENTE & REPRODUCTIBLE",
     heroTitle: "Simulations physiques d’abord. <em>Contre-vérification IA ensuite.</em>",
     heroLead: "Chaque molécule sur OpenAgingLab passe plusieurs filtres physiques, chimiques et d’apprentissage profond totalement indépendants avant de dépenser le moindre euro en laboratoire.",
@@ -430,9 +432,9 @@ const COPY = {
     s5Title: "Ce que l’ordinateur seul ne peut pas prouver",
     s5Body: "Même 5 ns d’eau explicite et Boltz-2 restent des prédictions <em>in silico</em> — pas une preuve d’inhibition réelle en éprouvette ni de gain de longévité. Notre prochain jalon est un test indépendant <strong>IC50 en 8 points</strong> sur enzyme humaine recombinante <code>15-PGDH</code> comparant <code>losmapimod</code> et <code>AI_PERI_08</code> directement à <code>SW033291</code> (avec contre-criblage NMDA GluN2B pour <code>AI_PERI_08</code>), en publiant toutes les courbes brutes positives comme négatives.",
     ctaBoxTitle: "Envie d’aider à cribler les prochaines cibles ?",
-    ctaBoxSub: "Branchez votre agent IA ou votre PC en 10 secondes, ou soutenez le premier test enzymatique en laboratoire.",
-    ctaJoin: "Brancher mon IA ou PC →",
-    ctaLab: "Soutenir le Wet-Lab",
+    ctaBoxSub: "Branchez votre agent IA ou votre PC en 10 secondes, ou proposez une cible depuis votre laboratoire.",
+    ctaJoin: "Contribuer (CPU · GPU · IA) →",
+    ctaLab: "Pour les labos",
     footerTag: "Laboratoire ouvert de chimie computationnelle & IA"
   }
 };

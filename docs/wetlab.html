@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wet-Lab Validation &amp; Open-Science Sponsors — OpenAgingLab</title>
-  <meta name="description" content="Fund independent recombinant enzyme IC50 assays, synthesis, and C. elegans lifespan checks for OpenAgingLab finalists with 100% open raw curves and zero supplement hype." />
+  <title>For Research Labs · Collaborate &amp; Propose a Target — OpenAgingLab</title>
+  <meta name="description" content="Open-source 3D virtual screening, Boltz-2 co-folding, and molecular dynamics packaged for academic, clinical, and R&D aging research laboratories." />
   <link rel="canonical" href="https://openaginglab.org/wetlab.html" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <meta property="og:url" content="https://openaginglab.org/wetlab.html" />
-  <meta property="og:title" content="Wet-Lab Validation &amp; Open-Science Sponsors — OpenAgingLab" />
-  <meta property="og:description" content="From computer simulations to real enzyme assays: 100% open curves, invoices, and CRO validation." />
+  <meta property="og:title" content="For Research Labs · Collaborate &amp; Propose a Target — OpenAgingLab" />
+  <meta property="og:description" content="Pre-packaged wet-lab ready leads, honest negative benchmarks, and free open screening on your aging targets." />
   <meta property="og:image" content="https://openaginglab.org/og-image.jpg" />
   <meta property="og:type" content="article" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -78,7 +78,7 @@
     .card p { font-size:14.5px; line-height:1.65; color:var(--text-2); margin:0 0 12px; }
     .tiers { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; margin-top:14px; }
     .tier { background:var(--bg); border:1px solid var(--border); border-radius:14px; padding:18px; display:flex; flex-direction:column; gap:8px; }
-    .tier-price { font-family:var(--mono); font-size:20px; font-weight:700; color:var(--accent-dark); }
+    .tier-price { font-family:var(--mono); font-size:15px; font-weight:700; color:var(--accent-dark); }
     .tier h3 { margin:0; font-size:15px; font-weight:700; color:var(--text); }
     .tier p { margin:0; font-size:13px; line-height:1.55; color:var(--text-2); }
     .charter-box { background:var(--accent-soft); border:1px solid var(--accent-border); border-radius:14px; padding:16px 20px; margin-bottom:20px; }
@@ -120,10 +120,10 @@
         <a href="observatory.html" data-i18n="navObservatory">Observatory</a>
         <a href="results.html" data-i18n="navResults">Results</a>
         <a href="method.html" data-i18n="navMethod">Method</a>
+        <a href="./#contribute" data-i18n="navContribute">Contribute</a>
       </div>
       <div class="header-right">
-        <a class="btn-secondary nav-btn" href="./#joinSection" data-i18n="navContribute">Contribute</a>
-        <a class="btn-primary nav-btn active" href="wetlab.html" data-i18n="navWetlab">Support Wet-Lab</a>
+        <a class="btn-primary nav-btn active" href="wetlab.html" data-i18n="navWetlab">For Research Labs</a>
         <div class="lang-toggle" id="langToggle" role="group" aria-label="Language">
           <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
           <button type="button" class="lang-btn" data-lang="fr" onclick="setLang('fr')">FR</button>
@@ -135,53 +135,64 @@
       <a href="observatory.html" data-i18n="navObservatory">Observatory</a>
       <a href="results.html" data-i18n="navResults">Results</a>
       <a href="method.html" data-i18n="navMethod">Method</a>
-      <a href="wetlab.html" class="active" data-i18n="navWetlabShort">Wet-Lab</a>
+      <a href="./#contribute" data-i18n="navContribute">Contribute</a>
+      <a href="wetlab.html" class="active" data-i18n="navWetlabShort">For Labs</a>
     </div>
   </nav>
 
   <main class="wrap">
     <section class="hero-wetlab">
-      <div class="eyebrow" data-i18n="eyebrow">OPEN-SCIENCE WET-LAB · ZERO HYPE</div>
-      <h1 data-i18n-html="heroTitle">From computer simulations to <em>real lab proof.</em></h1>
-      <p class="lead" data-i18n="heroLead">Volunteer compute discovers and stress-tests candidates cleanly for free, but real enzyme inhibition and lifespan can only be proven at the bench. Sponsors fund independent academic or CRO assays directly — never middlemen or supplements.</p>
+      <div class="eyebrow" data-i18n="eyebrow">FOR RESEARCH LABS · OPEN COLLABORATION</div>
+      <h1 data-i18n-html="heroTitle">For academic, clinical &amp; R&amp;D <em>research teams.</em></h1>
+      <p class="lead" data-i18n="heroLead">OpenAgingLab does not run wet-lab assays internally. We pre-package open 3D virtual screening, Boltz-2 co-folding, molecular dynamics, and honest negative benchmarks so teams with existing bench assays can test leads at minimal cost — or run free open screening on their own target.</p>
+    </section>
+
+    <section class="card">
+      <div class="sec-num" data-i18n="p1Num">01 / Ready to Test Today (€0 Computational Cost)</div>
+      <h2 data-i18n="p1Title">Plug directly into verified leads or reproducible benchmarks</h2>
+      <p data-i18n-html="p1Body">Every lead in our <a href="results.html#lab-ready" style="color:var(--accent-dark);font-weight:600">Wet-Lab Ready Packs</a> includes PubChem commercial vendor status, suggested enzymatic/cellular readout vs. positive controls (<code>SW033291</code>, <code>MCC950</code>, <code>78c</code>), and all rejected waves — saving reagents by exposing Vina false positives before ordering.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+        <a class="btn-primary" href="results.html#lab-ready" data-i18n="p1BtnPacks">View Top 3 Lab-Ready Packs →</a>
+        <a class="btn-secondary" href="results.html#benchmarks" data-i18n="p1BtnBench">🧭 6-Target Benchmark Matrix</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="sec-num" data-i18n="p2Num">02 / Free Open Screening on Your Target</div>
+      <h2 data-i18n="p2Title">Have an existing assay for another aging or inflammation protein?</h2>
+      <p data-i18n="p2Body">Send us a UniProt/PDB target and 1–2 known reference inhibitors. Our distributed CPU/GPU/AI pipeline executes three open stages and delivers a transparent dossier:</p>
+      <div class="tiers">
+        <div class="tier">
+          <div class="tier-price" data-i18n="t1Num">Stage 1 · AUROC Gate</div>
+          <h3 data-i18n="t1Title">Blind Crystal &amp; Cofactor Calibration</h3>
+          <p data-i18n="t1Desc">We benchmark AutoDock Vina on active vs. DUD-E decoy sets across candidate PDBs/cofactors. If AUROC &lt; 0.70, we stop immediately rather than generating noisy hits.</p>
+        </div>
+        <div class="tier">
+          <div class="tier-price" data-i18n="t2Num">Stage 2 · Repurposing &amp; AI</div>
+          <h3 data-i18n="t2Title">BroadHub + ChEMBL + Boltz-2 Triage</h3>
+          <p data-i18n="t2Desc">Distributed screening of approved drugs and diverse scaffolds against your positive control under Boltz-2 co-folding (ipTM, p_bind, pocket distances).</p>
+        </div>
+        <div class="tier">
+          <div class="tier-price" data-i18n="t3Num">Stage 3 · Wet-Lab Ready Pack</div>
+          <h3 data-i18n="t3Title">5 ns Water MD &amp; Vendor Pack</h3>
+          <p data-i18n="t3Desc">Explicit-water OpenMM stability check at 310 K, commercial sourcing lookup, and complete raw JSON/CIF logs — whether results are positive or negative.</p>
+        </div>
+      </div>
     </section>
 
     <div class="charter-box">
-      <strong data-i18n="charterTitle">Open-Science Sponsor Charter (Zero Supplement Hype)</strong>
-      <p data-i18n="charterBody">100% of dose-response curves, raw instrument CSVs, and CRO invoices are published openly on GitHub and OpenAgingLab — whether a candidate succeeds or fails. We never sell supplements or hold private patents over community-screened repurposing leads.</p>
+      <strong data-i18n="charterTitle">About OpenAgingLab &amp; Open-Science Charter</strong>
+      <p data-i18n="charterBody">Independent open-science initiative based in Belgium. Zero private patents on published repurposing leads, zero supplement sales or commercial conflicts of interest, and 100% open code, poses, and negative benchmarks. Benchmark protocols (like cofactor requirements for CD38/NLRP3) can also be reused by R&amp;D groups on their own private chemical series.</p>
     </div>
-
-    <section class="card">
-      <div class="sec-num" data-i18n="p1Num">01 / Next Immediate Milestone</div>
-      <h2 data-i18n="p1Title">Priority Assay #1 · Recombinant Human 15-PGDH (IC50)</h2>
-      <p data-i18n-html="p1Body">Following our <a href="results.html" style="color:var(--accent-dark);font-weight:600">Level-3B Boltz-2 + 5 ns explicit-water MD verification</a>, the highest-value next experiment is an independent <strong>8-point IC50 dose-response curve</strong> on recombinant human <code>15-PGDH</code> (<code>HPGD + NAD+ + PGE2</code>), testing catalog drug <strong><code>losmapimod</code></strong> and novel design <strong><code>AI_PERI_08</code></strong> side-by-side against positive control <strong><code>SW033291</code></strong> (<code>1.5 nM</code>).</p>
-      <div class="tiers">
-        <div class="tier">
-          <div class="tier-price" data-i18n="t1Price">~€200</div>
-          <h3 data-i18n-html="t1Title">Automated <em>C. elegans</em> Assay</h3>
-          <p data-i18n="t1Desc">Whole-organism survival assay for 1 priority commercially available hit, with raw survival table and public sponsor attribution.</p>
-        </div>
-        <div class="tier">
-          <div class="tier-price" data-i18n="t2Price">~€800 – €1,200</div>
-          <h3 data-i18n-html="t2Title">Recombinant <em>15-PGDH</em> IC50 Curve</h3>
-          <p data-i18n-html="t2Desc">8-point biochemical inhibition curve for <code>losmapimod</code> vs <code>SW033291</code> at an accredited CRO or academic enzymology core.</p>
-        </div>
-        <div class="tier">
-          <div class="tier-price" data-i18n="t3Price">~€3,000</div>
-          <h3 data-i18n-html="t3Title">Synthesis + NMDA Counter-Screen</h3>
-          <p data-i18n-html="t3Desc">Custom synthesis (~10 mg) of <code>AI_PERI_08</code> plus both <code>15-PGDH</code> IC50 and NMDA GluN2B off-target counter-screening.</p>
-        </div>
-      </div>
-    </section>
 
     <div class="cta-box">
       <div>
-        <strong style="font-size:16px" data-i18n="ctaTitle">Are you an academic lab, CRO, or longevity sponsor?</strong>
-        <div style="font-size:13px;color:var(--muted);margin-top:4px" data-i18n="ctaSub">Email us directly or open a transparent sponsor proposal on GitHub.</div>
+        <strong style="font-size:16px" data-i18n="ctaTitle">Want to test a lead or propose a protein target?</strong>
+        <div style="font-size:13px;color:var(--muted);margin-top:4px" data-i18n="ctaSub">Email us your protein/assay in 3 lines or contribute compute (CPU · GPU · AI) to expand the grid.</div>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn-primary" href="https://github.com/MrZaow/open-aging-dock/issues/new?title=Sponsoring+Wet-Lab" target="_blank" rel="noopener noreferrer" data-i18n="ctaGh">+ Open Sponsor Issue →</a>
-        <a class="btn-secondary" href="mailto:contact@openaginglab.org" data-i18n="ctaMail">Email contact@openaginglab.org</a>
+        <a class="btn-primary" href="mailto:contact@openaginglab.org?subject=OpenAgingLab%20%E2%80%94%20Target%20%2F%20Lab%20Collaboration" data-i18n="ctaMail">Propose a target (Email) →</a>
+        <a class="btn-secondary" href="./#contribute" data-i18n="ctaContrib">Contribute CPU / GPU / AI</a>
       </div>
     </div>
 
@@ -195,7 +206,8 @@
         <a href="observatory.html" data-i18n="navObservatory">Observatory</a>
         <a href="results.html" data-i18n="navResults">Results</a>
         <a href="method.html" data-i18n="navMethod">Method</a>
-        <a href="wetlab.html" data-i18n="navWetlabShort">Wet-Lab</a>
+        <a href="./#contribute" data-i18n="navContribute">Contribute</a>
+        <a href="wetlab.html" data-i18n="navWetlabShort">For Labs</a>
         <a href="mailto:contact@openaginglab.org">contact@openaginglab.org</a>
         <a href="https://github.com/MrZaow/open-aging-dock" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="join.txt" target="_blank">join.txt</a>
@@ -219,29 +231,34 @@ const COPY = {
     navResults: "Results",
     navMethod: "Method",
     navContribute: "Contribute",
-    navWetlab: "Support Wet-Lab",
-    navWetlabShort: "Wet-Lab",
-    eyebrow: "OPEN-SCIENCE WET-LAB · ZERO HYPE",
-    heroTitle: "From computer simulations to <em>real lab proof.</em>",
-    heroLead: "Volunteer compute discovers and stress-tests candidates cleanly for free, but real enzyme inhibition and lifespan can only be proven at the bench. Sponsors fund independent academic or CRO assays directly — never middlemen or supplements.",
-    charterTitle: "Open-Science Sponsor Charter (Zero Supplement Hype)",
-    charterBody: "100% of dose-response curves, raw instrument CSVs, and CRO invoices are published openly on GitHub and OpenAgingLab — whether a candidate succeeds or fails. We never sell supplements or hold private patents over community-screened repurposing leads.",
-    p1Num: "01 / Next Immediate Milestone",
-    p1Title: "Priority Assay #1 · Recombinant Human 15-PGDH (IC50)",
-    p1Body: "Following our <a href=\"results.html\" style=\"color:var(--accent-dark);font-weight:600\">Level-3B Boltz-2 + 5 ns explicit-water MD verification</a>, the highest-value next experiment is an independent <strong>8-point IC50 dose-response curve</strong> on recombinant human <code>15-PGDH</code> (<code>HPGD + NAD+ + PGE2</code>), testing catalog drug <strong><code>losmapimod</code></strong> and novel design <strong><code>AI_PERI_08</code></strong> side-by-side against positive control <strong><code>SW033291</code></strong> (<code>1.5 nM</code>).",
-    t1Price: "~€200",
-    t1Title: "Automated <em>C. elegans</em> Assay",
-    t1Desc: "Whole-organism survival assay for 1 priority commercially available hit, with raw survival table and public sponsor attribution.",
-    t2Price: "~€800 – €1,200",
-    t2Title: "Recombinant <em>15-PGDH</em> IC50 Curve",
-    t2Desc: "8-point biochemical inhibition curve for <code>losmapimod</code> vs <code>SW033291</code> at an accredited CRO or academic enzymology core.",
-    t3Price: "~€3,000",
-    t3Title: "Synthesis + NMDA Counter-Screen",
-    t3Desc: "Custom synthesis (~10 mg) of <code>AI_PERI_08</code> plus both <code>15-PGDH</code> IC50 and NMDA GluN2B off-target counter-screening.",
-    ctaTitle: "Are you an academic lab, CRO, or longevity sponsor?",
-    ctaSub: "Email us directly or open a transparent sponsor proposal on GitHub.",
-    ctaGh: "+ Open Sponsor Issue →",
-    ctaMail: "Email contact@openaginglab.org",
+    navWetlab: "For Research Labs",
+    navWetlabShort: "For Labs",
+    eyebrow: "FOR RESEARCH LABS · OPEN COLLABORATION",
+    heroTitle: "For academic, clinical &amp; R&amp;D <em>research teams.</em>",
+    heroLead: "OpenAgingLab does not run wet-lab assays internally. We pre-package open 3D virtual screening, Boltz-2 co-folding, molecular dynamics, and honest negative benchmarks so teams with existing bench assays can test leads at minimal cost — or run free open screening on their own target.",
+    p1Num: "01 / Ready to Test Today (€0 Computational Cost)",
+    p1Title: "Plug directly into verified leads or reproducible benchmarks",
+    p1Body: "Every lead in our <a href=\"results.html#lab-ready\" style=\"color:var(--accent-dark);font-weight:600\">Wet-Lab Ready Packs</a> includes PubChem commercial vendor status, suggested enzymatic/cellular readout vs. positive controls (<code>SW033291</code>, <code>MCC950</code>, <code>78c</code>), and all rejected waves — saving reagents by exposing Vina false positives before ordering.",
+    p1BtnPacks: "View Top 3 Lab-Ready Packs →",
+    p1BtnBench: "🧭 6-Target Benchmark Matrix",
+    p2Num: "02 / Free Open Screening on Your Target",
+    p2Title: "Have an existing assay for another aging or inflammation protein?",
+    p2Body: "Send us a UniProt/PDB target and 1–2 known reference inhibitors. Our distributed CPU/GPU/AI pipeline executes three open stages and delivers a transparent dossier:",
+    t1Num: "Stage 1 · AUROC Gate",
+    t1Title: "Blind Crystal & Cofactor Calibration",
+    t1Desc: "We benchmark AutoDock Vina on active vs. DUD-E decoy sets across candidate PDBs/cofactors. If AUROC < 0.70, we stop immediately rather than generating noisy hits.",
+    t2Num: "Stage 2 · Repurposing & AI",
+    t2Title: "BroadHub + ChEMBL + Boltz-2 Triage",
+    t2Desc: "Distributed screening of approved drugs and diverse scaffolds against your positive control under Boltz-2 co-folding (ipTM, p_bind, pocket distances).",
+    t3Num: "Stage 3 · Wet-Lab Ready Pack",
+    t3Title: "5 ns Water MD & Vendor Pack",
+    t3Desc: "Explicit-water OpenMM stability check at 310 K, commercial sourcing lookup, and complete raw JSON/CIF logs — whether results are positive or negative.",
+    charterTitle: "About OpenAgingLab & Open-Science Charter",
+    charterBody: "Independent open-science initiative based in Belgium. Zero private patents on published repurposing leads, zero supplement sales or commercial conflicts of interest, and 100% open code, poses, and negative benchmarks. Benchmark protocols (like cofactor requirements for CD38/NLRP3) can also be reused by R&D groups on their own private chemical series.",
+    ctaTitle: "Want to test a lead or propose a protein target?",
+    ctaSub: "Email us your protein/assay in 3 lines or contribute compute (CPU · GPU · AI) to expand the grid.",
+    ctaMail: "Propose a target (Email) →",
+    ctaContrib: "Contribute CPU / GPU / AI",
     footerTag: "Open-source computational & AI longevity lab"
   },
   fr: {
@@ -250,29 +267,34 @@ const COPY = {
     navResults: "Résultats",
     navMethod: "Méthode",
     navContribute: "Participer",
-    navWetlab: "Soutenir le Labo",
-    navWetlabShort: "Labo",
-    eyebrow: "WET-LAB SCIENCE OUVERTE · ZÉRO PROMESSE EN L'AIR",
-    heroTitle: "Des simulations sur ordinateur à la <em>preuve en laboratoire.</em>",
-    heroLead: "Le calcul citoyen permet d'explorer et de filtrer gratuitement, mais seule l'éprouvette prouve l'inhibition réelle d'une enzyme. Les sponsors financent directement des tests indépendants en laboratoire académique ou CRO — jamais d'intermédiaires ni de compléments.",
-    charterTitle: "Charte de transparence Mécénat & Science Ouverte",
-    charterBody: "100 % des courbes dose-réponse, fichiers bruts d'instruments et factures CRO sont publiés ouvertement sur GitHub et OpenAgingLab — que le test soit positif ou négatif. Aucune vente de compléments alimentaires ni confiscation par brevet.",
-    p1Num: "01 / Prochain Jalon Prioritaire",
-    p1Title: "Test n°1 · Enzyme humaine recombinante 15-PGDH (IC50)",
-    p1Body: "Suite à notre <a href=\"results.html\" style=\"color:var(--accent-dark);font-weight:600\">vérification Niveau 3B Boltz-2 + 5 ns d'eau explicite</a>, l'expérience décisive consiste en une <strong>courbe dose-réponse IC50 en 8 points</strong> sur <code>15-PGDH</code> humaine recombinante (<code>HPGD + NAD+ + PGE2</code>), comparant <strong><code>losmapimod</code></strong> et <strong><code>AI_PERI_08</code></strong> face au témoin <strong><code>SW033291</code></strong> (<code>1,5 nM</code>).",
-    t1Price: "~200 €",
-    t1Title: "Test automatisé sur <em>C. elegans</em>",
-    t1Desc: "Mesure de longévité sur organisme entier pour 1 hit prioritaire disponible en catalogue, avec publication des courbes brutes.",
-    t2Price: "~800 – 1 200 €",
-    t2Title: "Courbe <em>IC50</em> sur <em>15-PGDH</em>",
-    t2Desc: "Validation biochimique en 8 points pour <code>losmapimod</code> face à <code>SW033291</code> auprès d'une CRO ou plateforme académique.",
-    t3Price: "~3 000 €",
-    t3Title: "Synthèse + Contre-criblage NMDA",
-    t3Desc: "Synthèse sur mesure (~10 mg) d'<code>AI_PERI_08</code>, courbe <code>15-PGDH</code> IC50 et contre-criblage hors-cible NMDA GluN2B.",
-    ctaTitle: "Vous êtes un laboratoire, une CRO ou un mécène de la longévité ?",
-    ctaSub: "Écrivez-nous directement ou proposez un sponsoring transparent sur GitHub.",
-    ctaGh: "+ Ouvrir un ticket Sponsor →",
-    ctaMail: "Écrire à contact@openaginglab.org",
+    navWetlab: "Pour les labos",
+    navWetlabShort: "Labos",
+    eyebrow: "POUR LES LABOS · COLLABORATION OUVERTE",
+    heroTitle: "Pour les équipes de recherche <em>académiques, hospitalières et R&amp;D.</em>",
+    heroLead: "OpenAgingLab ne réalise pas de tests à la paillasse en interne. Nous pré-mâchons le criblage virtuel 3D, le co-folding Boltz-2, la dynamique moléculaire et les benchmarks négatifs honnêtes pour que des laboratoires équipés puissent tester des pistes à coût minimal — ou nous confier gratuitement le criblage d'une de leurs cibles.",
+    p1Num: "01 / Utilisable dès aujourd'hui (0 € de calcul)",
+    p1Title: "Reprenez nos dossiers Prêt-à-la-paillasse et nos benchmarks",
+    p1Body: "Chaque piste de nos <a href=\"results.html#lab-ready\" style=\"color:var(--accent-dark);font-weight:600\">Dossiers Prêt-à-la-paillasse</a> précise la disponibilité commerciale PubChem, le protocole suggéré face aux étalons (<code>SW033291</code>, <code>MCC950</code>, <code>78c</code>) et toutes les vagues rejetées — afin d'éviter de gaspiller des réactifs sur des faux positifs Vina.",
+    p1BtnPacks: "Voir les 3 fiches paillasse →",
+    p1BtnBench: "🧭 Matrice Benchmarks (6 cibles)",
+    p2Num: "02 / Criblage ouvert gratuit sur votre cible",
+    p2Title: "Vous avez déjà un test paillasse sur une protéine du vieillissement ou de l'inflammation ?",
+    p2Body: "Envoyez-nous un identifiant UniProt/PDB et 1 ou 2 inhibiteurs de référence. Notre grille distribuée CPU/GPU/IA exécute trois étapes ouvertes et livre un dossier transparent :",
+    t1Num: "Étape 1 · Seuil AUROC",
+    t1Title: "Calibration cristal & cofacteur à l'aveugle",
+    t1Desc: "Nous testons AutoDock Vina sur vrais actifs vs leurres DUD-E selon les structures PDB/cofacteurs. Si AUROC < 0,70, on stoppe net plutôt que de produire du bruit.",
+    t2Num: "Étape 2 · Repositionnement & IA",
+    t2Title: "Criblage BroadHub + ChEMBL + Boltz-2",
+    t2Desc: "Balayage distribué de médicaments approuvés et d'échafaudages divers face à votre contrôle positif sous Boltz-2 (ipTM, p_bind, distances poche).",
+    t3Num: "Étape 3 · Dossier paillasse",
+    t3Title: "Dynamique eau 5 ns & sourçage",
+    t3Desc: "Vérification thermique OpenMM à 310 K, vérification des fournisseurs commerciaux et archivage complet des JSON/CIF bruts — résultats positifs comme négatifs.",
+    charterTitle: "À propos d'OpenAgingLab & Charte Science Ouverte",
+    charterBody: "Initiative indépendante de science ouverte basée en Belgique. Aucun brevet déposé sur les pistes publiques, zéro vente de compléments alimentaires ni conflit d'intérêt commercial, code et benchmarks négatifs 100 % ouverts. Les protocoles de calibration (ex. rôle des cofacteurs sur CD38/NLRP3) sont aussi réutilisables par des équipes R&D sur leurs propres séries chimiques.",
+    ctaTitle: "Envie de tester une piste ou de proposer une cible ?",
+    ctaSub: "Décrivez votre protéine/essai en 3 lignes par e-mail ou prêtez de la puissance de calcul (CPU · GPU · IA).",
+    ctaMail: "Proposer une cible (Email) →",
+    ctaContrib: "Contribuer (CPU · GPU · IA)",
     footerTag: "Laboratoire ouvert de chimie computationnelle & IA"
   }
 };
