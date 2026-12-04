@@ -1345,7 +1345,7 @@ def _build_index_html() -> str:
 
     <section class="hero-clean">
       <div class="hero-eyebrow" data-i18n="heroEyebrow">OPEN-SCIENCE LONGEVITY · AI + 3D PHYSICS</div>
-      <h1 data-i18n-html="heroTitleHtml">Pre-chewing aging drug discovery — <em>in open science.</em></h1>
+      <h1 data-i18n-html="heroTitleHtml">Accelerating aging drug discovery — <em>in open science.</em></h1>
       <p class="hero-sub" data-i18n="heroSub">3D docking, Boltz-2 co-folding, and molecular dynamics packaged into wet-lab ready leads and honest benchmarks for research labs.</p>
       <div class="hero-actions">
         <a class="btn-primary" href="results.html#lab-ready" data-i18n="heroBtnLabs">For Research Labs · View Packs →</a>
@@ -1488,7 +1488,7 @@ const I18N = mergeI18n({
     colContribs: "Contributions (CPU · GPU · AI)",
     colPoints: "Points",
     heroEyebrow: "OPEN-SCIENCE LONGEVITY · AI + 3D PHYSICS",
-    heroTitleHtml: "Pre-chewing aging drug discovery — <em>in open science.</em>",
+    heroTitleHtml: "Accelerating aging drug discovery — <em>in open science.</em>",
     heroSub: "3D docking, Boltz-2 co-folding, and molecular dynamics packaged into wet-lab ready leads and honest benchmarks for research labs.",
     heroBtnLabs: "For Research Labs · View Packs →",
     heroBtnContrib: "Contribute (CPU · GPU · AI) ↓",
@@ -1553,7 +1553,7 @@ const I18N = mergeI18n({
     colContribs: "Contributions (CPU · GPU · IA)",
     colPoints: "Points",
     heroEyebrow: "SCIENCE OUVERTE · IA & PHYSIQUE 3D",
-    heroTitleHtml: "Pré-mâcher la découverte sur le vieillissement — <em>en science ouverte.</em>",
+    heroTitleHtml: "Accélérer la découverte sur le vieillissement — <em>en science ouverte.</em>",
     heroSub: "Docking 3D, co-folding Boltz-2 et dynamique moléculaire condensés en pistes prêtes-à-la-paillasse et benchmarks honnêtes pour les labos.",
     heroBtnLabs: "Pour les labos · Dossiers & Benchmarks →",
     heroBtnContrib: "Contribuer (CPU · GPU · IA) ↓",
@@ -2736,7 +2736,7 @@ const I18N = mergeI18n({
     camp2Btn: "Explorer NLRP3 en 3D →",
     camp2Desc: "Criblage de l'inflammasome IL-1β/IL-18 (7ALV & 7PZC + ADP). Calibré sur MCC950 (69,0 % p_bind) ; CHEMBL125343 valide Boltz-2 (61,7 %) et 5 ns MD (tenue marginale 5,20 Å), alors que la Vague 2 passe à 0/8.",
     labReadyTitle: "🧪 Dossiers Prêt-à-la-paillasse · Top 3 candidats vérifiés",
-    labReadySub: "OpenAgingLab ne réalise pas de tests en laboratoire en interne : tout est pré-mâché ci-dessous (disponibilité commerciale, protocole de dosage, contrôle positif et benchmarks négatifs assumés) pour une équipe de recherche qui dispose déjà de l'essai.",
+    labReadySub: "OpenAgingLab ne réalise pas de tests en laboratoire en interne : tout est préparé ci-dessous (disponibilité commerciale, protocole de dosage, contrôle positif et benchmarks négatifs assumés) pour une équipe de recherche qui dispose déjà de l'essai.",
     benchTitle: "🧭 Matrice des 6 cibles : Benchmarks IA & 3D (Setups reproductibles)",
     benchProposeBtn: "+ Proposer une cible →",
     benchSub: "Conformations cristallines, cofacteurs obligatoires, seuils AUROC Vina et calibrations Boltz-2 sur nos 6 cibles du vieillissement.",
