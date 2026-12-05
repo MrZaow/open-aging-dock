@@ -386,7 +386,7 @@
     @media (max-width: 600px) { .pose-cards { grid-template-columns:1fr; } }
 
     /* Lab-Ready Packs & Honest Negative Benchmarks */
-    .lab-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:14px; margin-top:14px; }
+    .lab-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:14px; margin-top:14px; }
     .lab-card { background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:15px 16px; display:flex; flex-direction:column; gap:10px; }
     .lab-card-head { display:flex; align-items:flex-start; justify-content:space-between; gap:8px; flex-wrap:wrap; }
     .lab-card-head strong { font-size:15.5px; color:var(--text); }
@@ -527,13 +527,13 @@
         <div style="display:flex;flex-direction:column;gap:10px">
           <div class="camp-top">
             <span class="hero-eyebrow" style="color:var(--accent-dark);background:var(--accent-soft);border-color:var(--accent-border)" data-i18n="camp3Tag">CD38 · NAD+ &amp; METABOLISM</span>
-            <span class="badge ok" data-i18n="camp3Status">Boltz-2 W1 Done</span>
+            <span class="badge ok" data-i18n="camp3Status">1 Finalist</span>
           </div>
           <h2>CD38</h2>
-          <p data-i18n="camp3Desc">AUROC 0.71 via 4XJT+NA7; 78c (87.8%) &amp; CHEMBL3426065 (81.4%) validated in Boltz-2, filtering 1,374 BroadHub Launched drugs (0/8).</p>
+          <p data-i18n="camp3Desc">Novel phthalazinone CD38_W3_02 passed Boltz-2 (63.3%, ~31 nM) and beat 78c in 5 ns explicit water MD (2.37 Å, 1.90 Å tail, 33 contacts).</p>
           <div class="camp-stat" id="cd38LiveLine"></div>
         </div>
-        <a class="camp-link" href="results.html#benchmarks" data-i18n="camp3Link">See benchmark →</a>
+        <a class="camp-link" href="results.html#lab-ready" data-i18n="camp3Link">View lab-ready pack →</a>
       </div>
     </section>
 
@@ -965,9 +965,9 @@ const I18N = mergeI18n({
     camp2Desc: "Calibrated on MCC950 (+ADP): CHEMBL125343 cleared Boltz-2 (61.7%) and 5 ns MD (marginal 5.20 Å tail); Wave 2 passed 0/8.",
     camp2Link: "Explore in 3D →",
     camp3Tag: "CD38 · NAD+ & METABOLISM",
-    camp3Status: "Boltz-2 W1 Done",
-    camp3Desc: "AUROC 0.71 via 4XJT+NA7; 78c (87.8%) & CHEMBL3426065 (81.4%) validated in Boltz-2, filtering 1,374 BroadHub Launched drugs (0/8).",
-    camp3Link: "See benchmark →",
+    camp3Status: "1 Finalist",
+    camp3Desc: "Novel phthalazinone CD38_W3_02 passed Boltz-2 (63.3%, ~31 nM) and beat 78c in 5 ns explicit water MD (2.37 Å, 1.90 Å tail, 33 contacts).",
+    camp3Link: "View lab-ready pack →",
     lbTitle: "Contributor Leaderboard (Live + Verified)",
     lbShow: "View leaderboard ▾",
     lbHide: "Hide leaderboard ▴",
@@ -1036,9 +1036,9 @@ const I18N = mergeI18n({
     camp2Desc: "Calibré sur MCC950 (+ADP) : CHEMBL125343 valide Boltz-2 (61,7 %) et MD 5 ns (tenue marginale 5,20 Å) ; Vague 2 à 0/8.",
     camp2Link: "Explorer en 3D →",
     camp3Tag: "CD38 · MÉTABOLISME & NAD+",
-    camp3Status: "Boltz-2 V1 fait",
-    camp3Desc: "AUROC 0,71 via 4XJT+NA7 ; 78c (87,8 %) et CHEMBL3426065 (81,4 %) validés sous Boltz-2, tri de 1 374 médicaments BroadHub (0/8).",
-    camp3Link: "Voir le benchmark →",
+    camp3Status: "1 finaliste",
+    camp3Desc: "La phtalazinone inédite CD38_W3_02 valide Boltz-2 (63,3 %, ~31 nM) et surpasse 78c en eau explicite 5 ns (2,37 Å, fin 1,90 Å, 33 contacts).",
+    camp3Link: "Voir la fiche paillasse →",
     lbTitle: "Classement des contributeurs (Live + Vérifiés)",
     lbShow: "Voir le classement ▾",
     lbHide: "Masquer le classement ▴",

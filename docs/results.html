@@ -385,7 +385,7 @@
     @media (max-width: 600px) { .pose-cards { grid-template-columns:1fr; } }
 
     /* Lab-Ready Packs & Honest Negative Benchmarks */
-    .lab-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:14px; margin-top:14px; }
+    .lab-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:14px; margin-top:14px; }
     .lab-card { background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:15px 16px; display:flex; flex-direction:column; gap:10px; }
     .lab-card-head { display:flex; align-items:flex-start; justify-content:space-between; gap:8px; flex-wrap:wrap; }
     .lab-card-head strong { font-size:15.5px; color:var(--text); }
@@ -880,11 +880,11 @@ const I18N = mergeI18n({
     rep2Title: "📊 Level-3A Pre-Wet-Lab Report",
     rep2Desc: "Physiological pH 7.4 re-docking, 6-target off-target selectivity panel, ESOL solubility, BBB permeability, hERG risk, and ChEMBL ≥70% pharmacology cousins.",
     rep3Title: "🗂️ Raw Boltz-2 & 5 ns MD JSON Archives",
-    rep3Desc: "Download boltz2_level3b_results.json, md_explicit_5ns_SW033291.json, and md_explicit_5ns_AI_PERI_08_COO.json directly from the repository.",
+    rep3Desc: "Download boltz2_level3b_results.json, md_explicit_5ns_cd38_W3_02.json, md_explicit_5ns_cd38_78c.json, and md_explicit_5ns_AI_PERI_08_COO.json directly from the repository.",
     camp2Heading: "Active Campaign #2 · NLRP3 Inflammasome",
     camp2Btn: "Explore NLRP3 in 3D →",
     camp2Desc: "Chronic IL-1β/IL-18 inflammasome screening (7ALV & 7PZC + ADP). Calibrated on MCC950 (69.0% p_bind); CHEMBL125343 cleared Boltz-2 (61.7%) and 5 ns MD (marginal tail 5.20 Å), while Wave 2 passed 0/8.",
-    labReadyTitle: "🧪 Wet-Lab Ready Packs · Top 3 Verified Leads",
+    labReadyTitle: "🧪 Wet-Lab Ready Packs · Top 4 Verified Leads",
     labReadySub: "OpenAgingLab runs computational triage only — everything below is pre-packaged (commercial sourcing, assay protocol, positive control, and honest negative benchmarks) so academic or clinical research teams can plug directly into an existing assay.",
     benchTitle: "🧭 6-Target AI & 3D Benchmark Matrix (Reproducible Setups)",
     benchProposeBtn: "+ Propose a target →",
@@ -919,11 +919,11 @@ const I18N = mergeI18n({
     rep2Title: "📊 Rapport Niveau 3A Pré-Wet-Lab",
     rep2Desc: "Re-docking à pH 7,4 physiologique, panel hors-cible 6 protéines, solubilité ESOL, passage BHE, risque hERG et cousins ChEMBL ≥70 %.",
     rep3Title: "🗂️ Archives JSON brutes Boltz-2 & MD 5 ns",
-    rep3Desc: "Télécharger boltz2_level3b_results.json, md_explicit_5ns_SW033291.json et md_explicit_5ns_AI_PERI_08_COO.json directement depuis le dépôt.",
+    rep3Desc: "Télécharger boltz2_level3b_results.json, md_explicit_5ns_cd38_W3_02.json, md_explicit_5ns_cd38_78c.json et md_explicit_5ns_AI_PERI_08_COO.json directement depuis le dépôt.",
     camp2Heading: "Campagne active n°2 · Inflammasome NLRP3",
     camp2Btn: "Explorer NLRP3 en 3D →",
     camp2Desc: "Criblage de l'inflammasome IL-1β/IL-18 (7ALV & 7PZC + ADP). Calibré sur MCC950 (69,0 % p_bind) ; CHEMBL125343 valide Boltz-2 (61,7 %) et 5 ns MD (tenue marginale 5,20 Å), alors que la Vague 2 passe à 0/8.",
-    labReadyTitle: "🧪 Dossiers Prêt-à-la-paillasse · Top 3 candidats vérifiés",
+    labReadyTitle: "🧪 Dossiers Prêt-à-la-paillasse · Top 4 candidats vérifiés",
     labReadySub: "OpenAgingLab ne réalise pas de tests en laboratoire en interne : tout est préparé ci-dessous (disponibilité commerciale, protocole de dosage, contrôle positif et benchmarks négatifs assumés) pour une équipe de recherche qui dispose déjà de l'essai.",
     benchTitle: "🧭 Matrice des 6 cibles : Benchmarks IA & 3D (Setups reproductibles)",
     benchProposeBtn: "+ Proposer une cible →",
@@ -1023,6 +1023,25 @@ function renderLabReady() {
       ]
     },
     {
+      name: "CD38_W3_02",
+      target: fr ? "CD38 · Design IA de novo" : "CD38 · AI De Novo Lead",
+      statusCls: "custom",
+      statusLabel: fr ? "🟡 Synthèse à façon" : "🟡 Custom synthesis",
+      sourcing: fr
+        ? "Phtalazin-1(2H)-one inédite absente de PubChem (CID 0) et ChEMBL (0 match ≥ 75 %) · InChIKey : <code>LDGZDUQUNZDKDR-WKILWMFISA-N</code> · SMILES : <code>COCCO[C@H]1CC[C@H](Nc2n[nH]c(=O)c3c(C)cc(-c4cncs4)cc23)CC1</code>."
+        : "Novel phthalazin-1(2H)-one absent from PubChem (CID 0) and ChEMBL (0 matches ≥ 75%) · InChIKey: <code>LDGZDUQUNZDKDR-WKILWMFISA-N</code> · SMILES: <code>COCCO[C@H]1CC[C@H](Nc2n[nH]c(=O)c3c(C)cc(-c4cncs4)cc23)CC1</code>.",
+      assay: fr
+        ? "CD38 humain recombinant (ectodomaine, substrat ε-NAD⁺ → fluorescence 300/410 nm, courbe 8 points). Contrôle positif : <strong>78c</strong> (IC50 ~5–7 nM). Comparer solubilité et stabilité vs 78c (cLogP 3,74 vs 4,35)."
+        : "Recombinant human CD38 ectodomain (ε-NAD⁺ substrate → 300/410 nm fluorescence, 8-point curve). Positive control: <strong>78c</strong> (IC50 ~5–7 nM). Compare solubility & stability vs 78c (cLogP 3.74 vs 4.35).",
+      evidence: fr
+        ? "Boltz-2 apo 63,3 % (ipTM 0,941, logIC50 -1,51 ≈ 31 nM, GLU226 2,16 Å) · MD 5 ns eau explicite <strong>2,37 Å</strong> (fin 1,90 Å, 33,0 contacts vs 78c 2,63 Å / 23,0 contacts)."
+        : "Boltz-2 apo 63.3% (ipTM 0.941, logIC50 -1.51 ≈ 31 nM, GLU226 2.16 Å) · 5 ns explicit MD <strong>2.37 Å</strong> (1.90 Å tail, 33.0 contacts vs 78c 2.63 Å / 23.0 contacts).",
+      actions: [
+        { label: fr ? "📄 JSON MD 5 ns ↗" : "📄 5 ns MD JSON ↗", href: "https://github.com/MrZaow/open-aging-dock/blob/main/results/md_explicit_5ns_cd38_W3_02.json", ext: true },
+        { label: fr ? "📄 Boltz-2 V3 ↗" : "📄 Boltz-2 W3 ↗", href: "https://github.com/MrZaow/open-aging-dock/blob/main/results/cd38_wave3_boltz2_results.json", ext: true }
+      ]
+    },
+    {
       name: "CHEMBL125343",
       target: fr ? "NLRP3 · Échafaudage inédit" : "NLRP3 · Novel Scaffold",
       statusCls: "custom",
@@ -1066,11 +1085,19 @@ function renderLabReady() {
 
   const negItems = [
     {
-      title: fr ? "NLRP3 · Vague 2 Boltz-2 : 0/8 retenus" : "NLRP3 · Boltz-2 Wave 2: 0/8 passed",
+      title: fr ? "CD38 · CD38_W3_06 recalé en MD 5 ns" : "CD38 · CD38_W3_06 Demoted in 5 ns MD",
       desc: fr
-        ? "8 candidats dans la poche ADP (ALA228/ARG578), mais p_bind max 36,0 % (VU0364739) face à MCC950 (69,0 %). Aucun envoyé en MD 5 ns."
-        : "8 candidates docked in the ADP pocket (ALA228/ARG578), yet max p_bind 36.0% (VU0364739) vs MCC950 (69.0%). None promoted to 5 ns MD.",
-      href: "https://github.com/MrZaow/open-aging-dock/blob/main/results/nlrp3_boltz2_level3b_wave2_results.json",
+        ? "1,5-Naphtyridinone à 69,9 % sous Boltz-2 (ipTM 0,962) mais tenue marginale en eau explicite 5 ns (moy. 3,49 Å, fin 3,68 Å) — écarté au profit de CD38_W3_02 (2,37 Å)."
+        : "1,5-Naphthyridinone scored 69.9% in Boltz-2 (ipTM 0.962) yet drifted in 5 ns explicit water MD (3.49 Å mean, 3.68 Å tail) — transparently superseded by CD38_W3_02 (2.37 Å).",
+      href: "https://github.com/MrZaow/open-aging-dock/blob/main/results/md_explicit_5ns_cd38_W3_06.json",
+      ext: true
+    },
+    {
+      title: fr ? "NLRP3 · Vagues 2 & 3 Boltz-2 : 0/15 retenus" : "NLRP3 · Boltz-2 Waves 2 & 3: 0/15 passed",
+      desc: fr
+        ? "Vague 2 BroadHub plafonne à 36,0 % (0/8) et Vague 3 Hit-to-Lead autour de CHEMBL125343 plafonne à 55,6 % (NLRP3_H2L_03) face à MCC950 (69,0 %)."
+        : "Wave 2 BroadHub capped at 36.0% (0/8) and Wave 3 Hit-to-Lead around CHEMBL125343 capped at 55.6% (NLRP3_H2L_03) vs MCC950 (69.0%).",
+      href: "https://github.com/MrZaow/open-aging-dock/blob/main/results/nlrp3_h2l_wave3_boltz2_results.json",
       ext: true
     },
     {
@@ -1088,14 +1115,6 @@ function renderLabReady() {
         : "Filgotinib (1.50 Å MD hold but rejected by Boltz-2 at 31.1%) and AI_PERI_07 (51.5% Boltz-2, drifted 4.40 Å at 1 ns MD) transparently excluded.",
       href: "https://github.com/MrZaow/open-aging-dock/blob/main/results/boltz2_level3b_results.json",
       ext: true
-    },
-    {
-      title: fr ? "Cibles bloquées · SIRT2, cGAS, USP7" : "Blocked Targets · SIRT2, cGAS, USP7",
-      desc: fr
-        ? "Criblage suspendu dès que le benchmark AUROC < 0,68 échoue à séparer les vrais actifs connus des leurres DUD-E."
-        : "Screening halted whenever benchmark AUROC < 0.68 fails to separate known actives from DUD-E decoys.",
-      href: "method.html",
-      ext: false
     }
   ];
 
@@ -1138,18 +1157,18 @@ function renderBenchmarks() {
       auroc: "<span class='badge ok'>0.7192 (PASS)</span>",
       boltz: fr ? "MCC950 (+ADP) : 69,0 % · 2,44 Å" : "MCC950 (+ADP): 69.0% · 2.44 Å",
       outcome: fr
-        ? "<code>CHEMBL125343</code> 61,7 % (MD marginale 3,49 Å / fin 5,20 Å) ; Vague 2 BroadHub : 0/8"
-        : "<code>CHEMBL125343</code> 61.7% (marginal MD 3.49 Å / 5.20 Å tail); Wave 2 BroadHub: 0/8"
+        ? "<code>CHEMBL125343</code> 61,7 % (MD marginale 3,49 Å / fin 5,20 Å) ; Vague 2 : 0/8 · H2L V3 max 55,6 %"
+        : "<code>CHEMBL125343</code> 61.7% (marginal MD 3.49 Å / 5.20 Å tail); Wave 2: 0/8 · H2L W3 max 55.6%"
     },
     {
       target: "CD38",
       pillar: fr ? "Métabolisme &amp; NAD+" : "Metabolism &amp; NAD+",
       setup: "<code>4XJT+NA7 / 4XJS+HSX</code> (Vina) · <code>apo</code> (Boltz-2)",
       auroc: "<span class='badge ok'>0.7128 (EF10% 2.46×)</span>",
-      boltz: fr ? "78c : 87,8 % · CHEMBL3426065 : 81,4 %" : "78c: 87.8% · CHEMBL3426065: 81.4%",
+      boltz: fr ? "78c : 87,8 % (MD 2,63 Å) · CHEMBL3426065 : 81,4 %" : "78c: 87.8% (MD 2.63 Å) · CHEMBL3426065: 81.4%",
       outcome: fr
-        ? "1 374 médicaments Launched dockés → <strong>0/8 retenus</strong> sous Boltz-2 (max 39,2 %)"
-        : "1,374 Launched drugs docked → <strong>0/8 passed</strong> Boltz-2 (max 39.2%)"
+        ? "<strong>1 finaliste validé</strong> (<code>CD38_W3_02</code> 63,3 % · MD 5 ns 2,37 Å / fin 1,90 Å) ; BroadHub 0/8, <code>W3_06</code> 69,9 % recalé en MD (3,68 Å)"
+        : "<strong>1 validated finalist</strong> (<code>CD38_W3_02</code> 63.3% · 5 ns MD 2.37 Å / 1.90 Å tail); BroadHub 0/8, <code>W3_06</code> 69.9% drifted in MD (3.68 Å)"
     },
     {
       target: "SIRT2",
