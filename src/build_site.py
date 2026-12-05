@@ -907,14 +907,16 @@ _COMMON_CSS = r"""    :root {
     .hero-clean h1 { font-family:var(--serif); font-weight:500; font-size:clamp(34px, 5vw, 50px); line-height:1.08; letter-spacing:-0.025em; margin:16px 0 12px; color:var(--text); }
     .hero-clean h1 em { font-style:italic; color:var(--accent-dark); font-weight:500; }
     .hero-clean .hero-sub { font-size:15.5px; line-height:1.6; color:var(--text-2); margin:0 auto 24px; max-width:560px; }
-    .hero-join-clean { max-width:620px; margin:0 auto; text-align:left; background:var(--card); border:1px solid var(--border); border-radius:14px; padding:12px 14px; box-shadow:0 4px 20px rgba(17,24,39,.04); }
-    .join-head { display:flex; align-items:flex-start; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:8px; }
-    .join-head .join-tabs { margin-bottom:0; }
-    .join-row { margin-bottom:8px; }
-    .join-row-label { font-size:11px; font-weight:700; color:var(--muted); margin-bottom:5px; text-transform:uppercase; letter-spacing:0.05em; }
-    .level-tabs { display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-bottom:2px; }
-    .level-tab { background:var(--surface-alt); border:1px solid var(--border); color:var(--text-2); border-radius:8px; padding:6px 11px; font-size:12px; font-weight:600; cursor:pointer; }
-    .level-tab.active { background:var(--accent-dark); border-color:var(--accent-dark); color:#FFFFFF; }
+    .hero-join-clean { max-width:760px; margin:0 auto; text-align:left; background:var(--card); border:1px solid var(--border); border-radius:14px; padding:14px 16px; box-shadow:0 4px 20px rgba(17,24,39,.04); }
+    .join-controls { display:flex; align-items:flex-end; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:10px; }
+    .join-group { display:flex; flex-direction:column; gap:5px; }
+    .join-row-label { font-size:11px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.05em; }
+    .seg-track { display:inline-flex; flex-wrap:wrap; gap:2px; background:var(--surface-alt); border:1px solid var(--border); border-radius:10px; padding:3px; }
+    .seg-btn { background:transparent; border:0; color:var(--text-2); border-radius:7px; padding:6px 11px; font-size:12.5px; font-weight:600; cursor:pointer; transition:background .12s, color .12s, box-shadow .12s; white-space:nowrap; }
+    .seg-btn:hover { color:var(--text); }
+    .seg-btn.active { background:#FFFFFF; color:var(--text); box-shadow:0 1px 3px rgba(17,24,39,.10), 0 0 0 1px rgba(17,24,39,.05); }
+    .join-foot { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:8px; }
+    .join-foot .join-note { margin-top:0; flex:1 1 auto; }
     .adv-toggle { background:transparent; border:0; color:var(--muted); font-size:12px; font-weight:600; cursor:pointer; padding:4px 8px; border-radius:7px; }
     .adv-toggle:hover { color:var(--text); background:var(--surface-alt); }
     .join-options { display:none; flex-wrap:wrap; align-items:center; gap:10px; margin-top:10px; padding-top:10px; border-top:1px solid var(--border); }
@@ -1413,31 +1415,33 @@ def _build_index_html() -> str:
         </button>
       </div>
       <div class="hero-join-clean" id="joinSection">
-        <div class="join-head">
-          <div>
-            <div class="join-row-label" data-i18n="stepResLabel">1. Which resource?</div>
-            <div class="join-tabs">
-              <button type="button" class="join-tab active" data-res="pc_both" onclick="setJoinResource('pc_both')" data-i18n="resBoth">💻 CPU + GPU</button>
-              <button type="button" class="join-tab" data-res="pc_cpu" onclick="setJoinResource('pc_cpu')" data-i18n="resCpu">💻 CPU only</button>
-              <button type="button" class="join-tab" data-res="pc_gpu" onclick="setJoinResource('pc_gpu')" data-i18n="resGpu">🎮 GPU only</button>
-              <button type="button" class="join-tab" data-res="agent" onclick="setJoinResource('agent')" data-i18n="resAgent">🤖 AI Agent</button>
+        <div class="join-controls">
+          <div class="join-group">
+            <div class="join-row-label" data-i18n="stepResLabel">1. Resource</div>
+            <div class="seg-track" role="group" aria-label="Resource">
+              <button type="button" class="seg-btn active" data-res="pc_both" onclick="setJoinResource('pc_both')" data-i18n="resBoth">💻 CPU + GPU</button>
+              <button type="button" class="seg-btn" data-res="pc_cpu" onclick="setJoinResource('pc_cpu')" data-i18n="resCpu">💻 CPU only</button>
+              <button type="button" class="seg-btn" data-res="pc_gpu" onclick="setJoinResource('pc_gpu')" data-i18n="resGpu">🎮 GPU only</button>
+              <button type="button" class="seg-btn" data-res="agent" onclick="setJoinResource('agent')" data-i18n="resAgent">🤖 AI Agent</button>
             </div>
           </div>
-          <button type="button" class="adv-toggle" id="advToggleBtn" onclick="toggleJoinOptions()" data-i18n="optToggle">Options ▾</button>
-        </div>
-        <div class="join-row">
-          <div class="join-row-label" data-i18n="stepLvlLabel">2. How much?</div>
-          <div class="level-tabs" id="joinLevelTabs">
-            <button type="button" class="level-tab" data-lvl="light" id="lvlBtnLight" onclick="setJoinLevel('light')">Light · 25% CPU</button>
-            <button type="button" class="level-tab active" data-lvl="balanced" id="lvlBtnBalanced" onclick="setJoinLevel('balanced')">Balanced · 50% CPU</button>
-            <button type="button" class="level-tab" data-lvl="max" id="lvlBtnMax" onclick="setJoinLevel('max')">Max · 80% CPU + GPU</button>
+          <div class="join-group">
+            <div class="join-row-label" id="stepLvlTitle">2. Intensity</div>
+            <div class="seg-track" id="joinLevelTabs" role="group" aria-label="Intensity">
+              <button type="button" class="seg-btn" data-lvl="light" id="lvlBtnLight" onclick="setJoinLevel('light')">Light (25%)</button>
+              <button type="button" class="seg-btn active" data-lvl="balanced" id="lvlBtnBalanced" onclick="setJoinLevel('balanced')">Balanced (50%)</button>
+              <button type="button" class="seg-btn" data-lvl="max" id="lvlBtnMax" onclick="setJoinLevel('max')">Max (80%)</button>
+            </div>
           </div>
         </div>
         <div class="hero-cmd-bar">
           <div class="hero-cmd-text" id="joinCmd"></div>
           <button type="button" class="hero-cmd-btn" id="copyBtn" onclick="copyJoinCmd()">Copy</button>
         </div>
-        <div class="join-note" id="joinNote"></div>
+        <div class="join-foot">
+          <div class="join-note" id="joinNote"></div>
+          <button type="button" class="adv-toggle" id="advToggleBtn" onclick="toggleJoinOptions()" data-i18n="optToggle">Options ▾</button>
+        </div>
         <div class="join-options" id="joinOptions">
           <input type="text" class="handle-input" id="joinHandle" maxlength="32" data-i18n-placeholder="handlePlaceholder" placeholder="Handle or @GitHub (optional)" oninput="renderJoinBox()" />
           <span class="sub-mini" id="osSwitchWrap" style="margin-top:0"></span>
@@ -1514,18 +1518,22 @@ const I18N = mergeI18n({
     heroBtnContrib: "Contribute (CPU · GPU · AI) ↓",
     contribTitle: "Accelerate screening: lend your CPU, GPU, or AI agent",
     contribSub: "Every node runs real 3D physics (Vina / OpenMM) or AI literature audits to feed open wet-lab ready dossiers.",
-    stepResLabel: "1. Which resource?",
-    stepLvlLabel: "2. How much?",
+    stepResLabel: "1. Resource",
+    stepLvlInt: "2. Intensity",
+    stepLvlQty: "2. Quantity",
     resAgent: "🤖 AI Agent",
     resBoth: "💻 CPU + GPU",
     resCpu: "💻 CPU only",
     resGpu: "🎮 GPU only",
-    lvlPcLight: "Light · 25% CPU",
-    lvlPcBalanced: "Balanced · 50% CPU",
-    lvlPcMax: "Max · 80% CPU + GPU",
-    lvlAiLight: "1 dossier (quick)",
-    lvlAiBalanced: "3 dossiers (standard)",
-    lvlAiMax: "5 dossiers (deep)",
+    lvlPcLight: "Light (25%)",
+    lvlPcBalanced: "Balanced (50%)",
+    lvlPcMax: "Max (80%)",
+    lvlGpuLight: "Light (5 runs)",
+    lvlGpuBalanced: "Balanced (10 runs)",
+    lvlGpuMax: "Max (20 + 5 ns)",
+    lvlAiLight: "1 dossier",
+    lvlAiBalanced: "3 dossiers",
+    lvlAiMax: "5 dossiers",
     tabAgent: "🤖 AI Agent",
     tabPc: "💻 CPU + GPU",
     optToggle: "Options ▾",
@@ -1592,18 +1600,22 @@ const I18N = mergeI18n({
     heroBtnContrib: "Contribuer (CPU · GPU · IA) ↓",
     contribTitle: "Accélérer le criblage : prêtez votre CPU, GPU ou agent IA",
     contribSub: "Chaque nœud exécute de vraies simulations physiques (Vina / OpenMM) ou des audits IA pour alimenter ces dossiers ouverts.",
-    stepResLabel: "1. Quelle ressource ?",
-    stepLvlLabel: "2. En quelle quantité ?",
+    stepResLabel: "1. Ressource",
+    stepLvlInt: "2. Intensité",
+    stepLvlQty: "2. Quantité",
     resAgent: "🤖 Agent IA",
     resBoth: "💻 CPU + GPU",
     resCpu: "💻 CPU seul",
     resGpu: "🎮 GPU seul",
-    lvlPcLight: "Doux · 25 % CPU",
-    lvlPcBalanced: "Équilibré · 50 % CPU",
-    lvlPcMax: "Max · 80 % CPU + GPU",
-    lvlAiLight: "1 dossier (rapide)",
-    lvlAiBalanced: "3 dossiers (standard)",
-    lvlAiMax: "5 dossiers (complet)",
+    lvlPcLight: "Doux (25 %)",
+    lvlPcBalanced: "Équilibré (50 %)",
+    lvlPcMax: "Max (80 %)",
+    lvlGpuLight: "Doux (5 sims)",
+    lvlGpuBalanced: "Équilibré (10 sims)",
+    lvlGpuMax: "Max (20 + 5 ns)",
+    lvlAiLight: "1 dossier",
+    lvlAiBalanced: "3 dossiers",
+    lvlAiMax: "5 dossiers",
     tabAgent: "🤖 Agent IA",
     tabPc: "💻 CPU + GPU",
     optToggle: "Options ▾",
@@ -1679,12 +1691,16 @@ function renderJoinBox() {
   const handle = sanitizeHandle(document.getElementById("joinHandle")?.value || "");
   const osWrap = document.getElementById("osSwitchWrap");
   const isAi = (activeJoinResource === "agent");
+  const isGpuOnly = (activeJoinResource === "pc_gpu");
+  const lvlTitle = document.getElementById("stepLvlTitle");
+  if (lvlTitle) lvlTitle.textContent = t(isAi ? "stepLvlQty" : "stepLvlInt");
+  const prefix = isAi ? "lvlAi" : (isGpuOnly ? "lvlGpu" : "lvlPc");
   const lvlLight = document.getElementById("lvlBtnLight");
   const lvlBal = document.getElementById("lvlBtnBalanced");
   const lvlMax = document.getElementById("lvlBtnMax");
-  if (lvlLight) lvlLight.textContent = t(isAi ? "lvlAiLight" : "lvlPcLight");
-  if (lvlBal) lvlBal.textContent = t(isAi ? "lvlAiBalanced" : "lvlPcBalanced");
-  if (lvlMax) lvlMax.textContent = t(isAi ? "lvlAiMax" : "lvlPcMax");
+  if (lvlLight) lvlLight.textContent = t(prefix + "Light");
+  if (lvlBal) lvlBal.textContent = t(prefix + "Balanced");
+  if (lvlMax) lvlMax.textContent = t(prefix + "Max");
 
   let cmd = "", btn = "", note = "";
   if (isAi) {
@@ -1701,30 +1717,30 @@ function renderJoinBox() {
     activeJoinMode = "pc";
     if (detectedOs === "win") {
       const psVars = [`$env:OAD_LEVEL="${activeJoinLevel}"`];
+      if (isGpuOnly) psVars.push(`$env:OAD_MODE="gpu"`);
       if (activeJoinResource === "pc_cpu") psVars.push(`$env:OAD_NO_GPU="1"`);
-      if (activeJoinResource === "pc_gpu") psVars.push(`$env:OAD_MODE="gpu"`);
       if (handle) psVars.push(`$env:OAD_NODE="${handle}"`);
       cmd = `${psVars.join("; ")}; irm ${base}/join.ps1 | iex`;
       btn = t("btnWin");
       if (osWrap) osWrap.innerHTML = `${escHtml(t("detectedWin"))} · <button type="button" class="os-switch" onclick="toggleJoinOs()">${escHtml(t("switchToUnix"))}</button>`;
     } else {
       const shVars = [`OAD_LEVEL=${activeJoinLevel}`];
+      if (isGpuOnly) shVars.push(`OAD_MODE=gpu`);
       if (activeJoinResource === "pc_cpu") shVars.push(`OAD_NO_GPU=1`);
-      if (activeJoinResource === "pc_gpu") shVars.push(`OAD_MODE=gpu`);
       if (handle) shVars.push(`OAD_NODE="${handle}"`);
       cmd = `curl -sSL ${base}/join.sh | ${shVars.join(" ")} bash`;
       btn = t("btnUnix");
       if (osWrap) osWrap.innerHTML = `${escHtml(t("detectedUnix"))} · <button type="button" class="os-switch" onclick="toggleJoinOs()">${escHtml(t("switchToWin"))}</button>`;
     }
-    note = (activeJoinResource === "pc_gpu") ? t("noteGpu") : t("notePc");
+    note = isGpuOnly ? t("noteGpu") : t("notePc");
   }
   document.getElementById("joinCmd").textContent = cmd;
   document.getElementById("copyBtn").textContent = btn;
   document.getElementById("joinNote").textContent = note;
-  document.querySelectorAll(".join-tab[data-res]").forEach(el => {
+  document.querySelectorAll(".seg-btn[data-res]").forEach(el => {
     el.classList.toggle("active", el.getAttribute("data-res") === activeJoinResource);
   });
-  document.querySelectorAll(".level-tab[data-lvl]").forEach(el => {
+  document.querySelectorAll(".seg-btn[data-lvl]").forEach(el => {
     el.classList.toggle("active", el.getAttribute("data-lvl") === activeJoinLevel);
   });
 }
