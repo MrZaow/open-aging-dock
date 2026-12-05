@@ -3675,5 +3675,1031 @@
     "audited_by": "agent-8df1e0",
     "agent_tool": "claude-code",
     "model": "claude-opus-5"
+  },
+  "15pgdh_CHEMBL59748": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Dual COX (IC50=7.2 uM) / 5-LOX (2.8 uM) inhibitor with 43% PO rat foot edema inhibition at 33 mg/kg (PMID 2113951) directly antagonizing PGE2 synthesis on 15-PGDH, plus Dundee beta-keto/anhydride (72) & MLSMR Dye 11 (1052) alerts.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL59748.md",
+    "audited_at_utc": "2026-12-05T12:59:50.055237+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "15pgdh_CHEMBL46745": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Potent ~8.6 nM (0.003 ug/mL) HIV-1 reverse transcriptase inhibitor (PMID 7538590) with 17-40 nM antiviral potency, 10 ug/mL MT-4 cytotoxicity, MLSMR Ketone alert (1029), and <0.25 hr mouse T1/2 in series.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL46745.md",
+    "audited_at_utc": "2026-12-05T12:59:49.962105+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "15pgdh_CHEMBL3310753": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "15-PGDH Vina -10.366 kcal/mol, QED 0.800, 0 alerts, rat mGlu5 PAM EC50=1199 nM (PMID 24961642), but UNSTABLE_EJECTED in MD (4.538 A) and lacks 15-PGDH/hERG/CYP data.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL3310753.md",
+    "audited_at_utc": "2026-12-05T12:59:49.886219+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "15pgdh_CHEMBL52390": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "15-PGDH Vina -10.367 kcal/mol, tight STABLE_BINDER MD (1.288 A), 3 polar contacts, only 44.3% CB1 displacement at 10 uM (PMID 11960486); Dundee hydantoin alert (102), lacks 15-PGDH/COX/hERG/CYP data.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL52390.md",
+    "audited_at_utc": "2026-12-05T12:59:49.814411+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "15pgdh_CHEMBL37446": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "15-PGDH Vina -10.373 kcal/mol, STABLE_BINDER MD (2.226 A, -47.25 kcal/mol), NaV1.2 IC50=4.6 uM (PMID 8691482) in 46-64 nM Na+-channel series (CHEMBL92977/282833); 3 alerts (63/1040/Dye 11 1052), PSA 32.34 A2 CNS/hERG/NaV1.5 gap.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL37446.md",
+    "audited_at_utc": "2026-12-05T12:59:49.739604+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "15pgdh_CHEMBL48575": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "15-PGDH Vina -10.410 kcal/mol, STABLE_BINDER MD (1.971 A), 21% human HSL inhibition (PMID 15026062) in a 19-97 nM covalent carbazate HSL series (CHEMBL48987/51075); MLSMR Ketone (1029) & Hetero_hetero (1064) alerts; no 15-PGDH/hERG/stability data.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL48575.md",
+    "audited_at_utc": "2026-12-05T12:59:49.658329+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "15pgdh_CHEMBL33702": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Strong 15-PGDH docking (-10.413 kcal/mol), STABLE_BINDER MD (2.503 A, -36.39 kcal/mol), 4 polar contacts, <50% 5-LOX at 10 uM (PMID 3090264); 2 chain alerts (63/1040), zero 15-PGDH/COX/hERG/CYP data.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL33702.md",
+    "audited_at_utc": "2026-12-05T12:59:49.580461+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "15pgdh_AI_DES_6a036148": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Novel AI-designed peripheral pyrazole-COOH (0 ChEMBL >=70% hits, PubChem CID 0): Vina -10.418 kcal/mol, 6 polar contacts, STABLE_BINDER MD (2.017 A, -33.8 kcal/mol), QED 0.682; unsynthesized with 0 experimental 15-PGDH/COX/hERG data.",
+    "dossier_path": "dossiers/15pgdh_AI_DES_6a036148.md",
+    "audited_at_utc": "2026-12-05T12:59:49.349484+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "15pgdh_CHEMBL43052": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Clean peripheral -COOH candidate: Vina -10.459 kcal/mol, SER138_A contact, STABLE_BINDER MD (2.361 A, -38.19 kcal/mol), 0 alerts, only 31 uM neutrophil adhesion (PMID 7752189); lacks 15-PGDH, COX-1/2, hERG, CYP data.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL43052.md",
+    "audited_at_utc": "2026-12-05T12:59:49.276764+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "15pgdh_CHEMBL4299885": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Salt-free parent of CHEMBL4127153/CHEMBL4125688 (100% sim, PMID 29724589): potent 9.7-13.1 nM CaSR calcimimetic, 85.1-87.5% CYP2D6 inhibition, hepatic CL 171-421 mL/min/g, ALogP 5.79, PSA 15.27 A2.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL4299885.md",
+    "audited_at_utc": "2026-12-05T12:59:49.206403+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "15pgdh_CHEMBL53061": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Chalcone-thiazolidinedione with 5 alerts (Dundee Michael acceptor 113, thioester 154, MLSMR vinyl michael acceptor1 1069, Dye 9 PAINS 1053, Ketone 1029) and 99% PO glucose normalization at 25 mg/kg in mice (PMID 1588563).",
+    "dossier_path": "dossiers/15pgdh_CHEMBL53061.md",
+    "audited_at_utc": "2026-12-05T12:59:49.134997+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "15pgdh_CHEMBL57515": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Strong 15-PGDH docking (-10.488 kcal/mol), SER138_A contact, tight STABLE_BINDER MD (1.064 A), QED 0.792, 0 alerts; only avian anticoccidial feed data (PMID 1635056/8411009/2061927), zero 15-PGDH/mammalian safety data.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL57515.md",
+    "audited_at_utc": "2026-12-05T12:59:48.909827+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "15pgdh_CHEMBL57668": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Strong 15-PGDH docking (-10.489 kcal/mol), STABLE_BINDER MD (1.255 A, -41.5 kcal/mol), 0 alerts, but Ki=107 nM rat SERT and 64% alpha-1 inhibition at 1 uM (PMID 11459653) in 16-21 nM SERT series; PSA 27.82 A2/ALogP 4.98 CNS/hERG risk.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL57668.md",
+    "audited_at_utc": "2026-12-05T12:59:48.827373+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "15pgdh_CHEMBL52981": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Chalcone-thiazolidinedione with 5 alerts (Dundee Michael acceptor 113, thioester 154, MLSMR vinyl michael acceptor1 1069, Dye 9 PAINS 1053, Ketone 1029) and 5 mg/kg PO mouse euglycemic activity (PMID 1588563).",
+    "dossier_path": "dossiers/15pgdh_CHEMBL52981.md",
+    "audited_at_utc": "2026-12-05T12:59:48.748453+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "15pgdh_CHEMBL36383": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "15-PGDH Vina -10.585 kcal/mol with SER138_A contact and 0 alerts, but MARGINAL_BINDER MD (3.065 A) and potent 0.1-0.2 mg/kg mouse glucose normalization (PMID 2033578; glitazone/PPAR-gamma risk); no 15-PGDH/PPAR/hERG data.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL36383.md",
+    "audited_at_utc": "2026-12-05T12:59:48.666148+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "15pgdh_CHEMBL58786": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Strong 15-PGDH docking (-10.628 kcal/mol), tight STABLE_BINDER MD (1.036 A), 0 alerts, inactive at 10 uM on ER-alpha/beta (PMID 11459665); cousin CHEMBL58714 hits ER-alpha Ki=20 nM, ALogP 5.03 (1 Ro5), no 15-PGDH/hERG/CYP data.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL58786.md",
+    "audited_at_utc": "2026-12-05T12:59:48.583997+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "15pgdh_CHEMBL56570": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Strong 15-PGDH docking (-10.712 kcal/mol), STABLE_BINDER MD (2.229 A), 0 alerts; rat SERT Ki=855 nM (PMID 11459653) but diastereomer CHEMBL57668 hits SERT at 107 nM and cousins at 16-21 nM; PSA 27.82 A2/ALogP 4.98 CNS/hERG gap.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL56570.md",
+    "audited_at_utc": "2026-12-05T12:59:48.503974+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "15pgdh_CHEMBL42679": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Irreversible covalent human neutrophil elastase suicide inactivator (Kobs/[I]=1580 M-1s-1, PMID 2738894) with reactive BMS sulfonyl_heteroatom (alert 318), phthalimide (133), Hetero_hetero (1064), and MARGINAL_BINDER MD (3.386 A).",
+    "dossier_path": "dossiers/15pgdh_CHEMBL42679.md",
+    "audited_at_utc": "2026-12-05T12:59:48.421482+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "15pgdh_CHEMBL107531": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Strong 15-PGDH docking (-11.154 kcal/mol), STABLE_BINDER MD (1.135 A), QED 0.877, 0 alerts; only rat anti-ischemic/aorta records (PMID 8568821; 1.3 uM vs 1.3 mM unit gap with CHEMBL305347), no 15-PGDH/hERG/CYP data.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL107531.md",
+    "audited_at_utc": "2026-12-05T12:59:48.307882+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "cd38_CHEMBL100180": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "UNCERTAIN_NEEDS_DATA: CD38 docking -10.486 kcal/mol & tight MD STABLE_BINDER (1.155 A), but confirmed 200 nM squalene synthase inhibitor (PMID 8709131) with 0.6 nM analogs & zero CD38/hERG/hepatotoxicity data.",
+    "dossier_path": "dossiers/cd38_CHEMBL100180.md",
+    "audited_at_utc": "2026-12-05T12:58:25.207675+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "cd38_CHEMBL114440": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "UNCERTAIN_NEEDS_DATA: CD38 docking -10.533 kcal/mol (3 polar contacts) & MD STABLE_BINDER (2.079 A), 0 alerts, inactive on Lck (IC50 > 40 uM, PMID 12139450), but 460-730 nM Lck cousins & zero CD38/hERG/ADMET data.",
+    "dossier_path": "dossiers/cd38_CHEMBL114440.md",
+    "audited_at_utc": "2026-12-05T12:58:25.140254+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "cd38_CHEMBL58005": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "REJECTED_CLINICAL_SAFETY: Potent in vivo positive cardiac inotrope (dog i.v. ED50 = 0.05 mg/kg for +50% dP/dt max) & cAMP PDE3 inhibitor (IC50 = 1,200 nM, PMID 2822927); arrhythmogenic/mortality risk.",
+    "dossier_path": "dossiers/cd38_CHEMBL58005.md",
+    "audited_at_utc": "2026-12-05T12:58:25.085986+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "cd38_CHEMBL42043": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "REJECTED_CLINICAL_SAFETY: Cytotoxic camptothecin-class anticancer agent (GI50 = 1,000-7,500 nM across 7 human tumor lines, PMID 10397491; 200 nM 56-line analog CHEMBL332863); unacceptable for preventive use.",
+    "dossier_path": "dossiers/cd38_CHEMBL42043.md",
+    "audited_at_utc": "2026-12-05T12:58:25.027099+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "cd38_CHEMBL126717": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "UNCERTAIN_NEEDS_DATA: CD38 docking -10.561 kcal/mol & tight MD STABLE_BINDER (1.142 A), micromolar OTR IC50 = 1.1 uM & V1R 7.9 uM (PMID 1331449), zero CD38/hERG/ADMET data.",
+    "dossier_path": "dossiers/cd38_CHEMBL126717.md",
+    "audited_at_utc": "2026-12-05T12:58:24.925328+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "cd38_CHEMBL40936": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "UNCERTAIN_NEEDS_DATA: CD38 docking -10.563 kcal/mol (3 polar contacts), 0 alerts, Vero MTL > 100 ug/mL & mouse MTD > 200 mg/kg (PMID 8388470), but no MD and zero CD38/hERG/ADMET data.",
+    "dossier_path": "dossiers/cd38_CHEMBL40936.md",
+    "audited_at_utc": "2026-12-05T12:58:24.835372+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "cd38_CHEMBL117674": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Floxacrine antimalarial analog (80.4%, 0/9 PubChem active) but fails 4XJS (-9.95 kcal/mol), lacks Asp155/Thr221, has N-hydroxyl pyridine alert & toxic cousin CHEMBL117590 (PMID 1404226).",
+    "dossier_path": "dossiers/cd38_CHEMBL117674.md",
+    "audited_at_utc": "2026-12-05T12:58:14.369821+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "cd38_CHEMBL60726": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Stable MD (1.74 A, Trp125/Trp189/Glu146/Asp155/Thr221) but carries aryl nitro alerts (Dundee nitro/Dye 16) and 3.1 uM Vasopressin V1a inhibition (PMID 8393113).",
+    "dossier_path": "dossiers/cd38_CHEMBL60726.md",
+    "audited_at_utc": "2026-12-05T12:58:14.305856+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "cd38_CHEMBL110733": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Marginal MD (3.73 A), 4XJS -10.39 kcal/mol, plasma-labile tropane ester alert, lacks Asp155/Glu226, and 51% in vivo 5-HT3 antagonism at 1 mg/kg iv (PMID 1732548).",
+    "dossier_path": "dossiers/cd38_CHEMBL110733.md",
+    "audited_at_utc": "2026-12-05T12:58:14.192669+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "15pgdh_AI_DES_7760a512": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "De novo scaffold (0 ChEMBL >=70%, CID 0) with 4 polar contacts, but borderline docking (-9.776 consensus; 9PFL -9.588 fails cutoff), Tanimoto 0.3623, and 2-hydroxybenzimidazole tautomerism.",
+    "dossier_path": "dossiers/15pgdh_AI_DES_7760a512.md",
+    "audited_at_utc": "2026-12-05T12:58:09.281309+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "15pgdh_AI_DES_050176fc": {
+    "verdict": "PROMISING_NOVEL",
+    "one_line_reason": "True de novo biaryl-CPA (0 ChEMBL >=70%, PubChem CID 0) with QED 0.8922, both conformations passing -9.74 (-10.053 consensus), NAD302_A contact, and peripheral -COOH.",
+    "dossier_path": "dossiers/15pgdh_AI_DES_050176fc.md",
+    "audited_at_utc": "2026-12-05T12:58:09.22889+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "15pgdh_CHEMBL3310886": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Human GSTA1 inhibitor (IC50 180 nM, PMID 30542530) & Caco2 cytotoxic (LC50 31.4 uM, PMID 25002233); benzophenone Ketone alert, 1.40 kcal/mol spread (9PFL -9.39 fails cutoff).",
+    "dossier_path": "dossiers/15pgdh_CHEMBL3310886.md",
+    "audited_at_utc": "2026-12-05T12:58:09.152729+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "15pgdh_CHEMBL34284": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Clean alerts & peripheral acid with 4 polar contacts (NAD302_A), weak 5-LOX inhibition (50% at 10 uM, PMID 3090264), but flexible (7 RotB) and MD MARGINAL_BINDER (RMSD 4.011 A).",
+    "dossier_path": "dossiers/15pgdh_CHEMBL34284.md",
+    "audited_at_utc": "2026-12-05T12:58:07.859467+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "15pgdh_AI_DES_fbdd1794": {
+    "verdict": "PROMISING_NOVEL",
+    "one_line_reason": "True de novo scaffold (0 ChEMBL >=70%, PubChem CID 0) with -10.111 kcal/mol (0.091 spread), 3 polar contacts, peripheral -COOH, and acylated azetidine eliminating NR2B amine liability.",
+    "dossier_path": "dossiers/15pgdh_AI_DES_fbdd1794.md",
+    "audited_at_utc": "2026-12-05T12:58:07.788213+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "15pgdh_CHEMBL58099": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "CNS-penetrant (TPSA 39.3 A2) oral antipsychotic/neuroleptic: Dopamine D2 Ki 120 nM & in vivo mouse apomorphine ED50 18 mg/kg p.o. (PMID 2902226); 1 polar contact.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL58099.md",
+    "audited_at_utc": "2026-12-05T12:58:07.737912+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "15pgdh_CHEMBL54920": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Darglitazone alkenyl-TZD series with potent oral hypoglycemic activity (84% at 0.5 mg/kg, 74% at 0.25 mg/kg in ob/ob mice, PMID 1588563), TZD CHF/bone-loss liabilities, and 9PFM failing cutoff (-9.701).",
+    "dossier_path": "dossiers/15pgdh_CHEMBL54920.md",
+    "audited_at_utc": "2026-12-05T12:58:07.66817+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "15pgdh_CHEMBL58486": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Human ERalpha (Ki 210 nM) & ERbeta (Ki 660 nM) ligand (PMID 11459665) with high lipophilicity (ALogP 5.52, TPSA 36.4 A2), 1 polar contact, 1.03 kcal/mol spread, no MD.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL58486.md",
+    "audited_at_utc": "2026-12-05T12:58:06.292951+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "15pgdh_CHEMBL55722": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "CNS-penetrant (TPSA 42.8 A2) SSRI series: SERT Ki 152 nM (PMID 11459653), diastereomer CHEMBL418093 Ki 22 nM, and human SERT analogues IC50 3-65 nM.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL55722.md",
+    "audited_at_utc": "2026-12-05T12:58:06.238007+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "15pgdh_CHEMBL35997": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "MD STABLE_BINDER (2.10 A, -36.0 kcal/mol), 6 polar contacts & NCI-60 inactive, but inhibits human 5a-reductase type 2 (Ki 1.0 uM, PMID 7837223) with di-benzophenone Ketone alert.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL35997.md",
+    "audited_at_utc": "2026-12-05T12:58:06.171533+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "15pgdh_CHEMBL55019": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Darglitazone TZD series (0.5 mg/kg oral hypoglycemic in mice, PMID 1588563); close cousin CHEMBL59132 is 3-4 nM PPARgamma super-agonist with TZD CHF/bone-loss safety liabilities.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL55019.md",
+    "audited_at_utc": "2026-12-05T12:58:06.025324+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "cd38_CHEMBL101642": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Covalent Lossen-rearrangement suicide inactivator of neutrophil elastase (kobs/[I] 25000 M-1) & chymotrypsin (3300 M-1, PMID 10636236); N-mesyloxyphthalimide alerts.",
+    "dossier_path": "dossiers/cd38_CHEMBL101642.md",
+    "audited_at_utc": "2026-12-05T12:57:12.793104+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "cd38_CHEMBL59748": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Orally active dual 5-LOX (2.8 uM) / COX (7.2 uM) NSAID lead (43% rat edema inhibition at 33 mg/kg po, PMID 2113951) with beta-keto/anhydride alert and 4XJS -9.92 kcal/mol.",
+    "dossier_path": "dossiers/cd38_CHEMBL59748.md",
+    "audited_at_utc": "2026-12-05T12:57:12.734305+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "cd38_CHEMBL31823": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Borderline MD (2.995 A), lacks Trp125/Trp189 pi-stacking, and shows 398 nM human Oxytocin receptor Ki (PMID 11992786; analogs 40-63 nM) with no CD38 data.",
+    "dossier_path": "dossiers/cd38_CHEMBL31823.md",
+    "audited_at_utc": "2026-12-05T12:57:12.643867+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "cd38_CHEMBL101950": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "REJECTED_CLINICAL_SAFETY: Potent broad-spectrum systemic fluoroquinolone antibacterial (E. coli MIC = 0.2 ug/mL, S. aureus 0.4 ug/mL, PMID 7636859); unacceptable geriatric fluoroquinolone toxicities, microbiome destruction & AMR.",
+    "dossier_path": "dossiers/cd38_CHEMBL101950.md",
+    "audited_at_utc": "2026-12-05T12:56:57.240298+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "cd38_CHEMBL125853": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "REJECTED_CLINICAL_SAFETY: Cardiac PDE3 inhibitor (IC50 = 8,000 nM, AID 159204) with demonstrated in vivo canine positive inotropy (+36% myocardial contractile force, +7% HR at 1.875 mg/kg i.v., PMID 2153210); borderline MD RMSD (2.881 A).",
+    "dossier_path": "dossiers/cd38_CHEMBL125853.md",
+    "audited_at_utc": "2026-12-05T12:56:57.164925+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "cd38_CHEMBL3318280": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "UNCERTAIN_NEEDS_DATA: CD38 docking -10.583 kcal/mol & MD STABLE_BINDER (1.728 A), 0 alerts, 87.5% HEK293T viability at 5 uM (PMID 25027940), but weak MD energy (-19.55 kcal/mol), PRMT5/1 cousin & zero CD38/hERG data.",
+    "dossier_path": "dossiers/cd38_CHEMBL3318280.md",
+    "audited_at_utc": "2026-12-05T12:56:57.099273+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "cd38_CHEMBL97303": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "UNCERTAIN_NEEDS_DATA: Tight CD38 docking (-10.6 kcal/mol) & MD STABLE_BINDER (1.081 A), weak 3.1-11.4 uM C3aR antagonist (PMID 11597407), zero CD38/hERG/ADMET data.",
+    "dossier_path": "dossiers/cd38_CHEMBL97303.md",
+    "audited_at_utc": "2026-12-05T12:56:57.025244+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "cd38_CHEMBL39033": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Sub-micromolar human cytotoxicity (A549 IC50 440 nM, SK-OV-3 560 nM, PMID 9873387) in a beta-tubulin antimitotic poison series (10-80 nM analogs, PMID 15546733).",
+    "dossier_path": "dossiers/cd38_CHEMBL39033.md",
+    "audited_at_utc": "2026-12-05T12:56:12.557771+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "cd38_CHEMBL4299885": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "100% topological match to CHEMBL4127153/4125688: 9.7-13.1 nM CaSR modulator, 85-87.5% CYP2D6 inhibition, extreme HLM clearance (171-421 mL/min/g, PMID 29724589), ALogP 5.79.",
+    "dossier_path": "dossiers/cd38_CHEMBL4299885.md",
+    "audited_at_utc": "2026-12-05T12:56:12.500281+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "cd38_CHEMBL105277": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Cytotoxic naphthalimide DNA-intercalator (phthalimide + Dye 8 alerts) active in 10/10 cancer cell assays (IC50 850-4273 nM across A549/L1210/MCF7/WiDr, PMID 10956214).",
+    "dossier_path": "dossiers/cd38_CHEMBL105277.md",
+    "audited_at_utc": "2026-12-05T12:56:12.439285+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "cd38_CHEMBL96138": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Stable MD (1.44 A, -38.7 kcal/mol, Trp125/Trp189/Glu146/Thr221) and weak C3aR (32 uM, PMID 11597407), but carries Dundee imine alert and lacks Asp155/Glu226 and SAR cousins.",
+    "dossier_path": "dossiers/cd38_CHEMBL96138.md",
+    "audited_at_utc": "2026-12-05T12:56:12.318048+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "15pgdh_CHEMBL3310925": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Clean alerts & peripheral TPSA (101 A2), weak PDK1 inhibition (30% at 10 uM, PMID 24856302), but 1.23 kcal/mol docking spread (9PFM -9.67 fails cutoff) and no MD.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL3310925.md",
+    "audited_at_utc": "2026-12-05T12:55:53.810438+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "15pgdh_CHEMBL55977": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Racemic englitazone (Phase 2 TZD; enantiomer PPARgamma EC50 1.0 uM), Dundee thioester alert, TZD bone/fluid safety liabilities, 2 polar contacts, no MD/15-PGDH data.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL55977.md",
+    "audited_at_utc": "2026-12-05T12:55:53.752369+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "15pgdh_CHEMBL32740": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Potent human oxytocin receptor antagonist (Ki 125.9 nM, PMID 11992786) with 2.14 kcal/mol docking spread (9PFM -9.22 fails cutoff), 1 polar contact, and no MD.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL32740.md",
+    "audited_at_utc": "2026-12-05T12:55:53.665397+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "15pgdh_CHEMBL58774": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "NK1/Substance-P antagonist (IC50 1.13 uM) with high ALogP (5.39), very low TPSA (21.3 A2), and MD MARGINAL_BINDER (RMSD 3.62 A, -19.7 kcal/mol).",
+    "dossier_path": "dossiers/15pgdh_CHEMBL58774.md",
+    "audited_at_utc": "2026-12-05T12:55:53.575616+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "cd38_CHEMBL41645": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "UNCERTAIN_NEEDS_DATA: Strong CD38 docking (-10.607 kcal/mol) & tight MD (1.107 A STABLE_BINDER), oral mouse MTD > 200 mg/kg (PMID 8388470), but Vero MTL = 12.5 ug/mL & zero CD38/hERG data.",
+    "dossier_path": "dossiers/cd38_CHEMBL41645.md",
+    "audited_at_utc": "2026-12-05T12:55:53.315221+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "cd38_CHEMBL120849": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "UNCERTAIN_NEEDS_DATA: CD38 docking -10.608 kcal/mol & MD STABLE_BINDER (2.617 A), but confirmed 278-479 nM TRPV1 antagonist (PMID 14505681) with 11.5 nM TRPV1 analog & zero CD38/hERG data.",
+    "dossier_path": "dossiers/cd38_CHEMBL120849.md",
+    "audited_at_utc": "2026-12-05T12:55:53.246071+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "cd38_CHEMBL38599": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "UNCERTAIN_NEEDS_DATA: Strong CD38 docking (-10.615 kcal/mol) and stable MD (1.652 A), only weak guinea pig trachealis data (IC50 > 2 uM), high alogp (4.87), zero CD38/hERG/ADMET data.",
+    "dossier_path": "dossiers/cd38_CHEMBL38599.md",
+    "audited_at_utc": "2026-12-05T12:55:53.18914+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "nlrp3_CHEMBL111476": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "REJECTED_CLINICAL_SAFETY: Sub-nanomolar dual steroid 5-alpha-reductase inhibitor (type 2 IC50 < 0.1 nM, type 1 IC50 = 7.9 nM, PMID 7650670); severe endocrine/anti-androgenic toxicity.",
+    "dossier_path": "dossiers/nlrp3_CHEMBL111476.md",
+    "audited_at_utc": "2026-12-05T12:55:53.096192+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "cd38_CHEMBL31478": {
+    "verdict": "PROMISING_NOVEL",
+    "one_line_reason": "High QED (0.82), 0 Ro5/alerts, stable MD (0.90 A, -34.0 kcal/mol), 4XJT -11.41 kcal/mol, inactive in platelet assays (PMID 11378363) and 0/3 PubChem active.",
+    "dossier_path": "dossiers/cd38_CHEMBL31478.md",
+    "audited_at_utc": "2026-12-05T12:55:04.457256+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "cd38_CHEMBL4301095": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Stable MD (2.21 A) but 100% topological match to CHEMBL4127696 (TRPV1 IC50 1.3 uM, PMID 29887511) in a 29-86 nM TRPV1 / high-CL (130-716 mL/min/kg) series.",
+    "dossier_path": "dossiers/cd38_CHEMBL4301095.md",
+    "audited_at_utc": "2026-12-05T12:55:04.385279+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "cd38_CHEMBL94661": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "100% topological match to CHEMBL1202891 (5-HT2B -Log KB 9.75 / 0.18 nM, 5-HT2C Ki 2.09 nM, 5-HT2A Ki 3.55 nM, PMID 8709108) plus marginal 3.24 A MD.",
+    "dossier_path": "dossiers/cd38_CHEMBL94661.md",
+    "audited_at_utc": "2026-12-05T12:55:04.31499+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "cd38_CHEMBL94579": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Strong MD (-38.1 kcal/mol, 1.12 A) but has Dundee imine alert, lacks Trp125/Glu226, 0 cousins, and 3.8 uM human neutrophil C3aR inhibition (PMID 11597407).",
+    "dossier_path": "dossiers/cd38_CHEMBL94579.md",
+    "audited_at_utc": "2026-12-05T12:55:04.207069+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "15pgdh_CHEMBL43543": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Fluorenylbutoxybenzoic acid (PMID 7752189); weak neutrophil adhesion inhibition (15.6-36.4 uM, endothelial LD50 >1 mM) but ALogP 5.36, Dundee long-chain alert, 2 polar contacts, no MD/15-PGDH data.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL43543.md",
+    "audited_at_utc": "2026-12-05T12:54:49.837877+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "15pgdh_CHEMBL34331": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Racemic prenylated flavanone (shinflavanone); ALogP 5.79, 1 polar contact, BMS flavanoid alert, osteoclast CC50 16.8 ug/mL (PMID 10360751) & enantiomer PTP1B IC50 5 uM.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL34331.md",
+    "audited_at_utc": "2026-12-05T12:54:49.783727+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "15pgdh_CHEMBL60993": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Direct PGE2 pathway antagonism: documented COX inhibitor (IC50 3.4 uM) & 5-LOX inhibitor (IC50 9.3 uM, PMID 2113951) with Dundee beta-keto/anhydride structural alert.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL60993.md",
+    "audited_at_utc": "2026-12-05T12:54:49.713251+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "15pgdh_CHEMBL59969": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "B. subtilis DNA Pol III inhibitor (Ki 1.34 uM, PMID 10354411); fragment-like (MW 257, ALogP 1.31) & MD STABLE_BINDER (1.73 A), needs 15-PGDH assay & human Pol counter-screen.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL59969.md",
+    "audited_at_utc": "2026-12-05T12:54:49.615154+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "nlrp3_AI_DES_3c89bdab": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "UNCERTAIN_NEEDS_DATA: De novo AI-designed aryl-indazole carboxylic acid (-9.606 kcal/mol, 16 contacts/4 polar) absent from ChEMBL & PubChem (CID 0); zero MD, NLRP3, COX, or ADMET/hERG data.",
+    "dossier_path": "dossiers/nlrp3_AI_DES_3c89bdab.md",
+    "audited_at_utc": "2026-12-05T12:54:49.040793+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "nlrp3_CHEMBL112841": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "REJECTED_CLINICAL_SAFETY: Dual sub-100 nM CNS serotonergic ligand with 5-HT1A Ki = 5.5 nM (AID 3840) and SERT Ki = 72.0 nM (AID 187171, PMID 10576696); unacceptable geriatric CNS/serotonergic toxicity.",
+    "dossier_path": "dossiers/nlrp3_CHEMBL112841.md",
+    "audited_at_utc": "2026-12-05T12:54:48.974974+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "nlrp3_CHEMBL94669": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "REJECTED_CLINICAL_SAFETY: Potent antifolate DHFR inhibitor (Log 1/C = 7.85, ~14 nM, PMID 1895302) bearing a reactive electrophilic sulfonyl fluoride (-SO2F) warhead (6 Glaxo/BMS/MLSMR alerts).",
+    "dossier_path": "dossiers/nlrp3_CHEMBL94669.md",
+    "audited_at_utc": "2026-12-05T12:54:48.896764+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "nlrp3_CHEMBL122116": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "REJECTED_CLINICAL_SAFETY: Potent BBB-penetrant D4 dopamine receptor ligand (Ki = 74.0 nM, PMID 10479303) in an 11-32 nM CNS series AND failed 37 C MD (UNSTABLE_EJECTED, RMSD 4.868 A).",
+    "dossier_path": "dossiers/nlrp3_CHEMBL122116.md",
+    "audited_at_utc": "2026-12-05T12:54:48.813982+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "cd38_CHEMBL98873": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "BBB-penetrant (PSA 15.27 A2) anticancer cytotoxic series with LC50 20-25 uM across D283/A172/T98G glioma lines (PMID 9873641; analog LC50 8 uM) and no normal-cell TI.",
+    "dossier_path": "dossiers/cd38_CHEMBL98873.md",
+    "audited_at_utc": "2026-12-05T12:53:47.343113+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "cd38_CHEMBL96753": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Sub-nanomolar 5-HT2B antagonist (-Log KB = 9.16, ~0.69 nM, PMID 8709108) in a 0.18-3.5 nM pan-5-HT2A/2B/2C series; severe valvulopathy/CNS risk.",
+    "dossier_path": "dossiers/cd38_CHEMBL96753.md",
+    "audited_at_utc": "2026-12-05T12:53:47.27461+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "cd38_CHEMBL125406": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Marginal MD binder (RMSD 3.25 A, lacks Thr221/Glu226) with 3.0 uM Oxytocin receptor off-target (PMID 1331449, cousin Ki 1.0 uM PMID 20550119) and no CD38 data.",
+    "dossier_path": "dossiers/cd38_CHEMBL125406.md",
+    "audited_at_utc": "2026-12-05T12:53:47.181412+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "cd38_CHEMBL125343": {
+    "verdict": "PROMISING_NOVEL",
+    "one_line_reason": "Novel camphorsulfonyl spiro-piperidine (-11.67 kcal/mol, MD stable 2.58 A, Trp125/Trp189/Glu146/Asp155/Thr221 contacts) inactive on OT/AVP (>10-100 uM, PMID 1331449) and 0/7 PubChem assays.",
+    "dossier_path": "dossiers/cd38_CHEMBL125343.md",
+    "audited_at_utc": "2026-12-05T12:53:47.05853+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "cd38_CHEMBL4301528": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "UNCERTAIN_NEEDS_DATA: CD38 docking (-10.77 kcal/mol) & MD (2.40 A), but 0 direct data while 100% stereoisomer CHEMBL4127153 hits CaSR (IC50=13.1 nM, PMID 29724589), CYP2D6 (85-88%), CL=171-370 mL/min/g; alogp=5.79, PSA=15.3 A2 hERG risk.",
+    "dossier_path": "dossiers/cd38_CHEMBL4301528.md",
+    "audited_at_utc": "2026-12-05T12:47:30.572165+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "15pgdh_CHEMBL37232": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "UNCERTAIN_NEEDS_DATA: High-priority peripheral profile (0 alerts, alogp=1.78, TPSA=125.6 A2, 5 polar contacts incl. NAD302_A), but only 1 1983 rat PCA % value (32% at 3 mg/kg, PMID 6137568) and 0 nM/hERG/15-PGDH data.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL37232.md",
+    "audited_at_utc": "2026-12-05T12:47:18.867425+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "cd38_CHEMBL108888": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "UNCERTAIN_NEEDS_DATA: Strong CD38 docking (-10.784 kcal/mol) & MD (1.478 A), but carries 5 acylhydrazide structural alerts (Glaxo R17, MLSMR hydrazine), Pfmrk kinase IC50=400 nM (PMID 20627564), and 0 human safety/CD38 data.",
+    "dossier_path": "dossiers/cd38_CHEMBL108888.md",
+    "audited_at_utc": "2026-12-05T12:47:18.695228+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "15pgdh_CHEMBL49020": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "UNCERTAIN_NEEDS_DATA: Strong 15-PGDH docking (-10.581 kcal/mol, 4 polar contacts incl. NAD302_A) & MD (1.948 A), but only 2 ChEMBL rows (64% CB1 displacement at 10 uM, PMID 11960486), Dundee hydantoin alert (id=102), and 0 nM/hERG/15-PGDH data.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL49020.md",
+    "audited_at_utc": "2026-12-05T12:47:18.240105+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "cd38_CHEMBL125516": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "UNCERTAIN_NEEDS_DATA: 0 alerts, TPSA=108.6 A2, <10% U-937 toxicity at 100 uM (PMID 12930151), hits Trp125/Trp189/Thr221 (-10.835 kcal/mol), but weak MD interaction (-14.74 kcal/mol, 2.82 A RMSD) and zero CD38/hERG data.",
+    "dossier_path": "dossiers/cd38_CHEMBL125516.md",
+    "audited_at_utc": "2026-12-05T12:47:07.971604+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "15pgdh_CHEMBL32396": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "UNCERTAIN_NEEDS_DATA: 0 alerts, contacts Ser138 & NAD302 (-10.611 kcal/mol, MD 2.34 A), but only 1983 cetaben rat lipid/ACAT data (18% ACAT, PMID 6604816), 8 rot bonds, alogp=4.62, and zero 15-PGDH/ADMET data.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL32396.md",
+    "audited_at_utc": "2026-12-05T12:47:07.810932+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "cd38_CHEMBL116479": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "UNCERTAIN_NEEDS_DATA: 0 alerts, QED=0.718, CD38 docking -10.863 kcal/mol & MD 2.44 A (-36.5 kcal/mol), but only 1 ChEMBL record (NE in neutrophils, PMID 7830278), alogp=4.98, TPSA=42 A2, and zero CD38/hERG data.",
+    "dossier_path": "dossiers/cd38_CHEMBL116479.md",
+    "audited_at_utc": "2026-12-05T12:47:07.660128+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "nlrp3_CHEMBL114453": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "UNSTABLE_EJECTED in NLRP3 MD (4.589 A) AND potent orally bioavailable (F=65%) 8.3 nM 5-HT1A agonist / 10.0 nM SERT inhibitor (PMID 10576696, 16220969).",
+    "dossier_path": "dossiers/nlrp3_CHEMBL114453.md",
+    "audited_at_utc": "2026-12-05T12:46:43.844892+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "nlrp3_CHEMBL38599": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "0 structural alerts and >2000 nM guinea pig trachealis IC50 (CHEMBL1126379), but MARGINAL_BINDER in MD (4.233 A, -18.29 kcal/mol) on a cromakalim K_ATP scaffold.",
+    "dossier_path": "dossiers/nlrp3_CHEMBL38599.md",
+    "audited_at_utc": "2026-12-05T12:46:43.759664+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "nlrp3_CHEMBL62061": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Passes docking (-9.788 kcal/mol) & MD (1.228 A), but has beta-keto/anhydride & Dye 11 alerts plus 100-200 nM COX/5-LOX series risk (CHEMBL62772, PMID 2113951).",
+    "dossier_path": "dossiers/nlrp3_CHEMBL62061.md",
+    "audited_at_utc": "2026-12-05T12:46:43.421259+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "15pgdh_CHEMBL36392": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "REJECTED_CLINICAL_SAFETY: Potent human steroid 5-alpha-reductase type 2 inhibitor PD181795 (Ki = 5.0 nM, IC50 = 53.0 nM < 100 nM threshold, PMIDs 7837223/16420060); major endocrine off-target.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL36392.md",
+    "audited_at_utc": "2026-12-05T12:46:01.304192+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "nlrp3_CHEMBL105081": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "REJECTED_CLINICAL_SAFETY: Picomolar Delta-opioid (Ki = 0.0041 nM) & sub-nM Mu-opioid (Ki = 0.72 nM) ligand (7alpha-spirobenzocyclohexylnaltrexone, PMID 9301669); severe CNS opioid off-target.",
+    "dossier_path": "dossiers/nlrp3_CHEMBL105081.md",
+    "audited_at_utc": "2026-12-05T12:46:01.140864+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "cd38_CHEMBL114671": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "UNCERTAIN_NEEDS_DATA: Strong CD38 docking (-10.88 kcal/mol) & MD (1.684 A), but only 1 ChEMBL assay (Lck IC50 > 40 uM, PMID 12139450), 80% cousins hit Lck 460-770 nM, cyclic imide alert (id=133), and 0 CD38/hERG/ADMET data.",
+    "dossier_path": "dossiers/cd38_CHEMBL114671.md",
+    "audited_at_utc": "2026-12-05T12:46:00.792239+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "15pgdh_CHEMBL61304": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "UNCERTAIN_NEEDS_DATA: Rigid 15-PGDH MD (0.93 A, -49.4 kcal/mol) & docking (-10.51 kcal/mol), but only 4 ChEMBL records (Sigma-1 213 nM, 5-HT1A 414 nM, 5-HT2A 590 nM), TPSA=32.3 A2 CNS risk, arylpiperazine hERG liability, zero 15-PGDH/hERG data.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL61304.md",
+    "audited_at_utc": "2026-12-05T12:45:54.280928+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "cd38_CHEMBL96483": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "UNCERTAIN_NEEDS_DATA: Strong CD38 docking (-10.77 kcal/mol) & MD (1.02 A), but only 1 non-nM ChEMBL record (5-HT2B -Log KB < 7.5, PMID 8709108), 71.9% cousins hit 5-HT2A/2B/2C at 0.2-3.5 nM, racemic (4 stereoisomers), zero CD38/hERG data.",
+    "dossier_path": "dossiers/cd38_CHEMBL96483.md",
+    "audited_at_utc": "2026-12-05T12:45:19.695422+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "15pgdh_CHEMBL52708": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "REJECTED_CLINICAL_SAFETY: Unhindered meta-Cl chalcone Michael acceptor (Dundee 113, MLSMR 1069, Dye 9) fused to a TZD glitazone ring (alert 154, PMID 1588563); fatal covalent thiol-reactive/PAINS & DILI class liability.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL52708.md",
+    "audited_at_utc": "2026-12-05T12:44:58.082067+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "cd38_CHEMBL126708": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "UNCERTAIN_NEEDS_DATA: Meets CD38 docking (-10.909 kcal/mol) & MD (1.72 A), but misses Trp125/Trp189/Glu226, has alogp=5.17 (1 Ro5), V1 receptor IC50=790 nM (PMID 1331449), and zero CD38/hERG/ADMET data.",
+    "dossier_path": "dossiers/cd38_CHEMBL126708.md",
+    "audited_at_utc": "2026-12-05T12:44:57.800754+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "15pgdh_CHEMBL59594": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "UNCERTAIN_NEEDS_DATA: Alert-free (0 alerts, QED=0.72) with strong 15-PGDH docking (-10.716 kcal/mol) & MD (1.17 A, -39.76 kcal/mol), but only 1 ChEMBL assay (NK2 Ki=1.58 uM), 74.1% sim to indoramin (alpha1-AR hypotensive), and no 15-PGDH/hERG data.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL59594.md",
+    "audited_at_utc": "2026-12-05T12:44:57.422469+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "nlrp3_CHEMBL109232": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Sub-nanomolar dual steroid 5-alpha-reductase inhibitor (type 2 IC50 < 1.0 nM, type 1 IC50 = 12.9 nM, PMID 7650670) with vinyl michael acceptor1 and catechol alerts.",
+    "dossier_path": "dossiers/nlrp3_CHEMBL109232.md",
+    "audited_at_utc": "2026-12-05T12:44:54.509685+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "nlrp3_CHEMBL105812": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Potent 5-HT3 receptor ligand (Ki = 23.1 nM, PMID 12951088) from a 10-62 nM serotonergic benzimidazole-arylpiperazine series; sub-100 nM off-target precludes repurposing.",
+    "dossier_path": "dossiers/nlrp3_CHEMBL105812.md",
+    "audited_at_utc": "2026-12-05T12:44:54.376397+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "nlrp3_CHEMBL4299885": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Salt-free form of CHEMBL4127153 (CID 145946247): 13.1 nM CaSR agonist (PMID 29724589), 85.1% CYP2D6 inhibition at 0.1 uM, HLM CL 171 mL/min/g, ALogP 5.79.",
+    "dossier_path": "dossiers/nlrp3_CHEMBL4299885.md",
+    "audited_at_utc": "2026-12-05T12:44:54.085644+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "nlrp3_CHEMBL60165": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "UNCERTAIN_NEEDS_DATA: Good drug-likeness (QED=0.815, alogp=2.26) & MD stability (1.37 A), but only 2 1990 ChEMBL assays (COX 6.2 uM, 5-LOX 20 uM, PMID 2113951), 2 structural alerts (Dundee 72, MLSMR 1052), and 0 NLRP3/hERG data.",
+    "dossier_path": "dossiers/nlrp3_CHEMBL60165.md",
+    "audited_at_utc": "2026-12-05T12:44:27.495824+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "nlrp3_CHEMBL98324": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "REJECTED_CLINICAL_SAFETY: Potent Delta-opioid receptor ligand (Ki = 41.0 nM < 100 nM threshold, PMID 11597422); 17-(2-methylallyl)-noroxymorphone morphinan scaffold unsuitable for chronic NLRP3 aging therapy.",
+    "dossier_path": "dossiers/nlrp3_CHEMBL98324.md",
+    "audited_at_utc": "2026-12-05T12:44:27.37436+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "nlrp3_CHEMBL4301095": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "UNCERTAIN_NEEDS_DATA: Strong NLRP3 MD (-44.36 kcal/mol, 1.028 A), but CHEMBL4301095 is a 100% duplicate of CHEMBL4127696 (TRPV1 IC50=1.3 uM, 98% cousin 72 nM, PMID 29887511), alogp=5.11, and 0 hERG/NLRP3 data.",
+    "dossier_path": "dossiers/nlrp3_CHEMBL4301095.md",
+    "audited_at_utc": "2026-12-05T12:44:26.949895+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "15pgdh_CHEMBL58776": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "UNCERTAIN_NEEDS_DATA: Strong 15-PGDH docking (-10.84 kcal/mol) & MD (2.02 A), but TZD glitazone (64.3% sim to englitazone) with only 3 mouse euglycemic records (PMID 1588563), 0 nM data, 2 alerts, racemic diastereomers; needs 15-PGDH IC50 & PPAR-gamma counter-screen.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL58776.md",
+    "audited_at_utc": "2026-12-05T12:43:56.111996+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "cd38_CHEMBL108653": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "UNCERTAIN_NEEDS_DATA: Strong CD38 docking (-10.943 kcal/mol) & MD (1.50 A, -35.89 kcal/mol) and 0 <100 nM direct off-targets across 418 PubChem assays, but Glaxo R17 acylhydrazide/hydrazine alerts (17, 1067), 46 nM TDP1 cousin, and no CD38/Ames/hERG data.",
+    "dossier_path": "dossiers/cd38_CHEMBL108653.md",
+    "audited_at_utc": "2026-12-05T12:43:34.089299+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "15pgdh_CHEMBL60704": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "REJECTED_CLINICAL_SAFETY: Verified antimitotic chalcone (HeLa ED=25 ug/mL, PMID 2362275) carrying unhindered Michael acceptor alerts (Dundee 113, MLSMR 1069); incompatible with chronic geroprotective therapy.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL60704.md",
+    "audited_at_utc": "2026-12-05T12:43:33.740152+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "15pgdh_CHEMBL51813": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "REJECTED_CLINICAL_SAFETY: Unhindered chalcone Michael acceptor (Dundee 113, MLSMR 1069, Dye 9) covalently linked to a TZD glitazone core (alert 154, PMID 1588563); fatal covalent/PAINS reactivity & DILI class risk.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL51813.md",
+    "audited_at_utc": "2026-12-05T12:43:32.357259+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "cd38_CHEMBL47488": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "UNCERTAIN_NEEDS_DATA: Strong CD38 docking (-11.39 kcal/mol) & MD (1.35 A), but only 5 ChEMBL records (KOR Ki=780 nM, MOR Ki=2.2 uM, PMID 14695830), alogp=5.44, TPSA=40.5 A2, zero CD38/hERG/functional opioid data.",
+    "dossier_path": "dossiers/cd38_CHEMBL47488.md",
+    "audited_at_utc": "2026-12-05T12:42:03.876444+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "cd38_CHEMBL42038": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "REJECTED_CLINICAL_SAFETY: 5-C-substituted 20(S)-camptothecin Topo-I poison with verified 210-790 nM GI50 pan-tumor cytotoxicity across 6 cancer cell lines (PMID 10397491).",
+    "dossier_path": "dossiers/cd38_CHEMBL42038.md",
+    "audited_at_utc": "2026-12-05T12:42:03.794417+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "cd38_CHEMBL108500": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "UNCERTAIN_NEEDS_DATA: Strong CD38 docking (-10.943 kcal/mol) & MD (2.642 A), inactive in 6 yeast DNA-repair screens & HIV-1 IN (>100 uM, PMID 9703465), but 5 acylhydrazide/hydrazine alerts (DILI/Ames risk) & 0 mammalian safety/CD38 data.",
+    "dossier_path": "dossiers/cd38_CHEMBL108500.md",
+    "audited_at_utc": "2026-12-05T12:34:09.430345+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "15pgdh_CHEMBL61952": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "REJECTED_CLINICAL_SAFETY: Dual cellular COX (IC50=500 nM) & 5-LOX (600 nM) inhibitor (PMID 2113951) that directly blocks PGE2 synthesis (antagonistic to 15-PGDH) + Dundee beta-keto/anhydride (72) & MLSMR Dye 11 (1052) alerts.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL61952.md",
+    "audited_at_utc": "2026-12-05T12:33:41.269319+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "nlrp3_CHEMBL94506": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "UNCERTAIN_NEEDS_DATA: Strong NLRP3 NACHT docking (-9.686 kcal/mol, delta=0.045), but md_verdict=null, alogp=4.60/TPSA=34.9 A2 (hERG/BBB risk), and 16 uM HeLa Topo II DNA-cleavage activity (PMID 8410993) needing genotoxicity/NLRP3 data.",
+    "dossier_path": "dossiers/nlrp3_CHEMBL94506.md",
+    "audited_at_utc": "2026-12-05T12:33:07.642781+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "cd38_CHEMBL95562": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "REJECTED_CLINICAL_SAFETY: Baker triazine antifolate hitting mammalian DHFR at Log 1/C=8.19 (~6.46 nM, CHEMBL1125208 / PMID 1895302; missed by nM unit filter), with 9-30 nM DHFR cousins & myelosuppression/teratogenicity risk.",
+    "dossier_path": "dossiers/cd38_CHEMBL95562.md",
+    "audited_at_utc": "2026-12-05T12:32:29.02518+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "15pgdh_AI_DES_5e025525": {
+    "verdict": "PROMISING_NOVEL",
+    "one_line_reason": "PROMISING_NOVEL: Novel AI amide-acid (CID=0, QED=0.92), -10.959 kcal/mol (delta=0.029) contacting NAD302/GLN148, MD -38.7 kcal/mol; acylation & -COO- remove D2/D3/cyanamide cousin risks & restrict CNS.",
+    "dossier_path": "dossiers/15pgdh_AI_DES_5e025525.md",
+    "audited_at_utc": "2026-12-05T12:31:54.998059+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini"
+  },
+  "cd38_CHEMBL95326": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Tetrahydro-beta-carboline/tryptoline hit (Vina -10.986) with no <100 nM off-target in ChEMBL, only 13000-20000 nM glioma cytotoxicity, but high lipophilicity (cLogP 5.22).",
+    "dossier_path": "dossiers/cd38_CHEMBL95326.md",
+    "audited_at_utc": "2026-12-05T12:24:08.447264+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-antigravity"
+  },
+  "15pgdh_CHEMBL36832": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Drug-like hit (MW 374.35, cLogP 3.58, QED 0.687, Vina -11.211) with borderline 120 nM human 5-alpha-reductase 2 (CHEMBL1856) inhibition; secondary priority as 15-PGDH has 2 validated finalists.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL36832.md",
+    "audited_at_utc": "2026-12-05T12:24:08.325681+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-antigravity"
+  },
+  "cd38_CHEMBL117309": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Clean physchem hit (MW 356.33, cLogP 3.13, Vina -11.073) with only weak 11000 nM Lck activity in ChEMBL; cyclic imide alert (BRENK=1) and needs Boltz-2 validation.",
+    "dossier_path": "dossiers/cd38_CHEMBL117309.md",
+    "audited_at_utc": "2026-12-05T12:24:08.224362+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-antigravity"
+  },
+  "nlrp3_BROAD_02805": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Phase 2 steroidal SARM MK-0773 (CHEMBL3221237) with sub-nanomolar human Androgen Receptor potency (EC50 0.65 nM) and failed NLRP3 Boltz-2 Wave 2 validation (0.3098).",
+    "dossier_path": "dossiers/nlrp3_BROAD_02805.md",
+    "audited_at_utc": "2026-12-05T12:24:08.08485+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-antigravity"
+  },
+  "nlrp3_BROAD_03081": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Sub-nanomolar human GABA-A receptor agonist/PAM (NS-11394, CHEMBL4476044, Ki 0.12-0.50 nM); severe CNS/dystonia liability unsuitable for systemic NLRP3 repurposing.",
+    "dossier_path": "dossiers/nlrp3_BROAD_03081.md",
+    "audited_at_utc": "2026-12-05T12:24:07.948005+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-antigravity"
   }
 }
