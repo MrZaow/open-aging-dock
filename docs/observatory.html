@@ -394,18 +394,28 @@
     .lab-status { font-size:11.5px; font-weight:600; padding:3px 9px; border-radius:999px; white-space:nowrap; }
     .lab-status.stock { background:var(--accent-soft); color:var(--accent-dark); border:1px solid var(--accent-border); }
     .lab-status.custom { background:var(--warn-soft); color:var(--warn); border:1px solid var(--warn-border); }
-    .lab-kv { display:flex; flex-direction:column; gap:7px; font-size:12.5px; line-height:1.48; color:var(--text-2); }
+    .lab-kv { display:flex; flex-direction:column; gap:6px; font-size:12.5px; line-height:1.48; color:var(--text-2); }
     .lab-kv-row strong { color:var(--text); font-weight:600; }
-    .lab-kv-row code { font-size:11px; overflow-wrap:anywhere; }
-    .lab-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:auto; padding-top:6px; border-top:1px solid var(--border); }
-    .lab-neg-box { margin-top:16px; background:var(--warn-soft); border:1px solid var(--warn-border); border-radius:12px; padding:14px 16px; }
-    .lab-neg-title { font-size:14px; font-weight:700; color:var(--text); margin-bottom:4px; }
-    .lab-neg-sub { font-size:12.5px; color:var(--text-2); line-height:1.5; margin-bottom:10px; }
+    .lab-chips { display:flex; gap:6px; flex-wrap:wrap; }
+    .lab-chip { font-family:var(--mono); font-size:11px; padding:3px 8px; border-radius:6px; border:1px solid var(--border); background:var(--surface-alt); color:var(--text); font-weight:600; }
+    .lab-chip.ok { background:var(--accent-soft); border-color:var(--accent-border); color:var(--accent-dark); }
+    .lab-chip.warn { background:var(--warn-soft); border-color:var(--warn-border); color:var(--warn); }
+    .lab-chem { font-size:12px; color:var(--muted); margin-top:2px; }
+    .lab-chem summary { cursor:pointer; font-weight:600; color:var(--text-2); }
+    .lab-chem-body { margin-top:6px; padding:7px 9px; background:var(--card); border:1px solid var(--border); border-radius:8px; font-family:var(--mono); font-size:11px; overflow-wrap:anywhere; line-height:1.5; }
+    .lab-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:auto; padding-top:8px; border-top:1px solid var(--border); }
+    .lab-neg-details { margin-top:14px; border:1px solid var(--border); border-radius:11px; background:var(--surface-alt); padding:10px 14px; }
+    .lab-neg-details summary { cursor:pointer; font-size:13px; font-weight:600; color:var(--text-2); }
+    .lab-neg-details[open] .lab-neg-grid { margin-top:10px; }
     .lab-neg-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; }
     .lab-neg-item { background:var(--card); border:1px solid var(--border); border-radius:9px; padding:9px 11px; text-decoration:none; color:var(--text); display:flex; flex-direction:column; gap:2px; font-size:12px; line-height:1.4; }
     .lab-neg-item:hover { border-color:var(--border-strong); }
     .lab-neg-item strong { color:var(--text); font-size:12.5px; }
     .lab-neg-item span { color:var(--text-2); }
+    .raw-links-bar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 16px; margin-top:12px; padding-top:12px; border-top:1px solid var(--border); font-size:12.5px; color:var(--text-2); }
+    .raw-links-list { display:flex; flex-wrap:wrap; gap:12px; }
+    .raw-links-list a { color:var(--accent-dark); font-weight:600; text-decoration:none; }
+    .raw-links-list a:hover { text-decoration:underline; }
     .pose-lab-box { background:var(--surface-alt); border:1px solid var(--border); border-radius:9px; padding:9px 11px; margin-bottom:10px; font-size:12px; line-height:1.45; color:var(--text-2); }
     .pose-lab-head { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:4px; }
     .pose-lab-links { display:flex; gap:10px; flex-wrap:wrap; margin-top:5px; font-weight:600; }
@@ -706,7 +716,6 @@ async function refreshTargetTotals() {
       if (typeof renderTabs === "function") renderTabs();
       if (typeof renderCampaignLines === "function") renderCampaignLines();
       if (typeof renderNlrp3Card === "function") renderNlrp3Card();
-      if (typeof renderNlrp3Summary === "function") renderNlrp3Summary();
       if (typeof renderSummaryStats === "function") renderSummaryStats();
     }
   } catch (_e) {}
@@ -1250,6 +1259,13 @@ function showPose(tid, poseId, fromUser = false) {
       enAssay: "THP-1 or BMDM macrophages (LPS + nigericin -> IL-1β ELISA) vs MCC950 (~7.5 nM); note marginal 5 ns MD tail drift (5.20 Å).",
       frAssay: "Macrophages THP-1 ou BMDM (LPS + nigéricine -> ELISA IL-1β) face à MCC950 (~7,5 nM) ; noter la dérive MD 5 ns (5,20 Å).",
       pubchem: "https://pubchem.ncbi.nlm.nih.gov/compound/44351048"
+    },
+    "cd38_CD38_W3_02": {
+      enStatus: "Custom synthesis (AI de novo · CID 0)",
+      frStatus: "Synthèse à façon (IA de novo · inédit PubChem)",
+      enAssay: "Recombinant human CD38 ectodomain (ε-NAD+ -> 300/410 nm fluo) vs 78c (~5-7 nM); Boltz-2 63.3% (~31 nM) & 5 ns water MD 2.37 Å (1.90 Å tail, 33 contacts).",
+      frAssay: "CD38 humain recombinant (ε-NAD+ -> fluo 300/410 nm) face à 78c (~5-7 nM) ; Boltz-2 63,3 % (~31 nM) et MD eau 5 ns 2,37 Å (fin 1,90 Å, 33 contacts).",
+      pubchem: ""
     }
   };
   let labReadyBlock = "";

@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-05T17:39:29.242394+00:00",
+  "generated_at_utc": "2026-12-05T21:01:22.085299+00:00",
   "total_tasks": 58,
   "tier_counts": {
     "primary_audit": 25,
@@ -828,19 +828,19 @@
       "md_rmsd_mean_A": 1.305
     },
     {
-      "task_key": "red_team_audit:cd38_CHEMBL125406",
+      "task_key": "red_team_audit:cd38_CD38_W3_02",
       "task_type": "red_team_audit",
-      "candidate_id": "cd38_CHEMBL125406",
+      "candidate_id": "cd38_CD38_W3_02",
       "target_id": "cd38",
       "target_name": "ADP-ribosyl cyclase/cyclic ADP-ribose hydrolase 1 (CD38)",
-      "mol_id": "CHEMBL125406",
-      "name": "CHEMBL125406",
-      "smiles": "O=S(=O)(c1ccc2ccccc2c1)N1CCC2(C=Cc3ccccc32)CC1",
-      "prior_verdict": "UNCERTAIN_NEEDS_DATA",
-      "prior_reason": "Marginal MD binder (RMSD 3.25 A, lacks Thr221/Glu226) with 3.0 uM Oxytocin receptor off-target (PMID 1331449, cousin Ki 1.0 uM PMID 20550119) and no CD38 data.",
-      "consensus_kcal": -11.397,
-      "md_verdict": "MARGINAL_BINDER",
-      "md_rmsd_mean_A": 3.247
+      "mol_id": "CD38_W3_02",
+      "name": "CD38_W3_02 (phthalazin-1(2H)-one \u00b7 78c scaffold-hop)",
+      "smiles": "COCCO[C@H]1CC[C@H](Nc2n[nH]c(=O)c3c(C)cc(-c4cncs4)cc23)CC1",
+      "prior_verdict": "PROMISING_NOVEL",
+      "prior_reason": "Phtalazinone inedite (0 hit PubChem/ChEMBL, cLogP 3.74 vs 4.35 pour 78c) : Boltz-2 63.3% (GLU226 2.16 A, ~31 nM) et MD 5 ns eau explicite 2.37 A (fin 1.90 A, 33 contacts vs 78c 2.63 A).",
+      "consensus_kcal": -9.698,
+      "md_verdict": "STABLE_EXPLICIT",
+      "md_rmsd_mean_A": 2.368
     },
     {
       "task_key": "de_novo_design:cd38_CHEMBL42038",
