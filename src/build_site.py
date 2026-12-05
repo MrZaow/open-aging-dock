@@ -1984,8 +1984,8 @@ window.addEventListener("DOMContentLoaded", init);
 
 def _build_observatory_html() -> str:
     head = _render_head(
-        "3D Observatory & 6 Aging Targets — OpenAgingLab",
-        "Inspect every crystal pocket, verified 3D ligand pose, 310 K GPU MD score, and AI audit dossier across all 6 aging targets.",
+        "3D Observatory — OpenAgingLab",
+        "Inspect validated aging targets, 3D binding poses, 5 ns explicit-water MD runs, and pre-wet-lab leads.",
         "https://openaginglab.org/observatory.html",
         og_type="website",
         need_3dmol=True,
@@ -1995,9 +1995,9 @@ def _build_observatory_html() -> str:
   <main class="wrap">
     <section class="page-head">
       <div>
-        <div class="hero-eyebrow" data-i18n="obsEyebrow">3D OBSERVATORY · 6 AGING TARGETS</div>
-        <h1 data-i18n-html="obsPageTitle">Explore every target and <em>molecule in 3D</em></h1>
-        <p class="page-lead" data-i18n-html="obsPageLead">Switch targets below to inspect benchmark metrics, filter by GPU MD or AI audit status, and rotate each candidate inside its crystal pocket. <a href="method.html" style="color:var(--accent-dark);font-weight:600">Why 3 / 6 targets stay blocked →</a></p>
+        <div class="hero-eyebrow" data-i18n="obsEyebrow">3D OBSERVATORY</div>
+        <h1 data-i18n-html="obsPageTitle">Inspect <em>molecules in 3D</em></h1>
+        <p class="page-lead" data-i18n-html="obsPageLead">Pick an active target and click any molecule to inspect its 3D binding pose and validation metrics.</p>
       </div>
       <div class="sub-mini" id="updatedAt"></div>
     </section>
@@ -2011,11 +2011,8 @@ def _build_observatory_html() -> str:
         <div class="filter-bar">
           <div class="filter-chips" id="filterChips">
             <button type="button" class="f-chip active" data-filter="all" onclick="setFilter('all')"><span data-i18n="fAll">All</span> <span class="f-count" id="fc-all"></span></button>
-            <button type="button" class="f-chip" data-filter="gpu" onclick="setFilter('gpu')"><span data-i18n="fGpu">🎮 GPU Validated</span> <span class="f-count" id="fc-gpu"></span></button>
-            <button type="button" class="f-chip" data-filter="audited" onclick="setFilter('audited')"><span data-i18n="fAudited">AI Audited</span> <span class="f-count" id="fc-audited"></span></button>
-            <button type="button" class="f-chip" data-filter="ai" onclick="setFilter('ai')"><span data-i18n="fAi">🤖 AI Design</span> <span class="f-count" id="fc-ai"></span></button>
-            <button type="button" class="f-chip" data-filter="broadhub" onclick="setFilter('broadhub')"><span data-i18n="fDrugs">Drugs</span> <span class="f-count" id="fc-broadhub"></span></button>
-            <button type="button" class="f-chip" data-filter="chembl" onclick="setFilter('chembl')"><span data-i18n="fCatalog">Catalog</span> <span class="f-count" id="fc-chembl"></span></button>
+            <button type="button" class="f-chip" data-filter="validated" onclick="setFilter('validated')"><span data-i18n="fValidated">Validated</span> <span class="f-count" id="fc-validated"></span></button>
+            <button type="button" class="f-chip" data-filter="ai" onclick="setFilter('ai')"><span data-i18n="fAi">AI Design</span> <span class="f-count" id="fc-ai"></span></button>
           </div>
           <input type="search" class="search-input" id="molSearch" data-i18n-placeholder="searchPlaceholder" placeholder="Search molecule or source…" oninput="onSearchInput()" />
         </div>
@@ -2024,10 +2021,7 @@ def _build_observatory_html() -> str:
             <thead>
               <tr>
                 <th class="col-mol" data-i18n="colMol">Molecule</th>
-                <th class="col-phase col-hide-md" data-i18n="colPhase">Phase</th>
                 <th class="col-score" title="Consensus Vina affinity (kcal/mol)" data-i18n="colScore">Score</th>
-                <th class="col-tanim col-hide-md" title="Max Tanimoto vs known ChEMBL actives" data-i18n="colTanim">Tanim.</th>
-                <th class="col-qed col-hide-md">QED</th>
                 <th class="col-status" data-i18n="colStatus">Status</th>
               </tr>
             </thead>
@@ -2056,84 +2050,111 @@ def _build_observatory_html() -> str:
 let activeTargetIdx = 0;
 let activeFilter = "all";
 let currentPage = 1;
-let pageSize = 15;
+let pageSize = 12;
 let selectedPoseId = "";
 let viewer = null;
 
+const LAB_READY_OBS = {
+  "15pgdh_BROAD_02565": {
+    enStatus: "In stock (MedChemExpress, Ambeed, LGC)",
+    frStatus: "En stock (MedChemExpress, Ambeed, LGC)",
+    enAssay: "15-PGDH recombinant assay (PGE2 + NAD+ -> NADH fluo) vs SW033291 (IC50 1.5 nM); check p38 MAPK selectivity.",
+    frAssay: "Essai 15-PGDH recombinante (PGE2 + NAD+ -> fluo NADH) face à SW033291 (IC50 1,5 nM) ; vérifier la sélectivité p38 MAPK.",
+    pubchem: "https://pubchem.ncbi.nlm.nih.gov/compound/11552706#section=Chemical-Vendors"
+  },
+  "15pgdh_AI_PERI_08": {
+    enStatus: "Custom synthesis (AI de novo · CID 0)",
+    frStatus: "Synthèse à façon (IA de novo · inédit PubChem)",
+    enAssay: "15-PGDH recombinant assay (PGE2 + NAD+ -> NADH fluo) vs SW033291; verify aqueous solubility at pH 7.4.",
+    frAssay: "Essai 15-PGDH recombinante (PGE2 + NAD+ -> fluo NADH) face à SW033291 ; vérifier solubilité à pH 7,4.",
+    pubchem: ""
+  },
+  "nlrp3_CHEMBL125343": {
+    enStatus: "Custom synthesis / ChEMBL catalog (CID 44351048)",
+    frStatus: "Synthèse à façon / ChEMBL (CID 44351048)",
+    enAssay: "THP-1 or BMDM macrophages (LPS + nigericin -> IL-1β ELISA) vs MCC950 (~7.5 nM); note marginal 5 ns MD tail drift (5.20 Å).",
+    frAssay: "Macrophages THP-1 ou BMDM (LPS + nigéricine -> ELISA IL-1β) face à MCC950 (~7,5 nM) ; noter la dérive MD 5 ns (5,20 Å).",
+    pubchem: "https://pubchem.ncbi.nlm.nih.gov/compound/44351048"
+  },
+  "cd38_CD38_W3_02": {
+    enStatus: "Custom synthesis (AI de novo · CID 0)",
+    frStatus: "Synthèse à façon (IA de novo · inédit PubChem)",
+    enAssay: "Recombinant human CD38 ectodomain (ε-NAD+ -> 300/410 nm fluo) vs 78c (~5-7 nM); Boltz-2 63.3% (~31 nM) & 5 ns water MD 2.37 Å (1.90 Å tail, 33 contacts).",
+    frAssay: "CD38 humain recombinant (ε-NAD+ -> fluo 300/410 nm) face à 78c (~5-7 nM) ; Boltz-2 63,3 % (~31 nM) et MD eau 5 ns 2,37 Å (fin 1,90 Å, 33 contacts).",
+    pubchem: ""
+  }
+};
+
 const I18N = mergeI18n({
   en: {
-    obsEyebrow: "3D OBSERVATORY · 6 AGING TARGETS",
-    obsPageTitle: "Explore every target and <em>molecule in 3D</em>",
-    obsPageLead: "Switch targets below to inspect benchmark metrics, filter by GPU MD or AI audit status, and rotate each candidate inside its crystal pocket. <a href=\"method.html\" style=\"color:var(--accent-dark);font-weight:600\">Why 3 / 6 targets stay blocked →</a>",
+    obsEyebrow: "3D OBSERVATORY",
+    obsPageTitle: "Inspect <em>molecules in 3D</em>",
+    obsPageLead: "Pick an active target and click any molecule to inspect its 3D binding pose and validation metrics.",
     fAll: "All",
-    fGpu: "🎮 GPU Validated",
-    fAudited: "AI Audited",
-    fAi: "🤖 AI Design",
-    fDrugs: "Drugs",
-    fCatalog: "Catalog",
+    fValidated: "Validated",
+    fAi: "AI Design",
     searchPlaceholder: "Search molecule or source…",
     colMol: "Molecule",
-    colPhase: "Phase",
     colScore: "Score",
-    colTanim: "Tanim.",
     colStatus: "Status",
     viewerTitle: "3D Catalytic Pocket Viewer",
     posePlaceholder: "Click any molecule with a 3D pose to inspect it in the binding pocket.",
-    dockedTabUnit: "docked",
+    blockedTabsLink: "blocked →",
     emptyFilter: "No molecule matches this filter.",
-    showingFmt: (a, b, tot) => `Showing ${a}–${b} of ${tot} candidate${tot > 1 ? 's' : ''}`,
+    showingFmt: (a, b, tot) => `${a}–${b} of ${tot} candidate${tot > 1 ? 's' : ''}`,
     prevBtn: "← Prev",
     nextBtn: "Next →",
-    allBtn: "All",
     benchOk: "Benchmark PASSED",
     benchWarn: "Benchmark BLOCKED (< 0.70)",
     inProg: "pending",
-    cutoffBadge: "3D Hit Cutoff (Q25 actives):",
-    chemblActives: "ChEMBL actives:",
+    cutoffBadge: "Cutoff:",
     noPoseTarget: "No 3D pose available for this target yet."
   },
   fr: {
-    obsEyebrow: "OBSERVATOIRE 3D · 6 CIBLES DU VIEILLISSEMENT",
-    obsPageTitle: "Explorez chaque cible et <em>molécule en 3D</em>",
-    obsPageLead: "Sélectionnez une cible pour consulter son benchmark, filtrer par validation GPU MD ou audit IA, et inspecter chaque ligand dans sa poche cristalline. <a href=\"method.html\" style=\"color:var(--accent-dark);font-weight:600\">Pourquoi 3 / 6 cibles restent bloquées →</a>",
+    obsEyebrow: "OBSERVATOIRE 3D",
+    obsPageTitle: "Inspecter les <em>molécules en 3D</em>",
+    obsPageLead: "Choisis une cible active et clique sur une molécule pour inspecter sa pose 3D et ses validations.",
     fAll: "Tous",
-    fGpu: "🎮 Validés GPU",
-    fAudited: "Audités IA",
-    fAi: "🤖 Design IA",
-    fDrugs: "Médicaments",
-    fCatalog: "Catalogue",
+    fValidated: "Validés",
+    fAi: "Design IA",
     searchPlaceholder: "Rechercher molécule ou source…",
     colMol: "Molécule",
-    colPhase: "Phase",
     colScore: "Score",
-    colTanim: "Tanim.",
     colStatus: "Statut",
     viewerTitle: "Visualiseur 3D de la poche catalytique",
     posePlaceholder: "Clique sur une molécule avec vue 3D pour l'inspecter dans la poche.",
-    dockedTabUnit: "dockés",
+    blockedTabsLink: "bloquées →",
     emptyFilter: "Aucune molécule ne correspond à ce filtre.",
-    showingFmt: (a, b, tot) => `Affichage ${a}–${b} sur ${tot} candidat${tot > 1 ? 's' : ''}`,
+    showingFmt: (a, b, tot) => `${a}–${b} sur ${tot} candidat${tot > 1 ? 's' : ''}`,
     prevBtn: "← Préc.",
     nextBtn: "Suiv. →",
-    allBtn: "Tous",
     benchOk: "Benchmark VALIDÉ",
     benchWarn: "Benchmark BLOQUÉ (< 0,70)",
     inProg: "en cours",
-    cutoffBadge: "Seuil Candidat 3D (Q25 actifs) :",
-    chemblActives: "Actifs ChEMBL :",
+    cutoffBadge: "Seuil :",
     noPoseTarget: "Aucune pose 3D disponible pour cette cible pour le moment."
   }
 });
 
 function renderTabs() {
   const el = document.getElementById("targetTabs");
-  el.innerHTML = DATA.targets.map((trg, i) => {
-    const pil = trg.pillar ? `<span class="pillar-tag">[${escHtml(trg.pillar)}]</span>` : "";
-    return `<button class="tab ${i===activeTargetIdx?'active':''}" onclick="selectTarget(${i})">${pil}${escHtml(trg.gene)} (${escHtml(trg.target_id)}) — ${(trg.docked_count || 0).toLocaleString()} ${escHtml(t("dockedTabUnit"))}</button>`;
+  let blockedCount = 0;
+  const buttons = DATA.targets.map((trg, i) => {
+    if (!trg.benchmark_passed && i !== activeTargetIdx) {
+      blockedCount += 1;
+      return "";
+    }
+    if (!trg.benchmark_passed) blockedCount += 1;
+    return `<button class="tab ${i===activeTargetIdx?'active':''}" onclick="selectTarget(${i})">${escHtml(trg.gene)} · ${(trg.docked_count || 0).toLocaleString()}</button>`;
   }).join("");
+  const blockedLink = blockedCount > 0
+    ? `<a class="tab" href="results.html#benchmarks" style="opacity:.65;text-decoration:none">${blockedCount} ${escHtml(t("blockedTabsLink"))}</a>`
+    : "";
+  el.innerHTML = buttons + blockedLink;
 }
 
 function getTierRank(row) {
+  if (LAB_READY_OBS[row.id]) return -1;
   if (row.audit_verdict === "PROMISING_NOVEL") return 0;
   if (row.audit_verdict === "REJECTED_CLINICAL_SAFETY") return 4;
   if (row.audit_verdict) return 3;
@@ -2177,21 +2198,16 @@ function setPage(p) {
   if (wrap) wrap.scrollTop = 0;
 }
 
-function setPageSize(sz) {
-  pageSize = sz;
-  currentPage = 1;
-  renderTable();
-  const wrap = document.getElementById("hitsTableWrap");
-  if (wrap) wrap.scrollTop = 0;
+function isRowValidated(row) {
+  return !!LAB_READY_OBS[row.id]
+    || String(row.md_verdict || "").startsWith("STABLE")
+    || row.audit_verdict === "PROMISING_NOVEL";
 }
 
 function rowMatchesFilter(row) {
   const src = String(row.source || "").toLowerCase();
-  if (activeFilter === "gpu" && !row.md_verdict) return false;
+  if (activeFilter === "validated" && !isRowValidated(row)) return false;
   if (activeFilter === "ai" && !src.includes("ai-design")) return false;
-  if (activeFilter === "broadhub" && !src.includes("broadhub")) return false;
-  if (activeFilter === "chembl" && !src.includes("chembl")) return false;
-  if (activeFilter === "audited" && !row.audit_verdict) return false;
   const q = (document.getElementById("molSearch")?.value || "").trim().toLowerCase();
   if (q) {
     const hay = `${row.name || ""} ${row.source || ""} ${row.phase || ""} ${row.id || ""}`.toLowerCase();
@@ -2203,11 +2219,8 @@ function rowMatchesFilter(row) {
 function updateFilterCounts(allRows) {
   const counts = {
     all: allRows.length,
-    gpu: allRows.filter(r => !!r.md_verdict).length,
-    audited: allRows.filter(r => !!r.audit_verdict).length,
-    ai: allRows.filter(r => String(r.source || "").toLowerCase().includes("ai-design")).length,
-    broadhub: allRows.filter(r => String(r.source || "").toLowerCase().includes("broadhub")).length,
-    chembl: allRows.filter(r => String(r.source || "").toLowerCase().includes("chembl")).length
+    validated: allRows.filter(isRowValidated).length,
+    ai: allRows.filter(r => String(r.source || "").toLowerCase().includes("ai-design")).length
   };
   for (const [k, v] of Object.entries(counts)) {
     const el = document.getElementById("fc-" + k);
@@ -2215,10 +2228,23 @@ function updateFilterCounts(allRows) {
   }
 }
 
+function formatMdDuration(reps, psVal) {
+  const ps = Number(psVal || 0);
+  if (ps >= 1000) {
+    const ns = ps / 1000;
+    const nsTxt = Number.isInteger(ns) ? String(ns) : ns.toFixed(1);
+    return reps > 1 ? `${reps}×${nsTxt}ns` : `${nsTxt}ns`;
+  }
+  const base = Math.round(ps || 100);
+  return reps > 1 ? `${reps}×${base}ps` : `${base}ps`;
+}
+
 function getStatusPill(row) {
   const fr = (activeLang === "fr");
-  let pill = `<span class="pill s1">STAGE 1</span>`;
-  if (row.audit_verdict === "PROMISING_NOVEL") {
+  let pill = "";
+  if (LAB_READY_OBS[row.id]) {
+    pill = `<span class="pill audit-ok">🧪 ${fr ? 'PAILLASSE' : 'LAB-READY'}</span>`;
+  } else if (row.audit_verdict === "PROMISING_NOVEL") {
     pill = `<span class="pill audit-ok">${fr ? 'AUDITÉ IA · PROMETTEUR' : 'AI AUDITED · PROMISING'}</span>`;
   } else if (row.audit_verdict === "REJECTED_CLINICAL_SAFETY") {
     pill = `<span class="pill audit-rej">${fr ? 'AUDITÉ IA · ÉCARTÉ' : 'AI AUDITED · REJECTED'}</span>`;
@@ -2232,23 +2258,22 @@ function getStatusPill(row) {
       pill = `<span class="pill hit">${fr ? 'HIT FORT 3D' : 'STRONG HIT'}</span>`;
     } else if (st.startsWith("FAIL_")) {
       pill = `<span class="pill fail">${fr ? 'ÉCHEC STAGE 2' : 'FAIL STAGE 2'}</span>`;
+    } else {
+      pill = `<span class="pill s1">STAGE 1</span>`;
     }
   }
-  const hasDossier = !!(DATA.dossiers && DATA.dossiers[row.id]);
-  if (hasDossier) {
-    pill += `<button type="button" class="btn-mini" onclick="event.stopPropagation(); openDossier('${escHtml(row.id)}')">${escHtml(t("btnDossier"))}</button>`;
-  }
   if (row.md_verdict) {
+    const mv = String(row.md_verdict);
     const reps = Number(row.md_replicates || 1);
     const stdTxt = (reps > 1 && row.md_rmsd_std_A !== undefined && row.md_rmsd_std_A !== null) ? `±${row.md_rmsd_std_A}` : "";
     const rmsdTxt = row.md_rmsd_mean_A !== undefined && row.md_rmsd_mean_A !== null ? ` · ${row.md_rmsd_mean_A}${stdTxt} Å` : "";
-    const deepTxt = reps > 1 ? ` ${reps}×${Math.round(row.md_ps || 100)}ps` : "";
-    if (row.md_verdict === "STABLE_BINDER") {
-      pill += `<span class="pill md-ok">🎮 MD${deepTxt} STABLE${rmsdTxt}</span>`;
-    } else if (row.md_verdict === "MARGINAL_BINDER") {
-      pill += `<span class="pill md-warn">🎮 MD${deepTxt} MARGINAL${rmsdTxt}</span>`;
+    const durTxt = (reps > 1 || Number(row.md_ps || 0) >= 1000) ? ` ${formatMdDuration(reps, row.md_ps)}` : "";
+    if (mv.startsWith("STABLE")) {
+      pill += `<span class="pill md-ok">🎮 MD${durTxt} STABLE${rmsdTxt}</span>`;
+    } else if (mv.startsWith("MARGINAL")) {
+      pill += `<span class="pill md-warn">🎮 MD${durTxt} MARGINAL${rmsdTxt}</span>`;
     } else {
-      pill += `<span class="pill md-bad">🎮 MD${deepTxt} ${fr ? 'INSTABLE' : 'UNSTABLE'}${rmsdTxt}</span>`;
+      pill += `<span class="pill md-bad">🎮 MD${durTxt} ${fr ? 'INSTABLE' : 'UNSTABLE'}${rmsdTxt}</span>`;
     }
   }
   return pill;
@@ -2264,26 +2289,25 @@ function renderTable() {
   const summaryEl = document.getElementById("tableSummary");
   const pagerEl = document.getElementById("tablePager");
   if (rows.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="6" style="color:var(--muted)">${escHtml(t("emptyFilter"))}</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="3" style="color:var(--muted)">${escHtml(t("emptyFilter"))}</td></tr>`;
     if (summaryEl) summaryEl.textContent = "0";
     if (pagerEl) pagerEl.innerHTML = "";
     return;
   }
-  const effectiveSize = pageSize === 0 ? rows.length : pageSize;
-  const totalPages = Math.max(1, Math.ceil(rows.length / effectiveSize));
+  const totalPages = Math.max(1, Math.ceil(rows.length / pageSize));
   if (currentPage > totalPages) currentPage = totalPages;
-  const startIdx = (currentPage - 1) * effectiveSize;
-  const pageRows = rows.slice(startIdx, startIdx + effectiveSize);
+  const startIdx = (currentPage - 1) * pageSize;
+  const pageRows = rows.slice(startIdx, startIdx + pageSize);
   tbody.innerHTML = pageRows.map(row => {
     const sc = row.consensus_kcal ?? row.score_kcal;
     const has3d = !!DATA.poses[row.id];
     const sel = row.id === selectedPoseId ? "selected" : "";
+    const subParts = [row.source || ""];
+    if (row.phase && row.phase !== "-") subParts.push(row.phase);
+    const subTxt = subParts.filter(Boolean).join(" · ");
     return `<tr class="${has3d ? 'clickable' : ''} ${sel}" data-row-id="${escHtml(row.id)}" onclick="showPose('${escHtml(trg.target_id)}','${escHtml(row.id)}',true)">
-      <td><span class="mol-name">${escHtml(row.name)}</span><span class="mol-sub" title="${escHtml(row.source)}">${escHtml(row.source)}</span></td>
-      <td class="col-hide-md">${escHtml(row.phase || '-')}</td>
+      <td><span class="mol-name">${escHtml(row.name)}</span><span class="mol-sub" title="${escHtml(subTxt)}">${escHtml(subTxt)}</span></td>
       <td class="num-col"><strong>${sc}</strong></td>
-      <td class="num-col col-hide-md">${row.max_tanimoto ?? '-'}</td>
-      <td class="num-col col-hide-md">${row.qed ?? '-'}</td>
       <td><div class="status-cell">${getStatusPill(row)}</div></td>
     </tr>`;
   }).join("");
@@ -2295,10 +2319,6 @@ function renderTable() {
       <button type="button" class="pager-btn" onclick="setPage(${currentPage - 1})" ${currentPage <= 1 ? 'disabled' : ''}>${escHtml(t("prevBtn"))}</button>
       <span>Page ${currentPage} / ${totalPages}</span>
       <button type="button" class="pager-btn" onclick="setPage(${currentPage + 1})" ${currentPage >= totalPages ? 'disabled' : ''}>${escHtml(t("nextBtn"))}</button>
-      <span class="pager-sep"></span>
-      <button type="button" class="pager-btn ${pageSize === 15 ? 'active' : ''}" onclick="setPageSize(15)">15</button>
-      <button type="button" class="pager-btn ${pageSize === 30 ? 'active' : ''}" onclick="setPageSize(30)">30</button>
-      <button type="button" class="pager-btn ${pageSize === 0 ? 'active' : ''}" onclick="setPageSize(0)">${escHtml(t("allBtn"))}</button>
     `;
   }
 }
@@ -2307,13 +2327,11 @@ function updateTargetHeader(trg) {
   document.getElementById("targetTitle").textContent = `${trg.name} [${trg.uniprot}]`;
   document.getElementById("targetRationale").textContent = trg.aging_rationale;
   const benchBadge = trg.benchmark_passed
-    ? `<span class="badge ok">${escHtml(t("benchOk"))} · AUROC : ${trg.auroc ?? '-'}</span>`
-    : `<span class="badge warn">${escHtml(t("benchWarn"))} · AUROC : ${trg.auroc ?? t("inProg")}</span>`;
+    ? `<span class="badge ok">${escHtml(t("benchOk"))} · AUROC ${trg.auroc ?? '-'} · EF10% ${trg.ef10 ?? '-'}x</span>`
+    : `<span class="badge warn">${escHtml(t("benchWarn"))} · AUROC ${trg.auroc ?? t("inProg")}</span>`;
   document.getElementById("targetBadges").innerHTML = `
     ${benchBadge}
-    <span class="badge ${trg.benchmark_passed ? 'ok' : 'warn'}">EF10% : ${trg.ef10 ?? '-'}x</span>
     <span class="badge">${escHtml(t("cutoffBadge"))} ${trg.pearl_cutoff} kcal/mol</span>
-    <span class="badge">${escHtml(t("chemblActives"))} ${trg.n_known_actives}</span>
   `;
 }
 
@@ -2459,36 +2477,6 @@ function showPose(tid, poseId, fromUser = false) {
     auditBlock = `<div class="pose-audit-box"><strong>${fr ? "Avis IA" : "AI Verdict"} · ${escHtml(avLabel)} :</strong> ${escHtml(row.audit_reason || '')}</div>`;
   }
 
-  const LAB_READY_OBS = {
-    "15pgdh_BROAD_02565": {
-      enStatus: "In stock (MedChemExpress, Ambeed, LGC)",
-      frStatus: "En stock (MedChemExpress, Ambeed, LGC)",
-      enAssay: "15-PGDH recombinant assay (PGE2 + NAD+ -> NADH fluo) vs SW033291 (IC50 1.5 nM); check p38 MAPK selectivity.",
-      frAssay: "Essai 15-PGDH recombinante (PGE2 + NAD+ -> fluo NADH) face à SW033291 (IC50 1,5 nM) ; vérifier la sélectivité p38 MAPK.",
-      pubchem: "https://pubchem.ncbi.nlm.nih.gov/compound/11552706#section=Chemical-Vendors"
-    },
-    "15pgdh_AI_PERI_08": {
-      enStatus: "Custom synthesis (AI de novo · CID 0)",
-      frStatus: "Synthèse à façon (IA de novo · inédit PubChem)",
-      enAssay: "15-PGDH recombinant assay (PGE2 + NAD+ -> NADH fluo) vs SW033291; verify aqueous solubility at pH 7.4.",
-      frAssay: "Essai 15-PGDH recombinante (PGE2 + NAD+ -> fluo NADH) face à SW033291 ; vérifier solubilité à pH 7,4.",
-      pubchem: ""
-    },
-    "nlrp3_CHEMBL125343": {
-      enStatus: "Custom synthesis / ChEMBL catalog (CID 44351048)",
-      frStatus: "Synthèse à façon / ChEMBL (CID 44351048)",
-      enAssay: "THP-1 or BMDM macrophages (LPS + nigericin -> IL-1β ELISA) vs MCC950 (~7.5 nM); note marginal 5 ns MD tail drift (5.20 Å).",
-      frAssay: "Macrophages THP-1 ou BMDM (LPS + nigéricine -> ELISA IL-1β) face à MCC950 (~7,5 nM) ; noter la dérive MD 5 ns (5,20 Å).",
-      pubchem: "https://pubchem.ncbi.nlm.nih.gov/compound/44351048"
-    },
-    "cd38_CD38_W3_02": {
-      enStatus: "Custom synthesis (AI de novo · CID 0)",
-      frStatus: "Synthèse à façon (IA de novo · inédit PubChem)",
-      enAssay: "Recombinant human CD38 ectodomain (ε-NAD+ -> 300/410 nm fluo) vs 78c (~5-7 nM); Boltz-2 63.3% (~31 nM) & 5 ns water MD 2.37 Å (1.90 Å tail, 33 contacts).",
-      frAssay: "CD38 humain recombinant (ε-NAD+ -> fluo 300/410 nm) face à 78c (~5-7 nM) ; Boltz-2 63,3 % (~31 nM) et MD eau 5 ns 2,37 Å (fin 1,90 Å, 33 contacts).",
-      pubchem: ""
-    }
-  };
   let labReadyBlock = "";
   const lr = LAB_READY_OBS[poseId];
   if (lr) {
@@ -2512,7 +2500,7 @@ function showPose(tid, poseId, fromUser = false) {
 
   const confSpan = confLabel ? ` | Conformation : <code>${escHtml(confLabel)}</code>` : "";
   const reps = Number(row.md_replicates || 1);
-  const mdRunTxt = reps > 1 ? `${reps}×${row.md_ps || 100} ps` : `${row.md_ps || 50} ps`;
+  const mdRunTxt = formatMdDuration(reps, row.md_ps || 50);
   const mdStdTxt = (reps > 1 && row.md_rmsd_std_A !== undefined && row.md_rmsd_std_A !== null) ? ` ± ${row.md_rmsd_std_A}` : "";
   const mdDeTxt = (row.md_interaction_kcal !== undefined && row.md_interaction_kcal !== null) ? ` · ΔE OBC2 <code>${row.md_interaction_kcal} kcal/mol</code>` : "";
   const mdConfTxt = row.md_conformation ? ` · ${escHtml(row.md_conformation)}` : "";
@@ -2558,7 +2546,7 @@ function showPose(tid, poseId, fromUser = false) {
     <details class="pose-details">
       <summary>${fr ? "Détails techniques &amp; SMILES" : "Technical details &amp; SMILES"}</summary>
       <div class="pose-tech">
-        Contacts : <code>${row.contacts || '-'}</code> (${fr ? 'polaires' : 'polar'} : <code>${row.polar || '-'}</code>)${confSpan}<br>
+        QED : <code>${row.qed ?? '-'}</code> | Contacts : <code>${row.contacts || '-'}</code> (${fr ? 'polaires' : 'polar'} : <code>${row.polar || '-'}</code>)${confSpan}<br>
         ${fr ? 'Résidus' : 'Residues'} : <code>${escHtml(row.residues || '-')}</code>
         ${mdLine}<br>
         SMILES : <code>${escHtml(row.smiles)}</code>
