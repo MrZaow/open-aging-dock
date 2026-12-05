@@ -328,16 +328,16 @@
     .hero-clean h1 { font-family:var(--serif); font-weight:500; font-size:clamp(34px, 5vw, 50px); line-height:1.08; letter-spacing:-0.025em; margin:16px 0 12px; color:var(--text); }
     .hero-clean h1 em { font-style:italic; color:var(--accent-dark); font-weight:500; }
     .hero-clean .hero-sub { font-size:15.5px; line-height:1.6; color:var(--text-2); margin:0 auto 24px; max-width:560px; }
-    .hero-join-clean { max-width:760px; margin:0 auto; text-align:left; background:var(--card); border:1px solid var(--border); border-radius:14px; padding:14px 16px; box-shadow:0 4px 20px rgba(17,24,39,.04); }
-    .join-controls { display:flex; align-items:flex-end; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:10px; }
-    .join-group { display:flex; flex-direction:column; gap:5px; }
-    .join-row-label { font-size:11px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.05em; }
+    .hero-join-clean { max-width:640px; margin:0 auto; text-align:left; background:var(--card); border:1px solid var(--border); border-radius:14px; padding:12px 14px; box-shadow:0 4px 20px rgba(17,24,39,.04); }
+    .join-head { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
     .seg-track { display:inline-flex; flex-wrap:wrap; gap:2px; background:var(--surface-alt); border:1px solid var(--border); border-radius:10px; padding:3px; }
-    .seg-btn { background:transparent; border:0; color:var(--text-2); border-radius:7px; padding:6px 11px; font-size:12.5px; font-weight:600; cursor:pointer; transition:background .12s, color .12s, box-shadow .12s; white-space:nowrap; }
+    .seg-btn { background:transparent; border:0; color:var(--text-2); border-radius:7px; padding:6px 12px; font-size:12.5px; font-weight:600; cursor:pointer; transition:background .12s, color .12s, box-shadow .12s; white-space:nowrap; }
     .seg-btn:hover { color:var(--text); }
     .seg-btn.active { background:#FFFFFF; color:var(--text); box-shadow:0 1px 3px rgba(17,24,39,.10), 0 0 0 1px rgba(17,24,39,.05); }
     .join-foot { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:8px; }
     .join-foot .join-note { margin-top:0; flex:1 1 auto; }
+    .opt-select { background:var(--bg); border:1px solid var(--border-strong); color:var(--text); border-radius:8px; padding:5px 8px; font-size:12px; font-weight:600; cursor:pointer; }
+    .join-pc-opts { display:inline-flex; gap:6px; flex-wrap:wrap; align-items:center; }
     .adv-toggle { background:transparent; border:0; color:var(--muted); font-size:12px; font-weight:600; cursor:pointer; padding:4px 8px; border-radius:7px; }
     .adv-toggle:hover { color:var(--text); background:var(--surface-alt); }
     .join-options { display:none; flex-wrap:wrap; align-items:center; gap:10px; margin-top:10px; padding-top:10px; border-top:1px solid var(--border); }
@@ -549,23 +549,10 @@
         </button>
       </div>
       <div class="hero-join-clean" id="joinSection">
-        <div class="join-controls">
-          <div class="join-group">
-            <div class="join-row-label" data-i18n="stepResLabel">1. Resource</div>
-            <div class="seg-track" role="group" aria-label="Resource">
-              <button type="button" class="seg-btn active" data-res="pc_both" onclick="setJoinResource('pc_both')" data-i18n="resBoth">💻 CPU + GPU</button>
-              <button type="button" class="seg-btn" data-res="pc_cpu" onclick="setJoinResource('pc_cpu')" data-i18n="resCpu">💻 CPU only</button>
-              <button type="button" class="seg-btn" data-res="pc_gpu" onclick="setJoinResource('pc_gpu')" data-i18n="resGpu">🎮 GPU only</button>
-              <button type="button" class="seg-btn" data-res="agent" onclick="setJoinResource('agent')" data-i18n="resAgent">🤖 AI Agent</button>
-            </div>
-          </div>
-          <div class="join-group">
-            <div class="join-row-label" id="stepLvlTitle">2. Intensity</div>
-            <div class="seg-track" id="joinLevelTabs" role="group" aria-label="Intensity">
-              <button type="button" class="seg-btn" data-lvl="light" id="lvlBtnLight" onclick="setJoinLevel('light')">Light (25%)</button>
-              <button type="button" class="seg-btn active" data-lvl="balanced" id="lvlBtnBalanced" onclick="setJoinLevel('balanced')">Balanced (50%)</button>
-              <button type="button" class="seg-btn" data-lvl="max" id="lvlBtnMax" onclick="setJoinLevel('max')">Max (80%)</button>
-            </div>
+        <div class="join-head">
+          <div class="seg-track" role="group" aria-label="Contribution mode">
+            <button type="button" class="seg-btn active" data-mode="pc" onclick="setJoinMode('pc')" data-i18n="tabPc">💻 My computer</button>
+            <button type="button" class="seg-btn" data-mode="agent" onclick="setJoinMode('agent')" data-i18n="tabAgent">🤖 My AI</button>
           </div>
         </div>
         <div class="hero-cmd-bar">
@@ -578,6 +565,18 @@
         </div>
         <div class="join-options" id="joinOptions">
           <input type="text" class="handle-input" id="joinHandle" maxlength="32" data-i18n-placeholder="handlePlaceholder" placeholder="Handle or @GitHub (optional)" oninput="renderJoinBox()" />
+          <span class="join-pc-opts" id="joinPcOpts">
+            <select class="opt-select" id="joinLevelSelect" onchange="renderJoinBox()" aria-label="Intensity">
+              <option value="light" data-i18n="optLvlLight">Light (25%)</option>
+              <option value="balanced" selected data-i18n="optLvlBalanced">Balanced (50%)</option>
+              <option value="max" data-i18n="optLvlMax">Max (80%)</option>
+            </select>
+            <select class="opt-select" id="joinHwSelect" onchange="renderJoinBox()" aria-label="Hardware">
+              <option value="auto" selected data-i18n="optHwAuto">Auto CPU + GPU</option>
+              <option value="cpu" data-i18n="optHwCpu">CPU only</option>
+              <option value="gpu" data-i18n="optHwGpu">GPU only</option>
+            </select>
+          </span>
           <span class="sub-mini" id="osSwitchWrap" style="margin-top:0"></span>
           <a class="join-link" href="join.txt" target="_blank" style="margin-left:auto" data-i18n="guideLink">Guide (join.txt)</a>
         </div>
@@ -945,24 +944,14 @@ const I18N = mergeI18n({
     heroBtnContrib: "Contribute (CPU · GPU · AI) ↓",
     contribTitle: "Accelerate screening: lend your CPU, GPU, or AI agent",
     contribSub: "Every node runs real 3D physics (Vina / OpenMM) or AI literature audits to feed open wet-lab ready dossiers.",
-    stepResLabel: "1. Resource",
-    stepLvlInt: "2. Intensity",
-    stepLvlQty: "2. Quantity",
-    resAgent: "🤖 AI Agent",
-    resBoth: "💻 CPU + GPU",
-    resCpu: "💻 CPU only",
-    resGpu: "🎮 GPU only",
-    lvlPcLight: "Light (25%)",
-    lvlPcBalanced: "Balanced (50%)",
-    lvlPcMax: "Max (80%)",
-    lvlGpuLight: "Light (5 runs)",
-    lvlGpuBalanced: "Balanced (10 runs)",
-    lvlGpuMax: "Max (20 + 5 ns)",
-    lvlAiLight: "1 dossier",
-    lvlAiBalanced: "3 dossiers",
-    lvlAiMax: "5 dossiers",
-    tabAgent: "🤖 AI Agent",
-    tabPc: "💻 CPU + GPU",
+    tabPc: "💻 My computer",
+    tabAgent: "🤖 My AI",
+    optLvlLight: "Light (25%)",
+    optLvlBalanced: "Balanced (50%)",
+    optLvlMax: "Max (80%)",
+    optHwAuto: "Auto CPU + GPU",
+    optHwCpu: "CPU only",
+    optHwGpu: "GPU only",
     optToggle: "Options ▾",
     optToggleOpen: "Options ▴",
     guideLink: "Guide (join.txt)",
@@ -983,11 +972,10 @@ const I18N = mergeI18n({
     lbShow: "View leaderboard ▾",
     lbHide: "Hide leaderboard ▴",
     btnAgent: "Copy for my AI",
-    noteAgent: "100% automatic target routing · Paste into Claude Code, Antigravity, Codex, Cursor, ChatGPT, or Gemini.",
+    noteAgent: "Paste into Claude Code, Antigravity, Codex, Cursor, ChatGPT, or Gemini — your AI handles the rest.",
     btnWin: "Copy (PowerShell)",
     btnUnix: "Copy (Mac / Linux)",
-    notePc: "100% automatic target routing via Desk · Low priority · Sleeps at 0% if targets complete · Ctrl+C to stop.",
-    noteGpu: "100% automatic target routing · GPU MD only (CUDA/OpenCL/Metal) · Sleeps at 0% if targets complete · Ctrl+C to stop.",
+    notePc: "Auto-detects CPU/GPU · Safe 50% low-priority default · Targets routed automatically · Ctrl+C to stop.",
     detectedWin: "Windows",
     switchToUnix: "Switch to Mac/Linux",
     detectedUnix: "Mac / Linux",
@@ -1027,24 +1015,14 @@ const I18N = mergeI18n({
     heroBtnContrib: "Contribuer (CPU · GPU · IA) ↓",
     contribTitle: "Accélérer le criblage : prêtez votre CPU, GPU ou agent IA",
     contribSub: "Chaque nœud exécute de vraies simulations physiques (Vina / OpenMM) ou des audits IA pour alimenter ces dossiers ouverts.",
-    stepResLabel: "1. Ressource",
-    stepLvlInt: "2. Intensité",
-    stepLvlQty: "2. Quantité",
-    resAgent: "🤖 Agent IA",
-    resBoth: "💻 CPU + GPU",
-    resCpu: "💻 CPU seul",
-    resGpu: "🎮 GPU seul",
-    lvlPcLight: "Doux (25 %)",
-    lvlPcBalanced: "Équilibré (50 %)",
-    lvlPcMax: "Max (80 %)",
-    lvlGpuLight: "Doux (5 sims)",
-    lvlGpuBalanced: "Équilibré (10 sims)",
-    lvlGpuMax: "Max (20 + 5 ns)",
-    lvlAiLight: "1 dossier",
-    lvlAiBalanced: "3 dossiers",
-    lvlAiMax: "5 dossiers",
-    tabAgent: "🤖 Agent IA",
-    tabPc: "💻 CPU + GPU",
+    tabPc: "💻 Mon ordinateur",
+    tabAgent: "🤖 Mon IA",
+    optLvlLight: "Doux (25 %)",
+    optLvlBalanced: "Équilibré (50 %)",
+    optLvlMax: "Max (80 %)",
+    optHwAuto: "Auto CPU + GPU",
+    optHwCpu: "CPU seul",
+    optHwGpu: "GPU seul",
     optToggle: "Options ▾",
     optToggleOpen: "Options ▴",
     guideLink: "Guide (join.txt)",
@@ -1065,11 +1043,10 @@ const I18N = mergeI18n({
     lbShow: "Voir le classement ▾",
     lbHide: "Masquer le classement ▴",
     btnAgent: "Copier pour mon IA",
-    noteAgent: "Allocation 100 % automatique des cibles · Collez dans Claude Code, Antigravity, Codex, Cursor, ChatGPT ou Gemini.",
+    noteAgent: "Collez dans Claude Code, Antigravity, Codex, Cursor, ChatGPT ou Gemini — votre IA s'occupe de tout.",
     btnWin: "Copier (PowerShell)",
     btnUnix: "Copier (Mac / Linux)",
-    notePc: "Allocation 100 % automatique par le Desk · Basse priorité · Veille à 0 % si les cibles sont bouclées · Ctrl+C pour arrêter.",
-    noteGpu: "Allocation 100 % automatique · GPU MD uniquement (CUDA/OpenCL/Metal) · Veille à 0 % si les cibles sont bouclées · Ctrl+C pour arrêter.",
+    notePc: "Auto-détecte CPU/GPU · 50 % en basse priorité · Cibles gérées automatiquement · Ctrl+C pour arrêter.",
     detectedWin: "Windows",
     switchToUnix: "Passer sur Mac/Linux",
     detectedUnix: "Mac / Linux",
@@ -1117,76 +1094,51 @@ function renderJoinBox() {
   const base = getSiteBase();
   const handle = sanitizeHandle(document.getElementById("joinHandle")?.value || "");
   const osWrap = document.getElementById("osSwitchWrap");
-  const isAi = (activeJoinResource === "agent");
-  const isGpuOnly = (activeJoinResource === "pc_gpu");
-  const lvlTitle = document.getElementById("stepLvlTitle");
-  if (lvlTitle) lvlTitle.textContent = t(isAi ? "stepLvlQty" : "stepLvlInt");
-  const prefix = isAi ? "lvlAi" : (isGpuOnly ? "lvlGpu" : "lvlPc");
-  const lvlLight = document.getElementById("lvlBtnLight");
-  const lvlBal = document.getElementById("lvlBtnBalanced");
-  const lvlMax = document.getElementById("lvlBtnMax");
-  if (lvlLight) lvlLight.textContent = t(prefix + "Light");
-  if (lvlBal) lvlBal.textContent = t(prefix + "Balanced");
-  if (lvlMax) lvlMax.textContent = t(prefix + "Max");
+  const pcOpts = document.getElementById("joinPcOpts");
+  const lvl = document.getElementById("joinLevelSelect")?.value || "balanced";
+  const hw = document.getElementById("joinHwSelect")?.value || "auto";
+  const isAi = (activeJoinMode === "agent");
+  if (pcOpts) pcOpts.style.display = isAi ? "none" : "inline-flex";
 
   let cmd = "", btn = "", note = "";
   if (isAi) {
-    activeJoinMode = "agent";
-    const nDossiers = (activeJoinLevel === "light") ? 1 : (activeJoinLevel === "max" ? 5 : 3);
-    const dossierLabel = nDossiers === 1 ? "1 dossier" : `${nDossiers} dossiers`;
-    cmd = handle
-      ? `Read ${base}/join.txt and follow it (${dossierLabel}). Handle: ${handle}`
-      : `Read ${base}/join.txt and follow it (${dossierLabel}).`;
+    cmd = handle ? `Read ${base}/join.txt and follow it. Handle: ${handle}` : `Read ${base}/join.txt and follow it.`;
     btn = t("btnAgent");
     note = t("noteAgent");
     if (osWrap) osWrap.innerHTML = "";
   } else {
-    activeJoinMode = "pc";
     if (detectedOs === "win") {
-      const psVars = [`$env:OAD_LEVEL="${activeJoinLevel}"`];
-      if (isGpuOnly) psVars.push(`$env:OAD_MODE="gpu"`);
-      if (activeJoinResource === "pc_cpu") psVars.push(`$env:OAD_NO_GPU="1"`);
+      const psVars = [];
+      if (lvl !== "balanced") psVars.push(`$env:OAD_LEVEL="${lvl}"`);
+      if (hw === "cpu") psVars.push(`$env:OAD_NO_GPU="1"`);
+      if (hw === "gpu") psVars.push(`$env:OAD_MODE="gpu"`);
       if (handle) psVars.push(`$env:OAD_NODE="${handle}"`);
-      cmd = `${psVars.join("; ")}; irm ${base}/join.ps1 | iex`;
+      cmd = psVars.length ? `${psVars.join("; ")}; irm ${base}/join.ps1 | iex` : `irm ${base}/join.ps1 | iex`;
       btn = t("btnWin");
       if (osWrap) osWrap.innerHTML = `${escHtml(t("detectedWin"))} · <button type="button" class="os-switch" onclick="toggleJoinOs()">${escHtml(t("switchToUnix"))}</button>`;
     } else {
-      const shVars = [`OAD_LEVEL=${activeJoinLevel}`];
-      if (isGpuOnly) shVars.push(`OAD_MODE=gpu`);
-      if (activeJoinResource === "pc_cpu") shVars.push(`OAD_NO_GPU=1`);
+      const shVars = [];
+      if (lvl !== "balanced") shVars.push(`OAD_LEVEL=${lvl}`);
+      if (hw === "cpu") shVars.push(`OAD_NO_GPU=1`);
+      if (hw === "gpu") shVars.push(`OAD_MODE=gpu`);
       if (handle) shVars.push(`OAD_NODE="${handle}"`);
-      cmd = `curl -sSL ${base}/join.sh | ${shVars.join(" ")} bash`;
+      cmd = shVars.length ? `curl -sSL ${base}/join.sh | ${shVars.join(" ")} bash` : `curl -sSL ${base}/join.sh | bash`;
       btn = t("btnUnix");
       if (osWrap) osWrap.innerHTML = `${escHtml(t("detectedUnix"))} · <button type="button" class="os-switch" onclick="toggleJoinOs()">${escHtml(t("switchToWin"))}</button>`;
     }
-    note = isGpuOnly ? t("noteGpu") : t("notePc");
+    note = t("notePc");
   }
   document.getElementById("joinCmd").textContent = cmd;
   document.getElementById("copyBtn").textContent = btn;
   document.getElementById("joinNote").textContent = note;
-  document.querySelectorAll(".seg-btn[data-res]").forEach(el => {
-    el.classList.toggle("active", el.getAttribute("data-res") === activeJoinResource);
+  document.querySelectorAll(".seg-btn[data-mode]").forEach(el => {
+    el.classList.toggle("active", el.getAttribute("data-mode") === activeJoinMode);
   });
-  document.querySelectorAll(".seg-btn[data-lvl]").forEach(el => {
-    el.classList.toggle("active", el.getAttribute("data-lvl") === activeJoinLevel);
-  });
-}
-
-function setJoinResource(res) {
-  const valid = ["pc_both", "pc_cpu", "pc_gpu", "agent"];
-  activeJoinResource = valid.includes(res) ? res : "pc_both";
-  activeJoinMode = (activeJoinResource === "agent") ? "agent" : "pc";
-  renderJoinBox();
-}
-
-function setJoinLevel(lvl) {
-  const valid = ["light", "balanced", "max"];
-  activeJoinLevel = valid.includes(lvl) ? lvl : "balanced";
-  renderJoinBox();
 }
 
 function setJoinMode(mode) {
-  setJoinResource((mode === "pc") ? "pc_both" : "agent");
+  activeJoinMode = (mode === "agent") ? "agent" : "pc";
+  renderJoinBox();
 }
 
 function copyJoinCmd() {
@@ -1433,7 +1385,7 @@ function onLangChanged() {
 
 function init() {
   applyStaticI18n();
-  setJoinResource("pc_both");
+  setJoinMode("pc");
   refreshLiveStatus();
   setInterval(refreshLiveStatus, 30000);
   if (!DATA) return;
