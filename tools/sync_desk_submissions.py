@@ -43,26 +43,19 @@ AUDITED_PATH = STATE_DIR / "audited.json"
 
 def _mark_ci_verified(submission_id: str) -> None:
     """Optionally mark a submission verified in Supabase if a service key is provided."""
-    service_key = os.environ.get("OAD_SUPABASE_SERVICE_KEY", "").strip()
-    if not service_key:
+    _patch_desk_table("oad_submissions", "submission_id", submission_id, {"ci_verified": True})
+
+
+def _mark_ci_rejected(submission_id: str, reason: str) -> None:
+    """Mark a CI-rejected Desk submission so it stops blocking the pending queue."""
+    if not submission_id:
         return
-    url, _ = get_desk_config()
-    if not url:
-        return
-    try:
-        requests.patch(
-            f"{url}/rest/v1/oad_submissions",
-            params={"submission_id": f"eq.{submission_id}"},
-            headers={
-                "apikey": service_key,
-                "Authorization": f"Bearer {service_key}",
-                "Content-Type": "application/json",
-            },
-            json={"ci_verified": True},
-            timeout=8,
-        )
-    except Exception:
-        pass
+    _patch_desk_table(
+        "oad_submissions",
+        "submission_id",
+        submission_id,
+        {"ci_verified": True, "verdict": (reason or "CI_REJECTED")[:64]},
+    )
 
 
 def _verify_single_desk_row(task: tuple[dict, int, int]) -> dict:
@@ -455,6 +448,7 @@ def main() -> None:
                     rejected += 1
                     if res.get("verdict") == "FAIL_KNOWN_OFFTARGET":
                         rejected_offtarget += 1
+                    _mark_ci_rejected(str(res.get("sub_id") or ""), str(res.get("verdict") or "CI_REJECTED"))
                     continue
                 sub_id = res["sub_id"]
                 out_path = SUBMISSIONS_DIR / f"{sub_id}.json"
@@ -485,6 +479,7 @@ def main() -> None:
                 "gpu_md_merged": gpu_merged,
                 "audits_merged": audits_merged,
                 "reports_merged": reports_merged,
+                "supabase_service_key_configured": bool(os.environ.get("OAD_SUPABASE_SERVICE_KEY", "").strip()),
                 "written_files": written_files,
             },
             indent=2,
