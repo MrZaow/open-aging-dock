@@ -138,6 +138,23 @@ TARGET_SPECS = {
             {"pdb_id": "7PZC", "ligand_resname": "8GI", "keep_cofactors": ["ADP"], "resolution": 3.90},
         ],
     },
+    "nnmt": {
+        "name": "Nicotinamide N-methyltransferase (NNMT)",
+        "gene": "NNMT",
+        "pillar": "Métabolisme & NAD+",
+        "uniprot": "P40261",
+        "chembl_target_id": "CHEMBL2346486",
+        "aging_rationale": (
+            "NNMT methylates nicotinamide and consumes SAM, depleting NAD+ precursors in aged skeletal muscle "
+            "and adipose tissue; selective NNMT inhibition restores aged muscle stem cell regeneration and "
+            "metabolic healthspan (Neelakantan et al., Biochem. Pharmacol. 2019)."
+        ),
+        "box_size": 20.0,
+        "conformations": [
+            {"pdb_id": "9GVW", "ligand_resname": "A1IPO", "keep_cofactors": ["SAH"], "resolution": 1.24},
+            {"pdb_id": "9GVM", "ligand_resname": "A1IPM", "keep_cofactors": ["SAH"], "resolution": 1.67},
+        ],
+    },
 }
 
 _AROMATIC_RES_ATOMS = {

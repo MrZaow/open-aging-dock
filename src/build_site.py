@@ -42,6 +42,7 @@ DEFAULT_PILLARS = {
     "cgas": "Inflammaging",
     "nlrp3": "Inflammaging",
     "cd38": "Métabolisme & NAD+",
+    "nnmt": "Métabolisme & NAD+",
     "sirt2": "Neuroprotection & Métabolisme",
     "usp7": "Sénolytique",
 }
@@ -2623,7 +2624,7 @@ window.addEventListener("DOMContentLoaded", init);
 def _build_results_html() -> str:
     head = _render_head(
         "Pre-Lab Results & Verification Reports — OpenAgingLab",
-        "15-PGDH pre-lab finalists (losmapimod & AI_PERI_08 vs SW033291), Boltz-2 neural co-folding, 5 ns explicit-water MD, and full open-science reports.",
+        "Validated aging-target finalists (losmapimod & AI_PERI_08 on 15-PGDH, CD38_W3_02 on CD38, NLRP3_W3_12 on NLRP3) plus open benchmarks across 7 aging targets.",
         "https://openaginglab.org/results.html",
         og_type="article",
         need_3dmol=False,
@@ -2635,7 +2636,7 @@ def _build_results_html() -> str:
       <div>
         <div class="hero-eyebrow" data-i18n="resEyebrow">OPEN-SCIENCE RESULTS</div>
         <h1 data-i18n-html="resPageTitle">Validated Leads &amp; <em>Benchmarks</em></h1>
-        <p class="page-lead" data-i18n="resPageLead">Top computational leads (Boltz-2 + 5 ns explicit water) ready for enzymatic assay, plus full open benchmarks across all 6 aging targets.</p>
+        <p class="page-lead" data-i18n="resPageLead">Top computational leads (Boltz-2 + 5 ns explicit water) ready for enzymatic assay, plus full open benchmarks across all 7 aging targets.</p>
       </div>
       <div class="sub-mini" id="updatedAt"></div>
     </section>
@@ -2654,7 +2655,7 @@ def _build_results_html() -> str:
 
     <section class="panel" id="benchmarks">
       <div class="live-panel-head" style="margin-bottom:4px">
-        <h2 class="sec-title" style="font-size:21px" data-i18n="benchTitle">6-Target Benchmark Matrix</h2>
+        <h2 class="sec-title" style="font-size:21px" data-i18n="benchTitle">7-Target Benchmark Matrix</h2>
         <a class="btn-mini" href="wetlab.html" data-i18n="benchProposeBtn">+ Propose a target →</a>
       </div>
       <p class="sub" style="margin:0" data-i18n="benchSub">Reproducible crystal setups, cofactors, Vina AUROC gating, Boltz-2 controls, and 5 ns MD status.</p>
@@ -2686,11 +2687,11 @@ const I18N = mergeI18n({
   en: {
     resEyebrow: "OPEN-SCIENCE RESULTS",
     resPageTitle: "Validated Leads &amp; <em>Benchmarks</em>",
-    resPageLead: "Top computational leads (Boltz-2 + 5 ns explicit water) ready for enzymatic assay, plus full open benchmarks across all 6 aging targets.",
+    resPageLead: "Top computational leads (Boltz-2 + 5 ns explicit water) ready for enzymatic assay, plus full open benchmarks across all 7 aging targets.",
     labReadyTitle: "🧪 Wet-Lab Ready Leads",
     labReadySub: "Pre-packaged for external academic or hospital labs (positive control, assay readout, sourcing, 3D pose, and raw data).",
     negSummary: "⚠️ Rejected & divergent benchmarks (CD38_W3_06, filgotinib, AI_PERI_07, 0/8 waves)",
-    benchTitle: "6-Target Benchmark Matrix",
+    benchTitle: "7-Target Benchmark Matrix",
     benchProposeBtn: "+ Propose a target →",
     benchSub: "Reproducible crystal setups, cofactors, Vina AUROC gating, Boltz-2 controls, and 5 ns MD status.",
     rawLabel: "Open data & reports:",
@@ -2704,11 +2705,11 @@ const I18N = mergeI18n({
   fr: {
     resEyebrow: "RÉSULTATS · SCIENCE OUVERTE",
     resPageTitle: "Candidats validés &amp; <em>Benchmarks</em>",
-    resPageLead: "Meilleurs candidats (Boltz-2 + dynamique 5 ns en eau explicite) prêts pour l'essai enzymatique, et benchmarks ouverts sur nos 6 cibles.",
+    resPageLead: "Meilleurs candidats (Boltz-2 + dynamique 5 ns en eau explicite) prêts pour l'essai enzymatique, et benchmarks ouverts sur nos 7 cibles.",
     labReadyTitle: "🧪 Pistes prêt-à-la-paillasse",
     labReadySub: "Fiches préparées pour les labos académiques ou hospitaliers (étalon positif, protocole d'essai, disponibilité, vue 3D et données brutes).",
     negSummary: "⚠️ Rejets & benchmarks négatifs documentés (CD38_W3_06, filgotinib, AI_PERI_07, vagues 0/8)",
-    benchTitle: "Matrice des 6 cibles",
+    benchTitle: "Matrice des 7 cibles",
     benchProposeBtn: "+ Proposer une cible →",
     benchSub: "Conformations cristallines, cofacteurs obligatoires, seuils AUROC Vina, contrôles Boltz-2 et statut MD 5 ns.",
     rawLabel: "Données ouvertes & rapports :",
@@ -2919,6 +2920,16 @@ function renderBenchmarks() {
       outcome: fr
         ? "<strong>1 finaliste validé</strong> (<code>CD38_W3_02</code> 63,3 % · MD 5 ns 2,37 Å / fin 1,90 Å) ; BroadHub 0/8, <code>W3_06</code> 69,9 % recalé en MD (3,68 Å)"
         : "<strong>1 validated finalist</strong> (<code>CD38_W3_02</code> 63.3% · 5 ns MD 2.37 Å / 1.90 Å tail); BroadHub 0/8, <code>W3_06</code> 69.9% drifted in MD (3.68 Å)"
+    },
+    {
+      target: "NNMT",
+      pillar: fr ? "Métabolisme &amp; NAD+" : "Metabolism &amp; NAD+",
+      setup: "<code>9GVW / 9GVM</code> + <code>SAH</code>",
+      auroc: "<span class='badge ok'>0.8320 (EF10% 3.50×)</span>",
+      boltz: fr ? "Calibration à venir" : "Calibration pending",
+      outcome: fr
+        ? "<strong>4e cible validée</strong> (seuil Vina -8,45 kcal/mol, p = 1,30e-3) — ouverte au criblage"
+        : "<strong>4th validated target</strong> (Vina cutoff -8.45 kcal/mol, p = 1.30e-3) — open for screening"
     },
     {
       target: "SIRT2",

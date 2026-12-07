@@ -1,0 +1,93 @@
+{
+  "target_id": "nnmt",
+  "name": "Nicotinamide N-methyltransferase (NNMT)",
+  "gene": "NNMT",
+  "pillar": "M\u00e9tabolisme & NAD+",
+  "uniprot": "P40261",
+  "chembl_target_id": "CHEMBL2346486",
+  "aging_rationale": "NNMT methylates nicotinamide and consumes SAM, depleting NAD+ precursors in aged skeletal muscle and adipose tissue; selective NNMT inhibition restores aged muscle stem cell regeneration and metabolic healthspan (Neelakantan et al., Biochem. Pharmacol. 2019).",
+  "n_known_actives": 50,
+  "conformations": [
+    {
+      "pdb_id": "9GVW",
+      "resolution": 1.24,
+      "ligand_resname": "A1IPO",
+      "native_smiles": "",
+      "chain": "A",
+      "kept_cofactors": [
+        "SAH302_A"
+      ],
+      "receptor_pdb": "targets/nnmt/9GVW_receptor.pdb",
+      "receptor_pdbqt": "targets/nnmt/9GVW_receptor.pdbqt",
+      "box": {
+        "center_x": 7.846,
+        "center_y": 18.021,
+        "center_z": 37.079,
+        "size_x": 20.0,
+        "size_y": 20.0,
+        "size_z": 20.0
+      },
+      "pocket_residues": [
+        "ALA168_A",
+        "ALA198_A",
+        "ALA247_A",
+        "ASP167_A",
+        "ASP197_A",
+        "LEU164_A",
+        "SAH302_A",
+        "SER201_A",
+        "SER213_A",
+        "TYR203_A",
+        "TYR204_A",
+        "TYR20_A",
+        "TYR242_A",
+        "TYR24_A",
+        "TYR25_A"
+      ],
+      "self_redock_kcal": null
+    },
+    {
+      "pdb_id": "9GVM",
+      "resolution": 1.67,
+      "ligand_resname": "A1IPM",
+      "native_smiles": "",
+      "chain": "A",
+      "kept_cofactors": [
+        "SAH301_A"
+      ],
+      "receptor_pdb": "targets/nnmt/9GVM_receptor.pdb",
+      "receptor_pdbqt": "targets/nnmt/9GVM_receptor.pdbqt",
+      "box": {
+        "center_x": 8.029,
+        "center_y": 18.038,
+        "center_z": 36.019,
+        "size_x": 20.0,
+        "size_y": 20.0,
+        "size_z": 20.0
+      },
+      "pocket_residues": [
+        "ALA168_A",
+        "ALA198_A",
+        "ALA247_A",
+        "ASN249_A",
+        "ASP167_A",
+        "ASP197_A",
+        "LEU164_A",
+        "SAH301_A",
+        "SER201_A",
+        "SER213_A",
+        "TYR203_A",
+        "TYR204_A",
+        "TYR20_A",
+        "TYR242_A",
+        "TYR24_A",
+        "TYR25_A"
+      ],
+      "self_redock_kcal": null
+    }
+  ],
+  "benchmark_passed": true,
+  "pearl_affinity_cutoff": -8.45,
+  "auroc": 0.832,
+  "ef10": 3.5
+}

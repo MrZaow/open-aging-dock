@@ -1,0 +1,17 @@
+# OpenAgingDock Target Brief: nnmt (Nicotinamide N-methyltransferase (NNMT))
+
+- **Gene / UniProt / ChEMBL**: `NNMT` / `P40261` / `CHEMBL2346486`
+- **Aging Biology**: NNMT methylates nicotinamide and consumes SAM, depleting NAD+ precursors in aged skeletal muscle and adipose tissue; selective NNMT inhibition restores aged muscle stem cell regeneration and metabolic healthspan (Neelakantan et al., Biochem. Pharmacol. 2019).
+- **Known ChEMBL IC50<=1000nM actives**: 50
+- **Conformations (2)**: 9GVW (1.24 A, self-redock None kcal/mol), 9GVM (1.67 A, self-redock None kcal/mol)
+- **Primary Pocket Center**: (7.846, 18.021, 37.079), size 20.0 A
+- **Key Pocket Residues (5.0 A)**: ALA168_A, ALA198_A, ALA247_A, ASP167_A, ASP197_A, LEU164_A, SAH302_A, SER201_A, SER213_A, TYR203_A, TYR204_A, TYR20_A, TYR242_A, TYR24_A, TYR25_A
+
+## Rules to Qualify as a Verified Hit / Pearl
+1. Must be a real purchasable or approved small molecule (organic elements only, 0 PAINS alerts).
+2. Structural novelty: max Morgan Tanimoto < 0.40 against `known_actives.json`.
+3. Must beat the benchmark-calibrated `pearl_affinity_cutoff` across all crystal conformations.
+4. Must form >= 6 pocket contacts (<= 4.0 A) and >= 1 polar H-bond/contact (<= 3.5 A).
+
+## Verify Locally
+`.venv\Scripts\python.exe tools\verify_candidate.py --target nnmt --smiles "<SMILES>" --name "<NAME>"`
