@@ -44,10 +44,10 @@ jobs:
       - name: Commit and push newly verified Desk data
         id: commit_push
         run: |
-          if [ -n "$(git status --porcelain submissions/ docs/poses/ docs/index.html docs/observatory.html docs/results.html docs/data.json docs/site_data.js docs/next_audits.json docs/next_tasks.json state/gpu_md_results.json state/audited.json dossiers/)" ]; then
+          if [ -n "$(git status --porcelain submissions/ docs/poses/ docs/index.html docs/observatory.html docs/results.html docs/data.json docs/site_data.js docs/next_audits.json docs/next_tasks.json state/gpu_md_results.json state/audited.json state/finalist_enrichment.json dossiers/)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add submissions/ docs/poses/ docs/index.html docs/observatory.html docs/results.html docs/data.json docs/site_data.js docs/next_audits.json docs/next_tasks.json state/gpu_md_results.json state/audited.json dossiers/
+            git add submissions/ docs/poses/ docs/index.html docs/observatory.html docs/results.html docs/data.json docs/site_data.js docs/next_audits.json docs/next_tasks.json state/gpu_md_results.json state/audited.json state/finalist_enrichment.json dossiers/
             if git diff --cached --quiet; then
               echo "pushed=false" >> "$GITHUB_OUTPUT"
               exit 0

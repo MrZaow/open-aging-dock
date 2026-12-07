@@ -31,6 +31,7 @@ from desk_client import (
     get_desk_config,
 )
 from dock_core import standardize_and_profile
+from enrich_finalists import enrich_finalists
 from verify_candidate import verify_candidate
 
 SUBMISSIONS_DIR = ROOT_DIR / "submissions"
@@ -462,10 +463,15 @@ def main() -> None:
     if designs_accepted > 0:
         known_ids = _load_known_pearl_ids()
     gpu_merged = _merge_pending_gpu_md(known_ids)
+    try:
+        finalists_enriched = enrich_finalists(force=False, workers=args.workers)
+    except Exception as exc:
+        print(f"[sync] finalist enrichment skipped: {exc}", file=sys.stderr)
+        finalists_enriched = 0
     audits_merged = _merge_pending_audits(known_ids)
     reports_merged = _merge_pending_task_reports()
 
-    if accepted > 0 or designs_accepted > 0 or gpu_merged > 0 or audits_merged > 0 or reports_merged > 0 or args.force_build:
+    if accepted > 0 or designs_accepted > 0 or gpu_merged > 0 or finalists_enriched > 0 or audits_merged > 0 or reports_merged > 0 or args.force_build:
         build_site()
 
     print(
@@ -477,6 +483,7 @@ def main() -> None:
                 "rejected": rejected,
                 "rejected_offtarget": rejected_offtarget,
                 "gpu_md_merged": gpu_merged,
+                "finalists_enriched": finalists_enriched,
                 "audits_merged": audits_merged,
                 "reports_merged": reports_merged,
                 "supabase_service_key_configured": bool(os.environ.get("OAD_SUPABASE_SERVICE_KEY", "").strip()),

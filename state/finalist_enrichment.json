@@ -1,0 +1,491 @@
+{
+  "15pgdh_BROAD_02565": {
+    "id": "15pgdh_BROAD_02565",
+    "target_id": "15pgdh",
+    "mol_id": "BROAD_02565",
+    "name": "losmapimod",
+    "smiles": "Cc1c(F)cc(C(=O)NC2CC2)cc1-c1ccc(C(=O)NCC(C)(C)C)cn1",
+    "schema_version": 1,
+    "enriched_at_utc": "2026-12-07T11:03:54.244272+00:00",
+    "admet": {
+      "ph74_smiles": "Cc1c(F)cc(C(=O)NC2CC2)cc1-c1ccc(C(=O)NCC(C)(C)C)cn1",
+      "formal_charge": 0,
+      "ionization_note": "neutre",
+      "mw": 383.47,
+      "wlogp": 3.86,
+      "tpsa": 71.09,
+      "hbd": 2,
+      "hba": 3,
+      "rotb": 5,
+      "fsp3": 0.409,
+      "qed": 0.8235,
+      "sa_score": 2.39,
+      "lipinski_violations": 0,
+      "veber_ok": true,
+      "pfizer_3_75_flag": true,
+      "esol_logs": -4.64,
+      "solubility_class": "Mod\u00e9r\u00e9ment soluble",
+      "gi_absorption_ok": true,
+      "bbb_penetrant": true,
+      "bbb_note": "OUI (cerveau possible)",
+      "herg_risk": "FAIBLE",
+      "cyp_risk": "MOD\u00c9R\u00c9",
+      "pains": [],
+      "brenk": [],
+      "nih": [],
+      "chembl_radar": {
+        "ok": false,
+        "error": "HTTPSConnectionPool(host='www.ebi.ac.uk', port=443): Read timed out. (read timeout=12)",
+        "cousins": []
+      }
+    },
+    "selectivity": {
+      "on_target_id": "15pgdh",
+      "on_target_kcal": -10.022,
+      "best_offtarget_id": "bst1",
+      "best_offtarget_label": "BST-1 / CD157 (paralog CD38)",
+      "best_offtarget_kcal": -10.244,
+      "selectivity_delta_kcal": 0.22,
+      "scores": {
+        "bst1": {
+          "kind": "offtarget",
+          "label": "BST-1 / CD157 (paralog CD38)",
+          "affinity_kcal": -10.244
+        },
+        "p38a": {
+          "kind": "offtarget",
+          "label": "p38\u03b1 MAPK (MAPK14)",
+          "affinity_kcal": -9.976
+        },
+        "parp1": {
+          "kind": "offtarget",
+          "label": "PARP-1 (NAD+)",
+          "affinity_kcal": -9.067
+        },
+        "sirt1": {
+          "kind": "offtarget",
+          "label": "SIRT1 (NAD+)",
+          "affinity_kcal": -9.859
+        },
+        "15pgdh": {
+          "kind": "aging",
+          "label": "15-PGDH",
+          "affinity_kcal": -10.022
+        },
+        "cd38": {
+          "kind": "aging",
+          "label": "CD38",
+          "affinity_kcal": -9.256
+        },
+        "nlrp3": {
+          "kind": "aging",
+          "label": "NLRP3",
+          "affinity_kcal": -8.593
+        },
+        "nnmt": {
+          "kind": "aging",
+          "label": "NNMT",
+          "affinity_kcal": 10.809
+        },
+        "sirt2": {
+          "kind": "aging",
+          "label": "SIRT2",
+          "affinity_kcal": -10.206
+        }
+      }
+    },
+    "retrosynthesis": {
+      "status": "in_stock_whole_molecule",
+      "n_steps": 0,
+      "route_fr": "Disponible tel quel sur catalogue commercial (aucune synth\u00e8se requise)",
+      "route_en": "Available as whole catalog compound (no custom synthesis required)",
+      "pubchem_cid": 11552706,
+      "vendors_url": "https://pubchem.ncbi.nlm.nih.gov/compound/11552706#section=Chemical-Vendors",
+      "building_blocks": [
+        {
+          "smiles": "Cc1c(F)cc(C(=O)NC2CC2)cc1-c1ccc(C(=O)NCC(C)(C)C)cn1",
+          "pubchem_cid": 11552706,
+          "inchikey": "KKYABQBFGDZVNQ-UHFFFAOYSA-N",
+          "iupac_name": "6-[5-(cyclopropylcarbamoyl)-3-fluoro-2-methylphenyl]-N-(2,2-dimethylpropyl)pyridine-3-carboxamide",
+          "has_vendors": true,
+          "vendors_url": "https://pubchem.ncbi.nlm.nih.gov/compound/11552706#section=Chemical-Vendors"
+        }
+      ]
+    }
+  },
+  "15pgdh_AI_PERI_08": {
+    "id": "15pgdh_AI_PERI_08",
+    "target_id": "15pgdh",
+    "mol_id": "AI_PERI_08",
+    "name": "AI_PERI_08",
+    "smiles": "O=C(O)c1ccc(CC2CCN(C(=O)c3cc4c(O)cccc4[nH]3)CC2)cc1",
+    "schema_version": 1,
+    "enriched_at_utc": "2026-12-07T10:54:33.488326+00:00",
+    "admet": {
+      "ph74_smiles": "O=C([O-])c1ccc(CC2CCN(C(=O)c3cc4c(O)cccc4[nH]3)CC2)cc1",
+      "formal_charge": -1,
+      "ionization_note": "COO- (pKa ~4.2)",
+      "mw": 378.43,
+      "wlogp": 3.67,
+      "tpsa": 93.63,
+      "hbd": 3,
+      "hba": 3,
+      "rotb": 4,
+      "fsp3": 0.273,
+      "qed": 0.6457,
+      "sa_score": 2.23,
+      "lipinski_violations": 0,
+      "veber_ok": true,
+      "pfizer_3_75_flag": false,
+      "esol_logs": -4.63,
+      "solubility_class": "Mod\u00e9r\u00e9ment soluble",
+      "gi_absorption_ok": true,
+      "bbb_penetrant": false,
+      "bbb_note": "NON (anion COO\u207b + TPSA>80)",
+      "herg_risk": "FAIBLE",
+      "cyp_risk": "MOD\u00c9R\u00c9",
+      "pains": [],
+      "brenk": [],
+      "nih": [],
+      "chembl_radar": {
+        "ok": true,
+        "n_found": 1,
+        "cousins": [
+          {
+            "chembl_id": "CHEMBL124873",
+            "name": "CHEMBL124873",
+            "similarity": 84.3,
+            "offtargets_lt_100nm": []
+          }
+        ]
+      }
+    },
+    "selectivity": {
+      "on_target_id": "15pgdh",
+      "on_target_kcal": -10.804,
+      "best_offtarget_id": "sirt1",
+      "best_offtarget_label": "SIRT1 (NAD+)",
+      "best_offtarget_kcal": -10.989,
+      "selectivity_delta_kcal": 0.19,
+      "scores": {
+        "parp1": {
+          "kind": "offtarget",
+          "label": "PARP-1 (NAD+)",
+          "affinity_kcal": -9.651
+        },
+        "bst1": {
+          "kind": "offtarget",
+          "label": "BST-1 / CD157 (paralog CD38)",
+          "affinity_kcal": -10.32
+        },
+        "p38a": {
+          "kind": "offtarget",
+          "label": "p38\u03b1 MAPK (MAPK14)",
+          "affinity_kcal": -9.612
+        },
+        "sirt1": {
+          "kind": "offtarget",
+          "label": "SIRT1 (NAD+)",
+          "affinity_kcal": -10.989
+        },
+        "nlrp3": {
+          "kind": "aging",
+          "label": "NLRP3",
+          "affinity_kcal": -9.374
+        },
+        "cd38": {
+          "kind": "aging",
+          "label": "CD38",
+          "affinity_kcal": -10.097
+        },
+        "15pgdh": {
+          "kind": "aging",
+          "label": "15-PGDH",
+          "affinity_kcal": -10.804
+        },
+        "nnmt": {
+          "kind": "aging",
+          "label": "NNMT",
+          "affinity_kcal": 13.838
+        },
+        "sirt2": {
+          "kind": "aging",
+          "label": "SIRT2",
+          "affinity_kcal": -10.677
+        }
+      }
+    },
+    "retrosynthesis": {
+      "status": "retrosynthesis_1_2_steps",
+      "rule": "amide",
+      "n_steps": 1,
+      "route_fr": "Couplage amide (HATU/DIPEA, 1 \u00e9tape)",
+      "route_en": "Amide coupling (HATU/DIPEA, 1 step)",
+      "n_blocks_found_pubchem": 2,
+      "building_blocks": [
+        {
+          "smiles": "O=C(O)c1cc2c(O)cccc2[nH]1",
+          "pubchem_cid": 14859101,
+          "inchikey": "IVVRSMJJVHKMFO-UHFFFAOYSA-N",
+          "iupac_name": "4-hydroxy-1H-indole-2-carboxylic acid",
+          "has_vendors": true,
+          "vendors_url": "https://pubchem.ncbi.nlm.nih.gov/compound/14859101#section=Chemical-Vendors"
+        },
+        {
+          "smiles": "O=C(O)c1ccc(CC2CCNCC2)cc1",
+          "pubchem_cid": 20083401,
+          "inchikey": "AYRUFIFPKQIBRY-UHFFFAOYSA-N",
+          "iupac_name": "4-(piperidin-4-ylmethyl)benzoic acid",
+          "has_vendors": true,
+          "vendors_url": "https://pubchem.ncbi.nlm.nih.gov/compound/20083401#section=Chemical-Vendors"
+        }
+      ]
+    }
+  },
+  "cd38_CD38_W3_02": {
+    "id": "cd38_CD38_W3_02",
+    "target_id": "cd38",
+    "mol_id": "CD38_W3_02",
+    "name": "CD38_W3_02",
+    "smiles": "COCCO[C@H]1CC[C@H](Nc2n[nH]c(=O)c3c(C)cc(-c4cncs4)cc23)CC1",
+    "schema_version": 1,
+    "enriched_at_utc": "2026-12-07T10:57:37.665523+00:00",
+    "admet": {
+      "ph74_smiles": "COCCO[C@H]1CC[C@H](Nc2n[nH]c(=O)c3c(C)cc(-c4cncs4)cc23)CC1",
+      "formal_charge": 0,
+      "ionization_note": "neutre",
+      "mw": 414.53,
+      "wlogp": 3.74,
+      "tpsa": 89.13,
+      "hbd": 2,
+      "hba": 7,
+      "rotb": 7,
+      "fsp3": 0.476,
+      "qed": 0.5727,
+      "sa_score": 3.04,
+      "lipinski_violations": 0,
+      "veber_ok": true,
+      "pfizer_3_75_flag": false,
+      "esol_logs": -4.69,
+      "solubility_class": "Mod\u00e9r\u00e9ment soluble",
+      "gi_absorption_ok": true,
+      "bbb_penetrant": false,
+      "bbb_note": "NON (p\u00e9riph\u00e9rique)",
+      "herg_risk": "FAIBLE",
+      "cyp_risk": "MOD\u00c9R\u00c9",
+      "pains": [],
+      "brenk": [
+        "Aliphatic_long_chain"
+      ],
+      "nih": [],
+      "chembl_radar": {
+        "ok": false,
+        "error": "HTTP 500",
+        "cousins": []
+      }
+    },
+    "selectivity": {
+      "on_target_id": "cd38",
+      "on_target_kcal": -10.159,
+      "best_offtarget_id": "sirt1",
+      "best_offtarget_label": "SIRT1 (NAD+)",
+      "best_offtarget_kcal": -9.407,
+      "selectivity_delta_kcal": -0.75,
+      "scores": {
+        "bst1": {
+          "kind": "offtarget",
+          "label": "BST-1 / CD157 (paralog CD38)",
+          "affinity_kcal": -8.614
+        },
+        "parp1": {
+          "kind": "offtarget",
+          "label": "PARP-1 (NAD+)",
+          "affinity_kcal": -9.217
+        },
+        "sirt1": {
+          "kind": "offtarget",
+          "label": "SIRT1 (NAD+)",
+          "affinity_kcal": -9.407
+        },
+        "p38a": {
+          "kind": "offtarget",
+          "label": "p38\u03b1 MAPK (MAPK14)",
+          "affinity_kcal": -7.305
+        },
+        "nlrp3": {
+          "kind": "aging",
+          "label": "NLRP3",
+          "affinity_kcal": -7.653
+        },
+        "cd38": {
+          "kind": "aging",
+          "label": "CD38",
+          "affinity_kcal": -10.159
+        },
+        "15pgdh": {
+          "kind": "aging",
+          "label": "15-PGDH",
+          "affinity_kcal": -8.117
+        },
+        "nnmt": {
+          "kind": "aging",
+          "label": "NNMT",
+          "affinity_kcal": 21.009
+        },
+        "sirt2": {
+          "kind": "aging",
+          "label": "SIRT2",
+          "affinity_kcal": -8.618
+        }
+      }
+    },
+    "retrosynthesis": {
+      "status": "retrosynthesis_1_2_steps",
+      "rule": "aryl_amine",
+      "n_steps": 2,
+      "route_fr": "Couplage SNAr / Buchwald-Hartwig (1\u20132 \u00e9tapes)",
+      "route_en": "SNAr / Buchwald-Hartwig coupling (1\u20132 steps)",
+      "n_blocks_found_pubchem": 1,
+      "building_blocks": [
+        {
+          "smiles": "Cc1cc(-c2cncs2)cc2c(Cl)n[nH]c(=O)c12",
+          "pubchem_cid": 0,
+          "inchikey": "",
+          "iupac_name": "",
+          "has_vendors": false,
+          "vendors_url": ""
+        },
+        {
+          "smiles": "COCCO[C@H]1CC[C@H](N)CC1",
+          "pubchem_cid": 45091173,
+          "inchikey": "YFUKJAYFLVIFPJ-UHFFFAOYSA-N",
+          "iupac_name": "4-(2-methoxyethoxy)cyclohexan-1-amine",
+          "has_vendors": true,
+          "vendors_url": "https://pubchem.ncbi.nlm.nih.gov/compound/45091173#section=Chemical-Vendors"
+        }
+      ]
+    }
+  },
+  "nlrp3_NLRP3_W3_12": {
+    "id": "nlrp3_NLRP3_W3_12",
+    "target_id": "nlrp3",
+    "mol_id": "NLRP3_W3_12",
+    "name": "NLRP3_W3_12",
+    "smiles": "Cc1oc(-c2nn[nH]n2)cc1C(=O)Nc1ccc2c(c1)CCC(C)(C)O2",
+    "schema_version": 1,
+    "enriched_at_utc": "2026-12-07T11:05:38.946553+00:00",
+    "admet": {
+      "ph74_smiles": "Cc1oc(-c2nn[n-]n2)cc1C(=O)Nc1ccc2c(c1)CCC(C)(C)O2",
+      "formal_charge": -1,
+      "ionization_note": "t\u00e9trazole- (pKa ~4.9)",
+      "mw": 353.38,
+      "wlogp": 3.12,
+      "tpsa": 105.93,
+      "hbd": 2,
+      "hba": 6,
+      "rotb": 3,
+      "fsp3": 0.333,
+      "qed": 0.7492,
+      "sa_score": 2.72,
+      "lipinski_violations": 0,
+      "veber_ok": true,
+      "pfizer_3_75_flag": false,
+      "esol_logs": -4.25,
+      "solubility_class": "Mod\u00e9r\u00e9ment soluble",
+      "gi_absorption_ok": true,
+      "bbb_penetrant": false,
+      "bbb_note": "NON (anion COO\u207b + TPSA>80)",
+      "herg_risk": "FAIBLE",
+      "cyp_risk": "FAIBLE",
+      "pains": [],
+      "brenk": [],
+      "nih": [],
+      "chembl_radar": {
+        "ok": true,
+        "n_found": 0,
+        "cousins": []
+      }
+    },
+    "selectivity": {
+      "on_target_id": "nlrp3",
+      "on_target_kcal": -8.802,
+      "best_offtarget_id": "sirt1",
+      "best_offtarget_label": "SIRT1 (NAD+)",
+      "best_offtarget_kcal": -9.979,
+      "selectivity_delta_kcal": 1.18,
+      "scores": {
+        "bst1": {
+          "kind": "offtarget",
+          "label": "BST-1 / CD157 (paralog CD38)",
+          "affinity_kcal": -9.95
+        },
+        "p38a": {
+          "kind": "offtarget",
+          "label": "p38\u03b1 MAPK (MAPK14)",
+          "affinity_kcal": -9.31
+        },
+        "parp1": {
+          "kind": "offtarget",
+          "label": "PARP-1 (NAD+)",
+          "affinity_kcal": -9.117
+        },
+        "sirt1": {
+          "kind": "offtarget",
+          "label": "SIRT1 (NAD+)",
+          "affinity_kcal": -9.979
+        },
+        "15pgdh": {
+          "kind": "aging",
+          "label": "15-PGDH",
+          "affinity_kcal": -9.081
+        },
+        "cd38": {
+          "kind": "aging",
+          "label": "CD38",
+          "affinity_kcal": -9.908
+        },
+        "nlrp3": {
+          "kind": "aging",
+          "label": "NLRP3",
+          "affinity_kcal": -8.802
+        },
+        "nnmt": {
+          "kind": "aging",
+          "label": "NNMT",
+          "affinity_kcal": 12.396
+        },
+        "sirt2": {
+          "kind": "aging",
+          "label": "SIRT2",
+          "affinity_kcal": -9.891
+        }
+      }
+    },
+    "retrosynthesis": {
+      "status": "retrosynthesis_1_2_steps",
+      "rule": "amide",
+      "n_steps": 1,
+      "route_fr": "Couplage amide (HATU/DIPEA, 1 \u00e9tape)",
+      "route_en": "Amide coupling (HATU/DIPEA, 1 step)",
+      "n_blocks_found_pubchem": 1,
+      "building_blocks": [
+        {
+          "smiles": "Cc1oc(-c2nn[nH]n2)cc1C(=O)O",
+          "pubchem_cid": 0,
+          "inchikey": "",
+          "iupac_name": "",
+          "has_vendors": false,
+          "vendors_url": ""
+        },
+        {
+          "smiles": "CC1(C)CCc2cc(N)ccc2O1",
+          "pubchem_cid": 13466480,
+          "inchikey": "ALGAZPMCTIRYFW-UHFFFAOYSA-N",
+          "iupac_name": "2,2-dimethyl-3,4-dihydrochromen-6-amine",
+          "has_vendors": true,
+          "vendors_url": "https://pubchem.ncbi.nlm.nih.gov/compound/13466480#section=Chemical-Vendors"
+        }
+      ]
+    }
+  }
+}

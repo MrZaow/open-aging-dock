@@ -63,7 +63,7 @@ def _build_gpu_job_queue(
     allow_explicit: bool = False,
     allowed_targets: list[str] | None = None,
 ) -> list[dict]:
-    """Build prioritized 3-stage GPU MD jobs: Stage 1 (50ps) -> Stage 2 (3x100ps) -> Stage 3 (5ns TIP3P)."""
+    """Build prioritized 4-stage GPU MD jobs: Stage 4 (3x2ns+MMGBSA) -> Stage 1 (50ps) -> Stage 2 (3x100ps) -> Stage 3 (5ns TIP3P)."""
     gpu_done: dict[str, dict] = {}
     if GPU_MD_PATH.exists():
         try:
@@ -83,16 +83,43 @@ def _build_gpu_job_queue(
     stage1_jobs: list[tuple[int, int, float, dict]] = []
     stage2_jobs: list[tuple[int, int, float, dict]] = []
     stage3_jobs: list[tuple[int, int, float, dict]] = []
+    stage4_jobs: list[tuple[int, int, float, dict]] = []
 
     for sid, sub in subs.items():
         tid = str(sub.get("target_id") or "")
-        if allowed_targets is not None and tid not in target_rank:
-            continue
-        trank = target_rank.get(tid, 0)
+        trank = target_rank.get(tid, 999 if allowed_targets is not None else 0)
         aud_verdict = (audited.get(sid) or {}).get("verdict", "")
         tier = 0 if aud_verdict == "PROMISING_NOVEL" else (2 if aud_verdict == "REJECTED_CLINICAL_SAFETY" else 1)
         score = float(sub.get("consensus_kcal") if sub.get("consensus_kcal") is not None else 0.0)
         cur = gpu_done.get(sid)
+
+        if cur is not None:
+            dur = float(cur.get("duration_ps") or 0.0)
+            rep = int(cur.get("replicates") or 1)
+            total_ps = dur * rep
+            verdict = str(cur.get("verdict") or "")
+            rmsd = float(cur.get("rmsd_mean_A") if cur.get("rmsd_mean_A") is not None else 99.0)
+
+            # Stage 4 (3x2ns TIP3P + MM-GBSA + H-bonds) runs on all STABLE_EXPLICIT finalists,
+            # prioritizing active GPU targets first, then already-promoted finalists (e.g. 15pgdh).
+            if allow_explicit and verdict == "STABLE_EXPLICIT" and aud_verdict != "REJECTED_CLINICAL_SAFETY" and (rep < 3 or total_ps < 6000.0):
+                stage4_jobs.append((trank, tier, rmsd, {
+                    "job_key": f"{sid}|3x2ns_explicit",
+                    "stage": "3x2ns_explicit",
+                    "ps": 2000.0,
+                    "replicates": 3,
+                    "sub": sub,
+                }))
+                continue
+        else:
+            dur = 0.0
+            rep = 0
+            total_ps = 0.0
+            verdict = ""
+            rmsd = 99.0
+
+        if allowed_targets is not None and tid not in target_rank:
+            continue
 
         if cur is None:
             stage1_jobs.append((trank, tier, score, {
@@ -104,12 +131,7 @@ def _build_gpu_job_queue(
             }))
             continue
 
-        dur = float(cur.get("duration_ps") or 0.0)
-        rep = int(cur.get("replicates") or 1)
-        verdict = str(cur.get("verdict") or "")
-        rmsd = float(cur.get("rmsd_mean_A") if cur.get("rmsd_mean_A") is not None else 99.0)
-
-        if aud_verdict != "REJECTED_CLINICAL_SAFETY" and verdict in ("STABLE_BINDER", "MARGINAL_BINDER") and rep < 3 and dur < 5000.0:
+        if aud_verdict != "REJECTED_CLINICAL_SAFETY" and verdict in ("STABLE_BINDER", "MARGINAL_BINDER") and rep < 3 and total_ps < 5000.0:
             stage2_jobs.append((trank, tier, rmsd, {
                 "job_key": f"{sid}|3x100ps",
                 "stage": "3x100ps",
@@ -119,7 +141,7 @@ def _build_gpu_job_queue(
             }))
             continue
 
-        if allow_explicit and aud_verdict != "REJECTED_CLINICAL_SAFETY" and dur < 5000.0 and (
+        if allow_explicit and aud_verdict != "REJECTED_CLINICAL_SAFETY" and total_ps < 5000.0 and (
             aud_verdict == "PROMISING_NOVEL" or (verdict == "STABLE_BINDER" and rep >= 3 and rmsd <= 2.5)
         ):
             stage3_jobs.append((trank, tier, rmsd, {
@@ -130,11 +152,56 @@ def _build_gpu_job_queue(
                 "sub": sub,
             }))
 
+    stage4_jobs.sort(key=lambda x: (x[0], x[1], x[2]))
     stage1_jobs.sort(key=lambda x: (x[0], x[1], x[2]))
     stage2_jobs.sort(key=lambda x: (x[0], x[1], x[2]))
     stage3_jobs.sort(key=lambda x: (x[0], x[1], x[2]))
-    combined = [x[3] for x in stage1_jobs] + [x[3] for x in stage2_jobs] + [x[3] for x in stage3_jobs]
+    combined = [x[3] for x in stage4_jobs] + [x[3] for x in stage1_jobs] + [x[3] for x in stage2_jobs] + [x[3] for x in stage3_jobs]
     return combined[:max_jobs]
+
+
+def _explicit_md_result(
+    sid: str,
+    tid: str,
+    mid: str,
+    sub: dict,
+    exp: dict,
+    replicates: int,
+    duration_ps: float,
+    platform_label: str,
+) -> dict:
+    """Format explicit-water MD result (5 ns or 3x2 ns + MM-GBSA) for local save & Supabase push."""
+    total_ps = float(exp.get("total_ps") or (replicates * duration_ps))
+    return {
+        "id": sid,
+        "target_id": tid,
+        "mol_id": mid,
+        "name": exp.get("name", sub.get("name", mid)),
+        "conformation": exp.get("conformation", ""),
+        "verdict": exp["verdict"],
+        "rmsd_mean_A": exp["rmsd_mean_A"],
+        "rmsd_final_A": exp["rmsd_final_A"],
+        "rmsd_max_A": exp["rmsd_max_A"],
+        "rmsd_std_A": exp["rmsd_std_A"],
+        "contact_persistence_pct": exp["contact_persistence_pct"],
+        "contacts_mean": exp["contacts_mean"],
+        "duration_ps": float(duration_ps),
+        "total_ps": total_ps,
+        "replicates": int(replicates),
+        "interaction_kcal": exp.get("mmgbsa_kcal_mean"),
+        "temp_k": float(exp.get("temp_k", 310.0)),
+        "platform": platform_label,
+        "elapsed_s": float(exp.get("total_elapsed_s", 0.0)),
+        "extra_metrics": {
+            "mmgbsa_kcal_mean": exp.get("mmgbsa_kcal_mean"),
+            "mmgbsa_kcal_std": exp.get("mmgbsa_kcal_std"),
+            "hbond_occupancy_pct": exp.get("hbond_occupancy_pct"),
+            "top_hbonds": exp.get("top_hbonds") or [],
+            "replicate_rmsd_means_A": exp.get("replicate_rmsd_means_A") or [],
+            "total_ps": total_ps,
+        },
+        "validated_at_utc": exp.get("validated_at_utc"),
+    }
 
 
 def _run_gpu_job(job: dict, ps_override: float = 0.0, rep_override: int = 0) -> dict:
@@ -144,6 +211,26 @@ def _run_gpu_job(job: dict, ps_override: float = 0.0, rep_override: int = 0) -> 
     sid = sub.get("submission_id") or f"{tid}_{mid}"
     stage = job["stage"]
 
+    if stage == "3x2ns_explicit":
+        cooldown_s = 120.0 if sys.platform == "darwin" else 0.0
+        exp = run_explicit_water_md(
+            target_id=tid,
+            mol_id=mid,
+            smiles=sub["smiles"],
+            name=sub.get("name", mid),
+            ns=2.0,
+            platform_pref="auto",
+            replicates=3,
+            cooldown_s=cooldown_s,
+            compute_mmgbsa=True,
+        )
+        return _explicit_md_result(
+            sid, tid, mid, sub, exp,
+            replicates=3,
+            duration_ps=float(exp.get("prod_ps", 2000.0)),
+            platform_label=f"{exp.get('platform', 'OpenMM')} (TIP3P 3x2ns+MMGBSA)",
+        )
+
     if stage == "5ns_explicit":
         exp = run_explicit_water_md(
             target_id=tid,
@@ -152,28 +239,15 @@ def _run_gpu_job(job: dict, ps_override: float = 0.0, rep_override: int = 0) -> 
             name=sub.get("name", mid),
             ns=5.0,
             platform_pref="auto",
+            replicates=1,
+            compute_mmgbsa=True,
         )
-        return {
-            "id": sid,
-            "target_id": tid,
-            "mol_id": mid,
-            "name": exp.get("name", sub.get("name", mid)),
-            "conformation": exp.get("conformation", ""),
-            "verdict": exp["verdict"],
-            "rmsd_mean_A": exp["rmsd_mean_A"],
-            "rmsd_final_A": exp["rmsd_final_A"],
-            "rmsd_max_A": exp["rmsd_max_A"],
-            "rmsd_std_A": exp["rmsd_std_A"],
-            "contact_persistence_pct": exp["contact_persistence_pct"],
-            "contacts_mean": exp["contacts_mean"],
-            "duration_ps": float(exp.get("prod_ps", 5000.0)),
-            "replicates": 1,
-            "interaction_kcal": None,
-            "temp_k": float(exp.get("temp_k", 310.0)),
-            "platform": f"{exp.get('platform', 'OpenMM')} (TIP3P 5ns)",
-            "elapsed_s": float(exp.get("total_elapsed_s", 0.0)),
-            "validated_at_utc": exp.get("validated_at_utc"),
-        }
+        return _explicit_md_result(
+            sid, tid, mid, sub, exp,
+            replicates=1,
+            duration_ps=float(exp.get("prod_ps", 5000.0)),
+            platform_label=f"{exp.get('platform', 'OpenMM')} (TIP3P 5ns)",
+        )
 
     ps = max(float(ps_override or 0.0), float(job["ps"]))
     reps = max(int(rep_override or 0), int(job["replicates"]))
@@ -280,7 +354,8 @@ def main() -> None:
             job = None
             if not args.no_desk:
                 job_keys = [j["job_key"] for j in queue]
-                claimed_key = claim_gpu_job(job_keys, node_name=args.node_name, lease_minutes=90, state_dir=STATE_DIR)
+                lease_min = 720 if queue[0]["stage"] == "3x2ns_explicit" else 90
+                claimed_key = claim_gpu_job(job_keys, node_name=args.node_name, lease_minutes=lease_min, state_dir=STATE_DIR)
                 if claimed_key:
                     job = next((j for j in queue if j["job_key"] == claimed_key), None)
             if job is None:

@@ -36,6 +36,7 @@ DOSSIERS_DIR = ROOT_DIR / "dossiers"
 DB_PATH = RESULTS_DIR / "open_aging_dock.db"
 AUDITED_PATH = STATE_DIR / "audited.json"
 GPU_MD_PATH = STATE_DIR / "gpu_md_results.json"
+FINALIST_ENRICHMENT_PATH = STATE_DIR / "finalist_enrichment.json"
 
 DEFAULT_PILLARS = {
     "15pgdh": "Régénération musculaire",
@@ -71,6 +72,7 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
 
     audited_map = _load_audited_map()
     gpu_md_map = _load_json_dict(GPU_MD_PATH)
+    finalist_enrichment_map = _load_json_dict(FINALIST_ENRICHMENT_PATH)
     try:
         desk_target_totals = fetch_target_totals()
     except Exception:
@@ -136,8 +138,9 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
         row_dict["md_platform"] = md_info.get("platform")
         row_dict["md_ps"] = md_info.get("duration_ps")
         row_dict["md_replicates"] = md_info.get("replicates")
-        row_dict["md_total_ps"] = md_info.get("total_ps")
+        row_dict["md_total_ps"] = md_info.get("total_ps") or ((md_info.get("duration_ps") or 0) * (md_info.get("replicates") or 1))
         row_dict["md_interaction_kcal"] = md_info.get("interaction_kcal")
+        row_dict["md_extra_metrics"] = md_info.get("extra_metrics")
 
     def _load_pose_for(row_id: str) -> None:
         if row_id in poses_inline:
@@ -349,6 +352,7 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
         "receptors": receptors_inline,
         "poses": poses_inline,
         "dossiers": dossiers_inline,
+        "finalist_enrichment": finalist_enrichment_map,
         "contributors": contributors_static,
     }
 
@@ -2730,6 +2734,7 @@ function renderLabReady() {
 
   const packs = [
     {
+      id: "15pgdh_BROAD_02565",
       name: "losmapimod",
       target: fr ? "15-PGDH · Repositionnement Phase 3" : "15-PGDH · Phase 3 Repurposing",
       statusCls: "stock",
@@ -2751,6 +2756,7 @@ function renderLabReady() {
       ]
     },
     {
+      id: "15pgdh_AI_PERI_08",
       name: "AI_PERI_08",
       target: fr ? "15-PGDH · Design IA de novo" : "15-PGDH · AI De Novo Lead",
       statusCls: "custom",
@@ -2772,6 +2778,7 @@ function renderLabReady() {
       ]
     },
     {
+      id: "cd38_CD38_W3_02",
       name: "CD38_W3_02",
       target: fr ? "CD38 · Design IA de novo" : "CD38 · AI De Novo Lead",
       statusCls: "custom",
@@ -2794,6 +2801,7 @@ function renderLabReady() {
       ]
     },
     {
+      id: "nlrp3_NLRP3_W3_12",
       name: "NLRP3_W3_12",
       target: fr ? "NLRP3 · Design IA de novo" : "NLRP3 · AI De Novo Lead",
       statusCls: "custom",
@@ -2817,7 +2825,73 @@ function renderLabReady() {
     }
   ];
 
-  grid.innerHTML = packs.map(p => `
+  const pearlById = {};
+  (DATA.targets || []).forEach(t => {
+    (t.pearls || []).forEach(pr => { pearlById[pr.id] = pr; });
+  });
+  const enrMap = DATA.finalist_enrichment || {};
+
+  grid.innerHTML = packs.map(p => {
+    const chips = p.chips.slice();
+    const pr = pearlById[p.id] || null;
+    if (pr && Number(pr.md_replicates || 0) >= 3 && Number(pr.md_total_ps || 0) >= 6000) {
+      const xm = pr.md_extra_metrics || {};
+      const mmg = xm.mmgbsa_kcal_mean != null ? xm.mmgbsa_kcal_mean : pr.md_interaction_kcal;
+      const hb = xm.hbond_occupancy_pct != null ? ` · H-bonds ${xm.hbond_occupancy_pct}%` : "";
+      const mmgTxt = mmg != null ? ` · MM-GBSA ${mmg} kcal/mol` : "";
+      chips.push({
+        txt: fr
+          ? `MD 3×2 ns : ${pr.md_rmsd_mean_A}±${pr.md_rmsd_std_A || 0} Å${mmgTxt}${hb}`
+          : `3×2 ns MD: ${pr.md_rmsd_mean_A}±${pr.md_rmsd_std_A || 0} Å${mmgTxt}${hb}`,
+        cls: "ok"
+      });
+    }
+
+    const enr = enrMap[p.id] || null;
+    let enrBlock = "";
+    if (enr) {
+      const adm = enr.admet || {};
+      const sel = enr.selectivity || {};
+      const ret = enr.retrosynthesis || {};
+      if (adm.sa_score != null) chips.push({ txt: `SA ${adm.sa_score}`, cls: "ok" });
+      if (adm.herg_risk) chips.push({ txt: `hERG: ${adm.herg_risk}`, cls: adm.herg_risk === "ÉLEVÉ" ? "warn" : "ok" });
+      if (adm.solubility_class) chips.push({ txt: `ESOL: ${adm.solubility_class}`, cls: "ok" });
+      if (sel.selectivity_delta_kcal != null) {
+        const dVal = Number(sel.selectivity_delta_kcal);
+        chips.push({
+          txt: `${fr ? "ΔE off-target" : "Off-target ΔE"}: ${dVal > 0 ? "+" : ""}${dVal.toFixed(2)} kcal/mol`,
+          cls: dVal > 0 ? "warn" : "ok"
+        });
+      }
+
+      const bbs = (ret.building_blocks || []).map((b, i) => {
+        const lbl = b.pubchem_cid > 0
+          ? `<a href="${escHtml(b.vendors_url)}" target="_blank" rel="noopener noreferrer">CID ${b.pubchem_cid}${b.has_vendors ? " · Vendors ↗" : " ↗"}</a>`
+          : escHtml(fr ? "bloc à façon" : "custom block");
+        return `<div><strong>B${i + 1}:</strong> <code>${escHtml(b.smiles || "")}</code> · ${lbl}</div>`;
+      }).join("");
+
+      const scoreList = Object.entries(sel.scores || {})
+        .sort((a, b) => Number(a[1].affinity_kcal) - Number(b[1].affinity_kcal))
+        .slice(0, 6)
+        .map(([k, v]) => `${escHtml(v.label || k)}: <strong>${Number(v.affinity_kcal).toFixed(2)}</strong>`)
+        .join(" · ");
+
+      const retTxt = fr ? (ret.route_fr || ret.status || "-") : (ret.route_en || ret.status || "-");
+      const admetTxt = `charge pH7.4=${adm.formal_charge ?? 0} (${adm.ionization_note || "-"}) · TPSA=${adm.tpsa} · LogP=${adm.wlogp} · ${adm.bbb_note || ""} · CYP=${adm.cyp_risk || "-"} · PAINS=${(adm.pains || []).length}/Brenk=${(adm.brenk || []).length}`;
+      enrBlock = `
+      <details class="lab-chem">
+        <summary>${fr ? "Synthèse &amp; Sélectivité (auto CPU)" : "Synthesis &amp; Selectivity (auto CPU)"}</summary>
+        <div class="lab-chem-body">
+          <div><strong>${fr ? "Voie" : "Route"} :</strong> ${escHtml(retTxt)}</div>
+          ${bbs}
+          <div><strong>${fr ? "Contre-docking Vina (kcal/mol)" : "Vina counter-docking (kcal/mol)"} :</strong> ${scoreList || "-"}</div>
+          <div><strong>ADMET :</strong> ${escHtml(admetTxt)}</div>
+        </div>
+      </details>`;
+    }
+
+    return `
     <div class="lab-card">
       <div class="lab-card-head">
         <div>
@@ -2827,7 +2901,7 @@ function renderLabReady() {
         <span class="lab-status ${p.statusCls}">${escHtml(p.statusLabel)}</span>
       </div>
       <div class="lab-chips">
-        ${p.chips.map(c => `<span class="lab-chip ${c.cls}">${escHtml(c.txt)}</span>`).join("")}
+        ${chips.map(c => `<span class="lab-chip ${c.cls}">${escHtml(c.txt)}</span>`).join("")}
       </div>
       <div class="lab-kv">
         <div class="lab-kv-row"><strong>${fr ? "Essai" : "Assay"} :</strong> ${p.assay}</div>
@@ -2836,12 +2910,13 @@ function renderLabReady() {
       <details class="lab-chem">
         <summary>SMILES / InChIKey</summary>
         <div class="lab-chem-body">${escHtml(p.chem)}</div>
-      </details>
+      </details>${enrBlock}
       <div class="lab-actions">
         ${p.actions.map(a => `<a class="btn-mini" href="${escHtml(a.href)}"${a.ext ? ' target="_blank" rel="noopener noreferrer"' : ''}>${escHtml(a.label)}</a>`).join("")}
       </div>
     </div>
-  `).join("");
+  `;
+  }).join("");
 
   const negItems = [
     {

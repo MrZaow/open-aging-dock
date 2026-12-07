@@ -82,6 +82,10 @@ def run_explicit_water_md(
     platform_pref: str = "auto",
     benchmark_speed: bool = False,
     keep_cofactors: bool = True,
+    replicates: int = 1,
+    seed_base: int = 101,
+    cooldown_s: float = 0.0,
+    compute_mmgbsa: bool = True,
 ) -> dict:
     """Simulate docked pose in explicit TIP3P water + 150 mM NaCl NPT at 310 K."""
     t0 = time.time()
@@ -208,6 +212,8 @@ def run_explicit_water_md(
                 adp_restraint.addParticle(sys_idx, [float(xyz[0]), float(xyz[1]), float(xyz[2])])
         system.addForce(adp_restraint)
         cofactor_retained = "ADP"
+    else:
+        adp_indices = []
 
     lig_indices = _append_mmff94_ligand(system, mol_h, lig_xyz_nm)
 
@@ -265,28 +271,20 @@ def run_explicit_water_md(
     for b in mol_h.GetBonds():
         ext_top.addBond(lig_atoms_top[b.GetBeginAtomIdx()], lig_atoms_top[b.GetEndAtomIdx()])
 
-    integrator = openmm.LangevinMiddleIntegrator(
-        temp_k * unit.kelvin, 1.0 / unit.picosecond, 0.002 * unit.picosecond
-    )
-    sim = app.Simulation(ext_top, system, integrator, plat, props)
-    sim.context.setPositions(all_pos_nm * unit.nanometer)
-    sim.minimizeEnergy(maxIterations=1000)
-    sim.context.setVelocitiesToTemperature(temp_k * unit.kelvin)
-
-    # 10 ps NPT equilibration
-    sim.step(5000)
-
     prod_ps = 50.0 if benchmark_speed else float(ns) * 1000.0
     dt_ps = 0.002
-    total_steps = max(5000, int(round(prod_ps / dt_ps)))
-    sample_interval = max(250, total_steps // 100)
+    eq_steps = 500 if prod_ps < 20.0 else 5000
+    total_steps = max(250, int(round(prod_ps / dt_ps)))
+    n_target_blocks = min(100, max(5, total_steps // 100))
+    sample_interval = max(50, total_steps // n_target_blocks)
     n_blocks = max(1, total_steps // sample_interval)
     log_every = max(1, n_blocks // 10)
+    n_reps = max(1, int(replicates))
 
     ref_ca_A = solv_pos_nm[ca_indices] * 10.0
     ref_lig_A = lig_xyz_A[heavy_mask]
 
-    # Identify pocket protein heavy atoms for contact persistence
+    # Identify pocket protein heavy atoms & polar heavy atoms (for H-bond occupancy proxy)
     pocket_res_nums = {
         int("".join(ch for ch in r.split("_")[0] if ch.isdigit()))
         for r in (best_conf.get("pocket_residues") or [])
@@ -300,58 +298,191 @@ def run_explicit_water_md(
         and a.element.symbol != "H"
         and (not pocket_res_nums or int("".join(ch for ch in a.residue.id if ch.isdigit()) or -1) in pocket_res_nums)
     ]
+    pocket_polar_by_res: dict[str, list[int]] = {}
+    for a in modeller.topology.atoms():
+        if a.residue.name in ("HOH", "NA", "CL") or a.element is None:
+            continue
+        if a.element.symbol not in ("N", "O", "S"):
+            continue
+        rnum = int("".join(ch for ch in a.residue.id if ch.isdigit()) or -1)
+        if pocket_res_nums and rnum not in pocket_res_nums:
+            continue
+        rlabel = f"{a.residue.name}{a.residue.id}_{a.residue.chain.id}"
+        pocket_polar_by_res.setdefault(rlabel, []).append(a.index)
 
-    lig_heavy_idx = np.array([lig_indices[i] for i in range(len(heavy_mask)) if heavy_mask[i]], dtype=int)
+    lig_indices_arr = np.array(lig_indices, dtype=int)
+    lig_heavy_local = np.array(heavy_mask, dtype=bool)
+    lig_polar_local = np.array(
+        [mol_h.GetAtomWithIdx(i).GetSymbol() in ("N", "O", "F", "S") for i in range(mol_h.GetNumAtoms())],
+        dtype=bool,
+    )
+    prot_non_solvent_idx = np.array(
+        [a.index for a in modeller.topology.atoms() if a.residue.name not in ("HOH", "NA", "CL")],
+        dtype=int,
+    )
+    adp_indices_arr = np.array(adp_indices, dtype=int)
 
-    rmsd_series = []
-    contact_counts = []
-    t_prod0 = time.time()
-    for blk_idx in range(n_blocks):
-        sim.step(sample_interval)
-        st = sim.context.getState(getPositions=True, enforcePeriodicBox=False)
-        coords_A = np.array(st.getPositions(asNumpy=True).value_in_unit(unit.angstrom), dtype=float)
-        # Apply minimum-image convention to keep ligand in the same periodic image as the binding pocket
-        box_mat_A = np.array(st.getPeriodicBoxVectors(asNumpy=True).value_in_unit(unit.angstrom), dtype=float)
-        box_diag_A = np.diag(box_mat_A)
-        ref_center_A = coords_A[pocket_heavy_idx].mean(axis=0) if pocket_heavy_idx else coords_A[ca_indices].mean(axis=0)
-        lig_center_cur_A = coords_A[lig_heavy_idx].mean(axis=0)
-        shift_A = np.round((ref_center_A - lig_center_cur_A) / box_diag_A) * box_diag_A
-        lig_coords_unwrapped_A = coords_A[lig_heavy_idx] + shift_A
+    all_rmsd_series: list[float] = []
+    rep_means_A: list[float] = []
+    rep_finals_A: list[float] = []
+    rep_maxes_A: list[float] = []
+    rep_tails_A: list[float] = []
+    all_contact_counts: list[int] = []
+    hbond_res_hits: dict[str, int] = {lbl: 0 for lbl in pocket_polar_by_res}
+    frames_with_hbond = 0
+    total_frames = 0
+    mmgbsa_snapshots_nm: list[np.ndarray] = []
 
-        aligned_lig = _kabsch_align(coords_A[ca_indices], ref_ca_A, lig_coords_unwrapped_A)
-        rmsd = float(np.sqrt(((aligned_lig - ref_lig_A) ** 2).sum(axis=1).mean()))
-        rmsd_series.append(round(rmsd, 3))
-        n_c = 0
-        if pocket_heavy_idx:
-            dmat = np.linalg.norm(
-                coords_A[pocket_heavy_idx][:, None, :] - lig_coords_unwrapped_A[None, :, :],
-                axis=2,
+    t_prod_total = 0.0
+    for rep_idx in range(n_reps):
+        rep_seed = int(seed_base) + rep_idx * 1000
+        integrator = openmm.LangevinMiddleIntegrator(
+            temp_k * unit.kelvin, 1.0 / unit.picosecond, dt_ps * unit.picosecond
+        )
+        integrator.setRandomNumberSeed(rep_seed)
+        sim = app.Simulation(ext_top, system, integrator, plat, props)
+        sim.context.setPositions(all_pos_nm * unit.nanometer)
+        sim.minimizeEnergy(maxIterations=1000)
+        sim.context.setVelocitiesToTemperature(temp_k * unit.kelvin, rep_seed)
+        sim.step(eq_steps)
+
+        rep_rmsds: list[float] = []
+        rep_snap_candidates: list[np.ndarray] = []
+        snap_start_blk = n_blocks // 2
+        t_prod0 = time.time()
+        for blk_idx in range(n_blocks):
+            sim.step(sample_interval)
+            st = sim.context.getState(getPositions=True, enforcePeriodicBox=False)
+            coords_nm = np.array(st.getPositions(asNumpy=True).value_in_unit(unit.nanometer), dtype=float)
+            coords_A = coords_nm * 10.0
+            box_mat_A = np.array(st.getPeriodicBoxVectors(asNumpy=True).value_in_unit(unit.angstrom), dtype=float)
+            box_diag_A = np.diag(box_mat_A)
+            ref_center_A = coords_A[pocket_heavy_idx].mean(axis=0) if pocket_heavy_idx else coords_A[ca_indices].mean(axis=0)
+
+            lig_all_cur_A = coords_A[lig_indices_arr]
+            lig_center_cur_A = lig_all_cur_A[lig_heavy_local].mean(axis=0)
+            shift_A = np.round((ref_center_A - lig_center_cur_A) / box_diag_A) * box_diag_A
+            lig_all_unwrapped_A = lig_all_cur_A + shift_A
+            lig_coords_unwrapped_A = lig_all_unwrapped_A[lig_heavy_local]
+
+            aligned_lig = _kabsch_align(coords_A[ca_indices], ref_ca_A, lig_coords_unwrapped_A)
+            rmsd = float(np.sqrt(((aligned_lig - ref_lig_A) ** 2).sum(axis=1).mean()))
+            rep_rmsds.append(round(rmsd, 3))
+            all_rmsd_series.append(round(rmsd, 3))
+
+            n_c = 0
+            if pocket_heavy_idx:
+                dmat = np.linalg.norm(
+                    coords_A[pocket_heavy_idx][:, None, :] - lig_coords_unwrapped_A[None, :, :],
+                    axis=2,
+                )
+                n_c = int((dmat.min(axis=1) <= 4.5).sum())
+                all_contact_counts.append(n_c)
+
+            if lig_polar_local.any() and pocket_polar_by_res:
+                lig_polar_A = lig_all_unwrapped_A[lig_polar_local]
+                any_hb = False
+                for rlabel, r_idx_list in pocket_polar_by_res.items():
+                    d_hb = np.linalg.norm(coords_A[r_idx_list][:, None, :] - lig_polar_A[None, :, :], axis=2)
+                    if float(d_hb.min()) <= 3.5:
+                        hbond_res_hits[rlabel] += 1
+                        any_hb = True
+                if any_hb:
+                    frames_with_hbond += 1
+            total_frames += 1
+
+            if compute_mmgbsa and blk_idx >= snap_start_blk:
+                blocks_nm = [coords_nm[prot_non_solvent_idx]]
+                if adp_indices_arr.size > 0:
+                    adp_cur_nm = coords_nm[adp_indices_arr]
+                    adp_shift_nm = (
+                        np.round((ref_center_A * 0.1 - adp_cur_nm.mean(axis=0)) / (box_diag_A * 0.1))
+                        * (box_diag_A * 0.1)
+                    )
+                    blocks_nm.append(adp_cur_nm + adp_shift_nm)
+                blocks_nm.append(lig_all_unwrapped_A * 0.1)
+                rep_snap_candidates.append(np.vstack(blocks_nm))
+
+            if (blk_idx + 1) % log_every == 0 or (blk_idx + 1) == n_blocks:
+                elapsed_ps_cur = (blk_idx + 1) * sample_interval * dt_ps
+                elapsed_s_cur = max(0.01, time.time() - t_prod0)
+                speed_ns_day = (elapsed_ps_cur / 1000.0) / (elapsed_s_cur / 86400.0)
+                rem_ps = max(0.0, prod_ps - elapsed_ps_cur)
+                eta_min = (rem_ps / 1000.0) / max(0.01, speed_ns_day) * 1440.0
+                rep_tag = f" r{rep_idx + 1}/{n_reps}" if n_reps > 1 else ""
+                print(
+                    f"[{sub_id}{rep_tag}] {elapsed_ps_cur:.0f}/{prod_ps:.0f} ps | RMSD={rmsd:.2f} A | contacts={n_c} | {speed_ns_day:.1f} ns/day | ETA {eta_min:.1f} min",
+                    flush=True,
+                )
+
+        t_prod_total += max(0.01, time.time() - t_prod0)
+        rep_means_A.append(round(float(np.mean(rep_rmsds)), 3))
+        rep_finals_A.append(float(rep_rmsds[-1]))
+        rep_maxes_A.append(float(max(rep_rmsds)))
+        rep_tail_idx = max(0, int(len(rep_rmsds) * 0.8))
+        rep_tails_A.append(float(np.mean(rep_rmsds[rep_tail_idx:])))
+
+        if rep_snap_candidates:
+            stride = max(1, len(rep_snap_candidates) // 10)
+            mmgbsa_snapshots_nm.extend(rep_snap_candidates[::stride][:10])
+
+        del sim, integrator
+        if cooldown_s > 0.0 and (rep_idx + 1) < n_reps:
+            print(f"[{sub_id}] Thermal cooldown {cooldown_s:.0f}s before replicate {rep_idx + 2}/{n_reps}...", flush=True)
+            time.sleep(cooldown_s)
+
+    mmgbsa_kcal_mean = None
+    mmgbsa_kcal_std = None
+    if compute_mmgbsa and mmgbsa_snapshots_nm:
+        try:
+            gb_ff = app.ForceField("amber14-all.xml", "implicit/obc2.xml")
+            gb_system = gb_ff.createSystem(
+                fixer.topology,
+                nonbondedMethod=app.CutoffNonPeriodic,
+                nonbondedCutoff=1.2 * unit.nanometer,
+                constraints=app.HBonds,
             )
-            n_c = int((dmat.min(axis=1) <= 4.5).sum())
-            contact_counts.append(n_c)
+            if adp_h is not None and adp_xyz_nm is not None:
+                _append_mmff94_ligand(gb_system, adp_h, adp_xyz_nm)
+            gb_lig_indices = _append_mmff94_ligand(gb_system, mol_h, lig_xyz_nm)
+            gb_lig_arr = np.array(gb_lig_indices, dtype=int)
+            gb_int = openmm.VerletIntegrator(0.001 * unit.picosecond)
+            gb_ctx = openmm.Context(gb_system, gb_int, plat, props)
+            de_vals: list[float] = []
+            for snap_nm in mmgbsa_snapshots_nm:
+                gb_ctx.setPositions(snap_nm * unit.nanometer)
+                e_complex = gb_ctx.getState(getEnergy=True).getPotentialEnergy().value_in_unit(unit.kilojoules_per_mole)
+                sep_nm = snap_nm.copy()
+                sep_nm[gb_lig_arr, 0] += 50.0
+                gb_ctx.setPositions(sep_nm * unit.nanometer)
+                e_sep = gb_ctx.getState(getEnergy=True).getPotentialEnergy().value_in_unit(unit.kilojoules_per_mole)
+                de_kcal = (e_complex - e_sep) / 4.184
+                if np.isfinite(de_kcal) and -250.0 <= de_kcal <= 100.0:
+                    de_vals.append(float(de_kcal))
+            del gb_ctx, gb_int
+            if de_vals:
+                mmgbsa_kcal_mean = round(float(np.mean(de_vals)), 2)
+                mmgbsa_kcal_std = round(float(np.std(de_vals)), 2)
+        except Exception as exc:
+            print(f"[{sub_id}] MM-GBSA OBC2 evaluation skipped: {exc}", flush=True)
 
-        if (blk_idx + 1) % log_every == 0 or (blk_idx + 1) == n_blocks:
-            elapsed_ps_cur = (blk_idx + 1) * sample_interval * dt_ps
-            elapsed_s_cur = max(0.01, time.time() - t_prod0)
-            speed_ns_day = (elapsed_ps_cur / 1000.0) / (elapsed_s_cur / 86400.0)
-            rem_ps = max(0.0, prod_ps - elapsed_ps_cur)
-            eta_min = (rem_ps / 1000.0) / max(0.01, speed_ns_day) * 1440.0
-            print(
-                f"[{sub_id}] {elapsed_ps_cur:.0f}/{prod_ps:.0f} ps | RMSD={rmsd:.2f} A | contacts={n_c} | {speed_ns_day:.1f} ns/day | ETA {eta_min:.1f} min",
-                flush=True,
-            )
-
-    t_prod = max(0.01, time.time() - t_prod0)
-    ns_per_day = round((prod_ps / 1000.0) / (t_prod / 86400.0), 2)
+    total_prod_ps = prod_ps * n_reps
+    ns_per_day = round((total_prod_ps / 1000.0) / (max(0.01, t_prod_total) / 86400.0), 2)
     eta_5ns_hours = round((5.0 / max(0.01, ns_per_day)) * 24.0, 2)
 
-    rmsd_mean = round(float(np.mean(rmsd_series)), 3)
-    rmsd_std = round(float(np.std(rmsd_series)), 3)
-    tail_idx = max(0, int(len(rmsd_series) * 0.8))
-    rmsd_last1ns = round(float(np.mean(rmsd_series[tail_idx:])), 3)
-    rmsd_final = float(rmsd_series[-1])
-    persist_pct = round(100.0 * sum(1 for c in contact_counts if c >= 4) / max(1, len(contact_counts)), 1)
+    rmsd_mean = round(float(np.mean(rep_means_A)), 3)
+    rmsd_std = round(float(np.std(rep_means_A)), 3) if n_reps > 1 else round(float(np.std(all_rmsd_series)), 3)
+    rmsd_last1ns = round(float(np.mean(rep_tails_A)), 3)
+    rmsd_final = round(float(np.mean(rep_finals_A)), 3)
+    persist_pct = round(100.0 * sum(1 for c in all_contact_counts if c >= 4) / max(1, len(all_contact_counts)), 1)
     verdict = "STABLE_EXPLICIT" if (rmsd_mean <= 3.0 and persist_pct >= 80.0) else ("MARGINAL_EXPLICIT" if rmsd_mean <= 4.5 else "UNSTABLE_EXPLICIT")
+
+    hbond_occupancy_pct = round(100.0 * frames_with_hbond / max(1, total_frames), 1)
+    top_hbonds = [
+        {"residue": rlabel, "occupancy_pct": round(100.0 * cnt / max(1, total_frames), 1)}
+        for rlabel, cnt in sorted(hbond_res_hits.items(), key=lambda kv: (-kv[1], kv[0]))[:5]
+        if cnt > 0
+    ]
 
     return {
         "id": sub_id,
@@ -363,9 +494,12 @@ def run_explicit_water_md(
         "total_atoms": total_atoms,
         "n_waters_removed_clash": len(clashing_waters),
         "prod_ps": prod_ps,
+        "total_ps": total_prod_ps,
+        "replicates": n_reps,
+        "replicate_rmsd_means_A": rep_means_A,
         "temp_k": temp_k,
         "platform": plat_name,
-        "prod_elapsed_s": round(t_prod, 2),
+        "prod_elapsed_s": round(t_prod_total, 2),
         "total_elapsed_s": round(time.time() - t0, 2),
         "ns_per_day": ns_per_day,
         "eta_5ns_hours": eta_5ns_hours,
@@ -374,11 +508,16 @@ def run_explicit_water_md(
         "rmsd_std_A": rmsd_std,
         "rmsd_last1ns_mean_A": rmsd_last1ns,
         "rmsd_final_A": rmsd_final,
-        "rmsd_max_A": round(float(max(rmsd_series)), 3),
+        "rmsd_max_A": round(float(max(rep_maxes_A)), 3),
         "contact_persistence_pct": persist_pct,
-        "contacts_mean": round(float(np.mean(contact_counts)) if contact_counts else 0.0, 1),
+        "contacts_mean": round(float(np.mean(all_contact_counts)) if all_contact_counts else 0.0, 1),
+        "hbond_occupancy_pct": hbond_occupancy_pct,
+        "top_hbonds": top_hbonds,
+        "mmgbsa_kcal_mean": mmgbsa_kcal_mean,
+        "mmgbsa_kcal_std": mmgbsa_kcal_std,
+        "interaction_kcal": mmgbsa_kcal_mean,
         "heavy_lig_atoms": heavy_lig_count,
-        "rmsd_series": rmsd_series,
+        "rmsd_series": all_rmsd_series,
         "validated_at_utc": datetime.now(timezone.utc).isoformat(),
     }
 
@@ -390,6 +529,9 @@ def main() -> None:
     parser.add_argument("--smiles", default="")
     parser.add_argument("--name", default="")
     parser.add_argument("--ns", type=float, default=5.0)
+    parser.add_argument("--replicates", type=int, default=1)
+    parser.add_argument("--cooldown-s", type=float, default=0.0)
+    parser.add_argument("--no-mmgbsa", action="store_true", help="Skip end-of-run OBC2 MM-GBSA interaction evaluation.")
     parser.add_argument("--benchmark-speed", action="store_true", help="Run 50 ps speed test to measure ns/day and 5 ns ETA.")
     parser.add_argument("--platform", default="auto")
     parser.add_argument("--keep-cofactors", action="store_true", help="Retain bound cofactors (e.g. ADP) when present (default behavior).")
@@ -406,6 +548,9 @@ def main() -> None:
         platform_pref=args.platform,
         benchmark_speed=args.benchmark_speed,
         keep_cofactors=not args.no_keep_cofactors,
+        replicates=args.replicates,
+        cooldown_s=args.cooldown_s,
+        compute_mmgbsa=not args.no_mmgbsa,
     )
     out_path = Path(args.out) if args.out else (RESULTS_DIR / f"md_explicit_{args.target}_{args.mol_id}.json")
     out_path.parent.mkdir(parents=True, exist_ok=True)
