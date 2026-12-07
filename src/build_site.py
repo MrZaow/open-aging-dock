@@ -260,7 +260,8 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
                     sub = json.loads(sp.read_text(encoding="utf-8"))
                 except Exception:
                     continue
-                if sub.get("verdict") != "PASS_PEARL":
+                sub_verdict = str(sub.get("verdict") or "")
+                if sub_verdict not in ("PASS_PEARL", "PASS_STRONG_HIT"):
                     continue
                 n_name = str(sub.get("node_name") or "").strip()
                 if n_name:
@@ -284,7 +285,8 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
                     "conf1_kcal": sub.get("conf1_kcal"), "conf2_kcal": sub.get("conf2_kcal"),
                     "max_tanimoto": sub.get("max_tanimoto"), "qed": sub.get("qed"),
                     "contacts": sub.get("n_pocket_contacts"), "polar": sub.get("n_polar_contacts"),
-                    "residues": sub.get("contacted_residues", ""), "status": "CANDIDAT_3D",
+                    "residues": sub.get("contacted_residues", ""),
+                    "status": "CANDIDAT_3D" if sub_verdict == "PASS_PEARL" else "PASS_STRONG_HIT",
                 }
                 _apply_audit(row_sub, pid)
                 pearls.append(row_sub)
@@ -2069,12 +2071,12 @@ const LAB_READY_OBS = {
     frAssay: "Essai 15-PGDH recombinante (PGE2 + NAD+ -> fluo NADH) face à SW033291 ; vérifier solubilité à pH 7,4.",
     pubchem: ""
   },
-  "nlrp3_CHEMBL125343": {
-    enStatus: "Custom synthesis / ChEMBL catalog (CID 44351048)",
-    frStatus: "Synthèse à façon / ChEMBL (CID 44351048)",
-    enAssay: "THP-1 or BMDM macrophages (LPS + nigericin -> IL-1β ELISA) vs MCC950 (~7.5 nM); note marginal 5 ns MD tail drift (5.20 Å).",
-    frAssay: "Macrophages THP-1 ou BMDM (LPS + nigéricine -> ELISA IL-1β) face à MCC950 (~7,5 nM) ; noter la dérive MD 5 ns (5,20 Å).",
-    pubchem: "https://pubchem.ncbi.nlm.nih.gov/compound/44351048"
+  "nlrp3_NLRP3_W3_12": {
+    enStatus: "Custom synthesis (AI de novo · CID 0)",
+    frStatus: "Synthèse à façon (IA de novo · inédit PubChem)",
+    enAssay: "THP-1 or BMDM macrophages (LPS + nigericin -> IL-1β ELISA) vs MCC950 (~7.5 nM); Boltz-2 (+ADP) 53.7% (~334 nM) & 5 ns water MD 1.48 Å (36.8 contacts).",
+    frAssay: "Macrophages THP-1 ou BMDM (LPS + nigéricine -> ELISA IL-1β) face à MCC950 (~7,5 nM) ; Boltz-2 (+ADP) 53,7 % (~334 nM) et MD eau 5 ns 1,48 Å (36,8 contacts).",
+    pubchem: ""
   },
   "cd38_CD38_W3_02": {
     enStatus: "Custom synthesis (AI de novo · CID 0)",
@@ -2791,24 +2793,25 @@ function renderLabReady() {
       ]
     },
     {
-      name: "CHEMBL125343",
-      target: fr ? "NLRP3 · Piste à optimiser" : "NLRP3 · Hit-to-Lead Scaffold",
+      name: "NLRP3_W3_12",
+      target: fr ? "NLRP3 · Design IA de novo" : "NLRP3 · AI De Novo Lead",
       statusCls: "custom",
-      statusLabel: fr ? "⚠️ Piste marginale" : "⚠️ Marginal MD",
+      statusLabel: fr ? "🟡 Synthèse à façon" : "🟡 Custom synthesis",
       chips: [
-        { txt: "Boltz-2 (+ADP): 61.7%", cls: "ok" },
-        { txt: fr ? "MD 5 ns : 3,49 Å (fin 5,20 Å)" : "5 ns MD: 3.49 Å (5.20 Å tail)", cls: "warn" }
+        { txt: "Boltz-2 (+ADP): 53.7% (~334 nM, ipTM 0.93)", cls: "ok" },
+        { txt: fr ? "MD 5 ns : 1,48 Å (36,8 contacts)" : "5 ns MD: 1.48 Å (36.8 contacts)", cls: "ok" }
       ],
       sourcing: fr
-        ? "PubChem CID 44351048 (0 fournisseur catalogue) → synthèse à façon ou point de départ SAR."
-        : "PubChem CID 44351048 (0 catalog vendors) → custom synthesis or SAR starting point.",
+        ? "Furo-tétrazole inédit sans soufre/s-indacène (PubChem CID 0, tanMCC950 0,15, QED 0,75)."
+        : "Novel sulfur-free furo-tetrazole (PubChem CID 0, no s-indacene, tanMCC950 0.15, QED 0.75).",
       assay: fr
         ? "Macrophages THP-1/BMDM (LPS + nigéricine → IL-1β ELISA) vs <strong>MCC950</strong> (IC50 ~7,5 nM)."
         : "THP-1/BMDM macrophages (LPS + nigericin → IL-1β ELISA) vs <strong>MCC950</strong> (IC50 ~7.5 nM).",
-      chem: "InChIKey: ZMZIELBWSYWKMY-OLVCOQPYSA-N",
+      chem: "InChIKey: XJRISCARSSLKKB-UHFFFAOYSA-N | SMILES: Cc1oc(-c2nn[nH]n2)cc1C(=O)Nc1ccc2c(c1)CCC(C)(C)O2",
       actions: [
-        { label: fr ? "👁️ Vue 3D" : "👁️ 3D View", href: "observatory.html?target=nlrp3&mol=nlrp3_CHEMBL125343", ext: false },
-        { label: fr ? "📄 JSON MD 5 ns ↗" : "📄 5 ns MD JSON ↗", href: "https://github.com/MrZaow/open-aging-dock/blob/main/results/md_explicit_5ns_nlrp3_CHEMBL125343.json", ext: true }
+        { label: fr ? "👁️ Vue 3D" : "👁️ 3D View", href: "observatory.html?target=nlrp3&mol=nlrp3_NLRP3_W3_12", ext: false },
+        { label: fr ? "🧬 .CIF 3D ↗" : "🧬 3D .CIF ↗", href: "https://github.com/MrZaow/open-aging-dock/blob/main/results/nlrp3_NLRP3_W3_12_boltz2.cif", ext: true },
+        { label: fr ? "📄 JSON MD 5 ns ↗" : "📄 5 ns MD JSON ↗", href: "https://github.com/MrZaow/open-aging-dock/blob/main/results/md_explicit_5ns_nlrp3_W3_12.json", ext: true }
       ]
     }
   ];
@@ -2849,11 +2852,11 @@ function renderLabReady() {
       ext: true
     },
     {
-      title: fr ? "NLRP3 · Vagues 2 & 3 Boltz-2 : 0/15 retenus" : "NLRP3 · Boltz-2 Waves 2 & 3: 0/15 passed",
+      title: fr ? "NLRP3 · CHEMBL125343 & Vagues antérieures dépassés" : "NLRP3 · CHEMBL125343 & Prior Waves Superseded",
       desc: fr
-        ? "BroadHub Vague 2 plafonne à 36,0 % (0/8) et H2L Vague 3 à 55,6 % (NLRP3_H2L_03) face à MCC950 (69,0 %)."
-        : "BroadHub Wave 2 capped at 36.0% (0/8) and H2L Wave 3 capped at 55.6% (NLRP3_H2L_03) vs MCC950 (69.0%).",
-      href: "https://github.com/MrZaow/open-aging-dock/blob/main/results/nlrp3_h2l_wave3_boltz2_results.json",
+        ? "CHEMBL125343 (dérive MD 3,49 Å / fin 5,20 Å) remplacé par NLRP3_W3_12 (1,48 Å) ; BroadHub V2 0/8 (36,0 %) et H2L V3 max 55,6 %."
+        : "CHEMBL125343 (MD drifted 3.49 Å / 5.20 Å tail) superseded by NLRP3_W3_12 (1.48 Å); BroadHub W2 0/8 (36.0%) & H2L W3 max 55.6%.",
+      href: "https://github.com/MrZaow/open-aging-dock/blob/main/results/nlrp3_wave3_boltz2_results.json",
       ext: true
     },
     {
@@ -2904,8 +2907,8 @@ function renderBenchmarks() {
       auroc: "<span class='badge ok'>0.7192 (PASS)</span>",
       boltz: fr ? "MCC950 (+ADP) : 69,0 % · 2,44 Å" : "MCC950 (+ADP): 69.0% · 2.44 Å",
       outcome: fr
-        ? "<code>CHEMBL125343</code> 61,7 % (MD marginale 3,49 Å / fin 5,20 Å) ; Vague 2 : 0/8 · H2L V3 max 55,6 %"
-        : "<code>CHEMBL125343</code> 61.7% (marginal MD 3.49 Å / 5.20 Å tail); Wave 2: 0/8 · H2L W3 max 55.6%"
+        ? "<strong>1 finaliste validé</strong> (<code>NLRP3_W3_12</code> 53,7 % · MD 5 ns 1,48 Å <code>STABLE_EXPLICIT</code>) ; <code>CHEMBL125343</code> marginal (5,20 Å)"
+        : "<strong>1 validated finalist</strong> (<code>NLRP3_W3_12</code> 53.7% · 5 ns MD 1.48 Å <code>STABLE_EXPLICIT</code>); <code>CHEMBL125343</code> marginal (5.20 Å)"
     },
     {
       target: "CD38",
