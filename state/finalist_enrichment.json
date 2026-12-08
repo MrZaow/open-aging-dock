@@ -34,9 +34,49 @@
       "brenk": [],
       "nih": [],
       "chembl_radar": {
-        "ok": false,
-        "error": "HTTPSConnectionPool(host='www.ebi.ac.uk', port=443): Read timed out. (read timeout=12)",
-        "cousins": []
+        "ok": true,
+        "n_found": 7,
+        "cousins": [
+          {
+            "chembl_id": "CHEMBL1088752",
+            "name": "LOSMAPIMOD",
+            "similarity": 100.0,
+            "offtargets_lt_100nm": [
+              "Mitogen-activated protein kinase 14 (Ki=7.9 nM)",
+              "Mitogen-activated protein kinase 11 (Ki=25.1 nM)",
+              "Blood (IC50=25.1 nM)"
+            ]
+          },
+          {
+            "chembl_id": "CHEMBL1784172",
+            "name": "CHEMBL1784172",
+            "similarity": 77.6,
+            "offtargets_lt_100nm": [
+              "Mitogen-activated protein kinase 14 (Ki=7.9 nM)",
+              "Mitogen-activated protein kinase 11 (Ki=25.1 nM)"
+            ]
+          },
+          {
+            "chembl_id": "CHEMBL1784173",
+            "name": "CHEMBL1784173",
+            "similarity": 76.3,
+            "offtargets_lt_100nm": [
+              "Mitogen-activated protein kinase 14 (Ki=7.9 nM)"
+            ]
+          },
+          {
+            "chembl_id": "CHEMBL5849787",
+            "name": "CHEMBL5849787",
+            "similarity": 75.0,
+            "offtargets_lt_100nm": []
+          },
+          {
+            "chembl_id": "CHEMBL5864316",
+            "name": "CHEMBL5864316",
+            "similarity": 73.3,
+            "offtargets_lt_100nm": []
+          }
+        ]
       }
     },
     "selectivity": {
@@ -279,8 +319,8 @@
       ],
       "nih": [],
       "chembl_radar": {
-        "ok": false,
-        "error": "HTTP 500",
+        "ok": true,
+        "n_found": 0,
         "cousins": []
       }
     },
