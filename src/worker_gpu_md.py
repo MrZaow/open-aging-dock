@@ -19,6 +19,7 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT_DIR / "src"))
 sys.path.insert(0, str(ROOT_DIR / "tools"))
 
+from auto_update import has_remote_update, trigger_auto_update
 from build_site import build_site
 from desk_client import claim_gpu_job, default_anonymous_node_name, fetch_dispatch_policy, send_heartbeat, submit_gpu_md_to_desk
 from gpu_md_explicit_water import run_explicit_water_md
@@ -266,6 +267,13 @@ def _run_gpu_job(job: dict, ps_override: float = 0.0, rep_override: int = 0) -> 
     )
 
 
+def _maybe_auto_update(enabled: bool, hb_stop: threading.Event, reason: str) -> None:
+    """Safely check origin/main between GPU MD jobs and restart with latest code."""
+    if enabled and has_remote_update(ROOT_DIR, STATE_DIR):
+        hb_stop.set()
+        trigger_auto_update(ROOT_DIR, reason=reason)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="OpenAgingDock GPU Molecular Dynamics worker (OpenMM 310 K).")
     parser.add_argument("--max-candidates", type=int, default=20)
@@ -274,9 +282,11 @@ def main() -> None:
     parser.add_argument("--deep", action="store_true", help="Level-2 validation (3x100 ps + ΔE interaction)")
     parser.add_argument("--allow-explicit", action="store_true", help="Enable Stage 3 (5 ns explicit TIP3P water MD) when Stage 1/2 are done.")
     parser.add_argument("--perpetual", action="store_true", help="Keep polling/running through Stages 1 -> 2 -> 3 continuously.")
+    parser.add_argument("--auto-update", action="store_true", help="Restart cleanly on new origin/main commits (code 42 or execv).")
     parser.add_argument("--node-name", default="")
     parser.add_argument("--no-desk", action="store_true")
     args = parser.parse_args()
+    args.auto_update = bool(args.auto_update or os.environ.get("OAD_AUTO_UPDATE", "").strip() == "1")
     if args.deep:
         args.ps = max(args.ps, 100.0)
         args.replicates = max(args.replicates, 3)
@@ -340,6 +350,7 @@ def main() -> None:
                 if not args.perpetual:
                     print("[gpu-worker] GPU targets paused by Desk policy.")
                     break
+                _maybe_auto_update(args.auto_update, hb_stop, reason="gpu-paused")
                 print(f"[gpu-worker] GPU targets paused by Desk policy — sleeping {idle_sleep_s}s (0% GPU)...")
                 time.sleep(idle_sleep_s)
                 continue
@@ -351,7 +362,8 @@ def main() -> None:
             if not queue:
                 if not args.perpetual:
                     break
-                print("[gpu-worker] Queue empty across Stages 1-3 — waiting 60s for new CPU/AI hits...")
+                _maybe_auto_update(args.auto_update, hb_stop, reason="gpu-queue-empty")
+                print("[gpu-worker] Queue empty across Stages 1-4 — waiting 60s for new CPU/AI hits...")
                 time.sleep(60.0)
                 continue
 
@@ -367,6 +379,7 @@ def main() -> None:
                     print("[gpu-worker] All eligible GPU jobs are claimed/completed on Desk.")
                     break
                 if not args.no_desk and args.perpetual:
+                    _maybe_auto_update(args.auto_update, hb_stop, reason="gpu-claimed-wait")
                     print("[gpu-worker] All eligible GPU jobs currently claimed — waiting 60s...")
                     time.sleep(60.0)
                     continue
@@ -411,6 +424,7 @@ def main() -> None:
                 f"  -> {res['verdict']} | RMSD={res['rmsd_mean_A']} A | "
                 f"contacts={res['contact_persistence_pct']}% | {res['elapsed_s']}s ({res['platform']})"
             )
+            _maybe_auto_update(args.auto_update, hb_stop, reason="post-gpu-job")
             if not args.perpetual and done_count >= args.max_candidates:
                 break
             time.sleep(0.2)

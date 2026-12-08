@@ -32,6 +32,7 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT_DIR / "src"))
 sys.path.insert(0, str(ROOT_DIR / "tools"))
 
+from auto_update import has_remote_update, trigger_auto_update
 from desk_client import (
     claim_shard,
     complete_shard,
@@ -521,48 +522,7 @@ def _submit_via_gh_api(sub_paths: list[Path], safe_node: str, branch: str) -> No
 
 def _has_remote_update() -> bool:
     """Return True if origin/main has new commits compared to local HEAD (git or tarball)."""
-    if not _has_real_git():
-        try:
-            import requests
-
-            resp = requests.get(
-                "https://api.github.com/repos/MrZaow/open-aging-dock/commits/main",
-                headers={"Accept": "application/vnd.github+json"},
-                timeout=8,
-            )
-            if resp.status_code != 200:
-                return False
-            remote_sha = str(resp.json().get("sha", "")).strip()
-            if not remote_sha:
-                return False
-            sha_file = STATE_DIR / "main_sha.txt"
-            if not sha_file.exists():
-                STATE_DIR.mkdir(parents=True, exist_ok=True)
-                sha_file.write_text(remote_sha, encoding="utf-8")
-                return False
-            local_sha = sha_file.read_text(encoding="utf-8", errors="replace").strip()
-            if local_sha != remote_sha:
-                sha_file.write_text(remote_sha, encoding="utf-8")
-                return True
-            return False
-        except Exception:
-            return False
-    try:
-        subprocess.run(
-            ["git", "fetch", "origin", "main", "--quiet"],
-            cwd=ROOT_DIR, capture_output=True, text=True, timeout=20, check=True,
-        )
-        local_sha = subprocess.run(
-            ["git", "rev-parse", "HEAD"],
-            cwd=ROOT_DIR, capture_output=True, text=True, check=True,
-        ).stdout.strip()
-        remote_sha = subprocess.run(
-            ["git", "rev-parse", "origin/main"],
-            cwd=ROOT_DIR, capture_output=True, text=True, check=True,
-        ).stdout.strip()
-        return bool(remote_sha and local_sha != remote_sha)
-    except Exception:
-        return False
+    return has_remote_update(ROOT_DIR, STATE_DIR)
 
 
 def auto_submit_to_github(sub_paths: list[Path], node_name: str) -> None:
@@ -644,6 +604,7 @@ def main() -> None:
     parser.add_argument("--smoke-test", action="store_true", help="Fast bounded verification run.")
     parser.add_argument("--max-minutes", type=float, default=0.0)
     args = parser.parse_args()
+    args.auto_update = bool(args.auto_update or os.environ.get("OAD_AUTO_UPDATE", "").strip() == "1")
     args.node_name = (args.node_name or os.environ.get("OAD_NODE", "")).strip() or default_anonymous_node_name(STATE_DIR, mode="cpu")
 
     if args.low_priority:
@@ -896,6 +857,11 @@ def main() -> None:
                     sleep_left -= 5.0
                 if args.smoke_test:
                     break
+                if args.auto_update and _has_remote_update():
+                    flush_gh_submissions(force=True)
+                    hb_stop.set()
+                    conn.close()
+                    trigger_auto_update(ROOT_DIR, reason="idle-wake")
                 continue
             progressed_any = False
             for tid in active_targets:
@@ -1129,9 +1095,8 @@ def main() -> None:
                 if args.auto_update and _has_remote_update():
                     flush_gh_submissions(force=True)
                     hb_stop.set()
-                    print("[auto-update] New commit detected on origin/main — exiting with code 42 for automatic restart.")
                     conn.close()
-                    sys.exit(42)
+                    trigger_auto_update(ROOT_DIR, reason="post-batch")
                 if from_policy:
                     break
 

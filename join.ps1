@@ -80,6 +80,7 @@ $DisplayNode = if ($NodeName) { $NodeName } else { "auto-anonyme" }
 $Shards = if ($env:OAD_SHARDS) { $env:OAD_SHARDS } else { "auto" }
 
 $env:OPENBLAS_CORETYPE = "SANDYBRIDGE"
+$env:OAD_WRAPPER = "1"
 
 $WorkerArgs = @("-u", "src\worker_dock_24_7.py", "--workers", "$Workers", "--shards", "$Shards", "--low-priority")
 if ($NodeName) { $WorkerArgs += @("--node-name", $NodeName) }
@@ -97,7 +98,7 @@ while ($true) {
     if ($env:OAD_AUTO_UPDATE -eq "1" -and $LASTEXITCODE -eq 42) {
         Write-Host "[auto-update] Mise a jour detectee sur origin/main, redemarrage automatique..." -ForegroundColor Yellow
         if (Test-Path (Join-Path $WorkDir ".git")) {
-            git -C $WorkDir checkout -- docs/ results/ 2>$null | Out-Null
+            git -C $WorkDir checkout -- docs/ results/ state/gpu_md_results.json state/audited.json state/finalist_enrichment.json 2>$null | Out-Null
             git -C $WorkDir pull --ff-only origin main 2>$null | Out-Null
         }
         Start-Sleep -Seconds 2

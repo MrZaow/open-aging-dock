@@ -12,12 +12,14 @@ $StdoutLog = Join-Path $LogDir "dock_stdout.log"
 $StderrLog = Join-Path $LogDir "dock_stderr.log"
 
 $env:OPENBLAS_CORETYPE = "SANDYBRIDGE"
+$env:OAD_WRAPPER = "1"
 Set-Location $ProjectRoot
 New-Item -ItemType Directory -Force -Path $LogDir | Out-Null
 
 while ($true) {
     if (Test-Path (Join-Path $ProjectRoot ".git")) {
         try {
+            git checkout -- docs/ results/ state/gpu_md_results.json state/audited.json state/finalist_enrichment.json 2>$null | Out-Null
             git pull --ff-only origin main 2>&1 | Out-File -FilePath $StdoutLog -Append -Encoding utf8
         } catch {
             "[auto-update] git pull skipped: $_" | Out-File -FilePath $StderrLog -Append -Encoding utf8

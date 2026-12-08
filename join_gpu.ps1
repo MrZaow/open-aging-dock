@@ -56,9 +56,24 @@ $DisplayNode = if ($NodeName) { $NodeName } else { "auto-anonyme" }
 $MaxCands = if ($env:OAD_GPU_MAX) { [int]$env:OAD_GPU_MAX } else { 10 }
 $PsLen = if ($env:OAD_GPU_PS) { [double]$env:OAD_GPU_PS } else { 50.0 }
 $env:OPENBLAS_CORETYPE = "SANDYBRIDGE"
+$env:OAD_WRAPPER = "1"
 
 $GpuArgs = @("-u", "src\worker_gpu_md.py", "--max-candidates", "$MaxCands", "--ps", "$PsLen")
 if ($NodeName) { $GpuArgs += @("--node-name", $NodeName) }
+if ($env:OAD_GPU_PERPETUAL -eq "1") { $GpuArgs += "--perpetual" }
+if ($env:OAD_AUTO_UPDATE -eq "1") { $GpuArgs += "--auto-update" }
 
-Write-Host "[GPU] Lancement de la validation MD 310 K ($PsLen ps, max=$MaxCands candidats) sur $DisplayNode..." -ForegroundColor Green
-& $VenvPython @GpuArgs
+Write-Host "[GPU] Lancement de la validation MD 310 K ($PsLen ps, max=$MaxCands candidats, auto-update=$($env:OAD_AUTO_UPDATE -eq '1')) sur $DisplayNode..." -ForegroundColor Green
+while ($true) {
+    & $VenvPython @GpuArgs
+    if ($env:OAD_AUTO_UPDATE -eq "1" -and $LASTEXITCODE -eq 42) {
+        Write-Host "[auto-update] Mise a jour detectee sur origin/main, redemarrage GPU MD..." -ForegroundColor Yellow
+        if (Test-Path (Join-Path $WorkDir ".git")) {
+            git -C $WorkDir checkout -- docs/ results/ state/gpu_md_results.json state/audited.json state/finalist_enrichment.json 2>$null | Out-Null
+            git -C $WorkDir pull --ff-only origin main 2>$null | Out-Null
+        }
+        Start-Sleep -Seconds 2
+        continue
+    }
+    break
+}

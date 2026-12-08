@@ -92,6 +92,8 @@ if [ "${OAD_AUTO_UPDATE:-0}" = "1" ]; then
   EXTRA_ARGS+=(--auto-update)
 fi
 
+export OAD_WRAPPER=1
+
 echo ""
 echo "[4/4] Lancement du worker : node=${NODE_NAME:-auto-anonyme} | coeurs=$WORKERS/$NCPU | shards=$SHARDS"
 echo "      Mode sûr par défaut : alias anonyme · 0 accès GitHub · 0 auto-update distant (OAD_OFFLINE=1 supporté)."
@@ -109,7 +111,7 @@ while true; do
   if [ "${OAD_AUTO_UPDATE:-0}" = "1" ] && [ "$rc" -eq 42 ]; then
     echo "[auto-update] Mise à jour détectée sur origin/main, redémarrage automatique..."
     if has_real_git && [ -d ".git" ]; then
-      git checkout -- docs/ results/ 2>/dev/null || true
+      git checkout -- docs/ results/ state/gpu_md_results.json state/audited.json state/finalist_enrichment.json 2>/dev/null || true
       git pull --ff-only origin main || true
     else
       curl -fsSL "$TARBALL_URL" | tar -xz --strip-components=1
