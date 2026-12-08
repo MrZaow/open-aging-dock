@@ -12003,25 +12003,58 @@
   },
   "cd38_CD38_W3_02": {
     "id": "cd38_CD38_W3_02",
-    "target_id": "cd38",
+    "name": "CD38_W3_02 (phthalazin-1(2H)-one \u00b7 78c scaffold-hop)",
     "mol_id": "CD38_W3_02",
-    "name": "CD38_W3_02 (phthalazin-1(2H)-one)",
-    "conformation": "4XJT",
+    "temp_k": 310,
     "verdict": "STABLE_EXPLICIT",
-    "rmsd_mean_A": 2.368,
-    "rmsd_std_A": 0.486,
-    "rmsd_last1ns_mean_A": 1.897,
-    "rmsd_final_A": 2.536,
-    "rmsd_max_A": 3.452,
-    "contact_persistence_pct": 100.0,
-    "contacts_mean": 33.0,
-    "duration_ps": 5000.0,
-    "replicates": 1,
-    "total_ps": 5000.0,
-    "temp_k": 310.0,
-    "platform": "CUDA",
-    "elapsed_s": 4961.08,
-    "validated_at_utc": "2026-12-05T17:26:13.995853+00:00"
+    "platform": "OpenCL (TIP3P 3x2ns+MMGBSA)",
+    "elapsed_s": 53976.7,
+    "node_name": "MacBook-Air-de-Robin",
+    "target_id": "cd38",
+    "replicates": 3,
+    "rmsd_max_A": 3.096,
+    "rmsd_std_A": 0.218,
+    "duration_ps": 2000,
+    "rmsd_mean_A": 2.083,
+    "conformation": "4XJT",
+    "rmsd_final_A": 2.113,
+    "contacts_mean": 32.8,
+    "extra_metrics": {
+      "total_ps": 6000.0,
+      "top_hbonds": [
+        {
+          "residue": "THR221_A",
+          "occupancy_pct": 47.3
+        },
+        {
+          "residue": "LYS190_A",
+          "occupancy_pct": 20.7
+        },
+        {
+          "residue": "TRP189_A",
+          "occupancy_pct": 12.0
+        },
+        {
+          "residue": "ASP156_A",
+          "occupancy_pct": 5.3
+        },
+        {
+          "residue": "SER224_A",
+          "occupancy_pct": 2.3
+        }
+      ],
+      "mmgbsa_kcal_std": 3.98,
+      "mmgbsa_kcal_mean": -28.12,
+      "hbond_occupancy_pct": 70.3,
+      "replicate_rmsd_means_A": [
+        2.35,
+        2.083,
+        1.816
+      ]
+    },
+    "interaction_kcal": -28.12,
+    "validated_at_utc": "2026-12-08T03:01:00.795763+00:00",
+    "contact_persistence_pct": 100
   },
   "nlrp3_BROAD_04269": {
     "id": "nlrp3_BROAD_04269",

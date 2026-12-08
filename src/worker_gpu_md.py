@@ -27,6 +27,7 @@ from gpu_md_validate import GPU_MD_PATH, save_gpu_md_result, validate_candidate_
 STATE_DIR = ROOT_DIR / "state"
 SUBMISSIONS_DIR = ROOT_DIR / "submissions"
 AUDITED_PATH = STATE_DIR / "audited.json"
+STAGE4_FINALISTS = {"cd38_CD38_W3_02", "nlrp3_NLRP3_W3_12", "15pgdh_AI_PERI_08", "15pgdh_BROAD_02565"}
 
 
 def _load_submissions_map() -> dict[str, dict]:
@@ -38,11 +39,12 @@ def _load_submissions_map() -> dict[str, dict]:
             sub = json.loads(sp.read_text(encoding="utf-8"))
         except Exception:
             continue
-        if sub.get("verdict") != "PASS_PEARL":
-            continue
         sid = sub.get("submission_id") or f"{sub.get('target_id', '')}_{sub.get('mol_id', '')}"
-        if sid:
-            subs[sid] = sub
+        if not sid:
+            continue
+        if sub.get("verdict") != "PASS_PEARL" and sid not in STAGE4_FINALISTS:
+            continue
+        subs[sid] = sub
     return subs
 
 
@@ -99,24 +101,26 @@ def _build_gpu_job_queue(
             total_ps = dur * rep
             verdict = str(cur.get("verdict") or "")
             rmsd = float(cur.get("rmsd_mean_A") if cur.get("rmsd_mean_A") is not None else 99.0)
-
-            # Stage 4 (3x2ns TIP3P + MM-GBSA + H-bonds) runs on all STABLE_EXPLICIT finalists,
-            # prioritizing active GPU targets first, then already-promoted finalists (e.g. 15pgdh).
-            if allow_explicit and verdict == "STABLE_EXPLICIT" and aud_verdict != "REJECTED_CLINICAL_SAFETY" and (rep < 3 or total_ps < 6000.0):
-                stage4_jobs.append((trank, tier, rmsd, {
-                    "job_key": f"{sid}|3x2ns_explicit",
-                    "stage": "3x2ns_explicit",
-                    "ps": 2000.0,
-                    "replicates": 3,
-                    "sub": sub,
-                }))
-                continue
         else:
             dur = 0.0
             rep = 0
             total_ps = 0.0
             verdict = ""
             rmsd = 99.0
+
+        # Stage 4 (3x2ns TIP3P + MM-GBSA + H-bonds) runs on all STABLE_EXPLICIT finalists
+        # and explicit STAGE4_FINALISTS, prioritizing active GPU targets first.
+        if allow_explicit and aud_verdict != "REJECTED_CLINICAL_SAFETY" and (
+            verdict == "STABLE_EXPLICIT" or sid in STAGE4_FINALISTS
+        ) and (rep < 3 or total_ps < 6000.0):
+            stage4_jobs.append((trank, tier, rmsd, {
+                "job_key": f"{sid}|3x2ns_explicit",
+                "stage": "3x2ns_explicit",
+                "ps": 2000.0,
+                "replicates": 3,
+                "sub": sub,
+            }))
+            continue
 
         if allowed_targets is not None and tid not in target_rank:
             continue

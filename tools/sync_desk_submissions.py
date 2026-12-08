@@ -126,11 +126,12 @@ def _merge_pending_gpu_md(known_ids: set[str]) -> int:
         except Exception:
             existing = {}
 
-    already_explicit = [
+    already_stage4 = [
         gid for gid, v in existing.items()
-        if str(v.get("verdict") or "").endswith("_EXPLICIT") or float(v.get("duration_ps") or 0.0) >= 1000.0
+        if int(v.get("replicates") or 1) >= 3
+        and (int(v.get("replicates") or 1) * float(v.get("duration_ps") or 0.0)) >= 6000.0
     ]
-    rows = fetch_pending_gpu_md(limit=200, exclude_ids=already_explicit)
+    rows = fetch_pending_gpu_md(limit=200, exclude_ids=already_stage4)
     if not rows:
         return 0
 
