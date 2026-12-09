@@ -44,6 +44,7 @@ DEFAULT_PILLARS = {
     "nlrp3": "Inflammaging",
     "cd38": "Métabolisme & NAD+",
     "nnmt": "Métabolisme & NAD+",
+    "hsd11b1": "Métabolisme & Régénération",
     "sirt2": "Neuroprotection & Métabolisme",
     "usp7": "Sénolytique",
 }
@@ -2691,11 +2692,11 @@ const I18N = mergeI18n({
   en: {
     resEyebrow: "OPEN-SCIENCE RESULTS",
     resPageTitle: "Validated Leads &amp; <em>Benchmarks</em>",
-    resPageLead: "Top computational leads (Boltz-2 + 5 ns explicit water) ready for enzymatic assay, plus full open benchmarks across all 7 aging targets.",
+    resPageLead: "Top computational leads (Boltz-2 + 5 ns explicit water) ready for enzymatic assay, plus full open benchmarks across all 8 aging targets.",
     labReadyTitle: "🧪 Wet-Lab Ready Leads",
     labReadySub: "Pre-packaged for external academic or hospital labs (positive control, assay readout, sourcing, 3D pose, and raw data).",
     negSummary: "⚠️ Rejected & divergent benchmarks (CD38_W3_06, filgotinib, AI_PERI_07, 0/8 waves)",
-    benchTitle: "7-Target Benchmark Matrix",
+    benchTitle: "8-Target Benchmark Matrix",
     benchProposeBtn: "+ Propose a target →",
     benchSub: "Reproducible crystal setups, cofactors, Vina AUROC gating, Boltz-2 controls, and 5 ns MD status.",
     rawLabel: "Open data & reports:",
@@ -2709,11 +2710,11 @@ const I18N = mergeI18n({
   fr: {
     resEyebrow: "RÉSULTATS · SCIENCE OUVERTE",
     resPageTitle: "Candidats validés &amp; <em>Benchmarks</em>",
-    resPageLead: "Meilleurs candidats (Boltz-2 + dynamique 5 ns en eau explicite) prêts pour l'essai enzymatique, et benchmarks ouverts sur nos 7 cibles.",
+    resPageLead: "Meilleurs candidats (Boltz-2 + dynamique 5 ns en eau explicite) prêts pour l'essai enzymatique, et benchmarks ouverts sur nos 8 cibles.",
     labReadyTitle: "🧪 Pistes prêt-à-la-paillasse",
     labReadySub: "Fiches préparées pour les labos académiques ou hospitaliers (étalon positif, protocole d'essai, disponibilité, vue 3D et données brutes).",
     negSummary: "⚠️ Rejets & benchmarks négatifs documentés (CD38_W3_06, filgotinib, AI_PERI_07, vagues 0/8)",
-    benchTitle: "Matrice des 7 cibles",
+    benchTitle: "Matrice des 8 cibles",
     benchProposeBtn: "+ Proposer une cible →",
     benchSub: "Conformations cristallines, cofacteurs obligatoires, seuils AUROC Vina, contrôles Boltz-2 et statut MD 5 ns.",
     rawLabel: "Données ouvertes & rapports :",
@@ -3003,8 +3004,18 @@ function renderBenchmarks() {
       auroc: "<span class='badge ok'>0.8320 (EF10% 3.50×)</span>",
       boltz: fr ? "Calibration à venir" : "Calibration pending",
       outcome: fr
-        ? "<strong>4e cible validée</strong> (seuil Vina -8,45 kcal/mol, p = 1,30e-3) — ouverte au criblage"
-        : "<strong>4th validated target</strong> (Vina cutoff -8.45 kcal/mol, p = 1.30e-3) — open for screening"
+        ? "<strong>4e cible validée</strong> (seuil Vina -8,45 kcal/mol, p = 1,30e-3) — 20 000 dockées, 17 perles"
+        : "<strong>4th validated target</strong> (Vina cutoff -8.45 kcal/mol, p = 1.30e-3) — 20k docked, 17 pearls"
+    },
+    {
+      target: "11β-HSD1 (HSD11B1)",
+      pillar: fr ? "Métabolisme &amp; Régénération" : "Metabolism &amp; Regeneration",
+      setup: "<code>3TFQ / 2RBE</code> + <code>NADPH</code>",
+      auroc: "<span class='badge ok'>0.8500 (EF10% 2.51×)</span>",
+      boltz: fr ? "Calibration à venir" : "Calibration pending",
+      outcome: fr
+        ? "<strong>5e cible validée</strong> (seuil Vina -10,24 kcal/mol, p = 6,60e-5) — ouverte au criblage 24/24"
+        : "<strong>5th validated target</strong> (Vina cutoff -10.24 kcal/mol, p = 6.60e-5) — open for 24/7 screening"
     },
     {
       target: "SIRT2",

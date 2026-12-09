@@ -1,0 +1,102 @@
+{
+  "target_id": "hsd11b1",
+  "name": "11-beta-hydroxysteroid dehydrogenase 1 (11\u03b2-HSD1)",
+  "gene": "HSD11B1",
+  "pillar": "M\u00e9tabolisme & R\u00e9g\u00e9n\u00e9ration",
+  "uniprot": "P28845",
+  "chembl_target_id": "CHEMBL4235",
+  "aging_rationale": "11\u03b2-HSD1 regenerates active cortisol from cortisone in aged brain, muscle, skin, and adipose tissues, driving sarcopenia, dermal atrophy, metabolic dysfunction, and age-related cognitive decline; selective inhibition improves aged tissue regeneration and cognition (Sooy et al., J. Neurosci. 2010).",
+  "n_known_actives": 202,
+  "conformations": [
+    {
+      "pdb_id": "3TFQ",
+      "resolution": 1.8,
+      "ligand_resname": "07M",
+      "native_smiles": "",
+      "chain": "A",
+      "kept_cofactors": [
+        "NAP301_A"
+      ],
+      "receptor_pdb": "targets/hsd11b1/3TFQ_receptor.pdb",
+      "receptor_pdbqt": "targets/hsd11b1/3TFQ_receptor.pdbqt",
+      "box": {
+        "center_x": 45.176,
+        "center_y": 61.497,
+        "center_z": 80.929,
+        "size_x": 20.0,
+        "size_y": 20.0,
+        "size_z": 20.0
+      },
+      "pocket_residues": [
+        "ALA172_A",
+        "ALA223_A",
+        "ALA226_A",
+        "GLY216_A",
+        "ILE121_A",
+        "LEU126_A",
+        "LEU171_A",
+        "LEU215_A",
+        "LEU217_A",
+        "MET233_A",
+        "NAP301_A",
+        "SER125_A",
+        "SER170_A",
+        "THR124_A",
+        "THR220_A",
+        "THR222_A",
+        "TYR177_A",
+        "TYR183_A",
+        "VAL180_A",
+        "VAL227_A",
+        "VAL231_A"
+      ],
+      "self_redock_kcal": null
+    },
+    {
+      "pdb_id": "2RBE",
+      "resolution": 1.9,
+      "ligand_resname": "ZMG",
+      "native_smiles": "",
+      "chain": "A",
+      "kept_cofactors": [
+        "NDP501_A"
+      ],
+      "receptor_pdb": "targets/hsd11b1/2RBE_receptor.pdb",
+      "receptor_pdbqt": "targets/hsd11b1/2RBE_receptor.pdbqt",
+      "box": {
+        "center_x": 38.982,
+        "center_y": 0.544,
+        "center_z": 155.52,
+        "size_x": 20.0,
+        "size_y": 20.0,
+        "size_z": 20.0
+      },
+      "pocket_residues": [
+        "ALA172_A",
+        "ALA223_A",
+        "ALA226_A",
+        "GLY216_A",
+        "ILE121_A",
+        "LEU126_A",
+        "LEU171_A",
+        "LEU215_A",
+        "LEU217_A",
+        "MET233_A",
+        "NDP501_A",
+        "SER170_A",
+        "THR124_A",
+        "THR222_A",
+        "TYR177_A",
+        "TYR183_A",
+        "VAL180_A",
+        "VAL227_A",
+        "VAL231_A"
+      ],
+      "self_redock_kcal": null
+    }
+  ],
+  "benchmark_passed": true,
+  "pearl_affinity_cutoff": -10.24,
+  "auroc": 0.85,
+  "ef10": 2.51
+}

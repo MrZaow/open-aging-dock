@@ -155,6 +155,23 @@ TARGET_SPECS = {
             {"pdb_id": "9GVM", "ligand_resname": "A1IPM", "keep_cofactors": ["SAH"], "resolution": 1.67},
         ],
     },
+    "hsd11b1": {
+        "name": "11-beta-hydroxysteroid dehydrogenase 1 (11β-HSD1)",
+        "gene": "HSD11B1",
+        "pillar": "Métabolisme & Régénération",
+        "uniprot": "P28845",
+        "chembl_target_id": "CHEMBL4235",
+        "aging_rationale": (
+            "11β-HSD1 regenerates active cortisol from cortisone in aged brain, muscle, skin, and adipose tissues, "
+            "driving sarcopenia, dermal atrophy, metabolic dysfunction, and age-related cognitive decline; "
+            "selective inhibition improves aged tissue regeneration and cognition (Sooy et al., J. Neurosci. 2010)."
+        ),
+        "box_size": 20.0,
+        "conformations": [
+            {"pdb_id": "3TFQ", "ligand_resname": "07M", "keep_cofactors": ["NAP"], "resolution": 1.80},
+            {"pdb_id": "2RBE", "ligand_resname": "ZMG", "keep_cofactors": ["NDP"], "resolution": 1.90},
+        ],
+    },
 }
 
 _AROMATIC_RES_ATOMS = {

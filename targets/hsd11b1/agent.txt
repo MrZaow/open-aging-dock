@@ -1,0 +1,17 @@
+# OpenAgingDock Target Brief: hsd11b1 (11-beta-hydroxysteroid dehydrogenase 1 (11β-HSD1))
+
+- **Gene / UniProt / ChEMBL**: `HSD11B1` / `P28845` / `CHEMBL4235`
+- **Aging Biology**: 11β-HSD1 regenerates active cortisol from cortisone in aged brain, muscle, skin, and adipose tissues, driving sarcopenia, dermal atrophy, metabolic dysfunction, and age-related cognitive decline; selective inhibition improves aged tissue regeneration and cognition (Sooy et al., J. Neurosci. 2010).
+- **Known ChEMBL IC50<=1000nM actives**: 202
+- **Conformations (2)**: 3TFQ (1.8 A, self-redock None kcal/mol), 2RBE (1.9 A, self-redock None kcal/mol)
+- **Primary Pocket Center**: (45.176, 61.497, 80.929), size 20.0 A
+- **Key Pocket Residues (5.0 A)**: ALA172_A, ALA223_A, ALA226_A, GLY216_A, ILE121_A, LEU126_A, LEU171_A, LEU215_A, LEU217_A, MET233_A, NAP301_A, SER125_A, SER170_A, THR124_A, THR220_A, THR222_A, TYR177_A, TYR183_A, VAL180_A, VAL227_A
+
+## Rules to Qualify as a Verified Hit / Pearl
+1. Must be a real purchasable or approved small molecule (organic elements only, 0 PAINS alerts).
+2. Structural novelty: max Morgan Tanimoto < 0.40 against `known_actives.json`.
+3. Must beat the benchmark-calibrated `pearl_affinity_cutoff` across all crystal conformations.
+4. Must form >= 6 pocket contacts (<= 4.0 A) and >= 1 polar H-bond/contact (<= 3.5 A).
+
+## Verify Locally
+`.venv\Scripts\python.exe tools\verify_candidate.py --target hsd11b1 --smiles "<SMILES>" --name "<NAME>"`
