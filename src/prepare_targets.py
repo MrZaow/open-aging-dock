@@ -172,6 +172,23 @@ TARGET_SPECS = {
             {"pdb_id": "2RBE", "ligand_resname": "ZMG", "keep_cofactors": ["NDP"], "resolution": 1.90},
         ],
     },
+    "ephx2": {
+        "name": "Soluble epoxide hydrolase (sEH / EPHX2)",
+        "gene": "EPHX2",
+        "pillar": "Neuroprotection & Inflammaging",
+        "uniprot": "P34913",
+        "chembl_target_id": "CHEMBL2409",
+        "aging_rationale": (
+            "Soluble epoxide hydrolase (sEH) degrades anti-inflammatory, neuroprotective epoxyeicosatrienoic "
+            "acids (EETs); inhibiting sEH suppresses chronic neuroinflammation, preserves mitochondrial and "
+            "cerebrovascular function, and mitigates age-related cognitive decline (Ghosh et al., PNAS 2020)."
+        ),
+        "box_size": 22.0,
+        "conformations": [
+            {"pdb_id": "8QZD", "ligand_resname": "XDZ", "keep_cofactors": [], "resolution": 1.30},
+            {"pdb_id": "8S77", "ligand_resname": "A1H5J", "keep_cofactors": [], "resolution": 1.36},
+        ],
+    },
 }
 
 _AROMATIC_RES_ATOMS = {

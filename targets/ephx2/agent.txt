@@ -1,0 +1,17 @@
+# OpenAgingDock Target Brief: ephx2 (Soluble epoxide hydrolase (sEH / EPHX2))
+
+- **Gene / UniProt / ChEMBL**: `EPHX2` / `P34913` / `CHEMBL2409`
+- **Aging Biology**: Soluble epoxide hydrolase (sEH) degrades anti-inflammatory, neuroprotective epoxyeicosatrienoic acids (EETs); inhibiting sEH suppresses chronic neuroinflammation, preserves mitochondrial and cerebrovascular function, and mitigates age-related cognitive decline (Ghosh et al., PNAS 2020).
+- **Known ChEMBL IC50<=1000nM actives**: 210
+- **Conformations (2)**: 8QZD (1.3 A, self-redock None kcal/mol), 8S77 (1.36 A, self-redock None kcal/mol)
+- **Primary Pocket Center**: (-11.6, 17.227, -24.081), size 22.0 A
+- **Key Pocket Residues (5.0 A)**: ASP335_A, ASP496_A, GLN384_A, HIS524_A, LEU408_A, LEU417_A, LEU428_A, LEU499_A, MET339_A, MET419_A, PHE267_A, PHE381_A, PHE387_A, PHE497_A, PRO268_A, THR360_A, TRP336_A, TRP525_A, TYR383_A, TYR466_A
+
+## Rules to Qualify as a Verified Hit / Pearl
+1. Must be a real purchasable or approved small molecule (organic elements only, 0 PAINS alerts).
+2. Structural novelty: max Morgan Tanimoto < 0.40 against `known_actives.json`.
+3. Must beat the benchmark-calibrated `pearl_affinity_cutoff` across all crystal conformations.
+4. Must form >= 6 pocket contacts (<= 4.0 A) and >= 1 polar H-bond/contact (<= 3.5 A).
+
+## Verify Locally
+`.venv\Scripts\python.exe tools\verify_candidate.py --target ephx2 --smiles "<SMILES>" --name "<NAME>"`
