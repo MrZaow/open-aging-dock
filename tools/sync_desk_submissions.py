@@ -21,6 +21,7 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT_DIR / "src"))
 sys.path.insert(0, str(ROOT_DIR / "tools"))
 
+from autobalance import compute_autobalance_plan
 from build_site import build_site
 from desk_client import (
     fetch_pending_audits,
@@ -28,6 +29,9 @@ from desk_client import (
     fetch_pending_gpu_md,
     fetch_pending_submissions,
     fetch_pending_task_reports,
+    fetch_queue_telemetry,
+    fetch_rejected_targets,
+    fetch_target_proposals,
     get_desk_config,
 )
 from dock_core import standardize_and_profile
@@ -252,16 +256,16 @@ def _merge_pending_audits(known_ids: set[str]) -> int:
     return merged_count
 
 
-def _patch_desk_table(table: str, key_col: str, key_val: str, patch_body: dict) -> None:
+def _patch_desk_table(table: str, key_col: str, key_val: str, patch_body: dict) -> bool:
     """Optionally update Desk table status when OAD_SUPABASE_SERVICE_KEY is available."""
     service_key = os.environ.get("OAD_SUPABASE_SERVICE_KEY", "").strip()
     if not service_key:
-        return
+        return False
     url, _ = get_desk_config()
     if not url:
-        return
+        return False
     try:
-        requests.patch(
+        resp = requests.patch(
             f"{url}/rest/v1/{table}",
             params={key_col: f"eq.{key_val}"},
             headers={
@@ -272,8 +276,9 @@ def _patch_desk_table(table: str, key_col: str, key_val: str, patch_body: dict) 
             json=patch_body,
             timeout=8,
         )
+        return 200 <= resp.status_code < 300
     except Exception:
-        pass
+        return False
 
 
 def _verify_single_ai_design(task: tuple[dict, int, int]) -> dict:
@@ -399,6 +404,95 @@ def _merge_pending_task_reports() -> int:
     return merged
 
 
+def _load_next_tasks_projection() -> tuple:
+    """Snapshot structural autobalance signature of docs/next_tasks.json to skip timestamp-only builds."""
+    nt_path = ROOT_DIR / "docs" / "next_tasks.json"
+    if not nt_path.exists():
+        return ()
+    try:
+        nt = json.loads(nt_path.read_text(encoding="utf-8"))
+        ab = nt.get("autobalance") or {}
+        bp = ab.get("backpressure") or {}
+        res = ab.get("reserve") or {}
+        peer_ids = sorted(
+            str(t.get("proposal_id") or "")
+            for t in nt.get("tasks", [])
+            if t.get("task_type") == "target_peer_review"
+        )
+        return (
+            ab.get("regime"),
+            ab.get("quotas"),
+            tuple(sorted(bp.get("saturated_design_targets") or [])),
+            int(res.get("inflight_proposals") or 0),
+            tuple(peer_ids),
+        )
+    except Exception:
+        return ()
+
+
+def _apply_autobalance_policy_updates() -> tuple[int, dict, tuple]:
+    """Compute autobalance plan, apply safe oad_target_policy updates, and return projected signature."""
+    telemetry = fetch_queue_telemetry(window_minutes=30) or {}
+    pending_proposals = fetch_target_proposals(statuses=["pending_review", "approved_for_ci"], limit=20)
+    rejected_targets = fetch_rejected_targets()
+
+    targets_out: list[dict] = []
+    data_path = ROOT_DIR / "docs" / "data.json"
+    if data_path.exists():
+        try:
+            targets_out = json.loads(data_path.read_text(encoding="utf-8")).get("targets", [])
+        except Exception:
+            targets_out = []
+
+    audited_map: dict = {}
+    if AUDITED_PATH.exists():
+        try:
+            audited_map = json.loads(AUDITED_PATH.read_text(encoding="utf-8"))
+        except Exception:
+            audited_map = {}
+
+    gpu_md_map: dict = {}
+    if GPU_MD_PATH.exists():
+        try:
+            gpu_md_map = json.loads(GPU_MD_PATH.read_text(encoding="utf-8"))
+        except Exception:
+            gpu_md_map = {}
+
+    plan = compute_autobalance_plan(
+        telemetry=telemetry,
+        targets_out=targets_out,
+        pending_proposals=pending_proposals,
+        rejected_targets=rejected_targets,
+        audited_map=audited_map,
+        gpu_md_map=gpu_md_map,
+    )
+
+    policy_updated = 0
+    if os.environ.get("OAD_SUPABASE_SERVICE_KEY", "").strip():
+        for rec in plan.get("policy_recommendations") or []:
+            tid = str(rec.get("target_id") or "")
+            patch = rec.get("patch") or {}
+            if tid and patch and _patch_desk_table("oad_target_policy", "target_id", tid, patch):
+                policy_updated += 1
+                print(f"[autobalance] policy updated for {tid}: {patch} ({rec.get('reason','')})")
+
+    peer_ids = sorted(
+        str(p.get("proposal_id") or "")
+        for p in pending_proposals
+        if (p.get("status") or "pending_review") == "pending_review"
+    )
+    bp = plan.get("backpressure") or {}
+    res = plan.get("reserve") or {}
+    projected_sig = (
+        plan.get("regime"),
+        plan.get("quotas"),
+        tuple(sorted(bp.get("saturated_design_targets") or [])),
+        int(res.get("inflight_proposals") or 0),
+        tuple(peer_ids),
+    )
+    return policy_updated, plan, projected_sig
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Verify pending Supabase Desk submissions deterministically.")
     parser.add_argument("--target", default="", help="Optional target_id filter for pending submissions.")
@@ -436,6 +530,8 @@ def main() -> None:
         print(json.dumps(summary, indent=2))
         return
 
+    old_nt_sig = _load_next_tasks_projection()
+
     accepted = 0
     rejected = 0
     rejected_offtarget = 0
@@ -471,8 +567,20 @@ def main() -> None:
         finalists_enriched = 0
     audits_merged = _merge_pending_audits(known_ids)
     reports_merged = _merge_pending_task_reports()
+    policy_updated, autobalance_plan, new_nt_sig = _apply_autobalance_policy_updates()
+    queue_shifted = bool(new_nt_sig and new_nt_sig != old_nt_sig)
 
-    if accepted > 0 or designs_accepted > 0 or gpu_merged > 0 or finalists_enriched > 0 or audits_merged > 0 or reports_merged > 0 or args.force_build:
+    if (
+        accepted > 0
+        or designs_accepted > 0
+        or gpu_merged > 0
+        or finalists_enriched > 0
+        or audits_merged > 0
+        or reports_merged > 0
+        or policy_updated > 0
+        or queue_shifted
+        or args.force_build
+    ):
         build_site()
 
     print(
@@ -487,6 +595,9 @@ def main() -> None:
                 "finalists_enriched": finalists_enriched,
                 "audits_merged": audits_merged,
                 "reports_merged": reports_merged,
+                "policy_updated": policy_updated,
+                "queue_shifted": queue_shifted,
+                "autobalance_regime": autobalance_plan.get("regime"),
                 "supabase_service_key_configured": bool(os.environ.get("OAD_SUPABASE_SERVICE_KEY", "").strip()),
                 "written_files": written_files,
             },

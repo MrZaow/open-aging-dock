@@ -25,6 +25,7 @@ sys.path.insert(0, str(ROOT_DIR / "src"))
 from dock_core import morgan_fp, prepare_ligand_pdbqt, resolve_vina_exe, run_vina_dock, standardize_and_profile
 
 TARGETS_DIR = ROOT_DIR / "targets"
+DYNAMIC_SPECS_PATH = TARGETS_DIR / "dynamic_specs.json"
 RAW_DIR = ROOT_DIR / "data" / "raw"
 VINA_EXE = resolve_vina_exe(ROOT_DIR)
 CHEMBL_CLI = Path(
@@ -612,15 +613,30 @@ def write_agent_brief(tid: str, meta: dict) -> None:
     (t_dir / "agent.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+def load_all_target_specs() -> dict[str, dict]:
+    """Merge hardcoded TARGET_SPECS with targets/dynamic_specs.json (hardcoded wins on conflict)."""
+    merged: dict[str, dict] = {}
+    if DYNAMIC_SPECS_PATH.exists():
+        try:
+            dyn = json.loads(DYNAMIC_SPECS_PATH.read_text(encoding="utf-8"))
+            if isinstance(dyn, dict):
+                merged.update(dyn)
+        except Exception:
+            pass
+    merged.update(TARGET_SPECS)
+    return merged
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Prepare 3D receptor targets and ChEMBL actives.")
     parser.add_argument("--targets", default="all", help="Comma-separated target IDs or 'all'")
     args = parser.parse_args()
-    selected = set(TARGET_SPECS.keys()) if args.targets == "all" else {t.strip() for t in args.targets.split(",") if t.strip()}
+    specs = load_all_target_specs()
+    selected = set(specs.keys()) if args.targets == "all" else {t.strip() for t in args.targets.split(",") if t.strip()}
 
     TARGETS_DIR.mkdir(parents=True, exist_ok=True)
     RAW_DIR.mkdir(parents=True, exist_ok=True)
-    for tid, spec in TARGET_SPECS.items():
+    for tid, spec in specs.items():
         if tid not in selected:
             continue
         print(f"[prepare] Target {tid} ({spec['name']})...")

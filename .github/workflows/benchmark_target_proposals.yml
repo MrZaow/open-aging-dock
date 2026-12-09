@@ -1,0 +1,83 @@
+name: Benchmark Approved Target Proposals
+
+on:
+  schedule:
+    - cron: "43 4 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: "benchmark-target-proposals"
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    outputs:
+      pushed: ${{ steps.commit_push.outputs.pushed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Install uv and Python 3.12 environment
+        run: |
+          curl -LsSf https://astral.sh/uv/install.sh | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          uv venv --python 3.12 .venv
+          uv pip install --python .venv/bin/python rdkit meeko gemmi numpy scipy requests
+
+      - name: Download AutoDock Vina 1.2.7 (Linux x86_64)
+        run: |
+          mkdir -p bin
+          curl -L -o bin/vina https://github.com/ccsb-scripps/AutoDock-Vina/releases/download/v1.2.7/vina_1.2.7_linux_x86_64
+          chmod +x bin/vina
+          ./bin/vina --version
+
+      - name: Benchmark approved AI target proposal (max 1/run)
+        env:
+          OAD_SUPABASE_SERVICE_KEY: ${{ secrets.OAD_SUPABASE_SERVICE_KEY }}
+        run: .venv/bin/python tools/process_target_proposals.py --max-proposals 1 --workers 4
+
+      - name: Commit and push validated target
+        id: commit_push
+        run: |
+          if [ -n "$(git status --porcelain targets/ docs/index.html docs/observatory.html docs/results.html docs/data.json docs/site_data.js docs/next_audits.json docs/next_tasks.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add targets/ docs/index.html docs/observatory.html docs/results.html docs/data.json docs/site_data.js docs/next_audits.json docs/next_tasks.json
+            if git diff --cached --quiet; then
+              echo "pushed=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            git commit -m "Auto-validate peer-reviewed AI target proposal (AUROC >= 0.70)"
+            git pull --rebase origin main
+            git push origin main
+            echo "pushed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No approved target proposal validated."
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  deploy:
+    needs: benchmark
+    if: needs.benchmark.outputs.pushed == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -423,6 +423,58 @@ def fetch_pending_task_reports(
     return res if isinstance(res, list) else []
 
 
+def fetch_queue_telemetry(window_minutes: int = 30) -> dict[str, Any] | None:
+    """Fetch live node counts, pending AI/design queues, and target policy telemetry."""
+    res = _rpc_call(
+        "oad_queue_telemetry",
+        {"p_window_minutes": int(window_minutes)},
+        timeout_s=10.0,
+    )
+    return res if isinstance(res, dict) else None
+
+
+def fetch_target_proposals(
+    statuses: list[str] | None = None,
+    limit: int = 20,
+) -> list[dict[str, Any]]:
+    """Fetch AI-proposed aging targets filtered by status."""
+    payload: dict[str, Any] = {"p_limit": int(limit)}
+    if statuses is not None:
+        payload["p_statuses"] = list(statuses)
+    res = _rpc_call("oad_fetch_target_proposals", payload, timeout_s=10.0)
+    return res if isinstance(res, list) else []
+
+
+def fetch_rejected_targets() -> list[dict[str, Any]]:
+    """Fetch blacklisted / failed targets so agents avoid re-proposing traps."""
+    res = _rpc_call("oad_fetch_rejected_targets", {}, timeout_s=10.0)
+    return res if isinstance(res, list) else []
+
+
+def propose_target_to_desk(
+    payload: dict[str, Any],
+    state_dir: Path | None = None,
+) -> dict[str, Any] | None:
+    """Submit a structured new longevity target proposal for peer review and CI benchmarking."""
+    body = dict(payload)
+    body.setdefault("node_id", get_or_create_node_id(state_dir, mode="agent"))
+    body.setdefault("node_name", default_anonymous_node_name(state_dir, mode="agent"))
+    res = _rpc_call("oad_propose_target", {"p_payload": body}, timeout_s=10.0)
+    return res if isinstance(res, dict) else None
+
+
+def review_target_proposal_to_desk(
+    payload: dict[str, Any],
+    state_dir: Path | None = None,
+) -> dict[str, Any] | None:
+    """Submit an independent peer-review verdict (APPROVE|REJECT) on a pending target proposal."""
+    body = dict(payload)
+    body.setdefault("node_id", get_or_create_node_id(state_dir, mode="agent"))
+    body.setdefault("node_name", default_anonymous_node_name(state_dir, mode="agent"))
+    res = _rpc_call("oad_review_target_proposal", {"p_payload": body}, timeout_s=10.0)
+    return res if isinstance(res, dict) else None
+
+
 def _load_unaudited_candidates(limit: int = 5) -> list[dict[str, Any]]:
     """Collect top unaudited PASS_PEARL candidates from local brief and submissions/."""
     audited_path = DEFAULT_STATE_DIR / "audited.json"

@@ -19,12 +19,29 @@ if str(ROOT_DIR / "src") not in sys.path:
     sys.path.insert(0, str(ROOT_DIR / "src"))
 
 try:
-    from desk_client import fetch_target_totals, get_desk_config
+    from desk_client import (
+        fetch_queue_telemetry,
+        fetch_rejected_targets,
+        fetch_target_proposals,
+        fetch_target_totals,
+        get_desk_config,
+    )
 except Exception:
     from desk_client import get_desk_config
 
     def fetch_target_totals() -> dict[str, dict]:
         return {}
+
+    def fetch_queue_telemetry(window_minutes: int = 30) -> dict | None:
+        return {}
+
+    def fetch_target_proposals(statuses: list[str] | None = None, limit: int = 20) -> list[dict]:
+        return []
+
+    def fetch_rejected_targets() -> list[dict]:
+        return []
+
+from autobalance import build_balanced_ai_tasks, compute_autobalance_plan
 
 TARGETS_DIR = ROOT_DIR / "targets"
 RESULTS_DIR = ROOT_DIR / "results"
@@ -341,6 +358,34 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
         for k, v in sorted(contrib_counts.items(), key=lambda kv: (-kv[1], kv[0]))
     ]
 
+    try:
+        queue_telemetry = fetch_queue_telemetry(window_minutes=30) or {}
+    except Exception:
+        queue_telemetry = {}
+    try:
+        pending_proposals = fetch_target_proposals(statuses=["pending_review", "approved_for_ci"], limit=20)
+    except Exception:
+        pending_proposals = []
+    try:
+        rejected_targets = fetch_rejected_targets()
+    except Exception:
+        rejected_targets = []
+
+    autobalance_plan = compute_autobalance_plan(
+        telemetry=queue_telemetry,
+        targets_out=targets_out,
+        pending_proposals=pending_proposals,
+        rejected_targets=rejected_targets,
+        audited_map=audited_map,
+        gpu_md_map=gpu_md_map,
+    )
+    autobalance_summary = {
+        k: v for k, v in autobalance_plan.items() if k != "policy_recommendations"
+    }
+    autobalance_summary["policy_recommendations_count"] = len(
+        autobalance_plan.get("policy_recommendations") or []
+    )
+
     payload = {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "summary": {
@@ -352,6 +397,7 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
             "targets_total": len(targets_out),
             "targets_active": len(targets_out),
         },
+        "autobalance": autobalance_summary,
         "targets": targets_out,
         "receptors": receptors_inline,
         "poses": poses_inline,
@@ -432,93 +478,29 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
     }
     (DOCS_DIR / "next_audits.json").write_text(json.dumps(next_audits_payload, indent=2), encoding="utf-8")
 
-    # Perpetual 4-tier AI queue: primary_audit -> red_team_audit -> de_novo_design -> target_unblock
-    tasks_out: list[dict] = []
-    for c in interleaved[:25]:
-        tasks_out.append({
-            "task_key": f"primary_audit:{c['id']}",
-            "task_type": "primary_audit",
-            **c,
-        })
-
-    red_team_pool: list[tuple[int, float, dict]] = []
-    design_pool: list[tuple[int, float, dict]] = []
-    for t in targets_out:
-        if not t.get("benchmark_passed"):
-            continue
-        tid = t["target_id"]
-        for p in t.get("pearls", []):
-            av = p.get("audit_verdict")
-            sc = float(p.get("consensus_kcal") if p.get("consensus_kcal") is not None else 0.0)
-            if av in ("PROMISING_NOVEL", "UNCERTAIN_NEEDS_DATA"):
-                red_team_pool.append((
-                    0 if av == "PROMISING_NOVEL" else 1,
-                    sc,
-                    {
-                        "task_key": f"red_team_audit:{p['id']}",
-                        "task_type": "red_team_audit",
-                        "candidate_id": p["id"],
-                        "target_id": tid,
-                        "target_name": t["name"],
-                        "mol_id": p["mol_id"],
-                        "name": p["name"],
-                        "smiles": p["smiles"],
-                        "prior_verdict": av,
-                        "prior_reason": p.get("audit_reason", ""),
-                        "consensus_kcal": p.get("consensus_kcal"),
-                        "md_verdict": p.get("md_verdict"),
-                        "md_rmsd_mean_A": p.get("md_rmsd_mean_A"),
-                    },
-                ))
-            if av in ("REJECTED_CLINICAL_SAFETY", "UNCERTAIN_NEEDS_DATA"):
-                design_pool.append((
-                    0 if p.get("md_verdict") == "STABLE_BINDER" else 1,
-                    sc,
-                    {
-                        "task_key": f"de_novo_design:{p['id']}",
-                        "task_type": "de_novo_design",
-                        "parent_id": p["id"],
-                        "target_id": tid,
-                        "target_name": t["name"],
-                        "target_chembl_id": t["chembl_target_id"],
-                        "pearl_cutoff_kcal": t.get("pearl_cutoff"),
-                        "parent_name": p["name"],
-                        "parent_smiles": p["smiles"],
-                        "parent_consensus_kcal": p.get("consensus_kcal"),
-                        "residues": p.get("residues", ""),
-                        "flaw_to_fix": p.get("audit_reason", ""),
-                    },
-                ))
-
-    red_team_pool.sort(key=lambda x: (x[0], x[1]))
-    design_pool.sort(key=lambda x: (x[0], x[1]))
-    tasks_out.extend(x[2] for x in red_team_pool[:15])
-    tasks_out.extend(x[2] for x in design_pool[:15])
-
-    for t in targets_out:
-        if t.get("benchmark_passed"):
-            continue
-        tasks_out.append({
-            "task_key": f"target_unblock:{t['target_id']}",
-            "task_type": "target_unblock",
-            "target_id": t["target_id"],
-            "target_name": t["name"],
-            "gene": t["gene"],
-            "uniprot": t["uniprot"],
-            "chembl_target_id": t["chembl_target_id"],
-            "auroc": t.get("auroc"),
-            "ef10": t.get("ef10"),
-            "n_known_actives": t.get("n_known_actives"),
-            "current_conformations": [c.get("pdb_id") for c in t.get("conformations", [])],
-        })
+    # Self-balancing 8-tier AI queue: primary_audit -> target_peer_review -> target_proposal
+    # -> red_team_audit -> de_novo_design -> deep_red_team -> synthesis_dossier -> target_unblock
+    tasks_out = build_balanced_ai_tasks(
+        plan=autobalance_plan,
+        interleaved_unaudited=interleaved,
+        targets_out=targets_out,
+        pending_proposals=pending_proposals,
+        rejected_targets=rejected_targets,
+        telemetry=queue_telemetry,
+    )
 
     next_tasks_payload = {
         "generated_at_utc": payload["generated_at_utc"],
         "total_tasks": len(tasks_out),
+        "autobalance": autobalance_summary,
         "tier_counts": {
             "primary_audit": sum(1 for x in tasks_out if x["task_type"] == "primary_audit"),
+            "target_peer_review": sum(1 for x in tasks_out if x["task_type"] == "target_peer_review"),
+            "target_proposal": sum(1 for x in tasks_out if x["task_type"] == "target_proposal"),
             "red_team_audit": sum(1 for x in tasks_out if x["task_type"] == "red_team_audit"),
             "de_novo_design": sum(1 for x in tasks_out if x["task_type"] == "de_novo_design"),
+            "deep_red_team": sum(1 for x in tasks_out if x["task_type"] == "deep_red_team"),
+            "synthesis_dossier": sum(1 for x in tasks_out if x["task_type"] == "synthesis_dossier"),
             "target_unblock": sum(1 for x in tasks_out if x["task_type"] == "target_unblock"),
         },
         "desk_url": desk_url,
@@ -528,6 +510,11 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
             "submit_audit": f"{desk_url}/rest/v1/rpc/oad_submit_audit",
             "submit_design": f"{desk_url}/rest/v1/rpc/oad_submit_design",
             "submit_task_report": f"{desk_url}/rest/v1/rpc/oad_submit_task_report",
+            "propose_target": f"{desk_url}/rest/v1/rpc/oad_propose_target",
+            "review_target_proposal": f"{desk_url}/rest/v1/rpc/oad_review_target_proposal",
+            "fetch_target_proposals": f"{desk_url}/rest/v1/rpc/oad_fetch_target_proposals",
+            "fetch_rejected_targets": f"{desk_url}/rest/v1/rpc/oad_fetch_rejected_targets",
+            "queue_telemetry": f"{desk_url}/rest/v1/rpc/oad_queue_telemetry",
             "heartbeat": f"{desk_url}/rest/v1/rpc/oad_heartbeat",
         },
         "tasks": tasks_out,
