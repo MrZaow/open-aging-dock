@@ -189,6 +189,39 @@ TARGET_SPECS = {
             {"pdb_id": "8S77", "ligand_resname": "A1H5J", "keep_cofactors": [], "resolution": 1.36},
         ],
     },
+    "maob": {
+        "name": "Monoamine oxidase B (MAO-B)",
+        "gene": "MAOB",
+        "pillar": "Neuroprotection",
+        "uniprot": "P27338",
+        "chembl_target_id": "CHEMBL2039",
+        "aging_rationale": (
+            "MAO-B expression increases 3-4x in the aging human brain, driving chronic astrocytic H2O2 "
+            "oxidative stress and neuroinflammation; selective reversible MAO-B inhibition protects "
+            "dopaminergic and cognitive function during brain aging."
+        ),
+        "box_size": 20.0,
+        "conformations": [
+            {"pdb_id": "2V5Z", "ligand_resname": "SAG", "keep_cofactors": ["FAD"], "resolution": 1.60},
+            {"pdb_id": "9FJT", "ligand_resname": "A1IDI", "keep_cofactors": ["FAD"], "resolution": 1.40},
+        ],
+    },
+    "rock2": {
+        "name": "Rho-associated protein kinase 2 (ROCK2)",
+        "gene": "ROCK2",
+        "pillar": "Fibrose & Vasculaire",
+        "uniprot": "O75116",
+        "chembl_target_id": "CHEMBL2973",
+        "aging_rationale": (
+            "ROCK2 signaling drives age-related vascular stiffening, organ fibrosis, and pro-inflammatory "
+            "Th17/SASP remodeling; selective ROCK2 inhibition reduces tissue fibrosis and vascular aging."
+        ),
+        "box_size": 22.0,
+        "conformations": [
+            {"pdb_id": "8X92", "ligand_resname": "YEW", "keep_cofactors": [], "resolution": 2.20},
+            {"pdb_id": "7JNT", "ligand_resname": "VFA", "keep_cofactors": [], "resolution": 2.21},
+        ],
+    },
 }
 
 _AROMATIC_RES_ATOMS = {

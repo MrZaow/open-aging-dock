@@ -1,0 +1,17 @@
+# OpenAgingDock Target Brief: maob (Monoamine oxidase B (MAO-B))
+
+- **Gene / UniProt / ChEMBL**: `MAOB` / `P27338` / `CHEMBL2039`
+- **Aging Biology**: MAO-B expression increases 3-4x in the aging human brain, driving chronic astrocytic H2O2 oxidative stress and neuroinflammation; selective reversible MAO-B inhibition protects dopaminergic and cognitive function during brain aging.
+- **Known ChEMBL IC50<=1000nM actives**: 234
+- **Conformations (2)**: 2V5Z (1.6 A, self-redock None kcal/mol), 9FJT (1.4 A, self-redock None kcal/mol)
+- **Primary Pocket Center**: (51.886, 156.453, 28.559), size 20.0 A
+- **Key Pocket Residues (5.0 A)**: CYS172_A, FAD600_A, GLN206_A, GLY205_A, ILE198_A, ILE199_A, ILE316_A, LEU164_A, LEU167_A, LEU171_A, PHE103_A, PHE168_A, PHE343_A, PRO102_A, PRO104_A, TRP119_A, TYR326_A, TYR398_A, TYR435_A, TYR60_A
+
+## Rules to Qualify as a Verified Hit / Pearl
+1. Must be a real purchasable or approved small molecule (organic elements only, 0 PAINS alerts).
+2. Structural novelty: max Morgan Tanimoto < 0.40 against `known_actives.json`.
+3. Must beat the benchmark-calibrated `pearl_affinity_cutoff` across all crystal conformations.
+4. Must form >= 6 pocket contacts (<= 4.0 A) and >= 1 polar H-bond/contact (<= 3.5 A).
+
+## Verify Locally
+`.venv\Scripts\python.exe tools\verify_candidate.py --target maob --smiles "<SMILES>" --name "<NAME>"`

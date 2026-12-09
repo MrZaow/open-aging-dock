@@ -1,0 +1,98 @@
+{
+  "target_id": "maob",
+  "name": "Monoamine oxidase B (MAO-B)",
+  "gene": "MAOB",
+  "pillar": "Neuroprotection",
+  "uniprot": "P27338",
+  "chembl_target_id": "CHEMBL2039",
+  "aging_rationale": "MAO-B expression increases 3-4x in the aging human brain, driving chronic astrocytic H2O2 oxidative stress and neuroinflammation; selective reversible MAO-B inhibition protects dopaminergic and cognitive function during brain aging.",
+  "n_known_actives": 234,
+  "conformations": [
+    {
+      "pdb_id": "2V5Z",
+      "resolution": 1.6,
+      "ligand_resname": "SAG",
+      "native_smiles": "",
+      "chain": "A",
+      "kept_cofactors": [
+        "FAD600_A"
+      ],
+      "receptor_pdb": "targets/maob/2V5Z_receptor.pdb",
+      "receptor_pdbqt": "targets/maob/2V5Z_receptor.pdbqt",
+      "box": {
+        "center_x": 51.886,
+        "center_y": 156.453,
+        "center_z": 28.559,
+        "size_x": 20.0,
+        "size_y": 20.0,
+        "size_z": 20.0
+      },
+      "pocket_residues": [
+        "CYS172_A",
+        "FAD600_A",
+        "GLN206_A",
+        "GLY205_A",
+        "ILE198_A",
+        "ILE199_A",
+        "ILE316_A",
+        "LEU164_A",
+        "LEU167_A",
+        "LEU171_A",
+        "PHE103_A",
+        "PHE168_A",
+        "PHE343_A",
+        "PRO102_A",
+        "PRO104_A",
+        "TRP119_A",
+        "TYR326_A",
+        "TYR398_A",
+        "TYR435_A",
+        "TYR60_A"
+      ],
+      "self_redock_kcal": null
+    },
+    {
+      "pdb_id": "9FJT",
+      "resolution": 1.4,
+      "ligand_resname": "A1IDI",
+      "native_smiles": "",
+      "chain": "AAA",
+      "kept_cofactors": [],
+      "receptor_pdb": "targets/maob/9FJT_receptor.pdb",
+      "receptor_pdbqt": "targets/maob/9FJT_receptor.pdbqt",
+      "box": {
+        "center_x": 50.825,
+        "center_y": 155.858,
+        "center_z": 28.314,
+        "size_x": 20.0,
+        "size_y": 20.0,
+        "size_z": 20.0
+      },
+      "pocket_residues": [
+        "CYS172_A",
+        "GLN206_A",
+        "ILE198_A",
+        "ILE199_A",
+        "ILE316_A",
+        "LEU164_A",
+        "LEU167_A",
+        "LEU171_A",
+        "PHE103_A",
+        "PHE168_A",
+        "PHE343_A",
+        "PRO102_A",
+        "PRO104_A",
+        "TRP119_A",
+        "TYR326_A",
+        "TYR398_A",
+        "TYR435_A",
+        "TYR60_A"
+      ],
+      "self_redock_kcal": null
+    }
+  ],
+  "benchmark_passed": true,
+  "pearl_affinity_cutoff": -11.28,
+  "auroc": 0.855,
+  "ef10": 2.5
+}

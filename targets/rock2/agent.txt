@@ -1,0 +1,17 @@
+# OpenAgingDock Target Brief: rock2 (Rho-associated protein kinase 2 (ROCK2))
+
+- **Gene / UniProt / ChEMBL**: `ROCK2` / `O75116` / `CHEMBL2973`
+- **Aging Biology**: ROCK2 signaling drives age-related vascular stiffening, organ fibrosis, and pro-inflammatory Th17/SASP remodeling; selective ROCK2 inhibition reduces tissue fibrosis and vascular aging.
+- **Known ChEMBL IC50<=1000nM actives**: 189
+- **Conformations (2)**: 8X92 (2.2 A, self-redock None kcal/mol), 7JNT (2.21 A, self-redock None kcal/mol)
+- **Primary Pocket Center**: (-27.772, -21.609, 21.724), size 22.0 A
+- **Key Pocket Residues (5.0 A)**: ALA102_A, ALA119_A, ALA231_A, ARG100_A, ASP218_A, ASP232_A, GLU105_A, GLU140_A, GLU170_A, GLY101_A, GLY104_A, GLY99_A, ILE98_A, LEU122_A, LEU123_A, LEU221_A, LYS121_A, MET169_A, MET172_A, PHE103_A
+
+## Rules to Qualify as a Verified Hit / Pearl
+1. Must be a real purchasable or approved small molecule (organic elements only, 0 PAINS alerts).
+2. Structural novelty: max Morgan Tanimoto < 0.40 against `known_actives.json`.
+3. Must beat the benchmark-calibrated `pearl_affinity_cutoff` across all crystal conformations.
+4. Must form >= 6 pocket contacts (<= 4.0 A) and >= 1 polar H-bond/contact (<= 3.5 A).
+
+## Verify Locally
+`.venv\Scripts\python.exe tools\verify_candidate.py --target rock2 --smiles "<SMILES>" --name "<NAME>"`

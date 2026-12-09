@@ -826,11 +826,11 @@ const I18N = mergeI18n({
   en: {
     resEyebrow: "OPEN-SCIENCE RESULTS",
     resPageTitle: "Validated Leads &amp; <em>Benchmarks</em>",
-    resPageLead: "Top computational leads (Boltz-2 + 5 ns explicit water) ready for enzymatic assay, plus full open benchmarks across all 9 aging targets.",
+    resPageLead: "Top computational leads (Boltz-2 + 5 ns explicit water) ready for enzymatic assay, plus full open benchmarks across all 11 aging targets.",
     labReadyTitle: "🧪 Wet-Lab Ready Leads",
     labReadySub: "Pre-packaged for external academic or hospital labs (positive control, assay readout, sourcing, 3D pose, and raw data).",
     negSummary: "⚠️ Rejected & divergent benchmarks (CD38_W3_06, filgotinib, AI_PERI_07, 0/8 waves)",
-    benchTitle: "9-Target Benchmark Matrix",
+    benchTitle: "11-Target Benchmark Matrix",
     benchProposeBtn: "+ Propose a target →",
     benchSub: "Reproducible crystal setups, cofactors, Vina AUROC gating, Boltz-2 controls, and 5 ns MD status.",
     rawLabel: "Open data & reports:",
@@ -844,11 +844,11 @@ const I18N = mergeI18n({
   fr: {
     resEyebrow: "RÉSULTATS · SCIENCE OUVERTE",
     resPageTitle: "Candidats validés &amp; <em>Benchmarks</em>",
-    resPageLead: "Meilleurs candidats (Boltz-2 + dynamique 5 ns en eau explicite) prêts pour l'essai enzymatique, et benchmarks ouverts sur nos 9 cibles.",
+    resPageLead: "Meilleurs candidats (Boltz-2 + dynamique 5 ns en eau explicite) prêts pour l'essai enzymatique, et benchmarks ouverts sur nos 11 cibles.",
     labReadyTitle: "🧪 Pistes prêt-à-la-paillasse",
     labReadySub: "Fiches préparées pour les labos académiques ou hospitaliers (étalon positif, protocole d'essai, disponibilité, vue 3D et données brutes).",
     negSummary: "⚠️ Rejets & benchmarks négatifs documentés (CD38_W3_06, filgotinib, AI_PERI_07, vagues 0/8)",
-    benchTitle: "Matrice des 9 cibles",
+    benchTitle: "Matrice des 11 cibles",
     benchProposeBtn: "+ Proposer une cible →",
     benchSub: "Conformations cristallines, cofacteurs obligatoires, seuils AUROC Vina, contrôles Boltz-2 et statut MD 5 ns.",
     rawLabel: "Données ouvertes & rapports :",
@@ -1160,6 +1160,26 @@ function renderBenchmarks() {
       outcome: fr
         ? "<strong>6e cible validée</strong> (seuil Vina -11,07 kcal/mol, p = 4,63e-3) — en file de réserve (priorité 50)"
         : "<strong>6th validated target</strong> (Vina cutoff -11.07 kcal/mol, p = 4.63e-3) — queued in reserve (priority 50)"
+    },
+    {
+      target: "MAO-B (MAOB)",
+      pillar: fr ? "Neuroprotection" : "Neuroprotection",
+      setup: "<code>2V5Z + FAD / 9FJT</code>",
+      auroc: "<span class='badge ok'>0.8550 (EF10% 2.50×)</span>",
+      boltz: fr ? "Calibration à venir" : "Calibration pending",
+      outcome: fr
+        ? "<strong>7e cible validée</strong> (record AUROC, seuil -11,28 kcal/mol, p = 4,38e-6) — réserve (priorité 45)"
+        : "<strong>7th validated target</strong> (record AUROC, cutoff -11.28 kcal/mol, p = 4.38e-6) — reserve (priority 45)"
+    },
+    {
+      target: "ROCK2",
+      pillar: fr ? "Fibrose &amp; Vasculaire" : "Fibrosis &amp; Vascular",
+      setup: "<code>8X92 / 7JNT</code>",
+      auroc: "<span class='badge ok'>0.7605 (EF10% 1.45×)</span>",
+      boltz: fr ? "Calibration à venir" : "Calibration pending",
+      outcome: fr
+        ? "<strong>8e cible validée</strong> (seuil Vina -9,83 kcal/mol, p = 6,17e-4) — réserve (priorité 40)"
+        : "<strong>8th validated target</strong> (Vina cutoff -9.83 kcal/mol, p = 6.17e-4) — reserve (priority 40)"
     },
     {
       target: "SIRT2",
