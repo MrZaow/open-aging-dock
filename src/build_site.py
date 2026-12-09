@@ -647,7 +647,7 @@ _COMMON_CSS = r"""    :root {
     }
     * { box-sizing:border-box; }
     html { scroll-behavior:smooth; }
-    html, body { margin:0; background:var(--bg); color:var(--text); font-family:var(--sans); -webkit-font-smoothing:antialiased; overflow-x:clip; -webkit-tap-highlight-color:rgba(5,150,105,.15); }
+    html, body { margin:0; background:radial-gradient(980px 420px at 50% -120px, rgba(5,150,105,0.065), transparent 70%), var(--bg); color:var(--text); font-family:var(--sans); -webkit-font-smoothing:antialiased; overflow-x:clip; -webkit-tap-highlight-color:rgba(5,150,105,.15); }
     .h-scroll { width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
     code, .mono { font-family:var(--mono); }
     code { background:var(--surface-alt); border:1px solid var(--border); padding:1px 6px; border-radius:5px; font-size:11.5px; color:#1F2937; }
@@ -784,7 +784,7 @@ _COMMON_CSS = r"""    :root {
     .tab.active { border-color:var(--accent-dark); background:var(--accent-soft); color:#065F46; }
     .grid { display:grid; grid-template-columns: 1.15fr 0.85fr; gap:18px; align-items:start; }
     @media (max-width: 1000px) { .grid { grid-template-columns: 1fr; } }
-    .panel { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:18px 20px; min-width:0; margin-bottom:20px; }
+    .panel { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px 22px; min-width:0; margin-bottom:20px; box-shadow:0 1px 2px rgba(17,24,39,.03), 0 8px 24px rgba(17,24,39,.035); }
     .viewer-panel { position:sticky; top:74px; scroll-margin-top:80px; }
     @media (max-width: 1000px) { .viewer-panel { position:static; } }
     .panel h2 { margin:0 0 8px; font-size:17px; font-weight:700; color:var(--text); }
@@ -945,8 +945,8 @@ _COMMON_CSS = r"""    :root {
     .kpi-num { font-family:var(--serif); font-size:28px; font-weight:500; color:var(--text); font-variant-numeric:tabular-nums; line-height:1.15; }
     .kpi-label { font-size:12px; color:var(--muted); margin-top:4px; }
     .campaigns-3 { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; max-width:1060px; margin:0 auto 28px; }
-    .camp-card-clean { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px 22px; display:flex; flex-direction:column; justify-content:space-between; gap:12px; transition:border-color .15s; }
-    .camp-card-clean:hover { border-color:var(--border-strong); }
+    .camp-card-clean { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px 22px; display:flex; flex-direction:column; justify-content:space-between; gap:12px; transition:border-color .15s, box-shadow .15s; box-shadow:0 1px 2px rgba(17,24,39,.03), 0 6px 20px rgba(17,24,39,.03); }
+    .camp-card-clean:hover { border-color:var(--accent-border); box-shadow:0 4px 16px rgba(5,150,105,.07); }
     .camp-card-clean h2 { margin:0; font-family:var(--serif); font-weight:500; font-size:22px; letter-spacing:-0.015em; color:var(--text); }
     .camp-card-clean p { margin:0; font-size:13.5px; color:var(--text-2); line-height:1.5; }
     .camp-stat { font-family:var(--mono); font-size:11.5px; color:var(--muted); }
@@ -1021,7 +1021,7 @@ _COMMON_CSS = r"""    :root {
     .pose-lab-links a { color:var(--accent-dark); text-decoration:none; }
     .pose-lab-links a:hover { text-decoration:underline; }
     .hero-actions { display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap; margin-top:4px; }
-    .contrib-panel { max-width:1060px; margin:0 auto 20px; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px 22px; }
+    .contrib-panel { max-width:1060px; margin:0 auto 20px; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px 22px; box-shadow:0 1px 2px rgba(17,24,39,.03), 0 8px 24px rgba(17,24,39,.035); }
     .contrib-head { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
     .contrib-head h2 { margin:0; font-family:var(--serif); font-weight:500; font-size:22px; letter-spacing:-0.015em; color:var(--text); }
     .contrib-sub { margin:4px 0 0; font-size:13.5px; color:var(--text-2); line-height:1.5; }
@@ -1032,7 +1032,41 @@ _COMMON_CSS = r"""    :root {
     .bench-table th, .bench-table td { padding:10px 12px; text-align:left; border-bottom:1px solid var(--border); vertical-align:top; line-height:1.45; }
     .bench-table th { font-size:11px; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); background:var(--surface-alt); font-weight:700; }
     .bench-table tr:last-child td { border-bottom:none; }
-    @media (max-width: 960px) { .lab-grid { grid-template-columns:1fr; } .lab-neg-grid { grid-template-columns:1fr; } }"""
+
+    /* Elevated Swiss-Science Additions */
+    .hero-proof-bar { display:inline-flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px 14px; margin:14px auto 6px; padding:7px 14px; border-radius:999px; background:var(--card); border:1px solid var(--border); font-family:var(--mono); font-size:11.5px; color:var(--text-2); box-shadow:0 1px 2px rgba(17,24,39,.03); }
+    .hero-proof-dot { width:4px; height:4px; border-radius:50%; background:var(--border-strong); }
+    .reserve-strip { max-width:1060px; margin:0 auto 24px; background:var(--card); border:1px solid var(--border); border-radius:14px; padding:13px 18px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; box-shadow:0 1px 2px rgba(17,24,39,.025); }
+    .reserve-label { font-family:var(--mono); font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); }
+    .reserve-list { display:flex; flex-wrap:wrap; gap:7px; align-items:center; }
+    .reserve-chip { display:inline-flex; align-items:center; gap:6px; background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:5px 10px; text-decoration:none; color:var(--text); font-size:12px; font-weight:600; transition:border-color .15s, background .15s; }
+    .reserve-chip:hover { border-color:var(--accent-border); background:var(--accent-soft); color:var(--accent-dark); }
+    .reserve-chip .au { font-family:var(--mono); font-size:11px; color:var(--accent-dark); font-weight:700; }
+
+    .autobal-bar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 14px; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:10px 15px; margin-bottom:14px; font-size:12px; color:var(--text-2); }
+    .autobal-pill { display:inline-flex; align-items:center; gap:6px; font-family:var(--mono); font-size:11px; font-weight:600; padding:3px 9px; border-radius:999px; background:var(--accent-soft); border:1px solid var(--accent-border); color:var(--accent-dark); }
+
+    .lab-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px 20px; display:flex; flex-direction:column; gap:11px; box-shadow:0 1px 2px rgba(17,24,39,.03), 0 6px 20px rgba(17,24,39,.03); transition:border-color .15s; }
+    .lab-card:hover { border-color:var(--border-strong); }
+    .lab-kpi-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:8px; }
+    .lab-kpi { background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:8px 10px; min-width:0; }
+    .lab-kpi-k { font-family:var(--mono); font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); }
+    .lab-kpi-v { font-family:var(--mono); font-size:13px; font-weight:700; color:var(--text); margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .lab-kpi-v.ok { color:var(--accent-dark); }
+    .lab-kpi-v.warn { color:var(--warn); }
+    .lab-kpi-s { font-size:11px; color:var(--muted); margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .lab-drawer { font-size:12px; color:var(--muted); }
+    .lab-drawer summary { cursor:pointer; font-weight:600; color:var(--text-2); padding:2px 0; }
+    .lab-drawer[open] summary { color:var(--accent-dark); }
+
+    .auroc-cell { display:flex; flex-direction:column; gap:5px; min-width:130px; }
+    .auroc-bar { position:relative; height:6px; width:100%; max-width:140px; border-radius:999px; background:var(--surface-alt); border:1px solid var(--border); overflow:visible; }
+    .auroc-fill { height:100%; border-radius:999px; background:var(--accent); }
+    .auroc-fill.bad { background:#DC2626; }
+    .auroc-tick { position:absolute; left:40%; top:-2px; bottom:-2px; width:1.5px; background:var(--text); opacity:.55; }
+
+    @media (max-width: 960px) { .lab-grid { grid-template-columns:1fr; } .lab-neg-grid { grid-template-columns:1fr; } }
+    @media (max-width: 720px) { .lab-kpi-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } .hero-proof-bar { border-radius:12px; } }"""
 
 
 _COMMON_JS = r"""const DATA = window.OAD_DATA;
@@ -1382,10 +1416,12 @@ def _build_index_html() -> str:
     <section class="hero-clean">
       <div class="hero-eyebrow" data-i18n="heroEyebrow">OPEN-SCIENCE LONGEVITY · AI + 3D PHYSICS</div>
       <h1 data-i18n-html="heroTitleHtml">Accelerating aging drug discovery — <em>in open science.</em></h1>
-      <p class="hero-sub" data-i18n="heroSub">3D docking, Boltz-2 co-folding, and molecular dynamics packaged into wet-lab ready leads and honest benchmarks for research labs.</p>
-      <div class="hero-actions">
-        <a class="btn-primary" href="results.html#lab-ready" data-i18n="heroBtnLabs">For Research Labs · View Packs →</a>
-        <a class="btn-secondary" href="#contribute" data-i18n="heroBtnContrib">Contribute (CPU · GPU · AI) ↓</a>
+      <p class="hero-sub" data-i18n="heroSub">Vina &amp; Vinardo 3D docking, Boltz-2 co-folding, 3×2 ns explicit-water MD, and CAS-sourced SAR packs packaged cleanly for research labs.</p>
+      <div class="hero-proof-bar" id="heroProofBar"></div>
+      <div class="hero-actions" style="margin-top:14px">
+        <a class="btn-primary" href="wetlab.html" data-i18n="heroBtnLabs">For Research Labs · Packs &amp; CAS Hits →</a>
+        <a class="btn-secondary" href="results.html" data-i18n="heroBtnRes">Results &amp; Benchmarks</a>
+        <a class="btn-secondary" href="#contribute" data-i18n="heroBtnContrib">Contribute ↓</a>
       </div>
     </section>
 
@@ -1399,7 +1435,7 @@ def _build_index_html() -> str:
             <span class="badge ok" data-i18n="camp1Status">2 Finalists</span>
           </div>
           <h2>15-PGDH</h2>
-          <p data-i18n="camp1Desc">Two candidates (losmapimod and novel non-BBB AI_PERI_08) passed 3D docking, 5 ns water MD, and Boltz-2 against SW033291.</p>
+          <p data-i18n="camp1Desc">Losmapimod (in-stock CAS 585543-15-3) &amp; novel AI_PERI_08 passed 3D docking, 5 ns water MD, and Boltz-2 against SW033291.</p>
           <div class="camp-stat" id="pgdhLiveLine"></div>
         </div>
         <a class="camp-link" href="results.html#lab-ready" data-i18n="camp1Link">View lab-ready packs →</a>
@@ -1409,13 +1445,13 @@ def _build_index_html() -> str:
         <div style="display:flex;flex-direction:column;gap:10px">
           <div class="camp-top">
             <span class="hero-eyebrow" style="color:var(--indigo);background:var(--indigo-soft);border-color:var(--indigo-border)" data-i18n="camp2Tag">NLRP3 · INFLAMMAGING</span>
-            <span class="badge ok" data-i18n="camp2Status">Active</span>
+            <span class="badge ok" data-i18n="camp2Status">1 Finalist</span>
           </div>
           <h2>NLRP3</h2>
-          <p data-i18n="camp2Desc">Calibrated on MCC950 (+ADP): CHEMBL125343 cleared Boltz-2 (61.7%) and 5 ns MD (marginal 5.20 Å tail); Wave 2 passed 0/8.</p>
+          <p data-i18n="camp2Desc">Sulfur-free NLRP3_W3_12 passed Boltz-2 (+ADP, 53.7%, ipTM 0.93) and explicit-water 5 ns MD at 1.48 Å STABLE_EXPLICIT.</p>
           <div class="camp-stat" id="nlrp3LiveLine"></div>
         </div>
-        <a class="camp-link" href="observatory.html?target=nlrp3" data-i18n="camp2Link">Explore in 3D →</a>
+        <a class="camp-link" href="results.html#lab-ready" data-i18n="camp2Link">Explore finalist &amp; 3D →</a>
       </div>
 
       <div class="camp-card-clean">
@@ -1425,12 +1461,14 @@ def _build_index_html() -> str:
             <span class="badge ok" data-i18n="camp3Status">1 Finalist</span>
           </div>
           <h2>CD38</h2>
-          <p data-i18n="camp3Desc">Novel phthalazinone CD38_W3_02 passed Boltz-2 (63.3%, ~31 nM) and beat 78c in 5 ns explicit water MD (2.37 Å, 1.90 Å tail, 33 contacts).</p>
+          <p data-i18n="camp3Desc">Novel phthalazinone CD38_W3_02 passed 3×2 ns explicit-water MD (2.08 ± 0.22 Å, MM-GBSA -28.12 kcal/mol, 70.3% H-bonds).</p>
           <div class="camp-stat" id="cd38LiveLine"></div>
         </div>
         <a class="camp-link" href="results.html#lab-ready" data-i18n="camp3Link">View lab-ready pack →</a>
       </div>
     </section>
+
+    <section class="reserve-strip" id="reserveStrip"></section>
 
     <section class="contrib-panel" id="contribute">
       <div class="contrib-head">
@@ -1541,9 +1579,10 @@ const I18N = mergeI18n({
     colPoints: "Points",
     heroEyebrow: "OPEN-SCIENCE LONGEVITY · AI + 3D PHYSICS",
     heroTitleHtml: "Accelerating aging drug discovery — <em>in open science.</em>",
-    heroSub: "3D docking, Boltz-2 co-folding, and molecular dynamics packaged into wet-lab ready leads and honest benchmarks for research labs.",
-    heroBtnLabs: "For Research Labs · View Packs →",
-    heroBtnContrib: "Contribute (CPU · GPU · AI) ↓",
+    heroSub: "Vina & Vinardo 3D docking, Boltz-2 co-folding, 3×2 ns explicit-water MD, and CAS-sourced SAR packs packaged cleanly for research labs.",
+    heroBtnLabs: "For Research Labs · Packs & CAS Hits →",
+    heroBtnRes: "Results & Benchmarks",
+    heroBtnContrib: "Contribute ↓",
     contribTitle: "Accelerate screening: lend your CPU, GPU, or AI agent",
     contribSub: "Every node runs real 3D physics (Vina / OpenMM) or AI literature audits to feed open wet-lab ready dossiers.",
     tabPc: "💻 My computer",
@@ -1560,15 +1599,15 @@ const I18N = mergeI18n({
     handlePlaceholder: "Handle or @GitHub (optional)",
     camp1Tag: "15-PGDH · MUSCLE REGENERATION",
     camp1Status: "2 Finalists",
-    camp1Desc: "Two candidates (losmapimod and novel non-BBB AI_PERI_08) passed 3D docking, 5 ns water MD, and Boltz-2 against SW033291.",
+    camp1Desc: "Losmapimod (in-stock CAS 585543-15-3) & novel AI_PERI_08 passed 3D docking, 5 ns water MD, and Boltz-2 against SW033291.",
     camp1Link: "View lab-ready packs →",
     camp2Tag: "NLRP3 · INFLAMMAGING",
-    camp2Status: "Active",
-    camp2Desc: "Calibrated on MCC950 (+ADP): CHEMBL125343 cleared Boltz-2 (61.7%) and 5 ns MD (marginal 5.20 Å tail); Wave 2 passed 0/8.",
-    camp2Link: "Explore in 3D →",
+    camp2Status: "1 Finalist",
+    camp2Desc: "Sulfur-free NLRP3_W3_12 passed Boltz-2 (+ADP, 53.7%, ipTM 0.93) and explicit-water 5 ns MD at 1.48 Å STABLE_EXPLICIT.",
+    camp2Link: "Explore finalist & 3D →",
     camp3Tag: "CD38 · NAD+ & METABOLISM",
     camp3Status: "1 Finalist",
-    camp3Desc: "Novel phthalazinone CD38_W3_02 passed Boltz-2 (63.3%, ~31 nM) and beat 78c in 5 ns explicit water MD (2.37 Å, 1.90 Å tail, 33 contacts).",
+    camp3Desc: "Novel phthalazinone CD38_W3_02 passed 3×2 ns explicit-water MD (2.08 ± 0.22 Å, MM-GBSA -28.12 kcal/mol, 70.3% H-bonds).",
     camp3Link: "View lab-ready pack →",
     lbTitle: "Contributor Leaderboard (Live + Verified)",
     lbShow: "View leaderboard ▾",
@@ -1612,9 +1651,10 @@ const I18N = mergeI18n({
     colPoints: "Points",
     heroEyebrow: "SCIENCE OUVERTE · IA & PHYSIQUE 3D",
     heroTitleHtml: "Accélérer la découverte sur le vieillissement — <em>en science ouverte.</em>",
-    heroSub: "Docking 3D, co-folding Boltz-2 et dynamique moléculaire condensés en pistes prêtes-à-la-paillasse et benchmarks honnêtes pour les labos.",
-    heroBtnLabs: "Pour les labos · Dossiers & Benchmarks →",
-    heroBtnContrib: "Contribuer (CPU · GPU · IA) ↓",
+    heroSub: "Docking Vina & Vinardo, co-folding Boltz-2, dynamique eau explicite 3×2 ns et séries SAR sourcées CAS préparées pour les labos.",
+    heroBtnLabs: "Pour les labos · Packs & Hits CAS →",
+    heroBtnRes: "Résultats & Benchmarks",
+    heroBtnContrib: "Contribuer ↓",
     contribTitle: "Accélérer le criblage : prêtez votre CPU, GPU ou agent IA",
     contribSub: "Chaque nœud exécute de vraies simulations physiques (Vina / OpenMM) ou des audits IA pour alimenter ces dossiers ouverts.",
     tabPc: "💻 Mon ordinateur",
@@ -1631,15 +1671,15 @@ const I18N = mergeI18n({
     handlePlaceholder: "Pseudo ou @GitHub (optionnel)",
     camp1Tag: "15-PGDH · RÉGÉNÉRATION MUSCULAIRE",
     camp1Status: "2 finalistes",
-    camp1Desc: "Deux candidats (losmapimod et AI_PERI_08 inédit) validés en docking 3D, eau explicite 5 ns et Boltz-2 face à SW033291.",
+    camp1Desc: "Losmapimod (en stock CAS 585543-15-3) et AI_PERI_08 inédit validés en docking 3D, eau explicite 5 ns et Boltz-2 face à SW033291.",
     camp1Link: "Voir les fiches paillasse →",
     camp2Tag: "NLRP3 · INFLAMMAGING",
-    camp2Status: "Actif",
-    camp2Desc: "Calibré sur MCC950 (+ADP) : CHEMBL125343 valide Boltz-2 (61,7 %) et MD 5 ns (tenue marginale 5,20 Å) ; Vague 2 à 0/8.",
-    camp2Link: "Explorer en 3D →",
+    camp2Status: "1 finaliste",
+    camp2Desc: "Le furo-tétrazole sans soufre NLRP3_W3_12 valide Boltz-2 (+ADP, 53,7 %, ipTM 0,93) et la MD eau 5 ns à 1,48 Å STABLE_EXPLICIT.",
+    camp2Link: "Explorer le finaliste & 3D →",
     camp3Tag: "CD38 · MÉTABOLISME & NAD+",
     camp3Status: "1 finaliste",
-    camp3Desc: "La phtalazinone inédite CD38_W3_02 valide Boltz-2 (63,3 %, ~31 nM) et surpasse 78c en eau explicite 5 ns (2,37 Å, fin 1,90 Å, 33 contacts).",
+    camp3Desc: "La phtalazinone inédite CD38_W3_02 valide la MD eau 3×2 ns (2,08 ± 0,22 Å, MM-GBSA -28,12 kcal/mol, 70,3 % H-bonds).",
     camp3Link: "Voir la fiche paillasse →",
     lbTitle: "Classement des contributeurs (Live + Vérifiés)",
     lbShow: "Voir le classement ▾",
@@ -1885,6 +1925,37 @@ function renderCampaignLines() {
       ? `AUROC ${cd38.auroc ?? "-"} · ${(cd38.docked_count || 0).toLocaleString()} dockés · ${pearls} perles`
       : `AUROC ${cd38.auroc ?? "-"} · ${(cd38.docked_count || 0).toLocaleString()} docked · ${pearls} hits`;
   }
+
+  const proofEl = document.getElementById("heroProofBar");
+  if (proofEl) {
+    const s = DATA.summary || {};
+    const inStock = (DATA.purchasable_hits && DATA.purchasable_hits.in_stock_count != null) ? DATA.purchasable_hits.in_stock_count : 6;
+    const nPacks = (DATA.lab_packs || []).length || 5;
+    const nVal = s.targets_validated || 8;
+    const items = fr
+      ? [`${nVal} cibles validées (AUROC 0,71–0,86)`, `${inStock} hits CAS en stock`, `${nPacks} Packs Labo (.zip)`, `File IA/GPU/CPU auto-équilibrée`]
+      : [`${nVal} validated targets (AUROC 0.71–0.86)`, `${inStock} in-stock CAS hits`, `${nPacks} Lab Packs (.zip)`, `Self-balancing 9-tier AI/GPU/CPU`];
+    proofEl.innerHTML = items.map(x => `<span>${escHtml(x)}</span>`).join('<span class="hero-proof-dot"></span>');
+  }
+
+  const resEl = document.getElementById("reserveStrip");
+  if (resEl) {
+    const mainIds = new Set(["15pgdh", "nlrp3", "cd38"]);
+    const moreTargets = targets.filter(trg => trg.benchmark_passed && !mainIds.has(trg.target_id));
+    if (!moreTargets.length) {
+      resEl.style.display = "none";
+    } else {
+      resEl.style.display = "flex";
+      const lbl = fr ? "Pipeline validé suivant" : "Validated screening pipeline";
+      const chipsHtml = moreTargets.map(trg => `
+        <a class="reserve-chip" href="observatory.html?target=${encodeURIComponent(trg.target_id)}">
+          <span>${escHtml(trg.gene || trg.target_id)}</span>
+          <span class="au">AUROC ${trg.auroc ?? "-"}</span>
+        </a>
+      `).join("");
+      resEl.innerHTML = `<span class="reserve-label">${escHtml(lbl)}</span><div class="reserve-list">${chipsHtml}<a class="camp-link" style="font-size:12px;margin-left:4px" href="results.html#benchmarks">${fr ? "Matrice complète →" : "All benchmarks →"}</a></div>`;
+    }
+  }
 }
 
 function renderLeaderboard() {
@@ -2022,6 +2093,7 @@ def _build_observatory_html() -> str:
       <div class="sub-mini" id="updatedAt"></div>
     </section>
 
+    <div class="autobal-bar" id="autobalBar" style="display:none"></div>
     <div class="tabs" id="targetTabs"></div>
     <div class="grid">
       <div class="panel">
@@ -2343,15 +2415,48 @@ function renderTable() {
   }
 }
 
+function renderAutobalanceBar() {
+  const bar = document.getElementById("autobalBar");
+  if (!bar || !DATA || !DATA.autobalance) return;
+  const ab = DATA.autobalance;
+  const fr = (activeLang === "fr");
+  const an = ab.active_nodes || {};
+  const res = ab.reserve || {};
+  const bp = ab.backpressure || {};
+  const regMap = {
+    ai_surplus: fr ? "Surplus IA · backpressure actif" : "AI surplus · backpressure active",
+    cpu_surplus: fr ? "Surplus CPU · ouverture réserve" : "CPU surplus · expanding reserve",
+    gpu_surplus: fr ? "Surplus GPU · MD prioritaire" : "GPU surplus · MD promoted",
+    balanced: fr ? "Grille équilibrée" : "Balanced grid"
+  };
+  const regTxt = regMap[ab.regime] || String(ab.regime || "balanced");
+  bar.style.display = "flex";
+  bar.innerHTML = `
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+      <span class="autobal-pill">⚡ ${escHtml(regTxt)}</span>
+      <span>${fr ? "Réserve validée" : "Validated reserve"}: <strong>${res.count ?? 0}/${res.desired ?? 3}</strong></span>
+      <span>· ${fr ? "Designs IA en file" : "Pending AI designs"}: <strong>${bp.pending_designs_total ?? 0}/${bp.max_pending_designs_total ?? 45}</strong></span>
+      <span>· ${fr ? "Pièges bloqués" : "Blacklisted traps"}: <strong>${res.blacklisted_count ?? 5}</strong></span>
+    </div>
+    <a class="camp-link" style="font-size:12px" href="next_tasks.json" target="_blank">${fr ? "File IA auto-équilibrée ↗" : "9-tier AI queue JSON ↗"}</a>
+  `;
+}
+
 function updateTargetHeader(trg) {
   document.getElementById("targetTitle").textContent = `${trg.name} [${trg.uniprot}]`;
   document.getElementById("targetRationale").textContent = trg.aging_rationale;
+  const fr = (activeLang === "fr");
   const benchBadge = trg.benchmark_passed
     ? `<span class="badge ok">${escHtml(t("benchOk"))} · AUROC ${trg.auroc ?? '-'} · EF10% ${trg.ef10 ?? '-'}x</span>`
     : `<span class="badge warn">${escHtml(t("benchWarn"))} · AUROC ${trg.auroc ?? t("inProg")}</span>`;
+  const lp = (DATA.lab_packs || []).find(x => x.target_id === trg.target_id);
+  const lpBadge = lp
+    ? `<a class="badge ok" style="text-decoration:none" href="${escHtml(lp.zip_rel)}">📦 ${fr ? "Pack Labo (.zip)" : "Lab Pack (.zip)"} (${lp.size_kb} KB)</a>`
+    : "";
   document.getElementById("targetBadges").innerHTML = `
     ${benchBadge}
     <span class="badge">${escHtml(t("cutoffBadge"))} ${trg.pearl_cutoff} kcal/mol</span>
+    ${lpBadge}
   `;
 }
 
@@ -2599,6 +2704,7 @@ function sharePoseLink(tid, poseId) {
 function onLangChanged() {
   if (!DATA) return;
   document.getElementById("updatedAt").textContent = t("updatedPrefix") + (DATA.generated_at_utc || "").replace("T"," ").slice(0,19) + " UTC";
+  renderAutobalanceBar();
   renderTabs();
   const curTarget = DATA.targets[activeTargetIdx];
   if (curTarget) {
@@ -2622,6 +2728,7 @@ function init() {
     const foundIdx = DATA.targets.findIndex(trg => trg.target_id === reqTarget);
     if (foundIdx >= 0) startIdx = foundIdx;
   }
+  renderAutobalanceBar();
   renderTabs();
   selectTarget(startIdx, reqMol || "");
   refreshTargetTotals();
@@ -2641,7 +2748,7 @@ window.addEventListener("DOMContentLoaded", init);
 def _build_results_html() -> str:
     head = _render_head(
         "Pre-Lab Results & Verification Reports — OpenAgingLab",
-        "Validated aging-target finalists (losmapimod & AI_PERI_08 on 15-PGDH, CD38_W3_02 on CD38, NLRP3_W3_12 on NLRP3) plus open benchmarks across 7 aging targets.",
+        "Validated aging-target finalists (losmapimod & AI_PERI_08 on 15-PGDH, CD38_W3_02 on CD38, NLRP3_W3_12 on NLRP3) plus open benchmarks across 11 aging targets (8 validated).",
         "https://openaginglab.org/results.html",
         og_type="article",
         need_3dmol=False,
@@ -2653,7 +2760,7 @@ def _build_results_html() -> str:
       <div>
         <div class="hero-eyebrow" data-i18n="resEyebrow">OPEN-SCIENCE RESULTS</div>
         <h1 data-i18n-html="resPageTitle">Validated Leads &amp; <em>Benchmarks</em></h1>
-        <p class="page-lead" data-i18n="resPageLead">Top computational leads (Boltz-2 + 5 ns explicit water) ready for enzymatic assay, plus full open benchmarks across all 7 aging targets.</p>
+        <p class="page-lead" data-i18n="resPageLead">Top computational leads (Boltz-2 + 5 ns explicit water) ready for enzymatic assay, plus full open benchmarks across all 11 aging targets.</p>
       </div>
       <div class="sub-mini" id="updatedAt"></div>
     </section>
@@ -2672,7 +2779,7 @@ def _build_results_html() -> str:
 
     <section class="panel" id="benchmarks">
       <div class="live-panel-head" style="margin-bottom:4px">
-        <h2 class="sec-title" style="font-size:21px" data-i18n="benchTitle">7-Target Benchmark Matrix</h2>
+        <h2 class="sec-title" style="font-size:21px" data-i18n="benchTitle">11-Target Benchmark Matrix</h2>
         <a class="btn-mini" href="wetlab.html" data-i18n="benchProposeBtn">+ Propose a target →</a>
       </div>
       <p class="sub" style="margin:0" data-i18n="benchSub">Reproducible crystal setups, cofactors, Vina AUROC gating, Boltz-2 controls, and 5 ns MD status.</p>
@@ -2847,53 +2954,51 @@ function renderLabReady() {
   (DATA.lab_packs || []).forEach(lp => { packMap[lp.target_id] = lp; });
 
   grid.innerHTML = packs.map(p => {
-    const chips = p.chips.slice();
     const pr = pearlById[p.id] || null;
     const tid = (p.id || "").split("_")[0];
-    if (pr && Number(pr.md_replicates || 0) >= 3 && Number(pr.md_total_ps || 0) >= 6000) {
-      const xm = pr.md_extra_metrics || {};
-      const mmg = xm.mmgbsa_kcal_mean != null ? xm.mmgbsa_kcal_mean : pr.md_interaction_kcal;
-      const hb = xm.hbond_occupancy_pct != null ? ` · H-bonds ${xm.hbond_occupancy_pct}%` : "";
-      const mmgTxt = mmg != null ? ` · MM-GBSA ${mmg} kcal/mol` : "";
-      chips.push({
-        txt: fr
-          ? `MD 3×2 ns : ${pr.md_rmsd_mean_A}±${pr.md_rmsd_std_A || 0} Å${mmgTxt}${hb}`
-          : `3×2 ns MD: ${pr.md_rmsd_mean_A}±${pr.md_rmsd_std_A || 0} Å${mmgTxt}${hb}`,
-        cls: "ok"
-      });
-    }
-
     const enr = enrMap[p.id] || null;
     let enrBlock = "";
     let sarBlock = "";
     let statusCls = p.statusCls;
     let statusLabel = p.statusLabel;
+
+    const adm = (enr && enr.admet) ? enr.admet : {};
+    const sel = (enr && enr.selectivity) ? enr.selectivity : {};
+    const ret = (enr && enr.retrosynthesis) ? enr.retrosynthesis : {};
+    const sc = (enr && enr.scoring) ? enr.scoring : {};
+    const src = (enr && enr.sourcing) ? enr.sourcing : {};
+    const sar = (enr && enr.sar_panel) ? enr.sar_panel : {};
+
+    if (src.in_stock && src.cas) {
+      statusCls = "stock";
+      statusLabel = `${fr ? "🟢 En stock" : "🟢 In stock"} · CAS ${src.cas}`;
+    }
+
+    // 4-column biotech KPI grid
+    const vinaStr = sc.vina_kcal != null ? `${sc.vina_kcal}` : (pr && pr.consensus_kcal != null ? `${pr.consensus_kcal}` : "-");
+    const vinardoStr = sc.vinardo_kcal != null ? `${sc.vinardo_kcal}` : "-";
+    const leStr = sc.le != null ? `${sc.le}` : "-";
+    const lleStr = sc.lle != null ? `${sc.lle}` : "-";
+    const boltzChip = (p.chips || []).find(c => String(c.txt || "").startsWith("Boltz-2"));
+    const boltzSub = boltzChip ? boltzChip.txt : "Boltz-2 ok";
+
+    let mdVal = (p.chips && p.chips[1]) ? p.chips[1].txt.replace(/^(5 ns MD:|MD 5 ns :)\s*/, "") : "-";
+    let mdSub = fr ? "Eau explicite 310 K" : "310 K TIP3P water";
+    if (pr && Number(pr.md_replicates || 0) >= 3 && Number(pr.md_total_ps || 0) >= 6000) {
+      const xm = pr.md_extra_metrics || {};
+      const mmg = xm.mmgbsa_kcal_mean != null ? xm.mmgbsa_kcal_mean : pr.md_interaction_kcal;
+      const hb = xm.hbond_occupancy_pct != null ? ` · HB ${xm.hbond_occupancy_pct}%` : "";
+      mdVal = `3×2 ns · ${pr.md_rmsd_mean_A}±${pr.md_rmsd_std_A || 0} Å`;
+      mdSub = (mmg != null ? `MM-GBSA ${mmg}${hb}` : `Explicit 3×2 ns${hb}`);
+    }
+
+    const saStr = adm.sa_score != null ? `SA ${adm.sa_score}` : "-";
+    const hergStr = adm.herg_risk ? `hERG ${adm.herg_risk}` : "-";
+    const dVal = sel.selectivity_delta_kcal != null ? Number(sel.selectivity_delta_kcal) : null;
+    const dStr = dVal != null ? `ΔE ${dVal > 0 ? "+" : ""}${dVal.toFixed(2)}` : (adm.solubility_class || "-");
+    const admCls = (adm.herg_risk === "ÉLEVÉ" || (dVal != null && dVal > 0)) ? "warn" : "ok";
+
     if (enr) {
-      const adm = enr.admet || {};
-      const sel = enr.selectivity || {};
-      const ret = enr.retrosynthesis || {};
-      const sc = enr.scoring || {};
-      const src = enr.sourcing || {};
-      const sar = enr.sar_panel || {};
-
-      if (src.in_stock && src.cas) {
-        statusCls = "stock";
-        statusLabel = `${fr ? "🟢 En stock" : "🟢 In stock"} · CAS ${src.cas}`;
-      }
-      if (sc.vinardo_kcal != null) chips.push({ txt: `Vinardo: ${sc.vinardo_kcal} kcal/mol`, cls: "ok" });
-      if (sc.le != null) chips.push({ txt: `LE: ${sc.le}`, cls: Number(sc.le) >= 0.30 ? "ok" : "warn" });
-      if (sc.lle != null) chips.push({ txt: `LLE: ${sc.lle}`, cls: Number(sc.lle) >= 2.0 ? "ok" : "warn" });
-      if (adm.sa_score != null) chips.push({ txt: `SA ${adm.sa_score}`, cls: "ok" });
-      if (adm.herg_risk) chips.push({ txt: `hERG: ${adm.herg_risk}`, cls: adm.herg_risk === "ÉLEVÉ" ? "warn" : "ok" });
-      if (adm.solubility_class) chips.push({ txt: `ESOL: ${adm.solubility_class}`, cls: "ok" });
-      if (sel.selectivity_delta_kcal != null) {
-        const dVal = Number(sel.selectivity_delta_kcal);
-        chips.push({
-          txt: `${fr ? "ΔE off-target" : "Off-target ΔE"}: ${dVal > 0 ? "+" : ""}${dVal.toFixed(2)} kcal/mol`,
-          cls: dVal > 0 ? "warn" : "ok"
-        });
-      }
-
       const bbs = (ret.building_blocks || []).map((b, i) => {
         const casTxt = b.cas ? ` · CAS ${escHtml(b.cas)}` : "";
         const lbl = b.pubchem_cid > 0
@@ -2910,10 +3015,10 @@ function renderLabReady() {
 
       const retTxt = fr ? (ret.route_fr || ret.status || "-") : (ret.route_en || ret.status || "-");
       const vendTxt = (src.top_vendors || []).length ? ` · Vendors: ${(src.top_vendors || []).slice(0, 4).join(", ")}` : "";
-      const admetTxt = `charge pH7.4=${adm.formal_charge ?? 0} (${adm.ionization_note || "-"}) · TPSA=${adm.tpsa} · LogP=${adm.wlogp} · ${adm.bbb_note || ""} · CYP=${adm.cyp_risk || "-"} · PAINS=${(adm.pains || []).length}/Brenk=${(adm.brenk || []).length}`;
+      const admetTxt = `charge pH7.4=${adm.formal_charge ?? 0} (${adm.ionization_note || "-"}) · TPSA=${adm.tpsa} · LogP=${adm.wlogp} · ${adm.solubility_class || ""} · ${adm.bbb_note || ""} · CYP=${adm.cyp_risk || "-"} · PAINS=${(adm.pains || []).length}/Brenk=${(adm.brenk || []).length}`;
       enrBlock = `
-      <details class="lab-chem">
-        <summary>${fr ? "Synthèse, Vinardo &amp; Sélectivité (auto CPU)" : "Synthesis, Vinardo &amp; Selectivity (auto CPU)"}</summary>
+      <details class="lab-chem lab-drawer">
+        <summary>${fr ? "Synthèse, contre-docking &amp; ADMET (auto CPU)" : "Synthesis, counter-docking &amp; ADMET (auto CPU)"}</summary>
         <div class="lab-chem-body">
           <div><strong>${fr ? "Voie" : "Route"} :</strong> ${escHtml(retTxt)}${escHtml(vendTxt)}</div>
           ${bbs}
@@ -2933,22 +3038,17 @@ function renderLabReady() {
           ? `<div style="margin-top:4px;color:#991B1B">• <strong>${fr ? "Contrôle négatif" : "Negative control"}</strong> (<code>${escHtml(sarNeg.id)}</code>): Vina <strong>${sarNeg.vina_kcal}</strong> (+${sarNeg.delta_vina_kcal} kcal/mol) — ${escHtml(sarNeg.rationale || "")}</div>`
           : "";
         sarBlock = `
-      <details class="lab-chem">
+      <details class="lab-chem lab-drawer">
         <summary>${fr ? `Mini-panel SAR (${sarAnalogs.length} analogues + 1 contrôle négatif)` : `SAR Mini-Panel (${sarAnalogs.length} analogs + 1 negative control)`}</summary>
         <div class="lab-chem-body">${aHtml}${nHtml}</div>
       </details>`;
       }
     }
 
-    const actions = p.actions.slice();
     const lp = packMap[tid] || null;
-    if (lp && lp.zip_rel) {
-      actions.push({
-        label: fr ? `📦 Pack Labo (${lp.size_kb} Ko)` : `📦 Lab Pack (.zip, ${lp.size_kb} KB)`,
-        href: lp.zip_rel,
-        ext: false
-      });
-    }
+    const primaryPackBtn = (lp && lp.zip_rel)
+      ? `<a class="btn-primary" style="padding:5px 11px;font-size:11.5px;border-radius:7px" href="${escHtml(lp.zip_rel)}">${fr ? `📦 Pack Labo (${lp.size_kb} Ko)` : `📦 Lab Pack (.zip, ${lp.size_kb} KB)`}</a>`
+      : "";
 
     return `
     <div class="lab-card">
@@ -2959,19 +3059,39 @@ function renderLabReady() {
         </div>
         <span class="lab-status ${statusCls}">${escHtml(statusLabel)}</span>
       </div>
-      <div class="lab-chips">
-        ${chips.map(c => `<span class="lab-chip ${c.cls}">${escHtml(c.txt)}</span>`).join("")}
+      <div class="lab-kpi-grid">
+        <div class="lab-kpi">
+          <div class="lab-kpi-k">Vina / Vinardo</div>
+          <div class="lab-kpi-v ok">${escHtml(vinaStr)} / ${escHtml(vinardoStr)}</div>
+          <div class="lab-kpi-s">kcal/mol</div>
+        </div>
+        <div class="lab-kpi">
+          <div class="lab-kpi-k">${fr ? "Efficacité (LE/LLE)" : "Efficiency (LE/LLE)"}</div>
+          <div class="lab-kpi-v ok">${escHtml(leStr)} · ${escHtml(lleStr)}</div>
+          <div class="lab-kpi-s" title="${escHtml(boltzSub)}">${escHtml(boltzSub)}</div>
+        </div>
+        <div class="lab-kpi">
+          <div class="lab-kpi-k">Water MD 310 K</div>
+          <div class="lab-kpi-v ok" title="${escHtml(mdVal)}">${escHtml(mdVal)}</div>
+          <div class="lab-kpi-s" title="${escHtml(mdSub)}">${escHtml(mdSub)}</div>
+        </div>
+        <div class="lab-kpi">
+          <div class="lab-kpi-k">ADMET · Sel.</div>
+          <div class="lab-kpi-v ${admCls}">${escHtml(saStr)} · ${escHtml(dStr)}</div>
+          <div class="lab-kpi-s">${escHtml(hergStr)}</div>
+        </div>
       </div>
       <div class="lab-kv">
         <div class="lab-kv-row"><strong>${fr ? "Essai" : "Assay"} :</strong> ${p.assay}</div>
         <div class="lab-kv-row"><strong>${fr ? "Source" : "Source"} :</strong> ${p.sourcing}</div>
       </div>
-      <details class="lab-chem">
+      <details class="lab-chem lab-drawer">
         <summary>SMILES / InChIKey</summary>
         <div class="lab-chem-body">${escHtml(p.chem)}</div>
       </details>${enrBlock}${sarBlock}
       <div class="lab-actions">
-        ${actions.map(a => `<a class="btn-mini" href="${escHtml(a.href)}"${a.ext ? ' target="_blank" rel="noopener noreferrer"' : ''}>${escHtml(a.label)}</a>`).join("")}
+        ${primaryPackBtn}
+        ${p.actions.map(a => `<a class="btn-mini" href="${escHtml(a.href)}"${a.ext ? ' target="_blank" rel="noopener noreferrer"' : ''}>${escHtml(a.label)}</a>`).join("")}
       </div>
     </div>
   `;
@@ -3026,9 +3146,11 @@ function renderBenchmarks() {
   const fr = (activeLang === "fr");
   const rows = [
     {
+      tid: "15pgdh",
       target: "15-PGDH",
       pillar: fr ? "Régénération musculaire" : "Muscle regeneration",
       setup: "<code>9PFL / 9PFM</code> + <code>NAD+</code>",
+      aurocVal: 0.7679,
       auroc: "<span class='badge ok'>0.7679 (PASS)</span>",
       boltz: fr ? "SW033291 : 93,6 % · ipTM 0,989" : "SW033291: 93.6% · ipTM 0.989",
       outcome: fr
@@ -3036,9 +3158,11 @@ function renderBenchmarks() {
         : "<strong>2 validated leads</strong> (<code>losmapimod</code> 86.6%, <code>AI_PERI_08</code> 81.3% · 5 ns MD OK)"
     },
     {
+      tid: "nlrp3",
       target: "NLRP3",
       pillar: fr ? "Inflammaging (IL-1β)" : "Inflammaging (IL-1β)",
       setup: "<code>7ALV / 7PZC</code> + <code>ADP</code>",
+      aurocVal: 0.7192,
       auroc: "<span class='badge ok'>0.7192 (PASS)</span>",
       boltz: fr ? "MCC950 (+ADP) : 69,0 % · 2,44 Å" : "MCC950 (+ADP): 69.0% · 2.44 Å",
       outcome: fr
@@ -3046,19 +3170,23 @@ function renderBenchmarks() {
         : "<strong>1 validated finalist</strong> (<code>NLRP3_W3_12</code> 53.7% · 5 ns MD 1.48 Å <code>STABLE_EXPLICIT</code>); <code>CHEMBL125343</code> marginal (5.20 Å)"
     },
     {
+      tid: "cd38",
       target: "CD38",
       pillar: fr ? "Métabolisme &amp; NAD+" : "Metabolism &amp; NAD+",
       setup: "<code>4XJT+NA7 / 4XJS+HSX</code> (Vina) · <code>apo</code> (Boltz-2)",
+      aurocVal: 0.7128,
       auroc: "<span class='badge ok'>0.7128 (EF10% 2.46×)</span>",
       boltz: fr ? "78c : 87,8 % (MD 2,63 Å) · CHEMBL3426065 : 81,4 %" : "78c: 87.8% (MD 2.63 Å) · CHEMBL3426065: 81.4%",
       outcome: fr
-        ? "<strong>1 finaliste validé</strong> (<code>CD38_W3_02</code> 63,3 % · MD 5 ns 2,37 Å / fin 1,90 Å) ; BroadHub 0/8, <code>W3_06</code> 69,9 % recalé en MD (3,68 Å)"
-        : "<strong>1 validated finalist</strong> (<code>CD38_W3_02</code> 63.3% · 5 ns MD 2.37 Å / 1.90 Å tail); BroadHub 0/8, <code>W3_06</code> 69.9% drifted in MD (3.68 Å)"
+        ? "<strong>1 finaliste validé</strong> (<code>CD38_W3_02</code> 63,3 % · MD 3×2 ns 2,08 Å, MM-GBSA -28,12) ; <code>W3_06</code> recalé (3,68 Å)"
+        : "<strong>1 validated finalist</strong> (<code>CD38_W3_02</code> 63.3% · 3×2 ns MD 2.08 Å, MM-GBSA -28.12); <code>W3_06</code> drifted (3.68 Å)"
     },
     {
+      tid: "nnmt",
       target: "NNMT",
       pillar: fr ? "Métabolisme &amp; NAD+" : "Metabolism &amp; NAD+",
       setup: "<code>9GVW / 9GVM</code> + <code>SAH</code>",
+      aurocVal: 0.8320,
       auroc: "<span class='badge ok'>0.8320 (EF10% 3.50×)</span>",
       boltz: fr ? "Calibration à venir" : "Calibration pending",
       outcome: fr
@@ -3066,29 +3194,35 @@ function renderBenchmarks() {
         : "<strong>4th validated target</strong> (Vina cutoff -8.45 kcal/mol, p = 1.30e-3) — 20k docked, 17 pearls"
     },
     {
+      tid: "hsd11b1",
       target: "11β-HSD1 (HSD11B1)",
       pillar: fr ? "Métabolisme &amp; Régénération" : "Metabolism &amp; Regeneration",
       setup: "<code>3TFQ / 2RBE</code> + <code>NADPH</code>",
+      aurocVal: 0.8500,
       auroc: "<span class='badge ok'>0.8500 (EF10% 2.51×)</span>",
       boltz: fr ? "Calibration à venir" : "Calibration pending",
       outcome: fr
-        ? "<strong>5e cible validée</strong> (seuil Vina -10,24 kcal/mol, p = 6,60e-5) — ouverte au criblage 24/24"
-        : "<strong>5th validated target</strong> (Vina cutoff -10.24 kcal/mol, p = 6.60e-5) — open for 24/7 screening"
+        ? "<strong>5e cible validée</strong> (seuil Vina -10,24 kcal/mol, p = 6,60e-5) — criblage actif"
+        : "<strong>5th validated target</strong> (Vina cutoff -10.24 kcal/mol, p = 6.60e-5) — active screening"
     },
     {
+      tid: "ephx2",
       target: "sEH (EPHX2)",
       pillar: fr ? "Neuroprotection &amp; Inflammaging" : "Neuroprotection &amp; Inflammaging",
       setup: "<code>8QZD / 8S77</code>",
+      aurocVal: 0.7658,
       auroc: "<span class='badge ok'>0.7658 (EF10% 3.00×)</span>",
       boltz: fr ? "Calibration à venir" : "Calibration pending",
       outcome: fr
-        ? "<strong>6e cible validée</strong> (seuil Vina -11,07 kcal/mol, p = 4,63e-3) — en file de réserve (priorité 50)"
-        : "<strong>6th validated target</strong> (Vina cutoff -11.07 kcal/mol, p = 4.63e-3) — queued in reserve (priority 50)"
+        ? "<strong>6e cible validée</strong> (seuil Vina -11,07 kcal/mol, p = 4,63e-3) — en réserve (priorité 50)"
+        : "<strong>6th validated target</strong> (Vina cutoff -11.07 kcal/mol, p = 4.63e-3) — reserve (priority 50)"
     },
     {
+      tid: "maob",
       target: "MAO-B (MAOB)",
       pillar: fr ? "Neuroprotection" : "Neuroprotection",
       setup: "<code>2V5Z + FAD / 9FJT</code>",
+      aurocVal: 0.8550,
       auroc: "<span class='badge ok'>0.8550 (EF10% 2.50×)</span>",
       boltz: fr ? "Calibration à venir" : "Calibration pending",
       outcome: fr
@@ -3096,9 +3230,11 @@ function renderBenchmarks() {
         : "<strong>7th validated target</strong> (record AUROC, cutoff -11.28 kcal/mol, p = 4.38e-6) — reserve (priority 45)"
     },
     {
+      tid: "rock2",
       target: "ROCK2",
       pillar: fr ? "Fibrose &amp; Vasculaire" : "Fibrosis &amp; Vascular",
       setup: "<code>8X92 / 7JNT</code>",
+      aurocVal: 0.7605,
       auroc: "<span class='badge ok'>0.7605 (EF10% 1.45×)</span>",
       boltz: fr ? "Calibration à venir" : "Calibration pending",
       outcome: fr
@@ -3106,30 +3242,39 @@ function renderBenchmarks() {
         : "<strong>8th validated target</strong> (Vina cutoff -9.83 kcal/mol, p = 6.17e-4) — reserve (priority 40)"
     },
     {
+      tid: "sirt2",
       target: "SIRT2",
       pillar: fr ? "Neuroprotection" : "Neuroprotection",
       setup: "<code>4RMG / 5DY4</code> + <code>NAD+</code>",
+      aurocVal: 0.6921,
       auroc: "<span class='badge bad'>0.6921 (BLOCKED)</span>",
       boltz: "—",
       outcome: fr ? "Criblage suspendu (sous le seuil AUROC 0,70)" : "Halted (below 0.70 AUROC cutoff)"
     },
     {
+      tid: "cgas",
       target: "cGAS",
       pillar: "Inflammaging (STING)",
       setup: "<code>9ELX / 9MDC</code> + <code>ANP / Mn²⁺</code>",
+      aurocVal: 0.6437,
       auroc: "<span class='badge bad'>0.6437 (BLOCKED)</span>",
       boltz: "—",
       outcome: fr ? "Criblage suspendu (poche ouverte trop bruitée en Vina)" : "Halted (open pocket too noisy in Vina)"
     },
     {
+      tid: "usp7",
       target: "USP7",
       pillar: fr ? "Sénolytique" : "Senolytic",
       setup: "<code>5N9T / 6F5H</code>",
+      aurocVal: 0.5464,
       auroc: "<span class='badge bad'>0.5464 (BLOCKED)</span>",
       boltz: "—",
       outcome: fr ? "Criblage suspendu (séparation actifs/leurres insuffisante)" : "Halted (insufficient active/decoy separation)"
     }
   ];
+
+  const packMapB = {};
+  (DATA.lab_packs || []).forEach(lp => { packMapB[lp.target_id] = lp; });
 
   wrap.innerHTML = `
     <table class="bench-table">
@@ -3137,21 +3282,31 @@ function renderBenchmarks() {
         <tr>
           <th>${fr ? "Cible" : "Target"}</th>
           <th>${fr ? "Structure &amp; Cofacteur" : "Structure &amp; Cofactor"}</th>
-          <th>${fr ? "Benchmark Vina" : "Vina Benchmark"}</th>
+          <th>${fr ? "Benchmark Vina" : "Vina Benchmark (0.70 gate)"}</th>
           <th>${fr ? "Étalon Boltz-2" : "Boltz-2 Control"}</th>
-          <th>${fr ? "Verdict &amp; Résultat" : "Honest Outcome"}</th>
+          <th>${fr ? "Verdict &amp; Pack" : "Honest Outcome"}</th>
         </tr>
       </thead>
       <tbody>
-        ${rows.map(r => `
+        ${rows.map(r => {
+          const pct = Math.max(4, Math.min(100, ((Number(r.aurocVal || 0.5) - 0.5) / 0.5) * 100));
+          const badCls = Number(r.aurocVal || 0) < 0.70 ? "bad" : "";
+          const lp = packMapB[r.tid];
+          const lpBtn = lp ? ` <a class="btn-mini" style="margin-top:4px" href="${escHtml(lp.zip_rel)}">📦 .zip (${lp.size_kb} ${fr ? "Ko" : "KB"})</a>` : "";
+          return `
           <tr>
             <td><strong>${escHtml(r.target)}</strong><div class="mol-sub">${r.pillar}</div></td>
             <td>${r.setup}</td>
-            <td>${r.auroc}</td>
+            <td>
+              <div class="auroc-cell">
+                <div>${r.auroc}</div>
+                <div class="auroc-bar" title="Scale 0.50 -> 1.00 | Gate 0.70"><div class="auroc-fill ${badCls}" style="width:${pct.toFixed(1)}%"></div><span class="auroc-tick"></span></div>
+              </div>
+            </td>
             <td>${escHtml(r.boltz)}</td>
-            <td>${r.outcome}</td>
-          </tr>
-        `).join("")}
+            <td><div>${r.outcome}</div>${lpBtn}</td>
+          </tr>`;
+        }).join("")}
       </tbody>
     </table>
   `;

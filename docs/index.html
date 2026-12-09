@@ -48,7 +48,7 @@
     }
     * { box-sizing:border-box; }
     html { scroll-behavior:smooth; }
-    html, body { margin:0; background:var(--bg); color:var(--text); font-family:var(--sans); -webkit-font-smoothing:antialiased; overflow-x:clip; -webkit-tap-highlight-color:rgba(5,150,105,.15); }
+    html, body { margin:0; background:radial-gradient(980px 420px at 50% -120px, rgba(5,150,105,0.065), transparent 70%), var(--bg); color:var(--text); font-family:var(--sans); -webkit-font-smoothing:antialiased; overflow-x:clip; -webkit-tap-highlight-color:rgba(5,150,105,.15); }
     .h-scroll { width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
     code, .mono { font-family:var(--mono); }
     code { background:var(--surface-alt); border:1px solid var(--border); padding:1px 6px; border-radius:5px; font-size:11.5px; color:#1F2937; }
@@ -185,7 +185,7 @@
     .tab.active { border-color:var(--accent-dark); background:var(--accent-soft); color:#065F46; }
     .grid { display:grid; grid-template-columns: 1.15fr 0.85fr; gap:18px; align-items:start; }
     @media (max-width: 1000px) { .grid { grid-template-columns: 1fr; } }
-    .panel { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:18px 20px; min-width:0; margin-bottom:20px; }
+    .panel { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px 22px; min-width:0; margin-bottom:20px; box-shadow:0 1px 2px rgba(17,24,39,.03), 0 8px 24px rgba(17,24,39,.035); }
     .viewer-panel { position:sticky; top:74px; scroll-margin-top:80px; }
     @media (max-width: 1000px) { .viewer-panel { position:static; } }
     .panel h2 { margin:0 0 8px; font-size:17px; font-weight:700; color:var(--text); }
@@ -346,8 +346,8 @@
     .kpi-num { font-family:var(--serif); font-size:28px; font-weight:500; color:var(--text); font-variant-numeric:tabular-nums; line-height:1.15; }
     .kpi-label { font-size:12px; color:var(--muted); margin-top:4px; }
     .campaigns-3 { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; max-width:1060px; margin:0 auto 28px; }
-    .camp-card-clean { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px 22px; display:flex; flex-direction:column; justify-content:space-between; gap:12px; transition:border-color .15s; }
-    .camp-card-clean:hover { border-color:var(--border-strong); }
+    .camp-card-clean { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px 22px; display:flex; flex-direction:column; justify-content:space-between; gap:12px; transition:border-color .15s, box-shadow .15s; box-shadow:0 1px 2px rgba(17,24,39,.03), 0 6px 20px rgba(17,24,39,.03); }
+    .camp-card-clean:hover { border-color:var(--accent-border); box-shadow:0 4px 16px rgba(5,150,105,.07); }
     .camp-card-clean h2 { margin:0; font-family:var(--serif); font-weight:500; font-size:22px; letter-spacing:-0.015em; color:var(--text); }
     .camp-card-clean p { margin:0; font-size:13.5px; color:var(--text-2); line-height:1.5; }
     .camp-stat { font-family:var(--mono); font-size:11.5px; color:var(--muted); }
@@ -422,7 +422,7 @@
     .pose-lab-links a { color:var(--accent-dark); text-decoration:none; }
     .pose-lab-links a:hover { text-decoration:underline; }
     .hero-actions { display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap; margin-top:4px; }
-    .contrib-panel { max-width:1060px; margin:0 auto 20px; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px 22px; }
+    .contrib-panel { max-width:1060px; margin:0 auto 20px; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px 22px; box-shadow:0 1px 2px rgba(17,24,39,.03), 0 8px 24px rgba(17,24,39,.035); }
     .contrib-head { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
     .contrib-head h2 { margin:0; font-family:var(--serif); font-weight:500; font-size:22px; letter-spacing:-0.015em; color:var(--text); }
     .contrib-sub { margin:4px 0 0; font-size:13.5px; color:var(--text-2); line-height:1.5; }
@@ -433,7 +433,41 @@
     .bench-table th, .bench-table td { padding:10px 12px; text-align:left; border-bottom:1px solid var(--border); vertical-align:top; line-height:1.45; }
     .bench-table th { font-size:11px; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); background:var(--surface-alt); font-weight:700; }
     .bench-table tr:last-child td { border-bottom:none; }
+
+    /* Elevated Swiss-Science Additions */
+    .hero-proof-bar { display:inline-flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px 14px; margin:14px auto 6px; padding:7px 14px; border-radius:999px; background:var(--card); border:1px solid var(--border); font-family:var(--mono); font-size:11.5px; color:var(--text-2); box-shadow:0 1px 2px rgba(17,24,39,.03); }
+    .hero-proof-dot { width:4px; height:4px; border-radius:50%; background:var(--border-strong); }
+    .reserve-strip { max-width:1060px; margin:0 auto 24px; background:var(--card); border:1px solid var(--border); border-radius:14px; padding:13px 18px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; box-shadow:0 1px 2px rgba(17,24,39,.025); }
+    .reserve-label { font-family:var(--mono); font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); }
+    .reserve-list { display:flex; flex-wrap:wrap; gap:7px; align-items:center; }
+    .reserve-chip { display:inline-flex; align-items:center; gap:6px; background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:5px 10px; text-decoration:none; color:var(--text); font-size:12px; font-weight:600; transition:border-color .15s, background .15s; }
+    .reserve-chip:hover { border-color:var(--accent-border); background:var(--accent-soft); color:var(--accent-dark); }
+    .reserve-chip .au { font-family:var(--mono); font-size:11px; color:var(--accent-dark); font-weight:700; }
+
+    .autobal-bar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 14px; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:10px 15px; margin-bottom:14px; font-size:12px; color:var(--text-2); }
+    .autobal-pill { display:inline-flex; align-items:center; gap:6px; font-family:var(--mono); font-size:11px; font-weight:600; padding:3px 9px; border-radius:999px; background:var(--accent-soft); border:1px solid var(--accent-border); color:var(--accent-dark); }
+
+    .lab-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px 20px; display:flex; flex-direction:column; gap:11px; box-shadow:0 1px 2px rgba(17,24,39,.03), 0 6px 20px rgba(17,24,39,.03); transition:border-color .15s; }
+    .lab-card:hover { border-color:var(--border-strong); }
+    .lab-kpi-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:8px; }
+    .lab-kpi { background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:8px 10px; min-width:0; }
+    .lab-kpi-k { font-family:var(--mono); font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); }
+    .lab-kpi-v { font-family:var(--mono); font-size:13px; font-weight:700; color:var(--text); margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .lab-kpi-v.ok { color:var(--accent-dark); }
+    .lab-kpi-v.warn { color:var(--warn); }
+    .lab-kpi-s { font-size:11px; color:var(--muted); margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .lab-drawer { font-size:12px; color:var(--muted); }
+    .lab-drawer summary { cursor:pointer; font-weight:600; color:var(--text-2); padding:2px 0; }
+    .lab-drawer[open] summary { color:var(--accent-dark); }
+
+    .auroc-cell { display:flex; flex-direction:column; gap:5px; min-width:130px; }
+    .auroc-bar { position:relative; height:6px; width:100%; max-width:140px; border-radius:999px; background:var(--surface-alt); border:1px solid var(--border); overflow:visible; }
+    .auroc-fill { height:100%; border-radius:999px; background:var(--accent); }
+    .auroc-fill.bad { background:#DC2626; }
+    .auroc-tick { position:absolute; left:40%; top:-2px; bottom:-2px; width:1.5px; background:var(--text); opacity:.55; }
+
     @media (max-width: 960px) { .lab-grid { grid-template-columns:1fr; } .lab-neg-grid { grid-template-columns:1fr; } }
+    @media (max-width: 720px) { .lab-kpi-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } .hero-proof-bar { border-radius:12px; } }
   </style>
 </head>
 <body>
@@ -497,10 +531,12 @@
     <section class="hero-clean">
       <div class="hero-eyebrow" data-i18n="heroEyebrow">OPEN-SCIENCE LONGEVITY · AI + 3D PHYSICS</div>
       <h1 data-i18n-html="heroTitleHtml">Accelerating aging drug discovery — <em>in open science.</em></h1>
-      <p class="hero-sub" data-i18n="heroSub">3D docking, Boltz-2 co-folding, and molecular dynamics packaged into wet-lab ready leads and honest benchmarks for research labs.</p>
-      <div class="hero-actions">
-        <a class="btn-primary" href="results.html#lab-ready" data-i18n="heroBtnLabs">For Research Labs · View Packs →</a>
-        <a class="btn-secondary" href="#contribute" data-i18n="heroBtnContrib">Contribute (CPU · GPU · AI) ↓</a>
+      <p class="hero-sub" data-i18n="heroSub">Vina &amp; Vinardo 3D docking, Boltz-2 co-folding, 3×2 ns explicit-water MD, and CAS-sourced SAR packs packaged cleanly for research labs.</p>
+      <div class="hero-proof-bar" id="heroProofBar"></div>
+      <div class="hero-actions" style="margin-top:14px">
+        <a class="btn-primary" href="wetlab.html" data-i18n="heroBtnLabs">For Research Labs · Packs &amp; CAS Hits →</a>
+        <a class="btn-secondary" href="results.html" data-i18n="heroBtnRes">Results &amp; Benchmarks</a>
+        <a class="btn-secondary" href="#contribute" data-i18n="heroBtnContrib">Contribute ↓</a>
       </div>
     </section>
 
@@ -514,7 +550,7 @@
             <span class="badge ok" data-i18n="camp1Status">2 Finalists</span>
           </div>
           <h2>15-PGDH</h2>
-          <p data-i18n="camp1Desc">Two candidates (losmapimod and novel non-BBB AI_PERI_08) passed 3D docking, 5 ns water MD, and Boltz-2 against SW033291.</p>
+          <p data-i18n="camp1Desc">Losmapimod (in-stock CAS 585543-15-3) &amp; novel AI_PERI_08 passed 3D docking, 5 ns water MD, and Boltz-2 against SW033291.</p>
           <div class="camp-stat" id="pgdhLiveLine"></div>
         </div>
         <a class="camp-link" href="results.html#lab-ready" data-i18n="camp1Link">View lab-ready packs →</a>
@@ -524,13 +560,13 @@
         <div style="display:flex;flex-direction:column;gap:10px">
           <div class="camp-top">
             <span class="hero-eyebrow" style="color:var(--indigo);background:var(--indigo-soft);border-color:var(--indigo-border)" data-i18n="camp2Tag">NLRP3 · INFLAMMAGING</span>
-            <span class="badge ok" data-i18n="camp2Status">Active</span>
+            <span class="badge ok" data-i18n="camp2Status">1 Finalist</span>
           </div>
           <h2>NLRP3</h2>
-          <p data-i18n="camp2Desc">Calibrated on MCC950 (+ADP): CHEMBL125343 cleared Boltz-2 (61.7%) and 5 ns MD (marginal 5.20 Å tail); Wave 2 passed 0/8.</p>
+          <p data-i18n="camp2Desc">Sulfur-free NLRP3_W3_12 passed Boltz-2 (+ADP, 53.7%, ipTM 0.93) and explicit-water 5 ns MD at 1.48 Å STABLE_EXPLICIT.</p>
           <div class="camp-stat" id="nlrp3LiveLine"></div>
         </div>
-        <a class="camp-link" href="observatory.html?target=nlrp3" data-i18n="camp2Link">Explore in 3D →</a>
+        <a class="camp-link" href="results.html#lab-ready" data-i18n="camp2Link">Explore finalist &amp; 3D →</a>
       </div>
 
       <div class="camp-card-clean">
@@ -540,12 +576,14 @@
             <span class="badge ok" data-i18n="camp3Status">1 Finalist</span>
           </div>
           <h2>CD38</h2>
-          <p data-i18n="camp3Desc">Novel phthalazinone CD38_W3_02 passed Boltz-2 (63.3%, ~31 nM) and beat 78c in 5 ns explicit water MD (2.37 Å, 1.90 Å tail, 33 contacts).</p>
+          <p data-i18n="camp3Desc">Novel phthalazinone CD38_W3_02 passed 3×2 ns explicit-water MD (2.08 ± 0.22 Å, MM-GBSA -28.12 kcal/mol, 70.3% H-bonds).</p>
           <div class="camp-stat" id="cd38LiveLine"></div>
         </div>
         <a class="camp-link" href="results.html#lab-ready" data-i18n="camp3Link">View lab-ready pack →</a>
       </div>
     </section>
+
+    <section class="reserve-strip" id="reserveStrip"></section>
 
     <section class="contrib-panel" id="contribute">
       <div class="contrib-head">
@@ -948,9 +986,10 @@ const I18N = mergeI18n({
     colPoints: "Points",
     heroEyebrow: "OPEN-SCIENCE LONGEVITY · AI + 3D PHYSICS",
     heroTitleHtml: "Accelerating aging drug discovery — <em>in open science.</em>",
-    heroSub: "3D docking, Boltz-2 co-folding, and molecular dynamics packaged into wet-lab ready leads and honest benchmarks for research labs.",
-    heroBtnLabs: "For Research Labs · View Packs →",
-    heroBtnContrib: "Contribute (CPU · GPU · AI) ↓",
+    heroSub: "Vina & Vinardo 3D docking, Boltz-2 co-folding, 3×2 ns explicit-water MD, and CAS-sourced SAR packs packaged cleanly for research labs.",
+    heroBtnLabs: "For Research Labs · Packs & CAS Hits →",
+    heroBtnRes: "Results & Benchmarks",
+    heroBtnContrib: "Contribute ↓",
     contribTitle: "Accelerate screening: lend your CPU, GPU, or AI agent",
     contribSub: "Every node runs real 3D physics (Vina / OpenMM) or AI literature audits to feed open wet-lab ready dossiers.",
     tabPc: "💻 My computer",
@@ -967,15 +1006,15 @@ const I18N = mergeI18n({
     handlePlaceholder: "Handle or @GitHub (optional)",
     camp1Tag: "15-PGDH · MUSCLE REGENERATION",
     camp1Status: "2 Finalists",
-    camp1Desc: "Two candidates (losmapimod and novel non-BBB AI_PERI_08) passed 3D docking, 5 ns water MD, and Boltz-2 against SW033291.",
+    camp1Desc: "Losmapimod (in-stock CAS 585543-15-3) & novel AI_PERI_08 passed 3D docking, 5 ns water MD, and Boltz-2 against SW033291.",
     camp1Link: "View lab-ready packs →",
     camp2Tag: "NLRP3 · INFLAMMAGING",
-    camp2Status: "Active",
-    camp2Desc: "Calibrated on MCC950 (+ADP): CHEMBL125343 cleared Boltz-2 (61.7%) and 5 ns MD (marginal 5.20 Å tail); Wave 2 passed 0/8.",
-    camp2Link: "Explore in 3D →",
+    camp2Status: "1 Finalist",
+    camp2Desc: "Sulfur-free NLRP3_W3_12 passed Boltz-2 (+ADP, 53.7%, ipTM 0.93) and explicit-water 5 ns MD at 1.48 Å STABLE_EXPLICIT.",
+    camp2Link: "Explore finalist & 3D →",
     camp3Tag: "CD38 · NAD+ & METABOLISM",
     camp3Status: "1 Finalist",
-    camp3Desc: "Novel phthalazinone CD38_W3_02 passed Boltz-2 (63.3%, ~31 nM) and beat 78c in 5 ns explicit water MD (2.37 Å, 1.90 Å tail, 33 contacts).",
+    camp3Desc: "Novel phthalazinone CD38_W3_02 passed 3×2 ns explicit-water MD (2.08 ± 0.22 Å, MM-GBSA -28.12 kcal/mol, 70.3% H-bonds).",
     camp3Link: "View lab-ready pack →",
     lbTitle: "Contributor Leaderboard (Live + Verified)",
     lbShow: "View leaderboard ▾",
@@ -1019,9 +1058,10 @@ const I18N = mergeI18n({
     colPoints: "Points",
     heroEyebrow: "SCIENCE OUVERTE · IA & PHYSIQUE 3D",
     heroTitleHtml: "Accélérer la découverte sur le vieillissement — <em>en science ouverte.</em>",
-    heroSub: "Docking 3D, co-folding Boltz-2 et dynamique moléculaire condensés en pistes prêtes-à-la-paillasse et benchmarks honnêtes pour les labos.",
-    heroBtnLabs: "Pour les labos · Dossiers & Benchmarks →",
-    heroBtnContrib: "Contribuer (CPU · GPU · IA) ↓",
+    heroSub: "Docking Vina & Vinardo, co-folding Boltz-2, dynamique eau explicite 3×2 ns et séries SAR sourcées CAS préparées pour les labos.",
+    heroBtnLabs: "Pour les labos · Packs & Hits CAS →",
+    heroBtnRes: "Résultats & Benchmarks",
+    heroBtnContrib: "Contribuer ↓",
     contribTitle: "Accélérer le criblage : prêtez votre CPU, GPU ou agent IA",
     contribSub: "Chaque nœud exécute de vraies simulations physiques (Vina / OpenMM) ou des audits IA pour alimenter ces dossiers ouverts.",
     tabPc: "💻 Mon ordinateur",
@@ -1038,15 +1078,15 @@ const I18N = mergeI18n({
     handlePlaceholder: "Pseudo ou @GitHub (optionnel)",
     camp1Tag: "15-PGDH · RÉGÉNÉRATION MUSCULAIRE",
     camp1Status: "2 finalistes",
-    camp1Desc: "Deux candidats (losmapimod et AI_PERI_08 inédit) validés en docking 3D, eau explicite 5 ns et Boltz-2 face à SW033291.",
+    camp1Desc: "Losmapimod (en stock CAS 585543-15-3) et AI_PERI_08 inédit validés en docking 3D, eau explicite 5 ns et Boltz-2 face à SW033291.",
     camp1Link: "Voir les fiches paillasse →",
     camp2Tag: "NLRP3 · INFLAMMAGING",
-    camp2Status: "Actif",
-    camp2Desc: "Calibré sur MCC950 (+ADP) : CHEMBL125343 valide Boltz-2 (61,7 %) et MD 5 ns (tenue marginale 5,20 Å) ; Vague 2 à 0/8.",
-    camp2Link: "Explorer en 3D →",
+    camp2Status: "1 finaliste",
+    camp2Desc: "Le furo-tétrazole sans soufre NLRP3_W3_12 valide Boltz-2 (+ADP, 53,7 %, ipTM 0,93) et la MD eau 5 ns à 1,48 Å STABLE_EXPLICIT.",
+    camp2Link: "Explorer le finaliste & 3D →",
     camp3Tag: "CD38 · MÉTABOLISME & NAD+",
     camp3Status: "1 finaliste",
-    camp3Desc: "La phtalazinone inédite CD38_W3_02 valide Boltz-2 (63,3 %, ~31 nM) et surpasse 78c en eau explicite 5 ns (2,37 Å, fin 1,90 Å, 33 contacts).",
+    camp3Desc: "La phtalazinone inédite CD38_W3_02 valide la MD eau 3×2 ns (2,08 ± 0,22 Å, MM-GBSA -28,12 kcal/mol, 70,3 % H-bonds).",
     camp3Link: "Voir la fiche paillasse →",
     lbTitle: "Classement des contributeurs (Live + Vérifiés)",
     lbShow: "Voir le classement ▾",
@@ -1291,6 +1331,37 @@ function renderCampaignLines() {
     elCd38.textContent = fr
       ? `AUROC ${cd38.auroc ?? "-"} · ${(cd38.docked_count || 0).toLocaleString()} dockés · ${pearls} perles`
       : `AUROC ${cd38.auroc ?? "-"} · ${(cd38.docked_count || 0).toLocaleString()} docked · ${pearls} hits`;
+  }
+
+  const proofEl = document.getElementById("heroProofBar");
+  if (proofEl) {
+    const s = DATA.summary || {};
+    const inStock = (DATA.purchasable_hits && DATA.purchasable_hits.in_stock_count != null) ? DATA.purchasable_hits.in_stock_count : 6;
+    const nPacks = (DATA.lab_packs || []).length || 5;
+    const nVal = s.targets_validated || 8;
+    const items = fr
+      ? [`${nVal} cibles validées (AUROC 0,71–0,86)`, `${inStock} hits CAS en stock`, `${nPacks} Packs Labo (.zip)`, `File IA/GPU/CPU auto-équilibrée`]
+      : [`${nVal} validated targets (AUROC 0.71–0.86)`, `${inStock} in-stock CAS hits`, `${nPacks} Lab Packs (.zip)`, `Self-balancing 9-tier AI/GPU/CPU`];
+    proofEl.innerHTML = items.map(x => `<span>${escHtml(x)}</span>`).join('<span class="hero-proof-dot"></span>');
+  }
+
+  const resEl = document.getElementById("reserveStrip");
+  if (resEl) {
+    const mainIds = new Set(["15pgdh", "nlrp3", "cd38"]);
+    const moreTargets = targets.filter(trg => trg.benchmark_passed && !mainIds.has(trg.target_id));
+    if (!moreTargets.length) {
+      resEl.style.display = "none";
+    } else {
+      resEl.style.display = "flex";
+      const lbl = fr ? "Pipeline validé suivant" : "Validated screening pipeline";
+      const chipsHtml = moreTargets.map(trg => `
+        <a class="reserve-chip" href="observatory.html?target=${encodeURIComponent(trg.target_id)}">
+          <span>${escHtml(trg.gene || trg.target_id)}</span>
+          <span class="au">AUROC ${trg.auroc ?? "-"}</span>
+        </a>
+      `).join("");
+      resEl.innerHTML = `<span class="reserve-label">${escHtml(lbl)}</span><div class="reserve-list">${chipsHtml}<a class="camp-link" style="font-size:12px;margin-left:4px" href="results.html#benchmarks">${fr ? "Matrice complète →" : "All benchmarks →"}</a></div>`;
+    }
   }
 }
 
