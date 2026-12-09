@@ -965,10 +965,13 @@ function renderLabReady() {
     (t.pearls || []).forEach(pr => { pearlById[pr.id] = pr; });
   });
   const enrMap = DATA.finalist_enrichment || {};
+  const packMap = {};
+  (DATA.lab_packs || []).forEach(lp => { packMap[lp.target_id] = lp; });
 
   grid.innerHTML = packs.map(p => {
     const chips = p.chips.slice();
     const pr = pearlById[p.id] || null;
+    const tid = (p.id || "").split("_")[0];
     if (pr && Number(pr.md_replicates || 0) >= 3 && Number(pr.md_total_ps || 0) >= 6000) {
       const xm = pr.md_extra_metrics || {};
       const mmg = xm.mmgbsa_kcal_mean != null ? xm.mmgbsa_kcal_mean : pr.md_interaction_kcal;
@@ -984,10 +987,24 @@ function renderLabReady() {
 
     const enr = enrMap[p.id] || null;
     let enrBlock = "";
+    let sarBlock = "";
+    let statusCls = p.statusCls;
+    let statusLabel = p.statusLabel;
     if (enr) {
       const adm = enr.admet || {};
       const sel = enr.selectivity || {};
       const ret = enr.retrosynthesis || {};
+      const sc = enr.scoring || {};
+      const src = enr.sourcing || {};
+      const sar = enr.sar_panel || {};
+
+      if (src.in_stock && src.cas) {
+        statusCls = "stock";
+        statusLabel = `${fr ? "🟢 En stock" : "🟢 In stock"} · CAS ${src.cas}`;
+      }
+      if (sc.vinardo_kcal != null) chips.push({ txt: `Vinardo: ${sc.vinardo_kcal} kcal/mol`, cls: "ok" });
+      if (sc.le != null) chips.push({ txt: `LE: ${sc.le}`, cls: Number(sc.le) >= 0.30 ? "ok" : "warn" });
+      if (sc.lle != null) chips.push({ txt: `LLE: ${sc.lle}`, cls: Number(sc.lle) >= 2.0 ? "ok" : "warn" });
       if (adm.sa_score != null) chips.push({ txt: `SA ${adm.sa_score}`, cls: "ok" });
       if (adm.herg_risk) chips.push({ txt: `hERG: ${adm.herg_risk}`, cls: adm.herg_risk === "ÉLEVÉ" ? "warn" : "ok" });
       if (adm.solubility_class) chips.push({ txt: `ESOL: ${adm.solubility_class}`, cls: "ok" });
@@ -1000,8 +1017,9 @@ function renderLabReady() {
       }
 
       const bbs = (ret.building_blocks || []).map((b, i) => {
+        const casTxt = b.cas ? ` · CAS ${escHtml(b.cas)}` : "";
         const lbl = b.pubchem_cid > 0
-          ? `<a href="${escHtml(b.vendors_url)}" target="_blank" rel="noopener noreferrer">CID ${b.pubchem_cid}${b.has_vendors ? " · Vendors ↗" : " ↗"}</a>`
+          ? `<a href="${escHtml(b.vendors_url)}" target="_blank" rel="noopener noreferrer">CID ${b.pubchem_cid}${casTxt}${b.has_vendors ? " · Vendors ↗" : " ↗"}</a>`
           : escHtml(fr ? "bloc à façon" : "custom block");
         return `<div><strong>B${i + 1}:</strong> <code>${escHtml(b.smiles || "")}</code> · ${lbl}</div>`;
       }).join("");
@@ -1013,17 +1031,45 @@ function renderLabReady() {
         .join(" · ");
 
       const retTxt = fr ? (ret.route_fr || ret.status || "-") : (ret.route_en || ret.status || "-");
+      const vendTxt = (src.top_vendors || []).length ? ` · Vendors: ${(src.top_vendors || []).slice(0, 4).join(", ")}` : "";
       const admetTxt = `charge pH7.4=${adm.formal_charge ?? 0} (${adm.ionization_note || "-"}) · TPSA=${adm.tpsa} · LogP=${adm.wlogp} · ${adm.bbb_note || ""} · CYP=${adm.cyp_risk || "-"} · PAINS=${(adm.pains || []).length}/Brenk=${(adm.brenk || []).length}`;
       enrBlock = `
       <details class="lab-chem">
-        <summary>${fr ? "Synthèse &amp; Sélectivité (auto CPU)" : "Synthesis &amp; Selectivity (auto CPU)"}</summary>
+        <summary>${fr ? "Synthèse, Vinardo &amp; Sélectivité (auto CPU)" : "Synthesis, Vinardo &amp; Selectivity (auto CPU)"}</summary>
         <div class="lab-chem-body">
-          <div><strong>${fr ? "Voie" : "Route"} :</strong> ${escHtml(retTxt)}</div>
+          <div><strong>${fr ? "Voie" : "Route"} :</strong> ${escHtml(retTxt)}${escHtml(vendTxt)}</div>
           ${bbs}
           <div><strong>${fr ? "Contre-docking Vina (kcal/mol)" : "Vina counter-docking (kcal/mol)"} :</strong> ${scoreList || "-"}</div>
           <div><strong>ADMET :</strong> ${escHtml(admetTxt)}</div>
         </div>
       </details>`;
+
+      const sarAnalogs = sar.analogs || [];
+      const sarNeg = sar.negative_control || null;
+      if (sarAnalogs.length || sarNeg) {
+        const aHtml = sarAnalogs.map(a => {
+          const stk = a.has_vendors ? `<span style="color:#065F46;font-weight:600">✓ ${escHtml(a.cas || ("CID " + a.pubchem_cid))}</span>` : escHtml(a.origin || "SAR");
+          return `<div>• <code>${escHtml(a.id)}</code> · Vina <strong>${a.vina_kcal}</strong>${a.vinardo_kcal != null ? ` / Vinardo ${a.vinardo_kcal}` : ""} · Sim ${a.tanimoto_to_lead} · ${stk} · <code>${escHtml(a.smiles || "")}</code></div>`;
+        }).join("");
+        const nHtml = sarNeg
+          ? `<div style="margin-top:4px;color:#991B1B">• <strong>${fr ? "Contrôle négatif" : "Negative control"}</strong> (<code>${escHtml(sarNeg.id)}</code>): Vina <strong>${sarNeg.vina_kcal}</strong> (+${sarNeg.delta_vina_kcal} kcal/mol) — ${escHtml(sarNeg.rationale || "")}</div>`
+          : "";
+        sarBlock = `
+      <details class="lab-chem">
+        <summary>${fr ? `Mini-panel SAR (${sarAnalogs.length} analogues + 1 contrôle négatif)` : `SAR Mini-Panel (${sarAnalogs.length} analogs + 1 negative control)`}</summary>
+        <div class="lab-chem-body">${aHtml}${nHtml}</div>
+      </details>`;
+      }
+    }
+
+    const actions = p.actions.slice();
+    const lp = packMap[tid] || null;
+    if (lp && lp.zip_rel) {
+      actions.push({
+        label: fr ? `📦 Pack Labo (${lp.size_kb} Ko)` : `📦 Lab Pack (.zip, ${lp.size_kb} KB)`,
+        href: lp.zip_rel,
+        ext: false
+      });
     }
 
     return `
@@ -1033,7 +1079,7 @@ function renderLabReady() {
           <strong>${escHtml(p.name)}</strong>
           <div class="lab-target-tag">${escHtml(p.target)}</div>
         </div>
-        <span class="lab-status ${p.statusCls}">${escHtml(p.statusLabel)}</span>
+        <span class="lab-status ${statusCls}">${escHtml(statusLabel)}</span>
       </div>
       <div class="lab-chips">
         ${chips.map(c => `<span class="lab-chip ${c.cls}">${escHtml(c.txt)}</span>`).join("")}
@@ -1045,9 +1091,9 @@ function renderLabReady() {
       <details class="lab-chem">
         <summary>SMILES / InChIKey</summary>
         <div class="lab-chem-body">${escHtml(p.chem)}</div>
-      </details>${enrBlock}
+      </details>${enrBlock}${sarBlock}
       <div class="lab-actions">
-        ${p.actions.map(a => `<a class="btn-mini" href="${escHtml(a.href)}"${a.ext ? ' target="_blank" rel="noopener noreferrer"' : ''}>${escHtml(a.label)}</a>`).join("")}
+        ${actions.map(a => `<a class="btn-mini" href="${escHtml(a.href)}"${a.ext ? ' target="_blank" rel="noopener noreferrer"' : ''}>${escHtml(a.label)}</a>`).join("")}
       </div>
     </div>
   `;

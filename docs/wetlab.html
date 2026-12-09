@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>For Research Labs · Collaborate &amp; Propose a Target — OpenAgingLab</title>
-  <meta name="description" content="Open-source 3D virtual screening, Boltz-2 co-folding, and molecular dynamics packaged for academic, clinical, and R&D aging research laboratories." />
+  <title>For Research Labs · Lab Packs, Buy-Tomorrow Hits &amp; Wet-Lab Ledger — OpenAgingLab</title>
+  <meta name="description" content="Download 1-click 3D Lab Packs (.sdf, .pdb, PyMOL), inspect in-stock CAS compounds with Vina/Vinardo/LE scoring, check our transparent Wet-Lab Validation Ledger, or submit a target." />
   <link rel="canonical" href="https://openaginglab.org/wetlab.html" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <meta property="og:url" content="https://openaginglab.org/wetlab.html" />
-  <meta property="og:title" content="For Research Labs · Collaborate &amp; Propose a Target — OpenAgingLab" />
-  <meta property="og:description" content="Pre-packaged wet-lab ready leads, honest negative benchmarks, and free open screening on your aging targets." />
+  <meta property="og:title" content="For Research Labs · Lab Packs &amp; Open Validation — OpenAgingLab" />
+  <meta property="og:description" content="In-stock buy-tomorrow hits (CAS + vendors), 1-click PyMOL/SDF lab packs, open wet-lab ledger, and CITATION.cff." />
   <meta property="og:image" content="https://openaginglab.org/og-image.jpg" />
   <meta property="og:type" content="article" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -34,6 +34,8 @@
       --indigo:#4F46E5;
       --indigo-soft:#EEF2FF;
       --indigo-border:#C7D2FE;
+      --warn-bg:#FEF3C7;
+      --warn-fg:#92400E;
       --sans:'Inter',system-ui,-apple-system,sans-serif;
       --serif:'Newsreader',Georgia,serif;
       --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
@@ -43,7 +45,7 @@
     html, body { margin:0; background:var(--bg); color:var(--text); font-family:var(--sans); -webkit-font-smoothing:antialiased; overflow-x:clip; }
     code, .mono { font-family:var(--mono); }
     code { background:var(--surface-alt); border:1px solid var(--border); padding:1px 6px; border-radius:5px; font-size:11.5px; color:#1F2937; }
-    .wrap { max-width:980px; margin:0 auto; padding:28px 28px 56px; }
+    .wrap { max-width:1040px; margin:0 auto; padding:28px 28px 56px; }
 
     .nav { position:sticky; top:0; z-index:80; background:rgba(249,249,246,.94); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); }
     .nav-inner { max-width:1280px; margin:0 auto; padding:11px 28px; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
@@ -60,27 +62,49 @@
     .lang-toggle { display:inline-flex; background:var(--surface-alt); border:1px solid var(--border); border-radius:999px; padding:2px; gap:2px; }
     .lang-btn { background:transparent; border:0; color:var(--muted); border-radius:999px; padding:4px 9px; font-size:11.5px; font-weight:700; cursor:pointer; }
     .lang-btn.active { background:var(--card); color:var(--text); box-shadow:0 1px 2px rgba(17,24,39,.08); }
-    .btn-primary { display:inline-flex; align-items:center; gap:8px; background:var(--accent-dark); color:#FFFFFF; border:1px solid var(--accent-dark); border-radius:10px; padding:10px 18px; font-size:13.5px; font-weight:600; text-decoration:none; white-space:nowrap; }
+    .btn-primary { display:inline-flex; align-items:center; gap:8px; background:var(--accent-dark); color:#FFFFFF; border:1px solid var(--accent-dark); border-radius:10px; padding:10px 18px; font-size:13.5px; font-weight:600; text-decoration:none; white-space:nowrap; cursor:pointer; }
     .btn-primary:hover { background:#065F46; }
     .btn-primary.active { box-shadow:0 0 0 2px #A7F3D0; }
-    .btn-secondary { display:inline-flex; align-items:center; gap:8px; background:var(--card); color:var(--text); border:1px solid var(--border-strong); border-radius:10px; padding:10px 16px; font-size:13.5px; font-weight:600; text-decoration:none; white-space:nowrap; }
+    .btn-secondary { display:inline-flex; align-items:center; gap:8px; background:var(--card); color:var(--text); border:1px solid var(--border-strong); border-radius:10px; padding:10px 16px; font-size:13.5px; font-weight:600; text-decoration:none; white-space:nowrap; cursor:pointer; }
     .btn-secondary:hover { background:var(--surface-alt); }
+    .btn-mini { display:inline-flex; align-items:center; gap:6px; background:var(--surface-alt); color:var(--text); border:1px solid var(--border-strong); border-radius:8px; padding:6px 11px; font-size:12px; font-weight:600; text-decoration:none; white-space:nowrap; }
+    .btn-mini:hover { background:var(--accent-soft); border-color:var(--accent-border); color:var(--accent-dark); }
 
-    .hero-wetlab { padding:18px 0 26px; border-bottom:1px solid var(--border); margin-bottom:26px; }
+    .hero-wetlab { padding:18px 0 24px; border-bottom:1px solid var(--border); margin-bottom:24px; }
     .eyebrow { display:inline-flex; align-items:center; gap:7px; font-family:var(--mono); font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; color:var(--accent-dark); background:var(--accent-soft); border:1px solid var(--accent-border); padding:4px 11px; border-radius:999px; margin-bottom:14px; }
-    .hero-wetlab h1 { margin:0 0 12px; font-family:var(--serif); font-weight:500; font-size:clamp(32px, 4vw, 48px); line-height:1.08; letter-spacing:-0.025em; }
+    .hero-wetlab h1 { margin:0 0 12px; font-family:var(--serif); font-weight:500; font-size:clamp(30px, 4vw, 46px); line-height:1.08; letter-spacing:-0.025em; }
     .hero-wetlab h1 em { font-style:italic; color:var(--accent-dark); font-weight:500; }
-    .lead { font-size:16px; line-height:1.65; color:var(--text-2); max-width:740px; margin:0; }
+    .lead { font-size:15.5px; line-height:1.65; color:var(--text-2); max-width:780px; margin:0; }
 
-    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:22px 24px; margin-bottom:18px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:22px 24px; margin-bottom:20px; }
     .sec-num { font-family:var(--mono); font-size:11.5px; font-weight:600; color:var(--accent-dark); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:6px; }
-    .card h2 { margin:0 0 10px; font-family:var(--serif); font-weight:500; font-size:25px; letter-spacing:-0.015em; }
+    .card h2 { margin:0 0 10px; font-family:var(--serif); font-weight:500; font-size:24px; letter-spacing:-0.015em; }
     .card p { font-size:14.5px; line-height:1.65; color:var(--text-2); margin:0 0 12px; }
+
+    .tbl-wrap { overflow-x:auto; border:1px solid var(--border); border-radius:12px; margin-top:12px; }
+    table.lab-table { width:100%; border-collapse:collapse; font-size:13px; }
+    table.lab-table th { background:var(--surface-alt); text-align:left; padding:10px 12px; font-weight:600; font-size:12px; color:var(--text-2); border-bottom:1px solid var(--border); white-space:nowrap; }
+    table.lab-table td { padding:10px 12px; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text-2); }
+    table.lab-table tr:last-child td { border-bottom:0; }
+    .pill { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:600; font-family:var(--mono); white-space:nowrap; }
+    .pill.ok { background:var(--accent-soft); color:#065F46; border:1px solid var(--accent-border); }
+    .pill.warn { background:var(--warn-bg); color:var(--warn-fg); border:1px solid #FDE68A; }
+    .pill.neutral { background:var(--surface-alt); color:var(--text-2); border:1px solid var(--border); }
+
+    .pack-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(290px, 1fr)); gap:12px; margin-top:14px; }
+    .pack-card { background:var(--bg); border:1px solid var(--border); border-radius:14px; padding:16px; display:flex; flex-direction:column; gap:8px; justify-content:space-between; }
+    .pack-head { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
+    .pack-meta { font-size:12px; color:var(--text-2); line-height:1.5; }
+    .pack-proto { font-size:12px; color:var(--muted); background:var(--card); border:1px solid var(--border); border-radius:8px; padding:8px 10px; line-height:1.45; }
+
     .tiers { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; margin-top:14px; }
     .tier { background:var(--bg); border:1px solid var(--border); border-radius:14px; padding:18px; display:flex; flex-direction:column; gap:8px; }
-    .tier-price { font-family:var(--mono); font-size:15px; font-weight:700; color:var(--accent-dark); }
+    .tier-price { font-family:var(--mono); font-size:14px; font-weight:700; color:var(--accent-dark); }
     .tier h3 { margin:0; font-size:15px; font-weight:700; color:var(--text); }
     .tier p { margin:0; font-size:13px; line-height:1.55; color:var(--text-2); }
+
+    .bib-pre { background:#111827; color:#E5E7EB; font-family:var(--mono); font-size:12px; line-height:1.55; padding:14px 16px; border-radius:12px; overflow-x:auto; margin:10px 0 12px; }
+
     .charter-box { background:var(--accent-soft); border:1px solid var(--accent-border); border-radius:14px; padding:16px 20px; margin-bottom:20px; }
     .charter-box strong { color:#065F46; }
     .charter-box p { margin:6px 0 0; font-size:14px; line-height:1.6; color:#065F46; }
@@ -144,23 +168,57 @@
     <section class="hero-wetlab">
       <div class="eyebrow" data-i18n="eyebrow">FOR RESEARCH LABS · OPEN COLLABORATION</div>
       <h1 data-i18n-html="heroTitle">For academic, clinical &amp; R&amp;D <em>research teams.</em></h1>
-      <p class="lead" data-i18n="heroLead">OpenAgingLab does not run wet-lab assays internally. We pre-package open 3D virtual screening, Boltz-2 co-folding, molecular dynamics, and honest negative benchmarks so teams with existing bench assays can test leads at minimal cost — or run free open screening on their own target.</p>
+      <p class="lead" id="heroLeadEl" data-i18n="heroLead">OpenAgingLab packages in-stock commercial compounds (with CAS &amp; vendors), Vina + Vinardo / Ligand Efficiency metrics, explicit-water 310 K MD, and 1-click PyMOL/SDF Lab Packs so equipped wet labs can test validated aging leads immediately at minimal reagent cost.</p>
     </section>
 
-    <section class="card">
-      <div class="sec-num" data-i18n="p1Num">01 / Ready to Test Today (€0 Computational Cost)</div>
-      <h2 data-i18n="p1Title">Plug directly into verified leads or reproducible benchmarks</h2>
-      <p data-i18n-html="p1Body">Every lead in our <a href="results.html#lab-ready" style="color:var(--accent-dark);font-weight:600">Wet-Lab Ready Packs</a> includes PubChem commercial vendor status, suggested enzymatic/cellular readout vs. positive controls (<code>SW033291</code>, <code>MCC950</code>, <code>78c</code>), and all rejected waves — saving reagents by exposing Vina false positives before ordering.</p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
-        <a class="btn-primary" href="results.html#lab-ready" data-i18n="p1BtnPacks">View Top 3 Lab-Ready Packs →</a>
-        <a class="btn-secondary" href="results.html#benchmarks" data-i18n="p1BtnBench">🧭 6-Target Benchmark Matrix</a>
+    <section class="card" id="buy-tomorrow">
+      <div class="sec-num" data-i18n="s1Num">01 / Buy-Tomorrow In-Stock Hits (€0 Custom Synthesis)</div>
+      <h2 data-i18n="s1Title">Commercially stocked hits ready for enzymatic validation</h2>
+      <p data-i18n="s1Body">Custom synthesis is the #1 barrier for academic labs. Every compound below is checked against PubChem Chemical Vendors (CAS + suppliers) and independently scored with AutoDock Vina, Vinardo, Ligand Efficiency (LE), and Lipophilic LE (LLE).</p>
+      <div class="tbl-wrap" id="purchasableTableWrap"></div>
+    </section>
+
+    <section class="card" id="lab-packs">
+      <div class="sec-num" data-i18n="s2Num">02 / 1-Click Downloadable Lab Packs (.zip)</div>
+      <h2 data-i18n="s2Title">Ready for PyMOL, ChimeraX, DataWarrior &amp; Maestro</h2>
+      <p data-i18n="s2Body">Each archive contains a 3D multi-molecule .sdf, CSV table, prepared .pdb receptor, docked heavy-atom ligand poses, a 1-click view_in_pymol.pml session, SAR mini-panel analogs + negative controls, and a printable assay protocol vs. positive controls.</p>
+      <div class="pack-grid" id="labPacksGrid"></div>
+    </section>
+
+    <section class="card" id="wetlab-ledger">
+      <div class="sec-num" data-i18n="s3Num">03 / Open Wet-Lab Validation Ledger (Actives &amp; Negatives)</div>
+      <h2 data-i18n="s3Title">Transparent experimental tracking &amp; open co-authorship</h2>
+      <p data-i18n="s3Body">Like COVID Moonshot and Open Source Malaria, OpenAgingLab publishes both confirmed positives and inactive outcomes. Labs running an assay can report IC50 or % inhibition by email or via our open RPC endpoint for joint preprints/publications.</p>
+      <div class="tbl-wrap" id="ledgerTableWrap"></div>
+      <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <a class="btn-secondary" href="mailto:contact@openaginglab.org?subject=OpenAgingLab%20%E2%80%94%20Wet-Lab%20Assay%20Result" data-i18n="s3BtnEmail">Submit bench readout by Email →</a>
+        <code style="font-size:11px">POST https://rvqgaonrtfehgjzodpzc.supabase.co/rest/v1/rpc/oad_submit_wetlab_result</code>
+      </div>
+    </section>
+
+    <section class="card" id="cite">
+      <div class="sec-num" data-i18n="s4Num">04 / Cite OpenAgingLab (CITATION.cff &amp; Zenodo Ready)</div>
+      <h2 data-i18n="s4Title">Reproducible open dataset &amp; benchmark citation</h2>
+      <p data-i18n-html="s4Body">Full citation metadata is tracked in <a href="https://github.com/MrZaow/open-aging-dock/blob/main/CITATION.cff" target="_blank" rel="noopener noreferrer" style="color:var(--accent-dark);font-weight:600">CITATION.cff</a> and <code>.zenodo.json</code> (MIT license for code &amp; open CC-BY datasets).</p>
+      <pre class="bib-pre" id="bibBlock">@software{openaginglab_2026,
+  author       = {Robin (MrZaow) and OpenAgingLab Contributors},
+  title        = {{OpenAgingLab / OpenAgingDock: Open Distributed Computational Longevity Screening}},
+  year         = {2026},
+  publisher    = {GitHub / Zenodo},
+  url          = {https://openaginglab.org},
+  note         = {Repository: https://github.com/MrZaow/open-aging-dock}
+}</pre>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <button type="button" class="btn-secondary" id="copyBibBtn" onclick="copyBibtex()" data-i18n="s4Copy">Copy BibTeX</button>
+        <a class="btn-mini" href="results.html#lab-ready" data-i18n="s4Packs">View Finalist Dossiers &amp; SAR Panels →</a>
+        <a class="btn-mini" href="results.html#benchmarks" id="benchMatrixBtn" data-i18n="s4Bench">🧭 Target Benchmark Matrix</a>
       </div>
     </section>
 
     <section class="card">
-      <div class="sec-num" data-i18n="p2Num">02 / Free Open Screening on Your Target</div>
-      <h2 data-i18n="p2Title">Have an existing assay for another aging or inflammation protein?</h2>
-      <p data-i18n="p2Body">Send us a UniProt/PDB target and 1–2 known reference inhibitors. Our distributed CPU/GPU/AI pipeline executes three open stages and delivers a transparent dossier:</p>
+      <div class="sec-num" data-i18n="s5Num">05 / Free Open Screening on Your Target</div>
+      <h2 data-i18n="s5Title">Have an existing assay for another aging or inflammation protein?</h2>
+      <p data-i18n="s5Body">Send us a UniProt/PDB target and 1–2 known reference inhibitors. Our self-balancing CPU/GPU/AI pipeline executes three transparent stages:</p>
       <div class="tiers">
         <div class="tier">
           <div class="tier-price" data-i18n="t1Num">Stage 1 · AUROC Gate</div>
@@ -168,21 +226,21 @@
           <p data-i18n="t1Desc">We benchmark AutoDock Vina on active vs. DUD-E decoy sets across candidate PDBs/cofactors. If AUROC &lt; 0.70, we stop immediately rather than generating noisy hits.</p>
         </div>
         <div class="tier">
-          <div class="tier-price" data-i18n="t2Num">Stage 2 · Repurposing &amp; AI</div>
-          <h3 data-i18n="t2Title">BroadHub + ChEMBL + Boltz-2 Triage</h3>
-          <p data-i18n="t2Desc">Distributed screening of approved drugs and diverse scaffolds against your positive control under Boltz-2 co-folding (ipTM, p_bind, pocket distances).</p>
+          <div class="tier-price" data-i18n="t2Num">Stage 2 · Repurposing &amp; Dual Score</div>
+          <h3 data-i18n="t2Title">BroadHub + ChEMBL + Vina/Vinardo</h3>
+          <p data-i18n="t2Desc">Distributed screening of approved drugs and diverse scaffolds against your positive control with Vina, Vinardo, Ligand Efficiency, and AI off-target auditing.</p>
         </div>
         <div class="tier">
-          <div class="tier-price" data-i18n="t3Num">Stage 3 · Wet-Lab Ready Pack</div>
-          <h3 data-i18n="t3Title">5 ns Water MD &amp; Vendor Pack</h3>
-          <p data-i18n="t3Desc">Explicit-water OpenMM stability check at 310 K, commercial sourcing lookup, and complete raw JSON/CIF logs — whether results are positive or negative.</p>
+          <div class="tier-price" data-i18n="t3Num">Stage 3 · 3×2 ns MD &amp; Lab Pack</div>
+          <h3 data-i18n="t3Title">TIP3P Water MD, SAR Panel &amp; Pack</h3>
+          <p data-i18n="t3Desc">Explicit-water OpenMM 310 K stability + MM-GBSA, commercial CAS sourcing lookup, SAR analog + negative control panel, and a 1-click PyMOL/SDF zip archive.</p>
         </div>
       </div>
     </section>
 
     <div class="charter-box">
       <strong data-i18n="charterTitle">About OpenAgingLab &amp; Open-Science Charter</strong>
-      <p data-i18n="charterBody">Independent open-science initiative based in Belgium. Zero private patents on published repurposing leads, zero supplement sales or commercial conflicts of interest, and 100% open code, poses, and negative benchmarks. Benchmark protocols (like cofactor requirements for CD38/NLRP3) can also be reused by R&amp;D groups on their own private chemical series.</p>
+      <p data-i18n="charterBody">Independent open-science initiative based in Belgium. Zero private patents on published repurposing leads, zero supplement sales or commercial conflicts of interest, and 100% open code, poses, and negative benchmarks. Academic labs keep full leadership on their wet-lab experiments and co-authorship.</p>
     </div>
 
     <div class="cta-box">
@@ -215,7 +273,9 @@
     </footer>
   </main>
 
+<script src="site_data.js"></script>
 <script>
+const DATA = window.OAD_DATA || null;
 let activeLang = (() => {
   try {
     const saved = localStorage.getItem("oad_lang");
@@ -223,6 +283,14 @@ let activeLang = (() => {
   } catch (_e) {}
   return /^fr/i.test(navigator.language || "") ? "fr" : "en";
 })();
+
+function esc(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
 
 const COPY = {
   en: {
@@ -235,26 +303,36 @@ const COPY = {
     navWetlabShort: "For Labs",
     eyebrow: "FOR RESEARCH LABS · OPEN COLLABORATION",
     heroTitle: "For academic, clinical &amp; R&amp;D <em>research teams.</em>",
-    heroLead: "OpenAgingLab does not run wet-lab assays internally. We pre-package open 3D virtual screening, Boltz-2 co-folding, molecular dynamics, and honest negative benchmarks so teams with existing bench assays can test leads at minimal cost — or run free open screening on their own target.",
-    p1Num: "01 / Ready to Test Today (€0 Computational Cost)",
-    p1Title: "Plug directly into verified leads or reproducible benchmarks",
-    p1Body: "Every lead in our <a href=\"results.html#lab-ready\" style=\"color:var(--accent-dark);font-weight:600\">Wet-Lab Ready Packs</a> includes PubChem commercial vendor status, suggested enzymatic/cellular readout vs. positive controls (<code>SW033291</code>, <code>MCC950</code>, <code>78c</code>), and all rejected waves — saving reagents by exposing Vina false positives before ordering.",
-    p1BtnPacks: "View Top 3 Lab-Ready Packs →",
-    p1BtnBench: "🧭 6-Target Benchmark Matrix",
-    p2Num: "02 / Free Open Screening on Your Target",
-    p2Title: "Have an existing assay for another aging or inflammation protein?",
-    p2Body: "Send us a UniProt/PDB target and 1–2 known reference inhibitors. Our distributed CPU/GPU/AI pipeline executes three open stages and delivers a transparent dossier:",
+    heroLead: "OpenAgingLab packages in-stock commercial compounds (with CAS & vendors), Vina + Vinardo / Ligand Efficiency metrics, explicit-water 310 K MD, and 1-click PyMOL/SDF Lab Packs so equipped wet labs can test validated aging leads immediately at minimal reagent cost.",
+    s1Num: "01 / Buy-Tomorrow In-Stock Hits (€0 Custom Synthesis)",
+    s1Title: "Commercially stocked hits ready for enzymatic validation",
+    s1Body: "Custom synthesis is the #1 barrier for academic labs. Every compound below is checked against PubChem Chemical Vendors (CAS + suppliers) and independently scored with AutoDock Vina, Vinardo, Ligand Efficiency (LE), and Lipophilic LE (LLE).",
+    s2Num: "02 / 1-Click Downloadable Lab Packs (.zip)",
+    s2Title: "Ready for PyMOL, ChimeraX, DataWarrior & Maestro",
+    s2Body: "Each archive contains a 3D multi-molecule .sdf, CSV table, prepared .pdb receptor, docked heavy-atom ligand poses, a 1-click view_in_pymol.pml session, SAR mini-panel analogs + negative controls, and a printable assay protocol vs. positive controls.",
+    s3Num: "03 / Open Wet-Lab Validation Ledger (Actives & Negatives)",
+    s3Title: "Transparent experimental tracking & open co-authorship",
+    s3Body: "Like COVID Moonshot and Open Source Malaria, OpenAgingLab publishes both confirmed positives and inactive outcomes. Labs running an assay can report IC50 or % inhibition by email or via our open RPC endpoint for joint preprints/publications.",
+    s3BtnEmail: "Submit bench readout by Email →",
+    s4Num: "04 / Cite OpenAgingLab (CITATION.cff & Zenodo Ready)",
+    s4Title: "Reproducible open dataset & benchmark citation",
+    s4Body: "Full citation metadata is tracked in <a href=\"https://github.com/MrZaow/open-aging-dock/blob/main/CITATION.cff\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent-dark);font-weight:600\">CITATION.cff</a> and <code>.zenodo.json</code> (MIT license for code &amp; open CC-BY datasets).",
+    s4Copy: "Copy BibTeX",
+    s4Packs: "View Finalist Dossiers & SAR Panels →",
+    s5Num: "05 / Free Open Screening on Your Target",
+    s5Title: "Have an existing assay for another aging or inflammation protein?",
+    s5Body: "Send us a UniProt/PDB target and 1–2 known reference inhibitors. Our self-balancing CPU/GPU/AI pipeline executes three transparent stages:",
     t1Num: "Stage 1 · AUROC Gate",
     t1Title: "Blind Crystal & Cofactor Calibration",
     t1Desc: "We benchmark AutoDock Vina on active vs. DUD-E decoy sets across candidate PDBs/cofactors. If AUROC < 0.70, we stop immediately rather than generating noisy hits.",
-    t2Num: "Stage 2 · Repurposing & AI",
-    t2Title: "BroadHub + ChEMBL + Boltz-2 Triage",
-    t2Desc: "Distributed screening of approved drugs and diverse scaffolds against your positive control under Boltz-2 co-folding (ipTM, p_bind, pocket distances).",
-    t3Num: "Stage 3 · Wet-Lab Ready Pack",
-    t3Title: "5 ns Water MD & Vendor Pack",
-    t3Desc: "Explicit-water OpenMM stability check at 310 K, commercial sourcing lookup, and complete raw JSON/CIF logs — whether results are positive or negative.",
+    t2Num: "Stage 2 · Repurposing & Dual Score",
+    t2Title: "BroadHub + ChEMBL + Vina/Vinardo",
+    t2Desc: "Distributed screening of approved drugs and diverse scaffolds against your positive control with Vina, Vinardo, Ligand Efficiency, and AI off-target auditing.",
+    t3Num: "Stage 3 · 3×2 ns MD & Lab Pack",
+    t3Title: "TIP3P Water MD, SAR Panel & Pack",
+    t3Desc: "Explicit-water OpenMM 310 K stability + MM-GBSA, commercial CAS sourcing lookup, SAR analog + negative control panel, and a 1-click PyMOL/SDF zip archive.",
     charterTitle: "About OpenAgingLab & Open-Science Charter",
-    charterBody: "Independent open-science initiative based in Belgium. Zero private patents on published repurposing leads, zero supplement sales or commercial conflicts of interest, and 100% open code, poses, and negative benchmarks. Benchmark protocols (like cofactor requirements for CD38/NLRP3) can also be reused by R&D groups on their own private chemical series.",
+    charterBody: "Independent open-science initiative based in Belgium. Zero private patents on published repurposing leads, zero supplement sales or commercial conflicts of interest, and 100% open code, poses, and negative benchmarks. Academic labs keep full leadership on their wet-lab experiments and co-authorship.",
     ctaTitle: "Want to test a lead or propose a protein target?",
     ctaSub: "Email us your protein/assay in 3 lines or contribute compute (CPU · GPU · AI) to expand the grid.",
     ctaMail: "Propose a target (Email) →",
@@ -271,26 +349,36 @@ const COPY = {
     navWetlabShort: "Labos",
     eyebrow: "POUR LES LABOS · COLLABORATION OUVERTE",
     heroTitle: "Pour les équipes de recherche <em>académiques, hospitalières et R&amp;D.</em>",
-    heroLead: "OpenAgingLab ne réalise pas de tests à la paillasse en interne. Nous préparons le criblage virtuel 3D, le co-folding Boltz-2, la dynamique moléculaire et les benchmarks négatifs honnêtes pour que des laboratoires équipés puissent tester des pistes à coût minimal — ou nous confier gratuitement le criblage d'une de leurs cibles.",
-    p1Num: "01 / Utilisable dès aujourd'hui (0 € de calcul)",
-    p1Title: "Reprenez nos dossiers Prêt-à-la-paillasse et nos benchmarks",
-    p1Body: "Chaque piste de nos <a href=\"results.html#lab-ready\" style=\"color:var(--accent-dark);font-weight:600\">Dossiers Prêt-à-la-paillasse</a> précise la disponibilité commerciale PubChem, le protocole suggéré face aux étalons (<code>SW033291</code>, <code>MCC950</code>, <code>78c</code>) et toutes les vagues rejetées — afin d'éviter de gaspiller des réactifs sur des faux positifs Vina.",
-    p1BtnPacks: "Voir les 3 fiches paillasse →",
-    p1BtnBench: "🧭 Matrice Benchmarks (6 cibles)",
-    p2Num: "02 / Criblage ouvert gratuit sur votre cible",
-    p2Title: "Vous avez déjà un test paillasse sur une protéine du vieillissement ou de l'inflammation ?",
-    p2Body: "Envoyez-nous un identifiant UniProt/PDB et 1 ou 2 inhibiteurs de référence. Notre grille distribuée CPU/GPU/IA exécute trois étapes ouvertes et livre un dossier transparent :",
+    heroLead: "OpenAgingLab prépare des composés en stock commercial (CAS + fournisseurs), un double scoring Vina + Vinardo / Ligand Efficiency, une dynamique eau explicite 310 K et des Packs Labo PyMOL/SDF en 1 clic pour tester nos pistes à coût minimal.",
+    s1Num: "01 / Hits achetables demain (0 € de synthèse à façon)",
+    s1Title: "Composés en stock commercial prêts pour un essai enzymatique",
+    s1Body: "La synthèse à façon est le frein n° 1 des labos académiques. Chaque composé ci-dessous est vérifié sur PubChem Vendors (n° CAS + fournisseurs) et scoré indépendamment avec AutoDock Vina, Vinardo, Ligand Efficiency (LE) et LLE.",
+    s2Num: "02 / Packs Labo téléchargeables en 1 clic (.zip)",
+    s2Title: "Prêts pour PyMOL, ChimeraX, DataWarrior & Maestro",
+    s2Body: "Chaque archive contient un .sdf 3D multi-molécules, un CSV complet, le récepteur .pdb, les poses dockées, un script view_in_pymol.pml prêt à ouvrir, le mini-panel SAR + contrôle négatif et la fiche protocole face aux étalons.",
+    s3Num: "03 / Registre ouvert de validation paillasse (Actifs & Négatifs)",
+    s3Title: "Suivi expérimental transparent & co-autorat ouvert",
+    s3Body: "À l'image de COVID Moonshot ou Open Source Malaria, OpenAgingLab publie autant les résultats positifs que les tests négatifs. Tout labo peut soumettre une IC50 ou un % d'inhibition par e-mail ou via notre RPC publique.",
+    s3BtnEmail: "Soumettre un résultat paillasse par Email →",
+    s4Num: "04 / Citer OpenAgingLab (CITATION.cff & Zenodo)",
+    s4Title: "Jeu de données & benchmarks reproductibles citables",
+    s4Body: "Les métadonnées de citation complètes sont dans <a href=\"https://github.com/MrZaow/open-aging-dock/blob/main/CITATION.cff\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent-dark);font-weight:600\">CITATION.cff</a> et <code>.zenodo.json</code> (licence MIT pour le code, données ouvertes).",
+    s4Copy: "Copier BibTeX",
+    s4Packs: "Voir les dossiers finalistes & panels SAR →",
+    s5Num: "05 / Criblage ouvert gratuit sur votre cible",
+    s5Title: "Vous avez déjà un test paillasse sur une protéine du vieillissement ou de l'inflammation ?",
+    s5Body: "Envoyez-nous un UniProt/PDB et 1 ou 2 inhibiteurs de référence. Notre grille auto-équilibrée CPU/GPU/IA exécute trois étapes transparentes :",
     t1Num: "Étape 1 · Seuil AUROC",
     t1Title: "Calibration cristal & cofacteur à l'aveugle",
-    t1Desc: "Nous testons AutoDock Vina sur vrais actifs vs leurres DUD-E selon les structures PDB/cofacteurs. Si AUROC < 0,70, on stoppe net plutôt que de produire du bruit.",
-    t2Num: "Étape 2 · Repositionnement & IA",
-    t2Title: "Criblage BroadHub + ChEMBL + Boltz-2",
-    t2Desc: "Balayage distribué de médicaments approuvés et d'échafaudages divers face à votre contrôle positif sous Boltz-2 (ipTM, p_bind, distances poche).",
-    t3Num: "Étape 3 · Dossier paillasse",
-    t3Title: "Dynamique eau 5 ns & sourçage",
-    t3Desc: "Vérification thermique OpenMM à 310 K, vérification des fournisseurs commerciaux et archivage complet des JSON/CIF bruts — résultats positifs comme négatifs.",
+    t1Desc: "Nous testons AutoDock Vina sur vrais actifs vs leurres DUD-E. Si AUROC < 0,70, on stoppe net plutôt que de produire du bruit.",
+    t2Num: "Étape 2 · Repositionnement & Double Score",
+    t2Title: "BroadHub + ChEMBL + Vina/Vinardo",
+    t2Desc: "Balayage distribué de médicaments approuvés et d'échafaudages divers face à votre contrôle positif avec Vina, Vinardo, LE et audit IA.",
+    t3Num: "Étape 3 · MD 3×2 ns & Pack Labo",
+    t3Title: "Dynamique eau TIP3P, panel SAR & archive",
+    t3Desc: "Stabilité OpenMM 310 K + MM-GBSA, recherche CAS/fournisseurs, panel d'analogues SAR + contrôle négatif et archive zip PyMOL/SDF en 1 clic.",
     charterTitle: "À propos d'OpenAgingLab & Charte Science Ouverte",
-    charterBody: "Initiative indépendante de science ouverte basée en Belgique. Aucun brevet déposé sur les pistes publiques, zéro vente de compléments alimentaires ni conflit d'intérêt commercial, code et benchmarks négatifs 100 % ouverts. Les protocoles de calibration (ex. rôle des cofacteurs sur CD38/NLRP3) sont aussi réutilisables par des équipes R&D sur leurs propres séries chimiques.",
+    charterBody: "Initiative indépendante de science ouverte basée en Belgique. Aucun brevet déposé sur les pistes publiques, zéro conflit d'intérêt commercial, et code + poses + benchmarks négatifs 100 % ouverts. Les labos partenaires gardent le leadership de leurs essais et le co-autorat.",
     ctaTitle: "Envie de tester une piste ou de proposer une cible ?",
     ctaSub: "Décrivez votre protéine/essai en 3 lignes par e-mail ou prêtez de la puissance de calcul (CPU · GPU · IA).",
     ctaMail: "Proposer une cible (Email) →",
@@ -298,6 +386,138 @@ const COPY = {
     footerTag: "Laboratoire ouvert de chimie computationnelle & IA"
   }
 };
+
+function renderDynamicWetlab() {
+  const fr = (activeLang === "fr");
+  const nVal = (DATA && DATA.summary && DATA.summary.targets_validated) ? DATA.summary.targets_validated : 8;
+  const bBtn = document.getElementById("benchMatrixBtn");
+  if (bBtn) {
+    bBtn.textContent = fr ? `🧭 Matrice Benchmarks (${nVal} cibles validées)` : `🧭 Benchmark Matrix (${nVal} Validated Targets)`;
+  }
+
+  // 1. Purchasable In-Stock Table
+  const pWrap = document.getElementById("purchasableTableWrap");
+  const pItems = (DATA && DATA.purchasable_hits && DATA.purchasable_hits.items) ? DATA.purchasable_hits.items : [];
+  if (pWrap) {
+    if (!pItems.length) {
+      pWrap.innerHTML = `<div style="padding:14px;font-size:13px;color:var(--muted)">${fr ? "Catalogue en cours de synchronisation…" : "Catalog loading…"}</div>`;
+    } else {
+      pWrap.innerHTML = `
+        <table class="lab-table">
+          <thead>
+            <tr>
+              <th>${fr ? "Cible" : "Target"}</th>
+              <th>${fr ? "Composé" : "Compound"}</th>
+              <th>CAS / ${fr ? "Fournisseurs" : "Vendors"}</th>
+              <th>Vina / Vinardo</th>
+              <th>LE / LLE</th>
+              <th>${fr ? "Validation" : "Validation"}</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${pItems.map(it => {
+              const stk = it.in_stock
+                ? `<span class="pill ok">${fr ? "En stock" : "In stock"}</span>`
+                : `<span class="pill neutral">${fr ? "Synthèse" : "Custom"}</span>`;
+              const casStr = it.cas ? `<code>${esc(it.cas)}</code>` : (it.pubchem_cid ? `CID ${it.pubchem_cid}` : "—");
+              const vendStr = (it.top_vendors && it.top_vendors.length) ? `<div style="font-size:11.5px;color:var(--muted);margin-top:2px">${esc(it.top_vendors.slice(0,3).join(", "))}</div>` : "";
+              const vendLink = it.vendors_url ? `<a href="${esc(it.vendors_url)}" target="_blank" rel="noopener noreferrer" style="font-size:11.5px;font-weight:600;color:var(--accent-dark)">PubChem ↗</a>` : "";
+              const scores = `${it.vina_kcal != null ? it.vina_kcal : "-"} / ${it.vinardo_kcal != null ? it.vinardo_kcal : "-"}`;
+              const leStr = `${it.le != null ? it.le : "-"} / ${it.lle != null ? it.lle : "-"}`;
+              const valBadge = it.md_verdict
+                ? `<span class="pill ok">${esc(it.md_verdict)}</span>`
+                : (it.audit_verdict ? `<span class="pill neutral">${esc(it.audit_verdict)}</span>` : "—");
+              return `
+                <tr>
+                  <td><strong>${esc((it.target_id || "").toUpperCase())}</strong></td>
+                  <td><strong>${esc(it.name || it.mol_id)}</strong><div style="font-size:11px;color:var(--muted)">${esc(it.source || "")}</div></td>
+                  <td>${stk} ${casStr} ${vendLink}${vendStr}</td>
+                  <td class="mono">${esc(scores)}</td>
+                  <td class="mono">${esc(leStr)}</td>
+                  <td>${valBadge}</td>
+                </tr>`;
+            }).join("")}
+          </tbody>
+        </table>`;
+    }
+  }
+
+  // 2. 1-Click Lab Packs Grid
+  const lpGrid = document.getElementById("labPacksGrid");
+  const packs = (DATA && DATA.lab_packs) ? DATA.lab_packs : [];
+  if (lpGrid) {
+    if (!packs.length) {
+      lpGrid.innerHTML = `<div style="font-size:13px;color:var(--muted)">${fr ? "Packs Labo en génération…" : "Lab packs building…"}</div>`;
+    } else {
+      lpGrid.innerHTML = packs.map(lp => `
+        <div class="pack-card">
+          <div>
+            <div class="pack-head">
+              <strong>${esc(lp.name)}</strong>
+              <span class="pill ok">AUROC ${esc(lp.auroc)}</span>
+            </div>
+            <div class="pack-meta" style="margin-top:6px">
+              ${lp.n_candidates} ${fr ? "candidats" : "candidates"} (${lp.n_in_stock} ${fr ? "en stock" : "in stock"}) · ${lp.n_poses} ${fr ? "poses 3D" : "3D poses"}${lp.n_sar_rows ? ` · ${lp.n_sar_rows} ${fr ? "lignes SAR" : "SAR rows"}` : ""}
+            </div>
+            <div class="pack-proto" style="margin-top:8px">
+              <strong>${fr ? "Contrôle +" : "Positive ctrl"} :</strong> ${esc(lp.positive_control)}
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px">
+            <a class="btn-primary" style="padding:7px 13px;font-size:12.5px" href="${esc(lp.zip_rel)}">📦 ${fr ? "Télécharger .zip" : "Download .zip"} (${lp.size_kb} ${fr ? "Ko" : "KB"})</a>
+            <a class="btn-mini" href="observatory.html?target=${esc(lp.target_id)}">${fr ? "Vue 3D" : "3D View"} →</a>
+          </div>
+        </div>
+      `).join("");
+    }
+  }
+
+  // 3. Wet-Lab Ledger
+  const lWrap = document.getElementById("ledgerTableWrap");
+  const entries = (DATA && DATA.wetlab_ledger && DATA.wetlab_ledger.entries) ? DATA.wetlab_ledger.entries : [];
+  if (lWrap) {
+    if (!entries.length) {
+      lWrap.innerHTML = "";
+    } else {
+      lWrap.innerHTML = `
+        <table class="lab-table">
+          <thead>
+            <tr>
+              <th>${fr ? "Cible" : "Target"}</th>
+              <th>${fr ? "Composé" : "Compound"}</th>
+              <th>${fr ? "Statut paillasse" : "Bench Status"}</th>
+              <th>${fr ? "Protocole & Sourcing" : "Assay & Sourcing"}</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${entries.map(e => {
+              const cls = e.status === "ACTIVE" ? "ok" : (e.status === "INACTIVE" ? "warn" : "neutral");
+              return `
+                <tr>
+                  <td><strong>${esc(e.target_name || e.target_id)}</strong></td>
+                  <td><strong>${esc(e.compound_name || e.compound_id)}</strong><div style="font-size:11px;color:var(--muted)"><code>${esc(e.compound_id)}</code></div></td>
+                  <td><span class="pill ${cls}">${esc(e.status)}</span><div style="font-size:11.5px;margin-top:4px">${esc(e.measured_ic50 || "")}</div></td>
+                  <td><div style="font-size:12.5px">${esc(e.assay || "")}</div><div style="font-size:11.5px;color:var(--muted);margin-top:3px">${esc(e.sourcing || "")}</div></td>
+                </tr>`;
+            }).join("")}
+          </tbody>
+        </table>`;
+    }
+  }
+}
+
+function copyBibtex() {
+  const txt = (document.getElementById("bibBlock") || {}).textContent || "";
+  if (!txt) return;
+  navigator.clipboard.writeText(txt).then(() => {
+    const btn = document.getElementById("copyBibBtn");
+    if (btn) {
+      const old = btn.textContent;
+      btn.textContent = activeLang === "fr" ? "✓ Copié !" : "✓ Copied!";
+      setTimeout(() => { btn.textContent = old; }, 1600);
+    }
+  }).catch(() => {});
+}
 
 function setLang(lang) {
   activeLang = (lang === "fr") ? "fr" : "en";
@@ -315,6 +535,7 @@ function setLang(lang) {
     const k = el.getAttribute("data-i18n-html");
     if (dict[k] !== undefined) el.innerHTML = dict[k];
   });
+  renderDynamicWetlab();
 }
 
 window.addEventListener("DOMContentLoaded", () => setLang(activeLang));

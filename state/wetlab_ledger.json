@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "updated_at_utc": "2026-12-09T14:00:00+00:00",
+  "submissions_endpoint": "https://rvqgaonrtfehgjzodpzc.supabase.co/rest/v1/rpc/oad_submit_wetlab_result",
+  "entries": [
+    {
+      "result_id": "priority_15pgdh_losmapimod",
+      "compound_id": "15pgdh_BROAD_02565",
+      "compound_name": "Losmapimod",
+      "target_id": "15pgdh",
+      "target_name": "15-PGDH (HPGD)",
+      "sourcing": "IN_STOCK_PRIORITY_1 (MedChemExpress / Ambeed / LGC Standards · CID 11552706)",
+      "assay": "Recombinant human 15-PGDH (PGE2 + NAD+ -> NADH 340/460 nm) vs SW033291 (IC50 1.5 nM)",
+      "status": "AWAITING_BENCH_ASSAY",
+      "measured_ic50": "Pending external lab validation",
+      "notes": "Priority #1 repurposing test (zero custom synthesis cost): Boltz-2 86.6% (ipTM 0.97), 3x2 ns explicit-water MD stable."
+    },
+    {
+      "result_id": "priority_15pgdh_ai_peri_08",
+      "compound_id": "15pgdh_AI_PERI_08",
+      "compound_name": "AI_PERI_08",
+      "target_id": "15pgdh",
+      "target_name": "15-PGDH (HPGD)",
+      "sourcing": "Custom 1-step synthesis (CID 0, -COO- pH 7.4 peripheral analog)",
+      "assay": "Recombinant human 15-PGDH vs SW033291 (IC50 1.5 nM)",
+      "status": "AWAITING_BENCH_ASSAY",
+      "measured_ic50": "Pending external lab validation",
+      "notes": "Boltz-2 81.3% (ipTM 0.98), explicit-water MD stable (52.5 pocket contacts)."
+    },
+    {
+      "result_id": "priority_cd38_w3_02",
+      "compound_id": "cd38_CD38_W3_02",
+      "compound_name": "CD38_W3_02",
+      "target_id": "cd38",
+      "target_name": "CD38 (NADase)",
+      "sourcing": "Custom synthesis (novel phthalazinone, CID 0)",
+      "assay": "Recombinant human CD38 (epsilon-NAD+ fluorogenic) vs 78c (IC50 ~5-7 nM)",
+      "status": "AWAITING_BENCH_ASSAY",
+      "measured_ic50": "Pending external lab validation",
+      "notes": "3x2 ns explicit-water MD STABLE_EXPLICIT (2.083 +/- 0.218 A, MM-GBSA -28.12 +/- 3.98 kcal/mol, H-bonds 70.3%)."
+    },
+    {
+      "result_id": "priority_nlrp3_w3_12",
+      "compound_id": "nlrp3_NLRP3_W3_12",
+      "compound_name": "NLRP3_W3_12",
+      "target_id": "nlrp3",
+      "target_name": "NLRP3 (NACHT)",
+      "sourcing": "Custom synthesis (novel sulfur-free furo-tetrazole, CID 0)",
+      "assay": "THP-1 / BMDM macrophages (LPS + nigericin -> IL-1beta ELISA) vs MCC950 (IC50 ~7.5 nM)",
+      "status": "AWAITING_BENCH_ASSAY",
+      "measured_ic50": "Pending external lab validation",
+      "notes": "Boltz-2 (+ADP) 53.7% (ipTM 0.93), explicit-water MD STABLE_EXPLICIT (1.48 A)."
+    }
+  ]
+}

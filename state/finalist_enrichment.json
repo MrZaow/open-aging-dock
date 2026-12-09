@@ -5,8 +5,8 @@
     "mol_id": "BROAD_02565",
     "name": "losmapimod",
     "smiles": "Cc1c(F)cc(C(=O)NC2CC2)cc1-c1ccc(C(=O)NCC(C)(C)C)cn1",
-    "schema_version": 1,
-    "enriched_at_utc": "2026-12-07T11:03:54.244272+00:00",
+    "schema_version": 2,
+    "enriched_at_utc": "2026-12-09T14:14:54.566750+00:00",
     "admet": {
       "ph74_smiles": "Cc1c(F)cc(C(=O)NC2CC2)cc1-c1ccc(C(=O)NCC(C)(C)C)cn1",
       "formal_charge": 0,
@@ -135,22 +135,139 @@
       }
     },
     "retrosynthesis": {
-      "status": "in_stock_whole_molecule",
-      "n_steps": 0,
-      "route_fr": "Disponible tel quel sur catalogue commercial (aucune synth\u00e8se requise)",
-      "route_en": "Available as whole catalog compound (no custom synthesis required)",
-      "pubchem_cid": 11552706,
-      "vendors_url": "https://pubchem.ncbi.nlm.nih.gov/compound/11552706#section=Chemical-Vendors",
+      "status": "retrosynthesis_1_2_steps",
+      "rule": "amide",
+      "n_steps": 1,
+      "route_fr": "Couplage amide (HATU/DIPEA, 1 \u00e9tape)",
+      "route_en": "Amide coupling (HATU/DIPEA, 1 step)",
+      "pubchem_cid": 0,
+      "cas": "",
+      "has_vendors": false,
+      "top_vendors": [],
+      "vendors_url": "",
+      "n_blocks_found_pubchem": 0,
       "building_blocks": [
         {
-          "smiles": "Cc1c(F)cc(C(=O)NC2CC2)cc1-c1ccc(C(=O)NCC(C)(C)C)cn1",
-          "pubchem_cid": 11552706,
-          "inchikey": "KKYABQBFGDZVNQ-UHFFFAOYSA-N",
-          "iupac_name": "6-[5-(cyclopropylcarbamoyl)-3-fluoro-2-methylphenyl]-N-(2,2-dimethylpropyl)pyridine-3-carboxamide",
-          "has_vendors": true,
-          "vendors_url": "https://pubchem.ncbi.nlm.nih.gov/compound/11552706#section=Chemical-Vendors"
+          "smiles": "Cc1c(F)cc(C(=O)NC2CC2)cc1-c1ccc(C(=O)O)cn1",
+          "pubchem_cid": 0,
+          "cas": "",
+          "inchikey": "",
+          "iupac_name": "",
+          "has_vendors": false,
+          "vendor_count": 0,
+          "top_vendors": [],
+          "vendors_url": ""
+        },
+        {
+          "smiles": "CC(C)(C)CN",
+          "pubchem_cid": 0,
+          "cas": "",
+          "inchikey": "",
+          "iupac_name": "",
+          "has_vendors": false,
+          "vendor_count": 0,
+          "top_vendors": [],
+          "vendors_url": ""
         }
       ]
+    },
+    "sourcing": {
+      "in_stock": true,
+      "pubchem_cid": 11552706,
+      "cas": "585543-15-3",
+      "top_vendors": [
+        "PubChem"
+      ],
+      "vendors_url": "https://pubchem.ncbi.nlm.nih.gov/compound/11552706#section=Chemical-Vendors"
+    },
+    "scoring": {
+      "vina_kcal": -10.022,
+      "vinardo_kcal": -6.76,
+      "dual_consensus_kcal": -8.39,
+      "n_heavy_atoms": 28,
+      "le": 0.358,
+      "lle": 3.49
+    },
+    "sar_panel": {
+      "analogs": [
+        {
+          "id": "SAR_aryl_F_1",
+          "pubchem_cid": 0,
+          "smiles": "Cc1c(-c2ccc(C(=O)NCC(C)(C)C)cn2)cc(C(=O)NC2CC2)c(F)c1F",
+          "inchi_key": "AXVXAKXTLWYNRB-UHFFFAOYSA-N",
+          "tanimoto_to_lead": 0.75,
+          "origin": "RDKit-aryl_F",
+          "role": "sar_analog",
+          "vina_kcal": -10.446,
+          "vinardo_kcal": -6.433,
+          "le": 0.36,
+          "cas": "",
+          "has_vendors": false,
+          "top_vendors": [],
+          "vendors_url": ""
+        },
+        {
+          "id": "SAR_aryl_F_5",
+          "pubchem_cid": 0,
+          "smiles": "Cc1c(F)cc(C(=O)NC2CC2)cc1-c1ccc(C(=O)NCC(C)(C)C)c(F)n1",
+          "inchi_key": "QZSQOBGMPMITMW-UHFFFAOYSA-N",
+          "tanimoto_to_lead": 0.721,
+          "origin": "RDKit-aryl_F",
+          "role": "sar_analog",
+          "vina_kcal": -10.317,
+          "vinardo_kcal": -7.059,
+          "le": 0.356,
+          "cas": "",
+          "has_vendors": false,
+          "top_vendors": [],
+          "vendors_url": ""
+        },
+        {
+          "id": "SAR_aryl_F_4",
+          "pubchem_cid": 0,
+          "smiles": "Cc1c(F)cc(C(=O)NC2CC2)cc1-c1cc(F)c(C(=O)NCC(C)(C)C)cn1",
+          "inchi_key": "DIYKQGCQSZUUOF-UHFFFAOYSA-N",
+          "tanimoto_to_lead": 0.776,
+          "origin": "RDKit-aryl_F",
+          "role": "sar_analog",
+          "vina_kcal": -10.083,
+          "vinardo_kcal": -6.932,
+          "le": 0.348,
+          "cas": "",
+          "has_vendors": false,
+          "top_vendors": [],
+          "vendors_url": ""
+        },
+        {
+          "id": "SAR_aryl_Me_6",
+          "pubchem_cid": 0,
+          "smiles": "Cc1c(C(=O)NC2CC2)cc(-c2ccc(C(=O)NCC(C)(C)C)cn2)c(C)c1F",
+          "inchi_key": "JFNKQTZFHXMUGH-UHFFFAOYSA-N",
+          "tanimoto_to_lead": 0.75,
+          "origin": "RDKit-aryl_Me",
+          "role": "sar_analog",
+          "vina_kcal": -10.079,
+          "vinardo_kcal": -6.732,
+          "le": 0.348,
+          "cas": "",
+          "has_vendors": false,
+          "top_vendors": [],
+          "vendors_url": ""
+        }
+      ],
+      "negative_control": {
+        "id": "NEG_N_methyl_amide_blocker",
+        "role": "negative_control",
+        "smiles": "Cc1c(F)cc(C(=O)N(C)C2CC2)cc1-c1ccc(C(=O)NCC(C)(C)C)cn1",
+        "vina_kcal": -9.624,
+        "delta_vina_kcal": 0.4,
+        "le": 0.332,
+        "pubchem_cid": 0,
+        "cas": "",
+        "has_vendors": false,
+        "origin": "RDKit-N_methyl_amide_blocker",
+        "rationale": "N-methylation removes amide/amine NH hydrogen-bond donor in pocket"
+      }
     }
   },
   "15pgdh_AI_PERI_08": {
@@ -159,8 +276,8 @@
     "mol_id": "AI_PERI_08",
     "name": "AI_PERI_08",
     "smiles": "O=C(O)c1ccc(CC2CCN(C(=O)c3cc4c(O)cccc4[nH]3)CC2)cc1",
-    "schema_version": 1,
-    "enriched_at_utc": "2026-12-07T10:54:33.488326+00:00",
+    "schema_version": 2,
+    "enriched_at_utc": "2026-12-09T14:17:34.081534+00:00",
     "admet": {
       "ph74_smiles": "O=C([O-])c1ccc(CC2CCN(C(=O)c3cc4c(O)cccc4[nH]3)CC2)cc1",
       "formal_charge": -1,
@@ -261,25 +378,132 @@
       "n_steps": 1,
       "route_fr": "Couplage amide (HATU/DIPEA, 1 \u00e9tape)",
       "route_en": "Amide coupling (HATU/DIPEA, 1 step)",
-      "n_blocks_found_pubchem": 2,
+      "pubchem_cid": 0,
+      "cas": "",
+      "has_vendors": false,
+      "top_vendors": [],
+      "vendors_url": "",
+      "n_blocks_found_pubchem": 0,
       "building_blocks": [
         {
           "smiles": "O=C(O)c1cc2c(O)cccc2[nH]1",
-          "pubchem_cid": 14859101,
-          "inchikey": "IVVRSMJJVHKMFO-UHFFFAOYSA-N",
-          "iupac_name": "4-hydroxy-1H-indole-2-carboxylic acid",
-          "has_vendors": true,
-          "vendors_url": "https://pubchem.ncbi.nlm.nih.gov/compound/14859101#section=Chemical-Vendors"
+          "pubchem_cid": 0,
+          "cas": "",
+          "inchikey": "",
+          "iupac_name": "",
+          "has_vendors": false,
+          "vendor_count": 0,
+          "top_vendors": [],
+          "vendors_url": ""
         },
         {
           "smiles": "O=C(O)c1ccc(CC2CCNCC2)cc1",
-          "pubchem_cid": 20083401,
-          "inchikey": "AYRUFIFPKQIBRY-UHFFFAOYSA-N",
-          "iupac_name": "4-(piperidin-4-ylmethyl)benzoic acid",
-          "has_vendors": true,
-          "vendors_url": "https://pubchem.ncbi.nlm.nih.gov/compound/20083401#section=Chemical-Vendors"
+          "pubchem_cid": 0,
+          "cas": "",
+          "inchikey": "",
+          "iupac_name": "",
+          "has_vendors": false,
+          "vendor_count": 0,
+          "top_vendors": [],
+          "vendors_url": ""
         }
       ]
+    },
+    "sourcing": {
+      "in_stock": false,
+      "pubchem_cid": 0,
+      "cas": "",
+      "top_vendors": [],
+      "vendors_url": ""
+    },
+    "scoring": {
+      "vina_kcal": -10.804,
+      "vinardo_kcal": -6.685,
+      "dual_consensus_kcal": -8.74,
+      "n_heavy_atoms": 28,
+      "le": 0.386,
+      "lle": 4.25
+    },
+    "sar_panel": {
+      "analogs": [
+        {
+          "id": "SAR_aryl_F_4",
+          "pubchem_cid": 0,
+          "smiles": "O=C(O)c1ccc(CC2CCN(C(=O)c3cc4c(O)c(F)ccc4[nH]3)CC2)cc1",
+          "inchi_key": "XRMCWBGQQOOZPO-UHFFFAOYSA-N",
+          "tanimoto_to_lead": 0.724,
+          "origin": "RDKit-aryl_F",
+          "role": "sar_analog",
+          "vina_kcal": -11.305,
+          "vinardo_kcal": -6.682,
+          "le": 0.39,
+          "cas": "",
+          "has_vendors": false,
+          "top_vendors": [],
+          "vendors_url": ""
+        },
+        {
+          "id": "SAR_aryl_F_2",
+          "pubchem_cid": 0,
+          "smiles": "O=C(O)c1ccc(CC2CCN(C(=O)c3cc4c(O)cccc4[nH]3)CC2)c(F)c1",
+          "inchi_key": "YEHKPZJBAMGUIW-UHFFFAOYSA-N",
+          "tanimoto_to_lead": 0.759,
+          "origin": "RDKit-aryl_F",
+          "role": "sar_analog",
+          "vina_kcal": -11.281,
+          "vinardo_kcal": -6.743,
+          "le": 0.389,
+          "cas": "",
+          "has_vendors": false,
+          "top_vendors": [],
+          "vendors_url": ""
+        },
+        {
+          "id": "SAR_aryl_F_6",
+          "pubchem_cid": 0,
+          "smiles": "O=C(O)c1ccc(CC2CCN(C(=O)c3cc4c(O)ccc(F)c4[nH]3)CC2)cc1",
+          "inchi_key": "UUSFUXBMLWZMQH-UHFFFAOYSA-N",
+          "tanimoto_to_lead": 0.695,
+          "origin": "RDKit-aryl_F",
+          "role": "sar_analog",
+          "vina_kcal": -11.2,
+          "vinardo_kcal": -6.736,
+          "le": 0.386,
+          "cas": "",
+          "has_vendors": false,
+          "top_vendors": [],
+          "vendors_url": ""
+        },
+        {
+          "id": "SAR_aryl_F_3",
+          "pubchem_cid": 0,
+          "smiles": "O=C(O)c1ccc(CC2CCN(C(=O)c3[nH]c4cccc(O)c4c3F)CC2)cc1",
+          "inchi_key": "OHWRWXBYNYUGBA-UHFFFAOYSA-N",
+          "tanimoto_to_lead": 0.639,
+          "origin": "RDKit-aryl_F",
+          "role": "sar_analog",
+          "vina_kcal": -10.895,
+          "vinardo_kcal": -6.444,
+          "le": 0.376,
+          "cas": "",
+          "has_vendors": false,
+          "top_vendors": [],
+          "vendors_url": ""
+        }
+      ],
+      "negative_control": {
+        "id": "NEG_tBu_ester_COOH",
+        "role": "negative_control",
+        "smiles": "CC(C)(C)OC(=O)c1ccc(CC2CCN(C(=O)c3cc4c(O)cccc4[nH]3)CC2)cc1",
+        "vina_kcal": -10.018,
+        "delta_vina_kcal": 0.79,
+        "le": 0.313,
+        "pubchem_cid": 0,
+        "cas": "",
+        "has_vendors": false,
+        "origin": "RDKit-tBu_ester_COOH",
+        "rationale": "tert-Butyl ester masks catalytic -COOH H-bond/salt-bridge interaction"
+      }
     }
   },
   "cd38_CD38_W3_02": {
@@ -288,8 +512,8 @@
     "mol_id": "CD38_W3_02",
     "name": "CD38_W3_02",
     "smiles": "COCCO[C@H]1CC[C@H](Nc2n[nH]c(=O)c3c(C)cc(-c4cncs4)cc23)CC1",
-    "schema_version": 1,
-    "enriched_at_utc": "2026-12-07T10:57:37.665523+00:00",
+    "schema_version": 2,
+    "enriched_at_utc": "2026-12-09T14:20:12.413193+00:00",
     "admet": {
       "ph74_smiles": "COCCO[C@H]1CC[C@H](Nc2n[nH]c(=O)c3c(C)cc(-c4cncs4)cc23)CC1",
       "formal_charge": 0,
@@ -385,25 +609,137 @@
       "n_steps": 2,
       "route_fr": "Couplage SNAr / Buchwald-Hartwig (1\u20132 \u00e9tapes)",
       "route_en": "SNAr / Buchwald-Hartwig coupling (1\u20132 steps)",
-      "n_blocks_found_pubchem": 1,
+      "pubchem_cid": 0,
+      "cas": "",
+      "has_vendors": false,
+      "top_vendors": [],
+      "vendors_url": "",
+      "n_blocks_found_pubchem": 0,
       "building_blocks": [
         {
           "smiles": "Cc1cc(-c2cncs2)cc2c(Cl)n[nH]c(=O)c12",
           "pubchem_cid": 0,
+          "cas": "",
           "inchikey": "",
           "iupac_name": "",
           "has_vendors": false,
+          "vendor_count": 0,
+          "top_vendors": [],
           "vendors_url": ""
         },
         {
           "smiles": "COCCO[C@H]1CC[C@H](N)CC1",
-          "pubchem_cid": 45091173,
-          "inchikey": "YFUKJAYFLVIFPJ-UHFFFAOYSA-N",
-          "iupac_name": "4-(2-methoxyethoxy)cyclohexan-1-amine",
-          "has_vendors": true,
-          "vendors_url": "https://pubchem.ncbi.nlm.nih.gov/compound/45091173#section=Chemical-Vendors"
+          "pubchem_cid": 0,
+          "cas": "",
+          "inchikey": "",
+          "iupac_name": "",
+          "has_vendors": false,
+          "vendor_count": 0,
+          "top_vendors": [],
+          "vendors_url": ""
         }
       ]
+    },
+    "sourcing": {
+      "in_stock": false,
+      "pubchem_cid": 0,
+      "cas": "",
+      "top_vendors": [],
+      "vendors_url": ""
+    },
+    "scoring": {
+      "vina_kcal": -10.159,
+      "vinardo_kcal": -6.877,
+      "dual_consensus_kcal": -8.52,
+      "n_heavy_atoms": 29,
+      "le": 0.35,
+      "lle": 3.71
+    },
+    "sar_panel": {
+      "analogs": [
+        {
+          "id": "SAR_aryl_F_1",
+          "pubchem_cid": 0,
+          "smiles": "COCCO[C@H]1CC[C@H](Nc2n[nH]c(=O)c3c(C)c(F)c(-c4cncs4)cc23)CC1",
+          "inchi_key": "HJCCNEVXKHDYCA-HDJSIYSDSA-N",
+          "tanimoto_to_lead": 0.743,
+          "origin": "RDKit-aryl_F",
+          "role": "sar_analog",
+          "vina_kcal": -10.682,
+          "vinardo_kcal": -7.408,
+          "le": 0.356,
+          "cas": "",
+          "has_vendors": false,
+          "top_vendors": [],
+          "vendors_url": ""
+        },
+        {
+          "id": "SAR_aryl_F_2",
+          "pubchem_cid": 0,
+          "smiles": "COCCO[C@H]1CC[C@H](Nc2n[nH]c(=O)c3c(C)cc(-c4scnc4F)cc23)CC1",
+          "inchi_key": "FZORUCIPJDKBFQ-SHTZXODSSA-N",
+          "tanimoto_to_lead": 0.729,
+          "origin": "RDKit-aryl_F",
+          "role": "sar_analog",
+          "vina_kcal": -10.439,
+          "vinardo_kcal": -7.966,
+          "le": 0.348,
+          "cas": "",
+          "has_vendors": false,
+          "top_vendors": [],
+          "vendors_url": ""
+        },
+        {
+          "id": "SAR_aryl_F_3",
+          "pubchem_cid": 0,
+          "smiles": "COCCO[C@H]1CC[C@H](Nc2n[nH]c(=O)c3c(C)cc(-c4cnc(F)s4)cc23)CC1",
+          "inchi_key": "ORSPOXNEGPUFPB-SHTZXODSSA-N",
+          "tanimoto_to_lead": 0.754,
+          "origin": "RDKit-aryl_F",
+          "role": "sar_analog",
+          "vina_kcal": -9.895,
+          "vinardo_kcal": -5.093,
+          "le": 0.33,
+          "cas": "",
+          "has_vendors": false,
+          "top_vendors": [],
+          "vendors_url": ""
+        },
+        {
+          "id": "SAR_aryl_Me_5",
+          "pubchem_cid": 0,
+          "smiles": "COCCO[C@H]1CC[C@H](Nc2n[nH]c(=O)c3c(C)c(C)c(-c4cncs4)cc23)CC1",
+          "inchi_key": "WPZGKXIRMSVBIZ-WKILWMFISA-N",
+          "tanimoto_to_lead": 0.776,
+          "origin": "RDKit-aryl_Me",
+          "role": "sar_analog",
+          "vina_kcal": -9.681,
+          "vinardo_kcal": -6.448,
+          "le": 0.323,
+          "cas": "",
+          "has_vendors": false,
+          "top_vendors": [],
+          "vendors_url": ""
+        }
+      ],
+      "negative_control": {
+        "id": "SAR_aryl_Me_6",
+        "pubchem_cid": 0,
+        "smiles": "COCCO[C@H]1CC[C@H](Nc2n[nH]c(=O)c3c(C)cc(-c4scnc4C)cc23)CC1",
+        "inchi_key": "UWCNGHSXUSGWIV-QAQDUYKDSA-N",
+        "tanimoto_to_lead": 0.75,
+        "origin": "RDKit-aryl_Me",
+        "role": "negative_control",
+        "vina_kcal": -8.152,
+        "vinardo_kcal": -5.153,
+        "le": 0.272,
+        "cas": "",
+        "has_vendors": false,
+        "top_vendors": [],
+        "vendors_url": "",
+        "delta_vina_kcal": 2.01,
+        "rationale": "Close structural analog (0.75 Tanimoto) predicted +2.01 kcal/mol weaker than lead \u2014 empirical negative control."
+      }
     }
   },
   "nlrp3_NLRP3_W3_12": {
@@ -412,8 +748,8 @@
     "mol_id": "NLRP3_W3_12",
     "name": "NLRP3_W3_12",
     "smiles": "Cc1oc(-c2nn[nH]n2)cc1C(=O)Nc1ccc2c(c1)CCC(C)(C)O2",
-    "schema_version": 1,
-    "enriched_at_utc": "2026-12-07T11:05:38.946553+00:00",
+    "schema_version": 2,
+    "enriched_at_utc": "2026-12-09T14:21:44.726014+00:00",
     "admet": {
       "ph74_smiles": "Cc1oc(-c2nn[n-]n2)cc1C(=O)Nc1ccc2c(c1)CCC(C)(C)O2",
       "formal_charge": -1,
@@ -507,25 +843,132 @@
       "n_steps": 1,
       "route_fr": "Couplage amide (HATU/DIPEA, 1 \u00e9tape)",
       "route_en": "Amide coupling (HATU/DIPEA, 1 step)",
-      "n_blocks_found_pubchem": 1,
+      "pubchem_cid": 0,
+      "cas": "",
+      "has_vendors": false,
+      "top_vendors": [],
+      "vendors_url": "",
+      "n_blocks_found_pubchem": 0,
       "building_blocks": [
         {
           "smiles": "Cc1oc(-c2nn[nH]n2)cc1C(=O)O",
           "pubchem_cid": 0,
+          "cas": "",
           "inchikey": "",
           "iupac_name": "",
           "has_vendors": false,
+          "vendor_count": 0,
+          "top_vendors": [],
           "vendors_url": ""
         },
         {
           "smiles": "CC1(C)CCc2cc(N)ccc2O1",
-          "pubchem_cid": 13466480,
-          "inchikey": "ALGAZPMCTIRYFW-UHFFFAOYSA-N",
-          "iupac_name": "2,2-dimethyl-3,4-dihydrochromen-6-amine",
-          "has_vendors": true,
-          "vendors_url": "https://pubchem.ncbi.nlm.nih.gov/compound/13466480#section=Chemical-Vendors"
+          "pubchem_cid": 0,
+          "cas": "",
+          "inchikey": "",
+          "iupac_name": "",
+          "has_vendors": false,
+          "vendor_count": 0,
+          "top_vendors": [],
+          "vendors_url": ""
         }
       ]
+    },
+    "sourcing": {
+      "in_stock": false,
+      "pubchem_cid": 0,
+      "cas": "",
+      "top_vendors": [],
+      "vendors_url": ""
+    },
+    "scoring": {
+      "vina_kcal": -8.802,
+      "vinardo_kcal": -6.15,
+      "dual_consensus_kcal": -7.48,
+      "n_heavy_atoms": 26,
+      "le": 0.339,
+      "lle": 3.33
+    },
+    "sar_panel": {
+      "analogs": [
+        {
+          "id": "SAR_aryl_Me_6",
+          "pubchem_cid": 0,
+          "smiles": "Cc1cc2c(cc1NC(=O)c1cc(-c3nn[nH]n3)oc1C)CCC(C)(C)O2",
+          "inchi_key": "QFEQQHLSEZGUGG-UHFFFAOYSA-N",
+          "tanimoto_to_lead": 0.75,
+          "origin": "RDKit-aryl_Me",
+          "role": "sar_analog",
+          "vina_kcal": -9.45,
+          "vinardo_kcal": -6.654,
+          "le": 0.35,
+          "cas": "",
+          "has_vendors": false,
+          "top_vendors": [],
+          "vendors_url": ""
+        },
+        {
+          "id": "SAR_aryl_F_4",
+          "pubchem_cid": 0,
+          "smiles": "Cc1oc(-c2nn[nH]n2)cc1C(=O)Nc1ccc2c(c1F)CCC(C)(C)O2",
+          "inchi_key": "JNVLFHFSOXOUDY-UHFFFAOYSA-N",
+          "tanimoto_to_lead": 0.691,
+          "origin": "RDKit-aryl_F",
+          "role": "sar_analog",
+          "vina_kcal": -9.117,
+          "vinardo_kcal": -6.07,
+          "le": 0.338,
+          "cas": "",
+          "has_vendors": false,
+          "top_vendors": [],
+          "vendors_url": ""
+        },
+        {
+          "id": "SAR_aryl_F_1",
+          "pubchem_cid": 0,
+          "smiles": "Cc1oc(-c2nn[nH]n2)c(F)c1C(=O)Nc1ccc2c(c1)CCC(C)(C)O2",
+          "inchi_key": "UHIKJFJPWNRGPD-UHFFFAOYSA-N",
+          "tanimoto_to_lead": 0.691,
+          "origin": "RDKit-aryl_F",
+          "role": "sar_analog",
+          "vina_kcal": -9.105,
+          "vinardo_kcal": -6.149,
+          "le": 0.337,
+          "cas": "",
+          "has_vendors": false,
+          "top_vendors": [],
+          "vendors_url": ""
+        },
+        {
+          "id": "SAR_aryl_F_3",
+          "pubchem_cid": 0,
+          "smiles": "Cc1oc(-c2nn[nH]n2)cc1C(=O)Nc1cc(F)c2c(c1)CCC(C)(C)O2",
+          "inchi_key": "KLQNACHETVZGLQ-UHFFFAOYSA-N",
+          "tanimoto_to_lead": 0.727,
+          "origin": "RDKit-aryl_F",
+          "role": "sar_analog",
+          "vina_kcal": -9.09,
+          "vinardo_kcal": -6.338,
+          "le": 0.337,
+          "cas": "",
+          "has_vendors": false,
+          "top_vendors": [],
+          "vendors_url": ""
+        }
+      ],
+      "negative_control": {
+        "id": "NEG_N_methyl_amide_blocker",
+        "role": "negative_control",
+        "smiles": "Cc1oc(-c2nn[nH]n2)cc1C(=O)N(C)c1ccc2c(c1)CCC(C)(C)O2",
+        "vina_kcal": -9.127,
+        "delta_vina_kcal": -0.33,
+        "le": 0.338,
+        "pubchem_cid": 0,
+        "cas": "",
+        "has_vendors": false,
+        "origin": "RDKit-N_methyl_amide_blocker",
+        "rationale": "N-methylation removes amide/amine NH hydrogen-bond donor in pocket"
+      }
     }
   }
 }

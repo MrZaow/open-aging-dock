@@ -131,6 +131,7 @@ def compute_autobalance_plan(
         "de_novo_design": de_novo_quota,
         "deep_red_team": 15 if regime == "ai_surplus" else 5,
         "synthesis_dossier": 15 if regime == "ai_surplus" else 5,
+        "sar_panel": 10 if regime == "ai_surplus" else 5,
         "target_unblock": 10,
     }
 
@@ -266,6 +267,7 @@ def build_balanced_ai_tasks(
         str(k): int(v or 0) for k, v in (tel.get("report_counts_by_candidate") or {}).items()
     }
     synthesis_done = {str(x) for x in (tel.get("synthesis_done_candidates") or []) if x}
+    sar_done = {str(x) for x in (tel.get("sar_panel_done_candidates") or []) if x}
 
     tasks_out: list[dict[str, Any]] = []
 
@@ -354,6 +356,7 @@ def build_balanced_ai_tasks(
     design_pool: list[tuple[int, float, dict[str, Any]]] = []
     deep_red_pool: list[tuple[int, int, float, dict[str, Any]]] = []
     synthesis_pool: list[tuple[int, float, dict[str, Any]]] = []
+    sar_pool: list[tuple[int, float, dict[str, Any]]] = []
 
     for t in targets_out:
         if not t.get("benchmark_passed"):
@@ -477,15 +480,47 @@ def build_balanced_ai_tasks(
                     )
                 )
 
+            if (
+                pid not in sar_done
+                and av == "PROMISING_NOVEL"
+                and mdv in ("STABLE_EXPLICIT", "STABLE_BINDER")
+            ):
+                sar_pool.append(
+                    (
+                        0 if mdv == "STABLE_EXPLICIT" else 1,
+                        sc,
+                        {
+                            "task_key": f"sar_panel:{pid}",
+                            "task_type": "sar_panel",
+                            "candidate_id": pid,
+                            "target_id": tid,
+                            "target_name": t["name"],
+                            "mol_id": p["mol_id"],
+                            "name": p["name"],
+                            "smiles": p["smiles"],
+                            "residues": p.get("residues", ""),
+                            "consensus_kcal": p.get("consensus_kcal"),
+                            "md_verdict": mdv,
+                            "deliverables": [
+                                "4-5 matched commercially purchasable close analogs (CAS / PubChem CIDs)",
+                                "1 matched negative-control analog (blocks key polar contact or clashes in pocket)",
+                                "Testable SAR hypothesis explaining predicted potency cliff",
+                            ],
+                        },
+                    )
+                )
+
     red_team_pool.sort(key=lambda x: (x[0], x[1], x[2]))
     design_pool.sort(key=lambda x: (x[0], x[1]))
     deep_red_pool.sort(key=lambda x: (x[0], x[1], x[2]))
     synthesis_pool.sort(key=lambda x: (x[0], x[1]))
+    sar_pool.sort(key=lambda x: (x[0], x[1]))
 
     tasks_out.extend(x[3] for x in red_team_pool[: int(quotas.get("red_team_audit", 15))])
     tasks_out.extend(x[2] for x in design_pool[: int(quotas.get("de_novo_design", 15))])
     tasks_out.extend(x[3] for x in deep_red_pool[: int(quotas.get("deep_red_team", 5))])
     tasks_out.extend(x[2] for x in synthesis_pool[: int(quotas.get("synthesis_dossier", 5))])
+    tasks_out.extend(x[2] for x in sar_pool[: int(quotas.get("sar_panel", 5))])
 
     # Tier 8: target_unblock
     unblock_tasks: list[dict[str, Any]] = []

@@ -200,6 +200,7 @@ def run_vina_dock(
     seed: int = 42,
     cpu: int = 1,
     timeout_s: int = 180,
+    scoring: str = "vina",
 ) -> dict:
     """Run AutoDock Vina 1.2.7 deterministically in an isolated temp dir."""
     with tempfile.TemporaryDirectory() as tmpdir:
@@ -224,6 +225,8 @@ def run_vina_dock(
             "--seed", str(seed),
             "--out", str(out_path),
         ]
+        if scoring and scoring != "vina":
+            cmd.extend(["--scoring", str(scoring)])
         try:
             proc = subprocess.run(
                 cmd,
