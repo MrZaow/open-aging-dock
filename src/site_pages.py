@@ -5,6 +5,39 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+_FINALIST_2D_SMILES = {
+    "15pgdh_BROAD_02565": "Cc1c(F)cc(C(=O)NC2CC2)cc1-c1ccc(C(=O)NCC(C)(C)C)cn1",
+    "15pgdh_AI_PERI_08": "O=C(O)c1ccc(CC2CCN(C(=O)c3cc4c(O)cccc4[nH]3)CC2)cc1",
+    "cd38_CD38_W3_02": "COCCO[C@H]1CC[C@H](Nc2n[nH]c(=O)c3c(C)cc(-c4cncs4)cc23)CC1",
+    "nlrp3_NLRP3_W3_12": "Cc1oc(-c2nn[nH]n2)cc1C(=O)Nc1ccc2c(c1)CCC(C)(C)O2",
+}
+
+
+def _write_finalist_2d_svgs(docs_dir: Path) -> None:
+    """Render clean 2D chemical structure SVGs for priority candidates using RDKit."""
+    try:
+        from rdkit import Chem
+        from rdkit.Chem import AllChem
+        from rdkit.Chem.Draw import rdMolDraw2D
+    except ImportError:
+        return
+
+    out_dir = docs_dir / "mol_2d"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for mol_id, smiles in _FINALIST_2D_SMILES.items():
+        mol = Chem.MolFromSmiles(smiles)
+        if mol is None:
+            continue
+        AllChem.Compute2DCoords(mol)
+        drawer = rdMolDraw2D.MolDraw2DSVG(360, 160)
+        opts = drawer.drawOptions()
+        opts.clearBackground = False
+        opts.padding = 0.08
+        opts.bondLineWidth = 1.6
+        drawer.DrawMolecule(mol)
+        drawer.FinishDrawing()
+        (out_dir / f"{mol_id}.svg").write_text(drawer.GetDrawingText(), encoding="utf-8")
+
 
 def _render_nav(active_page: str) -> str:
     cls = lambda p: ' class="active"' if active_page == p else ""
@@ -56,6 +89,7 @@ def _render_footer() -> str:
         <a href="observatory.html" data-i18n="navObservatory">3D Explorer</a>
         <a href="method.html" data-i18n="navMethod">Method</a>
         <a href="join.html" data-i18n="navContribute">Contribute</a>
+        <a href="results.html#about" data-i18n="navAbout">About</a>
         <a href="mailto:contact@openaginglab.org">contact@openaginglab.org</a>
         <a href="https://github.com/MrZaow/open-aging-dock" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="join.txt" target="_blank">join.txt</a>
@@ -190,7 +224,9 @@ _COMMON_CSS = r"""    :root {
     .hero-home { max-width:860px; margin:0 auto 38px; padding:18px 0 8px; text-align:center; }
     .hero-home h1 { margin:16px 0 14px; font-family:var(--serif); font-weight:500; font-size:clamp(38px, 4.8vw, 56px); line-height:1.06; letter-spacing:-0.025em; color:var(--text); }
     .hero-home h1 em { font-style:italic; color:var(--accent-dark); font-weight:500; }
-    .hero-sub { font-size:17.5px; line-height:1.58; color:var(--text-2); margin:0 auto 26px; max-width:640px; }
+    .hero-sub { font-size:17.5px; line-height:1.58; color:var(--text-2); margin:0 auto 22px; max-width:640px; }
+    .hero-cta-row { display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap; margin:0 0 24px; }
+    .cmd-caption { font-size:13px; color:var(--muted); margin:0 0 10px; text-align:center; }
 
     /* Copyable Command Box (zero horizontal scrollbar) */
     .cmd-box { max-width:740px; margin:0 auto; text-align:left; }
@@ -301,6 +337,8 @@ _COMMON_CSS = r"""    :root {
     .lead-status { font-size:12.5px; font-weight:600; padding:4px 11px; border-radius:999px; white-space:nowrap; }
     .lead-status.stock { background:var(--accent-soft); color:var(--accent-hover); border:1px solid var(--accent-border); }
     .lead-status.custom { background:var(--warn-soft); color:var(--warn); border:1px solid var(--warn-border); }
+    .lead-mol-box { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:10px 12px; display:flex; align-items:center; justify-content:center; height:152px; }
+    .lead-mol-box img { max-width:100%; max-height:132px; width:auto; height:auto; display:block; }
     .lead-kpi-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; }
     .lead-kpi { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:10px 12px; min-width:0; }
     .lead-kpi-k { font-family:var(--mono); font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); }
@@ -477,6 +515,7 @@ const COMMON_I18N = {
     navObservatory: "3D Explorer",
     navMethod: "Method",
     navContribute: "Contribute",
+    navAbout: "About",
     footerTag: "Open-source computational & AI longevity lab",
     updatedPrefix: "Updated: ",
     copied: "Copied ✓",
@@ -490,6 +529,7 @@ const COMMON_I18N = {
     navObservatory: "Explorateur 3D",
     navMethod: "Méthode",
     navContribute: "Contribuer",
+    navAbout: "À propos",
     footerTag: "Laboratoire ouvert de chimie computationnelle & IA",
     updatedPrefix: "Mis à jour : ",
     copied: "Copié ✓",
@@ -842,7 +882,13 @@ def _build_index_html() -> str:
       <h1 data-i18n-html="heroTitleHtml">Open drug discovery for <em>healthy aging.</em></h1>
       <p class="hero-sub" data-i18n="heroSub">Volunteer PCs and AI test millions of molecules in 3D to find new medicines.</p>
 
+      <div class="hero-cta-row">
+        <a class="btn-primary" href="results.html" data-i18n="heroLabsBtn">For labs: 4 candidates &amp; dossiers →</a>
+        <a class="btn-secondary" href="observatory.html" data-i18n="hero3dBtn">Inspect molecules in 3D</a>
+      </div>
+
       <div class="cmd-box">
+        <div class="cmd-caption" data-i18n="cmdCaption">Or lend idle PC / AI compute in 10 seconds:</div>
         <div class="hero-cmd-bar">
           <div class="cmd-mode-slot">
             <div class="seg-track" role="group" aria-label="Quick start mode">
@@ -964,6 +1010,9 @@ const I18N = mergeI18n({
     colPoints: "Points",
     heroTitleHtml: "Open drug discovery for <em>healthy aging.</em>",
     heroSub: "Volunteer PCs and AI test millions of molecules in 3D to find new medicines.",
+    heroLabsBtn: "For labs: 4 candidates & dossiers →",
+    hero3dBtn: "Inspect molecules in 3D",
+    cmdCaption: "Or lend idle PC / AI compute in 10 seconds:",
     tabAgent: "AI Agent",
     tabPc: "My PC",
     copyBtn: "Copy",
@@ -1012,6 +1061,9 @@ const I18N = mergeI18n({
     colPoints: "Points",
     heroTitleHtml: "Découverte ouverte contre le <em>vieillissement.</em>",
     heroSub: "Ordinateurs et IA testent des millions de molécules en 3D pour trouver de futurs médicaments.",
+    heroLabsBtn: "Espace labos : 4 candidats & dossiers →",
+    hero3dBtn: "Explorer les molécules en 3D",
+    cmdCaption: "Ou prêtez un PC / agent IA en 10 secondes :",
     tabAgent: "Agent IA",
     tabPc: "Mon PC",
     copyBtn: "Copier",
@@ -1370,7 +1422,7 @@ window.addEventListener("DOMContentLoaded", init);
 def _build_results_html() -> str:
     head = _render_head(
         "Candidates &amp; Labs — OpenAgingLab",
-        "Validated aging-target candidates, catalog CAS compounds with Vina/Vinardo/LE scoring, 1-click PyMOL/SDF Lab Packs, open Wet-Lab Ledger, and 11-target benchmarks.",
+        "Pre-wet-lab in silico aging-target candidates, catalog CAS compounds with Vina/Vinardo/LE scoring, 1-click PyMOL/SDF Lab Packs, open Wet-Lab Ledger, and 11-target benchmarks.",
         "https://openaginglab.org/results.html",
         og_type="article",
         need_3dmol=False,
@@ -1380,8 +1432,8 @@ def _build_results_html() -> str:
   <main class="wrap">
     <section class="page-head">
       <div>
-        <h1 data-i18n-html="resPageTitle">Validated candidates &amp; <em>Lab Packs.</em></h1>
-        <p class="page-lead" data-i18n="resPageLead">Top candidates verified in 3D physics &amp; 37 °C water simulations, catalog CAS compounds, and downloadable SDF/PyMOL packs.</p>
+        <h1 data-i18n-html="resPageTitle"><em>In silico</em> candidates &amp; Lab Packs.</h1>
+        <p class="page-lead" data-i18n="resPageLead">Pre-wet-lab candidates verified in 3D physics &amp; 37 °C water simulations — awaiting bench IC50 confirmation, with catalog CAS sourcing and downloadable PyMOL packs.</p>
       </div>
       <div class="sub-mini" id="updatedAt"></div>
     </section>
@@ -1393,6 +1445,7 @@ def _build_results_html() -> str:
       <a class="jump-pill" href="#wetlab" data-i18n="jLedger">Wet-Lab Ledger</a>
       <a class="jump-pill" href="#benchmarks" data-i18n="jBench">11-Target Matrix</a>
       <a class="jump-pill" href="#cite" data-i18n="jCite">Cite &amp; Propose</a>
+      <a class="jump-pill" href="#about" data-i18n="jAbout">About &amp; License</a>
     </div>
 
     <section class="sec-block" id="lab-ready">
@@ -1456,10 +1509,10 @@ def _build_results_html() -> str:
           </div>
           <pre class="bib-pre" id="bibBlock">@software{OpenAgingLab_2026,
   title   = {OpenAgingLab: Distributed Physics &amp; AI Aging Drug Discovery},
-  author  = {OpenAgingLab Contributors},
+  author  = {Robin Lespagnard and OpenAgingLab Contributors},
   year    = {2026},
   url     = {https://openaginglab.org/},
-  license = {MIT}
+  license = {MIT (code) / CC0-1.0 (data)}
 }</pre>
           <button type="button" class="btn-secondary" id="copyBibBtn" onclick="copyBibtex()" data-i18n="copyBib">Copy BibTeX</button>
         </div>
@@ -1468,12 +1521,24 @@ def _build_results_html() -> str:
           <div>
             <h2 class="sec-title" style="font-size:23px;margin-bottom:8px" data-i18n="proposeTitle">Have an assay for an aging target?</h2>
             <p class="sub" style="margin:0 0 12px" data-i18n="proposeDesc">Send us a UniProt/PDB ID and 1–2 reference inhibitors. We run blind AUROC calibration and distributed virtual screening for free — academic labs keep full experimental leadership and open co-authorship.</p>
-            <p class="sub-mini" style="margin:0" data-i18n="charterMini">Belgium open-science initiative · Zero patents on published repurposing leads · 100% open poses &amp; negative data.</p>
+            <p class="sub-mini" style="margin:0" data-i18n="charterMini">Code MIT · Data &amp; structures CC0 1.0 · Zero patent claims · Open co-authorship.</p>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
             <a class="btn-primary" href="mailto:contact@openaginglab.org?subject=OpenAgingLab%20Target%20Proposal" data-i18n="proposeBtn">Propose a target (Email) →</a>
             <a class="btn-secondary" href="join.html" data-i18n="contribBtn">Contribute compute</a>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec-block" id="about" style="margin-bottom:16px">
+      <div class="panel" style="margin-bottom:0">
+        <h2 class="sec-title" style="font-size:23px;margin-bottom:10px" data-i18n="aboutTitle">About this initiative &amp; open licensing</h2>
+        <p class="sub" style="margin:0 0 14px;line-height:1.65" data-i18n-html="aboutBodyHtml">OpenAgingLab is an independent citizen open-science initiative founded in <strong>Liège, Belgium</strong> by <strong>Robin Lespagnard</strong>, with zero commercial backing or patent claims. Software is licensed under <strong>MIT</strong>, and all molecular structures, 3D poses, Lab Packs, and negative benchmark data are released into the public domain under <strong>CC0 1.0</strong> — freely usable for university MSc/PhD projects, wet-lab assays, and co-authored publications without IP friction.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn-mini" href="mailto:contact@openaginglab.org">contact@openaginglab.org</a>
+          <a class="btn-mini" href="https://github.com/MrZaow/open-aging-dock" target="_blank" rel="noopener noreferrer">GitHub (@MrZaow/open-aging-dock) ↗</a>
+          <a class="btn-mini" href="https://github.com/MrZaow/open-aging-dock/blob/main/CITATION.cff" target="_blank" rel="noopener noreferrer">CITATION.cff ↗</a>
         </div>
       </div>
     </section>
@@ -1489,14 +1554,15 @@ let activeLeadFilter = "all";
 
 const I18N = mergeI18n({
   en: {
-    resPageTitle: "Validated candidates &amp; <em>Lab Packs.</em>",
-    resPageLead: "Top candidates verified in 3D physics &amp; 37 °C water simulations, catalog CAS compounds, and downloadable SDF/PyMOL packs.",
+    resPageTitle: "<em>In silico</em> candidates &amp; Lab Packs.",
+    resPageLead: "Pre-wet-lab candidates verified in 3D physics &amp; 37 °C water simulations — awaiting bench IC50 confirmation, with catalog CAS sourcing and downloadable PyMOL packs.",
     jLeads: "Priority Candidates",
     jStock: "Catalog CAS",
     jPacks: "Lab Packs (.zip)",
     jLedger: "Wet-Lab Ledger",
     jBench: "11-Target Matrix",
     jCite: "Cite & Propose",
+    jAbout: "About & License",
     labReadyTitle: "Priority computational candidates",
     lfAll: "All (4)",
     lfStock: "Vendor catalog · CAS (1)",
@@ -1516,19 +1582,22 @@ const I18N = mergeI18n({
     copyBib: "Copy BibTeX",
     proposeTitle: "Have an assay for an aging target?",
     proposeDesc: "Send us a UniProt/PDB ID and 1–2 reference inhibitors. We run blind AUROC calibration and distributed virtual screening for free — academic labs keep full experimental leadership and open co-authorship.",
-    charterMini: "Belgium open-science initiative · Zero patents on published candidates · 100% open poses & negative data.",
+    charterMini: "Code MIT · Data & structures CC0 1.0 · Zero patent claims · Open co-authorship.",
     proposeBtn: "Propose a target (Email) →",
-    contribBtn: "Contribute compute"
+    contribBtn: "Contribute compute",
+    aboutTitle: "About this initiative & open licensing",
+    aboutBodyHtml: "OpenAgingLab is an independent citizen open-science initiative founded in <strong>Liège, Belgium</strong> by <strong>Robin Lespagnard</strong>, with zero commercial backing or patent claims. Software is licensed under <strong>MIT</strong>, and all molecular structures, 3D poses, Lab Packs, and negative benchmark data are released into the public domain under <strong>CC0 1.0</strong> — freely usable for university MSc/PhD projects, wet-lab assays, and co-authored publications without IP friction."
   },
   fr: {
-    resPageTitle: "Candidats validés &amp; <em>Packs Labo.</em>",
-    resPageLead: "Meilleurs candidats vérifiés en simulation 3D à 37 °C, molécules achetables avec numéro CAS et archives prêtes pour la paillasse.",
+    resPageTitle: "Candidats <em>in silico</em> &amp; Packs Labo.",
+    resPageLead: "Candidats pré-paillasse vérifiés en simulation 3D à 37 °C — en attente de confirmation expérimentale (IC50), avec références CAS et archives PyMOL prêtes à ouvrir.",
     jLeads: "Candidats prioritaires",
     jStock: "Catalogue CAS",
     jPacks: "Packs Labo (.zip)",
     jLedger: "Registre paillasse",
     jBench: "Matrice 11 cibles",
     jCite: "Citer & Proposer",
+    jAbout: "À propos & Licence",
     labReadyTitle: "Candidats computationnels prioritaires",
     lfAll: "Tous (4)",
     lfStock: "Catalogue labo · CAS (1)",
@@ -1548,9 +1617,11 @@ const I18N = mergeI18n({
     copyBib: "Copier BibTeX",
     proposeTitle: "Vous avez un essai sur une protéine du vieillissement ?",
     proposeDesc: "Envoyez-nous un ID UniProt/PDB et 1–2 inhibiteurs étalons. Nous lançons gratuitement la calibration AUROC et le criblage — le labo partenaire garde le leadership expérimental et le co-autorat.",
-    charterMini: "Initiative belge de science ouverte · Zéro brevet sur les candidats publiés · Poses & échecs 100 % ouverts.",
+    charterMini: "Code MIT · Données & structures CC0 1.0 · Zéro brevet · Co-autorat ouvert.",
     proposeBtn: "Proposer une cible (Email) →",
-    contribBtn: "Contribuer au calcul"
+    contribBtn: "Contribuer au calcul",
+    aboutTitle: "À propos de l'initiative & licences ouvertes",
+    aboutBodyHtml: "OpenAgingLab est une initiative citoyenne et indépendante de science ouverte fondée à <strong>Liège (Belgique)</strong> par <strong>Robin Lespagnard</strong>, sans financement commercial ni conflit d'intérêt. Le code est publié sous licence <strong>MIT</strong>, et toutes les structures moléculaires, poses 3D, Packs Labo et résultats négatifs sont versés dans le domaine public (<strong>CC0 1.0</strong>) — librement utilisables par les universités (mémoires, thèses, essais paillasse, co-publications) sans aucun blocage de propriété intellectuelle."
   }
 });
 
@@ -1750,6 +1821,9 @@ function renderLabReady() {
           <div class="lead-target">${escHtml(p.target)}</div>
         </div>
         <span class="lead-status ${statusCls}">${escHtml(statusLabel)}</span>
+      </div>
+      <div class="lead-mol-box">
+        <img src="mol_2d/${escHtml(p.id)}.svg" alt="${escHtml(p.name)} 2D structure" loading="lazy" />
       </div>
       <div class="lead-kpi-grid">
         <div class="lead-kpi">
@@ -3449,6 +3523,7 @@ def _build_wetlab_redirect_html() -> str:
 def write_all_pages(docs_dir: Path, desk_url: str, desk_key: str) -> None:
     """Render all 5 OpenAgingLab pages plus wetlab.html compatibility redirect."""
     docs_dir.mkdir(parents=True, exist_ok=True)
+    _write_finalist_2d_svgs(docs_dir)
     pages = {
         "index.html": _build_index_html(),
         "results.html": _build_results_html(),

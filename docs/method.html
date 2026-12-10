@@ -134,7 +134,9 @@
     .hero-home { max-width:860px; margin:0 auto 38px; padding:18px 0 8px; text-align:center; }
     .hero-home h1 { margin:16px 0 14px; font-family:var(--serif); font-weight:500; font-size:clamp(38px, 4.8vw, 56px); line-height:1.06; letter-spacing:-0.025em; color:var(--text); }
     .hero-home h1 em { font-style:italic; color:var(--accent-dark); font-weight:500; }
-    .hero-sub { font-size:17.5px; line-height:1.58; color:var(--text-2); margin:0 auto 26px; max-width:640px; }
+    .hero-sub { font-size:17.5px; line-height:1.58; color:var(--text-2); margin:0 auto 22px; max-width:640px; }
+    .hero-cta-row { display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap; margin:0 0 24px; }
+    .cmd-caption { font-size:13px; color:var(--muted); margin:0 0 10px; text-align:center; }
 
     /* Copyable Command Box (zero horizontal scrollbar) */
     .cmd-box { max-width:740px; margin:0 auto; text-align:left; }
@@ -245,6 +247,8 @@
     .lead-status { font-size:12.5px; font-weight:600; padding:4px 11px; border-radius:999px; white-space:nowrap; }
     .lead-status.stock { background:var(--accent-soft); color:var(--accent-hover); border:1px solid var(--accent-border); }
     .lead-status.custom { background:var(--warn-soft); color:var(--warn); border:1px solid var(--warn-border); }
+    .lead-mol-box { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:10px 12px; display:flex; align-items:center; justify-content:center; height:152px; }
+    .lead-mol-box img { max-width:100%; max-height:132px; width:auto; height:auto; display:block; }
     .lead-kpi-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; }
     .lead-kpi { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:10px 12px; min-width:0; }
     .lead-kpi-k { font-family:var(--mono); font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); }
@@ -607,6 +611,7 @@
         <a href="observatory.html" data-i18n="navObservatory">3D Explorer</a>
         <a href="method.html" data-i18n="navMethod">Method</a>
         <a href="join.html" data-i18n="navContribute">Contribute</a>
+        <a href="results.html#about" data-i18n="navAbout">About</a>
         <a href="mailto:contact@openaginglab.org">contact@openaginglab.org</a>
         <a href="https://github.com/MrZaow/open-aging-dock" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="join.txt" target="_blank">join.txt</a>
@@ -633,6 +638,7 @@ const COMMON_I18N = {
     navObservatory: "3D Explorer",
     navMethod: "Method",
     navContribute: "Contribute",
+    navAbout: "About",
     footerTag: "Open-source computational & AI longevity lab",
     updatedPrefix: "Updated: ",
     copied: "Copied ✓",
@@ -646,6 +652,7 @@ const COMMON_I18N = {
     navObservatory: "Explorateur 3D",
     navMethod: "Méthode",
     navContribute: "Contribuer",
+    navAbout: "À propos",
     footerTag: "Laboratoire ouvert de chimie computationnelle & IA",
     updatedPrefix: "Mis à jour : ",
     copied: "Copié ✓",
