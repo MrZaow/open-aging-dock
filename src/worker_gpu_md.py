@@ -14,6 +14,7 @@ import sys
 import threading
 import time
 from pathlib import Path
+from typing import Callable
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT_DIR / "src"))
@@ -209,7 +210,12 @@ def _explicit_md_result(
     }
 
 
-def _run_gpu_job(job: dict, ps_override: float = 0.0, rep_override: int = 0) -> dict:
+def _run_gpu_job(
+    job: dict,
+    ps_override: float = 0.0,
+    rep_override: int = 0,
+    on_replicate_done: Callable[[int, int, float], None] | None = None,
+) -> dict:
     sub = job["sub"]
     tid = sub["target_id"]
     mid = sub["mol_id"]
@@ -228,6 +234,7 @@ def _run_gpu_job(job: dict, ps_override: float = 0.0, rep_override: int = 0) -> 
             replicates=3,
             cooldown_s=cooldown_s,
             compute_mmgbsa=True,
+            on_replicate_done=on_replicate_done,
         )
         return _explicit_md_result(
             sid, tid, mid, sub, exp,
@@ -246,6 +253,7 @@ def _run_gpu_job(job: dict, ps_override: float = 0.0, rep_override: int = 0) -> 
             platform_pref="auto",
             replicates=1,
             compute_mmgbsa=True,
+            on_replicate_done=on_replicate_done,
         )
         return _explicit_md_result(
             sid, tid, mid, sub, exp,
@@ -370,7 +378,11 @@ def main() -> None:
             job = None
             if not args.no_desk:
                 job_keys = [j["job_key"] for j in queue]
-                lease_min = 720 if queue[0]["stage"] == "3x2ns_explicit" else 90
+                lease_min = (
+                    720
+                    if any(j["stage"] == "3x2ns_explicit" for j in queue[:5])
+                    else (360 if any(j["stage"] == "5ns_explicit" for j in queue[:5]) else 90)
+                )
                 claimed_key = claim_gpu_job(job_keys, node_name=args.node_name, lease_minutes=lease_min, state_dir=STATE_DIR)
                 if claimed_key:
                     job = next((j for j in queue if j["job_key"] == claimed_key), None)
@@ -392,8 +404,23 @@ def main() -> None:
             hb_state["target_id"] = tid
             hb_state["shard"] = f"md:{stage}:{sub.get('name', mid)}"
             print(f"[gpu-worker #{done_count + 1}] Stage={stage} at 310 K for {tid}_{mid}...")
+
+            def _on_rep(
+                done_rep: int,
+                total_reps: int,
+                _rmsd_mean: float,
+                _stage: str = stage,
+                _label: str = str(sub.get("name", mid)),
+            ) -> None:
+                hb_state["shard"] = f"md:{_stage}:{_label}:r{done_rep}/{total_reps}"
+
             try:
-                res = _run_gpu_job(job, ps_override=args.ps, rep_override=args.replicates)
+                res = _run_gpu_job(
+                    job,
+                    ps_override=args.ps,
+                    rep_override=args.replicates,
+                    on_replicate_done=_on_rep,
+                )
             except Exception as exc:
                 print(f"  -> SKIP ({job['job_key']}): {exc}")
                 # Save a marker so local loop doesn't retry the same broken ligand infinitely

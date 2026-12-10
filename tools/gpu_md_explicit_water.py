@@ -13,6 +13,7 @@ import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Callable
 
 import numpy as np
 import openmm
@@ -36,8 +37,15 @@ from gpu_md_validate import (  # noqa: E402
     _pdbqt_to_rdkit_3d,
     _select_platform,
 )
+from md_checkpoint import (  # noqa: E402
+    _aggregate_replicate_records,
+    _checkpoint_path,
+    _load_md_checkpoint,
+    _save_md_checkpoint_atomic,
+)
 
 RESULTS_DIR = ROOT_DIR / "results"
+CHECKPOINTS_DIR = ROOT_DIR / "state" / "md_checkpoints"
 
 
 _ADP_SMILES_CANDIDATES = [
@@ -71,6 +79,52 @@ def _extract_adp_cofactor(rec_pdb: Path) -> tuple[Chem.Mol, np.ndarray] | tuple[
     return None, None
 
 
+def _eval_mmgbsa_obc2(
+    fixer_topology: app.Topology,
+    adp_h: Chem.Mol | None,
+    adp_xyz_nm: np.ndarray | None,
+    mol_h: Chem.Mol,
+    lig_xyz_nm: np.ndarray,
+    plat: openmm.Platform,
+    props: dict,
+    snapshots_nm: list[np.ndarray],
+    sub_id: str,
+) -> list[float]:
+    """Evaluate single-point OBC2 MM-GBSA interaction energies (kcal/mol) on snapshots."""
+    if not snapshots_nm:
+        return []
+    try:
+        gb_ff = app.ForceField("amber14-all.xml", "implicit/obc2.xml")
+        gb_system = gb_ff.createSystem(
+            fixer_topology,
+            nonbondedMethod=app.CutoffNonPeriodic,
+            nonbondedCutoff=1.2 * unit.nanometer,
+            constraints=app.HBonds,
+        )
+        if adp_h is not None and adp_xyz_nm is not None:
+            _append_mmff94_ligand(gb_system, adp_h, adp_xyz_nm)
+        gb_lig_indices = _append_mmff94_ligand(gb_system, mol_h, lig_xyz_nm)
+        gb_lig_arr = np.array(gb_lig_indices, dtype=int)
+        gb_int = openmm.VerletIntegrator(0.001 * unit.picosecond)
+        gb_ctx = openmm.Context(gb_system, gb_int, plat, props)
+        de_vals: list[float] = []
+        for snap_nm in snapshots_nm:
+            gb_ctx.setPositions(snap_nm * unit.nanometer)
+            e_complex = gb_ctx.getState(getEnergy=True).getPotentialEnergy().value_in_unit(unit.kilojoules_per_mole)
+            sep_nm = snap_nm.copy()
+            sep_nm[gb_lig_arr, 0] += 50.0
+            gb_ctx.setPositions(sep_nm * unit.nanometer)
+            e_sep = gb_ctx.getState(getEnergy=True).getPotentialEnergy().value_in_unit(unit.kilojoules_per_mole)
+            de_kcal = (e_complex - e_sep) / 4.184
+            if np.isfinite(de_kcal) and -250.0 <= de_kcal <= 100.0:
+                de_vals.append(float(de_kcal))
+        del gb_ctx, gb_int
+        return de_vals
+    except Exception as exc:
+        print(f"[{sub_id}] MM-GBSA OBC2 evaluation skipped: {exc}", flush=True)
+        return []
+
+
 def run_explicit_water_md(
     target_id: str,
     mol_id: str,
@@ -86,6 +140,8 @@ def run_explicit_water_md(
     seed_base: int = 101,
     cooldown_s: float = 0.0,
     compute_mmgbsa: bool = True,
+    checkpoint_dir: Path | None = CHECKPOINTS_DIR,
+    on_replicate_done: Callable[[int, int, float], None] | None = None,
 ) -> dict:
     """Simulate docked pose in explicit TIP3P water + 150 mM NaCl NPT at 310 K."""
     t0 = time.time()
@@ -322,19 +378,38 @@ def run_explicit_water_md(
     )
     adp_indices_arr = np.array(adp_indices, dtype=int)
 
-    all_rmsd_series: list[float] = []
-    rep_means_A: list[float] = []
-    rep_finals_A: list[float] = []
-    rep_maxes_A: list[float] = []
-    rep_tails_A: list[float] = []
-    all_contact_counts: list[int] = []
-    hbond_res_hits: dict[str, int] = {lbl: 0 for lbl in pocket_polar_by_res}
-    frames_with_hbond = 0
-    total_frames = 0
-    mmgbsa_snapshots_nm: list[np.ndarray] = []
+    ckpt_path: Path | None = None
+    ckpt_meta: dict = {}
+    completed_reps: dict[str, dict] = {}
+    if checkpoint_dir is not None and not benchmark_speed:
+        ckpt_meta = {
+            "sub_id": sub_id,
+            "conformation": best_conf.get("pdb_id", ""),
+            "prod_ps": float(prod_ps),
+            "replicates": int(n_reps),
+            "seed_base": int(seed_base),
+            "temp_k": float(temp_k),
+            "total_atoms": int(total_atoms),
+            "compute_mmgbsa": bool(compute_mmgbsa),
+        }
+        ckpt_path = _checkpoint_path(Path(checkpoint_dir), sub_id, prod_ps, n_reps)
+        completed_reps = _load_md_checkpoint(ckpt_path, ckpt_meta)
 
-    t_prod_total = 0.0
+    rep_records: list[dict] = []
     for rep_idx in range(n_reps):
+        rep_key = str(rep_idx)
+        if rep_key in completed_reps:
+            rec = completed_reps[rep_key]
+            rep_records.append(rec)
+            print(
+                f"[{sub_id}] Restored replicate {rep_idx + 1}/{n_reps} from checkpoint "
+                f"(RMSD={float(rec.get('rep_mean_A', 0.0)):.3f} A, {float(rec.get('elapsed_s', 0.0)):.0f}s)",
+                flush=True,
+            )
+            if on_replicate_done is not None:
+                on_replicate_done(rep_idx + 1, n_reps, float(rec.get("rep_mean_A", 0.0)))
+            continue
+
         rep_seed = int(seed_base) + rep_idx * 1000
         integrator = openmm.LangevinMiddleIntegrator(
             temp_k * unit.kelvin, 1.0 / unit.picosecond, dt_ps * unit.picosecond
@@ -347,6 +422,10 @@ def run_explicit_water_md(
         sim.step(eq_steps)
 
         rep_rmsds: list[float] = []
+        rep_contacts: list[int] = []
+        rep_hbond_hits: dict[str, int] = {}
+        rep_frames_with_hbond = 0
+        rep_total_frames = 0
         rep_snap_candidates: list[np.ndarray] = []
         snap_start_blk = n_blocks // 2
         t_prod0 = time.time()
@@ -368,7 +447,6 @@ def run_explicit_water_md(
             aligned_lig = _kabsch_align(coords_A[ca_indices], ref_ca_A, lig_coords_unwrapped_A)
             rmsd = float(np.sqrt(((aligned_lig - ref_lig_A) ** 2).sum(axis=1).mean()))
             rep_rmsds.append(round(rmsd, 3))
-            all_rmsd_series.append(round(rmsd, 3))
 
             n_c = 0
             if pocket_heavy_idx:
@@ -377,7 +455,7 @@ def run_explicit_water_md(
                     axis=2,
                 )
                 n_c = int((dmat.min(axis=1) <= 4.5).sum())
-                all_contact_counts.append(n_c)
+                rep_contacts.append(n_c)
 
             if lig_polar_local.any() and pocket_polar_by_res:
                 lig_polar_A = lig_all_unwrapped_A[lig_polar_local]
@@ -385,11 +463,11 @@ def run_explicit_water_md(
                 for rlabel, r_idx_list in pocket_polar_by_res.items():
                     d_hb = np.linalg.norm(coords_A[r_idx_list][:, None, :] - lig_polar_A[None, :, :], axis=2)
                     if float(d_hb.min()) <= 3.5:
-                        hbond_res_hits[rlabel] += 1
+                        rep_hbond_hits[rlabel] = rep_hbond_hits.get(rlabel, 0) + 1
                         any_hb = True
                 if any_hb:
-                    frames_with_hbond += 1
-            total_frames += 1
+                    rep_frames_with_hbond += 1
+            rep_total_frames += 1
 
             if compute_mmgbsa and blk_idx >= snap_start_blk:
                 blocks_nm = [coords_nm[prot_non_solvent_idx]]
@@ -415,74 +493,52 @@ def run_explicit_water_md(
                     flush=True,
                 )
 
-        t_prod_total += max(0.01, time.time() - t_prod0)
-        rep_means_A.append(round(float(np.mean(rep_rmsds)), 3))
-        rep_finals_A.append(float(rep_rmsds[-1]))
-        rep_maxes_A.append(float(max(rep_rmsds)))
-        rep_tail_idx = max(0, int(len(rep_rmsds) * 0.8))
-        rep_tails_A.append(float(np.mean(rep_rmsds[rep_tail_idx:])))
-
-        if rep_snap_candidates:
-            stride = max(1, len(rep_snap_candidates) // 10)
-            mmgbsa_snapshots_nm.extend(rep_snap_candidates[::stride][:10])
-
+        rep_elapsed_s = max(0.01, time.time() - t_prod0)
         del sim, integrator
+
+        rep_de_vals: list[float] = []
+        if compute_mmgbsa and rep_snap_candidates:
+            stride = max(1, len(rep_snap_candidates) // 10)
+            rep_de_vals = _eval_mmgbsa_obc2(
+                fixer.topology,
+                adp_h,
+                adp_xyz_nm,
+                mol_h,
+                lig_xyz_nm,
+                plat,
+                props,
+                rep_snap_candidates[::stride][:10],
+                sub_id,
+            )
+
+        rep_tail_idx = max(0, int(len(rep_rmsds) * 0.8))
+        rec = {
+            "rep_rmsds": rep_rmsds,
+            "rep_mean_A": round(float(np.mean(rep_rmsds)), 3),
+            "rep_final_A": float(rep_rmsds[-1]),
+            "rep_max_A": float(max(rep_rmsds)),
+            "rep_tail_A": float(np.mean(rep_rmsds[rep_tail_idx:])),
+            "contact_counts": rep_contacts,
+            "hbond_res_hits": rep_hbond_hits,
+            "frames_with_hbond": rep_frames_with_hbond,
+            "total_frames": rep_total_frames,
+            "mmgbsa_de_kcal": rep_de_vals,
+            "elapsed_s": round(rep_elapsed_s, 2),
+        }
+        rep_records.append(rec)
+        if ckpt_path is not None:
+            completed_reps[rep_key] = rec
+            _save_md_checkpoint_atomic(ckpt_path, ckpt_meta, completed_reps)
+        if on_replicate_done is not None:
+            on_replicate_done(rep_idx + 1, n_reps, float(rec["rep_mean_A"]))
+
         if cooldown_s > 0.0 and (rep_idx + 1) < n_reps:
             print(f"[{sub_id}] Thermal cooldown {cooldown_s:.0f}s before replicate {rep_idx + 2}/{n_reps}...", flush=True)
             time.sleep(cooldown_s)
 
-    mmgbsa_kcal_mean = None
-    mmgbsa_kcal_std = None
-    if compute_mmgbsa and mmgbsa_snapshots_nm:
-        try:
-            gb_ff = app.ForceField("amber14-all.xml", "implicit/obc2.xml")
-            gb_system = gb_ff.createSystem(
-                fixer.topology,
-                nonbondedMethod=app.CutoffNonPeriodic,
-                nonbondedCutoff=1.2 * unit.nanometer,
-                constraints=app.HBonds,
-            )
-            if adp_h is not None and adp_xyz_nm is not None:
-                _append_mmff94_ligand(gb_system, adp_h, adp_xyz_nm)
-            gb_lig_indices = _append_mmff94_ligand(gb_system, mol_h, lig_xyz_nm)
-            gb_lig_arr = np.array(gb_lig_indices, dtype=int)
-            gb_int = openmm.VerletIntegrator(0.001 * unit.picosecond)
-            gb_ctx = openmm.Context(gb_system, gb_int, plat, props)
-            de_vals: list[float] = []
-            for snap_nm in mmgbsa_snapshots_nm:
-                gb_ctx.setPositions(snap_nm * unit.nanometer)
-                e_complex = gb_ctx.getState(getEnergy=True).getPotentialEnergy().value_in_unit(unit.kilojoules_per_mole)
-                sep_nm = snap_nm.copy()
-                sep_nm[gb_lig_arr, 0] += 50.0
-                gb_ctx.setPositions(sep_nm * unit.nanometer)
-                e_sep = gb_ctx.getState(getEnergy=True).getPotentialEnergy().value_in_unit(unit.kilojoules_per_mole)
-                de_kcal = (e_complex - e_sep) / 4.184
-                if np.isfinite(de_kcal) and -250.0 <= de_kcal <= 100.0:
-                    de_vals.append(float(de_kcal))
-            del gb_ctx, gb_int
-            if de_vals:
-                mmgbsa_kcal_mean = round(float(np.mean(de_vals)), 2)
-                mmgbsa_kcal_std = round(float(np.std(de_vals)), 2)
-        except Exception as exc:
-            print(f"[{sub_id}] MM-GBSA OBC2 evaluation skipped: {exc}", flush=True)
-
-    total_prod_ps = prod_ps * n_reps
-    ns_per_day = round((total_prod_ps / 1000.0) / (max(0.01, t_prod_total) / 86400.0), 2)
-    eta_5ns_hours = round((5.0 / max(0.01, ns_per_day)) * 24.0, 2)
-
-    rmsd_mean = round(float(np.mean(rep_means_A)), 3)
-    rmsd_std = round(float(np.std(rep_means_A)), 3) if n_reps > 1 else round(float(np.std(all_rmsd_series)), 3)
-    rmsd_last1ns = round(float(np.mean(rep_tails_A)), 3)
-    rmsd_final = round(float(np.mean(rep_finals_A)), 3)
-    persist_pct = round(100.0 * sum(1 for c in all_contact_counts if c >= 4) / max(1, len(all_contact_counts)), 1)
-    verdict = "STABLE_EXPLICIT" if (rmsd_mean <= 3.0 and persist_pct >= 80.0) else ("MARGINAL_EXPLICIT" if rmsd_mean <= 4.5 else "UNSTABLE_EXPLICIT")
-
-    hbond_occupancy_pct = round(100.0 * frames_with_hbond / max(1, total_frames), 1)
-    top_hbonds = [
-        {"residue": rlabel, "occupancy_pct": round(100.0 * cnt / max(1, total_frames), 1)}
-        for rlabel, cnt in sorted(hbond_res_hits.items(), key=lambda kv: (-kv[1], kv[0]))[:5]
-        if cnt > 0
-    ]
+    agg = _aggregate_replicate_records(rep_records, n_reps=n_reps, prod_ps=prod_ps)
+    if ckpt_path is not None:
+        ckpt_path.unlink(missing_ok=True)
 
     return {
         "id": sub_id,
@@ -494,30 +550,30 @@ def run_explicit_water_md(
         "total_atoms": total_atoms,
         "n_waters_removed_clash": len(clashing_waters),
         "prod_ps": prod_ps,
-        "total_ps": total_prod_ps,
+        "total_ps": agg["total_prod_ps"],
         "replicates": n_reps,
-        "replicate_rmsd_means_A": rep_means_A,
+        "replicate_rmsd_means_A": agg["rep_means_A"],
         "temp_k": temp_k,
         "platform": plat_name,
-        "prod_elapsed_s": round(t_prod_total, 2),
+        "prod_elapsed_s": agg["t_prod_total"],
         "total_elapsed_s": round(time.time() - t0, 2),
-        "ns_per_day": ns_per_day,
-        "eta_5ns_hours": eta_5ns_hours,
-        "verdict": verdict,
-        "rmsd_mean_A": rmsd_mean,
-        "rmsd_std_A": rmsd_std,
-        "rmsd_last1ns_mean_A": rmsd_last1ns,
-        "rmsd_final_A": rmsd_final,
-        "rmsd_max_A": round(float(max(rep_maxes_A)), 3),
-        "contact_persistence_pct": persist_pct,
-        "contacts_mean": round(float(np.mean(all_contact_counts)) if all_contact_counts else 0.0, 1),
-        "hbond_occupancy_pct": hbond_occupancy_pct,
-        "top_hbonds": top_hbonds,
-        "mmgbsa_kcal_mean": mmgbsa_kcal_mean,
-        "mmgbsa_kcal_std": mmgbsa_kcal_std,
-        "interaction_kcal": mmgbsa_kcal_mean,
+        "ns_per_day": agg["ns_per_day"],
+        "eta_5ns_hours": agg["eta_5ns_hours"],
+        "verdict": agg["verdict"],
+        "rmsd_mean_A": agg["rmsd_mean"],
+        "rmsd_std_A": agg["rmsd_std"],
+        "rmsd_last1ns_mean_A": agg["rmsd_last1ns"],
+        "rmsd_final_A": agg["rmsd_final"],
+        "rmsd_max_A": agg["rmsd_max"],
+        "contact_persistence_pct": agg["persist_pct"],
+        "contacts_mean": agg["contacts_mean"],
+        "hbond_occupancy_pct": agg["hbond_occupancy_pct"],
+        "top_hbonds": agg["top_hbonds"],
+        "mmgbsa_kcal_mean": agg["mmgbsa_kcal_mean"],
+        "mmgbsa_kcal_std": agg["mmgbsa_kcal_std"],
+        "interaction_kcal": agg["mmgbsa_kcal_mean"],
         "heavy_lig_atoms": heavy_lig_count,
-        "rmsd_series": all_rmsd_series,
+        "rmsd_series": agg["all_rmsd_series"],
         "validated_at_utc": datetime.now(timezone.utc).isoformat(),
     }
 

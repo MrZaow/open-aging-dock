@@ -47,8 +47,8 @@ AUDITED_PATH = STATE_DIR / "audited.json"
 
 
 def _mark_ci_verified(submission_id: str) -> None:
-    """Optionally mark a submission verified in Supabase if a service key is provided."""
-    _patch_desk_table("oad_submissions", "submission_id", submission_id, {"ci_verified": True})
+    """Optionally mark a submission verified in Supabase and clear bulky PDBQT text."""
+    _patch_desk_table("oad_submissions", "submission_id", submission_id, {"ci_verified": True, "pose_pdbqt": ""})
 
 
 def _mark_ci_rejected(submission_id: str, reason: str) -> None:
@@ -59,7 +59,7 @@ def _mark_ci_rejected(submission_id: str, reason: str) -> None:
         "oad_submissions",
         "submission_id",
         submission_id,
-        {"ci_verified": True, "verdict": (reason or "CI_REJECTED")[:64]},
+        {"ci_verified": True, "verdict": (reason or "CI_REJECTED")[:64], "pose_pdbqt": ""},
     )
 
 
