@@ -225,7 +225,7 @@ _COMMON_CSS = r"""    :root {
     .hero-home h1 { margin:16px 0 14px; font-family:var(--serif); font-weight:500; font-size:clamp(38px, 4.8vw, 56px); line-height:1.06; letter-spacing:-0.025em; color:var(--text); }
     .hero-home h1 em { font-style:italic; color:var(--accent-dark); font-weight:500; }
     .hero-sub { font-size:17.5px; line-height:1.58; color:var(--text-2); margin:0 auto 22px; max-width:640px; }
-    .hero-cta-row { display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap; margin:0 0 24px; }
+    .hero-cta-row { display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap; margin:0; }
     .cmd-caption { font-size:13px; color:var(--muted); margin:0 0 10px; text-align:center; }
 
     /* Copyable Command Box (zero horizontal scrollbar) */
@@ -883,29 +883,12 @@ def _build_index_html() -> str:
       <p class="hero-sub" data-i18n="heroSub">Volunteer PCs and AI test millions of molecules in 3D to find new medicines.</p>
 
       <div class="hero-cta-row">
-        <a class="btn-primary" href="results.html" data-i18n="heroLabsBtn">For labs: 4 candidates &amp; dossiers →</a>
-        <a class="btn-secondary" href="observatory.html" data-i18n="hero3dBtn">Inspect molecules in 3D</a>
+        <a class="btn-primary" href="results.html" data-i18n="heroLabsBtn">Explore candidates &amp; dossiers →</a>
+        <a class="btn-secondary" href="observatory.html" data-i18n="hero3dBtn">Inspect in 3D</a>
       </div>
 
-      <div class="cmd-box">
-        <div class="cmd-caption" data-i18n="cmdCaption">Or lend idle PC / AI compute in 10 seconds:</div>
-        <div class="hero-cmd-bar">
-          <div class="cmd-mode-slot">
-            <div class="seg-track" role="group" aria-label="Quick start mode">
-              <button type="button" class="seg-btn active" data-qmode="agent" onclick="setQuickMode('agent')" data-i18n="tabAgent">AI Agent</button>
-              <button type="button" class="seg-btn" data-qmode="pc" onclick="setQuickMode('pc')" data-i18n="tabPc">My PC</button>
-            </div>
-          </div>
-          <div class="hero-cmd-text" id="quickCmd"></div>
-          <button type="button" class="hero-cmd-btn" id="quickCopyBtn" onclick="copyQuickCmd()">Copy</button>
-        </div>
-        <div class="hero-quick-links">
-          <a href="join.html" data-i18n="linkJoinFull">All PC &amp; GPU options · Live queue →</a>
-          <span>·</span>
-          <a href="results.html" data-i18n="linkResults">Explore Candidates &amp; Lab Packs →</a>
-          <span>·</span>
-          <a href="observatory.html" data-i18n="link3d">Inspect molecules in 3D</a>
-        </div>
+      <div class="hero-quick-links" style="margin-top:14px">
+        <a href="join.html" data-i18n="linkJoinSimple">Lend an idle PC or AI agent →</a>
       </div>
     </section>
 
@@ -990,8 +973,6 @@ def _build_index_html() -> str:
 
 <script>
 """ + _COMMON_JS + r"""
-let activeQuickMode = "agent";
-const detectedOs = /Windows/i.test(navigator.userAgent || "") ? "win" : "unix";
 let lastLeaderboard = null;
 let lastLiveStatus = null;
 let lbLimit = 5;
@@ -1010,15 +991,9 @@ const I18N = mergeI18n({
     colPoints: "Points",
     heroTitleHtml: "Open drug discovery for <em>healthy aging.</em>",
     heroSub: "Volunteer PCs and AI test millions of molecules in 3D to find new medicines.",
-    heroLabsBtn: "For labs: 4 candidates & dossiers →",
-    hero3dBtn: "Inspect molecules in 3D",
-    cmdCaption: "Or lend idle PC / AI compute in 10 seconds:",
-    tabAgent: "AI Agent",
-    tabPc: "My PC",
-    copyBtn: "Copy",
-    linkJoinFull: "All PC & GPU options · Live queue →",
-    linkResults: "Explore Candidates & Lab Packs →",
-    link3d: "Inspect molecules in 3D",
+    heroLabsBtn: "Explore candidates & dossiers →",
+    hero3dBtn: "Inspect in 3D",
+    linkJoinSimple: "Lend an idle PC or AI agent →",
     secTargets: "Current targets",
     allBenchLink: "All 11 targets & reliability →",
     c1Title: "Muscle regeneration",
@@ -1046,7 +1021,7 @@ const I18N = mergeI18n({
     deskUnavail: "Live status unavailable",
     zeroActivePill: "Open network · Ready for your PC or AI agent",
     zeroActiveSub: "No contributor seen in the last 20 minutes",
-    zeroActiveRow: "No active PC or AI agent right now. Copy the command above to join."
+    zeroActiveRow: "No active PC or AI agent right now. Open Contribute to join."
   },
   fr: {
     livePillTitle: "Voir les contributeurs actifs",
@@ -1061,15 +1036,9 @@ const I18N = mergeI18n({
     colPoints: "Points",
     heroTitleHtml: "Découverte ouverte contre le <em>vieillissement.</em>",
     heroSub: "Ordinateurs et IA testent des millions de molécules en 3D pour trouver de futurs médicaments.",
-    heroLabsBtn: "Espace labos : 4 candidats & dossiers →",
-    hero3dBtn: "Explorer les molécules en 3D",
-    cmdCaption: "Ou prêtez un PC / agent IA en 10 secondes :",
-    tabAgent: "Agent IA",
-    tabPc: "Mon PC",
-    copyBtn: "Copier",
-    linkJoinFull: "Options PC/GPU & file d'attente →",
-    linkResults: "Voir Candidats & Dossiers labo →",
-    link3d: "Voir les molécules en 3D",
+    heroLabsBtn: "Voir les candidats & dossiers →",
+    hero3dBtn: "Explorer en 3D",
+    linkJoinSimple: "Prêter un PC ou un agent IA →",
     secTargets: "Cibles biologiques en cours",
     allBenchLink: "Les 11 cibles & fiabilité →",
     c1Title: "Régénération musculaire",
@@ -1097,34 +1066,9 @@ const I18N = mergeI18n({
     deskUnavail: "Statut en direct indisponible",
     zeroActivePill: "Réseau ouvert · Prêt pour votre PC ou agent IA",
     zeroActiveSub: "Aucun contributeur détecté ces 20 dernières minutes",
-    zeroActiveRow: "Aucun PC ou agent actif en ce moment. Copiez la commande ci-dessus pour participer."
+    zeroActiveRow: "Aucun PC ou agent actif en ce moment. Ouvrez Contribuer pour participer."
   }
 });
-
-function setQuickMode(mode) {
-  activeQuickMode = (mode === "pc") ? "pc" : "agent";
-  const base = getSiteBase();
-  const cmd = activeQuickMode === "agent"
-    ? `Read ${base}/join.txt and follow it.`
-    : (detectedOs === "win" ? `irm ${base}/join.ps1 | iex` : `curl -sSL ${base}/join.sh | bash`);
-  const cmdEl = document.getElementById("quickCmd");
-  if (cmdEl) cmdEl.textContent = cmd;
-  document.querySelectorAll(".seg-btn[data-qmode]").forEach(el => {
-    el.classList.toggle("active", el.getAttribute("data-qmode") === activeQuickMode);
-  });
-}
-
-function copyQuickCmd() {
-  const txt = document.getElementById("quickCmd")?.textContent || "";
-  const btn = document.getElementById("quickCopyBtn");
-  if (!txt || !navigator.clipboard?.writeText) return;
-  navigator.clipboard.writeText(txt).then(() => {
-    if (btn) {
-      btn.textContent = t("copied");
-      setTimeout(() => { btn.textContent = t("copyBtn"); }, 1800);
-    }
-  }).catch(() => {});
-}
 
 function toggleLivePanel() {
   document.getElementById("liveNodesPanel")?.classList.toggle("open");
@@ -1387,9 +1331,6 @@ function renderLeaderboard() {
 }
 
 function onLangChanged() {
-  setQuickMode(activeQuickMode);
-  const copyBtn = document.getElementById("quickCopyBtn");
-  if (copyBtn) copyBtn.textContent = t("copyBtn");
   if (DATA) {
     renderSummaryStats();
     renderCampaignLines();
@@ -1401,9 +1342,6 @@ function onLangChanged() {
 
 function init() {
   applyStaticI18n();
-  setQuickMode("agent");
-  const copyBtn = document.getElementById("quickCopyBtn");
-  if (copyBtn) copyBtn.textContent = t("copyBtn");
   refreshLiveStatus();
   setInterval(refreshLiveStatus, 30000);
   if (!DATA) return;
@@ -3259,7 +3197,7 @@ const I18N = mergeI18n({
     deskUnavail: "Statut en direct indisponible",
     zeroActivePill: "Réseau ouvert · Prêt pour votre PC ou agent IA",
     zeroActiveSub: "Aucun contributeur détecté ces 20 dernières minutes",
-    zeroActiveRow: "Aucun PC ou agent actif en ce moment. Copiez la commande ci-dessus pour participer."
+    zeroActiveRow: "Aucun PC ou agent actif en ce moment. Ouvrez Contribuer pour participer."
   }
 });
 
