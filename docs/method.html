@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Method &amp; Scientific Rigor — OpenAgingLab</title>
-  <meta name="description" content="How OpenAgingLab works: 100% physics simulations on contributor PCs (AutoDock Vina + Vinardo + OpenMM 310 K), 9-tier self-balancing AI audits (ChEMBL/PubMed/SAR), blind AUROC benchmarks (8/11 validated), and 3x2 ns explicit-water MM-GBSA verification." />
+  <meta name="description" content="Physics simulations first (Vina + Vinardo + OpenMM 310 K), 9-tier self-balancing AI audits second, and strict AUROC >= 0.70 target validation." />
   <link rel="canonical" href="https://openaginglab.org/method.html" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <meta property="og:url" content="https://openaginglab.org/method.html" />
-  <meta property="og:title" content="How OpenAgingLab Works — Physics Simulations, AI Audits &amp; Wet-Lab Validation" />
-  <meta property="og:description" content="Pure physical 3D docking (Vina + Vinardo), 3x2 ns explicit-water OpenMM MD + MM-GBSA, and 9-tier self-balancing AI verification." />
+  <meta property="og:title" content="Method &amp; Scientific Rigor — OpenAgingLab" />
+  <meta property="og:description" content="Physics simulations first (Vina + Vinardo + OpenMM 310 K), 9-tier self-balancing AI audits second, and strict AUROC >= 0.70 target validation." />
   <meta property="og:image" content="https://openaginglab.org/og-image.jpg" />
   <meta property="og:type" content="article" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -17,11 +17,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <script src="site_data.js"></script>
   <style>
     :root {
-      --bg:#F9F9F6;
+      --bg:#FFFFFF;
       --card:#FFFFFF;
-      --surface-alt:#F3F4F0;
+      --surface:#F8FAF9;
+      --surface-alt:#F3F6F4;
       --border:#E5E7EB;
       --border-strong:#D1D5DB;
       --text:#111827;
@@ -29,6 +31,7 @@
       --muted:#6B7280;
       --accent:#059669;
       --accent-dark:#047857;
+      --accent-hover:#065F46;
       --accent-soft:#ECFDF5;
       --accent-border:#A7F3D0;
       --indigo:#4F46E5;
@@ -37,92 +40,367 @@
       --warn:#B45309;
       --warn-soft:#FFFBEB;
       --warn-border:#FDE68A;
+      --bad:#B91C1C;
+      --bad-soft:#FEF2F2;
+      --bad-border:#FECACA;
       --sans:'Inter',system-ui,-apple-system,sans-serif;
       --serif:'Newsreader',Georgia,serif;
       --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
     }
     * { box-sizing:border-box; }
     html { scroll-behavior:smooth; }
-    html, body { margin:0; background:radial-gradient(980px 420px at 50% -120px, rgba(5,150,105,0.065), transparent 70%), var(--bg); color:var(--text); font-family:var(--sans); -webkit-font-smoothing:antialiased; overflow-x:clip; }
+    html, body {
+      margin:0;
+      background:radial-gradient(960px 360px at 50% -140px, rgba(5,150,105,0.055), transparent 72%), var(--bg);
+      color:var(--text);
+      font-family:var(--sans);
+      font-size:15.5px;
+      line-height:1.6;
+      -webkit-font-smoothing:antialiased;
+      overflow-x:clip;
+      -webkit-tap-highlight-color:rgba(5,150,105,.15);
+    }
     .h-scroll { width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
     code, .mono { font-family:var(--mono); }
-    code { background:var(--surface-alt); border:1px solid var(--border); padding:1px 6px; border-radius:5px; font-size:11.5px; color:#1F2937; }
-    .wrap { max-width:1020px; margin:0 auto; padding:28px 28px 56px; }
+    code { background:var(--surface-alt); border:1px solid var(--border); padding:2px 6px; border-radius:6px; font-size:13px; color:#1F2937; }
+    .sub { color:var(--muted); font-size:14.5px; line-height:1.55; }
+    .sub-mini { color:var(--muted); font-size:13px; line-height:1.5; }
+    .wrap { max-width:1120px; margin:0 auto; padding:32px 28px 64px; }
+    .wrap-wide { max-width:1280px; margin:0 auto; padding:24px 28px 56px; }
 
-    .nav { position:sticky; top:0; z-index:80; background:rgba(249,249,246,.94); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); }
-    .nav-inner { max-width:1280px; margin:0 auto; padding:11px 28px; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
-    .brand { display:inline-flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); font-weight:700; font-size:16.5px; letter-spacing:-0.02em; flex-shrink:0; }
-    .brand svg { width:28px; height:28px; flex-shrink:0; }
-    .nav-links { display:flex; align-items:center; gap:22px; flex-wrap:wrap; }
-    .nav-links a { color:var(--text-2); text-decoration:none; font-size:13.5px; font-weight:500; }
+    /* Sticky Editorial Navbar */
+    .nav { position:sticky; top:0; z-index:80; background:rgba(255,255,255,.94); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); }
+    .nav-inner { max-width:1180px; margin:0 auto; padding:12px 28px; display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
+    .brand { display:inline-flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); font-weight:700; font-size:17px; letter-spacing:-0.02em; flex-shrink:0; }
+    .brand svg { width:27px; height:27px; flex-shrink:0; }
+    .nav-links { display:flex; align-items:center; gap:26px; flex-wrap:wrap; }
+    .nav-links a { color:var(--text-2); text-decoration:none; font-size:14.5px; font-weight:500; transition:color .15s; }
     .nav-links a:hover, .nav-links a.active { color:var(--accent-dark); font-weight:600; }
-    .header-right { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-    .nav-btn { padding:6px 13px !important; font-size:12.5px !important; border-radius:9px !important; }
-    .mobile-nav { display:none; border-top:1px solid var(--border); padding:7px 14px; gap:14px; overflow-x:auto; background:rgba(249,249,246,.98); }
-    .mobile-nav a { color:var(--text-2); text-decoration:none; font-size:12.5px; font-weight:500; white-space:nowrap; }
+    .header-right { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+    .nav-btn { padding:7px 15px !important; font-size:13.5px !important; border-radius:9px !important; }
+    .mobile-nav { display:none; border-top:1px solid var(--border); padding:8px 14px; gap:16px; overflow-x:auto; background:rgba(255,255,255,.98); }
+    .mobile-nav a { color:var(--text-2); text-decoration:none; font-size:13.5px; font-weight:500; white-space:nowrap; }
     .mobile-nav a.active { color:var(--accent-dark); font-weight:700; }
+
+    /* Buttons & Controls */
+    .btn-primary { display:inline-flex; align-items:center; justify-content:center; gap:7px; background:var(--accent-dark); color:#FFFFFF; border:1px solid var(--accent-dark); border-radius:10px; padding:10px 18px; font-size:14.5px; font-weight:600; cursor:pointer; text-decoration:none; transition:background .15s; white-space:nowrap; }
+    .btn-primary:hover { background:var(--accent-hover); }
+    .btn-primary.active { box-shadow:0 0 0 2px #A7F3D0; }
+    .btn-secondary { display:inline-flex; align-items:center; justify-content:center; gap:7px; background:var(--card); color:var(--text); border:1px solid var(--border-strong); border-radius:10px; padding:10px 16px; font-size:14.5px; font-weight:600; cursor:pointer; text-decoration:none; transition:background .15s, border-color .15s; white-space:nowrap; }
+    .btn-secondary:hover { background:var(--surface-alt); border-color:#9CA3AF; }
+    .btn-mini { display:inline-flex; align-items:center; gap:5px; background:var(--card); border:1px solid var(--border-strong); color:var(--text-2); border-radius:8px; padding:6px 12px; font-size:13px; font-weight:600; cursor:pointer; text-decoration:none; vertical-align:middle; transition:border-color .15s, color .15s, background .15s; white-space:nowrap; }
+    .btn-mini:hover { background:var(--accent-soft); border-color:var(--accent); color:var(--accent-dark); }
+
     .lang-toggle { display:inline-flex; background:var(--surface-alt); border:1px solid var(--border); border-radius:999px; padding:2px; gap:2px; }
-    .lang-btn { background:transparent; border:0; color:var(--muted); border-radius:999px; padding:4px 9px; font-size:11.5px; font-weight:700; cursor:pointer; }
+    .lang-btn { background:transparent; border:0; color:var(--muted); border-radius:999px; padding:4px 10px; font-size:12px; font-weight:700; cursor:pointer; }
     .lang-btn.active { background:var(--card); color:var(--text); box-shadow:0 1px 2px rgba(17,24,39,.08); }
-    .btn-primary { display:inline-flex; align-items:center; gap:8px; background:var(--accent-dark); color:#FFFFFF; border:1px solid var(--accent-dark); border-radius:10px; padding:10px 18px; font-size:13.5px; font-weight:600; text-decoration:none; white-space:nowrap; }
-    .btn-primary:hover { background:#065F46; }
-    .btn-secondary { display:inline-flex; align-items:center; gap:8px; background:var(--card); color:var(--text); border:1px solid var(--border-strong); border-radius:10px; padding:10px 16px; font-size:13.5px; font-weight:600; text-decoration:none; white-space:nowrap; }
-    .btn-secondary:hover { background:var(--surface-alt); }
 
-    .hero-method { padding:18px 0 24px; border-bottom:1px solid var(--border); margin-bottom:24px; }
-    .eyebrow { display:inline-flex; align-items:center; gap:7px; font-family:var(--mono); font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; color:var(--accent-dark); background:var(--accent-soft); border:1px solid var(--accent-border); padding:4px 11px; border-radius:999px; margin-bottom:14px; }
-    .hero-method h1 { margin:0 0 12px; font-family:var(--serif); font-weight:500; font-size:clamp(30px, 4vw, 46px); line-height:1.08; letter-spacing:-0.025em; }
-    .hero-method h1 em { font-style:italic; color:var(--accent-dark); font-weight:500; }
-    .lead { font-size:15.5px; line-height:1.65; color:var(--text-2); max-width:760px; margin:0; }
+    .live-pill { display:inline-flex; align-items:center; gap:8px; background:var(--accent-soft); border:1px solid var(--accent-border); color:var(--accent-hover); border-radius:999px; padding:6px 14px; font-size:13px; font-weight:600; cursor:pointer; transition:background .15s, border-color .15s; }
+    .live-pill:hover { background:#D1FAE5; border-color:#6EE7B7; }
+    .live-dot { width:8px; height:8px; border-radius:50%; background:#10B981; box-shadow:0 0 0 0 rgba(16,185,129,.6); animation:oadPulse 2s infinite; flex-shrink:0; }
+    .live-dot.idle { background:#9CA3AF; animation:none; box-shadow:none; }
+    @keyframes oadPulse { 0%{box-shadow:0 0 0 0 rgba(16,185,129,.55)} 70%{box-shadow:0 0 0 6px rgba(16,185,129,0)} 100%{box-shadow:0 0 0 0 rgba(16,185,129,0)} }
 
-    /* 5-Stage Visual Discovery Funnel */
-    .funnel-grid { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:10px; margin:0 0 22px; }
-    .funnel-step { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:14px 14px; display:flex; flex-direction:column; gap:5px; box-shadow:0 1px 2px rgba(17,24,39,.03), 0 6px 18px rgba(17,24,39,.025); }
-    .funnel-num { font-family:var(--mono); font-size:10.5px; font-weight:700; color:var(--accent-dark); text-transform:uppercase; letter-spacing:0.04em; }
-    .funnel-step strong { font-size:13.5px; color:var(--text); line-height:1.25; }
-    .funnel-step span { font-size:12px; color:var(--text-2); line-height:1.45; }
+    /* Page Headers */
+    .page-head { padding:10px 0 24px; border-bottom:1px solid var(--border); margin-bottom:28px; display:flex; justify-content:space-between; align-items:flex-end; gap:18px; flex-wrap:wrap; }
+    .hero-eyebrow { display:inline-flex; align-items:center; gap:7px; font-family:var(--mono); font-size:11.5px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase; color:var(--accent-dark); background:var(--accent-soft); border:1px solid var(--accent-border); padding:4px 12px; border-radius:999px; }
+    .page-head h1 { margin:12px 0 10px; font-family:var(--serif); font-weight:500; font-size:clamp(32px, 4vw, 46px); line-height:1.08; letter-spacing:-0.025em; }
+    .page-head h1 em { font-style:italic; color:var(--accent-dark); font-weight:500; }
+    .page-lead { font-size:16.5px; line-height:1.6; color:var(--text-2); margin:0; max-width:740px; }
 
-    .callout-faq { background:var(--accent-soft); border:1px solid var(--accent-border); border-radius:14px; padding:16px 20px; margin-bottom:22px; }
-    .callout-faq strong { color:#065F46; }
-    .callout-faq p { margin:6px 0 0; font-size:14px; line-height:1.6; color:#065F46; }
+    /* Editorial Sections & Cards */
+    .sec-block { margin-bottom:44px; scroll-margin-top:84px; }
+    .sec-head { display:flex; justify-content:space-between; align-items:baseline; gap:14px; flex-wrap:wrap; margin-bottom:16px; }
+    .sec-title { margin:0; font-family:var(--serif); font-weight:500; font-size:clamp(24px, 2.4vw, 30px); letter-spacing:-0.015em; color:var(--text); }
+    .sec-link { color:var(--accent-dark); font-size:14.5px; font-weight:600; text-decoration:none; white-space:nowrap; }
+    .sec-link:hover { text-decoration:underline; }
+    .panel { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:24px; min-width:0; margin-bottom:24px; }
 
-    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:22px 24px; margin-bottom:18px; box-shadow:0 1px 2px rgba(17,24,39,.03), 0 8px 24px rgba(17,24,39,.035); }
-    .sec-num { font-family:var(--mono); font-size:11.5px; font-weight:600; color:var(--accent-dark); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:6px; }
-    .card h2 { margin:0 0 10px; font-family:var(--serif); font-weight:500; font-size:24px; letter-spacing:-0.015em; }
-    .card p { font-size:14.5px; line-height:1.65; color:var(--text-2); margin:0 0 12px; }
-    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:12px; }
-    .subcard { background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:15px 16px; }
-    .subcard h3 { margin:0 0 6px; font-size:14.5px; font-weight:700; color:var(--text); }
-    .subcard p { font-size:13px; line-height:1.55; margin:0; color:var(--text-2); }
-    .tag { display:inline-block; font-family:var(--mono); font-size:10.5px; font-weight:600; padding:2px 7px; border-radius:999px; margin-bottom:8px; }
-    .tag.cpu { background:#EFF6FF; color:#1D4ED8; border:1px solid #BFDBFE; }
-    .tag.gpu { background:var(--accent-soft); color:var(--accent-dark); border:1px solid var(--accent-border); }
-    .tag.ai { background:var(--indigo-soft); color:var(--indigo); border:1px solid var(--indigo-border); }
+    /* Unified 4-Column KPI Bar */
+    .kpi-strip {
+      display:grid;
+      grid-template-columns:repeat(4, minmax(0, 1fr));
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:14px;
+      margin-bottom:44px;
+      overflow:hidden;
+    }
+    .kpi-cell { padding:22px 24px; border-right:1px solid var(--border); }
+    .kpi-cell:last-child { border-right:0; }
+    .kpi-num { font-family:var(--serif); font-size:36px; font-weight:500; color:var(--text); font-variant-numeric:tabular-nums; line-height:1.1; letter-spacing:-0.02em; }
+    .kpi-label { font-size:13.5px; color:var(--muted); margin-top:6px; font-weight:500; }
 
-    table { width:100%; border-collapse:collapse; font-size:13px; margin-top:10px; }
-    th, td { text-align:left; padding:10px 10px; border-bottom:1px solid var(--border); }
-    th { font-family:var(--mono); font-size:11px; text-transform:uppercase; color:var(--muted); background:var(--surface-alt); }
-    .num { font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap; }
-    .badge-ok { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:600; background:var(--accent-soft); color:#065F46; border:1px solid var(--accent-border); }
-    .badge-warn { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:600; background:var(--warn-soft); color:var(--warn); border:1px solid var(--warn-border); }
+    /* Home Hero */
+    .hero-home { max-width:860px; margin:0 auto 38px; padding:18px 0 8px; text-align:center; }
+    .hero-home h1 { margin:16px 0 14px; font-family:var(--serif); font-weight:500; font-size:clamp(38px, 4.8vw, 56px); line-height:1.06; letter-spacing:-0.025em; color:var(--text); }
+    .hero-home h1 em { font-style:italic; color:var(--accent-dark); font-weight:500; }
+    .hero-sub { font-size:17.5px; line-height:1.58; color:var(--text-2); margin:0 auto 26px; max-width:640px; }
 
-    .cta-box { background:var(--card); border:1px solid var(--border-strong); border-radius:16px; padding:22px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; margin-top:24px; box-shadow:0 1px 2px rgba(17,24,39,.03); }
-    .site-footer { margin-top:34px; padding-top:20px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; font-size:12.5px; color:var(--muted); }
-    .footer-links { display:flex; flex-wrap:wrap; gap:16px; align-items:center; }
+    /* Copyable Command Box (zero horizontal scrollbar) */
+    .cmd-box { max-width:740px; margin:0 auto; text-align:left; }
+    .hero-cmd-bar { display:flex; align-items:stretch; background:var(--card); border:1px solid var(--border-strong); border-radius:12px; overflow:hidden; box-shadow:0 4px 18px rgba(17,24,39,.04); }
+    .cmd-mode-slot { display:flex; align-items:center; padding:6px; background:var(--surface); border-right:1px solid var(--border); flex-shrink:0; }
+    .seg-track { display:inline-flex; gap:2px; background:var(--surface-alt); border:1px solid var(--border); border-radius:9px; padding:3px; }
+    .seg-btn { background:transparent; border:0; color:var(--text-2); border-radius:6px; padding:6px 12px; font-size:13px; font-weight:600; cursor:pointer; transition:background .12s, color .12s, box-shadow .12s; white-space:nowrap; }
+    .seg-btn:hover { color:var(--text); }
+    .seg-btn.active { background:#FFFFFF; color:var(--text); box-shadow:0 1px 3px rgba(17,24,39,.10), 0 0 0 1px rgba(17,24,39,.05); }
+    .hero-cmd-text { flex:1; min-width:0; padding:13px 16px; font-family:var(--mono); font-size:13.5px; color:var(--text); white-space:pre-wrap; overflow-wrap:anywhere; word-break:break-word; display:flex; align-items:center; background:#FFFFFF; }
+    .hero-cmd-btn { background:var(--accent-dark); border:0; color:#FFFFFF; padding:13px 20px; font-size:14px; font-weight:600; cursor:pointer; white-space:nowrap; flex-shrink:0; transition:background .15s; }
+    .hero-cmd-btn:hover { background:var(--accent-hover); }
+    .hero-quick-links { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:10px 22px; margin-top:16px; font-size:14px; color:var(--muted); }
+    .hero-quick-links a { color:var(--text-2); font-weight:600; text-decoration:none; }
+    .hero-quick-links a:hover { color:var(--accent-dark); text-decoration:underline; }
+
+    /* Live Panel */
+    .live-panel { background:var(--card); border:1px solid var(--border-strong); border-radius:14px; padding:18px 22px; margin-bottom:24px; display:none; box-shadow:0 8px 24px rgba(17,24,39,.05); }
+    .live-panel.open { display:block; }
+    .live-panel-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:10px; flex-wrap:wrap; }
+
+    /* Active Campaigns & Reserve Strip */
+    .campaigns-3 { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; margin-bottom:16px; }
+    .camp-card-clean { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; display:flex; flex-direction:column; justify-content:space-between; gap:14px; transition:border-color .15s, box-shadow .15s; }
+    .camp-card-clean:hover { border-color:var(--accent-border); box-shadow:0 4px 18px rgba(5,150,105,.06); }
+    .camp-top { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+    .camp-card-clean h3 { margin:0; font-family:var(--serif); font-weight:500; font-size:24px; letter-spacing:-0.015em; color:var(--text); }
+    .camp-desc { margin:0; font-size:14.5px; color:var(--text-2); line-height:1.5; }
+    .camp-stat { font-family:var(--mono); font-size:13px; color:var(--muted); }
+    .camp-link { color:var(--accent-dark); font-weight:600; font-size:14px; text-decoration:none; align-self:flex-start; }
+    .camp-link:hover { text-decoration:underline; }
+
+    .reserve-strip { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:14px 18px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+    .reserve-label { font-family:var(--mono); font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); }
+    .reserve-list { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    .reserve-chip { display:inline-flex; align-items:center; gap:7px; background:var(--card); border:1px solid var(--border); border-radius:8px; padding:6px 12px; text-decoration:none; color:var(--text); font-size:13.5px; font-weight:600; transition:border-color .15s, background .15s; }
+    .reserve-chip:hover { border-color:var(--accent-border); background:var(--accent-soft); color:var(--accent-dark); }
+    .reserve-chip .au { font-family:var(--mono); font-size:12px; color:var(--accent-dark); font-weight:700; }
+
+    /* Home Bench Snapshot */
+    .bench-snap-list { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; }
+    .bench-snap-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px 22px; display:flex; flex-direction:column; gap:10px; }
+    .bench-snap-card:hover { border-color:var(--border-strong); }
+    .bench-snap-stat { font-family:var(--mono); font-size:13.5px; color:var(--accent-dark); font-weight:600; }
+
+    /* Badges & Status Pills */
+    .badge { font-family:var(--mono); font-size:12px; padding:4px 10px; border-radius:999px; border:1px solid var(--border); background:var(--surface-alt); color:var(--text-2); display:inline-flex; align-items:center; gap:5px; }
+    .badge.ok { background:var(--accent-soft); border-color:var(--accent-border); color:var(--accent-hover); font-weight:600; }
+    .badge.warn { background:var(--warn-soft); border-color:var(--warn-border); color:var(--warn); font-weight:600; }
+    .badge.bad { background:var(--bad-soft); border-color:var(--bad-border); color:var(--bad); font-weight:600; }
+    .pill { display:inline-block; padding:3px 9px; border-radius:999px; font-size:12px; font-weight:600; white-space:nowrap; }
+    .pill.ok, .pill.audit-ok, .pill.cand3d { background:var(--accent-soft); color:var(--accent-hover); border:1px solid var(--accent-border); }
+    .pill.warn, .pill.fail { background:var(--warn-soft); color:var(--warn); border:1px solid var(--warn-border); }
+    .pill.audit-rej, .pill.bad { background:var(--bad-soft); color:var(--bad); border:1px solid var(--bad-border); }
+    .pill.audit-other { background:var(--indigo-soft); color:var(--indigo); border:1px solid var(--indigo-border); }
+    .pill.hit { background:#EFF6FF; color:#1D4ED8; border:1px solid #BFDBFE; }
+    .pill.s1, .pill.neutral { background:var(--surface-alt); color:var(--text-2); border:1px solid var(--border); }
+    .pill.md-ok { background:var(--accent-soft); color:var(--accent-hover); border:1px solid var(--accent-border); }
+    .pill.md-warn { background:var(--warn-soft); color:var(--warn); border:1px solid var(--warn-border); }
+    .pill.md-bad { background:var(--bad-soft); color:var(--bad); border:1px solid var(--bad-border); }
+
+    /* Tables */
+    table { width:100%; border-collapse:collapse; font-size:14.5px; }
+    th, td { text-align:left; padding:12px 14px; border-bottom:1px solid var(--border); vertical-align:middle; overflow-wrap:anywhere; }
+    th { color:var(--muted); font-family:var(--mono); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:0.04em; background:var(--surface); }
+    tbody tr:last-child td { border-bottom:0; }
+    .num, .num-col { font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap; }
+    tr.clickable { cursor:pointer; }
+    tr.clickable:hover { background:var(--surface); }
+    tr.selected { background:var(--accent-soft); }
+    .tbl-card { background:var(--card); border:1px solid var(--border); border-radius:14px; overflow:hidden; }
+    .tbl-foot { padding:12px 16px; border-top:1px solid var(--border); background:var(--surface); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; font-size:13.5px; color:var(--muted); }
+
+    .mode-badge { display:inline-block; padding:3px 9px; border-radius:6px; font-size:11.5px; font-weight:700; text-transform:uppercase; font-family:var(--mono); }
+    .mode-cpu { background:#EFF6FF; color:#1D4ED8; border:1px solid #BFDBFE; }
+    .mode-agent { background:var(--indigo-soft); color:var(--indigo); border:1px solid var(--indigo-border); }
+    .mode-gpu { background:var(--accent-soft); color:var(--accent-dark); border:1px solid var(--accent-border); }
+    .gh-handle { color:var(--indigo); text-decoration:none; font-weight:700; }
+    .gh-handle:hover { text-decoration:underline; }
+
+    /* Accordion / Drawers */
+    details.ed-accordion { border:1px solid var(--border); border-radius:12px; background:var(--surface); margin-top:10px; }
+    details.ed-accordion summary { cursor:pointer; list-style:none; padding:12px 16px; font-size:14.5px; font-weight:600; color:var(--text-2); display:flex; justify-content:space-between; align-items:center; gap:10px; }
+    details.ed-accordion summary::-webkit-details-marker { display:none; }
+    details.ed-accordion summary::after { content:"+"; font-family:var(--mono); font-size:16px; color:var(--muted); flex-shrink:0; }
+    details.ed-accordion[open] summary::after { content:"−"; color:var(--accent-dark); }
+    details.ed-accordion[open] summary { color:var(--accent-dark); border-bottom:1px solid var(--border); background:var(--card); border-radius:12px 12px 0 0; }
+    .ed-acc-body { padding:14px 16px; font-size:14px; line-height:1.6; color:var(--text-2); overflow-wrap:anywhere; }
+    .ed-tech-row { margin-top:8px; padding-top:8px; border-top:1px dashed var(--border); }
+    .ed-tech-row:first-child { margin-top:0; padding-top:0; border-top:0; }
+
+    /* Anchor Jump Bar & Filters */
+    .jump-bar { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:24px; }
+    .jump-pill { background:var(--surface); border:1px solid var(--border); color:var(--text-2); border-radius:999px; padding:6px 14px; font-size:13.5px; font-weight:600; text-decoration:none; transition:border-color .15s, background .15s; }
+    .jump-pill:hover { border-color:var(--accent-border); background:var(--accent-soft); color:var(--accent-dark); }
+    .filter-pills { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+    .f-pill { background:var(--surface); border:1px solid var(--border); color:var(--text-2); border-radius:9px; padding:7px 14px; font-size:13.5px; font-weight:600; cursor:pointer; transition:all .12s; }
+    .f-pill:hover { border-color:var(--border-strong); color:var(--text); }
+    .f-pill.active { background:var(--text); border-color:var(--text); color:#FFFFFF; }
+
+    /* Leads & Labs Page */
+    .lab-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:18px; }
+    .lead-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; display:flex; flex-direction:column; gap:14px; transition:border-color .15s; }
+    .lead-card:hover { border-color:var(--border-strong); }
+    .lead-head { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+    .lead-title { font-family:var(--serif); font-size:24px; font-weight:500; color:var(--text); line-height:1.15; }
+    .lead-target { font-family:var(--mono); font-size:12.5px; color:var(--muted); margin-top:4px; }
+    .lead-status { font-size:12.5px; font-weight:600; padding:4px 11px; border-radius:999px; white-space:nowrap; }
+    .lead-status.stock { background:var(--accent-soft); color:var(--accent-hover); border:1px solid var(--accent-border); }
+    .lead-status.custom { background:var(--warn-soft); color:var(--warn); border:1px solid var(--warn-border); }
+    .lead-kpi-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:8px; }
+    .lead-kpi { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:10px 12px; min-width:0; }
+    .lead-kpi-k { font-family:var(--mono); font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); }
+    .lead-kpi-v { font-family:var(--mono); font-size:14.5px; font-weight:700; color:var(--text); margin-top:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .lead-kpi-v.ok { color:var(--accent-dark); }
+    .lead-kpi-v.warn { color:var(--warn); }
+    .lead-kpi-s { font-size:12px; color:var(--muted); margin-top:3px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .lead-summary { display:flex; flex-direction:column; gap:6px; font-size:14.5px; line-height:1.5; color:var(--text-2); }
+    .lead-summary strong { color:var(--text); font-weight:600; }
+    .lead-actions { display:flex; gap:8px; flex-wrap:wrap; align-items:center; padding-top:10px; border-top:1px solid var(--border); }
+    .lab-neg-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; }
+    .lab-neg-item { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:12px 14px; text-decoration:none; color:var(--text); display:flex; flex-direction:column; gap:4px; font-size:13.5px; line-height:1.45; }
+    .lab-neg-item:hover { border-color:var(--border-strong); }
+    .lab-neg-item span { color:var(--text-2); }
+
+    .pack-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; }
+    .pack-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px 22px; display:flex; flex-direction:column; justify-content:space-between; gap:12px; }
+    .pack-head { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
+    .pack-head strong { font-family:var(--serif); font-size:21px; font-weight:500; color:var(--text); }
+    .pack-meta { font-size:14px; color:var(--text-2); line-height:1.5; }
+    .pack-proto { font-size:13.5px; color:var(--muted); background:var(--surface); border:1px solid var(--border); border-radius:9px; padding:9px 12px; }
+
+    .auroc-cell { display:flex; flex-direction:column; gap:6px; min-width:140px; }
+    .auroc-bar { position:relative; height:7px; width:100%; max-width:150px; border-radius:999px; background:var(--surface-alt); border:1px solid var(--border); overflow:visible; }
+    .auroc-fill { height:100%; border-radius:999px; background:var(--accent); }
+    .auroc-fill.bad { background:#DC2626; }
+    .auroc-tick { position:absolute; left:40%; top:-2px; bottom:-2px; width:1.5px; background:var(--text); opacity:.55; }
+
+    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .bib-pre { background:#111827; color:#E5E7EB; font-family:var(--mono); font-size:12.5px; line-height:1.55; padding:14px 16px; border-radius:10px; overflow-x:auto; margin:12px 0; }
+
+    /* Observatory (3D Explorer) */
+    .autobal-bar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 14px; background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:11px 16px; margin-bottom:16px; font-size:13.5px; color:var(--text-2); }
+    .autobal-pill { display:inline-flex; align-items:center; gap:6px; font-family:var(--mono); font-size:12px; font-weight:600; padding:3px 10px; border-radius:999px; background:var(--accent-soft); border:1px solid var(--accent-border); color:var(--accent-dark); }
+    .tabs { display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap; }
+    .tab { background:var(--card); border:1px solid var(--border); color:var(--text-2); padding:8px 14px; border-radius:9px; cursor:pointer; font-weight:600; font-size:13.5px; transition:border-color .15s, background .15s; }
+    .tab:hover { border-color:var(--border-strong); background:var(--surface-alt); }
+    .tab.active { border-color:var(--accent-dark); background:var(--accent-soft); color:var(--accent-hover); }
+    .grid { display:grid; grid-template-columns: 1.1fr 0.9fr; gap:20px; align-items:start; }
+    .viewer-panel { position:sticky; top:76px; scroll-margin-top:80px; }
+    .rationale { color:var(--text-2); font-size:14.5px; line-height:1.55; margin-bottom:12px; }
+    .badges { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+    .filter-bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; margin-bottom:12px; }
+    .filter-chips { display:flex; gap:6px; flex-wrap:wrap; }
+    .f-chip { background:var(--surface-alt); border:1px solid var(--border); color:var(--text-2); border-radius:8px; padding:6px 11px; font-size:13px; font-weight:600; cursor:pointer; }
+    .f-chip.active { background:var(--text); border-color:var(--text); color:#FFFFFF; }
+    .f-count { opacity:.8; font-size:12px; margin-left:3px; font-variant-numeric:tabular-nums; }
+    .search-input { background:var(--surface); border:1px solid var(--border-strong); color:var(--text); border-radius:8px; padding:7px 11px; font-size:13.5px; min-width:215px; flex:0 1 250px; }
+    .search-input:focus { outline:none; border-color:var(--accent); background:var(--card); }
+    .table-wrap { max-height:520px; overflow-y:auto; overflow-x:hidden; border:1px solid var(--border); border-radius:10px; background:var(--card); }
+    .table-wrap table { width:100%; table-layout:fixed; border-collapse:collapse; font-size:14px; }
+    .table-wrap thead th { position:sticky; top:0; background:var(--surface); z-index:2; border-bottom:1px solid var(--border-strong); padding:10px 10px; font-size:11.5px; white-space:nowrap; }
+    .table-wrap th.col-mol { width:34%; }
+    .table-wrap th.col-score { width:15%; }
+    .table-wrap th.col-status { width:51%; }
+    .table-wrap tbody td { padding:10px 10px; border-bottom:1px solid var(--border); vertical-align:middle; }
+    .mol-name { font-weight:700; white-space:normal; overflow-wrap:anywhere; line-height:1.3; display:block; color:var(--text); font-size:14.5px; }
+    .mol-sub { display:block; color:var(--muted); font-size:12.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; margin-top:2px; }
+    .status-cell { display:flex; flex-wrap:wrap; gap:5px; align-items:center; }
+    .table-footer { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-top:12px; font-size:13px; color:var(--muted); }
+    .pager { display:flex; gap:8px; align-items:center; }
+    .pager-btn { background:var(--card); border:1px solid var(--border-strong); color:var(--text-2); border-radius:7px; padding:5px 11px; font-size:12.5px; font-weight:600; cursor:pointer; }
+    .pager-btn:hover:not(:disabled) { border-color:var(--accent); background:var(--accent-soft); color:var(--accent-dark); }
+    .pager-btn:disabled { opacity:.4; cursor:not-allowed; }
+    #viewer3d { width:100%; height:460px; position:relative; border-radius:12px; overflow:hidden; border:1px solid var(--border); background:#F3F7F6; }
+    .pose-meta { margin-top:14px; font-size:14px; color:var(--text-2); line-height:1.55; }
+    .pose-legend { display:flex; flex-wrap:wrap; align-items:center; gap:12px; font-size:12.5px; color:var(--muted); margin-bottom:10px; padding-bottom:10px; border-bottom:1px solid var(--border); }
+    .leg-item { display:inline-flex; align-items:center; gap:6px; }
+    .leg-dot { width:9px; height:9px; border-radius:50%; display:inline-block; flex-shrink:0; }
+    .pose-title-row { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+    .pose-title-row strong { font-family:var(--serif); font-size:21px; font-weight:500; color:var(--text); }
+    .pose-cards { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; margin:10px 0 12px; }
+    .pose-card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:10px 12px; }
+    .pose-card.ok { background:var(--accent-soft); border-color:var(--accent-border); }
+    .pose-card.warn { background:var(--warn-soft); border-color:var(--warn-border); }
+    .pose-card.bad { background:var(--bad-soft); border-color:var(--bad-border); }
+    .pose-card-k { font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:0.03em; color:var(--muted); font-weight:600; }
+    .pose-card-v { font-size:14px; font-weight:700; color:var(--text); margin-top:3px; line-height:1.25; }
+    .pose-card-sub { font-family:var(--mono); font-size:12px; color:var(--text-2); margin-top:4px; }
+    .pose-audit-box, .pose-lab-box { font-size:13.5px; line-height:1.5; color:var(--text-2); background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:10px 12px; margin-bottom:10px; }
+    .pose-lab-head { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:4px; }
+    .pose-lab-links { display:flex; gap:12px; flex-wrap:wrap; margin-top:6px; font-weight:600; }
+    .pose-lab-links a { color:var(--accent-dark); text-decoration:none; }
+    .pose-actions { display:flex; gap:8px; flex-wrap:wrap; margin:10px 0 6px; }
+
+    /* Method & Join Pages */
+    .funnel-grid { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:12px; margin-bottom:24px; }
+    .funnel-step { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 15px; display:flex; flex-direction:column; gap:6px; }
+    .funnel-num { font-family:var(--mono); font-size:11.5px; font-weight:700; color:var(--accent-dark); text-transform:uppercase; letter-spacing:0.04em; }
+    .funnel-step strong { font-size:15px; color:var(--text); line-height:1.3; }
+    .funnel-step span { font-size:13.5px; color:var(--text-2); line-height:1.45; }
+    .callout-emerald { background:var(--accent-soft); border:1px solid var(--accent-border); border-radius:14px; padding:18px 22px; margin-bottom:28px; color:var(--accent-hover); font-size:15.5px; line-height:1.6; }
+    .callout-emerald strong { color:var(--accent-hover); }
+
+    .join-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:26px 28px; margin-bottom:24px; box-shadow:0 4px 20px rgba(17,24,39,.035); }
+    .join-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:12px; }
+    .adv-toggle { background:transparent; border:0; color:var(--muted); font-size:13.5px; font-weight:600; cursor:pointer; padding:5px 10px; border-radius:8px; }
+    .adv-toggle:hover { color:var(--text); background:var(--surface-alt); }
+    .join-options { display:none; flex-wrap:wrap; align-items:center; gap:12px; margin-top:14px; padding-top:14px; border-top:1px solid var(--border); }
+    .join-options.open { display:flex; }
+    .handle-input { background:var(--surface); border:1px solid var(--border-strong); color:var(--text); border-radius:8px; padding:8px 12px; font-size:14px; min-width:210px; flex:0 1 260px; }
+    .handle-input:focus { outline:none; border-color:var(--accent); background:var(--card); }
+    .opt-select { background:var(--surface); border:1px solid var(--border-strong); color:var(--text); border-radius:8px; padding:7px 11px; font-size:13.5px; font-weight:600; cursor:pointer; }
+    .os-switch { background:none; border:0; color:var(--accent-dark); cursor:pointer; font-size:13.5px; font-weight:600; padding:0; text-decoration:underline; }
+    .reassure-3 { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; margin-bottom:32px; }
+    .reassure-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:18px 20px; }
+    .reassure-card h3 { margin:0 0 6px; font-size:16px; font-weight:700; color:var(--text); }
+    .reassure-card p { margin:0; font-size:14.5px; color:var(--text-2); line-height:1.55; }
+
+    .cta-box { background:var(--surface); border:1px solid var(--border-strong); border-radius:14px; padding:22px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; margin-top:28px; }
+
+    /* Modal */
+    .modal-backdrop { position:fixed; inset:0; background:rgba(17,24,39,.55); backdrop-filter:blur(4px); display:none; align-items:center; justify-content:center; padding:20px; z-index:999; }
+    .modal-backdrop.open { display:flex; }
+    .modal-card { background:var(--card); border:1px solid var(--border-strong); border-radius:16px; max-width:860px; width:100%; max-height:85vh; display:flex; flex-direction:column; box-shadow:0 24px 64px rgba(17,24,39,.22); }
+    .modal-head { padding:16px 22px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; gap:10px; }
+    .modal-close { background:var(--surface-alt); border:1px solid var(--border); color:var(--text); border-radius:8px; padding:5px 11px; font-size:14px; cursor:pointer; }
+    .modal-close:hover { background:var(--border); }
+    .modal-body { padding:22px 26px; overflow-y:auto; font-size:14.5px; line-height:1.65; color:var(--text-2); }
+    .modal-body h1, .modal-body h2, .modal-body h3 { color:var(--text); font-family:var(--serif); margin:16px 0 8px; }
+    .modal-body hr { border:0; border-top:1px solid var(--border); margin:14px 0; }
+    .modal-body ul { padding-left:20px; margin:6px 0; }
+    .modal-body a { color:var(--accent-dark); }
+
+    /* Footer */
+    .site-footer { margin-top:44px; padding-top:22px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; font-size:13.5px; color:var(--muted); }
+    .footer-links { display:flex; flex-wrap:wrap; gap:18px; align-items:center; }
     .footer-links a { color:var(--text-2); text-decoration:none; font-weight:500; }
     .footer-links a:hover { color:var(--accent-dark); text-decoration:underline; }
 
-    @media (max-width: 960px) {
-      .nav-links { display:none; }
-      .mobile-nav { display:flex; }
+    @media (max-width: 1024px) {
+      .grid { grid-template-columns:1fr; }
+      .viewer-panel { position:static; }
+      .pack-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
       .funnel-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
     }
-    @media (max-width: 780px) {
+    @media (max-width: 900px) {
+      .nav-links { display:none; }
+      .mobile-nav { display:flex; }
+      .campaigns-3, .bench-snap-list, .lab-grid, .two-col, .reassure-3 { grid-template-columns:1fr; }
+      .kpi-strip { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+      .kpi-cell { border-bottom:1px solid var(--border); }
+    }
+    @media (max-width: 720px) {
       .nav-inner { padding:10px 14px; }
-      .nav-btn { padding:5px 10px !important; font-size:11.5px !important; }
-      .wrap { padding:18px 14px 40px; }
-      .card { padding:16px; }
-      .two-col, .funnel-grid { grid-template-columns:1fr; }
+      .wrap, .wrap-wide { padding:18px 14px 44px; }
+      .col-hide-md { display:none; }
+      .hero-cmd-bar { flex-direction:column; }
+      .cmd-mode-slot { border-right:0; border-bottom:1px solid var(--border); }
+      .hero-cmd-btn { width:100%; min-height:44px; }
+      .lead-kpi-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+      .pack-grid, .funnel-grid, .lab-neg-grid, .pose-cards { grid-template-columns:1fr; }
+      .kpi-num { font-size:28px; }
+      #viewer3d { height:320px; }
+      th, td { padding:10px 10px; font-size:13.5px; }
     }
   </style>
 </head>
@@ -139,13 +417,12 @@
         <span>OpenAgingLab</span>
       </a>
       <div class="nav-links">
-        <a href="observatory.html" data-i18n="navObservatory">Observatory</a>
-        <a href="results.html" data-i18n="navResults">Results</a>
+        <a href="results.html" data-i18n="navResults">Leads &amp; Labs</a>
+        <a href="observatory.html" data-i18n="navObservatory">3D Explorer</a>
         <a href="method.html" class="active" data-i18n="navMethod">Method</a>
-        <a href="./#contribute" data-i18n="navContribute">Contribute</a>
       </div>
       <div class="header-right">
-        <a class="btn-primary nav-btn" href="wetlab.html" data-i18n="navWetlab">For Research Labs</a>
+        <a class="btn-primary nav-btn" href="join.html" data-i18n="navContribute">Contribute</a>
         <div class="lang-toggle" id="langToggle" role="group" aria-label="Language">
           <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
           <button type="button" class="lang-btn" data-lang="fr" onclick="setLang('fr')">FR</button>
@@ -154,102 +431,63 @@
     </div>
     <div class="mobile-nav">
       <a href="./" data-i18n="navHome">Home</a>
-      <a href="observatory.html" data-i18n="navObservatory">Observatory</a>
-      <a href="results.html" data-i18n="navResults">Results</a>
+      <a href="results.html" data-i18n="navResults">Leads &amp; Labs</a>
+      <a href="observatory.html" data-i18n="navObservatory">3D Explorer</a>
       <a href="method.html" class="active" data-i18n="navMethod">Method</a>
-      <a href="./#contribute" data-i18n="navContribute">Contribute</a>
-      <a href="wetlab.html" data-i18n="navWetlabShort">For Labs</a>
+      <a href="join.html" data-i18n="navContribute">Contribute</a>
     </div>
   </nav>
-
   <main class="wrap">
-    <section class="hero-method">
-      <div class="eyebrow" data-i18n="eyebrow">METHODOLOGY · TRANSPARENT &amp; REPRODUCIBLE</div>
-      <h1 data-i18n-html="heroTitle">Physics simulations first. <em>AI cross-checks second.</em></h1>
-      <p class="lead" data-i18n="heroLead">Every molecule on OpenAgingLab passes through independent physical, chemical, and deep-learning filters before anyone spends a single euro in a wet lab.</p>
+    <section class="page-head">
+      <div>
+        <div class="hero-eyebrow" data-i18n="mEyebrow">METHODOLOGY · TRANSPARENT &amp; REPRODUCIBLE</div>
+        <h1 data-i18n-html="mTitle">Physics first. <em>AI cross-checks second.</em></h1>
+        <p class="page-lead" data-i18n="mLead">Every candidate passes independent 3D physics, chemistry, and deep-learning checks before a single wet-lab euro is spent.</p>
+      </div>
     </section>
 
-    <section class="funnel-grid" aria-label="Discovery pipeline stages">
+    <section class="funnel-grid" aria-label="Discovery stages">
       <div class="funnel-step">
-        <div class="funnel-num" data-i18n="f1Num">Stage 01</div>
+        <div class="funnel-num">01</div>
         <strong data-i18n="f1Title">AUROC ≥ 0.70 Gate</strong>
-        <span data-i18n="f1Desc">2 peer AI reviews + blind ChEMBL vs decoy benchmark before CPU screening.</span>
+        <span data-i18n="f1Desc">2 peer AI reviews + blind ChEMBL benchmark before CPU screening.</span>
       </div>
       <div class="funnel-step">
-        <div class="funnel-num" data-i18n="f2Num">Stage 02</div>
+        <div class="funnel-num">02</div>
         <strong data-i18n="f2Title">Vina + Vinardo / LE</strong>
-        <span data-i18n="f2Desc">Dual physics scoring, Ligand Efficiency &amp; CI re-docking on every pearl.</span>
+        <span data-i18n="f2Desc">Dual 3D scoring, Ligand Efficiency &amp; CI re-docking.</span>
       </div>
       <div class="funnel-step">
-        <div class="funnel-num" data-i18n="f3Num">Stage 03</div>
+        <div class="funnel-num">03</div>
         <strong data-i18n="f3Title">9-Tier AI &amp; SAR</strong>
-        <span data-i18n="f3Desc">Off-target audits, patent checks, CAS sourcing &amp; negative controls.</span>
+        <span data-i18n="f3Desc">Off-target, patent checks, CAS sourcing &amp; negative controls.</span>
       </div>
       <div class="funnel-step">
-        <div class="funnel-num" data-i18n="f4Num">Stage 04</div>
+        <div class="funnel-num">04</div>
         <strong data-i18n="f4Title">3×2 ns MD + MM-GBSA</strong>
-        <span data-i18n="f4Desc">Explicit TIP3P water 310 K stability, H-bond occupancy &amp; Boltz-2.</span>
+        <span data-i18n="f4Desc">TIP3P explicit water at 310 K, H-bonds &amp; Boltz-2.</span>
       </div>
       <div class="funnel-step">
-        <div class="funnel-num" data-i18n="f5Num">Stage 05</div>
+        <div class="funnel-num">05</div>
         <strong data-i18n="f5Title">Lab Pack (.zip)</strong>
-        <span data-i18n="f5Desc">1-click SDF/PDB/PyMOL archive &amp; open Wet-Lab Validation Ledger.</span>
+        <span data-i18n="f5Desc">1-click SDF/PDB/PyMOL archive &amp; Wet-Lab Ledger.</span>
       </div>
     </section>
 
-    <div class="callout-faq">
-      <strong data-i18n="faqTitle">Do volunteer PCs train a neural network, or run real physics simulations?</strong>
-      <p data-i18n="faqBody">100% real 3D physics simulations — we do NOT train any neural network on contributor machines. Your CPU runs AutoDock Vina 3D geometric docking against experimental protein crystal structures, and your GPU (if present) runs OpenMM molecular dynamics at 310 K (37 °C) to test whether thermal vibration shakes the molecule loose. Neural co-folding (Boltz-2) and literature agents are used separately as independent cross-checks.</p>
+    <div class="callout-emerald">
+      <strong data-i18n="faqTitle">100% real 3D physics on volunteer computers — zero neural network training.</strong>
+      <span data-i18n="faqBody"> Your CPU runs AutoDock Vina geometric docking, your GPU (if present) runs OpenMM water MD at 310 K, and Boltz-2 + AI agents act separately as independent judges.</span>
     </div>
 
-    <section class="card">
-      <div class="sec-num" data-i18n="s1Num">01 / Client Compute</div>
-      <h2 data-i18n="s1Title">What actually runs on your computer</h2>
-      <p data-i18n="s1Desc">When you run our single-command script, it leaves 2 CPU cores free, needs zero account, never touches your Git or personal files, and never trusts client scores blindly (every hit is re-docked independently by GitHub Actions CI).</p>
-      <div class="two-col">
-        <div class="subcard">
-          <span class="tag cpu">CPU · AutoDock Vina 1.2.7 + Vinardo</span>
-          <h3 data-i18n="s1CpuTitle">Ensemble 3D Pocket Docking</h3>
-          <p data-i18n="s1CpuBody">Tests real drug-like candidates (ChEMBL + Broad Repurposing Hub + AI designs) across multiple crystal conformations of the target enzyme, keeping only hits beating the Q25 active cutoff with ≥ 6 pocket contacts and ≥ 1 polar H-bond, then re-scoring finalists with Vinardo &amp; LE/LLE.</p>
-        </div>
-        <div class="subcard">
-          <span class="tag gpu">GPU · OpenMM (310 K / 37 °C · 3×2 ns)</span>
-          <h3 data-i18n="s1GpuTitle">Multi-Replicate Water MD &amp; MM-GBSA</h3>
-          <p data-i18n="s1GpuBody">Runs on NVIDIA, AMD, or Apple Silicon GPUs. Escalates from 50 ps triage to 3×2 ns explicit TIP3P water + 150 mM NaCl replicates with OBC2 MM-GBSA binding free energy and polar H-bond occupancy.</p>
+    <section class="sec-block">
+      <div class="sec-head">
+        <h2 class="sec-title" data-i18n="judgesTitle">Three independent judges vs nanomolar drugs</h2>
+        <div style="display:flex;gap:14px;flex-wrap:wrap">
+          <a class="sec-link" href="https://github.com/MrZaow/open-aging-dock/blob/main/dossiers/_RAPPORT_niveau3BC_boltz2_explicit5ns.md" target="_blank" rel="noopener noreferrer" data-i18n="rep3bc">Level-3B/3C Report ↗</a>
+          <a class="sec-link" href="https://github.com/MrZaow/open-aging-dock/blob/main/dossiers/_RAPPORT_niveau3A_pre_wetlab.md" target="_blank" rel="noopener noreferrer" data-i18n="rep3a">Level-3A Report ↗</a>
         </div>
       </div>
-    </section>
-
-    <section class="card">
-      <div class="sec-num" data-i18n="s2Num">02 / Self-Balancing 9-Tier AI Grid</div>
-      <h2 data-i18n="s2Title">What AI agents do (zero install, pure HTTP)</h2>
-      <p data-i18n="s2Desc">AI agents claim tasks via <code>next_tasks.json</code> &amp; <code>join.txt</code> without local setup. A backpressure controller balances live AI/CPU/GPU ratios automatically: when AI agents outnumber compute 5:1, de novo design queues cap at 30/target and surplus agents shift to patent/toxicity red-teaming, CAS SAR mini-panels, and target peer-review.</p>
-      <div class="two-col">
-        <div class="subcard">
-          <span class="tag ai">Audits, Deep Red-Team &amp; SAR</span>
-          <h3 data-i18n="s2AuditTitle">ChEMBL, Patents &amp; Matched Controls</h3>
-          <p data-i18n="s2AuditBody">Rejects molecules with potent off-target pharmacology (&lt; 100 nM), PAINS/Brenk alerts, hERG cardiac liability, or unwanted brain entry, and curates 4–5 commercial CAS analogs + 1 negative control around lead scaffolds.</p>
-        </div>
-        <div class="subcard">
-          <span class="tag ai">3-Gate Dynamic Target Discovery</span>
-          <h3 data-i18n="s2DesignTitle">Auto-Discovery Without Traps</h3>
-          <p data-i18n="s2DesignBody">New targets proposed by AI require 2 independent peer reviews (blocking cytotoxic inverse traps like NAMPT or covalent adducts like SARM1) followed by a blind CI Vina benchmark (AUROC ≥ 0.70) before unlocking CPU screening.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="card">
-      <div class="sec-num" data-i18n="s3Num">03 / Target Discipline</div>
-      <h2 data-i18n="s3Title">Why 3 out of 11 targets stay intentionally blocked</h2>
-      <p data-i18n="s3Desc">Before opening a protein target to volunteer compute, we run a blind benchmark mixing known ChEMBL actives with matched decoys. A target only unlocks when AutoDock Vina achieves <code>AUROC ≥ 0.70</code> (<code>p &lt; 0.01</code>) with strong early enrichment.</p>
-      <p data-i18n-html="s3Stats"><strong>Validated today (<span id="mValCount">8</span> / <span id="mTotCount">11</span>):</strong> <code>15-PGDH</code> (0.7679), <code>NLRP3</code> (0.7192), <code>CD38</code> (0.7128), <code>NNMT</code> (0.8320), <code>11β-HSD1</code> (0.8500), <code>sEH / EPHX2</code> (0.7658), <code>MAO-B</code> (0.8550), and <code>ROCK2</code> (0.7605). Meanwhile <code>SIRT2</code> (0.6921), <code>cGAS</code> (0.6437), and <code>USP7</code> (0.5464) remain publicly marked <strong>Benchmark BLOCKED</strong>, alongside 5 blacklisted failures (<code>NAMPT</code> cytotoxic inhibition, <code>SARM1</code> 0.0510, <code>IDO1</code> 0.6316, <code>GSK3B</code> 0.4715, <code>TYK2</code> 0.6947).</p>
-    </section>
-
-    <section class="card">
-      <div class="sec-num" data-i18n="s4Num">04 / Multi-Replicate Pre-Wet-Lab Verification</div>
-      <h2 data-i18n="s4Title">Three independent judges vs real nanomolar drugs</h2>
-      <p data-i18n-html="s4Desc">Finalists undergo pH 7.4 / hERG / off-target counter-docking (<code>p38α</code>, <code>BST-1</code>, <code>PARP-1</code>, <code>SIRT1</code>), independent neural co-folding <strong>Boltz-2</strong>, and <strong>multi-replicate explicit TIP3P + 150 mM NaCl</strong> simulations at 310 K with MM-GBSA &amp; H-bond occupancy (e.g. <code>CD38_W3_02</code>: 3×2 ns <code>2.083 ± 0.218 Å</code>, MM-GBSA <code>-28.12 ± 3.98 kcal/mol</code>, H-bonds <code>70.3%</code>).</p>
-      <div class="h-scroll">
+      <div class="tbl-card h-scroll">
         <table>
           <thead>
             <tr>
@@ -266,82 +504,111 @@
               <td data-i18n="rSw">Real Control (1.5 nM)</td>
               <td class="num">93.6% · ipTM 0.989</td>
               <td class="num">5 ns: 2.31 ± 0.25 Å · 100%</td>
-              <td><span class="badge-ok" data-i18n="vBench">Baseline Validated</span></td>
+              <td><span class="pill ok" data-i18n="vBench">Baseline Validated</span></td>
             </tr>
             <tr>
               <td><strong>losmapimod</strong> (15-PGDH)</td>
               <td data-i18n="rLos">Phase 3 · CAS 585543-15-3</td>
               <td class="num">86.6% · -10.02 / -6.76</td>
               <td class="num">5 ns: 2.51 ± 0.40 Å · 100%</td>
-              <td><span class="badge-ok" data-i18n="vTopRep">Top Repurposing</span></td>
+              <td><span class="pill ok" data-i18n="vTopRep">Top Repurposing</span></td>
             </tr>
             <tr>
               <td><strong>AI_PERI_08</strong> (15-PGDH)</td>
               <td data-i18n="rAi8">AI De Novo (-COO⁻)</td>
               <td class="num">81.3% · -10.80 / -6.69</td>
               <td class="num">5 ns: 2.22 ± 0.28 Å · 100%</td>
-              <td><span class="badge-ok" data-i18n="vTopNov">Top Novel Lead</span></td>
+              <td><span class="pill ok" data-i18n="vTopNov">Top Novel Lead</span></td>
             </tr>
             <tr>
               <td><strong>CD38_W3_02</strong> (CD38)</td>
               <td data-i18n="rCd38">AI De Novo Phthalazinone</td>
               <td class="num">63.3% · -10.16 / -6.88</td>
               <td class="num">3×2 ns: 2.08 ± 0.22 Å · -28.12 MM-GBSA</td>
-              <td><span class="badge-ok" data-i18n="vStableExp">STABLE_EXPLICIT</span></td>
+              <td><span class="pill ok">STABLE_EXPLICIT</span></td>
             </tr>
             <tr>
               <td><strong>NLRP3_W3_12</strong> (NLRP3)</td>
               <td data-i18n="rNlrp3">AI De Novo Furo-tetrazole</td>
               <td class="num">53.7% · -8.80 / -6.15</td>
-              <td class="num">5 ns: 1.48 ± 0.22 Å · 36.8 contacts</td>
-              <td><span class="badge-ok" data-i18n="vStableExp">STABLE_EXPLICIT</span></td>
+              <td class="num">5 ns: 1.48 ± 0.22 Å · 36.8 cts</td>
+              <td><span class="pill ok">STABLE_EXPLICIT</span></td>
             </tr>
             <tr>
               <td><strong>filgotinib / AI_PERI_07</strong></td>
               <td data-i18n="rNeg">Rejected Benchmark Cases</td>
               <td class="num">31.1% / 51.5%</td>
               <td class="num" data-i18n="vDrift">Boltz-2 Low / 4.40 Å Drift</td>
-              <td><span class="badge-warn" data-i18n="vSuperseded">Rejected / Superseded</span></td>
+              <td><span class="pill warn" data-i18n="vSuperseded">Rejected</span></td>
             </tr>
           </tbody>
         </table>
       </div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
-        <a class="btn-secondary" href="https://github.com/MrZaow/open-aging-dock/blob/main/dossiers/_RAPPORT_niveau3BC_boltz2_explicit5ns.md" target="_blank" rel="noopener noreferrer" data-i18n="btnReport3BC">📄 Full Level-3B &amp; 3C Report</a>
-        <a class="btn-secondary" href="https://github.com/MrZaow/open-aging-dock/blob/main/dossiers/_RAPPORT_niveau3A_pre_wetlab.md" target="_blank" rel="noopener noreferrer" data-i18n="btnReport3A">📊 Level-3A Pre-Wet-Lab Report</a>
-        <a class="btn-primary" href="wetlab.html" data-i18n="btnLabPacks">📦 Download Lab Packs (.zip) →</a>
+    </section>
+
+    <section class="sec-block two-col">
+      <div class="panel" style="margin-bottom:0">
+        <h2 class="sec-title" style="font-size:23px;margin-bottom:8px" id="discTitle" data-i18n="discTitle">Why 3 out of 11 targets stay blocked</h2>
+        <p class="sub" style="margin:0 0 12px" data-i18n="discDesc">Targets only unlock volunteer CPU screening when AutoDock Vina achieves blind AUROC ≥ 0.70 (p &lt; 0.01) separating known ChEMBL actives from matched decoys.</p>
+        <a class="sec-link" href="results.html#benchmarks" data-i18n="discLink">View full 11-target matrix →</a>
+      </div>
+      <div class="panel" style="margin-bottom:0">
+        <h2 class="sec-title" style="font-size:23px;margin-bottom:8px" data-i18n="limTitle">What computers cannot prove alone</h2>
+        <p class="sub" style="margin:0 0 12px" data-i18n="limDesc">Even 3×2 ns explicit-water MM-GBSA and Boltz-2 remain predictions. Our immediate milestone is testing stocked losmapimod (CAS 585543-15-3) against SW033291 on recombinant 15-PGDH.</p>
+        <a class="sec-link" href="results.html#wetlab" data-i18n="limLink">Open Wet-Lab Ledger →</a>
       </div>
     </section>
 
-    <section class="card">
-      <div class="sec-num" data-i18n="s5Num">05 / Honest Limits &amp; Next Step</div>
-      <h2 data-i18n="s5Title">What computers cannot prove alone</h2>
-      <p data-i18n-html="s5Body">Even 3×2 ns explicit-water MM-GBSA and Boltz-2 remain <em>in silico</em> predictions — not proof that a molecule inhibits an enzyme in a test tube or extends healthspan in an organism. Our immediate bench milestone is testing commercially stocked <code>losmapimod</code> (CAS <code>585543-15-3</code>) against <code>SW033291</code> in recombinant human <code>15-PGDH</code>, and publishing every raw curve — active or inactive — in our open <a href="wetlab.html#wetlab-ledger" style="color:var(--accent-dark);font-weight:600">Wet-Lab Validation Ledger</a>.</p>
+    <section class="sec-block">
+      <div class="sec-head">
+        <h2 class="sec-title" style="font-size:24px" data-i18n="deepTitle">Technical details</h2>
+      </div>
+      <details class="ed-accordion">
+        <summary data-i18n="acc1Title">01 · What actually runs on contributor CPUs &amp; GPUs (CI re-verified)</summary>
+        <div class="ed-acc-body" data-i18n-html="acc1Body">
+          <strong>CPU (AutoDock Vina 1.2.7 + Vinardo):</strong> Multi-conformation docking of ChEMBL, Broad Repurposing Hub, and AI designs leaving 2 cores free. Hits must clear the Q25 active affinity cutoff with ≥ 6 pocket contacts and ≥ 1 polar H-bond, and every hit is re-docked independently from scratch in GitHub Actions CI.<br><br>
+          <strong>GPU (OpenMM 310 K):</strong> Runs on NVIDIA, AMD, or Apple Silicon GPUs, escalating from 50 ps triage to 3×2 ns explicit TIP3P water + 150 mM NaCl replicates with OBC2 MM-GBSA interaction energy and H-bond occupancy.
+        </div>
+      </details>
+      <details class="ed-accordion">
+        <summary data-i18n="acc2Title">02 · Self-balancing 9-tier AI grid &amp; 3-gate target discovery</summary>
+        <div class="ed-acc-body" data-i18n-html="acc2Body">
+          AI agents work via pure HTTP (<code>next_tasks.json</code> &amp; <code>join.txt</code>). When AI agents outnumber CPU/GPU compute, a database backpressure cap (30 pending designs/target) automatically shifts AI capacity to ChEMBL off-target (&lt; 100 nM) red-teaming, PAINS/hERG checks, commercial CAS SAR mini-panels, and target peer review.<br><br>
+          Every new target must pass 2 independent peer reviews (catching cytotoxic traps like NAMPT or covalent traps like SARM1) plus a blind CI AUROC ≥ 0.70 benchmark before opening to CPU workers.
+        </div>
+      </details>
+      <details class="ed-accordion">
+        <summary data-i18n="acc3Title">03 · Validated (8), Blocked (3) &amp; Blacklisted (5) targets</summary>
+        <div class="ed-acc-body" data-i18n-html="acc3Body">
+          <strong>Validated (8):</strong> <code>15-PGDH</code> (0.7679), <code>NLRP3</code> (0.7192), <code>CD38</code> (0.7128), <code>NNMT</code> (0.8320), <code>11β-HSD1</code> (0.8500), <code>sEH / EPHX2</code> (0.7658), <code>MAO-B</code> (0.8550), <code>ROCK2</code> (0.7605).<br>
+          <strong>Blocked (3):</strong> <code>SIRT2</code> (0.6921), <code>cGAS</code> (0.6437), <code>USP7</code> (0.5464).<br>
+          <strong>Blacklisted traps (5):</strong> <code>NAMPT</code> (cytotoxic), <code>SARM1</code> (0.0510), <code>IDO1</code> (0.6316), <code>GSK3B</code> (0.4715), <code>TYK2</code> (0.6947).
+        </div>
+      </details>
     </section>
 
     <div class="cta-box">
       <div>
-        <strong style="font-size:16px" data-i18n="ctaBoxTitle">Ready to help test the next targets?</strong>
-        <div style="font-size:13px;color:var(--muted);margin-top:4px" data-i18n="ctaBoxSub">Point your AI agent or computer at the grid in 10 seconds, or download a Lab Pack for your wet lab.</div>
+        <strong style="font-size:17px" data-i18n="ctaTitle">Ready to help test the next targets?</strong>
+        <div class="sub" data-i18n="ctaSub">Point your AI agent or computer at the grid in 10 seconds, or download a Lab Pack.</div>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn-primary" href="./#contribute" data-i18n="ctaJoin">Contribute (CPU · GPU · AI) →</a>
-        <a class="btn-secondary" href="wetlab.html" data-i18n="ctaLab">For Research Labs</a>
+        <a class="btn-primary" href="join.html" data-i18n="ctaJoin">Contribute (CPU · GPU · AI) →</a>
+        <a class="btn-secondary" href="results.html" data-i18n="ctaLabs">Leads &amp; Lab Packs</a>
       </div>
     </div>
 
     <footer class="site-footer">
       <div style="display:inline-flex;align-items:center;gap:8px">
-        <img src="logo.svg" alt="OpenAgingLab logo" width="22" height="22" />
+        <img src="logo.svg" alt="OpenAgingLab logo" width="20" height="20" />
         <strong style="color:var(--text)">OpenAgingLab</strong> · <span data-i18n="footerTag">Open-source computational &amp; AI longevity lab</span>
       </div>
       <div class="footer-links">
         <a href="./" data-i18n="navHome">Home</a>
-        <a href="observatory.html" data-i18n="navObservatory">Observatory</a>
-        <a href="results.html" data-i18n="navResults">Results</a>
+        <a href="results.html" data-i18n="navResults">Leads &amp; Labs</a>
+        <a href="observatory.html" data-i18n="navObservatory">3D Explorer</a>
         <a href="method.html" data-i18n="navMethod">Method</a>
-        <a href="./#contribute" data-i18n="navContribute">Contribute</a>
-        <a href="wetlab.html" data-i18n="navWetlabShort">For Labs</a>
+        <a href="join.html" data-i18n="navContribute">Contribute</a>
         <a href="mailto:contact@openaginglab.org">contact@openaginglab.org</a>
         <a href="https://github.com/MrZaow/open-aging-dock" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="join.txt" target="_blank">join.txt</a>
@@ -349,9 +616,10 @@
     </footer>
   </main>
 
-<script src="site_data.js"></script>
 <script>
-const DATA = window.OAD_DATA || null;
+const DATA = window.OAD_DATA;
+const OAD_DESK_URL = "https://rvqgaonrtfehgjzodpzc.supabase.co";
+const OAD_DESK_KEY = "sb_publishable_EikSBhBFGYwrd-xx7wzlKQ_DuoDEoNn";
 let activeLang = (() => {
   try {
     const saved = localStorage.getItem("oad_lang");
@@ -360,56 +628,323 @@ let activeLang = (() => {
   return /^fr/i.test(navigator.language || "") ? "fr" : "en";
 })();
 
-const COPY = {
+const COMMON_I18N = {
   en: {
     navHome: "Home",
-    navObservatory: "Observatory",
-    navResults: "Results",
+    navResults: "Leads & Labs",
+    navObservatory: "3D Explorer",
     navMethod: "Method",
     navContribute: "Contribute",
-    navWetlab: "For Research Labs",
-    navWetlabShort: "For Labs",
-    eyebrow: "METHODOLOGY · TRANSPARENT & REPRODUCIBLE",
-    heroTitle: "Physics simulations first. <em>AI cross-checks second.</em>",
-    heroLead: "Every molecule on OpenAgingLab passes through independent physical, chemical, and deep-learning filters before anyone spends a single euro in a wet lab.",
-    f1Num: "Stage 01",
+    footerTag: "Open-source computational & AI longevity lab",
+    updatedPrefix: "Updated: ",
+    copied: "Copied ✓",
+    btnDossier: "📄 Dossier",
+    btnReadDossier: "📄 AI Audit Dossier",
+    btnSharePose: "🔗 Share 3D Pose"
+  },
+  fr: {
+    navHome: "Accueil",
+    navResults: "Leads & Labos",
+    navObservatory: "Explorateur 3D",
+    navMethod: "Méthode",
+    navContribute: "Contribuer",
+    footerTag: "Laboratoire ouvert de chimie computationnelle & IA",
+    updatedPrefix: "Mis à jour : ",
+    copied: "Copié ✓",
+    btnDossier: "📄 Dossier",
+    btnReadDossier: "📄 Dossier d'audit IA",
+    btnSharePose: "🔗 Partager pose 3D"
+  }
+};
+
+function mergeI18n(pageDict) {
+  return {
+    en: Object.assign({}, COMMON_I18N.en, pageDict.en || {}),
+    fr: Object.assign({}, COMMON_I18N.fr, pageDict.fr || {})
+  };
+}
+
+function t(key) {
+  const dict = I18N[activeLang] || I18N.en;
+  return dict[key] !== undefined ? dict[key] : (I18N.en[key] ?? key);
+}
+
+function applyStaticI18n() {
+  document.documentElement.lang = activeLang;
+  document.querySelectorAll(".lang-btn[data-lang]").forEach(el => {
+    el.classList.toggle("active", el.getAttribute("data-lang") === activeLang);
+  });
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    el.textContent = t(el.getAttribute("data-i18n"));
+  });
+  document.querySelectorAll("[data-i18n-html]").forEach(el => {
+    el.innerHTML = t(el.getAttribute("data-i18n-html"));
+  });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+    el.placeholder = t(el.getAttribute("data-i18n-placeholder"));
+  });
+  document.querySelectorAll("[data-i18n-title]").forEach(el => {
+    el.title = t(el.getAttribute("data-i18n-title"));
+  });
+}
+
+function setLang(lang) {
+  activeLang = (lang === "fr") ? "fr" : "en";
+  try { localStorage.setItem("oad_lang", activeLang); } catch (_e) {}
+  applyStaticI18n();
+  if (typeof onLangChanged === "function") onLangChanged();
+}
+
+function escHtml(val) {
+  return String(val ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
+}
+
+function sanitizeHandle(raw) {
+  return String(raw || "").trim().replace(/[^A-Za-z0-9@._-]/g, "").slice(0, 32);
+}
+
+function formatContributorName(name) {
+  const s = String(name || "");
+  const m = /^@([A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?)$/.exec(s);
+  if (m) {
+    return `<a class="gh-handle" href="https://github.com/${encodeURIComponent(m[1])}" target="_blank" rel="noopener noreferrer">${escHtml(s)}</a>`;
+  }
+  return `<strong>${escHtml(s)}</strong>`;
+}
+
+function getSiteBase() {
+  if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+    const cleanPath = window.location.pathname
+      .replace(/\/(?:index|observatory|results|method|wetlab|join)\.html$/, "")
+      .replace(/\/+$/, "");
+    return window.location.origin + cleanPath;
+  }
+  return "https://openaginglab.org";
+}
+
+function formatAgo(isoStr) {
+  if (!isoStr) return "-";
+  const sec = Math.max(0, Math.round((Date.now() - Date.parse(isoStr)) / 1000));
+  if (activeLang === "fr") {
+    if (sec < 60) return `il y a ${sec}s`;
+    if (sec < 3600) return `il y a ${Math.round(sec / 60)} min`;
+    return `il y a ${Math.round(sec / 3600)} h`;
+  }
+  if (sec < 60) return `${sec}s ago`;
+  if (sec < 3600) return `${Math.round(sec / 60)}m ago`;
+  return `${Math.round(sec / 3600)}h ago`;
+}
+
+function deskHeaders() {
+  const headers = { "apikey": OAD_DESK_KEY, "Content-Type": "application/json" };
+  if (OAD_DESK_KEY.startsWith("eyJ")) headers["Authorization"] = "Bearer " + OAD_DESK_KEY;
+  return headers;
+}
+
+async function refreshTargetTotals() {
+  if (!DATA || !OAD_DESK_URL || !OAD_DESK_KEY) return;
+  try {
+    const resp = await fetch(`${OAD_DESK_URL}/rest/v1/rpc/oad_target_totals`, {
+      method: "POST",
+      headers: deskHeaders(),
+      body: "{}"
+    });
+    if (!resp.ok) return;
+    const rows = await resp.json();
+    if (!Array.isArray(rows)) return;
+    const byTid = new Map(rows.map(r => [r.target_id, r]));
+    let changed = false;
+    for (const trg of DATA.targets || []) {
+      const row = byTid.get(trg.target_id);
+      if (row && (row.docked_total || 0) > (trg.docked_count || 0)) {
+        trg.docked_count = row.docked_total;
+        changed = true;
+      }
+    }
+    if (DATA.summary && Array.isArray(DATA.targets)) {
+      const sumTargets = DATA.targets.reduce((acc, trg) => acc + (trg.docked_count || 0), 0);
+      if (sumTargets > (DATA.summary.total_docked || 0)) {
+        DATA.summary.total_docked = sumTargets;
+        changed = true;
+      }
+    }
+    if (changed) {
+      if (typeof renderTabs === "function") renderTabs();
+      if (typeof renderCampaignLines === "function") renderCampaignLines();
+      if (typeof renderSummaryStats === "function") renderSummaryStats();
+    }
+  } catch (_e) {}
+}
+
+function mergeContributorsData(lastLb) {
+  const merged = new Map();
+  if (DATA && Array.isArray(DATA.contributors)) {
+    for (const c of DATA.contributors) {
+      const vsubs = c.verified_submissions || 0;
+      merged.set(c.node_name, {
+        node_name: c.node_name, mode: "cpu", os: "", cores: 0, docked_count: 0,
+        verified_subs: vsubs, pearls_desk: 0, gpu_md_count: 0, audits_count: 0,
+        points: vsubs * 10, active: false, last_seen_at: ""
+      });
+    }
+  }
+  if (lastLb && Array.isArray(lastLb.leaderboard)) {
+    for (const row of lastLb.leaderboard) {
+      const prev = merged.get(row.node_name) || { verified_subs: 0, points: 0 };
+      const gpuCnt = row.gpu_md_count || 0;
+      const audCnt = row.audits_count || 0;
+      const dockCnt = row.docked_count || 0;
+      const pearlCnt = row.pearls_count || 0;
+      const fallbackPts = Math.floor(dockCnt / 100) + pearlCnt * 10 + gpuCnt * 25 + audCnt * 50;
+      const pts = (typeof row.points === "number" ? row.points : fallbackPts);
+      merged.set(row.node_name, {
+        node_name: row.node_name, mode: row.mode || "cpu", os: row.os || "", cores: row.cores || 0,
+        docked_count: dockCnt, verified_subs: prev.verified_subs || 0, pearls_desk: pearlCnt,
+        gpu_md_count: gpuCnt, audits_count: audCnt, points: Math.max(pts, prev.points || 0),
+        active: !!row.active, last_seen_at: row.last_seen_at || ""
+      });
+    }
+  }
+  return Array.from(merged.values()).sort((a, b) => {
+    if (a.active !== b.active) return a.active ? -1 : 1;
+    if ((b.points || 0) !== (a.points || 0)) return (b.points || 0) - (a.points || 0);
+    return (b.docked_count || 0) - (a.docked_count || 0);
+  });
+}
+
+const AD_ELEM = {
+  A: "C", C: "C",
+  N: "N", NA: "N", NS: "N",
+  O: "O", OA: "O", OS: "O",
+  S: "S", SA: "S",
+  H: "H", HD: "H", HS: "H",
+  P: "P", F: "F",
+  CL: "CL", Cl: "CL",
+  BR: "BR", Br: "BR",
+  I: "I", FE: "FE", ZN: "ZN", MG: "MG", CA: "CA", MN: "MN"
+};
+
+function pdbqtToCleanPdb(txt) {
+  const lines = String(txt || "").split(/\r?\n/);
+  const out = [];
+  let sx = 0, sy = 0, sz = 0, count = 0;
+  for (const raw of lines) {
+    const head = raw.slice(0, 6);
+    if (head === "ENDMDL") break;
+    if (head !== "ATOM  " && head !== "HETATM") continue;
+    const x = parseFloat(raw.slice(30, 38));
+    const y = parseFloat(raw.slice(38, 46));
+    const z = parseFloat(raw.slice(46, 54));
+    if (Number.isFinite(x) && Number.isFinite(y) && Number.isFinite(z)) {
+      sx += x; sy += y; sz += z; count += 1;
+    }
+    const rawType = raw.slice(76, 79).trim().toUpperCase();
+    const fallback = raw.slice(12, 16).replace(/[^A-Za-z]/g, "").slice(0, 2).toUpperCase();
+    const elem = AD_ELEM[rawType] || AD_ELEM[fallback] || (rawType ? rawType.slice(0, 2) : "C");
+    const fixed = ("HETATM" + raw.slice(6, 66)).padEnd(76, " ") + elem.padStart(2, " ");
+    out.push(fixed);
+  }
+  out.push("END");
+  return {
+    pdb: out.join("\n"),
+    count,
+    center: count > 0 ? { x: sx / count, y: sy / count, z: sz / count } : null
+  };
+}
+
+function formatInlineMd(raw) {
+  let s = escHtml(raw);
+  s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
+  s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+  s = s.replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, '$1<a href="$2" target="_blank" rel="noopener noreferrer">$2</a>');
+  return s;
+}
+
+function renderMarkdown(md) {
+  const lines = String(md || "").replace(/\r\n/g, "\n").split("\n");
+  let out = [];
+  let inList = false;
+  let inTable = false;
+  const closeBlocks = () => {
+    if (inList) { out.push("</ul>"); inList = false; }
+    if (inTable) { out.push("</tbody></table></div>"); inTable = false; }
+  };
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    const trim = line.trim();
+    if (!trim) { closeBlocks(); continue; }
+    if (/^---+$/.test(trim)) { closeBlocks(); out.push("<hr>"); continue; }
+    if (trim.startsWith("### ")) { closeBlocks(); out.push(`<h3>${formatInlineMd(trim.slice(4))}</h3>`); continue; }
+    if (trim.startsWith("## ")) { closeBlocks(); out.push(`<h2>${formatInlineMd(trim.slice(3))}</h2>`); continue; }
+    if (trim.startsWith("# ")) { closeBlocks(); out.push(`<h1>${formatInlineMd(trim.slice(2))}</h1>`); continue; }
+    if (trim.startsWith("|") && trim.endsWith("|")) {
+      const cells = trim.slice(1, -1).split("|").map(c => c.trim());
+      if (cells.every(c => /^:?-{2,}:?$/.test(c))) continue;
+      if (!inTable) {
+        closeBlocks();
+        const nextLine = (lines[i + 1] || "").trim();
+        const isHeader = nextLine.startsWith("|") && /-{2,}/.test(nextLine);
+        out.push('<div class="h-scroll"><table>');
+        if (isHeader) {
+          out.push("<thead><tr>" + cells.map(c => `<th>${formatInlineMd(c)}</th>`).join("") + "</tr></thead><tbody>");
+        } else {
+          out.push("<tbody><tr>" + cells.map(c => `<td>${formatInlineMd(c)}</td>`).join("") + "</tr>");
+        }
+        inTable = true;
+      } else {
+        out.push("<tr>" + cells.map(c => `<td>${formatInlineMd(c)}</td>`).join("") + "</tr>");
+      }
+      continue;
+    }
+    if (/^[-*]\s+/.test(trim)) {
+      if (inTable) { out.push("</tbody></table></div>"); inTable = false; }
+      if (!inList) { out.push("<ul>"); inList = true; }
+      out.push(`<li>${formatInlineMd(trim.replace(/^[-*]\s+/, ""))}</li>`);
+      continue;
+    }
+    closeBlocks();
+    out.push(`<p>${formatInlineMd(trim)}</p>`);
+  }
+  closeBlocks();
+  return out.join("\n");
+}
+
+function openDossier(molId) {
+  const md = DATA && DATA.dossiers ? DATA.dossiers[molId] : "";
+  if (!md) return;
+  document.getElementById("dossierTitle").textContent = `AI Audit Dossier — ${molId}`;
+  document.getElementById("dossierBody").innerHTML = renderMarkdown(md);
+  document.getElementById("dossierModal").classList.add("open");
+}
+
+function closeDossier() {
+  const el = document.getElementById("dossierModal");
+  if (el) el.classList.remove("open");
+}
+window.addEventListener("keydown", e => { if (e.key === "Escape") closeDossier(); });
+const I18N = mergeI18n({
+  en: {
+    mEyebrow: "METHODOLOGY · TRANSPARENT & REPRODUCIBLE",
+    mTitle: "Physics first. <em>AI cross-checks second.</em>",
+    mLead: "Every candidate passes independent 3D physics, chemistry, and deep-learning checks before a single wet-lab euro is spent.",
     f1Title: "AUROC ≥ 0.70 Gate",
-    f1Desc: "2 peer AI reviews + blind ChEMBL vs decoy benchmark before CPU screening.",
-    f2Num: "Stage 02",
+    f1Desc: "2 peer AI reviews + blind ChEMBL benchmark before CPU screening.",
     f2Title: "Vina + Vinardo / LE",
-    f2Desc: "Dual physics scoring, Ligand Efficiency & CI re-docking on every pearl.",
-    f3Num: "Stage 03",
+    f2Desc: "Dual 3D scoring, Ligand Efficiency & CI re-docking.",
     f3Title: "9-Tier AI & SAR",
-    f3Desc: "Off-target audits, patent checks, CAS sourcing & negative controls.",
-    f4Num: "Stage 04",
+    f3Desc: "Off-target, patent checks, CAS sourcing & negative controls.",
     f4Title: "3×2 ns MD + MM-GBSA",
-    f4Desc: "Explicit TIP3P water 310 K stability, H-bond occupancy & Boltz-2.",
-    f5Num: "Stage 05",
+    f4Desc: "TIP3P explicit water at 310 K, H-bonds & Boltz-2.",
     f5Title: "Lab Pack (.zip)",
-    f5Desc: "1-click SDF/PDB/PyMOL archive & open Wet-Lab Validation Ledger.",
-    faqTitle: "Do volunteer PCs train a neural network, or run real physics simulations?",
-    faqBody: "100% real 3D physics simulations — we do NOT train any neural network on contributor machines. Your CPU runs AutoDock Vina 3D geometric docking against experimental protein crystal structures, and your GPU (if present) runs OpenMM molecular dynamics at 310 K (37 °C) to test whether thermal vibration shakes the molecule loose. Neural co-folding (Boltz-2) and literature agents are used separately as independent cross-checks.",
-    s1Num: "01 / Client Compute",
-    s1Title: "What actually runs on your computer",
-    s1Desc: "When you run our single-command script, it leaves 2 CPU cores free, needs zero account, never touches your Git or personal files, and never trusts client scores blindly (every hit is re-docked independently by GitHub Actions CI).",
-    s1CpuTitle: "Ensemble 3D Pocket Docking",
-    s1CpuBody: "Tests real drug-like candidates (ChEMBL + Broad Repurposing Hub + AI designs) across multiple crystal conformations of the target enzyme, keeping only hits beating the Q25 active cutoff with ≥ 6 pocket contacts and ≥ 1 polar H-bond, then re-scoring finalists with Vinardo & LE/LLE.",
-    s1GpuTitle: "Multi-Replicate Water MD & MM-GBSA",
-    s1GpuBody: "Runs on NVIDIA, AMD, or Apple Silicon GPUs. Escalates from 50 ps triage to 3×2 ns explicit TIP3P water + 150 mM NaCl replicates with OBC2 MM-GBSA binding free energy and polar H-bond occupancy.",
-    s2Num: "02 / Self-Balancing 9-Tier AI Grid",
-    s2Title: "What AI agents do (zero install, pure HTTP)",
-    s2Desc: "AI agents claim tasks via next_tasks.json & join.txt without local setup. A backpressure controller balances live AI/CPU/GPU ratios automatically: when AI agents outnumber compute 5:1, de novo design queues cap at 30/target and surplus agents shift to patent/toxicity red-teaming, CAS SAR mini-panels, and target peer-review.",
-    s2AuditTitle: "ChEMBL, Patents & Matched Controls",
-    s2AuditBody: "Rejects molecules with potent off-target pharmacology (< 100 nM), PAINS/Brenk alerts, hERG cardiac liability, or unwanted brain entry, and curates 4–5 commercial CAS analogs + 1 negative control around lead scaffolds.",
-    s2DesignTitle: "Auto-Discovery Without Traps",
-    s2DesignBody: "New targets proposed by AI require 2 independent peer reviews (blocking cytotoxic inverse traps like NAMPT or covalent adducts like SARM1) followed by a blind CI Vina benchmark (AUROC ≥ 0.70) before unlocking CPU screening.",
-    s3Num: "03 / Target Discipline",
-    s3Title: "Why 3 out of 11 targets stay intentionally blocked",
-    s3Desc: "Before opening a protein target to volunteer compute, we run a blind benchmark mixing known ChEMBL actives with matched decoys. A target only unlocks when AutoDock Vina achieves AUROC ≥ 0.70 (p < 0.01) with strong early enrichment.",
-    s3Stats: "<strong>Validated today (8 / 11):</strong> <code>15-PGDH</code> (0.7679), <code>NLRP3</code> (0.7192), <code>CD38</code> (0.7128), <code>NNMT</code> (0.8320), <code>11β-HSD1</code> (0.8500), <code>sEH / EPHX2</code> (0.7658), <code>MAO-B</code> (0.8550), and <code>ROCK2</code> (0.7605). Meanwhile <code>SIRT2</code> (0.6921), <code>cGAS</code> (0.6437), and <code>USP7</code> (0.5464) remain publicly marked <strong>Benchmark BLOCKED</strong>, alongside 5 blacklisted failures (<code>NAMPT</code> cytotoxic inhibition, <code>SARM1</code> 0.0510, <code>IDO1</code> 0.6316, <code>GSK3B</code> 0.4715, <code>TYK2</code> 0.6947).",
-    s4Num: "04 / Multi-Replicate Pre-Wet-Lab Verification",
-    s4Title: "Three independent judges vs real nanomolar drugs",
-    s4Desc: "Finalists undergo pH 7.4 / hERG / off-target counter-docking (<code>p38α</code>, <code>BST-1</code>, <code>PARP-1</code>, <code>SIRT1</code>), independent neural co-folding <strong>Boltz-2</strong>, and <strong>multi-replicate explicit TIP3P + 150 mM NaCl</strong> simulations at 310 K with MM-GBSA & H-bond occupancy (e.g. <code>CD38_W3_02</code>: 3×2 ns <code>2.083 ± 0.218 Å</code>, MM-GBSA <code>-28.12 ± 3.98 kcal/mol</code>, H-bonds <code>70.3%</code>).",
+    f5Desc: "1-click SDF/PDB/PyMOL archive & Wet-Lab Ledger.",
+    faqTitle: "100% real 3D physics on volunteer computers — zero neural network training.",
+    faqBody: " Your CPU runs AutoDock Vina geometric docking, your GPU (if present) runs OpenMM water MD at 310 K, and Boltz-2 + AI agents act separately as independent judges.",
+    judgesTitle: "Three independent judges vs nanomolar drugs",
+    rep3bc: "Level-3B/3C Report ↗",
+    rep3a: "Level-3A Report ↗",
     thMol: "Molecule (Target)",
     thRole: "Role",
     thBoltz: "Boltz-2 / Vina+Vinardo",
@@ -424,70 +959,45 @@ const COPY = {
     vBench: "Baseline Validated",
     vTopRep: "Top Repurposing",
     vTopNov: "Top Novel Lead",
-    vStableExp: "STABLE_EXPLICIT",
-    vSuperseded: "Rejected / Superseded",
     vDrift: "Boltz-2 Low / 4.40 Å Drift",
-    btnReport3BC: "📄 Full Level-3B & 3C Report",
-    btnReport3A: "📊 Level-3A Pre-Wet-Lab Report",
-    btnLabPacks: "📦 Download Lab Packs (.zip) →",
-    s5Num: "05 / Honest Limits & Next Step",
-    s5Title: "What computers cannot prove alone",
-    s5Body: "Even 3×2 ns explicit-water MM-GBSA and Boltz-2 remain <em>in silico</em> predictions — not proof that a molecule inhibits an enzyme in a test tube or extends healthspan in an organism. Our immediate bench milestone is testing commercially stocked <code>losmapimod</code> (CAS <code>585543-15-3</code>) against <code>SW033291</code> in recombinant human <code>15-PGDH</code>, and publishing every raw curve — active or inactive — in our open <a href=\"wetlab.html#wetlab-ledger\" style=\"color:var(--accent-dark);font-weight:600\">Wet-Lab Validation Ledger</a>.",
-    ctaBoxTitle: "Ready to help test the next targets?",
-    ctaBoxSub: "Point your AI agent or computer at the grid in 10 seconds, or download a Lab Pack for your wet lab.",
+    vSuperseded: "Rejected",
+    discTitle: "Why 3 out of 11 targets stay blocked",
+    discDesc: "Targets only unlock volunteer CPU screening when AutoDock Vina achieves blind AUROC ≥ 0.70 (p < 0.01) separating known ChEMBL actives from matched decoys.",
+    discLink: "View full 11-target matrix →",
+    limTitle: "What computers cannot prove alone",
+    limDesc: "Even 3×2 ns explicit-water MM-GBSA and Boltz-2 remain predictions. Our immediate milestone is testing stocked losmapimod (CAS 585543-15-3) against SW033291 on recombinant 15-PGDH.",
+    limLink: "Open Wet-Lab Ledger →",
+    deepTitle: "Technical details",
+    acc1Title: "01 · What actually runs on contributor CPUs & GPUs (CI re-verified)",
+    acc1Body: "<strong>CPU (AutoDock Vina 1.2.7 + Vinardo):</strong> Multi-conformation docking of ChEMBL, Broad Repurposing Hub, and AI designs leaving 2 cores free. Hits must clear the Q25 active affinity cutoff with ≥ 6 pocket contacts and ≥ 1 polar H-bond, and every hit is re-docked independently from scratch in GitHub Actions CI.<br><br><strong>GPU (OpenMM 310 K):</strong> Runs on NVIDIA, AMD, or Apple Silicon GPUs, escalating from 50 ps triage to 3×2 ns explicit TIP3P water + 150 mM NaCl replicates with OBC2 MM-GBSA interaction energy and H-bond occupancy.",
+    acc2Title: "02 · Self-balancing 9-tier AI grid & 3-gate target discovery",
+    acc2Body: "AI agents work via pure HTTP (<code>next_tasks.json</code> &amp; <code>join.txt</code>). When AI agents outnumber CPU/GPU compute, a database backpressure cap (30 pending designs/target) automatically shifts AI capacity to ChEMBL off-target (&lt; 100 nM) red-teaming, PAINS/hERG checks, commercial CAS SAR mini-panels, and target peer review.<br><br>Every new target must pass 2 independent peer reviews (catching cytotoxic traps like NAMPT or covalent traps like SARM1) plus a blind CI AUROC ≥ 0.70 benchmark before opening to CPU workers.",
+    acc3Title: "03 · Validated (8), Blocked (3) & Blacklisted (5) targets",
+    acc3Body: "<strong>Validated (8):</strong> <code>15-PGDH</code> (0.7679), <code>NLRP3</code> (0.7192), <code>CD38</code> (0.7128), <code>NNMT</code> (0.8320), <code>11β-HSD1</code> (0.8500), <code>sEH / EPHX2</code> (0.7658), <code>MAO-B</code> (0.8550), <code>ROCK2</code> (0.7605).<br><strong>Blocked (3):</strong> <code>SIRT2</code> (0.6921), <code>cGAS</code> (0.6437), <code>USP7</code> (0.5464).<br><strong>Blacklisted traps (5):</strong> <code>NAMPT</code> (cytotoxic), <code>SARM1</code> (0.0510), <code>IDO1</code> (0.6316), <code>GSK3B</code> (0.4715), <code>TYK2</code> (0.6947).",
+    ctaTitle: "Ready to help test the next targets?",
+    ctaSub: "Point your AI agent or computer at the grid in 10 seconds, or download a Lab Pack.",
     ctaJoin: "Contribute (CPU · GPU · AI) →",
-    ctaLab: "For Research Labs",
-    footerTag: "Open-source computational & AI longevity lab"
+    ctaLabs: "Leads & Lab Packs"
   },
   fr: {
-    navHome: "Accueil",
-    navObservatory: "Observatoire",
-    navResults: "Résultats",
-    navMethod: "Méthode",
-    navContribute: "Participer",
-    navWetlab: "Pour les labos",
-    navWetlabShort: "Labos",
-    eyebrow: "MÉTHODOLOGIE · TRANSPARENTE & REPRODUCTIBLE",
-    heroTitle: "Simulations physiques d’abord. <em>Contre-vérification IA ensuite.</em>",
-    heroLead: "Chaque molécule sur OpenAgingLab passe plusieurs filtres physiques, chimiques et d’apprentissage profond totalement indépendants avant de dépenser le moindre euro en laboratoire.",
-    f1Num: "Étape 01",
+    mEyebrow: "MÉTHODOLOGIE · TRANSPARENTE & REPRODUCTIBLE",
+    mTitle: "Physique d'abord. <em>Contre-vérification IA ensuite.</em>",
+    mLead: "Chaque molécule franchit des filtres physiques, chimiques et d'apprentissage profond indépendants avant la moindre dépense en laboratoire.",
     f1Title: "Seuil AUROC ≥ 0,70",
-    f1Desc: "2 peer-reviews IA + benchmark aveugle ChEMBL vs leurres avant tout criblage CPU.",
-    f2Num: "Étape 02",
+    f1Desc: "2 peer-reviews IA + benchmark aveugle ChEMBL avant le criblage CPU.",
     f2Title: "Vina + Vinardo / LE",
-    f2Desc: "Double scoring physique, Ligand Efficiency et re-docking CI sur chaque perle.",
-    f3Num: "Étape 03",
+    f2Desc: "Double scoring 3D, Ligand Efficiency et re-docking CI.",
     f3Title: "IA 9 tiers & SAR",
-    f3Desc: "Audits hors-cibles, brevets, sourçage CAS et contrôles négatifs appariés.",
-    f4Num: "Étape 04",
+    f3Desc: "Audits hors-cibles, brevets, sourçage CAS et contrôles négatifs.",
     f4Title: "MD 3×2 ns + MM-GBSA",
-    f4Desc: "Eau explicite TIP3P 310 K, taux de liaisons H polaires & Boltz-2.",
-    f5Num: "Étape 05",
+    f4Desc: "Eau explicite TIP3P à 310 K, liaisons H & Boltz-2.",
     f5Title: "Pack Labo (.zip)",
-    f5Desc: "Archive SDF/PDB/PyMOL en 1 clic & Registre paillasse ouvert.",
-    faqTitle: "Les PC des contributeurs entraînent-ils un réseau de neurones, ou font-ils de la simulation physique ?",
-    faqBody: "100 % de vraie simulation physique 3D — nous n’entraînons aucun réseau de neurones sur votre ordinateur. Votre CPU exécute du docking géométrique AutoDock Vina face aux structures cristallographiques expérimentales, et votre GPU exécute de la dynamique moléculaire OpenMM à 310 K (37 °C). Le co-folding neuronal (Boltz-2) et les agents IA interviennent séparément comme juges indépendants.",
-    s1Num: "01 / Calcul client",
-    s1Title: "Ce qui tourne réellement sur votre machine",
-    s1Desc: "Notre script en 1 commande laisse 2 cœurs CPU libres, ne demande aucun compte, ne touche jamais à vos fichiers, et aucun score client n’est cru sur parole : chaque candidat est re-docké de zéro en CI sur GitHub Actions.",
-    s1CpuTitle: "Docking 3D multi-conformations",
-    s1CpuBody: "Teste des molécules réalistes (ChEMBL + Broad Repurposing Hub + design IA) sur plusieurs conformations cristallines de la protéine cible (seuil Q25, ≥ 6 contacts poche, ≥ 1 liaison H), puis re-score les finalistes via Vinardo et LE/LLE.",
-    s1GpuTitle: "MD multi-réplicats en eau & MM-GBSA",
-    s1GpuBody: "Tourne sur GPU NVIDIA, AMD ou Apple Silicon. Escalade du triage 50 ps jusqu’à 3×2 ns en eau explicite TIP3P + NaCl 150 mM avec calcul MM-GBSA (OBC2) et occupation des liaisons H polaires.",
-    s2Num: "02 / Grille IA auto-équilibrée en 9 tiers",
-    s2Title: "Ce que font les agents IA (zéro install, pur HTTP)",
-    s2Desc: "Les agents IA réservent des tâches via next_tasks.json & join.txt sans rien installer. Un régulateur à contre-pression équilibre automatiquement IA/CPU/GPU : même avec 5× plus d’IA, la génération de novo est plafonnée et le surplus bascule vers les audits brevets/toxicité, panels SAR CAS et peer-review de cibles.",
-    s2AuditTitle: "ChEMBL, brevets & contrôles SAR",
-    s2AuditBody: "Écarte les molécules ayant des hors-cibles puissants (< 100 nM), alertes PAINS/Brenk, risque hERG ou passage cerveau indésirable, et assemble 4–5 analogues CAS + 1 contrôle négatif autour de chaque tête de série.",
-    s2DesignTitle: "Découverte de cibles sans pièges",
-    s2DesignBody: "Toute nouvelle cible proposée par une IA exige 2 contre-audits indépendants (bloquant les pièges comme NAMPT cytotoxique ou SARM1 covalent) puis un benchmark aveugle CI (AUROC ≥ 0,70) avant d’ouvrir le criblage CPU.",
-    s3Num: "03 / Discipline de validation",
-    s3Title: "Pourquoi 3 cibles sur 11 restent volontairement bloquées",
-    s3Desc: "Avant d’ouvrir une cible au calcul distribué, nous passons un benchmark aveugle mêlant de vrais actifs ChEMBL et des leurres appariés. Une cible ne s’ouvre que si Vina atteint AUROC ≥ 0,70 (p < 0,01) avec un fort enrichissement précoce.",
-    s3Stats: "<strong>Validées à ce jour (8 / 11) :</strong> <code>15-PGDH</code> (0,7679), <code>NLRP3</code> (0,7192), <code>CD38</code> (0,7128), <code>NNMT</code> (0,8320), <code>11β-HSD1</code> (0,8500), <code>sEH / EPHX2</code> (0,7658), <code>MAO-B</code> (0,8550) et <code>ROCK2</code> (0,7605). À l’inverse, <code>SIRT2</code> (0,6921), <code>cGAS</code> (0,6437) et <code>USP7</code> (0,5464) restent <strong>Benchmark BLOQUÉ</strong>, et 5 pièges confirmés sont blacklistés (<code>NAMPT</code> cytotoxique, <code>SARM1</code> 0,0510, <code>IDO1</code> 0,6316, <code>GSK3B</code> 0,4715, <code>TYK2</code> 0,6947).",
-    s4Num: "04 / Vérification Pré-Labo multi-réplicats",
-    s4Title: "Trois juges indépendants face aux vrais médicaments nanomolaires",
-    s4Desc: "Les finalistes subissent un contre-docking hors-cibles (<code>p38α</code>, <code>BST-1</code>, <code>PARP-1</code>, <code>SIRT1</code>), le co-folding neuronal <strong>Boltz-2</strong>, et la <strong>dynamique multi-réplicats en eau explicite TIP3P + NaCl 150 mM</strong> à 310 K avec MM-GBSA & H-bonds (ex. <code>CD38_W3_02</code> : 3×2 ns <code>2,083 ± 0,218 Å</code>, MM-GBSA <code>-28,12 ± 3,98 kcal/mol</code>, H-bonds <code>70,3 %</code>).",
+    f5Desc: "Archive SDF/PDB/PyMOL en 1 clic & Registre paillasse.",
+    faqTitle: "100 % de vraie physique 3D sur les PC volontaires — aucun entraînement de réseau de neurones.",
+    faqBody: " Votre CPU exécute du docking AutoDock Vina, votre GPU (si présent) lance la dynamique OpenMM en eau à 310 K, et Boltz-2 + agents IA jugent séparément.",
+    judgesTitle: "Trois juges indépendants face aux médicaments nanomolaires",
+    rep3bc: "Rapport Niveau 3B/3C ↗",
+    rep3a: "Rapport Niveau 3A ↗",
     thMol: "Molécule (Cible)",
     thRole: "Rôle",
     thBoltz: "Boltz-2 / Vina+Vinardo",
@@ -501,55 +1011,48 @@ const COPY = {
     rNeg: "Cas négatifs documentés",
     vBench: "Étalon validé",
     vTopRep: "N°1 Repositionnement",
-    vTopNov: "N°1 Molécule inédite",
-    vStableExp: "STABLE_EXPLICIT",
-    vSuperseded: "Rejeté / Surclassé",
+    vTopNov: "N°1 Inédit",
     vDrift: "Boltz-2 bas / dérive 4,40 Å",
-    btnReport3BC: "📄 Rapport complet Niveau 3B+3C",
-    btnReport3A: "📊 Rapport Niveau 3A Pré-Labo",
-    btnLabPacks: "📦 Télécharger les Packs Labo (.zip) →",
-    s5Num: "05 / Limites honnêtes & suite",
-    s5Title: "Ce que l’ordinateur seul ne peut pas prouver",
-    s5Body: "Même 3×2 ns en eau explicite avec MM-GBSA et Boltz-2 restent des prédictions <em>in silico</em> — pas une preuve d’inhibition réelle en éprouvette. Notre priorité immédiate à la paillasse est de tester le <code>losmapimod</code> (en stock CAS <code>585543-15-3</code>) face à <code>SW033291</code> sur <code>15-PGDH</code> humaine recombinante, et de publier chaque courbe brute — active ou négative — dans notre <a href=\"wetlab.html#wetlab-ledger\" style=\"color:var(--accent-dark);font-weight:600\">Registre paillasse ouvert</a>.",
-    ctaBoxTitle: "Envie d’aider à cribler les prochaines cibles ?",
-    ctaBoxSub: "Branchez votre agent IA ou votre PC en 10 secondes, ou téléchargez un Pack Labo pour votre paillasse.",
+    vSuperseded: "Rejeté",
+    discTitle: "Pourquoi 3 cibles sur 11 restent bloquées",
+    discDesc: "Une cible n'ouvre au criblage CPU distribué que si AutoDock Vina atteint AUROC ≥ 0,70 (p < 0,01) entre vrais actifs ChEMBL et leurres appariés.",
+    discLink: "Voir la matrice des 11 cibles →",
+    limTitle: "Ce que l'ordinateur seul ne prouve pas",
+    limDesc: "Même 3×2 ns en eau explicite + MM-GBSA et Boltz-2 restent des prédictions. Notre étape immédiate est le test paillasse de losmapimod (CAS 585543-15-3) face à SW033291.",
+    limLink: "Ouvrir le Registre paillasse →",
+    deepTitle: "Détails techniques",
+    acc1Title: "01 · Ce qui tourne sur les CPU & GPU contributeurs (re-vérifié en CI)",
+    acc1Body: "<strong>CPU (AutoDock Vina 1.2.7 + Vinardo) :</strong> Docking multi-conformations (ChEMBL, BroadHub, IA) en laissant 2 cœurs libres. Chaque perle dépasse le seuil Q25 (≥ 6 contacts poche, ≥ 1 liaison H) et est re-dockée de zéro en CI.<br><br><strong>GPU (OpenMM 310 K) :</strong> Sur NVIDIA, AMD ou Apple Silicon, escalade de 50 ps vers 3×2 ns en eau explicite TIP3P + NaCl 150 mM avec MM-GBSA (OBC2) et occupation des liaisons H.",
+    acc2Title: "02 · Grille IA auto-équilibrée en 9 tiers & découverte en 3 portes",
+    acc2Body: "Les agents travaillent en pur HTTP (<code>next_tasks.json</code> &amp; <code>join.txt</code>). En cas de surplus d'agents face au calcul CPU/GPU, un plafond en base (30 designs/cible) bascule automatiquement les IA vers les audits hors-cibles (&lt; 100 nM), hERG/PAINS, panels SAR CAS et peer-review de cibles.<br><br>Toute nouvelle cible exige 2 peer-reviews indépendants puis un benchmark aveugle CI AUROC ≥ 0,70 avant d'être ouverte au criblage.",
+    acc3Title: "03 · Cibles validées (8), bloquées (3) & blacklistées (5)",
+    acc3Body: "<strong>Validées (8) :</strong> <code>15-PGDH</code> (0,7679), <code>NLRP3</code> (0,7192), <code>CD38</code> (0,7128), <code>NNMT</code> (0,8320), <code>11β-HSD1</code> (0,8500), <code>sEH / EPHX2</code> (0,7658), <code>MAO-B</code> (0,8550), <code>ROCK2</code> (0,7605).<br><strong>Bloquées (3) :</strong> <code>SIRT2</code> (0,6921), <code>cGAS</code> (0,6437), <code>USP7</code> (0,5464).<br><strong>Blacklistées (5) :</strong> <code>NAMPT</code> (cytotoxique), <code>SARM1</code> (0,0510), <code>IDO1</code> (0,6316), <code>GSK3B</code> (0,4715), <code>TYK2</code> (0,6947).",
+    ctaTitle: "Envie d'aider sur les prochaines cibles ?",
+    ctaSub: "Branchez votre agent IA ou votre ordinateur en 10 secondes, ou téléchargez un Pack Labo.",
     ctaJoin: "Contribuer (CPU · GPU · IA) →",
-    ctaLab: "Pour les labos",
-    footerTag: "Laboratoire ouvert de chimie computationnelle & IA"
+    ctaLabs: "Leads & Packs Labo"
   }
-};
+});
 
-function setLang(lang) {
-  activeLang = (lang === "fr") ? "fr" : "en";
-  try { localStorage.setItem("oad_lang", activeLang); } catch (_e) {}
-  document.documentElement.lang = activeLang;
-  document.querySelectorAll(".lang-btn[data-lang]").forEach(el => {
-    el.classList.toggle("active", el.getAttribute("data-lang") === activeLang);
-  });
-  const dict = COPY[activeLang] || COPY.en;
-  document.querySelectorAll("[data-i18n]").forEach(el => {
-    const k = el.getAttribute("data-i18n");
-    if (dict[k] !== undefined) el.textContent = dict[k];
-  });
-  document.querySelectorAll("[data-i18n-html]").forEach(el => {
-    const k = el.getAttribute("data-i18n-html");
-    if (dict[k] !== undefined) el.innerHTML = dict[k];
-  });
+function onLangChanged() {
   if (DATA && DATA.summary) {
     const s = DATA.summary;
     const nVal = s.targets_validated || 8;
     const nTot = s.targets_total || 11;
     const nBlk = Math.max(0, nTot - nVal);
-    const titleEl = document.querySelector('[data-i18n="s3Title"]');
-    if (titleEl) {
-      titleEl.textContent = activeLang === "fr"
-        ? `Pourquoi ${nBlk} cibles sur ${nTot} restent volontairement bloquées`
-        : `Why ${nBlk} out of ${nTot} targets stay intentionally blocked`;
+    const el = document.getElementById("discTitle");
+    if (el) {
+      el.textContent = activeLang === "fr"
+        ? `Pourquoi ${nBlk} cibles sur ${nTot} restent bloquées`
+        : `Why ${nBlk} out of ${nTot} targets stay blocked`;
     }
   }
 }
 
-window.addEventListener("DOMContentLoaded", () => setLang(activeLang));
+window.addEventListener("DOMContentLoaded", () => {
+  applyStaticI18n();
+  onLangChanged();
+});
 </script>
 </body>
 </html>

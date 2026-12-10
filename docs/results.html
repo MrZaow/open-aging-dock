@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pre-Lab Results & Verification Reports — OpenAgingLab</title>
-  <meta name="description" content="Validated aging-target finalists (losmapimod & AI_PERI_08 on 15-PGDH, CD38_W3_02 on CD38, NLRP3_W3_12 on NLRP3) plus open benchmarks across 11 aging targets (8 validated)." />
+  <title>Leads &amp; Labs — OpenAgingLab</title>
+  <meta name="description" content="Validated aging-target finalists, in-stock CAS compounds with Vina/Vinardo/LE scoring, 1-click PyMOL/SDF Lab Packs, open Wet-Lab Ledger, and 11-target benchmarks." />
   <link rel="canonical" href="https://openaginglab.org/results.html" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <meta property="og:url" content="https://openaginglab.org/results.html" />
-  <meta property="og:title" content="Pre-Lab Results & Verification Reports — OpenAgingLab" />
-  <meta property="og:description" content="Validated aging-target finalists (losmapimod & AI_PERI_08 on 15-PGDH, CD38_W3_02 on CD38, NLRP3_W3_12 on NLRP3) plus open benchmarks across 11 aging targets (8 validated)." />
+  <meta property="og:title" content="Leads &amp; Labs — OpenAgingLab" />
+  <meta property="og:description" content="Validated aging-target finalists, in-stock CAS compounds with Vina/Vinardo/LE scoring, 1-click PyMOL/SDF Lab Packs, open Wet-Lab Ledger, and 11-target benchmarks." />
   <meta property="og:image" content="https://openaginglab.org/og-image.jpg" />
   <meta property="og:type" content="article" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -20,9 +20,10 @@
   <script src="site_data.js"></script>
   <style>
     :root {
-      --bg:#F9F9F6;
+      --bg:#FFFFFF;
       --card:#FFFFFF;
-      --surface-alt:#F3F4F0;
+      --surface:#F8FAF9;
+      --surface-alt:#F3F6F4;
       --border:#E5E7EB;
       --border-strong:#D1D5DB;
       --text:#111827;
@@ -30,6 +31,7 @@
       --muted:#6B7280;
       --accent:#059669;
       --accent-dark:#047857;
+      --accent-hover:#065F46;
       --accent-soft:#ECFDF5;
       --accent-border:#A7F3D0;
       --indigo:#4F46E5;
@@ -47,426 +49,359 @@
     }
     * { box-sizing:border-box; }
     html { scroll-behavior:smooth; }
-    html, body { margin:0; background:radial-gradient(980px 420px at 50% -120px, rgba(5,150,105,0.065), transparent 70%), var(--bg); color:var(--text); font-family:var(--sans); -webkit-font-smoothing:antialiased; overflow-x:clip; -webkit-tap-highlight-color:rgba(5,150,105,.15); }
+    html, body {
+      margin:0;
+      background:radial-gradient(960px 360px at 50% -140px, rgba(5,150,105,0.055), transparent 72%), var(--bg);
+      color:var(--text);
+      font-family:var(--sans);
+      font-size:15.5px;
+      line-height:1.6;
+      -webkit-font-smoothing:antialiased;
+      overflow-x:clip;
+      -webkit-tap-highlight-color:rgba(5,150,105,.15);
+    }
     .h-scroll { width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
     code, .mono { font-family:var(--mono); }
-    code { background:var(--surface-alt); border:1px solid var(--border); padding:1px 6px; border-radius:5px; font-size:11.5px; color:#1F2937; }
-    .sub { color:var(--muted); font-size:13px; line-height:1.5; }
-    .sub-mini { color:var(--muted); font-size:11.5px; margin-top:4px; line-height:1.45; }
-    .wrap { max-width:1280px; margin:0 auto; padding:24px 28px 48px; }
+    code { background:var(--surface-alt); border:1px solid var(--border); padding:2px 6px; border-radius:6px; font-size:13px; color:#1F2937; }
+    .sub { color:var(--muted); font-size:14.5px; line-height:1.55; }
+    .sub-mini { color:var(--muted); font-size:13px; line-height:1.5; }
+    .wrap { max-width:1120px; margin:0 auto; padding:32px 28px 64px; }
+    .wrap-wide { max-width:1280px; margin:0 auto; padding:24px 28px 56px; }
 
-    /* Sticky Editorial Topbar */
-    .nav { position:sticky; top:0; z-index:80; background:rgba(249,249,246,.94); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); }
-    .nav-inner { max-width:1280px; margin:0 auto; padding:11px 28px; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
-    .brand { display:inline-flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); font-weight:700; font-size:16.5px; letter-spacing:-0.02em; flex-shrink:0; }
-    .brand svg { width:28px; height:28px; flex-shrink:0; }
-    .nav-links { display:flex; align-items:center; gap:22px; flex-wrap:wrap; }
-    .nav-links a { color:var(--text-2); text-decoration:none; font-size:13.5px; font-weight:500; transition:color .15s; }
+    /* Sticky Editorial Navbar */
+    .nav { position:sticky; top:0; z-index:80; background:rgba(255,255,255,.94); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); }
+    .nav-inner { max-width:1180px; margin:0 auto; padding:12px 28px; display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
+    .brand { display:inline-flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); font-weight:700; font-size:17px; letter-spacing:-0.02em; flex-shrink:0; }
+    .brand svg { width:27px; height:27px; flex-shrink:0; }
+    .nav-links { display:flex; align-items:center; gap:26px; flex-wrap:wrap; }
+    .nav-links a { color:var(--text-2); text-decoration:none; font-size:14.5px; font-weight:500; transition:color .15s; }
     .nav-links a:hover, .nav-links a.active { color:var(--accent-dark); font-weight:600; }
-    .header-right { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-    .nav-btn { padding:6px 13px !important; font-size:12.5px !important; border-radius:9px !important; }
-    .mobile-nav { display:none; border-top:1px solid var(--border); padding:7px 14px; gap:14px; overflow-x:auto; background:rgba(249,249,246,.98); }
-    .mobile-nav a { color:var(--text-2); text-decoration:none; font-size:12.5px; font-weight:500; white-space:nowrap; }
+    .header-right { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+    .nav-btn { padding:7px 15px !important; font-size:13.5px !important; border-radius:9px !important; }
+    .mobile-nav { display:none; border-top:1px solid var(--border); padding:8px 14px; gap:16px; overflow-x:auto; background:rgba(255,255,255,.98); }
+    .mobile-nav a { color:var(--text-2); text-decoration:none; font-size:13.5px; font-weight:500; white-space:nowrap; }
     .mobile-nav a.active { color:var(--accent-dark); font-weight:700; }
 
-    .btn-primary { display:inline-flex; align-items:center; justify-content:center; gap:7px; background:var(--accent-dark); color:#FFFFFF; border:1px solid var(--accent-dark); border-radius:10px; padding:10px 18px; font-size:13.5px; font-weight:600; cursor:pointer; text-decoration:none; transition:background .15s; white-space:nowrap; }
-    .btn-primary:hover { background:#065F46; }
+    /* Buttons & Controls */
+    .btn-primary { display:inline-flex; align-items:center; justify-content:center; gap:7px; background:var(--accent-dark); color:#FFFFFF; border:1px solid var(--accent-dark); border-radius:10px; padding:10px 18px; font-size:14.5px; font-weight:600; cursor:pointer; text-decoration:none; transition:background .15s; white-space:nowrap; }
+    .btn-primary:hover { background:var(--accent-hover); }
     .btn-primary.active { box-shadow:0 0 0 2px #A7F3D0; }
-    .btn-secondary { display:inline-flex; align-items:center; justify-content:center; gap:7px; background:var(--card); color:var(--text); border:1px solid var(--border-strong); border-radius:10px; padding:10px 16px; font-size:13.5px; font-weight:600; cursor:pointer; text-decoration:none; transition:background .15s, border-color .15s; white-space:nowrap; }
+    .btn-secondary { display:inline-flex; align-items:center; justify-content:center; gap:7px; background:var(--card); color:var(--text); border:1px solid var(--border-strong); border-radius:10px; padding:10px 16px; font-size:14.5px; font-weight:600; cursor:pointer; text-decoration:none; transition:background .15s, border-color .15s; white-space:nowrap; }
     .btn-secondary:hover { background:var(--surface-alt); border-color:#9CA3AF; }
-    .btn-mini { display:inline-flex; align-items:center; gap:4px; background:var(--card); border:1px solid var(--border-strong); color:var(--text-2); border-radius:7px; padding:4px 9px; font-size:11.5px; font-weight:600; cursor:pointer; text-decoration:none; vertical-align:middle; transition:border-color .15s, color .15s, background .15s; white-space:nowrap; }
+    .btn-mini { display:inline-flex; align-items:center; gap:5px; background:var(--card); border:1px solid var(--border-strong); color:var(--text-2); border-radius:8px; padding:6px 12px; font-size:13px; font-weight:600; cursor:pointer; text-decoration:none; vertical-align:middle; transition:border-color .15s, color .15s, background .15s; white-space:nowrap; }
     .btn-mini:hover { background:var(--accent-soft); border-color:var(--accent); color:var(--accent-dark); }
 
     .lang-toggle { display:inline-flex; background:var(--surface-alt); border:1px solid var(--border); border-radius:999px; padding:2px; gap:2px; }
-    .lang-btn { background:transparent; border:0; color:var(--muted); border-radius:999px; padding:4px 9px; font-size:11.5px; font-weight:700; cursor:pointer; }
+    .lang-btn { background:transparent; border:0; color:var(--muted); border-radius:999px; padding:4px 10px; font-size:12px; font-weight:700; cursor:pointer; }
     .lang-btn.active { background:var(--card); color:var(--text); box-shadow:0 1px 2px rgba(17,24,39,.08); }
 
-    .live-pill { display:inline-flex; align-items:center; gap:7px; background:var(--accent-soft); border:1px solid var(--accent-border); color:#065F46; border-radius:999px; padding:4px 11px; font-size:11.5px; font-weight:600; cursor:pointer; transition:background .15s, border-color .15s; }
+    .live-pill { display:inline-flex; align-items:center; gap:8px; background:var(--accent-soft); border:1px solid var(--accent-border); color:var(--accent-hover); border-radius:999px; padding:6px 14px; font-size:13px; font-weight:600; cursor:pointer; transition:background .15s, border-color .15s; }
     .live-pill:hover { background:#D1FAE5; border-color:#6EE7B7; }
     .live-dot { width:8px; height:8px; border-radius:50%; background:#10B981; box-shadow:0 0 0 0 rgba(16,185,129,.6); animation:oadPulse 2s infinite; flex-shrink:0; }
     .live-dot.idle { background:#9CA3AF; animation:none; box-shadow:none; }
     @keyframes oadPulse { 0%{box-shadow:0 0 0 0 rgba(16,185,129,.55)} 70%{box-shadow:0 0 0 6px rgba(16,185,129,0)} 100%{box-shadow:0 0 0 0 rgba(16,185,129,0)} }
 
-    /* Page Banner (Subpages) */
-    .page-head { padding:14px 0 22px; border-bottom:1px solid var(--border); margin-bottom:22px; display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; }
-    .hero-eyebrow { display:inline-flex; align-items:center; gap:7px; font-family:var(--mono); font-size:11px; font-weight:600; color:var(--accent-dark); background:var(--accent-soft); border:1px solid var(--accent-border); padding:4px 11px; border-radius:999px; }
-    .page-head h1 { margin:10px 0 8px; font-family:var(--serif); font-weight:500; font-size:clamp(30px, 3.8vw, 44px); line-height:1.08; letter-spacing:-0.025em; }
+    /* Page Headers */
+    .page-head { padding:10px 0 24px; border-bottom:1px solid var(--border); margin-bottom:28px; display:flex; justify-content:space-between; align-items:flex-end; gap:18px; flex-wrap:wrap; }
+    .hero-eyebrow { display:inline-flex; align-items:center; gap:7px; font-family:var(--mono); font-size:11.5px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase; color:var(--accent-dark); background:var(--accent-soft); border:1px solid var(--accent-border); padding:4px 12px; border-radius:999px; }
+    .page-head h1 { margin:12px 0 10px; font-family:var(--serif); font-weight:500; font-size:clamp(32px, 4vw, 46px); line-height:1.08; letter-spacing:-0.025em; }
     .page-head h1 em { font-style:italic; color:var(--accent-dark); font-weight:500; }
-    .page-lead { font-size:15px; line-height:1.6; color:var(--text-2); margin:0; max-width:740px; }
+    .page-lead { font-size:16.5px; line-height:1.6; color:var(--text-2); margin:0; max-width:740px; }
 
-    /* Home Split Hero */
-    .hero { display:grid; grid-template-columns:1.18fr 0.82fr; gap:34px; align-items:center; padding:22px 0 20px; }
-    .hero-pills { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:14px; }
-    .hero h1 { margin:0 0 14px; font-family:var(--serif); font-weight:500; font-size:clamp(34px, 4.3vw, 54px); line-height:1.05; letter-spacing:-0.025em; color:var(--text); }
-    .hero h1 em { font-style:italic; color:var(--accent-dark); font-weight:500; }
-    .hero-sub { font-size:15.5px; line-height:1.6; color:var(--text-2); margin:0 0 18px; max-width:590px; }
-    .hero-join { margin-bottom:10px; scroll-margin-top:88px; }
-    .join-tabs { display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-bottom:8px; }
-    .join-tab { background:var(--surface-alt); border:1px solid var(--border); color:var(--text-2); border-radius:8px; padding:7px 12px; font-size:12.5px; font-weight:600; cursor:pointer; }
-    .join-tab.active { background:var(--text); border-color:var(--text); color:#FFFFFF; }
-    .hero-cmd-bar { display:flex; align-items:stretch; background:var(--card); border:1px solid var(--border-strong); border-radius:11px; overflow:hidden; box-shadow:0 4px 16px rgba(17,24,39,.05); }
-    .hero-cmd-text { flex:1; min-width:0; padding:12px 14px; font-family:var(--mono); font-size:12.5px; color:var(--text); white-space:pre-wrap; overflow-wrap:anywhere; word-break:break-word; display:flex; align-items:center; background:#FFFFFF; }
-    .hero-cmd-btn { background:var(--accent-dark); border:0; color:#FFFFFF; padding:12px 18px; font-size:13px; font-weight:600; cursor:pointer; white-space:nowrap; flex-shrink:0; transition:background .15s; }
-    .hero-cmd-btn:hover { background:#065F46; }
-    .join-note { color:var(--muted); font-size:12.5px; margin-top:8px; line-height:1.5; }
-    .hero-meta-row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:9px; }
-    .handle-input { background:var(--bg); border:1px solid var(--border-strong); color:var(--text); border-radius:8px; padding:6px 10px; font-size:12px; min-width:200px; flex:0 1 250px; }
-    .handle-input:focus { outline:none; border-color:var(--accent); background:var(--card); }
-    .os-switch { background:none; border:0; color:var(--accent-dark); cursor:pointer; font-size:12px; font-weight:600; padding:0; text-decoration:underline; }
-    .join-link { color:var(--indigo); font-size:12.5px; text-decoration:none; font-weight:600; }
-    .join-link:hover { text-decoration:underline; }
-    .hero-fin-link { font-size:12.5px; font-weight:600; color:var(--accent-dark); text-decoration:none; margin-left:auto; }
-    .hero-fin-link:hover { text-decoration:underline; }
+    /* Editorial Sections & Cards */
+    .sec-block { margin-bottom:44px; scroll-margin-top:84px; }
+    .sec-head { display:flex; justify-content:space-between; align-items:baseline; gap:14px; flex-wrap:wrap; margin-bottom:16px; }
+    .sec-title { margin:0; font-family:var(--serif); font-weight:500; font-size:clamp(24px, 2.4vw, 30px); letter-spacing:-0.015em; color:var(--text); }
+    .sec-link { color:var(--accent-dark); font-size:14.5px; font-weight:600; text-decoration:none; white-space:nowrap; }
+    .sec-link:hover { text-decoration:underline; }
+    .panel { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:24px; min-width:0; margin-bottom:24px; }
 
-    .hero-3d-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:12px; box-shadow:0 12px 32px rgba(17,24,39,.05); }
-    #heroViewer3d { width:100%; height:345px; position:relative; border-radius:12px; overflow:hidden; border:1px solid var(--border); background:#F3F7F6; }
-    .hero-3d-foot { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; padding:10px 4px 2px; font-size:12px; color:var(--muted); }
-    .hero-3d-foot strong { color:var(--text); font-size:12.5px; }
+    /* Unified 4-Column KPI Bar */
+    .kpi-strip {
+      display:grid;
+      grid-template-columns:repeat(4, minmax(0, 1fr));
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:14px;
+      margin-bottom:44px;
+      overflow:hidden;
+    }
+    .kpi-cell { padding:22px 24px; border-right:1px solid var(--border); }
+    .kpi-cell:last-child { border-right:0; }
+    .kpi-num { font-family:var(--serif); font-size:36px; font-weight:500; color:var(--text); font-variant-numeric:tabular-nums; line-height:1.1; letter-spacing:-0.02em; }
+    .kpi-label { font-size:13.5px; color:var(--muted); margin-top:6px; font-weight:500; }
 
-    .hero-strip { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:12px 16px; background:var(--card); border:1px solid var(--border); border-radius:12px; margin-bottom:22px; font-size:12px; color:var(--text-2); }
-    .ladder { display:inline-flex; gap:6px; align-items:center; flex-wrap:wrap; }
-    .step-chip { background:var(--surface-alt); border:1px solid var(--border); border-radius:6px; padding:3px 8px; font-size:11px; font-weight:600; color:var(--text-2); }
-    .strip-cta { color:var(--accent-dark); font-weight:600; text-decoration:none; white-space:nowrap; font-size:12px; }
-    .strip-cta:hover { text-decoration:underline; }
+    /* Home Hero */
+    .hero-home { max-width:860px; margin:0 auto 38px; padding:18px 0 8px; text-align:center; }
+    .hero-home h1 { margin:16px 0 14px; font-family:var(--serif); font-weight:500; font-size:clamp(38px, 4.8vw, 56px); line-height:1.06; letter-spacing:-0.025em; color:var(--text); }
+    .hero-home h1 em { font-style:italic; color:var(--accent-dark); font-weight:500; }
+    .hero-sub { font-size:17.5px; line-height:1.58; color:var(--text-2); margin:0 auto 26px; max-width:640px; }
 
-    .live-panel { background:var(--card); border:1px solid var(--border-strong); border-radius:12px; padding:16px 18px; margin-bottom:20px; display:none; box-shadow:0 8px 24px rgba(17,24,39,.05); }
+    /* Copyable Command Box (zero horizontal scrollbar) */
+    .cmd-box { max-width:740px; margin:0 auto; text-align:left; }
+    .hero-cmd-bar { display:flex; align-items:stretch; background:var(--card); border:1px solid var(--border-strong); border-radius:12px; overflow:hidden; box-shadow:0 4px 18px rgba(17,24,39,.04); }
+    .cmd-mode-slot { display:flex; align-items:center; padding:6px; background:var(--surface); border-right:1px solid var(--border); flex-shrink:0; }
+    .seg-track { display:inline-flex; gap:2px; background:var(--surface-alt); border:1px solid var(--border); border-radius:9px; padding:3px; }
+    .seg-btn { background:transparent; border:0; color:var(--text-2); border-radius:6px; padding:6px 12px; font-size:13px; font-weight:600; cursor:pointer; transition:background .12s, color .12s, box-shadow .12s; white-space:nowrap; }
+    .seg-btn:hover { color:var(--text); }
+    .seg-btn.active { background:#FFFFFF; color:var(--text); box-shadow:0 1px 3px rgba(17,24,39,.10), 0 0 0 1px rgba(17,24,39,.05); }
+    .hero-cmd-text { flex:1; min-width:0; padding:13px 16px; font-family:var(--mono); font-size:13.5px; color:var(--text); white-space:pre-wrap; overflow-wrap:anywhere; word-break:break-word; display:flex; align-items:center; background:#FFFFFF; }
+    .hero-cmd-btn { background:var(--accent-dark); border:0; color:#FFFFFF; padding:13px 20px; font-size:14px; font-weight:600; cursor:pointer; white-space:nowrap; flex-shrink:0; transition:background .15s; }
+    .hero-cmd-btn:hover { background:var(--accent-hover); }
+    .hero-quick-links { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:10px 22px; margin-top:16px; font-size:14px; color:var(--muted); }
+    .hero-quick-links a { color:var(--text-2); font-weight:600; text-decoration:none; }
+    .hero-quick-links a:hover { color:var(--accent-dark); text-decoration:underline; }
+
+    /* Live Panel */
+    .live-panel { background:var(--card); border:1px solid var(--border-strong); border-radius:14px; padding:18px 22px; margin-bottom:24px; display:none; box-shadow:0 8px 24px rgba(17,24,39,.05); }
     .live-panel.open { display:block; }
-    .live-panel-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:10px; flex-wrap:wrap; }
+    .live-panel-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:10px; flex-wrap:wrap; }
 
-    /* KPI Strip & Campaigns */
-    .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; margin-bottom:24px; }
-    .stat { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:15px 18px; }
-    .stat .k { color:var(--muted); font-size:11px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; }
-    .stat .v { font-family:var(--mono); font-size:24px; font-weight:600; margin-top:6px; color:var(--text); letter-spacing:-0.02em; }
-
-    .campaigns-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:24px; }
-    .camp-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px 22px; display:flex; flex-direction:column; gap:10px; }
+    /* Active Campaigns & Reserve Strip */
+    .campaigns-3 { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; margin-bottom:16px; }
+    .camp-card-clean { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; display:flex; flex-direction:column; justify-content:space-between; gap:14px; transition:border-color .15s, box-shadow .15s; }
+    .camp-card-clean:hover { border-color:var(--accent-border); box-shadow:0 4px 18px rgba(5,150,105,.06); }
     .camp-top { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
-    .camp-card h2 { margin:0; font-family:var(--serif); font-weight:500; font-size:23px; letter-spacing:-0.015em; }
-    .camp-card p { margin:0; font-size:13.5px; line-height:1.58; color:var(--text-2); }
-    .camp-meta { display:flex; flex-wrap:wrap; gap:6px; }
-    .camp-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:auto; padding-top:6px; }
+    .camp-card-clean h3 { margin:0; font-family:var(--serif); font-weight:500; font-size:24px; letter-spacing:-0.015em; color:var(--text); }
+    .camp-desc { margin:0; font-size:14.5px; color:var(--text-2); line-height:1.5; }
+    .camp-stat { font-family:var(--mono); font-size:13px; color:var(--muted); }
+    .camp-link { color:var(--accent-dark); font-weight:600; font-size:14px; text-decoration:none; align-self:flex-start; }
+    .camp-link:hover { text-decoration:underline; }
 
-    .sec-head { display:flex; justify-content:space-between; align-items:flex-end; gap:12px; flex-wrap:wrap; margin-bottom:12px; }
-    .sec-title { margin:0; font-family:var(--serif); font-weight:500; font-size:25px; letter-spacing:-0.015em; color:var(--text); }
+    .reserve-strip { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:14px 18px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+    .reserve-label { font-family:var(--mono); font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); }
+    .reserve-list { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    .reserve-chip { display:inline-flex; align-items:center; gap:7px; background:var(--card); border:1px solid var(--border); border-radius:8px; padding:6px 12px; text-decoration:none; color:var(--text); font-size:13.5px; font-weight:600; transition:border-color .15s, background .15s; }
+    .reserve-chip:hover { border-color:var(--accent-border); background:var(--accent-soft); color:var(--accent-dark); }
+    .reserve-chip .au { font-family:var(--mono); font-size:12px; color:var(--accent-dark); font-weight:700; }
 
-    /* Finalists & Reports */
-    .finalists-panel { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:22px; margin-bottom:22px; }
-    .benchmark-strip { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; background:var(--accent-soft); border:1px solid var(--accent-border); color:#065F46; border-radius:10px; padding:10px 14px; font-size:12.5px; margin:12px 0 16px; }
-    .benchmark-strip code { background:#FFFFFF; border-color:#A7F3D0; color:#065F46; }
-    .finalists-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; }
-    .fin-card { background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:9px; min-width:0; }
-    .fin-card:hover { border-color:var(--border-strong); box-shadow:0 4px 14px rgba(17,24,39,.04); }
-    .fin-top { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
-    .fin-title { font-size:15px; font-weight:700; color:var(--text); overflow-wrap:anywhere; }
-    .fin-role { font-size:10.5px; font-weight:700; padding:3px 8px; border-radius:999px; background:var(--surface-alt); color:var(--text-2); border:1px solid var(--border); white-space:nowrap; }
-    .fin-role.ai { background:var(--indigo-soft); color:var(--indigo); border-color:var(--indigo-border); }
-    .fin-role.drug { background:var(--accent-soft); color:var(--accent-dark); border-color:var(--accent-border); }
-    .fin-desc { font-size:12.5px; color:var(--text-2); line-height:1.5; }
-    .fin-metrics { display:flex; flex-wrap:wrap; gap:5px; }
-    .fin-chip { font-family:var(--mono); font-size:11px; padding:3px 8px; border-radius:6px; background:var(--card); border:1px solid var(--border); color:var(--text-2); font-variant-numeric:tabular-nums; }
-    .fin-chip.ok { background:var(--accent-soft); border-color:var(--accent-border); color:#065F46; font-weight:600; }
-    .fin-chip.ai { background:var(--indigo-soft); border-color:var(--indigo-border); color:#3730A3; font-weight:600; }
-    .fin-chip.warn { background:var(--warn-soft); border-color:var(--warn-border); color:#92400E; font-weight:600; }
-    .fin-steps { font-size:11.5px; color:var(--muted); }
-    .fin-actions { display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; padding-top:4px; }
+    /* Home Bench Snapshot */
+    .bench-snap-list { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; }
+    .bench-snap-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px 22px; display:flex; flex-direction:column; gap:10px; }
+    .bench-snap-card:hover { border-color:var(--border-strong); }
+    .bench-snap-stat { font-family:var(--mono); font-size:13.5px; color:var(--accent-dark); font-weight:600; }
 
-    .reports-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin-top:12px; }
-    .report-link-card { display:flex; flex-direction:column; gap:6px; background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:14px 16px; text-decoration:none; color:var(--text); transition:border-color .15s, background .15s; }
-    .report-link-card:hover { border-color:var(--accent); background:var(--accent-soft); }
-    .report-link-card strong { font-size:13.5px; color:var(--text); }
-    .report-link-card span { font-size:12px; color:var(--text-2); line-height:1.45; }
-
-    /* Observatory */
-    .tabs { display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap; }
-    .tab { background:var(--card); border:1px solid var(--border); color:var(--text-2); padding:8px 14px; border-radius:9px; cursor:pointer; font-weight:600; font-size:12.5px; transition:border-color .15s, background .15s; }
-    .tab:hover { border-color:var(--border-strong); background:var(--surface-alt); }
-    .tab.active { border-color:var(--accent-dark); background:var(--accent-soft); color:#065F46; }
-    .grid { display:grid; grid-template-columns: 1.15fr 0.85fr; gap:18px; align-items:start; }
-    @media (max-width: 1000px) { .grid { grid-template-columns: 1fr; } }
-    .panel { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px 22px; min-width:0; margin-bottom:20px; box-shadow:0 1px 2px rgba(17,24,39,.03), 0 8px 24px rgba(17,24,39,.035); }
-    .viewer-panel { position:sticky; top:74px; scroll-margin-top:80px; }
-    @media (max-width: 1000px) { .viewer-panel { position:static; } }
-    .panel h2 { margin:0 0 8px; font-size:17px; font-weight:700; color:var(--text); }
-    .rationale { color:var(--text-2); font-size:13px; line-height:1.5; margin-bottom:12px; }
-    .badges { display:flex; gap:7px; flex-wrap:wrap; margin-bottom:12px; }
-    .badge { font-family:var(--mono); font-size:11.5px; padding:4px 10px; border-radius:999px; border:1px solid var(--border); background:var(--surface-alt); color:var(--text-2); }
-    .badge.ok { background:var(--accent-soft); border-color:var(--accent-border); color:#065F46; font-weight:600; }
+    /* Badges & Status Pills */
+    .badge { font-family:var(--mono); font-size:12px; padding:4px 10px; border-radius:999px; border:1px solid var(--border); background:var(--surface-alt); color:var(--text-2); display:inline-flex; align-items:center; gap:5px; }
+    .badge.ok { background:var(--accent-soft); border-color:var(--accent-border); color:var(--accent-hover); font-weight:600; }
     .badge.warn { background:var(--warn-soft); border-color:var(--warn-border); color:var(--warn); font-weight:600; }
-    .filter-bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; margin-bottom:10px; }
-    .filter-chips { display:flex; gap:6px; flex-wrap:wrap; }
-    .f-chip { background:var(--surface-alt); border:1px solid var(--border); color:var(--text-2); border-radius:8px; padding:5px 10px; font-size:11.5px; font-weight:600; cursor:pointer; }
-    .f-chip.active { background:var(--text); border-color:var(--text); color:#FFFFFF; }
-    .f-count { opacity:.75; font-size:10.5px; margin-left:3px; font-variant-numeric:tabular-nums; }
-    .search-input { background:var(--bg); border:1px solid var(--border-strong); color:var(--text); border-radius:8px; padding:6px 10px; font-size:12.5px; min-width:215px; flex:0 1 240px; }
-    .search-input:focus { outline:none; border-color:var(--accent); background:var(--card); }
-    .table-wrap { max-height:480px; overflow-y:auto; overflow-x:hidden; border:1px solid var(--border); border-radius:10px; background:var(--card); scrollbar-width:thin; scrollbar-color:#D1D5DB #F3F4F0; }
-    .table-wrap table { width:100%; table-layout:fixed; border-collapse:collapse; font-size:12.5px; }
-    .table-wrap thead th { position:sticky; top:0; background:var(--surface-alt); z-index:2; border-bottom:1px solid var(--border-strong); padding:9px 8px; font-size:11px; text-transform:uppercase; letter-spacing:0.03em; white-space:nowrap; }
-    .table-wrap th.col-mol { width:25%; }
-    .table-wrap th.col-phase { width:9%; }
-    .table-wrap th.col-score { width:11%; }
-    .table-wrap th.col-tanim { width:10%; }
-    .table-wrap th.col-qed { width:8%; }
-    .table-wrap th.col-status { width:37%; }
-    .table-wrap tbody td { padding:8px 8px; border-bottom:1px solid var(--border); vertical-align:middle; overflow-wrap:anywhere; }
-    .table-wrap tbody tr:last-child td { border-bottom:0; }
-    .num-col { font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap; }
-    .mol-name { font-weight:700; white-space:normal; overflow-wrap:anywhere; line-height:1.25; display:block; color:var(--text); }
-    .mol-sub { display:block; color:var(--muted); font-size:11px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; margin-top:2px; }
-    .status-cell { display:flex; flex-wrap:wrap; gap:4px; align-items:center; }
-    .status-cell .pill { white-space:normal; line-height:1.25; max-width:100%; overflow-wrap:anywhere; font-size:10.5px; padding:2px 6px; }
-    .status-cell .pill.md-ok, .status-cell .pill.md-warn, .status-cell .pill.md-bad, .status-cell .btn-mini { margin-left:0; }
-    .table-footer { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-top:10px; padding-top:8px; border-top:1px solid var(--border); font-size:12px; color:var(--muted); }
-    .pager { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
-    .pager-btn { background:var(--card); border:1px solid var(--border-strong); color:var(--text-2); border-radius:7px; padding:4px 10px; font-size:11.5px; font-weight:600; cursor:pointer; }
-    .pager-btn:hover:not(:disabled) { border-color:var(--accent); background:var(--accent-soft); color:var(--accent-dark); }
-    .pager-btn:disabled { opacity:.4; cursor:not-allowed; }
-    .pager-btn.active { background:var(--text); border-color:var(--text); color:#FFFFFF; }
-    .pager-sep { width:1px; height:16px; background:var(--border); margin:0 2px; }
-
-    table { width:100%; border-collapse:collapse; font-size:12.5px; }
-    th, td { text-align:left; padding:8px 8px; border-bottom:1px solid var(--border); overflow-wrap:anywhere; }
-    th { color:var(--muted); font-weight:600; font-size:11.5px; }
-    tr.clickable { cursor:pointer; }
-    tr.clickable:hover { background:#F8FAFC; }
-    tr.selected { background:var(--accent-soft); }
-    .pill { display:inline-block; padding:2px 7px; border-radius:6px; font-size:11px; font-weight:600; white-space:nowrap; }
-    .pill.audit-ok { background:var(--accent-soft); color:#065F46; border:1px solid var(--accent-border); }
-    .pill.audit-rej { background:var(--bad-soft); color:var(--bad); border:1px solid var(--bad-border); }
+    .badge.bad { background:var(--bad-soft); border-color:var(--bad-border); color:var(--bad); font-weight:600; }
+    .pill { display:inline-block; padding:3px 9px; border-radius:999px; font-size:12px; font-weight:600; white-space:nowrap; }
+    .pill.ok, .pill.audit-ok, .pill.cand3d { background:var(--accent-soft); color:var(--accent-hover); border:1px solid var(--accent-border); }
+    .pill.warn, .pill.fail { background:var(--warn-soft); color:var(--warn); border:1px solid var(--warn-border); }
+    .pill.audit-rej, .pill.bad { background:var(--bad-soft); color:var(--bad); border:1px solid var(--bad-border); }
     .pill.audit-other { background:var(--indigo-soft); color:var(--indigo); border:1px solid var(--indigo-border); }
-    .pill.cand3d { background:var(--accent-soft); color:#065F46; border:1px solid var(--accent-border); }
     .pill.hit { background:#EFF6FF; color:#1D4ED8; border:1px solid #BFDBFE; }
-    .pill.fail { background:var(--warn-soft); color:var(--warn); border:1px solid var(--warn-border); }
-    .pill.s1 { background:var(--surface-alt); color:var(--text-2); border:1px solid var(--border); }
-    .pill.md-ok { background:var(--accent-soft); color:#065F46; border:1px solid var(--accent-border); margin-left:4px; }
-    .pill.md-warn { background:var(--warn-soft); color:var(--warn); border:1px solid var(--warn-border); margin-left:4px; }
-    .pill.md-bad { background:var(--bad-soft); color:var(--bad); border:1px solid var(--bad-border); margin-left:4px; }
-    .pillar-tag { font-size:10.5px; color:var(--indigo); font-weight:600; margin-right:5px; }
+    .pill.s1, .pill.neutral { background:var(--surface-alt); color:var(--text-2); border:1px solid var(--border); }
+    .pill.md-ok { background:var(--accent-soft); color:var(--accent-hover); border:1px solid var(--accent-border); }
+    .pill.md-warn { background:var(--warn-soft); color:var(--warn); border:1px solid var(--warn-border); }
+    .pill.md-bad { background:var(--bad-soft); color:var(--bad); border:1px solid var(--bad-border); }
 
-    #viewer3d { width:100%; height:440px; position:relative; border-radius:12px; overflow:hidden; border:1px solid var(--border); background:#F3F7F6; }
-    .pose-meta { margin-top:10px; font-size:12px; color:var(--text-2); line-height:1.6; word-break:break-word; }
-    .pose-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
-    .mode-badge { display:inline-block; padding:2px 8px; border-radius:6px; font-size:11px; font-weight:700; text-transform:uppercase; }
+    /* Tables */
+    table { width:100%; border-collapse:collapse; font-size:14.5px; }
+    th, td { text-align:left; padding:12px 14px; border-bottom:1px solid var(--border); vertical-align:middle; overflow-wrap:anywhere; }
+    th { color:var(--muted); font-family:var(--mono); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:0.04em; background:var(--surface); }
+    tbody tr:last-child td { border-bottom:0; }
+    .num, .num-col { font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap; }
+    tr.clickable { cursor:pointer; }
+    tr.clickable:hover { background:var(--surface); }
+    tr.selected { background:var(--accent-soft); }
+    .tbl-card { background:var(--card); border:1px solid var(--border); border-radius:14px; overflow:hidden; }
+    .tbl-foot { padding:12px 16px; border-top:1px solid var(--border); background:var(--surface); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; font-size:13.5px; color:var(--muted); }
+
+    .mode-badge { display:inline-block; padding:3px 9px; border-radius:6px; font-size:11.5px; font-weight:700; text-transform:uppercase; font-family:var(--mono); }
     .mode-cpu { background:#EFF6FF; color:#1D4ED8; border:1px solid #BFDBFE; }
     .mode-agent { background:var(--indigo-soft); color:var(--indigo); border:1px solid var(--indigo-border); }
     .mode-gpu { background:var(--accent-soft); color:var(--accent-dark); border:1px solid var(--accent-border); }
     .gh-handle { color:var(--indigo); text-decoration:none; font-weight:700; }
     .gh-handle:hover { text-decoration:underline; }
 
-    .cta-box { background:var(--card); border:1px solid var(--border-strong); border-radius:16px; padding:20px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; margin-top:8px; }
+    /* Accordion / Drawers */
+    details.ed-accordion { border:1px solid var(--border); border-radius:12px; background:var(--surface); margin-top:10px; }
+    details.ed-accordion summary { cursor:pointer; list-style:none; padding:12px 16px; font-size:14.5px; font-weight:600; color:var(--text-2); display:flex; justify-content:space-between; align-items:center; gap:10px; }
+    details.ed-accordion summary::-webkit-details-marker { display:none; }
+    details.ed-accordion summary::after { content:"+"; font-family:var(--mono); font-size:16px; color:var(--muted); flex-shrink:0; }
+    details.ed-accordion[open] summary::after { content:"−"; color:var(--accent-dark); }
+    details.ed-accordion[open] summary { color:var(--accent-dark); border-bottom:1px solid var(--border); background:var(--card); border-radius:12px 12px 0 0; }
+    .ed-acc-body { padding:14px 16px; font-size:14px; line-height:1.6; color:var(--text-2); overflow-wrap:anywhere; }
+    .ed-tech-row { margin-top:8px; padding-top:8px; border-top:1px dashed var(--border); }
+    .ed-tech-row:first-child { margin-top:0; padding-top:0; border-top:0; }
+
+    /* Anchor Jump Bar & Filters */
+    .jump-bar { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:24px; }
+    .jump-pill { background:var(--surface); border:1px solid var(--border); color:var(--text-2); border-radius:999px; padding:6px 14px; font-size:13.5px; font-weight:600; text-decoration:none; transition:border-color .15s, background .15s; }
+    .jump-pill:hover { border-color:var(--accent-border); background:var(--accent-soft); color:var(--accent-dark); }
+    .filter-pills { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+    .f-pill { background:var(--surface); border:1px solid var(--border); color:var(--text-2); border-radius:9px; padding:7px 14px; font-size:13.5px; font-weight:600; cursor:pointer; transition:all .12s; }
+    .f-pill:hover { border-color:var(--border-strong); color:var(--text); }
+    .f-pill.active { background:var(--text); border-color:var(--text); color:#FFFFFF; }
+
+    /* Leads & Labs Page */
+    .lab-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:18px; }
+    .lead-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; display:flex; flex-direction:column; gap:14px; transition:border-color .15s; }
+    .lead-card:hover { border-color:var(--border-strong); }
+    .lead-head { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+    .lead-title { font-family:var(--serif); font-size:24px; font-weight:500; color:var(--text); line-height:1.15; }
+    .lead-target { font-family:var(--mono); font-size:12.5px; color:var(--muted); margin-top:4px; }
+    .lead-status { font-size:12.5px; font-weight:600; padding:4px 11px; border-radius:999px; white-space:nowrap; }
+    .lead-status.stock { background:var(--accent-soft); color:var(--accent-hover); border:1px solid var(--accent-border); }
+    .lead-status.custom { background:var(--warn-soft); color:var(--warn); border:1px solid var(--warn-border); }
+    .lead-kpi-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:8px; }
+    .lead-kpi { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:10px 12px; min-width:0; }
+    .lead-kpi-k { font-family:var(--mono); font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); }
+    .lead-kpi-v { font-family:var(--mono); font-size:14.5px; font-weight:700; color:var(--text); margin-top:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .lead-kpi-v.ok { color:var(--accent-dark); }
+    .lead-kpi-v.warn { color:var(--warn); }
+    .lead-kpi-s { font-size:12px; color:var(--muted); margin-top:3px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .lead-summary { display:flex; flex-direction:column; gap:6px; font-size:14.5px; line-height:1.5; color:var(--text-2); }
+    .lead-summary strong { color:var(--text); font-weight:600; }
+    .lead-actions { display:flex; gap:8px; flex-wrap:wrap; align-items:center; padding-top:10px; border-top:1px solid var(--border); }
+    .lab-neg-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; }
+    .lab-neg-item { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:12px 14px; text-decoration:none; color:var(--text); display:flex; flex-direction:column; gap:4px; font-size:13.5px; line-height:1.45; }
+    .lab-neg-item:hover { border-color:var(--border-strong); }
+    .lab-neg-item span { color:var(--text-2); }
+
+    .pack-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; }
+    .pack-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px 22px; display:flex; flex-direction:column; justify-content:space-between; gap:12px; }
+    .pack-head { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
+    .pack-head strong { font-family:var(--serif); font-size:21px; font-weight:500; color:var(--text); }
+    .pack-meta { font-size:14px; color:var(--text-2); line-height:1.5; }
+    .pack-proto { font-size:13.5px; color:var(--muted); background:var(--surface); border:1px solid var(--border); border-radius:9px; padding:9px 12px; }
+
+    .auroc-cell { display:flex; flex-direction:column; gap:6px; min-width:140px; }
+    .auroc-bar { position:relative; height:7px; width:100%; max-width:150px; border-radius:999px; background:var(--surface-alt); border:1px solid var(--border); overflow:visible; }
+    .auroc-fill { height:100%; border-radius:999px; background:var(--accent); }
+    .auroc-fill.bad { background:#DC2626; }
+    .auroc-tick { position:absolute; left:40%; top:-2px; bottom:-2px; width:1.5px; background:var(--text); opacity:.55; }
+
+    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .bib-pre { background:#111827; color:#E5E7EB; font-family:var(--mono); font-size:12.5px; line-height:1.55; padding:14px 16px; border-radius:10px; overflow-x:auto; margin:12px 0; }
+
+    /* Observatory (3D Explorer) */
+    .autobal-bar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 14px; background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:11px 16px; margin-bottom:16px; font-size:13.5px; color:var(--text-2); }
+    .autobal-pill { display:inline-flex; align-items:center; gap:6px; font-family:var(--mono); font-size:12px; font-weight:600; padding:3px 10px; border-radius:999px; background:var(--accent-soft); border:1px solid var(--accent-border); color:var(--accent-dark); }
+    .tabs { display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap; }
+    .tab { background:var(--card); border:1px solid var(--border); color:var(--text-2); padding:8px 14px; border-radius:9px; cursor:pointer; font-weight:600; font-size:13.5px; transition:border-color .15s, background .15s; }
+    .tab:hover { border-color:var(--border-strong); background:var(--surface-alt); }
+    .tab.active { border-color:var(--accent-dark); background:var(--accent-soft); color:var(--accent-hover); }
+    .grid { display:grid; grid-template-columns: 1.1fr 0.9fr; gap:20px; align-items:start; }
+    .viewer-panel { position:sticky; top:76px; scroll-margin-top:80px; }
+    .rationale { color:var(--text-2); font-size:14.5px; line-height:1.55; margin-bottom:12px; }
+    .badges { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+    .filter-bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; margin-bottom:12px; }
+    .filter-chips { display:flex; gap:6px; flex-wrap:wrap; }
+    .f-chip { background:var(--surface-alt); border:1px solid var(--border); color:var(--text-2); border-radius:8px; padding:6px 11px; font-size:13px; font-weight:600; cursor:pointer; }
+    .f-chip.active { background:var(--text); border-color:var(--text); color:#FFFFFF; }
+    .f-count { opacity:.8; font-size:12px; margin-left:3px; font-variant-numeric:tabular-nums; }
+    .search-input { background:var(--surface); border:1px solid var(--border-strong); color:var(--text); border-radius:8px; padding:7px 11px; font-size:13.5px; min-width:215px; flex:0 1 250px; }
+    .search-input:focus { outline:none; border-color:var(--accent); background:var(--card); }
+    .table-wrap { max-height:520px; overflow-y:auto; overflow-x:hidden; border:1px solid var(--border); border-radius:10px; background:var(--card); }
+    .table-wrap table { width:100%; table-layout:fixed; border-collapse:collapse; font-size:14px; }
+    .table-wrap thead th { position:sticky; top:0; background:var(--surface); z-index:2; border-bottom:1px solid var(--border-strong); padding:10px 10px; font-size:11.5px; white-space:nowrap; }
+    .table-wrap th.col-mol { width:34%; }
+    .table-wrap th.col-score { width:15%; }
+    .table-wrap th.col-status { width:51%; }
+    .table-wrap tbody td { padding:10px 10px; border-bottom:1px solid var(--border); vertical-align:middle; }
+    .mol-name { font-weight:700; white-space:normal; overflow-wrap:anywhere; line-height:1.3; display:block; color:var(--text); font-size:14.5px; }
+    .mol-sub { display:block; color:var(--muted); font-size:12.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; margin-top:2px; }
+    .status-cell { display:flex; flex-wrap:wrap; gap:5px; align-items:center; }
+    .table-footer { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-top:12px; font-size:13px; color:var(--muted); }
+    .pager { display:flex; gap:8px; align-items:center; }
+    .pager-btn { background:var(--card); border:1px solid var(--border-strong); color:var(--text-2); border-radius:7px; padding:5px 11px; font-size:12.5px; font-weight:600; cursor:pointer; }
+    .pager-btn:hover:not(:disabled) { border-color:var(--accent); background:var(--accent-soft); color:var(--accent-dark); }
+    .pager-btn:disabled { opacity:.4; cursor:not-allowed; }
+    #viewer3d { width:100%; height:460px; position:relative; border-radius:12px; overflow:hidden; border:1px solid var(--border); background:#F3F7F6; }
+    .pose-meta { margin-top:14px; font-size:14px; color:var(--text-2); line-height:1.55; }
+    .pose-legend { display:flex; flex-wrap:wrap; align-items:center; gap:12px; font-size:12.5px; color:var(--muted); margin-bottom:10px; padding-bottom:10px; border-bottom:1px solid var(--border); }
+    .leg-item { display:inline-flex; align-items:center; gap:6px; }
+    .leg-dot { width:9px; height:9px; border-radius:50%; display:inline-block; flex-shrink:0; }
+    .pose-title-row { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+    .pose-title-row strong { font-family:var(--serif); font-size:21px; font-weight:500; color:var(--text); }
+    .pose-cards { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; margin:10px 0 12px; }
+    .pose-card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:10px 12px; }
+    .pose-card.ok { background:var(--accent-soft); border-color:var(--accent-border); }
+    .pose-card.warn { background:var(--warn-soft); border-color:var(--warn-border); }
+    .pose-card.bad { background:var(--bad-soft); border-color:var(--bad-border); }
+    .pose-card-k { font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:0.03em; color:var(--muted); font-weight:600; }
+    .pose-card-v { font-size:14px; font-weight:700; color:var(--text); margin-top:3px; line-height:1.25; }
+    .pose-card-sub { font-family:var(--mono); font-size:12px; color:var(--text-2); margin-top:4px; }
+    .pose-audit-box, .pose-lab-box { font-size:13.5px; line-height:1.5; color:var(--text-2); background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:10px 12px; margin-bottom:10px; }
+    .pose-lab-head { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:4px; }
+    .pose-lab-links { display:flex; gap:12px; flex-wrap:wrap; margin-top:6px; font-weight:600; }
+    .pose-lab-links a { color:var(--accent-dark); text-decoration:none; }
+    .pose-actions { display:flex; gap:8px; flex-wrap:wrap; margin:10px 0 6px; }
+
+    /* Method & Join Pages */
+    .funnel-grid { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:12px; margin-bottom:24px; }
+    .funnel-step { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 15px; display:flex; flex-direction:column; gap:6px; }
+    .funnel-num { font-family:var(--mono); font-size:11.5px; font-weight:700; color:var(--accent-dark); text-transform:uppercase; letter-spacing:0.04em; }
+    .funnel-step strong { font-size:15px; color:var(--text); line-height:1.3; }
+    .funnel-step span { font-size:13.5px; color:var(--text-2); line-height:1.45; }
+    .callout-emerald { background:var(--accent-soft); border:1px solid var(--accent-border); border-radius:14px; padding:18px 22px; margin-bottom:28px; color:var(--accent-hover); font-size:15.5px; line-height:1.6; }
+    .callout-emerald strong { color:var(--accent-hover); }
+
+    .join-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:26px 28px; margin-bottom:24px; box-shadow:0 4px 20px rgba(17,24,39,.035); }
+    .join-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:12px; }
+    .adv-toggle { background:transparent; border:0; color:var(--muted); font-size:13.5px; font-weight:600; cursor:pointer; padding:5px 10px; border-radius:8px; }
+    .adv-toggle:hover { color:var(--text); background:var(--surface-alt); }
+    .join-options { display:none; flex-wrap:wrap; align-items:center; gap:12px; margin-top:14px; padding-top:14px; border-top:1px solid var(--border); }
+    .join-options.open { display:flex; }
+    .handle-input { background:var(--surface); border:1px solid var(--border-strong); color:var(--text); border-radius:8px; padding:8px 12px; font-size:14px; min-width:210px; flex:0 1 260px; }
+    .handle-input:focus { outline:none; border-color:var(--accent); background:var(--card); }
+    .opt-select { background:var(--surface); border:1px solid var(--border-strong); color:var(--text); border-radius:8px; padding:7px 11px; font-size:13.5px; font-weight:600; cursor:pointer; }
+    .os-switch { background:none; border:0; color:var(--accent-dark); cursor:pointer; font-size:13.5px; font-weight:600; padding:0; text-decoration:underline; }
+    .reassure-3 { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; margin-bottom:32px; }
+    .reassure-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:18px 20px; }
+    .reassure-card h3 { margin:0 0 6px; font-size:16px; font-weight:700; color:var(--text); }
+    .reassure-card p { margin:0; font-size:14.5px; color:var(--text-2); line-height:1.55; }
+
+    .cta-box { background:var(--surface); border:1px solid var(--border-strong); border-radius:14px; padding:22px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; margin-top:28px; }
 
     /* Modal */
     .modal-backdrop { position:fixed; inset:0; background:rgba(17,24,39,.55); backdrop-filter:blur(4px); display:none; align-items:center; justify-content:center; padding:20px; z-index:999; }
     .modal-backdrop.open { display:flex; }
     .modal-card { background:var(--card); border:1px solid var(--border-strong); border-radius:16px; max-width:860px; width:100%; max-height:85vh; display:flex; flex-direction:column; box-shadow:0 24px 64px rgba(17,24,39,.22); }
-    .modal-head { padding:15px 20px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; gap:10px; }
-    .modal-close { background:var(--surface-alt); border:1px solid var(--border); color:var(--text); border-radius:8px; padding:5px 10px; font-size:14px; cursor:pointer; }
+    .modal-head { padding:16px 22px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; gap:10px; }
+    .modal-close { background:var(--surface-alt); border:1px solid var(--border); color:var(--text); border-radius:8px; padding:5px 11px; font-size:14px; cursor:pointer; }
     .modal-close:hover { background:var(--border); }
-    .modal-body { padding:20px 24px; overflow-y:auto; font-size:13.5px; line-height:1.65; color:var(--text-2); }
+    .modal-body { padding:22px 26px; overflow-y:auto; font-size:14.5px; line-height:1.65; color:var(--text-2); }
     .modal-body h1, .modal-body h2, .modal-body h3 { color:var(--text); font-family:var(--serif); margin:16px 0 8px; }
     .modal-body hr { border:0; border-top:1px solid var(--border); margin:14px 0; }
     .modal-body ul { padding-left:20px; margin:6px 0; }
-    .modal-body a { color:var(--indigo); }
-    .modal-body table { margin:10px 0; background:var(--bg); border:1px solid var(--border); border-radius:8px; overflow:hidden; }
+    .modal-body a { color:var(--accent-dark); }
 
     /* Footer */
-    .site-footer { margin-top:34px; padding-top:20px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; font-size:12.5px; color:var(--muted); }
-    .footer-links { display:flex; flex-wrap:wrap; gap:16px; align-items:center; }
+    .site-footer { margin-top:44px; padding-top:22px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; font-size:13.5px; color:var(--muted); }
+    .footer-links { display:flex; flex-wrap:wrap; gap:18px; align-items:center; }
     .footer-links a { color:var(--text-2); text-decoration:none; font-weight:500; }
     .footer-links a:hover { color:var(--accent-dark); text-decoration:underline; }
 
-    @media (max-width: 960px) {
-      .hero { grid-template-columns:1fr; gap:20px; padding:14px 0 20px; }
-      .campaigns-grid { grid-template-columns:1fr; }
+    @media (max-width: 1024px) {
+      .grid { grid-template-columns:1fr; }
+      .viewer-panel { position:static; }
+      .pack-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+      .funnel-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 900px) {
       .nav-links { display:none; }
       .mobile-nav { display:flex; }
-    }
-    @media (max-width: 780px) {
-      .col-hide-md { display:none; }
-      .table-wrap th.col-mol { width:38%; }
-      .table-wrap th.col-score { width:17%; }
-      .table-wrap th.col-status { width:45%; }
+      .campaigns-3, .bench-snap-list, .lab-grid, .two-col, .reassure-3 { grid-template-columns:1fr; }
+      .kpi-strip { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+      .kpi-cell { border-bottom:1px solid var(--border); }
     }
     @media (max-width: 720px) {
-      .nav-inner { padding:10px 14px; gap:8px; }
-      .wrap { padding:14px 12px 32px; }
-      .panel, .finalists-panel, .camp-card { padding:14px; border-radius:12px; }
-      .header-right { gap:6px; }
-      .nav-btn { padding:5px 10px !important; font-size:11.5px !important; }
-      #heroViewer3d { height:240px; }
+      .nav-inner { padding:10px 14px; }
+      .wrap, .wrap-wide { padding:18px 14px 44px; }
+      .col-hide-md { display:none; }
       .hero-cmd-bar { flex-direction:column; }
-      .hero-cmd-text { font-size:11.5px; padding:10px 12px; }
-      .hero-cmd-btn { width:100%; min-height:42px; }
-      .hero-fin-link { margin-left:0; }
-      .hero-strip { padding:11px 12px; }
-      .handle-input { min-width:0; width:100%; flex:1 1 100%; font-size:16px; padding:8px 11px; }
-      .stats { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; margin-bottom:16px; }
-      .stat { padding:11px 12px; }
-      .stat .k { font-size:10px; }
-      .stat .v { font-size:20px; }
-      .stat:last-child:nth-child(odd) { grid-column:1 / -1; }
-      .filter-bar { flex-direction:column; align-items:stretch; gap:8px; }
-      .search-input { min-width:0; width:100%; flex:1 1 auto; font-size:16px; padding:8px 11px; }
-      .table-wrap { max-height:380px; }
-      .mol-sub { max-width:100%; white-space:normal; }
-      .finalists-grid { grid-template-columns:1fr; }
-      .table-wrap tbody td, .table-wrap thead th { padding:7px 5px; font-size:12px; }
-      .pager-btn { min-height:34px; padding:5px 10px; }
-      #viewer3d { height:300px; }
-      .modal-backdrop { padding:8px; }
-      .modal-card { max-height:92dvh; border-radius:12px; }
-      .modal-head { padding:12px 14px; }
-      .modal-body { padding:14px; font-size:13px; overflow-wrap:anywhere; }
-      .modal-body table { font-size:11.5px; }
-      .modal-close { min-width:36px; min-height:36px; }
+      .cmd-mode-slot { border-right:0; border-bottom:1px solid var(--border); }
+      .hero-cmd-btn { width:100%; min-height:44px; }
+      .lead-kpi-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+      .pack-grid, .funnel-grid, .lab-neg-grid, .pose-cards { grid-template-columns:1fr; }
+      .kpi-num { font-size:28px; }
+      #viewer3d { height:320px; }
+      th, td { padding:10px 10px; font-size:13.5px; }
     }
-
-    /* Minimalist Homepage Layout */
-    .hero-clean { max-width:740px; margin:38px auto 32px; text-align:center; }
-    .hero-clean h1 { font-family:var(--serif); font-weight:500; font-size:clamp(34px, 5vw, 50px); line-height:1.08; letter-spacing:-0.025em; margin:16px 0 12px; color:var(--text); }
-    .hero-clean h1 em { font-style:italic; color:var(--accent-dark); font-weight:500; }
-    .hero-clean .hero-sub { font-size:15.5px; line-height:1.6; color:var(--text-2); margin:0 auto 24px; max-width:560px; }
-    .hero-join-clean { max-width:640px; margin:0 auto; text-align:left; background:var(--card); border:1px solid var(--border); border-radius:14px; padding:12px 14px; box-shadow:0 4px 20px rgba(17,24,39,.04); }
-    .join-head { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
-    .seg-track { display:inline-flex; flex-wrap:wrap; gap:2px; background:var(--surface-alt); border:1px solid var(--border); border-radius:10px; padding:3px; }
-    .seg-btn { background:transparent; border:0; color:var(--text-2); border-radius:7px; padding:6px 12px; font-size:12.5px; font-weight:600; cursor:pointer; transition:background .12s, color .12s, box-shadow .12s; white-space:nowrap; }
-    .seg-btn:hover { color:var(--text); }
-    .seg-btn.active { background:#FFFFFF; color:var(--text); box-shadow:0 1px 3px rgba(17,24,39,.10), 0 0 0 1px rgba(17,24,39,.05); }
-    .join-foot { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:8px; }
-    .join-foot .join-note { margin-top:0; flex:1 1 auto; }
-    .opt-select { background:var(--bg); border:1px solid var(--border-strong); color:var(--text); border-radius:8px; padding:5px 8px; font-size:12px; font-weight:600; cursor:pointer; }
-    .join-pc-opts { display:inline-flex; gap:6px; flex-wrap:wrap; align-items:center; }
-    .adv-toggle { background:transparent; border:0; color:var(--muted); font-size:12px; font-weight:600; cursor:pointer; padding:4px 8px; border-radius:7px; }
-    .adv-toggle:hover { color:var(--text); background:var(--surface-alt); }
-    .join-options { display:none; flex-wrap:wrap; align-items:center; gap:10px; margin-top:10px; padding-top:10px; border-top:1px solid var(--border); }
-    .join-options.open { display:flex; }
-    .kpi-strip { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:16px; max-width:960px; margin:0 auto 38px; padding:18px 8px; border-top:1px solid var(--border); border-bottom:1px solid var(--border); text-align:center; }
-    .kpi-num { font-family:var(--serif); font-size:28px; font-weight:500; color:var(--text); font-variant-numeric:tabular-nums; line-height:1.15; }
-    .kpi-label { font-size:12px; color:var(--muted); margin-top:4px; }
-    .campaigns-3 { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; max-width:1060px; margin:0 auto 28px; }
-    .camp-card-clean { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px 22px; display:flex; flex-direction:column; justify-content:space-between; gap:12px; transition:border-color .15s, box-shadow .15s; box-shadow:0 1px 2px rgba(17,24,39,.03), 0 6px 20px rgba(17,24,39,.03); }
-    .camp-card-clean:hover { border-color:var(--accent-border); box-shadow:0 4px 16px rgba(5,150,105,.07); }
-    .camp-card-clean h2 { margin:0; font-family:var(--serif); font-weight:500; font-size:22px; letter-spacing:-0.015em; color:var(--text); }
-    .camp-card-clean p { margin:0; font-size:13.5px; color:var(--text-2); line-height:1.5; }
-    .camp-stat { font-family:var(--mono); font-size:11.5px; color:var(--muted); }
-    .camp-link { color:var(--accent-dark); font-weight:600; font-size:13.5px; text-decoration:none; align-self:flex-start; }
-    .camp-link:hover { text-decoration:underline; }
-    .lb-wrap { max-width:1060px; margin:0 auto 20px; }
-    .lb-bar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:12px 16px; font-size:13px; color:var(--text-2); }
-    .lb-drawer { display:none; margin-top:10px; }
-    .lb-drawer.open { display:block; }
-    .wetlab-strip { max-width:1060px; margin:0 auto 10px; padding:12px 4px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; font-size:13.5px; color:var(--text-2); }
-    @media (max-width: 900px) { .campaigns-3 { grid-template-columns:1fr; } }
-    @media (max-width: 700px) {
-      .hero-clean { margin:20px auto 24px; }
-      .kpi-strip { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:14px 10px; padding:14px 4px; margin-bottom:26px; }
-      .kpi-num { font-size:24px; }
-    }
-
-    /* Observatory Plain-Language Viewer Card */
-    .pose-legend { display:flex; flex-wrap:wrap; align-items:center; gap:10px; font-size:11.5px; color:var(--muted); margin-bottom:10px; padding-bottom:8px; border-bottom:1px solid var(--border); }
-    .leg-item { display:inline-flex; align-items:center; gap:5px; }
-    .leg-dot { width:8px; height:8px; border-radius:50%; display:inline-block; flex-shrink:0; }
-    .pose-title-row { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:8px; }
-    .pose-title-row strong { font-size:15px; color:var(--text); }
-    .pose-cards { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; margin:8px 0 10px; }
-    .pose-card { background:var(--surface-alt); border:1px solid var(--border); border-radius:10px; padding:8px 10px; }
-    .pose-card.ok { background:var(--accent-soft); border-color:var(--accent-border); }
-    .pose-card.warn { background:var(--warn-soft); border-color:var(--warn-border); }
-    .pose-card.bad { background:var(--bad-soft); border-color:var(--bad-border); }
-    .pose-card-k { font-size:10.5px; text-transform:uppercase; letter-spacing:0.03em; color:var(--muted); font-weight:600; }
-    .pose-card-v { font-size:12.5px; font-weight:700; color:var(--text); margin-top:2px; line-height:1.25; }
-    .pose-card-sub { font-family:var(--mono); font-size:11px; color:var(--text-2); margin-top:3px; }
-    .pose-audit-box { font-size:12.5px; line-height:1.45; color:var(--text-2); background:var(--bg); border:1px solid var(--border); border-radius:9px; padding:8px 10px; margin-bottom:10px; }
-    .pose-details { margin-top:10px; border:1px solid var(--border); border-radius:10px; background:var(--bg); padding:8px 11px; font-size:12px; }
-    .pose-details summary { cursor:pointer; font-weight:600; color:var(--text-2); }
-    .pose-tech { margin-top:8px; line-height:1.6; color:var(--text-2); overflow-wrap:anywhere; }
-    @media (max-width: 600px) { .pose-cards { grid-template-columns:1fr; } }
-
-    /* Lab-Ready Packs & Honest Negative Benchmarks */
-    .lab-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:14px; margin-top:14px; }
-    .lab-card { background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:15px 16px; display:flex; flex-direction:column; gap:10px; }
-    .lab-card-head { display:flex; align-items:flex-start; justify-content:space-between; gap:8px; flex-wrap:wrap; }
-    .lab-card-head strong { font-size:15.5px; color:var(--text); }
-    .lab-target-tag { font-family:var(--mono); font-size:11px; color:var(--muted); margin-top:2px; }
-    .lab-status { font-size:11.5px; font-weight:600; padding:3px 9px; border-radius:999px; white-space:nowrap; }
-    .lab-status.stock { background:var(--accent-soft); color:var(--accent-dark); border:1px solid var(--accent-border); }
-    .lab-status.custom { background:var(--warn-soft); color:var(--warn); border:1px solid var(--warn-border); }
-    .lab-kv { display:flex; flex-direction:column; gap:6px; font-size:12.5px; line-height:1.48; color:var(--text-2); }
-    .lab-kv-row strong { color:var(--text); font-weight:600; }
-    .lab-chips { display:flex; gap:6px; flex-wrap:wrap; }
-    .lab-chip { font-family:var(--mono); font-size:11px; padding:3px 8px; border-radius:6px; border:1px solid var(--border); background:var(--surface-alt); color:var(--text); font-weight:600; }
-    .lab-chip.ok { background:var(--accent-soft); border-color:var(--accent-border); color:var(--accent-dark); }
-    .lab-chip.warn { background:var(--warn-soft); border-color:var(--warn-border); color:var(--warn); }
-    .lab-chem { font-size:12px; color:var(--muted); margin-top:2px; }
-    .lab-chem summary { cursor:pointer; font-weight:600; color:var(--text-2); }
-    .lab-chem-body { margin-top:6px; padding:7px 9px; background:var(--card); border:1px solid var(--border); border-radius:8px; font-family:var(--mono); font-size:11px; overflow-wrap:anywhere; line-height:1.5; }
-    .lab-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:auto; padding-top:8px; border-top:1px solid var(--border); }
-    .lab-neg-details { margin-top:14px; border:1px solid var(--border); border-radius:11px; background:var(--surface-alt); padding:10px 14px; }
-    .lab-neg-details summary { cursor:pointer; font-size:13px; font-weight:600; color:var(--text-2); }
-    .lab-neg-details[open] .lab-neg-grid { margin-top:10px; }
-    .lab-neg-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; }
-    .lab-neg-item { background:var(--card); border:1px solid var(--border); border-radius:9px; padding:9px 11px; text-decoration:none; color:var(--text); display:flex; flex-direction:column; gap:2px; font-size:12px; line-height:1.4; }
-    .lab-neg-item:hover { border-color:var(--border-strong); }
-    .lab-neg-item strong { color:var(--text); font-size:12.5px; }
-    .lab-neg-item span { color:var(--text-2); }
-    .raw-links-bar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 16px; margin-top:12px; padding-top:12px; border-top:1px solid var(--border); font-size:12.5px; color:var(--text-2); }
-    .raw-links-list { display:flex; flex-wrap:wrap; gap:12px; }
-    .raw-links-list a { color:var(--accent-dark); font-weight:600; text-decoration:none; }
-    .raw-links-list a:hover { text-decoration:underline; }
-    .pose-lab-box { background:var(--surface-alt); border:1px solid var(--border); border-radius:9px; padding:9px 11px; margin-bottom:10px; font-size:12px; line-height:1.45; color:var(--text-2); }
-    .pose-lab-head { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:4px; }
-    .pose-lab-links { display:flex; gap:10px; flex-wrap:wrap; margin-top:5px; font-weight:600; }
-    .pose-lab-links a { color:var(--accent-dark); text-decoration:none; }
-    .pose-lab-links a:hover { text-decoration:underline; }
-    .hero-actions { display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap; margin-top:4px; }
-    .contrib-panel { max-width:1060px; margin:0 auto 20px; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px 22px; box-shadow:0 1px 2px rgba(17,24,39,.03), 0 8px 24px rgba(17,24,39,.035); }
-    .contrib-head { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
-    .contrib-head h2 { margin:0; font-family:var(--serif); font-weight:500; font-size:22px; letter-spacing:-0.015em; color:var(--text); }
-    .contrib-sub { margin:4px 0 0; font-size:13.5px; color:var(--text-2); line-height:1.5; }
-    .contrib-panel .hero-join-clean { max-width:none; margin:0; box-shadow:none; background:var(--bg); }
-    .contrib-panel .live-pill { margin:0; }
-    .bench-table-wrap { margin-top:12px; overflow-x:auto; border:1px solid var(--border); border-radius:12px; background:var(--card); }
-    .bench-table { width:100%; border-collapse:collapse; font-size:12.5px; min-width:680px; }
-    .bench-table th, .bench-table td { padding:10px 12px; text-align:left; border-bottom:1px solid var(--border); vertical-align:top; line-height:1.45; }
-    .bench-table th { font-size:11px; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); background:var(--surface-alt); font-weight:700; }
-    .bench-table tr:last-child td { border-bottom:none; }
-
-    /* Elevated Swiss-Science Additions */
-    .hero-proof-bar { display:inline-flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px 14px; margin:14px auto 6px; padding:7px 14px; border-radius:999px; background:var(--card); border:1px solid var(--border); font-family:var(--mono); font-size:11.5px; color:var(--text-2); box-shadow:0 1px 2px rgba(17,24,39,.03); }
-    .hero-proof-dot { width:4px; height:4px; border-radius:50%; background:var(--border-strong); }
-    .reserve-strip { max-width:1060px; margin:0 auto 24px; background:var(--card); border:1px solid var(--border); border-radius:14px; padding:13px 18px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; box-shadow:0 1px 2px rgba(17,24,39,.025); }
-    .reserve-label { font-family:var(--mono); font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); }
-    .reserve-list { display:flex; flex-wrap:wrap; gap:7px; align-items:center; }
-    .reserve-chip { display:inline-flex; align-items:center; gap:6px; background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:5px 10px; text-decoration:none; color:var(--text); font-size:12px; font-weight:600; transition:border-color .15s, background .15s; }
-    .reserve-chip:hover { border-color:var(--accent-border); background:var(--accent-soft); color:var(--accent-dark); }
-    .reserve-chip .au { font-family:var(--mono); font-size:11px; color:var(--accent-dark); font-weight:700; }
-
-    .autobal-bar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 14px; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:10px 15px; margin-bottom:14px; font-size:12px; color:var(--text-2); }
-    .autobal-pill { display:inline-flex; align-items:center; gap:6px; font-family:var(--mono); font-size:11px; font-weight:600; padding:3px 9px; border-radius:999px; background:var(--accent-soft); border:1px solid var(--accent-border); color:var(--accent-dark); }
-
-    .lab-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px 20px; display:flex; flex-direction:column; gap:11px; box-shadow:0 1px 2px rgba(17,24,39,.03), 0 6px 20px rgba(17,24,39,.03); transition:border-color .15s; }
-    .lab-card:hover { border-color:var(--border-strong); }
-    .lab-kpi-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:8px; }
-    .lab-kpi { background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:8px 10px; min-width:0; }
-    .lab-kpi-k { font-family:var(--mono); font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); }
-    .lab-kpi-v { font-family:var(--mono); font-size:13px; font-weight:700; color:var(--text); margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-    .lab-kpi-v.ok { color:var(--accent-dark); }
-    .lab-kpi-v.warn { color:var(--warn); }
-    .lab-kpi-s { font-size:11px; color:var(--muted); margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-    .lab-drawer { font-size:12px; color:var(--muted); }
-    .lab-drawer summary { cursor:pointer; font-weight:600; color:var(--text-2); padding:2px 0; }
-    .lab-drawer[open] summary { color:var(--accent-dark); }
-
-    .auroc-cell { display:flex; flex-direction:column; gap:5px; min-width:130px; }
-    .auroc-bar { position:relative; height:6px; width:100%; max-width:140px; border-radius:999px; background:var(--surface-alt); border:1px solid var(--border); overflow:visible; }
-    .auroc-fill { height:100%; border-radius:999px; background:var(--accent); }
-    .auroc-fill.bad { background:#DC2626; }
-    .auroc-tick { position:absolute; left:40%; top:-2px; bottom:-2px; width:1.5px; background:var(--text); opacity:.55; }
-
-    @media (max-width: 960px) { .lab-grid { grid-template-columns:1fr; } .lab-neg-grid { grid-template-columns:1fr; } }
-    @media (max-width: 720px) { .lab-kpi-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } .hero-proof-bar { border-radius:12px; } }
   </style>
 </head>
 <body>
@@ -482,13 +417,12 @@
         <span>OpenAgingLab</span>
       </a>
       <div class="nav-links">
-        <a href="observatory.html" data-i18n="navObservatory">Observatory</a>
-        <a href="results.html" class="active" data-i18n="navResults">Results</a>
+        <a href="results.html" class="active" data-i18n="navResults">Leads &amp; Labs</a>
+        <a href="observatory.html" data-i18n="navObservatory">3D Explorer</a>
         <a href="method.html" data-i18n="navMethod">Method</a>
-        <a href="./#contribute" data-i18n="navContribute">Contribute</a>
       </div>
       <div class="header-right">
-        <a class="btn-primary nav-btn" href="wetlab.html" data-i18n="navWetlab">For Research Labs</a>
+        <a class="btn-primary nav-btn" href="join.html" data-i18n="navContribute">Contribute</a>
         <div class="lang-toggle" id="langToggle" role="group" aria-label="Language">
           <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
           <button type="button" class="lang-btn" data-lang="fr" onclick="setLang('fr')">FR</button>
@@ -497,70 +431,124 @@
     </div>
     <div class="mobile-nav">
       <a href="./" data-i18n="navHome">Home</a>
-      <a href="observatory.html" data-i18n="navObservatory">Observatory</a>
-      <a href="results.html" class="active" data-i18n="navResults">Results</a>
+      <a href="results.html" class="active" data-i18n="navResults">Leads &amp; Labs</a>
+      <a href="observatory.html" data-i18n="navObservatory">3D Explorer</a>
       <a href="method.html" data-i18n="navMethod">Method</a>
-      <a href="./#contribute" data-i18n="navContribute">Contribute</a>
-      <a href="wetlab.html" data-i18n="navWetlabShort">For Labs</a>
+      <a href="join.html" data-i18n="navContribute">Contribute</a>
     </div>
   </nav>
   <main class="wrap">
     <section class="page-head">
       <div>
-        <div class="hero-eyebrow" data-i18n="resEyebrow">OPEN-SCIENCE RESULTS</div>
-        <h1 data-i18n-html="resPageTitle">Validated Leads &amp; <em>Benchmarks</em></h1>
-        <p class="page-lead" data-i18n="resPageLead">Top computational leads (Boltz-2 + 5 ns explicit water) ready for enzymatic assay, plus full open benchmarks across all 11 aging targets.</p>
+        <div class="hero-eyebrow" data-i18n="resEyebrow">LEADS &amp; RESEARCH LABS</div>
+        <h1 data-i18n-html="resPageTitle">Validated leads &amp; <em>Lab Packs.</em></h1>
+        <p class="page-lead" data-i18n="resPageLead">Top computational leads (Boltz-2 + 3×2 ns explicit-water MD), commercially stocked CAS hits, and downloadable SDF/PyMOL packs.</p>
       </div>
       <div class="sub-mini" id="updatedAt"></div>
     </section>
 
-    <section class="panel" id="lab-ready">
-      <div class="live-panel-head" style="margin-bottom:4px">
-        <h2 class="sec-title" data-i18n="labReadyTitle">🧪 Wet-Lab Ready Leads</h2>
+    <div class="jump-bar">
+      <a class="jump-pill" href="#lab-ready" data-i18n="jLeads">Priority Leads</a>
+      <a class="jump-pill" href="#buy-tomorrow" data-i18n="jStock">In-Stock CAS</a>
+      <a class="jump-pill" href="#lab-packs" data-i18n="jPacks">Lab Packs (.zip)</a>
+      <a class="jump-pill" href="#wetlab" data-i18n="jLedger">Wet-Lab Ledger</a>
+      <a class="jump-pill" href="#benchmarks" data-i18n="jBench">11-Target Matrix</a>
+      <a class="jump-pill" href="#cite" data-i18n="jCite">Cite &amp; Propose</a>
+    </div>
+
+    <section class="sec-block" id="lab-ready">
+      <div class="sec-head">
+        <h2 class="sec-title" data-i18n="labReadyTitle">Priority computational leads</h2>
       </div>
-      <p class="sub" style="margin:0" data-i18n="labReadySub">Pre-packaged for external academic or hospital labs (positive control, assay readout, sourcing, 3D pose, and raw data).</p>
+      <div class="filter-pills" id="leadFilterPills">
+        <button type="button" class="f-pill active" data-lf="all" onclick="setLeadFilter('all')" data-i18n="lfAll">All (4)</button>
+        <button type="button" class="f-pill" data-lf="stock" onclick="setLeadFilter('stock')" data-i18n="lfStock">In stock · CAS (1)</button>
+        <button type="button" class="f-pill" data-lf="nov" onclick="setLeadFilter('nov')" data-i18n="lfNov">AI De Novo (3)</button>
+      </div>
       <div class="lab-grid" id="labReadyGrid"></div>
-      <details class="lab-neg-details" id="labNegDetails">
-        <summary data-i18n="negSummary">⚠️ Rejected &amp; divergent benchmarks (CD38_W3_06, filgotinib, AI_PERI_07, 0/8 waves)</summary>
-        <div class="lab-neg-grid" id="labNegGrid"></div>
+      <details class="ed-accordion" style="margin-top:18px" id="labNegDetails">
+        <summary data-i18n="negSummary">Rejected &amp; divergent benchmarks (CD38_W3_06, filgotinib, AI_PERI_07, 0/8 waves)</summary>
+        <div class="ed-acc-body">
+          <div class="lab-neg-grid" id="labNegGrid"></div>
+        </div>
       </details>
     </section>
 
-    <section class="panel" id="benchmarks">
-      <div class="live-panel-head" style="margin-bottom:4px">
-        <h2 class="sec-title" style="font-size:21px" data-i18n="benchTitle">11-Target Benchmark Matrix</h2>
-        <a class="btn-mini" href="wetlab.html" data-i18n="benchProposeBtn">+ Propose a target →</a>
+    <section class="sec-block" id="buy-tomorrow">
+      <div class="sec-head">
+        <h2 class="sec-title" data-i18n="stockTitle">Commercially stocked hits (buy tomorrow)</h2>
+        <span class="sub-mini" data-i18n="stockSub">PubChem Vendors CAS check · Vina + Vinardo + LE/LLE</span>
       </div>
-      <p class="sub" style="margin:0" data-i18n="benchSub">Reproducible crystal setups, cofactors, Vina AUROC gating, Boltz-2 controls, and 5 ns MD status.</p>
-      <div class="bench-table-wrap" id="benchmarksWrap"></div>
-      <div class="raw-links-bar">
-        <strong data-i18n="rawLabel">Open data &amp; reports:</strong>
-        <div class="raw-links-list">
-          <a href="https://github.com/MrZaow/open-aging-dock/blob/main/dossiers/_RAPPORT_niveau3BC_boltz2_explicit5ns.md" target="_blank" rel="noopener noreferrer" data-i18n="rawRep3bc">📄 Level-3B/3C Report ↗</a>
-          <a href="https://github.com/MrZaow/open-aging-dock/blob/main/dossiers/_RAPPORT_niveau3A_pre_wetlab.md" target="_blank" rel="noopener noreferrer" data-i18n="rawRep3a">📊 Level-3A Report ↗</a>
-          <a href="https://github.com/MrZaow/open-aging-dock/tree/main/results" target="_blank" rel="noopener noreferrer" data-i18n="rawArch">🗂️ JSON &amp; .CIF Archives (GitHub) ↗</a>
-          <a href="method.html" data-i18n="rawMethod">📖 Methodology</a>
+      <div class="tbl-card h-scroll" id="purchasableTableWrap"></div>
+    </section>
+
+    <section class="sec-block" id="lab-packs">
+      <div class="sec-head">
+        <h2 class="sec-title" data-i18n="packsTitle">1-click Lab Packs (.zip)</h2>
+        <span class="sub-mini" data-i18n="packsSub">3D .sdf · CSV · Receptor .pdb · PyMOL .pml · SAR &amp; Assay protocol</span>
+      </div>
+      <div class="pack-grid" id="labPacksGrid"></div>
+    </section>
+
+    <section class="sec-block" id="wetlab">
+      <div class="sec-head" id="wetlab-ledger">
+        <h2 class="sec-title" data-i18n="ledgerTitle">Open Wet-Lab Validation Ledger</h2>
+        <a class="btn-mini" href="mailto:contact@openaginglab.org?subject=OpenAgingLab%20Wet-Lab%20Readout" data-i18n="submitReadoutBtn">Submit IC50 / Readout (Email) →</a>
+      </div>
+      <p class="sub" style="margin:0 0 14px" data-i18n="ledgerSub">Active and inactive bench results are published transparently for shared co-authorship preprints.</p>
+      <div class="tbl-card h-scroll" id="ledgerTableWrap"></div>
+    </section>
+
+    <section class="sec-block" id="benchmarks">
+      <div class="sec-head">
+        <h2 class="sec-title" data-i18n="benchTitle">11-Target Benchmark Matrix</h2>
+        <a class="sec-link" href="method.html" data-i18n="benchMethodLink">Methodology &amp; 0.70 AUROC gate →</a>
+      </div>
+      <div class="tbl-card h-scroll" id="benchmarksWrap"></div>
+    </section>
+
+    <section class="sec-block" id="cite" style="margin-bottom:16px">
+      <div class="two-col">
+        <div class="panel" style="margin-bottom:0">
+          <div class="sec-head" style="margin-bottom:8px">
+            <h2 class="sec-title" style="font-size:23px" data-i18n="citeTitle">Cite OpenAgingLab</h2>
+            <a class="btn-mini" href="https://github.com/MrZaow/open-aging-dock/blob/main/CITATION.cff" target="_blank" rel="noopener noreferrer">CITATION.cff ↗</a>
+          </div>
+          <pre class="bib-pre" id="bibBlock">@software{OpenAgingLab_2026,
+  title   = {OpenAgingLab: Distributed Physics &amp; AI Aging Drug Discovery},
+  author  = {OpenAgingLab Contributors},
+  year    = {2026},
+  url     = {https://openaginglab.org/},
+  license = {MIT}
+}</pre>
+          <button type="button" class="btn-secondary" id="copyBibBtn" onclick="copyBibtex()" data-i18n="copyBib">Copy BibTeX</button>
+        </div>
+
+        <div class="panel" style="margin-bottom:0;display:flex;flex-direction:column;justify-content:space-between;gap:14px">
+          <div>
+            <h2 class="sec-title" style="font-size:23px;margin-bottom:8px" data-i18n="proposeTitle">Have an assay for an aging target?</h2>
+            <p class="sub" style="margin:0 0 12px" data-i18n="proposeDesc">Send us a UniProt/PDB ID and 1–2 reference inhibitors. We run blind AUROC calibration and distributed virtual screening for free — academic labs keep full experimental leadership and open co-authorship.</p>
+            <p class="sub-mini" style="margin:0" data-i18n="charterMini">Belgium open-science initiative · Zero patents on published repurposing leads · 100% open poses &amp; negative data.</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn-primary" href="mailto:contact@openaginglab.org?subject=OpenAgingLab%20Target%20Proposal" data-i18n="proposeBtn">Propose a target (Email) →</a>
+            <a class="btn-secondary" href="join.html" data-i18n="contribBtn">Contribute compute</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <div class="wetlab-strip">
-      <span data-i18n="wetlabLineRes">Running one of these assays or studying another aging protein? We run free open virtual screening for labs.</span>
-      <a class="camp-link" href="wetlab.html" data-i18n="ctaWetlabBtn">For Research Labs →</a>
-    </div>
-
     <footer class="site-footer">
       <div style="display:inline-flex;align-items:center;gap:8px">
-        <img src="logo.svg" alt="OpenAgingLab logo" width="22" height="22" />
+        <img src="logo.svg" alt="OpenAgingLab logo" width="20" height="20" />
         <strong style="color:var(--text)">OpenAgingLab</strong> · <span data-i18n="footerTag">Open-source computational &amp; AI longevity lab</span>
       </div>
       <div class="footer-links">
         <a href="./" data-i18n="navHome">Home</a>
-        <a href="observatory.html" data-i18n="navObservatory">Observatory</a>
-        <a href="results.html" data-i18n="navResults">Results</a>
+        <a href="results.html" data-i18n="navResults">Leads &amp; Labs</a>
+        <a href="observatory.html" data-i18n="navObservatory">3D Explorer</a>
         <a href="method.html" data-i18n="navMethod">Method</a>
-        <a href="./#contribute" data-i18n="navContribute">Contribute</a>
-        <a href="wetlab.html" data-i18n="navWetlabShort">For Labs</a>
+        <a href="join.html" data-i18n="navContribute">Contribute</a>
         <a href="mailto:contact@openaginglab.org">contact@openaginglab.org</a>
         <a href="https://github.com/MrZaow/open-aging-dock" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="join.txt" target="_blank">join.txt</a>
@@ -571,7 +559,7 @@
   <div class="modal-backdrop" id="dossierModal" onclick="if(event.target===this) closeDossier()">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="dossierTitle">
       <div class="modal-head">
-        <strong id="dossierTitle" style="font-size:15px">AI Audit Dossier</strong>
+        <strong id="dossierTitle" style="font-size:15.5px">AI Audit Dossier</strong>
         <button type="button" class="modal-close" onclick="closeDossier()" aria-label="Close">✕</button>
       </div>
       <div class="modal-body" id="dossierBody"></div>
@@ -593,33 +581,29 @@ let activeLang = (() => {
 const COMMON_I18N = {
   en: {
     navHome: "Home",
-    navObservatory: "Observatory",
-    navResults: "Results",
+    navResults: "Leads & Labs",
+    navObservatory: "3D Explorer",
     navMethod: "Method",
     navContribute: "Contribute",
-    navWetlab: "For Research Labs",
-    navWetlabShort: "For Labs",
     footerTag: "Open-source computational & AI longevity lab",
     updatedPrefix: "Updated: ",
     copied: "Copied ✓",
     btnDossier: "📄 Dossier",
-    btnReadDossier: "📄 Read AI Audit Dossier",
+    btnReadDossier: "📄 AI Audit Dossier",
     btnSharePose: "🔗 Share 3D Pose"
   },
   fr: {
     navHome: "Accueil",
-    navObservatory: "Observatoire",
-    navResults: "Résultats",
+    navResults: "Leads & Labos",
+    navObservatory: "Explorateur 3D",
     navMethod: "Méthode",
-    navContribute: "Participer",
-    navWetlab: "Pour les labos",
-    navWetlabShort: "Labos",
+    navContribute: "Contribuer",
     footerTag: "Laboratoire ouvert de chimie computationnelle & IA",
     updatedPrefix: "Mis à jour : ",
     copied: "Copié ✓",
     btnDossier: "📄 Dossier",
-    btnReadDossier: "📄 Lire le dossier d'audit IA",
-    btnSharePose: "🔗 Partager cette pose 3D"
+    btnReadDossier: "📄 Dossier d'audit IA",
+    btnSharePose: "🔗 Partager pose 3D"
   }
 };
 
@@ -683,7 +667,7 @@ function formatContributorName(name) {
 function getSiteBase() {
   if (window.location.protocol === "http:" || window.location.protocol === "https:") {
     const cleanPath = window.location.pathname
-      .replace(/\/(?:index|observatory|results|method|wetlab)\.html$/, "")
+      .replace(/\/(?:index|observatory|results|method|wetlab|join)\.html$/, "")
       .replace(/\/+$/, "");
     return window.location.origin + cleanPath;
   }
@@ -739,10 +723,45 @@ async function refreshTargetTotals() {
     if (changed) {
       if (typeof renderTabs === "function") renderTabs();
       if (typeof renderCampaignLines === "function") renderCampaignLines();
-      if (typeof renderNlrp3Card === "function") renderNlrp3Card();
       if (typeof renderSummaryStats === "function") renderSummaryStats();
     }
   } catch (_e) {}
+}
+
+function mergeContributorsData(lastLb) {
+  const merged = new Map();
+  if (DATA && Array.isArray(DATA.contributors)) {
+    for (const c of DATA.contributors) {
+      const vsubs = c.verified_submissions || 0;
+      merged.set(c.node_name, {
+        node_name: c.node_name, mode: "cpu", os: "", cores: 0, docked_count: 0,
+        verified_subs: vsubs, pearls_desk: 0, gpu_md_count: 0, audits_count: 0,
+        points: vsubs * 10, active: false, last_seen_at: ""
+      });
+    }
+  }
+  if (lastLb && Array.isArray(lastLb.leaderboard)) {
+    for (const row of lastLb.leaderboard) {
+      const prev = merged.get(row.node_name) || { verified_subs: 0, points: 0 };
+      const gpuCnt = row.gpu_md_count || 0;
+      const audCnt = row.audits_count || 0;
+      const dockCnt = row.docked_count || 0;
+      const pearlCnt = row.pearls_count || 0;
+      const fallbackPts = Math.floor(dockCnt / 100) + pearlCnt * 10 + gpuCnt * 25 + audCnt * 50;
+      const pts = (typeof row.points === "number" ? row.points : fallbackPts);
+      merged.set(row.node_name, {
+        node_name: row.node_name, mode: row.mode || "cpu", os: row.os || "", cores: row.cores || 0,
+        docked_count: dockCnt, verified_subs: prev.verified_subs || 0, pearls_desk: pearlCnt,
+        gpu_md_count: gpuCnt, audits_count: audCnt, points: Math.max(pts, prev.points || 0),
+        active: !!row.active, last_seen_at: row.last_seen_at || ""
+      });
+    }
+  }
+  return Array.from(merged.values()).sort((a, b) => {
+    if (a.active !== b.active) return a.active ? -1 : 1;
+    if ((b.points || 0) !== (a.points || 0)) return (b.points || 0) - (a.points || 0);
+    return (b.docked_count || 0) - (a.docked_count || 0);
+  });
 }
 
 const AD_ELEM = {
@@ -846,7 +865,7 @@ function renderMarkdown(md) {
 function openDossier(molId) {
   const md = DATA && DATA.dossiers ? DATA.dossiers[molId] : "";
   if (!md) return;
-  document.getElementById("dossierTitle").textContent = `Dossier d'audit IA — ${molId}`;
+  document.getElementById("dossierTitle").textContent = `AI Audit Dossier — ${molId}`;
   document.getElementById("dossierBody").innerHTML = renderMarkdown(md);
   document.getElementById("dossierModal").classList.add("open");
 }
@@ -856,161 +875,188 @@ function closeDossier() {
   if (el) el.classList.remove("open");
 }
 window.addEventListener("keydown", e => { if (e.key === "Escape") closeDossier(); });
+let activeLeadFilter = "all";
+
 const I18N = mergeI18n({
   en: {
-    resEyebrow: "OPEN-SCIENCE RESULTS",
-    resPageTitle: "Validated Leads &amp; <em>Benchmarks</em>",
-    resPageLead: "Top computational leads (Boltz-2 + 5 ns explicit water) ready for enzymatic assay, plus full open benchmarks across all 11 aging targets.",
-    labReadyTitle: "🧪 Wet-Lab Ready Leads",
-    labReadySub: "Pre-packaged for external academic or hospital labs (positive control, assay readout, sourcing, 3D pose, and raw data).",
-    negSummary: "⚠️ Rejected & divergent benchmarks (CD38_W3_06, filgotinib, AI_PERI_07, 0/8 waves)",
+    resEyebrow: "LEADS & RESEARCH LABS",
+    resPageTitle: "Validated leads &amp; <em>Lab Packs.</em>",
+    resPageLead: "Top computational leads (Boltz-2 + 3×2 ns explicit-water MD), commercially stocked CAS hits, and downloadable SDF/PyMOL packs.",
+    jLeads: "Priority Leads",
+    jStock: "In-Stock CAS",
+    jPacks: "Lab Packs (.zip)",
+    jLedger: "Wet-Lab Ledger",
+    jBench: "11-Target Matrix",
+    jCite: "Cite & Propose",
+    labReadyTitle: "Priority computational leads",
+    lfAll: "All (4)",
+    lfStock: "In stock · CAS (1)",
+    lfNov: "AI De Novo (3)",
+    negSummary: "Rejected & divergent benchmarks (CD38_W3_06, filgotinib, AI_PERI_07, 0/8 waves)",
+    stockTitle: "Commercially stocked hits (buy tomorrow)",
+    stockSub: "PubChem Vendors CAS check · Vina + Vinardo + LE/LLE",
+    packsTitle: "1-click Lab Packs (.zip)",
+    packsSub: "3D .sdf · CSV · Receptor .pdb · PyMOL .pml · SAR & Assay protocol",
+    ledgerTitle: "Open Wet-Lab Validation Ledger",
+    submitReadoutBtn: "Submit IC50 / Readout (Email) →",
+    ledgerSub: "Active and inactive bench results are published transparently for shared co-authorship preprints.",
     benchTitle: "11-Target Benchmark Matrix",
-    benchProposeBtn: "+ Propose a target →",
-    benchSub: "Reproducible crystal setups, cofactors, Vina AUROC gating, Boltz-2 controls, and 5 ns MD status.",
-    rawLabel: "Open data & reports:",
-    rawRep3bc: "📄 Level-3B/3C Report ↗",
-    rawRep3a: "📊 Level-3A Report ↗",
-    rawArch: "🗂️ JSON & .CIF Archives (GitHub) ↗",
-    rawMethod: "📖 Methodology",
-    wetlabLineRes: "Running one of these assays or studying another aging protein? We run free open virtual screening for labs.",
-    ctaWetlabBtn: "For Research Labs →"
+    benchMethodLink: "Methodology & 0.70 AUROC gate →",
+    citeTitle: "Cite OpenAgingLab",
+    copyBib: "Copy BibTeX",
+    proposeTitle: "Have an assay for an aging target?",
+    proposeDesc: "Send us a UniProt/PDB ID and 1–2 reference inhibitors. We run blind AUROC calibration and distributed virtual screening for free — academic labs keep full experimental leadership and open co-authorship.",
+    charterMini: "Belgium open-science initiative · Zero patents on published repurposing leads · 100% open poses & negative data.",
+    proposeBtn: "Propose a target (Email) →",
+    contribBtn: "Contribute compute"
   },
   fr: {
-    resEyebrow: "RÉSULTATS · SCIENCE OUVERTE",
-    resPageTitle: "Candidats validés &amp; <em>Benchmarks</em>",
-    resPageLead: "Meilleurs candidats (Boltz-2 + dynamique 5 ns en eau explicite) prêts pour l'essai enzymatique, et benchmarks ouverts sur nos 11 cibles.",
-    labReadyTitle: "🧪 Pistes prêt-à-la-paillasse",
-    labReadySub: "Fiches préparées pour les labos académiques ou hospitaliers (étalon positif, protocole d'essai, disponibilité, vue 3D et données brutes).",
-    negSummary: "⚠️ Rejets & benchmarks négatifs documentés (CD38_W3_06, filgotinib, AI_PERI_07, vagues 0/8)",
+    resEyebrow: "LEADS & LABOS DE RECHERCHE",
+    resPageTitle: "Leads validés &amp; <em>Packs Labo.</em>",
+    resPageLead: "Candidats computationnels prioritaires (Boltz-2 + MD eau explicite 3×2 ns), hits CAS en stock et archives SDF/PyMOL prêtes à ouvrir.",
+    jLeads: "Leads prioritaires",
+    jStock: "Hits CAS en stock",
+    jPacks: "Packs Labo (.zip)",
+    jLedger: "Registre paillasse",
+    jBench: "Matrice 11 cibles",
+    jCite: "Citer & Proposer",
+    labReadyTitle: "Leads computationnels prioritaires",
+    lfAll: "Tous (4)",
+    lfStock: "En stock · CAS (1)",
+    lfNov: "IA de novo (3)",
+    negSummary: "Rejets & benchmarks négatifs documentés (CD38_W3_06, filgotinib, AI_PERI_07, vagues 0/8)",
+    stockTitle: "Hits achetables demain (en stock CAS)",
+    stockSub: "Vérification PubChem Vendors · Double score Vina + Vinardo + LE/LLE",
+    packsTitle: "Packs Labo en 1 clic (.zip)",
+    packsSub: ".sdf 3D · CSV · Récepteur .pdb · PyMOL .pml · SAR & protocole",
+    ledgerTitle: "Registre ouvert de validation paillasse",
+    submitReadoutBtn: "Soumettre une IC50 (Email) →",
+    ledgerSub: "Les résultats actifs comme négatifs sont publiés ouvertement pour des prépublications en co-autorat.",
     benchTitle: "Matrice des 11 cibles",
-    benchProposeBtn: "+ Proposer une cible →",
-    benchSub: "Conformations cristallines, cofacteurs obligatoires, seuils AUROC Vina, contrôles Boltz-2 et statut MD 5 ns.",
-    rawLabel: "Données ouvertes & rapports :",
-    rawRep3bc: "📄 Rapport 3B/3C ↗",
-    rawRep3a: "📊 Rapport 3A ↗",
-    rawArch: "🗂️ Archives JSON & .CIF (GitHub) ↗",
-    rawMethod: "📖 Méthode",
-    wetlabLineRes: "Vous réalisez l'un de ces essais ou étudiez une autre cible du vieillissement ? Criblage virtuel gratuit pour les labos.",
-    ctaWetlabBtn: "Page Pour les labos →"
+    benchMethodLink: "Méthode & seuil AUROC 0,70 →",
+    citeTitle: "Citer OpenAgingLab",
+    copyBib: "Copier BibTeX",
+    proposeTitle: "Vous avez un essai sur une protéine du vieillissement ?",
+    proposeDesc: "Envoyez-nous un ID UniProt/PDB et 1–2 inhibiteurs étalons. Nous lançons gratuitement la calibration AUROC et le criblage — le labo partenaire garde le leadership expérimental et le co-autorat.",
+    charterMini: "Initiative belge de science ouverte · Zéro brevet sur les pistes publiques · Poses & échecs 100 % ouverts.",
+    proposeBtn: "Proposer une cible (Email) →",
+    contribBtn: "Contribuer au calcul"
   }
 });
+
+function setLeadFilter(f) {
+  activeLeadFilter = f;
+  document.querySelectorAll("#leadFilterPills .f-pill").forEach(el => {
+    el.classList.toggle("active", el.getAttribute("data-lf") === f);
+  });
+  renderLabReady();
+}
 
 function renderLabReady() {
   const grid = document.getElementById("labReadyGrid");
   const negGrid = document.getElementById("labNegGrid");
-  if (!grid || !negGrid) return;
+  if (!grid || !negGrid || !DATA) return;
   const fr = (activeLang === "fr");
 
-  const packs = [
+  const leads = [
     {
       id: "15pgdh_BROAD_02565",
+      kind: "stock",
       name: "losmapimod",
       target: fr ? "15-PGDH · Repositionnement Phase 3" : "15-PGDH · Phase 3 Repurposing",
       statusCls: "stock",
       statusLabel: fr ? "🟢 En stock commercial" : "🟢 In stock",
-      chips: [
-        { txt: "Boltz-2: 86.6% (ipTM 0.97)", cls: "ok" },
-        { txt: fr ? "MD 5 ns : 2,51 Å (100 %)" : "5 ns MD: 2.51 Å (100%)", cls: "ok" }
-      ],
+      mdTxt: fr ? "5 ns · 2,51 Å (100%)" : "5 ns · 2.51 Å (100%)",
+      boltzChip: "Boltz-2: 86.6% (ipTM 0.97)",
       sourcing: fr
         ? "En stock (MedChemExpress, Ambeed, LGC Standards) · CID 11552706."
         : "In stock (MedChemExpress, Ambeed, LGC Standards) · CID 11552706.",
       assay: fr
-        ? "15-PGDH recombinante (PGE2 + NAD⁺ → NADH 340/460 nm) vs <strong>SW033291</strong> (IC50 1,5 nM) ; contre-tester p38 MAPK."
-        : "Recombinant 15-PGDH (PGE2 + NAD⁺ → NADH 340/460 nm) vs <strong>SW033291</strong> (IC50 1.5 nM); counter-check p38 MAPK.",
+        ? "15-PGDH recombinante (PGE2 + NAD⁺ → NADH) vs <strong>SW033291</strong> (IC50 1,5 nM)."
+        : "Recombinant 15-PGDH (PGE2 + NAD⁺ → NADH) vs <strong>SW033291</strong> (IC50 1.5 nM).",
       chem: "InChIKey: KKYABQBFGDZVNQ-UHFFFAOYSA-N",
       actions: [
-        { label: fr ? "👁️ Vue 3D" : "👁️ 3D View", href: "observatory.html?target=15pgdh&mol=15pgdh_BROAD_02565", ext: false },
-        { label: fr ? "🛒 Fournisseurs ↗" : "🛒 Vendors ↗", href: "https://pubchem.ncbi.nlm.nih.gov/compound/11552706#section=Chemical-Vendors", ext: true }
+        { label: fr ? "Vue 3D" : "3D View", href: "observatory.html?target=15pgdh&mol=15pgdh_BROAD_02565", ext: false },
+        { label: fr ? "Fournisseurs ↗" : "Vendors ↗", href: "https://pubchem.ncbi.nlm.nih.gov/compound/11552706#section=Chemical-Vendors", ext: true }
       ]
     },
     {
       id: "15pgdh_AI_PERI_08",
+      kind: "nov",
       name: "AI_PERI_08",
       target: fr ? "15-PGDH · Design IA de novo" : "15-PGDH · AI De Novo Lead",
       statusCls: "custom",
       statusLabel: fr ? "🟡 Synthèse à façon" : "🟡 Custom synthesis",
-      chips: [
-        { txt: "Boltz-2: 81.3% (ipTM 0.98)", cls: "ok" },
-        { txt: fr ? "MD 5 ns : 2,22 Å (52,5 contacts)" : "5 ns MD: 2.22 Å (52.5 contacts)", cls: "ok" }
-      ],
+      mdTxt: fr ? "5 ns · 2,22 Å (52,5 cts)" : "5 ns · 2.22 Å (52.5 cts)",
+      boltzChip: "Boltz-2: 81.3% (ipTM 0.98)",
       sourcing: fr
         ? "Inédit (PubChem CID 0, absent ChEMBL) · Synthèse à façon (Enamine / WuXi)."
         : "Novel (PubChem CID 0, absent ChEMBL) · Custom synthesis (Enamine / WuXi).",
       assay: fr
-        ? "15-PGDH recombinante vs <strong>SW033291</strong> (IC50 1,5 nM) ; vérifier solubilité pH 7,4 (-COO⁻)."
-        : "Recombinant 15-PGDH vs <strong>SW033291</strong> (IC50 1.5 nM); check pH 7.4 solubility (-COO⁻).",
+        ? "15-PGDH recombinante vs <strong>SW033291</strong> (IC50 1,5 nM) ; vérifier solubilité pH 7,4."
+        : "Recombinant 15-PGDH vs <strong>SW033291</strong> (IC50 1.5 nM); check pH 7.4 solubility.",
       chem: "SMILES: O=C(O)c1ccc(CC2CCN(C(=O)c3cc4c(O)cccc4[nH]3)CC2)cc1",
       actions: [
-        { label: fr ? "👁️ Vue 3D" : "👁️ 3D View", href: "observatory.html?target=15pgdh&mol=15pgdh_AI_PERI_08", ext: false },
-        { label: fr ? "📄 JSON MD 5 ns ↗" : "📄 5 ns MD JSON ↗", href: "https://github.com/MrZaow/open-aging-dock/blob/main/results/md_explicit_5ns_AI_PERI_08_COO.json", ext: true }
+        { label: fr ? "Vue 3D" : "3D View", href: "observatory.html?target=15pgdh&mol=15pgdh_AI_PERI_08", ext: false },
+        { label: "JSON MD ↗", href: "https://github.com/MrZaow/open-aging-dock/blob/main/results/md_explicit_5ns_AI_PERI_08_COO.json", ext: true }
       ]
     },
     {
       id: "cd38_CD38_W3_02",
+      kind: "nov",
       name: "CD38_W3_02",
       target: fr ? "CD38 · Design IA de novo" : "CD38 · AI De Novo Lead",
       statusCls: "custom",
       statusLabel: fr ? "🟡 Synthèse à façon" : "🟡 Custom synthesis",
-      chips: [
-        { txt: "Boltz-2: 63.3% (~31 nM)", cls: "ok" },
-        { txt: fr ? "MD 5 ns : 2,37 Å / fin 1,90 Å (33 contacts)" : "5 ns MD: 2.37 Å / 1.90 Å tail (33 contacts)", cls: "ok" }
-      ],
+      mdTxt: fr ? "5 ns · 2,37 Å / fin 1,90 Å" : "5 ns · 2.37 Å / 1.90 Å tail",
+      boltzChip: "Boltz-2: 63.3% (~31 nM)",
       sourcing: fr
-        ? "Phtalazinone inédite (PubChem CID 0, ChEMBL 0 match ≥ 75 %) · cLogP 3,74 (vs 4,35 pour 78c)."
-        : "Novel phthalazinone (PubChem CID 0, ChEMBL 0 ≥75%) · cLogP 3.74 (vs 4.35 for 78c).",
+        ? "Phtalazinone inédite (CID 0) · cLogP 3,74 (vs 4,35 pour 78c)."
+        : "Novel phthalazinone (CID 0) · cLogP 3.74 (vs 4.35 for 78c).",
       assay: fr
-        ? "CD38 humain recombinant (ε-NAD⁺ → fluo 300/410 nm) face à <strong>78c</strong> (IC50 ~5–7 nM)."
-        : "Recombinant human CD38 (ε-NAD⁺ → 300/410 nm fluo) vs positive control <strong>78c</strong> (IC50 ~5–7 nM).",
+        ? "CD38 humain recombinant (ε-NAD⁺) face à <strong>78c</strong> (IC50 ~5–7 nM)."
+        : "Recombinant human CD38 (ε-NAD⁺) vs positive control <strong>78c</strong> (IC50 ~5–7 nM).",
       chem: "InChIKey: LDGZDUQUNZDKDR-WKILWMFISA-N | SMILES: COCCO[C@H]1CC[C@H](Nc2n[nH]c(=O)c3c(C)cc(-c4cncs4)cc23)CC1",
       actions: [
-        { label: fr ? "👁️ Vue 3D" : "👁️ 3D View", href: "observatory.html?target=cd38&mol=cd38_CD38_W3_02", ext: false },
-        { label: fr ? "🧬 .CIF 3D ↗" : "🧬 3D .CIF ↗", href: "https://github.com/MrZaow/open-aging-dock/blob/main/results/cd38_CD38_W3_02_boltz2.cif", ext: true },
-        { label: fr ? "📄 JSON MD 5 ns ↗" : "📄 5 ns MD JSON ↗", href: "https://github.com/MrZaow/open-aging-dock/blob/main/results/md_explicit_5ns_cd38_W3_02.json", ext: true }
+        { label: fr ? "Vue 3D" : "3D View", href: "observatory.html?target=cd38&mol=cd38_CD38_W3_02", ext: false },
+        { label: ".CIF 3D ↗", href: "https://github.com/MrZaow/open-aging-dock/blob/main/results/cd38_CD38_W3_02_boltz2.cif", ext: true }
       ]
     },
     {
       id: "nlrp3_NLRP3_W3_12",
+      kind: "nov",
       name: "NLRP3_W3_12",
       target: fr ? "NLRP3 · Design IA de novo" : "NLRP3 · AI De Novo Lead",
       statusCls: "custom",
       statusLabel: fr ? "🟡 Synthèse à façon" : "🟡 Custom synthesis",
-      chips: [
-        { txt: "Boltz-2 (+ADP): 53.7% (~334 nM, ipTM 0.93)", cls: "ok" },
-        { txt: fr ? "MD 5 ns : 1,48 Å (36,8 contacts)" : "5 ns MD: 1.48 Å (36.8 contacts)", cls: "ok" }
-      ],
+      mdTxt: fr ? "5 ns · 1,48 Å (36,8 cts)" : "5 ns · 1.48 Å (36.8 cts)",
+      boltzChip: "Boltz-2 (+ADP): 53.7% (~334 nM)",
       sourcing: fr
-        ? "Furo-tétrazole inédit sans soufre/s-indacène (PubChem CID 0, tanMCC950 0,15, QED 0,75)."
-        : "Novel sulfur-free furo-tetrazole (PubChem CID 0, no s-indacene, tanMCC950 0.15, QED 0.75).",
+        ? "Furo-tétrazole sans soufre (CID 0, tanMCC950 0,15, QED 0,75)."
+        : "Sulfur-free furo-tetrazole (CID 0, tanMCC950 0.15, QED 0.75).",
       assay: fr
-        ? "Macrophages THP-1/BMDM (LPS + nigéricine → IL-1β ELISA) vs <strong>MCC950</strong> (IC50 ~7,5 nM)."
-        : "THP-1/BMDM macrophages (LPS + nigericin → IL-1β ELISA) vs <strong>MCC950</strong> (IC50 ~7.5 nM).",
+        ? "Macrophages THP-1/BMDM (LPS + nigéricine → IL-1β) vs <strong>MCC950</strong> (~7,5 nM)."
+        : "THP-1/BMDM macrophages (LPS + nigericin → IL-1β) vs <strong>MCC950</strong> (~7.5 nM).",
       chem: "InChIKey: XJRISCARSSLKKB-UHFFFAOYSA-N | SMILES: Cc1oc(-c2nn[nH]n2)cc1C(=O)Nc1ccc2c(c1)CCC(C)(C)O2",
       actions: [
-        { label: fr ? "👁️ Vue 3D" : "👁️ 3D View", href: "observatory.html?target=nlrp3&mol=nlrp3_NLRP3_W3_12", ext: false },
-        { label: fr ? "🧬 .CIF 3D ↗" : "🧬 3D .CIF ↗", href: "https://github.com/MrZaow/open-aging-dock/blob/main/results/nlrp3_NLRP3_W3_12_boltz2.cif", ext: true },
-        { label: fr ? "📄 JSON MD 5 ns ↗" : "📄 5 ns MD JSON ↗", href: "https://github.com/MrZaow/open-aging-dock/blob/main/results/md_explicit_5ns_nlrp3_W3_12.json", ext: true }
+        { label: fr ? "Vue 3D" : "3D View", href: "observatory.html?target=nlrp3&mol=nlrp3_NLRP3_W3_12", ext: false },
+        { label: ".CIF 3D ↗", href: "https://github.com/MrZaow/open-aging-dock/blob/main/results/nlrp3_NLRP3_W3_12_boltz2.cif", ext: true }
       ]
     }
-  ];
+  ].filter(p => activeLeadFilter === "all" || p.kind === activeLeadFilter);
 
   const pearlById = {};
-  (DATA.targets || []).forEach(t => {
-    (t.pearls || []).forEach(pr => { pearlById[pr.id] = pr; });
+  (DATA.targets || []).forEach(trg => {
+    (trg.pearls || []).forEach(pr => { pearlById[pr.id] = pr; });
   });
   const enrMap = DATA.finalist_enrichment || {};
   const packMap = {};
   (DATA.lab_packs || []).forEach(lp => { packMap[lp.target_id] = lp; });
 
-  grid.innerHTML = packs.map(p => {
+  grid.innerHTML = leads.map(p => {
     const pr = pearlById[p.id] || null;
     const tid = (p.id || "").split("_")[0];
     const enr = enrMap[p.id] || null;
-    let enrBlock = "";
-    let sarBlock = "";
-    let statusCls = p.statusCls;
-    let statusLabel = p.statusLabel;
-
     const adm = (enr && enr.admet) ? enr.admet : {};
     const sel = (enr && enr.selectivity) ? enr.selectivity : {};
     const ret = (enr && enr.retrosynthesis) ? enr.retrosynthesis : {};
@@ -1018,20 +1064,19 @@ function renderLabReady() {
     const src = (enr && enr.sourcing) ? enr.sourcing : {};
     const sar = (enr && enr.sar_panel) ? enr.sar_panel : {};
 
+    let statusCls = p.statusCls;
+    let statusLabel = p.statusLabel;
     if (src.in_stock && src.cas) {
       statusCls = "stock";
       statusLabel = `${fr ? "🟢 En stock" : "🟢 In stock"} · CAS ${src.cas}`;
     }
 
-    // 4-column biotech KPI grid
     const vinaStr = sc.vina_kcal != null ? `${sc.vina_kcal}` : (pr && pr.consensus_kcal != null ? `${pr.consensus_kcal}` : "-");
     const vinardoStr = sc.vinardo_kcal != null ? `${sc.vinardo_kcal}` : "-";
     const leStr = sc.le != null ? `${sc.le}` : "-";
     const lleStr = sc.lle != null ? `${sc.lle}` : "-";
-    const boltzChip = (p.chips || []).find(c => String(c.txt || "").startsWith("Boltz-2"));
-    const boltzSub = boltzChip ? boltzChip.txt : "Boltz-2 ok";
 
-    let mdVal = (p.chips && p.chips[1]) ? p.chips[1].txt.replace(/^(5 ns MD:|MD 5 ns :)\s*/, "") : "-";
+    let mdVal = p.mdTxt;
     let mdSub = fr ? "Eau explicite 310 K" : "310 K TIP3P water";
     if (pr && Number(pr.md_replicates || 0) >= 3 && Number(pr.md_total_ps || 0) >= 6000) {
       const xm = pr.md_extra_metrics || {};
@@ -1047,293 +1092,263 @@ function renderLabReady() {
     const dStr = dVal != null ? `ΔE ${dVal > 0 ? "+" : ""}${dVal.toFixed(2)}` : (adm.solubility_class || "-");
     const admCls = (adm.herg_risk === "ÉLEVÉ" || (dVal != null && dVal > 0)) ? "warn" : "ok";
 
+    // Unified single technical drawer
+    const techSections = [`<div class="ed-tech-row"><strong>SMILES / InChIKey :</strong> <code>${escHtml(p.chem)}</code></div>`];
     if (enr) {
+      const retTxt = fr ? (ret.route_fr || ret.status || "-") : (ret.route_en || ret.status || "-");
+      const vendTxt = (src.top_vendors || []).length ? ` · Vendors: ${(src.top_vendors || []).slice(0, 4).join(", ")}` : "";
       const bbs = (ret.building_blocks || []).map((b, i) => {
         const casTxt = b.cas ? ` · CAS ${escHtml(b.cas)}` : "";
         const lbl = b.pubchem_cid > 0
-          ? `<a href="${escHtml(b.vendors_url)}" target="_blank" rel="noopener noreferrer">CID ${b.pubchem_cid}${casTxt}${b.has_vendors ? " · Vendors ↗" : " ↗"}</a>`
+          ? `<a href="${escHtml(b.vendors_url)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-dark)">CID ${b.pubchem_cid}${casTxt}${b.has_vendors ? " · Vendors ↗" : " ↗"}</a>`
           : escHtml(fr ? "bloc à façon" : "custom block");
         return `<div><strong>B${i + 1}:</strong> <code>${escHtml(b.smiles || "")}</code> · ${lbl}</div>`;
       }).join("");
-
       const scoreList = Object.entries(sel.scores || {})
         .sort((a, b) => Number(a[1].affinity_kcal) - Number(b[1].affinity_kcal))
         .slice(0, 6)
         .map(([k, v]) => `${escHtml(v.label || k)}: <strong>${Number(v.affinity_kcal).toFixed(2)}</strong>`)
         .join(" · ");
-
-      const retTxt = fr ? (ret.route_fr || ret.status || "-") : (ret.route_en || ret.status || "-");
-      const vendTxt = (src.top_vendors || []).length ? ` · Vendors: ${(src.top_vendors || []).slice(0, 4).join(", ")}` : "";
-      const admetTxt = `charge pH7.4=${adm.formal_charge ?? 0} (${adm.ionization_note || "-"}) · TPSA=${adm.tpsa} · LogP=${adm.wlogp} · ${adm.solubility_class || ""} · ${adm.bbb_note || ""} · CYP=${adm.cyp_risk || "-"} · PAINS=${(adm.pains || []).length}/Brenk=${(adm.brenk || []).length}`;
-      enrBlock = `
-      <details class="lab-chem lab-drawer">
-        <summary>${fr ? "Synthèse, contre-docking &amp; ADMET (auto CPU)" : "Synthesis, counter-docking &amp; ADMET (auto CPU)"}</summary>
-        <div class="lab-chem-body">
-          <div><strong>${fr ? "Voie" : "Route"} :</strong> ${escHtml(retTxt)}${escHtml(vendTxt)}</div>
-          ${bbs}
-          <div><strong>${fr ? "Contre-docking Vina (kcal/mol)" : "Vina counter-docking (kcal/mol)"} :</strong> ${scoreList || "-"}</div>
-          <div><strong>ADMET :</strong> ${escHtml(admetTxt)}</div>
-        </div>
-      </details>`;
+      const admetTxt = `pH 7.4 charge=${adm.formal_charge ?? 0} (${adm.ionization_note || "-"}) · TPSA=${adm.tpsa} · LogP=${adm.wlogp} · ${adm.solubility_class || ""} · CYP=${adm.cyp_risk || "-"} · PAINS=${(adm.pains || []).length}`;
+      techSections.push(`<div class="ed-tech-row"><strong>${fr ? "Synthèse" : "Route"} :</strong> ${escHtml(retTxt)}${escHtml(vendTxt)}${bbs}</div>`);
+      techSections.push(`<div class="ed-tech-row"><strong>${fr ? "Contre-docking Vina" : "Counter-docking"} :</strong> ${scoreList || "-"}<br><strong>ADMET :</strong> ${escHtml(admetTxt)}</div>`);
 
       const sarAnalogs = sar.analogs || [];
       const sarNeg = sar.negative_control || null;
       if (sarAnalogs.length || sarNeg) {
         const aHtml = sarAnalogs.map(a => {
-          const stk = a.has_vendors ? `<span style="color:#065F46;font-weight:600">✓ ${escHtml(a.cas || ("CID " + a.pubchem_cid))}</span>` : escHtml(a.origin || "SAR");
-          return `<div>• <code>${escHtml(a.id)}</code> · Vina <strong>${a.vina_kcal}</strong>${a.vinardo_kcal != null ? ` / Vinardo ${a.vinardo_kcal}` : ""} · Sim ${a.tanimoto_to_lead} · ${stk} · <code>${escHtml(a.smiles || "")}</code></div>`;
+          const stk = a.has_vendors ? `<span style="color:var(--accent-dark);font-weight:600">✓ ${escHtml(a.cas || ("CID " + a.pubchem_cid))}</span>` : escHtml(a.origin || "SAR");
+          return `<div>• <code>${escHtml(a.id)}</code> · Vina <strong>${a.vina_kcal}</strong>${a.vinardo_kcal != null ? ` / Vinardo ${a.vinardo_kcal}` : ""} · Sim ${a.tanimoto_to_lead} · ${stk}</div>`;
         }).join("");
         const nHtml = sarNeg
-          ? `<div style="margin-top:4px;color:#991B1B">• <strong>${fr ? "Contrôle négatif" : "Negative control"}</strong> (<code>${escHtml(sarNeg.id)}</code>): Vina <strong>${sarNeg.vina_kcal}</strong> (+${sarNeg.delta_vina_kcal} kcal/mol) — ${escHtml(sarNeg.rationale || "")}</div>`
+          ? `<div style="margin-top:4px;color:var(--bad)">• <strong>${fr ? "Contrôle négatif" : "Negative control"}</strong> (<code>${escHtml(sarNeg.id)}</code>): Vina <strong>${sarNeg.vina_kcal}</strong> (+${sarNeg.delta_vina_kcal} kcal/mol)</div>`
           : "";
-        sarBlock = `
-      <details class="lab-chem lab-drawer">
-        <summary>${fr ? `Mini-panel SAR (${sarAnalogs.length} analogues + 1 contrôle négatif)` : `SAR Mini-Panel (${sarAnalogs.length} analogs + 1 negative control)`}</summary>
-        <div class="lab-chem-body">${aHtml}${nHtml}</div>
-      </details>`;
+        techSections.push(`<div class="ed-tech-row"><strong>${fr ? `Mini-panel SAR (${sarAnalogs.length} analogues + 1 contrôle)` : `SAR Mini-Panel (${sarAnalogs.length} analogs + 1 negative control)`} :</strong>${aHtml}${nHtml}</div>`);
       }
     }
 
     const lp = packMap[tid] || null;
     const primaryPackBtn = (lp && lp.zip_rel)
-      ? `<a class="btn-primary" style="padding:5px 11px;font-size:11.5px;border-radius:7px" href="${escHtml(lp.zip_rel)}">${fr ? `📦 Pack Labo (${lp.size_kb} Ko)` : `📦 Lab Pack (.zip, ${lp.size_kb} KB)`}</a>`
+      ? `<a class="btn-primary" style="padding:7px 14px;font-size:13.5px" href="${escHtml(lp.zip_rel)}">📦 ${fr ? `Pack Labo (${lp.size_kb} Ko)` : `Lab Pack (.zip, ${lp.size_kb} KB)`}</a>`
       : "";
 
     return `
-    <div class="lab-card">
-      <div class="lab-card-head">
+    <div class="lead-card">
+      <div class="lead-head">
         <div>
-          <strong>${escHtml(p.name)}</strong>
-          <div class="lab-target-tag">${escHtml(p.target)}</div>
+          <div class="lead-title">${escHtml(p.name)}</div>
+          <div class="lead-target">${escHtml(p.target)}</div>
         </div>
-        <span class="lab-status ${statusCls}">${escHtml(statusLabel)}</span>
+        <span class="lead-status ${statusCls}">${escHtml(statusLabel)}</span>
       </div>
-      <div class="lab-kpi-grid">
-        <div class="lab-kpi">
-          <div class="lab-kpi-k">Vina / Vinardo</div>
-          <div class="lab-kpi-v ok">${escHtml(vinaStr)} / ${escHtml(vinardoStr)}</div>
-          <div class="lab-kpi-s">kcal/mol</div>
+      <div class="lead-kpi-grid">
+        <div class="lead-kpi">
+          <div class="lead-kpi-k">Vina / Vinardo</div>
+          <div class="lead-kpi-v ok">${escHtml(vinaStr)} / ${escHtml(vinardoStr)}</div>
+          <div class="lead-kpi-s">kcal/mol</div>
         </div>
-        <div class="lab-kpi">
-          <div class="lab-kpi-k">${fr ? "Efficacité (LE/LLE)" : "Efficiency (LE/LLE)"}</div>
-          <div class="lab-kpi-v ok">${escHtml(leStr)} · ${escHtml(lleStr)}</div>
-          <div class="lab-kpi-s" title="${escHtml(boltzSub)}">${escHtml(boltzSub)}</div>
+        <div class="lead-kpi">
+          <div class="lead-kpi-k">${fr ? "Efficacité" : "Efficiency"}</div>
+          <div class="lead-kpi-v ok">${escHtml(leStr)} · ${escHtml(lleStr)}</div>
+          <div class="lead-kpi-s" title="${escHtml(p.boltzChip)}">${escHtml(p.boltzChip)}</div>
         </div>
-        <div class="lab-kpi">
-          <div class="lab-kpi-k">Water MD 310 K</div>
-          <div class="lab-kpi-v ok" title="${escHtml(mdVal)}">${escHtml(mdVal)}</div>
-          <div class="lab-kpi-s" title="${escHtml(mdSub)}">${escHtml(mdSub)}</div>
+        <div class="lead-kpi">
+          <div class="lead-kpi-k">Water MD 310 K</div>
+          <div class="lead-kpi-v ok" title="${escHtml(mdVal)}">${escHtml(mdVal)}</div>
+          <div class="lead-kpi-s" title="${escHtml(mdSub)}">${escHtml(mdSub)}</div>
         </div>
-        <div class="lab-kpi">
-          <div class="lab-kpi-k">ADMET · Sel.</div>
-          <div class="lab-kpi-v ${admCls}">${escHtml(saStr)} · ${escHtml(dStr)}</div>
-          <div class="lab-kpi-s">${escHtml(hergStr)}</div>
+        <div class="lead-kpi">
+          <div class="lead-kpi-k">ADMET · Sel.</div>
+          <div class="lead-kpi-v ${admCls}">${escHtml(saStr)} · ${escHtml(dStr)}</div>
+          <div class="lead-kpi-s">${escHtml(hergStr)}</div>
         </div>
       </div>
-      <div class="lab-kv">
-        <div class="lab-kv-row"><strong>${fr ? "Essai" : "Assay"} :</strong> ${p.assay}</div>
-        <div class="lab-kv-row"><strong>${fr ? "Source" : "Source"} :</strong> ${p.sourcing}</div>
+      <div class="lead-summary">
+        <div><strong>${fr ? "Essai" : "Assay"} :</strong> ${p.assay}</div>
+        <div><strong>${fr ? "Source" : "Source"} :</strong> ${p.sourcing}</div>
       </div>
-      <details class="lab-chem lab-drawer">
-        <summary>SMILES / InChIKey</summary>
-        <div class="lab-chem-body">${escHtml(p.chem)}</div>
-      </details>${enrBlock}${sarBlock}
-      <div class="lab-actions">
+      <details class="ed-accordion" style="margin-top:0">
+        <summary>${fr ? "Détails techniques : SAR, ADMET, contre-docking & SMILES" : "Technical details: SAR mini-panel, ADMET, counter-docking & SMILES"}</summary>
+        <div class="ed-acc-body">${techSections.join("")}</div>
+      </details>
+      <div class="lead-actions">
         ${primaryPackBtn}
         ${p.actions.map(a => `<a class="btn-mini" href="${escHtml(a.href)}"${a.ext ? ' target="_blank" rel="noopener noreferrer"' : ''}>${escHtml(a.label)}</a>`).join("")}
       </div>
-    </div>
-  `;
+    </div>`;
   }).join("");
 
   const negItems = [
     {
       title: fr ? "CD38 · CD38_W3_06 recalé en MD 5 ns" : "CD38 · CD38_W3_06 Demoted in 5 ns MD",
       desc: fr
-        ? "69,9 % sous Boltz-2 (ipTM 0,962) mais dérive en eau explicite 5 ns (moy. 3,49 Å, fin 3,68 Å) — écarté face à CD38_W3_02."
-        : "Scored 69.9% in Boltz-2 (ipTM 0.962) yet drifted in 5 ns explicit water MD (3.49 Å mean, 3.68 Å tail) — superseded by CD38_W3_02.",
-      href: "https://github.com/MrZaow/open-aging-dock/blob/main/results/md_explicit_5ns_cd38_W3_06.json",
-      ext: true
+        ? "69,9 % sous Boltz-2 (ipTM 0,962) mais dérive en eau explicite 5 ns (moy. 3,49 Å, fin 3,68 Å)."
+        : "Scored 69.9% in Boltz-2 (ipTM 0.962) yet drifted in 5 ns explicit water MD (3.49 Å mean, 3.68 Å tail).",
+      href: "https://github.com/MrZaow/open-aging-dock/blob/main/results/md_explicit_5ns_cd38_W3_06.json"
     },
     {
       title: fr ? "NLRP3 · CHEMBL125343 & Vagues antérieures dépassés" : "NLRP3 · CHEMBL125343 & Prior Waves Superseded",
       desc: fr
-        ? "CHEMBL125343 (dérive MD 3,49 Å / fin 5,20 Å) remplacé par NLRP3_W3_12 (1,48 Å) ; BroadHub V2 0/8 (36,0 %) et H2L V3 max 55,6 %."
-        : "CHEMBL125343 (MD drifted 3.49 Å / 5.20 Å tail) superseded by NLRP3_W3_12 (1.48 Å); BroadHub W2 0/8 (36.0%) & H2L W3 max 55.6%.",
-      href: "https://github.com/MrZaow/open-aging-dock/blob/main/results/nlrp3_wave3_boltz2_results.json",
-      ext: true
+        ? "CHEMBL125343 (dérive MD 3,49 Å / fin 5,20 Å) remplacé par NLRP3_W3_12 (1,48 Å) ; BroadHub V2 0/8."
+        : "CHEMBL125343 (MD drifted 3.49 Å / 5.20 Å tail) superseded by NLRP3_W3_12 (1.48 Å); BroadHub W2 0/8.",
+      href: "https://github.com/MrZaow/open-aging-dock/blob/main/results/nlrp3_wave3_boltz2_results.json"
     },
     {
       title: fr ? "CD38 · BroadHub Launched : 0/8 retenus" : "CD38 · BroadHub Launched: 0/8 passed",
       desc: fr
-        ? "1 374 médicaments approuvés dockés sur 4XJT/4XJS ; Boltz-2 valide 78c (87,8 %) mais plafonne les hits Vina à 39,2 %."
+        ? "1 374 médicaments approuvés dockés sur 4XJT/4XJS ; Boltz-2 valide 78c (87,8 %) mais plafonne Vina à 39,2 %."
         : "1,374 approved drugs docked on 4XJT/4XJS; Boltz-2 confirmed 78c (87.8%) while capping Vina hits at 39.2%.",
-      href: "https://github.com/MrZaow/open-aging-dock/blob/main/results/cd38_boltz2_level3b_results.json",
-      ext: true
+      href: "https://github.com/MrZaow/open-aging-dock/blob/main/results/cd38_boltz2_level3b_results.json"
     },
     {
       title: fr ? "15-PGDH · Cas divergents documentés" : "15-PGDH · Documented Divergent Cases",
       desc: fr
         ? "Filgotinib (MD 1,50 Å mais rejeté par Boltz-2 à 31,1 %) et AI_PERI_07 (dérive MD 4,40 Å à 1 ns) exclus."
         : "Filgotinib (1.50 Å MD hold but rejected by Boltz-2 at 31.1%) and AI_PERI_07 (drifted 4.40 Å at 1 ns MD) excluded.",
-      href: "https://github.com/MrZaow/open-aging-dock/blob/main/results/boltz2_level3b_results.json",
-      ext: true
+      href: "https://github.com/MrZaow/open-aging-dock/blob/main/results/boltz2_level3b_results.json"
     }
   ];
-
   negGrid.innerHTML = negItems.map(item => `
-    <a class="lab-neg-item" href="${escHtml(item.href)}"${item.ext ? ' target="_blank" rel="noopener noreferrer"' : ''}>
+    <a class="lab-neg-item" href="${escHtml(item.href)}" target="_blank" rel="noopener noreferrer">
       <strong>${escHtml(item.title)} ↗</strong>
       <span>${escHtml(item.desc)}</span>
-    </a>
-  `).join("");
+    </a>`).join("");
 }
+
+function renderPurchasableAndPacks() {
+  if (!DATA) return;
+  const fr = (activeLang === "fr");
+
+  const pWrap = document.getElementById("purchasableTableWrap");
+  const pItems = (DATA.purchasable_hits && DATA.purchasable_hits.items) ? DATA.purchasable_hits.items : [];
+  if (pWrap) {
+    if (!pItems.length) {
+      pWrap.innerHTML = `<div style="padding:18px;color:var(--muted)">${fr ? "Catalogue en synchronisation…" : "Catalog syncing…"}</div>`;
+    } else {
+      pWrap.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>${fr ? "Cible" : "Target"}</th>
+              <th>${fr ? "Composé" : "Compound"}</th>
+              <th>CAS / ${fr ? "Fournisseurs" : "Vendors"}</th>
+              <th>Vina / Vinardo</th>
+              <th>LE / LLE</th>
+              <th>${fr ? "Validation" : "Validation"}</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${pItems.map(it => {
+              const stk = it.in_stock
+                ? `<span class="pill ok">${fr ? "En stock" : "In stock"}</span>`
+                : `<span class="pill neutral">${fr ? "Synthèse" : "Custom"}</span>`;
+              const casStr = it.cas ? `<code>${esc(it.cas)}</code>` : (it.pubchem_cid ? `CID ${it.pubchem_cid}` : "—");
+              const vendStr = (it.top_vendors && it.top_vendors.length) ? `<div class="sub-mini">${escHtml(it.top_vendors.slice(0,3).join(", "))}</div>` : "";
+              const vendLink = it.vendors_url ? ` <a href="${escHtml(it.vendors_url)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-dark);font-weight:600;font-size:13px">PubChem ↗</a>` : "";
+              const scores = `${it.vina_kcal != null ? it.vina_kcal : "-"} / ${it.vinardo_kcal != null ? it.vinardo_kcal : "-"}`;
+              const leStr = `${it.le != null ? it.le : "-"} / ${it.lle != null ? it.lle : "-"}`;
+              const valBadge = it.md_verdict
+                ? `<span class="pill ok">${escHtml(it.md_verdict)}</span>`
+                : (it.audit_verdict ? `<span class="pill neutral">${escHtml(it.audit_verdict)}</span>` : "—");
+              return `
+                <tr>
+                  <td><strong>${escHtml((it.target_id || "").toUpperCase())}</strong></td>
+                  <td><strong>${escHtml(it.name || it.mol_id)}</strong><div class="sub-mini">${escHtml(it.source || "")}</div></td>
+                  <td>${stk} ${casStr}${vendLink}${vendStr}</td>
+                  <td class="num">${escHtml(scores)}</td>
+                  <td class="num">${escHtml(leStr)}</td>
+                  <td>${valBadge}</td>
+                </tr>`;
+            }).join("")}
+          </tbody>
+        </table>`;
+    }
+  }
+
+  const lpGrid = document.getElementById("labPacksGrid");
+  const packs = DATA.lab_packs || [];
+  if (lpGrid) {
+    lpGrid.innerHTML = packs.map(lp => `
+      <div class="pack-card">
+        <div>
+          <div class="pack-head">
+            <strong>${escHtml(lp.name)}</strong>
+            <span class="pill ok">AUROC ${escHtml(lp.auroc)}</span>
+          </div>
+          <div class="pack-meta" style="margin-top:8px">
+            ${lp.n_candidates} ${fr ? "candidats" : "candidates"} (${lp.n_in_stock} ${fr ? "en stock" : "in stock"}) · ${lp.n_poses} ${fr ? "poses 3D" : "3D poses"}${lp.n_sar_rows ? ` · ${lp.n_sar_rows} SAR` : ""}
+          </div>
+          <div class="pack-proto" style="margin-top:10px">
+            <strong>${fr ? "Contrôle +" : "Positive ctrl"} :</strong> ${escHtml(lp.positive_control)}
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <a class="btn-primary" style="padding:8px 14px;font-size:13.5px" href="${escHtml(lp.zip_rel)}">📦 ${fr ? "Télécharger .zip" : "Download .zip"} (${lp.size_kb} ${fr ? "Ko" : "KB"})</a>
+          <a class="btn-mini" href="observatory.html?target=${escHtml(lp.target_id)}">${fr ? "Vue 3D" : "3D View"} →</a>
+        </div>
+      </div>`).join("");
+  }
+
+  const lWrap = document.getElementById("ledgerTableWrap");
+  const entries = (DATA.wetlab_ledger && DATA.wetlab_ledger.entries) ? DATA.wetlab_ledger.entries : [];
+  if (lWrap) {
+    lWrap.innerHTML = !entries.length
+      ? `<div style="padding:18px;color:var(--muted)">${fr ? "Aucune entrée pour l'instant." : "No ledger entries yet."}</div>`
+      : `<table>
+          <thead>
+            <tr>
+              <th>${fr ? "Cible" : "Target"}</th>
+              <th>${fr ? "Composé" : "Compound"}</th>
+              <th>${fr ? "Statut paillasse" : "Bench Status"}</th>
+              <th>${fr ? "Essai & Sourcing" : "Assay & Sourcing"}</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${entries.map(e => {
+              const cls = e.status === "ACTIVE" ? "ok" : (e.status === "INACTIVE" ? "warn" : "neutral");
+              return `<tr>
+                <td><strong>${escHtml(e.target_name || e.target_id)}</strong></td>
+                <td><strong>${escHtml(e.compound_name || e.compound_id)}</strong><div class="sub-mini"><code>${escHtml(e.compound_id)}</code></div></td>
+                <td><span class="pill ${cls}">${escHtml(e.status)}</span><div class="sub-mini">${escHtml(e.measured_ic50 || "")}</div></td>
+                <td><div>${escHtml(e.assay || "")}</div><div class="sub-mini">${escHtml(e.sourcing || "")}</div></td>
+              </tr>`;
+            }).join("")}
+          </tbody>
+        </table>`;
+  }
+}
+
+function esc(v) { return escHtml(v); }
 
 function renderBenchmarks() {
   const wrap = document.getElementById("benchmarksWrap");
-  if (!wrap) return;
+  if (!wrap || !DATA) return;
   const fr = (activeLang === "fr");
   const rows = [
-    {
-      tid: "15pgdh",
-      target: "15-PGDH",
-      pillar: fr ? "Régénération musculaire" : "Muscle regeneration",
-      setup: "<code>9PFL / 9PFM</code> + <code>NAD+</code>",
-      aurocVal: 0.7679,
-      auroc: "<span class='badge ok'>0.7679 (PASS)</span>",
-      boltz: fr ? "SW033291 : 93,6 % · ipTM 0,989" : "SW033291: 93.6% · ipTM 0.989",
-      outcome: fr
-        ? "<strong>2 finalistes validés</strong> (<code>losmapimod</code> 86,6 %, <code>AI_PERI_08</code> 81,3 % · MD 5 ns OK)"
-        : "<strong>2 validated leads</strong> (<code>losmapimod</code> 86.6%, <code>AI_PERI_08</code> 81.3% · 5 ns MD OK)"
-    },
-    {
-      tid: "nlrp3",
-      target: "NLRP3",
-      pillar: fr ? "Inflammaging (IL-1β)" : "Inflammaging (IL-1β)",
-      setup: "<code>7ALV / 7PZC</code> + <code>ADP</code>",
-      aurocVal: 0.7192,
-      auroc: "<span class='badge ok'>0.7192 (PASS)</span>",
-      boltz: fr ? "MCC950 (+ADP) : 69,0 % · 2,44 Å" : "MCC950 (+ADP): 69.0% · 2.44 Å",
-      outcome: fr
-        ? "<strong>1 finaliste validé</strong> (<code>NLRP3_W3_12</code> 53,7 % · MD 5 ns 1,48 Å <code>STABLE_EXPLICIT</code>) ; <code>CHEMBL125343</code> marginal (5,20 Å)"
-        : "<strong>1 validated finalist</strong> (<code>NLRP3_W3_12</code> 53.7% · 5 ns MD 1.48 Å <code>STABLE_EXPLICIT</code>); <code>CHEMBL125343</code> marginal (5.20 Å)"
-    },
-    {
-      tid: "cd38",
-      target: "CD38",
-      pillar: fr ? "Métabolisme &amp; NAD+" : "Metabolism &amp; NAD+",
-      setup: "<code>4XJT+NA7 / 4XJS+HSX</code> (Vina) · <code>apo</code> (Boltz-2)",
-      aurocVal: 0.7128,
-      auroc: "<span class='badge ok'>0.7128 (EF10% 2.46×)</span>",
-      boltz: fr ? "78c : 87,8 % (MD 2,63 Å) · CHEMBL3426065 : 81,4 %" : "78c: 87.8% (MD 2.63 Å) · CHEMBL3426065: 81.4%",
-      outcome: fr
-        ? "<strong>1 finaliste validé</strong> (<code>CD38_W3_02</code> 63,3 % · MD 3×2 ns 2,08 Å, MM-GBSA -28,12) ; <code>W3_06</code> recalé (3,68 Å)"
-        : "<strong>1 validated finalist</strong> (<code>CD38_W3_02</code> 63.3% · 3×2 ns MD 2.08 Å, MM-GBSA -28.12); <code>W3_06</code> drifted (3.68 Å)"
-    },
-    {
-      tid: "nnmt",
-      target: "NNMT",
-      pillar: fr ? "Métabolisme &amp; NAD+" : "Metabolism &amp; NAD+",
-      setup: "<code>9GVW / 9GVM</code> + <code>SAH</code>",
-      aurocVal: 0.8320,
-      auroc: "<span class='badge ok'>0.8320 (EF10% 3.50×)</span>",
-      boltz: fr ? "Calibration à venir" : "Calibration pending",
-      outcome: fr
-        ? "<strong>4e cible validée</strong> (seuil Vina -8,45 kcal/mol, p = 1,30e-3) — 20 000 dockées, 17 perles"
-        : "<strong>4th validated target</strong> (Vina cutoff -8.45 kcal/mol, p = 1.30e-3) — 20k docked, 17 pearls"
-    },
-    {
-      tid: "hsd11b1",
-      target: "11β-HSD1 (HSD11B1)",
-      pillar: fr ? "Métabolisme &amp; Régénération" : "Metabolism &amp; Regeneration",
-      setup: "<code>3TFQ / 2RBE</code> + <code>NADPH</code>",
-      aurocVal: 0.8500,
-      auroc: "<span class='badge ok'>0.8500 (EF10% 2.51×)</span>",
-      boltz: fr ? "Calibration à venir" : "Calibration pending",
-      outcome: fr
-        ? "<strong>5e cible validée</strong> (seuil Vina -10,24 kcal/mol, p = 6,60e-5) — criblage actif"
-        : "<strong>5th validated target</strong> (Vina cutoff -10.24 kcal/mol, p = 6.60e-5) — active screening"
-    },
-    {
-      tid: "ephx2",
-      target: "sEH (EPHX2)",
-      pillar: fr ? "Neuroprotection &amp; Inflammaging" : "Neuroprotection &amp; Inflammaging",
-      setup: "<code>8QZD / 8S77</code>",
-      aurocVal: 0.7658,
-      auroc: "<span class='badge ok'>0.7658 (EF10% 3.00×)</span>",
-      boltz: fr ? "Calibration à venir" : "Calibration pending",
-      outcome: fr
-        ? "<strong>6e cible validée</strong> (seuil Vina -11,07 kcal/mol, p = 4,63e-3) — en réserve (priorité 50)"
-        : "<strong>6th validated target</strong> (Vina cutoff -11.07 kcal/mol, p = 4.63e-3) — reserve (priority 50)"
-    },
-    {
-      tid: "maob",
-      target: "MAO-B (MAOB)",
-      pillar: fr ? "Neuroprotection" : "Neuroprotection",
-      setup: "<code>2V5Z + FAD / 9FJT</code>",
-      aurocVal: 0.8550,
-      auroc: "<span class='badge ok'>0.8550 (EF10% 2.50×)</span>",
-      boltz: fr ? "Calibration à venir" : "Calibration pending",
-      outcome: fr
-        ? "<strong>7e cible validée</strong> (record AUROC, seuil -11,28 kcal/mol, p = 4,38e-6) — réserve (priorité 45)"
-        : "<strong>7th validated target</strong> (record AUROC, cutoff -11.28 kcal/mol, p = 4.38e-6) — reserve (priority 45)"
-    },
-    {
-      tid: "rock2",
-      target: "ROCK2",
-      pillar: fr ? "Fibrose &amp; Vasculaire" : "Fibrosis &amp; Vascular",
-      setup: "<code>8X92 / 7JNT</code>",
-      aurocVal: 0.7605,
-      auroc: "<span class='badge ok'>0.7605 (EF10% 1.45×)</span>",
-      boltz: fr ? "Calibration à venir" : "Calibration pending",
-      outcome: fr
-        ? "<strong>8e cible validée</strong> (seuil Vina -9,83 kcal/mol, p = 6,17e-4) — réserve (priorité 40)"
-        : "<strong>8th validated target</strong> (Vina cutoff -9.83 kcal/mol, p = 6.17e-4) — reserve (priority 40)"
-    },
-    {
-      tid: "sirt2",
-      target: "SIRT2",
-      pillar: fr ? "Neuroprotection" : "Neuroprotection",
-      setup: "<code>4RMG / 5DY4</code> + <code>NAD+</code>",
-      aurocVal: 0.6921,
-      auroc: "<span class='badge bad'>0.6921 (BLOCKED)</span>",
-      boltz: "—",
-      outcome: fr ? "Criblage suspendu (sous le seuil AUROC 0,70)" : "Halted (below 0.70 AUROC cutoff)"
-    },
-    {
-      tid: "cgas",
-      target: "cGAS",
-      pillar: "Inflammaging (STING)",
-      setup: "<code>9ELX / 9MDC</code> + <code>ANP / Mn²⁺</code>",
-      aurocVal: 0.6437,
-      auroc: "<span class='badge bad'>0.6437 (BLOCKED)</span>",
-      boltz: "—",
-      outcome: fr ? "Criblage suspendu (poche ouverte trop bruitée en Vina)" : "Halted (open pocket too noisy in Vina)"
-    },
-    {
-      tid: "usp7",
-      target: "USP7",
-      pillar: fr ? "Sénolytique" : "Senolytic",
-      setup: "<code>5N9T / 6F5H</code>",
-      aurocVal: 0.5464,
-      auroc: "<span class='badge bad'>0.5464 (BLOCKED)</span>",
-      boltz: "—",
-      outcome: fr ? "Criblage suspendu (séparation actifs/leurres insuffisante)" : "Halted (insufficient active/decoy separation)"
-    }
+    { tid: "15pgdh", target: "15-PGDH", pillar: fr ? "Régénération musculaire" : "Muscle regeneration", setup: "<code>9PFL / 9PFM</code> + <code>NAD+</code>", aurocVal: 0.7679, auroc: "<span class='badge ok'>0.7679 · PASS</span>", boltz: "SW033291: 93.6% · ipTM 0.989", outcome: fr ? "<strong>2 leads</strong> (<code>losmapimod</code>, <code>AI_PERI_08</code>)" : "<strong>2 leads</strong> (<code>losmapimod</code>, <code>AI_PERI_08</code>)" },
+    { tid: "nlrp3", target: "NLRP3", pillar: "Inflammaging (IL-1β)", setup: "<code>7ALV / 7PZC</code> + <code>ADP</code>", aurocVal: 0.7192, auroc: "<span class='badge ok'>0.7192 · PASS</span>", boltz: "MCC950 (+ADP): 69.0% · 2.44 Å", outcome: fr ? "<strong>1 lead</strong> (<code>NLRP3_W3_12</code> · MD 1,48 Å)" : "<strong>1 lead</strong> (<code>NLRP3_W3_12</code> · 1.48 Å MD)" },
+    { tid: "cd38", target: "CD38", pillar: "NAD+ & Metabolism", setup: "<code>4XJT+NA7 / 4XJS+HSX</code>", aurocVal: 0.7128, auroc: "<span class='badge ok'>0.7128 · PASS</span>", boltz: "78c: 87.8% (MD 2.63 Å)", outcome: fr ? "<strong>1 lead</strong> (<code>CD38_W3_02</code> · MD 3×2 ns)" : "<strong>1 lead</strong> (<code>CD38_W3_02</code> · 3×2 ns MD)" },
+    { tid: "nnmt", target: "NNMT", pillar: "NAD+ & Metabolism", setup: "<code>9GVW / 9GVM</code> + <code>SAH</code>", aurocVal: 0.8320, auroc: "<span class='badge ok'>0.8320 · PASS</span>", boltz: fr ? "En cours" : "Pending", outcome: fr ? "<strong>4e validée</strong> · 20k dockées, 17 perles" : "<strong>4th validated</strong> · 20k docked, 17 hits" },
+    { tid: "hsd11b1", target: "11β-HSD1", pillar: fr ? "Métabolisme" : "Metabolism", setup: "<code>3TFQ / 2RBE</code> + <code>NADPH</code>", aurocVal: 0.8500, auroc: "<span class='badge ok'>0.8500 · PASS</span>", boltz: fr ? "En cours" : "Pending", outcome: fr ? "<strong>5e validée</strong> · criblage actif" : "<strong>5th validated</strong> · active screening" },
+    { tid: "ephx2", target: "sEH (EPHX2)", pillar: "Neuroprotection", setup: "<code>8QZD / 8S77</code>", aurocVal: 0.7658, auroc: "<span class='badge ok'>0.7658 · PASS</span>", boltz: fr ? "En cours" : "Pending", outcome: fr ? "<strong>6e validée</strong> · criblage actif" : "<strong>6th validated</strong> · active screening" },
+    { tid: "maob", target: "MAO-B", pillar: "Neuroprotection", setup: "<code>2V5Z + FAD / 9FJT</code>", aurocVal: 0.8550, auroc: "<span class='badge ok'>0.8550 · PASS</span>", boltz: fr ? "En réserve" : "Reserve", outcome: fr ? "<strong>7e validée</strong> · record AUROC" : "<strong>7th validated</strong> · top AUROC" },
+    { tid: "rock2", target: "ROCK2", pillar: fr ? "Fibrose" : "Fibrosis", setup: "<code>8X92 / 7JNT</code>", aurocVal: 0.7605, auroc: "<span class='badge ok'>0.7605 · PASS</span>", boltz: fr ? "En réserve" : "Reserve", outcome: fr ? "<strong>8e validée</strong> · file réserve" : "<strong>8th validated</strong> · reserve queue" },
+    { tid: "sirt2", target: "SIRT2", pillar: "Neuroprotection", setup: "<code>4RMG / 5DY4</code> + <code>NAD+</code>", aurocVal: 0.6921, auroc: "<span class='badge bad'>0.6921 · BLOCKED</span>", boltz: "—", outcome: fr ? "Suspendue (&lt; 0,70)" : "Halted (&lt; 0.70)" },
+    { tid: "cgas", target: "cGAS", pillar: "Inflammaging", setup: "<code>9ELX / 9MDC</code> + <code>Mn²⁺</code>", aurocVal: 0.6437, auroc: "<span class='badge bad'>0.6437 · BLOCKED</span>", boltz: "—", outcome: fr ? "Suspendue (poche ouverte)" : "Halted (open pocket)" },
+    { tid: "usp7", target: "USP7", pillar: fr ? "Sénolytique" : "Senolytic", setup: "<code>5N9T / 6F5H</code>", aurocVal: 0.5464, auroc: "<span class='badge bad'>0.5464 · BLOCKED</span>", boltz: "—", outcome: fr ? "Suspendue (séparation faible)" : "Halted (weak separation)" }
   ];
-
   const packMapB = {};
   (DATA.lab_packs || []).forEach(lp => { packMapB[lp.target_id] = lp; });
 
   wrap.innerHTML = `
-    <table class="bench-table">
+    <table style="min-width:720px">
       <thead>
         <tr>
           <th>${fr ? "Cible" : "Target"}</th>
           <th>${fr ? "Structure &amp; Cofacteur" : "Structure &amp; Cofactor"}</th>
-          <th>${fr ? "Benchmark Vina" : "Vina Benchmark (0.70 gate)"}</th>
+          <th>${fr ? "Benchmark Vina (0,70)" : "Vina AUROC (0.70 gate)"}</th>
           <th>${fr ? "Étalon Boltz-2" : "Boltz-2 Control"}</th>
-          <th>${fr ? "Verdict &amp; Pack" : "Honest Outcome"}</th>
+          <th>${fr ? "Verdict &amp; Pack" : "Outcome &amp; Pack"}</th>
         </tr>
       </thead>
       <tbody>
@@ -1341,10 +1356,10 @@ function renderBenchmarks() {
           const pct = Math.max(4, Math.min(100, ((Number(r.aurocVal || 0.5) - 0.5) / 0.5) * 100));
           const badCls = Number(r.aurocVal || 0) < 0.70 ? "bad" : "";
           const lp = packMapB[r.tid];
-          const lpBtn = lp ? ` <a class="btn-mini" style="margin-top:4px" href="${escHtml(lp.zip_rel)}">📦 .zip (${lp.size_kb} ${fr ? "Ko" : "KB"})</a>` : "";
+          const lpBtn = lp ? ` <a class="btn-mini" style="margin-top:6px" href="${escHtml(lp.zip_rel)}">📦 .zip (${lp.size_kb} ${fr ? "Ko" : "KB"})</a>` : "";
           return `
           <tr>
-            <td><strong>${escHtml(r.target)}</strong><div class="mol-sub">${r.pillar}</div></td>
+            <td><strong>${escHtml(r.target)}</strong><div class="sub-mini">${r.pillar}</div></td>
             <td>${r.setup}</td>
             <td>
               <div class="auroc-cell">
@@ -1357,14 +1372,26 @@ function renderBenchmarks() {
           </tr>`;
         }).join("")}
       </tbody>
-    </table>
-  `;
+    </table>`;
+}
+
+function copyBibtex() {
+  const txt = document.getElementById("bibBlock")?.textContent || "";
+  const btn = document.getElementById("copyBibBtn");
+  if (!txt || !navigator.clipboard?.writeText) return;
+  navigator.clipboard.writeText(txt).then(() => {
+    if (btn) {
+      btn.textContent = t("copied");
+      setTimeout(() => { btn.textContent = t("copyBib"); }, 1600);
+    }
+  }).catch(() => {});
 }
 
 function onLangChanged() {
   if (!DATA) return;
   document.getElementById("updatedAt").textContent = t("updatedPrefix") + (DATA.generated_at_utc || "").replace("T"," ").slice(0,19) + " UTC";
   renderLabReady();
+  renderPurchasableAndPacks();
   renderBenchmarks();
 }
 
@@ -1373,6 +1400,7 @@ function init() {
   if (!DATA) return;
   document.getElementById("updatedAt").textContent = t("updatedPrefix") + (DATA.generated_at_utc || "").replace("T"," ").slice(0,19) + " UTC";
   renderLabReady();
+  renderPurchasableAndPacks();
   renderBenchmarks();
   refreshTargetTotals();
 }

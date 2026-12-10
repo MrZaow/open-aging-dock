@@ -1,0 +1,3464 @@
+"""Editorial Emerald HTML/CSS/JS templates for OpenAgingLab's 5 focused pages."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+
+def _render_nav(active_page: str) -> str:
+    cls = lambda p: ' class="active"' if active_page == p else ""
+    cls_join = "btn-primary nav-btn active" if active_page == "join" else "btn-primary nav-btn"
+    cls_mob = lambda p: ' class="active"' if active_page == p else ""
+    return f"""  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="./">
+        <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <path d="M29.9 13.8A13 13 0 1 1 25.4 7.7" stroke="#111827" stroke-width="2.2" stroke-linecap="round"/>
+          <polygon points="18,11.6 23.5,14.8 23.5,21.2 18,24.4 12.5,21.2 12.5,14.8" stroke="#111827" stroke-width="1.75" stroke-linejoin="round"/>
+          <circle cx="18" cy="18" r="2.9" stroke="#059669" stroke-width="1.4"/>
+          <circle cx="28.3" cy="10.2" r="2.6" fill="#059669"/>
+        </svg>
+        <span>OpenAgingLab</span>
+      </a>
+      <div class="nav-links">
+        <a href="results.html"{cls("results")} data-i18n="navResults">Leads &amp; Labs</a>
+        <a href="observatory.html"{cls("observatory")} data-i18n="navObservatory">3D Explorer</a>
+        <a href="method.html"{cls("method")} data-i18n="navMethod">Method</a>
+      </div>
+      <div class="header-right">
+        <a class="{cls_join}" href="join.html" data-i18n="navContribute">Contribute</a>
+        <div class="lang-toggle" id="langToggle" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+          <button type="button" class="lang-btn" data-lang="fr" onclick="setLang('fr')">FR</button>
+        </div>
+      </div>
+    </div>
+    <div class="mobile-nav">
+      <a href="./"{cls_mob("home")} data-i18n="navHome">Home</a>
+      <a href="results.html"{cls_mob("results")} data-i18n="navResults">Leads &amp; Labs</a>
+      <a href="observatory.html"{cls_mob("observatory")} data-i18n="navObservatory">3D Explorer</a>
+      <a href="method.html"{cls_mob("method")} data-i18n="navMethod">Method</a>
+      <a href="join.html"{cls_mob("join")} data-i18n="navContribute">Contribute</a>
+    </div>
+  </nav>"""
+
+
+def _render_footer() -> str:
+    return """    <footer class="site-footer">
+      <div style="display:inline-flex;align-items:center;gap:8px">
+        <img src="logo.svg" alt="OpenAgingLab logo" width="20" height="20" />
+        <strong style="color:var(--text)">OpenAgingLab</strong> · <span data-i18n="footerTag">Open-source computational &amp; AI longevity lab</span>
+      </div>
+      <div class="footer-links">
+        <a href="./" data-i18n="navHome">Home</a>
+        <a href="results.html" data-i18n="navResults">Leads &amp; Labs</a>
+        <a href="observatory.html" data-i18n="navObservatory">3D Explorer</a>
+        <a href="method.html" data-i18n="navMethod">Method</a>
+        <a href="join.html" data-i18n="navContribute">Contribute</a>
+        <a href="mailto:contact@openaginglab.org">contact@openaginglab.org</a>
+        <a href="https://github.com/MrZaow/open-aging-dock" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="join.txt" target="_blank">join.txt</a>
+      </div>
+    </footer>"""
+
+
+def _render_dossier_modal() -> str:
+    return """  <div class="modal-backdrop" id="dossierModal" onclick="if(event.target===this) closeDossier()">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="dossierTitle">
+      <div class="modal-head">
+        <strong id="dossierTitle" style="font-size:15.5px">AI Audit Dossier</strong>
+        <button type="button" class="modal-close" onclick="closeDossier()" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="dossierBody"></div>
+    </div>
+  </div>"""
+
+
+_COMMON_CSS = r"""    :root {
+      --bg:#FFFFFF;
+      --card:#FFFFFF;
+      --surface:#F8FAF9;
+      --surface-alt:#F3F6F4;
+      --border:#E5E7EB;
+      --border-strong:#D1D5DB;
+      --text:#111827;
+      --text-2:#374151;
+      --muted:#6B7280;
+      --accent:#059669;
+      --accent-dark:#047857;
+      --accent-hover:#065F46;
+      --accent-soft:#ECFDF5;
+      --accent-border:#A7F3D0;
+      --indigo:#4F46E5;
+      --indigo-soft:#EEF2FF;
+      --indigo-border:#C7D2FE;
+      --warn:#B45309;
+      --warn-soft:#FFFBEB;
+      --warn-border:#FDE68A;
+      --bad:#B91C1C;
+      --bad-soft:#FEF2F2;
+      --bad-border:#FECACA;
+      --sans:'Inter',system-ui,-apple-system,sans-serif;
+      --serif:'Newsreader',Georgia,serif;
+      --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    html, body {
+      margin:0;
+      background:radial-gradient(960px 360px at 50% -140px, rgba(5,150,105,0.055), transparent 72%), var(--bg);
+      color:var(--text);
+      font-family:var(--sans);
+      font-size:15.5px;
+      line-height:1.6;
+      -webkit-font-smoothing:antialiased;
+      overflow-x:clip;
+      -webkit-tap-highlight-color:rgba(5,150,105,.15);
+    }
+    .h-scroll { width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+    code, .mono { font-family:var(--mono); }
+    code { background:var(--surface-alt); border:1px solid var(--border); padding:2px 6px; border-radius:6px; font-size:13px; color:#1F2937; }
+    .sub { color:var(--muted); font-size:14.5px; line-height:1.55; }
+    .sub-mini { color:var(--muted); font-size:13px; line-height:1.5; }
+    .wrap { max-width:1120px; margin:0 auto; padding:32px 28px 64px; }
+    .wrap-wide { max-width:1280px; margin:0 auto; padding:24px 28px 56px; }
+
+    /* Sticky Editorial Navbar */
+    .nav { position:sticky; top:0; z-index:80; background:rgba(255,255,255,.94); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); }
+    .nav-inner { max-width:1180px; margin:0 auto; padding:12px 28px; display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
+    .brand { display:inline-flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); font-weight:700; font-size:17px; letter-spacing:-0.02em; flex-shrink:0; }
+    .brand svg { width:27px; height:27px; flex-shrink:0; }
+    .nav-links { display:flex; align-items:center; gap:26px; flex-wrap:wrap; }
+    .nav-links a { color:var(--text-2); text-decoration:none; font-size:14.5px; font-weight:500; transition:color .15s; }
+    .nav-links a:hover, .nav-links a.active { color:var(--accent-dark); font-weight:600; }
+    .header-right { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+    .nav-btn { padding:7px 15px !important; font-size:13.5px !important; border-radius:9px !important; }
+    .mobile-nav { display:none; border-top:1px solid var(--border); padding:8px 14px; gap:16px; overflow-x:auto; background:rgba(255,255,255,.98); }
+    .mobile-nav a { color:var(--text-2); text-decoration:none; font-size:13.5px; font-weight:500; white-space:nowrap; }
+    .mobile-nav a.active { color:var(--accent-dark); font-weight:700; }
+
+    /* Buttons & Controls */
+    .btn-primary { display:inline-flex; align-items:center; justify-content:center; gap:7px; background:var(--accent-dark); color:#FFFFFF; border:1px solid var(--accent-dark); border-radius:10px; padding:10px 18px; font-size:14.5px; font-weight:600; cursor:pointer; text-decoration:none; transition:background .15s; white-space:nowrap; }
+    .btn-primary:hover { background:var(--accent-hover); }
+    .btn-primary.active { box-shadow:0 0 0 2px #A7F3D0; }
+    .btn-secondary { display:inline-flex; align-items:center; justify-content:center; gap:7px; background:var(--card); color:var(--text); border:1px solid var(--border-strong); border-radius:10px; padding:10px 16px; font-size:14.5px; font-weight:600; cursor:pointer; text-decoration:none; transition:background .15s, border-color .15s; white-space:nowrap; }
+    .btn-secondary:hover { background:var(--surface-alt); border-color:#9CA3AF; }
+    .btn-mini { display:inline-flex; align-items:center; gap:5px; background:var(--card); border:1px solid var(--border-strong); color:var(--text-2); border-radius:8px; padding:6px 12px; font-size:13px; font-weight:600; cursor:pointer; text-decoration:none; vertical-align:middle; transition:border-color .15s, color .15s, background .15s; white-space:nowrap; }
+    .btn-mini:hover { background:var(--accent-soft); border-color:var(--accent); color:var(--accent-dark); }
+
+    .lang-toggle { display:inline-flex; background:var(--surface-alt); border:1px solid var(--border); border-radius:999px; padding:2px; gap:2px; }
+    .lang-btn { background:transparent; border:0; color:var(--muted); border-radius:999px; padding:4px 10px; font-size:12px; font-weight:700; cursor:pointer; }
+    .lang-btn.active { background:var(--card); color:var(--text); box-shadow:0 1px 2px rgba(17,24,39,.08); }
+
+    .live-pill { display:inline-flex; align-items:center; gap:8px; background:var(--accent-soft); border:1px solid var(--accent-border); color:var(--accent-hover); border-radius:999px; padding:6px 14px; font-size:13px; font-weight:600; cursor:pointer; transition:background .15s, border-color .15s; }
+    .live-pill:hover { background:#D1FAE5; border-color:#6EE7B7; }
+    .live-dot { width:8px; height:8px; border-radius:50%; background:#10B981; box-shadow:0 0 0 0 rgba(16,185,129,.6); animation:oadPulse 2s infinite; flex-shrink:0; }
+    .live-dot.idle { background:#9CA3AF; animation:none; box-shadow:none; }
+    @keyframes oadPulse { 0%{box-shadow:0 0 0 0 rgba(16,185,129,.55)} 70%{box-shadow:0 0 0 6px rgba(16,185,129,0)} 100%{box-shadow:0 0 0 0 rgba(16,185,129,0)} }
+
+    /* Page Headers */
+    .page-head { padding:10px 0 24px; border-bottom:1px solid var(--border); margin-bottom:28px; display:flex; justify-content:space-between; align-items:flex-end; gap:18px; flex-wrap:wrap; }
+    .hero-eyebrow { display:inline-flex; align-items:center; gap:7px; font-family:var(--mono); font-size:11.5px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase; color:var(--accent-dark); background:var(--accent-soft); border:1px solid var(--accent-border); padding:4px 12px; border-radius:999px; }
+    .page-head h1 { margin:12px 0 10px; font-family:var(--serif); font-weight:500; font-size:clamp(32px, 4vw, 46px); line-height:1.08; letter-spacing:-0.025em; }
+    .page-head h1 em { font-style:italic; color:var(--accent-dark); font-weight:500; }
+    .page-lead { font-size:16.5px; line-height:1.6; color:var(--text-2); margin:0; max-width:740px; }
+
+    /* Editorial Sections & Cards */
+    .sec-block { margin-bottom:44px; scroll-margin-top:84px; }
+    .sec-head { display:flex; justify-content:space-between; align-items:baseline; gap:14px; flex-wrap:wrap; margin-bottom:16px; }
+    .sec-title { margin:0; font-family:var(--serif); font-weight:500; font-size:clamp(24px, 2.4vw, 30px); letter-spacing:-0.015em; color:var(--text); }
+    .sec-link { color:var(--accent-dark); font-size:14.5px; font-weight:600; text-decoration:none; white-space:nowrap; }
+    .sec-link:hover { text-decoration:underline; }
+    .panel { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:24px; min-width:0; margin-bottom:24px; }
+
+    /* Unified 4-Column KPI Bar */
+    .kpi-strip {
+      display:grid;
+      grid-template-columns:repeat(4, minmax(0, 1fr));
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:14px;
+      margin-bottom:44px;
+      overflow:hidden;
+    }
+    .kpi-cell { padding:22px 24px; border-right:1px solid var(--border); }
+    .kpi-cell:last-child { border-right:0; }
+    .kpi-num { font-family:var(--serif); font-size:36px; font-weight:500; color:var(--text); font-variant-numeric:tabular-nums; line-height:1.1; letter-spacing:-0.02em; }
+    .kpi-label { font-size:13.5px; color:var(--muted); margin-top:6px; font-weight:500; }
+
+    /* Home Hero */
+    .hero-home { max-width:860px; margin:0 auto 38px; padding:18px 0 8px; text-align:center; }
+    .hero-home h1 { margin:16px 0 14px; font-family:var(--serif); font-weight:500; font-size:clamp(38px, 4.8vw, 56px); line-height:1.06; letter-spacing:-0.025em; color:var(--text); }
+    .hero-home h1 em { font-style:italic; color:var(--accent-dark); font-weight:500; }
+    .hero-sub { font-size:17.5px; line-height:1.58; color:var(--text-2); margin:0 auto 26px; max-width:640px; }
+
+    /* Copyable Command Box (zero horizontal scrollbar) */
+    .cmd-box { max-width:740px; margin:0 auto; text-align:left; }
+    .hero-cmd-bar { display:flex; align-items:stretch; background:var(--card); border:1px solid var(--border-strong); border-radius:12px; overflow:hidden; box-shadow:0 4px 18px rgba(17,24,39,.04); }
+    .cmd-mode-slot { display:flex; align-items:center; padding:6px; background:var(--surface); border-right:1px solid var(--border); flex-shrink:0; }
+    .seg-track { display:inline-flex; gap:2px; background:var(--surface-alt); border:1px solid var(--border); border-radius:9px; padding:3px; }
+    .seg-btn { background:transparent; border:0; color:var(--text-2); border-radius:6px; padding:6px 12px; font-size:13px; font-weight:600; cursor:pointer; transition:background .12s, color .12s, box-shadow .12s; white-space:nowrap; }
+    .seg-btn:hover { color:var(--text); }
+    .seg-btn.active { background:#FFFFFF; color:var(--text); box-shadow:0 1px 3px rgba(17,24,39,.10), 0 0 0 1px rgba(17,24,39,.05); }
+    .hero-cmd-text { flex:1; min-width:0; padding:13px 16px; font-family:var(--mono); font-size:13.5px; color:var(--text); white-space:pre-wrap; overflow-wrap:anywhere; word-break:break-word; display:flex; align-items:center; background:#FFFFFF; }
+    .hero-cmd-btn { background:var(--accent-dark); border:0; color:#FFFFFF; padding:13px 20px; font-size:14px; font-weight:600; cursor:pointer; white-space:nowrap; flex-shrink:0; transition:background .15s; }
+    .hero-cmd-btn:hover { background:var(--accent-hover); }
+    .hero-quick-links { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:10px 22px; margin-top:16px; font-size:14px; color:var(--muted); }
+    .hero-quick-links a { color:var(--text-2); font-weight:600; text-decoration:none; }
+    .hero-quick-links a:hover { color:var(--accent-dark); text-decoration:underline; }
+
+    /* Live Panel */
+    .live-panel { background:var(--card); border:1px solid var(--border-strong); border-radius:14px; padding:18px 22px; margin-bottom:24px; display:none; box-shadow:0 8px 24px rgba(17,24,39,.05); }
+    .live-panel.open { display:block; }
+    .live-panel-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:10px; flex-wrap:wrap; }
+
+    /* Active Campaigns & Reserve Strip */
+    .campaigns-3 { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; margin-bottom:16px; }
+    .camp-card-clean { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; display:flex; flex-direction:column; justify-content:space-between; gap:14px; transition:border-color .15s, box-shadow .15s; }
+    .camp-card-clean:hover { border-color:var(--accent-border); box-shadow:0 4px 18px rgba(5,150,105,.06); }
+    .camp-top { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+    .camp-card-clean h3 { margin:0; font-family:var(--serif); font-weight:500; font-size:24px; letter-spacing:-0.015em; color:var(--text); }
+    .camp-desc { margin:0; font-size:14.5px; color:var(--text-2); line-height:1.5; }
+    .camp-stat { font-family:var(--mono); font-size:13px; color:var(--muted); }
+    .camp-link { color:var(--accent-dark); font-weight:600; font-size:14px; text-decoration:none; align-self:flex-start; }
+    .camp-link:hover { text-decoration:underline; }
+
+    .reserve-strip { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:14px 18px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+    .reserve-label { font-family:var(--mono); font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); }
+    .reserve-list { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    .reserve-chip { display:inline-flex; align-items:center; gap:7px; background:var(--card); border:1px solid var(--border); border-radius:8px; padding:6px 12px; text-decoration:none; color:var(--text); font-size:13.5px; font-weight:600; transition:border-color .15s, background .15s; }
+    .reserve-chip:hover { border-color:var(--accent-border); background:var(--accent-soft); color:var(--accent-dark); }
+    .reserve-chip .au { font-family:var(--mono); font-size:12px; color:var(--accent-dark); font-weight:700; }
+
+    /* Home Bench Snapshot */
+    .bench-snap-list { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; }
+    .bench-snap-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px 22px; display:flex; flex-direction:column; gap:10px; }
+    .bench-snap-card:hover { border-color:var(--border-strong); }
+    .bench-snap-stat { font-family:var(--mono); font-size:13.5px; color:var(--accent-dark); font-weight:600; }
+
+    /* Badges & Status Pills */
+    .badge { font-family:var(--mono); font-size:12px; padding:4px 10px; border-radius:999px; border:1px solid var(--border); background:var(--surface-alt); color:var(--text-2); display:inline-flex; align-items:center; gap:5px; }
+    .badge.ok { background:var(--accent-soft); border-color:var(--accent-border); color:var(--accent-hover); font-weight:600; }
+    .badge.warn { background:var(--warn-soft); border-color:var(--warn-border); color:var(--warn); font-weight:600; }
+    .badge.bad { background:var(--bad-soft); border-color:var(--bad-border); color:var(--bad); font-weight:600; }
+    .pill { display:inline-block; padding:3px 9px; border-radius:999px; font-size:12px; font-weight:600; white-space:nowrap; }
+    .pill.ok, .pill.audit-ok, .pill.cand3d { background:var(--accent-soft); color:var(--accent-hover); border:1px solid var(--accent-border); }
+    .pill.warn, .pill.fail { background:var(--warn-soft); color:var(--warn); border:1px solid var(--warn-border); }
+    .pill.audit-rej, .pill.bad { background:var(--bad-soft); color:var(--bad); border:1px solid var(--bad-border); }
+    .pill.audit-other { background:var(--indigo-soft); color:var(--indigo); border:1px solid var(--indigo-border); }
+    .pill.hit { background:#EFF6FF; color:#1D4ED8; border:1px solid #BFDBFE; }
+    .pill.s1, .pill.neutral { background:var(--surface-alt); color:var(--text-2); border:1px solid var(--border); }
+    .pill.md-ok { background:var(--accent-soft); color:var(--accent-hover); border:1px solid var(--accent-border); }
+    .pill.md-warn { background:var(--warn-soft); color:var(--warn); border:1px solid var(--warn-border); }
+    .pill.md-bad { background:var(--bad-soft); color:var(--bad); border:1px solid var(--bad-border); }
+
+    /* Tables */
+    table { width:100%; border-collapse:collapse; font-size:14.5px; }
+    th, td { text-align:left; padding:12px 14px; border-bottom:1px solid var(--border); vertical-align:middle; overflow-wrap:anywhere; }
+    th { color:var(--muted); font-family:var(--mono); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:0.04em; background:var(--surface); }
+    tbody tr:last-child td { border-bottom:0; }
+    .num, .num-col { font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap; }
+    tr.clickable { cursor:pointer; }
+    tr.clickable:hover { background:var(--surface); }
+    tr.selected { background:var(--accent-soft); }
+    .tbl-card { background:var(--card); border:1px solid var(--border); border-radius:14px; overflow:hidden; }
+    .tbl-foot { padding:12px 16px; border-top:1px solid var(--border); background:var(--surface); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; font-size:13.5px; color:var(--muted); }
+
+    .mode-badge { display:inline-block; padding:3px 9px; border-radius:6px; font-size:11.5px; font-weight:700; text-transform:uppercase; font-family:var(--mono); }
+    .mode-cpu { background:#EFF6FF; color:#1D4ED8; border:1px solid #BFDBFE; }
+    .mode-agent { background:var(--indigo-soft); color:var(--indigo); border:1px solid var(--indigo-border); }
+    .mode-gpu { background:var(--accent-soft); color:var(--accent-dark); border:1px solid var(--accent-border); }
+    .gh-handle { color:var(--indigo); text-decoration:none; font-weight:700; }
+    .gh-handle:hover { text-decoration:underline; }
+
+    /* Accordion / Drawers */
+    details.ed-accordion { border:1px solid var(--border); border-radius:12px; background:var(--surface); margin-top:10px; }
+    details.ed-accordion summary { cursor:pointer; list-style:none; padding:12px 16px; font-size:14.5px; font-weight:600; color:var(--text-2); display:flex; justify-content:space-between; align-items:center; gap:10px; }
+    details.ed-accordion summary::-webkit-details-marker { display:none; }
+    details.ed-accordion summary::after { content:"+"; font-family:var(--mono); font-size:16px; color:var(--muted); flex-shrink:0; }
+    details.ed-accordion[open] summary::after { content:"−"; color:var(--accent-dark); }
+    details.ed-accordion[open] summary { color:var(--accent-dark); border-bottom:1px solid var(--border); background:var(--card); border-radius:12px 12px 0 0; }
+    .ed-acc-body { padding:14px 16px; font-size:14px; line-height:1.6; color:var(--text-2); overflow-wrap:anywhere; }
+    .ed-tech-row { margin-top:8px; padding-top:8px; border-top:1px dashed var(--border); }
+    .ed-tech-row:first-child { margin-top:0; padding-top:0; border-top:0; }
+
+    /* Anchor Jump Bar & Filters */
+    .jump-bar { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:24px; }
+    .jump-pill { background:var(--surface); border:1px solid var(--border); color:var(--text-2); border-radius:999px; padding:6px 14px; font-size:13.5px; font-weight:600; text-decoration:none; transition:border-color .15s, background .15s; }
+    .jump-pill:hover { border-color:var(--accent-border); background:var(--accent-soft); color:var(--accent-dark); }
+    .filter-pills { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+    .f-pill { background:var(--surface); border:1px solid var(--border); color:var(--text-2); border-radius:9px; padding:7px 14px; font-size:13.5px; font-weight:600; cursor:pointer; transition:all .12s; }
+    .f-pill:hover { border-color:var(--border-strong); color:var(--text); }
+    .f-pill.active { background:var(--text); border-color:var(--text); color:#FFFFFF; }
+
+    /* Leads & Labs Page */
+    .lab-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:18px; }
+    .lead-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; display:flex; flex-direction:column; gap:14px; transition:border-color .15s; }
+    .lead-card:hover { border-color:var(--border-strong); }
+    .lead-head { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+    .lead-title { font-family:var(--serif); font-size:24px; font-weight:500; color:var(--text); line-height:1.15; }
+    .lead-target { font-family:var(--mono); font-size:12.5px; color:var(--muted); margin-top:4px; }
+    .lead-status { font-size:12.5px; font-weight:600; padding:4px 11px; border-radius:999px; white-space:nowrap; }
+    .lead-status.stock { background:var(--accent-soft); color:var(--accent-hover); border:1px solid var(--accent-border); }
+    .lead-status.custom { background:var(--warn-soft); color:var(--warn); border:1px solid var(--warn-border); }
+    .lead-kpi-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:8px; }
+    .lead-kpi { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:10px 12px; min-width:0; }
+    .lead-kpi-k { font-family:var(--mono); font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); }
+    .lead-kpi-v { font-family:var(--mono); font-size:14.5px; font-weight:700; color:var(--text); margin-top:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .lead-kpi-v.ok { color:var(--accent-dark); }
+    .lead-kpi-v.warn { color:var(--warn); }
+    .lead-kpi-s { font-size:12px; color:var(--muted); margin-top:3px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .lead-summary { display:flex; flex-direction:column; gap:6px; font-size:14.5px; line-height:1.5; color:var(--text-2); }
+    .lead-summary strong { color:var(--text); font-weight:600; }
+    .lead-actions { display:flex; gap:8px; flex-wrap:wrap; align-items:center; padding-top:10px; border-top:1px solid var(--border); }
+    .lab-neg-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; }
+    .lab-neg-item { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:12px 14px; text-decoration:none; color:var(--text); display:flex; flex-direction:column; gap:4px; font-size:13.5px; line-height:1.45; }
+    .lab-neg-item:hover { border-color:var(--border-strong); }
+    .lab-neg-item span { color:var(--text-2); }
+
+    .pack-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; }
+    .pack-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px 22px; display:flex; flex-direction:column; justify-content:space-between; gap:12px; }
+    .pack-head { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
+    .pack-head strong { font-family:var(--serif); font-size:21px; font-weight:500; color:var(--text); }
+    .pack-meta { font-size:14px; color:var(--text-2); line-height:1.5; }
+    .pack-proto { font-size:13.5px; color:var(--muted); background:var(--surface); border:1px solid var(--border); border-radius:9px; padding:9px 12px; }
+
+    .auroc-cell { display:flex; flex-direction:column; gap:6px; min-width:140px; }
+    .auroc-bar { position:relative; height:7px; width:100%; max-width:150px; border-radius:999px; background:var(--surface-alt); border:1px solid var(--border); overflow:visible; }
+    .auroc-fill { height:100%; border-radius:999px; background:var(--accent); }
+    .auroc-fill.bad { background:#DC2626; }
+    .auroc-tick { position:absolute; left:40%; top:-2px; bottom:-2px; width:1.5px; background:var(--text); opacity:.55; }
+
+    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .bib-pre { background:#111827; color:#E5E7EB; font-family:var(--mono); font-size:12.5px; line-height:1.55; padding:14px 16px; border-radius:10px; overflow-x:auto; margin:12px 0; }
+
+    /* Observatory (3D Explorer) */
+    .autobal-bar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 14px; background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:11px 16px; margin-bottom:16px; font-size:13.5px; color:var(--text-2); }
+    .autobal-pill { display:inline-flex; align-items:center; gap:6px; font-family:var(--mono); font-size:12px; font-weight:600; padding:3px 10px; border-radius:999px; background:var(--accent-soft); border:1px solid var(--accent-border); color:var(--accent-dark); }
+    .tabs { display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap; }
+    .tab { background:var(--card); border:1px solid var(--border); color:var(--text-2); padding:8px 14px; border-radius:9px; cursor:pointer; font-weight:600; font-size:13.5px; transition:border-color .15s, background .15s; }
+    .tab:hover { border-color:var(--border-strong); background:var(--surface-alt); }
+    .tab.active { border-color:var(--accent-dark); background:var(--accent-soft); color:var(--accent-hover); }
+    .grid { display:grid; grid-template-columns: 1.1fr 0.9fr; gap:20px; align-items:start; }
+    .viewer-panel { position:sticky; top:76px; scroll-margin-top:80px; }
+    .rationale { color:var(--text-2); font-size:14.5px; line-height:1.55; margin-bottom:12px; }
+    .badges { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+    .filter-bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; margin-bottom:12px; }
+    .filter-chips { display:flex; gap:6px; flex-wrap:wrap; }
+    .f-chip { background:var(--surface-alt); border:1px solid var(--border); color:var(--text-2); border-radius:8px; padding:6px 11px; font-size:13px; font-weight:600; cursor:pointer; }
+    .f-chip.active { background:var(--text); border-color:var(--text); color:#FFFFFF; }
+    .f-count { opacity:.8; font-size:12px; margin-left:3px; font-variant-numeric:tabular-nums; }
+    .search-input { background:var(--surface); border:1px solid var(--border-strong); color:var(--text); border-radius:8px; padding:7px 11px; font-size:13.5px; min-width:215px; flex:0 1 250px; }
+    .search-input:focus { outline:none; border-color:var(--accent); background:var(--card); }
+    .table-wrap { max-height:520px; overflow-y:auto; overflow-x:hidden; border:1px solid var(--border); border-radius:10px; background:var(--card); }
+    .table-wrap table { width:100%; table-layout:fixed; border-collapse:collapse; font-size:14px; }
+    .table-wrap thead th { position:sticky; top:0; background:var(--surface); z-index:2; border-bottom:1px solid var(--border-strong); padding:10px 10px; font-size:11.5px; white-space:nowrap; }
+    .table-wrap th.col-mol { width:34%; }
+    .table-wrap th.col-score { width:15%; }
+    .table-wrap th.col-status { width:51%; }
+    .table-wrap tbody td { padding:10px 10px; border-bottom:1px solid var(--border); vertical-align:middle; }
+    .mol-name { font-weight:700; white-space:normal; overflow-wrap:anywhere; line-height:1.3; display:block; color:var(--text); font-size:14.5px; }
+    .mol-sub { display:block; color:var(--muted); font-size:12.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; margin-top:2px; }
+    .status-cell { display:flex; flex-wrap:wrap; gap:5px; align-items:center; }
+    .table-footer { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-top:12px; font-size:13px; color:var(--muted); }
+    .pager { display:flex; gap:8px; align-items:center; }
+    .pager-btn { background:var(--card); border:1px solid var(--border-strong); color:var(--text-2); border-radius:7px; padding:5px 11px; font-size:12.5px; font-weight:600; cursor:pointer; }
+    .pager-btn:hover:not(:disabled) { border-color:var(--accent); background:var(--accent-soft); color:var(--accent-dark); }
+    .pager-btn:disabled { opacity:.4; cursor:not-allowed; }
+    #viewer3d { width:100%; height:460px; position:relative; border-radius:12px; overflow:hidden; border:1px solid var(--border); background:#F3F7F6; }
+    .pose-meta { margin-top:14px; font-size:14px; color:var(--text-2); line-height:1.55; }
+    .pose-legend { display:flex; flex-wrap:wrap; align-items:center; gap:12px; font-size:12.5px; color:var(--muted); margin-bottom:10px; padding-bottom:10px; border-bottom:1px solid var(--border); }
+    .leg-item { display:inline-flex; align-items:center; gap:6px; }
+    .leg-dot { width:9px; height:9px; border-radius:50%; display:inline-block; flex-shrink:0; }
+    .pose-title-row { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+    .pose-title-row strong { font-family:var(--serif); font-size:21px; font-weight:500; color:var(--text); }
+    .pose-cards { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; margin:10px 0 12px; }
+    .pose-card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:10px 12px; }
+    .pose-card.ok { background:var(--accent-soft); border-color:var(--accent-border); }
+    .pose-card.warn { background:var(--warn-soft); border-color:var(--warn-border); }
+    .pose-card.bad { background:var(--bad-soft); border-color:var(--bad-border); }
+    .pose-card-k { font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:0.03em; color:var(--muted); font-weight:600; }
+    .pose-card-v { font-size:14px; font-weight:700; color:var(--text); margin-top:3px; line-height:1.25; }
+    .pose-card-sub { font-family:var(--mono); font-size:12px; color:var(--text-2); margin-top:4px; }
+    .pose-audit-box, .pose-lab-box { font-size:13.5px; line-height:1.5; color:var(--text-2); background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:10px 12px; margin-bottom:10px; }
+    .pose-lab-head { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:4px; }
+    .pose-lab-links { display:flex; gap:12px; flex-wrap:wrap; margin-top:6px; font-weight:600; }
+    .pose-lab-links a { color:var(--accent-dark); text-decoration:none; }
+    .pose-actions { display:flex; gap:8px; flex-wrap:wrap; margin:10px 0 6px; }
+
+    /* Method & Join Pages */
+    .funnel-grid { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:12px; margin-bottom:24px; }
+    .funnel-step { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 15px; display:flex; flex-direction:column; gap:6px; }
+    .funnel-num { font-family:var(--mono); font-size:11.5px; font-weight:700; color:var(--accent-dark); text-transform:uppercase; letter-spacing:0.04em; }
+    .funnel-step strong { font-size:15px; color:var(--text); line-height:1.3; }
+    .funnel-step span { font-size:13.5px; color:var(--text-2); line-height:1.45; }
+    .callout-emerald { background:var(--accent-soft); border:1px solid var(--accent-border); border-radius:14px; padding:18px 22px; margin-bottom:28px; color:var(--accent-hover); font-size:15.5px; line-height:1.6; }
+    .callout-emerald strong { color:var(--accent-hover); }
+
+    .join-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:26px 28px; margin-bottom:24px; box-shadow:0 4px 20px rgba(17,24,39,.035); }
+    .join-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:12px; }
+    .adv-toggle { background:transparent; border:0; color:var(--muted); font-size:13.5px; font-weight:600; cursor:pointer; padding:5px 10px; border-radius:8px; }
+    .adv-toggle:hover { color:var(--text); background:var(--surface-alt); }
+    .join-options { display:none; flex-wrap:wrap; align-items:center; gap:12px; margin-top:14px; padding-top:14px; border-top:1px solid var(--border); }
+    .join-options.open { display:flex; }
+    .handle-input { background:var(--surface); border:1px solid var(--border-strong); color:var(--text); border-radius:8px; padding:8px 12px; font-size:14px; min-width:210px; flex:0 1 260px; }
+    .handle-input:focus { outline:none; border-color:var(--accent); background:var(--card); }
+    .opt-select { background:var(--surface); border:1px solid var(--border-strong); color:var(--text); border-radius:8px; padding:7px 11px; font-size:13.5px; font-weight:600; cursor:pointer; }
+    .os-switch { background:none; border:0; color:var(--accent-dark); cursor:pointer; font-size:13.5px; font-weight:600; padding:0; text-decoration:underline; }
+    .reassure-3 { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; margin-bottom:32px; }
+    .reassure-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:18px 20px; }
+    .reassure-card h3 { margin:0 0 6px; font-size:16px; font-weight:700; color:var(--text); }
+    .reassure-card p { margin:0; font-size:14.5px; color:var(--text-2); line-height:1.55; }
+
+    .cta-box { background:var(--surface); border:1px solid var(--border-strong); border-radius:14px; padding:22px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; margin-top:28px; }
+
+    /* Modal */
+    .modal-backdrop { position:fixed; inset:0; background:rgba(17,24,39,.55); backdrop-filter:blur(4px); display:none; align-items:center; justify-content:center; padding:20px; z-index:999; }
+    .modal-backdrop.open { display:flex; }
+    .modal-card { background:var(--card); border:1px solid var(--border-strong); border-radius:16px; max-width:860px; width:100%; max-height:85vh; display:flex; flex-direction:column; box-shadow:0 24px 64px rgba(17,24,39,.22); }
+    .modal-head { padding:16px 22px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; gap:10px; }
+    .modal-close { background:var(--surface-alt); border:1px solid var(--border); color:var(--text); border-radius:8px; padding:5px 11px; font-size:14px; cursor:pointer; }
+    .modal-close:hover { background:var(--border); }
+    .modal-body { padding:22px 26px; overflow-y:auto; font-size:14.5px; line-height:1.65; color:var(--text-2); }
+    .modal-body h1, .modal-body h2, .modal-body h3 { color:var(--text); font-family:var(--serif); margin:16px 0 8px; }
+    .modal-body hr { border:0; border-top:1px solid var(--border); margin:14px 0; }
+    .modal-body ul { padding-left:20px; margin:6px 0; }
+    .modal-body a { color:var(--accent-dark); }
+
+    /* Footer */
+    .site-footer { margin-top:44px; padding-top:22px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; font-size:13.5px; color:var(--muted); }
+    .footer-links { display:flex; flex-wrap:wrap; gap:18px; align-items:center; }
+    .footer-links a { color:var(--text-2); text-decoration:none; font-weight:500; }
+    .footer-links a:hover { color:var(--accent-dark); text-decoration:underline; }
+
+    @media (max-width: 1024px) {
+      .grid { grid-template-columns:1fr; }
+      .viewer-panel { position:static; }
+      .pack-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+      .funnel-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 900px) {
+      .nav-links { display:none; }
+      .mobile-nav { display:flex; }
+      .campaigns-3, .bench-snap-list, .lab-grid, .two-col, .reassure-3 { grid-template-columns:1fr; }
+      .kpi-strip { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+      .kpi-cell { border-bottom:1px solid var(--border); }
+    }
+    @media (max-width: 720px) {
+      .nav-inner { padding:10px 14px; }
+      .wrap, .wrap-wide { padding:18px 14px 44px; }
+      .col-hide-md { display:none; }
+      .hero-cmd-bar { flex-direction:column; }
+      .cmd-mode-slot { border-right:0; border-bottom:1px solid var(--border); }
+      .hero-cmd-btn { width:100%; min-height:44px; }
+      .lead-kpi-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+      .pack-grid, .funnel-grid, .lab-neg-grid, .pose-cards { grid-template-columns:1fr; }
+      .kpi-num { font-size:28px; }
+      #viewer3d { height:320px; }
+      th, td { padding:10px 10px; font-size:13.5px; }
+    }"""
+
+
+_COMMON_JS = r"""const DATA = window.OAD_DATA;
+const OAD_DESK_URL = __OAD_DESK_URL__;
+const OAD_DESK_KEY = __OAD_DESK_KEY__;
+let activeLang = (() => {
+  try {
+    const saved = localStorage.getItem("oad_lang");
+    if (saved === "en" || saved === "fr") return saved;
+  } catch (_e) {}
+  return /^fr/i.test(navigator.language || "") ? "fr" : "en";
+})();
+
+const COMMON_I18N = {
+  en: {
+    navHome: "Home",
+    navResults: "Leads & Labs",
+    navObservatory: "3D Explorer",
+    navMethod: "Method",
+    navContribute: "Contribute",
+    footerTag: "Open-source computational & AI longevity lab",
+    updatedPrefix: "Updated: ",
+    copied: "Copied ✓",
+    btnDossier: "📄 Dossier",
+    btnReadDossier: "📄 AI Audit Dossier",
+    btnSharePose: "🔗 Share 3D Pose"
+  },
+  fr: {
+    navHome: "Accueil",
+    navResults: "Leads & Labos",
+    navObservatory: "Explorateur 3D",
+    navMethod: "Méthode",
+    navContribute: "Contribuer",
+    footerTag: "Laboratoire ouvert de chimie computationnelle & IA",
+    updatedPrefix: "Mis à jour : ",
+    copied: "Copié ✓",
+    btnDossier: "📄 Dossier",
+    btnReadDossier: "📄 Dossier d'audit IA",
+    btnSharePose: "🔗 Partager pose 3D"
+  }
+};
+
+function mergeI18n(pageDict) {
+  return {
+    en: Object.assign({}, COMMON_I18N.en, pageDict.en || {}),
+    fr: Object.assign({}, COMMON_I18N.fr, pageDict.fr || {})
+  };
+}
+
+function t(key) {
+  const dict = I18N[activeLang] || I18N.en;
+  return dict[key] !== undefined ? dict[key] : (I18N.en[key] ?? key);
+}
+
+function applyStaticI18n() {
+  document.documentElement.lang = activeLang;
+  document.querySelectorAll(".lang-btn[data-lang]").forEach(el => {
+    el.classList.toggle("active", el.getAttribute("data-lang") === activeLang);
+  });
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    el.textContent = t(el.getAttribute("data-i18n"));
+  });
+  document.querySelectorAll("[data-i18n-html]").forEach(el => {
+    el.innerHTML = t(el.getAttribute("data-i18n-html"));
+  });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+    el.placeholder = t(el.getAttribute("data-i18n-placeholder"));
+  });
+  document.querySelectorAll("[data-i18n-title]").forEach(el => {
+    el.title = t(el.getAttribute("data-i18n-title"));
+  });
+}
+
+function setLang(lang) {
+  activeLang = (lang === "fr") ? "fr" : "en";
+  try { localStorage.setItem("oad_lang", activeLang); } catch (_e) {}
+  applyStaticI18n();
+  if (typeof onLangChanged === "function") onLangChanged();
+}
+
+function escHtml(val) {
+  return String(val ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
+}
+
+function sanitizeHandle(raw) {
+  return String(raw || "").trim().replace(/[^A-Za-z0-9@._-]/g, "").slice(0, 32);
+}
+
+function formatContributorName(name) {
+  const s = String(name || "");
+  const m = /^@([A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?)$/.exec(s);
+  if (m) {
+    return `<a class="gh-handle" href="https://github.com/${encodeURIComponent(m[1])}" target="_blank" rel="noopener noreferrer">${escHtml(s)}</a>`;
+  }
+  return `<strong>${escHtml(s)}</strong>`;
+}
+
+function getSiteBase() {
+  if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+    const cleanPath = window.location.pathname
+      .replace(/\/(?:index|observatory|results|method|wetlab|join)\.html$/, "")
+      .replace(/\/+$/, "");
+    return window.location.origin + cleanPath;
+  }
+  return "https://openaginglab.org";
+}
+
+function formatAgo(isoStr) {
+  if (!isoStr) return "-";
+  const sec = Math.max(0, Math.round((Date.now() - Date.parse(isoStr)) / 1000));
+  if (activeLang === "fr") {
+    if (sec < 60) return `il y a ${sec}s`;
+    if (sec < 3600) return `il y a ${Math.round(sec / 60)} min`;
+    return `il y a ${Math.round(sec / 3600)} h`;
+  }
+  if (sec < 60) return `${sec}s ago`;
+  if (sec < 3600) return `${Math.round(sec / 60)}m ago`;
+  return `${Math.round(sec / 3600)}h ago`;
+}
+
+function deskHeaders() {
+  const headers = { "apikey": OAD_DESK_KEY, "Content-Type": "application/json" };
+  if (OAD_DESK_KEY.startsWith("eyJ")) headers["Authorization"] = "Bearer " + OAD_DESK_KEY;
+  return headers;
+}
+
+async function refreshTargetTotals() {
+  if (!DATA || !OAD_DESK_URL || !OAD_DESK_KEY) return;
+  try {
+    const resp = await fetch(`${OAD_DESK_URL}/rest/v1/rpc/oad_target_totals`, {
+      method: "POST",
+      headers: deskHeaders(),
+      body: "{}"
+    });
+    if (!resp.ok) return;
+    const rows = await resp.json();
+    if (!Array.isArray(rows)) return;
+    const byTid = new Map(rows.map(r => [r.target_id, r]));
+    let changed = false;
+    for (const trg of DATA.targets || []) {
+      const row = byTid.get(trg.target_id);
+      if (row && (row.docked_total || 0) > (trg.docked_count || 0)) {
+        trg.docked_count = row.docked_total;
+        changed = true;
+      }
+    }
+    if (DATA.summary && Array.isArray(DATA.targets)) {
+      const sumTargets = DATA.targets.reduce((acc, trg) => acc + (trg.docked_count || 0), 0);
+      if (sumTargets > (DATA.summary.total_docked || 0)) {
+        DATA.summary.total_docked = sumTargets;
+        changed = true;
+      }
+    }
+    if (changed) {
+      if (typeof renderTabs === "function") renderTabs();
+      if (typeof renderCampaignLines === "function") renderCampaignLines();
+      if (typeof renderSummaryStats === "function") renderSummaryStats();
+    }
+  } catch (_e) {}
+}
+
+function mergeContributorsData(lastLb) {
+  const merged = new Map();
+  if (DATA && Array.isArray(DATA.contributors)) {
+    for (const c of DATA.contributors) {
+      const vsubs = c.verified_submissions || 0;
+      merged.set(c.node_name, {
+        node_name: c.node_name, mode: "cpu", os: "", cores: 0, docked_count: 0,
+        verified_subs: vsubs, pearls_desk: 0, gpu_md_count: 0, audits_count: 0,
+        points: vsubs * 10, active: false, last_seen_at: ""
+      });
+    }
+  }
+  if (lastLb && Array.isArray(lastLb.leaderboard)) {
+    for (const row of lastLb.leaderboard) {
+      const prev = merged.get(row.node_name) || { verified_subs: 0, points: 0 };
+      const gpuCnt = row.gpu_md_count || 0;
+      const audCnt = row.audits_count || 0;
+      const dockCnt = row.docked_count || 0;
+      const pearlCnt = row.pearls_count || 0;
+      const fallbackPts = Math.floor(dockCnt / 100) + pearlCnt * 10 + gpuCnt * 25 + audCnt * 50;
+      const pts = (typeof row.points === "number" ? row.points : fallbackPts);
+      merged.set(row.node_name, {
+        node_name: row.node_name, mode: row.mode || "cpu", os: row.os || "", cores: row.cores || 0,
+        docked_count: dockCnt, verified_subs: prev.verified_subs || 0, pearls_desk: pearlCnt,
+        gpu_md_count: gpuCnt, audits_count: audCnt, points: Math.max(pts, prev.points || 0),
+        active: !!row.active, last_seen_at: row.last_seen_at || ""
+      });
+    }
+  }
+  return Array.from(merged.values()).sort((a, b) => {
+    if (a.active !== b.active) return a.active ? -1 : 1;
+    if ((b.points || 0) !== (a.points || 0)) return (b.points || 0) - (a.points || 0);
+    return (b.docked_count || 0) - (a.docked_count || 0);
+  });
+}
+
+const AD_ELEM = {
+  A: "C", C: "C",
+  N: "N", NA: "N", NS: "N",
+  O: "O", OA: "O", OS: "O",
+  S: "S", SA: "S",
+  H: "H", HD: "H", HS: "H",
+  P: "P", F: "F",
+  CL: "CL", Cl: "CL",
+  BR: "BR", Br: "BR",
+  I: "I", FE: "FE", ZN: "ZN", MG: "MG", CA: "CA", MN: "MN"
+};
+
+function pdbqtToCleanPdb(txt) {
+  const lines = String(txt || "").split(/\r?\n/);
+  const out = [];
+  let sx = 0, sy = 0, sz = 0, count = 0;
+  for (const raw of lines) {
+    const head = raw.slice(0, 6);
+    if (head === "ENDMDL") break;
+    if (head !== "ATOM  " && head !== "HETATM") continue;
+    const x = parseFloat(raw.slice(30, 38));
+    const y = parseFloat(raw.slice(38, 46));
+    const z = parseFloat(raw.slice(46, 54));
+    if (Number.isFinite(x) && Number.isFinite(y) && Number.isFinite(z)) {
+      sx += x; sy += y; sz += z; count += 1;
+    }
+    const rawType = raw.slice(76, 79).trim().toUpperCase();
+    const fallback = raw.slice(12, 16).replace(/[^A-Za-z]/g, "").slice(0, 2).toUpperCase();
+    const elem = AD_ELEM[rawType] || AD_ELEM[fallback] || (rawType ? rawType.slice(0, 2) : "C");
+    const fixed = ("HETATM" + raw.slice(6, 66)).padEnd(76, " ") + elem.padStart(2, " ");
+    out.push(fixed);
+  }
+  out.push("END");
+  return {
+    pdb: out.join("\n"),
+    count,
+    center: count > 0 ? { x: sx / count, y: sy / count, z: sz / count } : null
+  };
+}
+
+function formatInlineMd(raw) {
+  let s = escHtml(raw);
+  s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
+  s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+  s = s.replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, '$1<a href="$2" target="_blank" rel="noopener noreferrer">$2</a>');
+  return s;
+}
+
+function renderMarkdown(md) {
+  const lines = String(md || "").replace(/\r\n/g, "\n").split("\n");
+  let out = [];
+  let inList = false;
+  let inTable = false;
+  const closeBlocks = () => {
+    if (inList) { out.push("</ul>"); inList = false; }
+    if (inTable) { out.push("</tbody></table></div>"); inTable = false; }
+  };
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    const trim = line.trim();
+    if (!trim) { closeBlocks(); continue; }
+    if (/^---+$/.test(trim)) { closeBlocks(); out.push("<hr>"); continue; }
+    if (trim.startsWith("### ")) { closeBlocks(); out.push(`<h3>${formatInlineMd(trim.slice(4))}</h3>`); continue; }
+    if (trim.startsWith("## ")) { closeBlocks(); out.push(`<h2>${formatInlineMd(trim.slice(3))}</h2>`); continue; }
+    if (trim.startsWith("# ")) { closeBlocks(); out.push(`<h1>${formatInlineMd(trim.slice(2))}</h1>`); continue; }
+    if (trim.startsWith("|") && trim.endsWith("|")) {
+      const cells = trim.slice(1, -1).split("|").map(c => c.trim());
+      if (cells.every(c => /^:?-{2,}:?$/.test(c))) continue;
+      if (!inTable) {
+        closeBlocks();
+        const nextLine = (lines[i + 1] || "").trim();
+        const isHeader = nextLine.startsWith("|") && /-{2,}/.test(nextLine);
+        out.push('<div class="h-scroll"><table>');
+        if (isHeader) {
+          out.push("<thead><tr>" + cells.map(c => `<th>${formatInlineMd(c)}</th>`).join("") + "</tr></thead><tbody>");
+        } else {
+          out.push("<tbody><tr>" + cells.map(c => `<td>${formatInlineMd(c)}</td>`).join("") + "</tr>");
+        }
+        inTable = true;
+      } else {
+        out.push("<tr>" + cells.map(c => `<td>${formatInlineMd(c)}</td>`).join("") + "</tr>");
+      }
+      continue;
+    }
+    if (/^[-*]\s+/.test(trim)) {
+      if (inTable) { out.push("</tbody></table></div>"); inTable = false; }
+      if (!inList) { out.push("<ul>"); inList = true; }
+      out.push(`<li>${formatInlineMd(trim.replace(/^[-*]\s+/, ""))}</li>`);
+      continue;
+    }
+    closeBlocks();
+    out.push(`<p>${formatInlineMd(trim)}</p>`);
+  }
+  closeBlocks();
+  return out.join("\n");
+}
+
+function openDossier(molId) {
+  const md = DATA && DATA.dossiers ? DATA.dossiers[molId] : "";
+  if (!md) return;
+  document.getElementById("dossierTitle").textContent = `AI Audit Dossier — ${molId}`;
+  document.getElementById("dossierBody").innerHTML = renderMarkdown(md);
+  document.getElementById("dossierModal").classList.add("open");
+}
+
+function closeDossier() {
+  const el = document.getElementById("dossierModal");
+  if (el) el.classList.remove("open");
+}
+window.addEventListener("keydown", e => { if (e.key === "Escape") closeDossier(); });"""
+
+
+def _render_head(title: str, desc: str, canonical: str, og_type: str = "website", need_3dmol: bool = True, redirect_query: bool = False) -> str:
+    redir = (
+        '\n  <script>if(/[?&](target|mol)=/.test(location.search))location.replace("observatory.html"+location.search);</script>'
+        if redirect_query else ""
+    )
+    tdmol = '\n  <script src="https://3Dmol.org/build/3Dmol-min.js"></script>' if need_3dmol else ""
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <meta name="description" content="{desc}" />
+  <link rel="canonical" href="{canonical}" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <meta property="og:url" content="{canonical}" />
+  <meta property="og:title" content="{title}" />
+  <meta property="og:description" content="{desc}" />
+  <meta property="og:image" content="https://openaginglab.org/og-image.jpg" />
+  <meta property="og:type" content="{og_type}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://openaginglab.org/og-image.jpg" />{redir}
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />{tdmol}
+  <script src="site_data.js"></script>
+  <style>
+{_COMMON_CSS}
+  </style>
+</head>"""
+
+
+def _build_index_html() -> str:
+    head = _render_head(
+        "OpenAgingLab — Open Drug Discovery for Healthy Aging",
+        "Distributed 3D physics simulations (AutoDock Vina + OpenMM 310 K) and AI audits producing open, wet-lab ready aging leads.",
+        "https://openaginglab.org/",
+        og_type="website",
+        need_3dmol=False,
+        redirect_query=True,
+    )
+    return head + "\n<body>\n" + _render_nav("home") + r"""
+  <div class="wrap">
+    <div class="live-panel" id="liveNodesPanel">
+      <div class="live-panel-head">
+        <strong style="font-size:15px" data-i18n="liveHead">Active contributors (last 20 min)</strong>
+        <span class="sub" id="livePanelSummary"></span>
+      </div>
+      <div class="h-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="colContrib">Contributor</th>
+              <th data-i18n="colMode">Mode</th>
+              <th class="col-hide-md" data-i18n="colMachine">Machine / Model</th>
+              <th data-i18n="colWork">Target &amp; Shard</th>
+              <th class="col-hide-md" data-i18n="colSession">Session</th>
+              <th data-i18n="colLastSeen">Signal</th>
+            </tr>
+          </thead>
+          <tbody id="liveNodesBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <section class="hero-home">
+      <button type="button" class="live-pill" id="livePill" onclick="toggleLivePanel()" data-i18n-title="livePillTitle" title="View active contributors">
+        <span class="live-dot idle" id="liveDot"></span>
+        <span id="livePillText">Connecting…</span>
+      </button>
+      <h1 data-i18n-html="heroTitleHtml">Open drug discovery for <em>healthy aging.</em></h1>
+      <p class="hero-sub" data-i18n="heroSub">Distributed 3D physics simulations and AI audits producing open, wet-lab ready leads.</p>
+
+      <div class="cmd-box">
+        <div class="hero-cmd-bar">
+          <div class="cmd-mode-slot">
+            <div class="seg-track" role="group" aria-label="Quick start mode">
+              <button type="button" class="seg-btn active" data-qmode="agent" onclick="setQuickMode('agent')" data-i18n="tabAgent">AI Agent</button>
+              <button type="button" class="seg-btn" data-qmode="pc" onclick="setQuickMode('pc')" data-i18n="tabPc">My PC</button>
+            </div>
+          </div>
+          <div class="hero-cmd-text" id="quickCmd"></div>
+          <button type="button" class="hero-cmd-btn" id="quickCopyBtn" onclick="copyQuickCmd()">Copy</button>
+        </div>
+        <div class="hero-quick-links">
+          <a href="join.html" data-i18n="linkJoinFull">All hardware options &amp; live queue →</a>
+          <span>·</span>
+          <a href="results.html" data-i18n="linkResults">Explore Leads &amp; Lab Packs →</a>
+          <span>·</span>
+          <a href="observatory.html" data-i18n="link3d">Open 3D Explorer</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="kpi-strip" id="summaryStats"></div>
+
+    <section class="sec-block">
+      <div class="sec-head">
+        <h2 class="sec-title" data-i18n="secTargets">Active targets</h2>
+        <a class="sec-link" href="results.html#benchmarks" data-i18n="allBenchLink">All 11 benchmarks →</a>
+      </div>
+      <div class="campaigns-3">
+        <div class="camp-card-clean">
+          <div class="camp-top">
+            <h3>15-PGDH</h3>
+            <span class="badge ok" data-i18n="c1Badge">2 Leads</span>
+          </div>
+          <p class="camp-desc" data-i18n="c1Desc">Muscle regeneration · Losmapimod (CAS in stock) &amp; AI_PERI_08.</p>
+          <div class="camp-stat" id="pgdhLiveLine"></div>
+          <a class="camp-link" href="results.html#lab-ready" data-i18n="viewLeadPack">View lead &amp; Pack →</a>
+        </div>
+
+        <div class="camp-card-clean">
+          <div class="camp-top">
+            <h3>NLRP3</h3>
+            <span class="badge ok" data-i18n="c2Badge">1 Lead</span>
+          </div>
+          <p class="camp-desc" data-i18n="c2Desc">Inflammaging (IL-1β) · Sulfur-free NLRP3_W3_12 (1.48 Å MD).</p>
+          <div class="camp-stat" id="nlrp3LiveLine"></div>
+          <a class="camp-link" href="results.html#lab-ready" data-i18n="viewLeadPack">View lead &amp; Pack →</a>
+        </div>
+
+        <div class="camp-card-clean">
+          <div class="camp-top">
+            <h3>CD38</h3>
+            <span class="badge ok" data-i18n="c3Badge">1 Lead</span>
+          </div>
+          <p class="camp-desc" data-i18n="c3Desc">NAD+ &amp; metabolism · Phthalazinone CD38_W3_02 (3×2 ns MD).</p>
+          <div class="camp-stat" id="cd38LiveLine"></div>
+          <a class="camp-link" href="results.html#lab-ready" data-i18n="viewLeadPack">View lead &amp; Pack →</a>
+        </div>
+      </div>
+      <div class="reserve-strip" id="reserveStrip"></div>
+    </section>
+
+    <section class="sec-block">
+      <div class="sec-head">
+        <h2 class="sec-title" data-i18n="secBench">Ready for the bench</h2>
+        <a class="sec-link" href="results.html" data-i18n="allLeadsLink">All leads, CAS hits &amp; Lab Packs →</a>
+      </div>
+      <div class="bench-snap-list" id="benchSnapGrid"></div>
+    </section>
+
+    <section class="sec-block" style="margin-bottom:18px">
+      <div class="sec-head">
+        <h2 class="sec-title" data-i18n="secContrib">Top contributors</h2>
+        <a class="sec-link" href="join.html" data-i18n="fullLbLink">Full leaderboard &amp; Join →</a>
+      </div>
+      <div class="tbl-card">
+        <div class="h-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:52px">#</th>
+                <th data-i18n="colContrib">Contributor</th>
+                <th data-i18n="colMode">Mode</th>
+                <th data-i18n="colContribs">Contributions (CPU · GPU · AI)</th>
+                <th data-i18n="colPoints">Points</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboardBody"></tbody>
+          </table>
+        </div>
+        <div class="tbl-foot">
+          <span id="lbSummary"></span>
+          <button type="button" class="btn-mini" id="lbMoreBtn" onclick="toggleHomeLbMore()" style="display:none" data-i18n="lbMore">Show top 15 ↓</button>
+        </div>
+      </div>
+    </section>
+
+""" + _render_footer() + r"""
+  </div>
+
+<script>
+""" + _COMMON_JS + r"""
+let activeQuickMode = "agent";
+const detectedOs = /Windows/i.test(navigator.userAgent || "") ? "win" : "unix";
+let lastLeaderboard = null;
+let lastLiveStatus = null;
+let lbLimit = 5;
+
+const I18N = mergeI18n({
+  en: {
+    livePillTitle: "View active contributors",
+    liveHead: "Active contributors (last 20 min)",
+    colContrib: "Contributor",
+    colMode: "Mode",
+    colMachine: "Machine / Model",
+    colWork: "Target & Shard",
+    colSession: "Session",
+    colLastSeen: "Signal",
+    colContribs: "Contributions (CPU · GPU · AI)",
+    colPoints: "Points",
+    heroTitleHtml: "Open drug discovery for <em>healthy aging.</em>",
+    heroSub: "Distributed 3D physics simulations and AI audits producing open, wet-lab ready leads.",
+    tabAgent: "AI Agent",
+    tabPc: "My PC",
+    copyBtn: "Copy",
+    linkJoinFull: "All hardware options & live queue →",
+    linkResults: "Explore Leads & Lab Packs →",
+    link3d: "Open 3D Explorer",
+    secTargets: "Active targets",
+    allBenchLink: "All 11 benchmarks →",
+    c1Badge: "2 Leads",
+    c1Desc: "Muscle regeneration · Losmapimod (CAS in stock) & AI_PERI_08.",
+    c2Badge: "1 Lead",
+    c2Desc: "Inflammaging (IL-1β) · Sulfur-free NLRP3_W3_12 (1.48 Å MD).",
+    c3Badge: "1 Lead",
+    c3Desc: "NAD+ & metabolism · Phthalazinone CD38_W3_02 (3×2 ns MD).",
+    viewLeadPack: "View lead & Pack →",
+    secBench: "Ready for the bench",
+    allLeadsLink: "All leads, CAS hits & Lab Packs →",
+    secContrib: "Top contributors",
+    fullLbLink: "Full leaderboard & Join →",
+    lbMore: "Show top 15 ↓",
+    lbLess: "Show top 5 ↑",
+    lbEmptyRow: "No contributors recorded yet.",
+    dockedKpi: "Verified dockings",
+    targetsKpi: "Validated targets",
+    casKpi: "In-stock CAS hits",
+    packsKpi: "Lab Packs (.zip)",
+    deskOffline: "Desk offline",
+    deskUnavail: "Live status unavailable",
+    zeroActivePill: "Open network · Ready for CPU, GPU, or AI nodes",
+    zeroActiveSub: "No contributor seen in the last 20 minutes",
+    zeroActiveRow: "No active PC or AI agent right now. Run the command above to appear here."
+  },
+  fr: {
+    livePillTitle: "Voir les contributeurs actifs",
+    liveHead: "Contributeurs actifs (20 dernières min)",
+    colContrib: "Contributeur",
+    colMode: "Mode",
+    colMachine: "Machine / Modèle",
+    colWork: "Cible & Shard",
+    colSession: "Session",
+    colLastSeen: "Signal",
+    colContribs: "Contributions (CPU · GPU · IA)",
+    colPoints: "Points",
+    heroTitleHtml: "Découverte ouverte contre le <em>vieillissement.</em>",
+    heroSub: "Simulations physiques 3D distribuées et audits IA produisant des candidats ouverts prêts pour la paillasse.",
+    tabAgent: "Agent IA",
+    tabPc: "Mon PC",
+    copyBtn: "Copier",
+    linkJoinFull: "Options matérielles & file en direct →",
+    linkResults: "Explorer Leads & Packs Labo →",
+    link3d: "Ouvrir l'Explorateur 3D",
+    secTargets: "Cibles actives",
+    allBenchLink: "Les 11 benchmarks →",
+    c1Badge: "2 Leads",
+    c1Desc: "Régénération musculaire · Losmapimod (CAS en stock) & AI_PERI_08.",
+    c2Badge: "1 Lead",
+    c2Desc: "Inflammaging (IL-1β) · NLRP3_W3_12 sans soufre (MD 1,48 Å).",
+    c3Badge: "1 Lead",
+    c3Desc: "NAD+ & métabolisme · Phtalazinone CD38_W3_02 (MD 3×2 ns).",
+    viewLeadPack: "Voir lead & Pack →",
+    secBench: "Prêts pour la paillasse",
+    allLeadsLink: "Tous les leads, hits CAS & Packs →",
+    secContrib: "Meilleurs contributeurs",
+    fullLbLink: "Classement complet & Rejoindre →",
+    lbMore: "Afficher le top 15 ↓",
+    lbLess: "Réduire au top 5 ↑",
+    lbEmptyRow: "Aucun contributeur enregistré pour l'instant.",
+    dockedKpi: "Dockings vérifiés",
+    targetsKpi: "Cibles validées",
+    casKpi: "Hits CAS en stock",
+    packsKpi: "Packs Labo (.zip)",
+    deskOffline: "Desk hors-ligne",
+    deskUnavail: "Statut live indisponible",
+    zeroActivePill: "Réseau ouvert · Prêt pour nœuds CPU, GPU ou IA",
+    zeroActiveSub: "Aucun contributeur détecté ces 20 dernières minutes",
+    zeroActiveRow: "Aucun PC ou agent actif en ce moment. Lancez la commande ci-dessus pour apparaître ici."
+  }
+});
+
+function setQuickMode(mode) {
+  activeQuickMode = (mode === "pc") ? "pc" : "agent";
+  const base = getSiteBase();
+  const cmd = activeQuickMode === "agent"
+    ? `Read ${base}/join.txt and follow it.`
+    : (detectedOs === "win" ? `irm ${base}/join.ps1 | iex` : `curl -sSL ${base}/join.sh | bash`);
+  const cmdEl = document.getElementById("quickCmd");
+  if (cmdEl) cmdEl.textContent = cmd;
+  document.querySelectorAll(".seg-btn[data-qmode]").forEach(el => {
+    el.classList.toggle("active", el.getAttribute("data-qmode") === activeQuickMode);
+  });
+}
+
+function copyQuickCmd() {
+  const txt = document.getElementById("quickCmd")?.textContent || "";
+  const btn = document.getElementById("quickCopyBtn");
+  if (!txt || !navigator.clipboard?.writeText) return;
+  navigator.clipboard.writeText(txt).then(() => {
+    if (btn) {
+      btn.textContent = t("copied");
+      setTimeout(() => { btn.textContent = t("copyBtn"); }, 1800);
+    }
+  }).catch(() => {});
+}
+
+function toggleLivePanel() {
+  document.getElementById("liveNodesPanel")?.classList.toggle("open");
+}
+
+function toggleHomeLbMore() {
+  lbLimit = (lbLimit === 5) ? 15 : 5;
+  renderLeaderboard();
+}
+
+function renderLivePanel(st) {
+  const dot = document.getElementById("liveDot");
+  const pillText = document.getElementById("livePillText");
+  const tbody = document.getElementById("liveNodesBody");
+  const summaryEl = document.getElementById("livePanelSummary");
+  if (!dot || !pillText || !tbody || !summaryEl) return;
+  const total = st.active_total || 0;
+  const cores = st.total_cores || 0;
+  const agents = st.active_agent || 0;
+  const cpuNodes = st.active_cpu || 0;
+  if (total === 0) {
+    dot.classList.add("idle");
+    pillText.textContent = t("zeroActivePill");
+    summaryEl.textContent = t("zeroActiveSub");
+    tbody.innerHTML = `<tr><td colspan="6" style="color:var(--muted)">${escHtml(t("zeroActiveRow"))}</td></tr>`;
+    return;
+  }
+  dot.classList.remove("idle");
+  const fr = (activeLang === "fr");
+  const parts = [fr ? `${total} machine${total > 1 ? 's' : ''} active${total > 1 ? 's' : ''}` : `${total} live active`];
+  if (cores > 0) parts.push(fr ? `${cores} cœurs CPU` : `${cores} CPU cores`);
+  if (agents > 0) parts.push(fr ? `${agents} agent${agents > 1 ? 's' : ''} IA` : `${agents} AI agent${agents > 1 ? 's' : ''}`);
+  pillText.textContent = parts.join(" · ");
+  summaryEl.textContent = fr
+    ? `${cpuNodes} CPU · ${agents} Agent(s) · ${st.pending_submissions || 0} en file CI`
+    : `${cpuNodes} CPU · ${agents} Agent(s) · ${st.pending_submissions || 0} Desk queued`;
+  tbody.innerHTML = (st.nodes || []).map(n => {
+    const mode = ["cpu", "agent", "gpu"].includes(n.mode) ? n.mode : "cpu";
+    const machine = mode === "agent"
+      ? [n.agent_tool || "AI Agent", n.model].filter(Boolean).join(" · ")
+      : `${n.os || "-"} ${n.arch || ""} (${n.cores || 0} ${fr ? 'cœurs' : 'cores'})`.trim();
+    const work = [n.target_id, n.shard].filter(Boolean).join(" / ") || "-";
+    return `<tr>
+      <td>${formatContributorName(n.node_name)}</td>
+      <td><span class="mode-badge mode-${mode}">${mode}</span></td>
+      <td class="col-hide-md">${escHtml(machine)}</td>
+      <td><code>${escHtml(work)}</code></td>
+      <td class="col-hide-md num">${(n.docked_count || 0).toLocaleString()}</td>
+      <td style="color:var(--muted)">${formatAgo(n.last_seen_at)}</td>
+    </tr>`;
+  }).join("");
+}
+
+async function refreshLiveStatus() {
+  const pillText = document.getElementById("livePillText");
+  const dot = document.getElementById("liveDot");
+  if (!OAD_DESK_URL || !OAD_DESK_KEY) {
+    if (pillText) pillText.textContent = t("deskOffline");
+    renderLeaderboard();
+    return;
+  }
+  try {
+    refreshTargetTotals();
+    const [liveResp, lbResp] = await Promise.all([
+      fetch(`${OAD_DESK_URL}/rest/v1/rpc/oad_live_status`, {
+        method: "POST", headers: deskHeaders(), body: JSON.stringify({ p_window_minutes: 20 })
+      }),
+      fetch(`${OAD_DESK_URL}/rest/v1/rpc/oad_leaderboard`, {
+        method: "POST", headers: deskHeaders(), body: JSON.stringify({ p_limit: 20 })
+      })
+    ]);
+    if (!liveResp.ok) throw new Error("HTTP " + liveResp.status);
+    const st = await liveResp.json();
+    lastLiveStatus = st;
+    if (lbResp.ok) {
+      lastLeaderboard = await lbResp.json();
+      renderSummaryStats();
+      renderLeaderboard();
+    }
+    renderLivePanel(st);
+  } catch (_err) {
+    if (dot) dot.classList.add("idle");
+    if (pillText) pillText.textContent = t("deskUnavail");
+    renderLeaderboard();
+  }
+}
+
+function renderSummaryStats() {
+  if (!DATA) return;
+  const el = document.getElementById("summaryStats");
+  if (!el) return;
+  const s = DATA.summary || {};
+  const valLabel = (s.targets_validated !== undefined && s.targets_total !== undefined)
+    ? `${s.targets_validated} / ${s.targets_total}`
+    : String(s.targets_active ?? "8 / 11");
+  const deskDocked = lastLeaderboard ? (lastLeaderboard.total_docked_desk || 0) : 0;
+  const dockedDisplay = Math.max(s.total_docked || 0, deskDocked);
+  const inStock = (DATA.purchasable_hits && DATA.purchasable_hits.in_stock_count != null) ? DATA.purchasable_hits.in_stock_count : 6;
+  const nPacks = (DATA.lab_packs || []).length || 5;
+  el.innerHTML = [
+    [dockedDisplay.toLocaleString(), t("dockedKpi")],
+    [valLabel, t("targetsKpi")],
+    [String(inStock), t("casKpi")],
+    [String(nPacks), t("packsKpi")]
+  ].map(([num, lbl]) => `<div class="kpi-cell"><div class="kpi-num">${escHtml(num)}</div><div class="kpi-label">${escHtml(lbl)}</div></div>`).join("");
+}
+
+function renderCampaignLines() {
+  if (!DATA) return;
+  const fr = (activeLang === "fr");
+  const targets = DATA.targets || [];
+  const pgdh = targets.find(trg => trg.target_id === "15pgdh");
+  const nlrp3 = targets.find(trg => trg.target_id === "nlrp3");
+  const cd38 = targets.find(trg => trg.target_id === "cd38");
+
+  const elPgdh = document.getElementById("pgdhLiveLine");
+  if (elPgdh && pgdh) {
+    elPgdh.textContent = fr
+      ? `${(pgdh.docked_count || 0).toLocaleString()} dockés · AUROC ${pgdh.auroc ?? "-"}`
+      : `${(pgdh.docked_count || 0).toLocaleString()} docked · AUROC ${pgdh.auroc ?? "-"}`;
+  }
+  const elNlrp3 = document.getElementById("nlrp3LiveLine");
+  if (elNlrp3 && nlrp3) {
+    elNlrp3.textContent = fr
+      ? `${(nlrp3.docked_count || 0).toLocaleString()} dockés · AUROC ${nlrp3.auroc ?? "-"}`
+      : `${(nlrp3.docked_count || 0).toLocaleString()} docked · AUROC ${nlrp3.auroc ?? "-"}`;
+  }
+  const elCd38 = document.getElementById("cd38LiveLine");
+  if (elCd38 && cd38) {
+    elCd38.textContent = fr
+      ? `${(cd38.docked_count || 0).toLocaleString()} dockés · AUROC ${cd38.auroc ?? "-"}`
+      : `${(cd38.docked_count || 0).toLocaleString()} docked · AUROC ${cd38.auroc ?? "-"}`;
+  }
+
+  const resEl = document.getElementById("reserveStrip");
+  if (resEl) {
+    const mainIds = new Set(["15pgdh", "nlrp3", "cd38"]);
+    const moreTargets = targets.filter(trg => trg.benchmark_passed && !mainIds.has(trg.target_id));
+    if (!moreTargets.length) {
+      resEl.style.display = "none";
+    } else {
+      resEl.style.display = "flex";
+      const lbl = fr ? "Autres cibles validées" : "Next validated targets";
+      const chipsHtml = moreTargets.map(trg => `
+        <a class="reserve-chip" href="observatory.html?target=${encodeURIComponent(trg.target_id)}">
+          <span>${escHtml(trg.gene || trg.target_id)}</span>
+          <span class="au">${trg.auroc ?? "-"}</span>
+        </a>
+      `).join("");
+      resEl.innerHTML = `<span class="reserve-label">${escHtml(lbl)}</span><div class="reserve-list">${chipsHtml}</div>`;
+    }
+  }
+}
+
+function renderBenchSnap() {
+  const el = document.getElementById("benchSnapGrid");
+  if (!el || !DATA) return;
+  const fr = (activeLang === "fr");
+  const packs = {};
+  (DATA.lab_packs || []).forEach(lp => { packs[lp.target_id] = lp; });
+  const items = [
+    {
+      tid: "15pgdh",
+      molId: "15pgdh_BROAD_02565",
+      name: "losmapimod",
+      target: "15-PGDH",
+      badgeCls: "ok",
+      badge: fr ? "En stock · CAS 585543-15-3" : "In stock · CAS 585543-15-3",
+      stat: fr ? "Boltz-2 86,6 % · MD 5 ns 2,51 Å" : "Boltz-2 86.6% · 5 ns MD 2.51 Å"
+    },
+    {
+      tid: "cd38",
+      molId: "cd38_CD38_W3_02",
+      name: "CD38_W3_02",
+      target: "CD38",
+      badgeCls: "warn",
+      badge: fr ? "IA de novo" : "AI De Novo",
+      stat: fr ? "3×2 ns MD 2,08 Å · MM-GBSA -28,1" : "3×2 ns MD 2.08 Å · MM-GBSA -28.1"
+    },
+    {
+      tid: "nlrp3",
+      molId: "nlrp3_NLRP3_W3_12",
+      name: "NLRP3_W3_12",
+      target: "NLRP3",
+      badgeCls: "warn",
+      badge: fr ? "IA de novo" : "AI De Novo",
+      stat: fr ? "MD 5 ns 1,48 Å · 36,8 contacts" : "5 ns MD 1.48 Å · 36.8 contacts"
+    }
+  ];
+  el.innerHTML = items.map(it => {
+    const lp = packs[it.tid];
+    const packBtn = lp && lp.zip_rel
+      ? `<a class="btn-mini" href="${escHtml(lp.zip_rel)}">📦 Pack .zip</a>`
+      : "";
+    return `
+      <div class="bench-snap-card">
+        <div class="camp-top">
+          <strong style="font-family:var(--serif);font-size:21px;font-weight:500">${escHtml(it.name)}</strong>
+          <span class="pill ${it.badgeCls}">${escHtml(it.badge)}</span>
+        </div>
+        <div class="sub-mini" style="margin:0">${escHtml(it.target)}</div>
+        <div class="bench-snap-stat">${escHtml(it.stat)}</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto">
+          ${packBtn}
+          <a class="btn-mini" href="observatory.html?target=${encodeURIComponent(it.tid)}&mol=${encodeURIComponent(it.molId)}">${fr ? "Vue 3D" : "3D"}</a>
+        </div>
+      </div>`;
+  }).join("");
+}
+
+function renderLeaderboard() {
+  const tbody = document.getElementById("leaderboardBody");
+  const summaryEl = document.getElementById("lbSummary");
+  const moreBtn = document.getElementById("lbMoreBtn");
+  if (!tbody) return;
+  const items = mergeContributorsData(lastLeaderboard);
+  if (items.length === 0) {
+    if (summaryEl) summaryEl.textContent = "";
+    if (moreBtn) moreBtn.style.display = "none";
+    tbody.innerHTML = `<tr><td colspan="5" style="color:var(--muted)">${escHtml(t("lbEmptyRow"))}</td></tr>`;
+    return;
+  }
+  const deskDocked = lastLeaderboard ? (lastLeaderboard.total_docked_desk || 0) : 0;
+  const deskGpu = lastLeaderboard ? (lastLeaderboard.total_gpu_md_desk || 0) : 0;
+  const deskAudits = lastLeaderboard ? (lastLeaderboard.total_audits_desk || 0) : 0;
+  const fr = (activeLang === "fr");
+  if (summaryEl) {
+    summaryEl.textContent = fr
+      ? `${items.length} contributeur(s) · ${deskDocked.toLocaleString()} dockings · ${deskGpu} GPU MD · ${deskAudits} audits IA`
+      : `${items.length} contributor(s) · ${deskDocked.toLocaleString()} dockings · ${deskGpu} GPU MD · ${deskAudits} AI audits`;
+  }
+  if (moreBtn) {
+    moreBtn.style.display = items.length > 5 ? "inline-flex" : "none";
+    moreBtn.textContent = t(lbLimit > 5 ? "lbLess" : "lbMore");
+  }
+  tbody.innerHTML = items.slice(0, lbLimit).map((c, idx) => {
+    const mode = ["cpu", "agent", "gpu"].includes(c.mode) ? c.mode : "cpu";
+    const statusDot = `<span class="live-dot ${c.active ? '' : 'idle'}" style="display:inline-block;margin-right:7px"></span>`;
+    const parts = [];
+    if (c.docked_count > 0) parts.push(`${c.docked_count.toLocaleString()} dock`);
+    const pTotal = Math.max(c.verified_subs || 0, c.pearls_desk || 0);
+    if (pTotal > 0) parts.push(`${pTotal} ${fr ? 'perles' : 'hits'}`);
+    if (c.gpu_md_count > 0) parts.push(`${c.gpu_md_count} GPU MD`);
+    if (c.audits_count > 0) parts.push(`${c.audits_count} ${fr ? 'audits IA' : 'AI audits'}`);
+    const contribStr = parts.length ? parts.join(" · ") : "0";
+    return `<tr>
+      <td class="num">${idx + 1}</td>
+      <td>${statusDot}${formatContributorName(c.node_name)}</td>
+      <td><span class="mode-badge mode-${mode}">${mode}</span></td>
+      <td>${escHtml(contribStr)}</td>
+      <td class="num"><strong>${(c.points || 0).toLocaleString()} pts</strong></td>
+    </tr>`;
+  }).join("");
+}
+
+function onLangChanged() {
+  setQuickMode(activeQuickMode);
+  const copyBtn = document.getElementById("quickCopyBtn");
+  if (copyBtn) copyBtn.textContent = t("copyBtn");
+  if (DATA) {
+    renderSummaryStats();
+    renderCampaignLines();
+    renderBenchSnap();
+    renderLeaderboard();
+  }
+  if (lastLiveStatus) renderLivePanel(lastLiveStatus);
+}
+
+function init() {
+  applyStaticI18n();
+  setQuickMode("agent");
+  const copyBtn = document.getElementById("quickCopyBtn");
+  if (copyBtn) copyBtn.textContent = t("copyBtn");
+  refreshLiveStatus();
+  setInterval(refreshLiveStatus, 30000);
+  if (!DATA) return;
+  renderSummaryStats();
+  renderCampaignLines();
+  renderBenchSnap();
+  renderLeaderboard();
+}
+
+window.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>"""
+
+
+def _build_results_html() -> str:
+    head = _render_head(
+        "Leads &amp; Labs — OpenAgingLab",
+        "Validated aging-target finalists, in-stock CAS compounds with Vina/Vinardo/LE scoring, 1-click PyMOL/SDF Lab Packs, open Wet-Lab Ledger, and 11-target benchmarks.",
+        "https://openaginglab.org/results.html",
+        og_type="article",
+        need_3dmol=False,
+        redirect_query=False,
+    )
+    return head + "\n<body>\n" + _render_nav("results") + r"""
+  <main class="wrap">
+    <section class="page-head">
+      <div>
+        <div class="hero-eyebrow" data-i18n="resEyebrow">LEADS &amp; RESEARCH LABS</div>
+        <h1 data-i18n-html="resPageTitle">Validated leads &amp; <em>Lab Packs.</em></h1>
+        <p class="page-lead" data-i18n="resPageLead">Top computational leads (Boltz-2 + 3×2 ns explicit-water MD), commercially stocked CAS hits, and downloadable SDF/PyMOL packs.</p>
+      </div>
+      <div class="sub-mini" id="updatedAt"></div>
+    </section>
+
+    <div class="jump-bar">
+      <a class="jump-pill" href="#lab-ready" data-i18n="jLeads">Priority Leads</a>
+      <a class="jump-pill" href="#buy-tomorrow" data-i18n="jStock">In-Stock CAS</a>
+      <a class="jump-pill" href="#lab-packs" data-i18n="jPacks">Lab Packs (.zip)</a>
+      <a class="jump-pill" href="#wetlab" data-i18n="jLedger">Wet-Lab Ledger</a>
+      <a class="jump-pill" href="#benchmarks" data-i18n="jBench">11-Target Matrix</a>
+      <a class="jump-pill" href="#cite" data-i18n="jCite">Cite &amp; Propose</a>
+    </div>
+
+    <section class="sec-block" id="lab-ready">
+      <div class="sec-head">
+        <h2 class="sec-title" data-i18n="labReadyTitle">Priority computational leads</h2>
+      </div>
+      <div class="filter-pills" id="leadFilterPills">
+        <button type="button" class="f-pill active" data-lf="all" onclick="setLeadFilter('all')" data-i18n="lfAll">All (4)</button>
+        <button type="button" class="f-pill" data-lf="stock" onclick="setLeadFilter('stock')" data-i18n="lfStock">In stock · CAS (1)</button>
+        <button type="button" class="f-pill" data-lf="nov" onclick="setLeadFilter('nov')" data-i18n="lfNov">AI De Novo (3)</button>
+      </div>
+      <div class="lab-grid" id="labReadyGrid"></div>
+      <details class="ed-accordion" style="margin-top:18px" id="labNegDetails">
+        <summary data-i18n="negSummary">Rejected &amp; divergent benchmarks (CD38_W3_06, filgotinib, AI_PERI_07, 0/8 waves)</summary>
+        <div class="ed-acc-body">
+          <div class="lab-neg-grid" id="labNegGrid"></div>
+        </div>
+      </details>
+    </section>
+
+    <section class="sec-block" id="buy-tomorrow">
+      <div class="sec-head">
+        <h2 class="sec-title" data-i18n="stockTitle">Commercially stocked hits (buy tomorrow)</h2>
+        <span class="sub-mini" data-i18n="stockSub">PubChem Vendors CAS check · Vina + Vinardo + LE/LLE</span>
+      </div>
+      <div class="tbl-card h-scroll" id="purchasableTableWrap"></div>
+    </section>
+
+    <section class="sec-block" id="lab-packs">
+      <div class="sec-head">
+        <h2 class="sec-title" data-i18n="packsTitle">1-click Lab Packs (.zip)</h2>
+        <span class="sub-mini" data-i18n="packsSub">3D .sdf · CSV · Receptor .pdb · PyMOL .pml · SAR &amp; Assay protocol</span>
+      </div>
+      <div class="pack-grid" id="labPacksGrid"></div>
+    </section>
+
+    <section class="sec-block" id="wetlab">
+      <div class="sec-head" id="wetlab-ledger">
+        <h2 class="sec-title" data-i18n="ledgerTitle">Open Wet-Lab Validation Ledger</h2>
+        <a class="btn-mini" href="mailto:contact@openaginglab.org?subject=OpenAgingLab%20Wet-Lab%20Readout" data-i18n="submitReadoutBtn">Submit IC50 / Readout (Email) →</a>
+      </div>
+      <p class="sub" style="margin:0 0 14px" data-i18n="ledgerSub">Active and inactive bench results are published transparently for shared co-authorship preprints.</p>
+      <div class="tbl-card h-scroll" id="ledgerTableWrap"></div>
+    </section>
+
+    <section class="sec-block" id="benchmarks">
+      <div class="sec-head">
+        <h2 class="sec-title" data-i18n="benchTitle">11-Target Benchmark Matrix</h2>
+        <a class="sec-link" href="method.html" data-i18n="benchMethodLink">Methodology &amp; 0.70 AUROC gate →</a>
+      </div>
+      <div class="tbl-card h-scroll" id="benchmarksWrap"></div>
+    </section>
+
+    <section class="sec-block" id="cite" style="margin-bottom:16px">
+      <div class="two-col">
+        <div class="panel" style="margin-bottom:0">
+          <div class="sec-head" style="margin-bottom:8px">
+            <h2 class="sec-title" style="font-size:23px" data-i18n="citeTitle">Cite OpenAgingLab</h2>
+            <a class="btn-mini" href="https://github.com/MrZaow/open-aging-dock/blob/main/CITATION.cff" target="_blank" rel="noopener noreferrer">CITATION.cff ↗</a>
+          </div>
+          <pre class="bib-pre" id="bibBlock">@software{OpenAgingLab_2026,
+  title   = {OpenAgingLab: Distributed Physics &amp; AI Aging Drug Discovery},
+  author  = {OpenAgingLab Contributors},
+  year    = {2026},
+  url     = {https://openaginglab.org/},
+  license = {MIT}
+}</pre>
+          <button type="button" class="btn-secondary" id="copyBibBtn" onclick="copyBibtex()" data-i18n="copyBib">Copy BibTeX</button>
+        </div>
+
+        <div class="panel" style="margin-bottom:0;display:flex;flex-direction:column;justify-content:space-between;gap:14px">
+          <div>
+            <h2 class="sec-title" style="font-size:23px;margin-bottom:8px" data-i18n="proposeTitle">Have an assay for an aging target?</h2>
+            <p class="sub" style="margin:0 0 12px" data-i18n="proposeDesc">Send us a UniProt/PDB ID and 1–2 reference inhibitors. We run blind AUROC calibration and distributed virtual screening for free — academic labs keep full experimental leadership and open co-authorship.</p>
+            <p class="sub-mini" style="margin:0" data-i18n="charterMini">Belgium open-science initiative · Zero patents on published repurposing leads · 100% open poses &amp; negative data.</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn-primary" href="mailto:contact@openaginglab.org?subject=OpenAgingLab%20Target%20Proposal" data-i18n="proposeBtn">Propose a target (Email) →</a>
+            <a class="btn-secondary" href="join.html" data-i18n="contribBtn">Contribute compute</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+""" + _render_footer() + r"""
+  </main>
+
+""" + _render_dossier_modal() + r"""
+
+<script>
+""" + _COMMON_JS + r"""
+let activeLeadFilter = "all";
+
+const I18N = mergeI18n({
+  en: {
+    resEyebrow: "LEADS & RESEARCH LABS",
+    resPageTitle: "Validated leads &amp; <em>Lab Packs.</em>",
+    resPageLead: "Top computational leads (Boltz-2 + 3×2 ns explicit-water MD), commercially stocked CAS hits, and downloadable SDF/PyMOL packs.",
+    jLeads: "Priority Leads",
+    jStock: "In-Stock CAS",
+    jPacks: "Lab Packs (.zip)",
+    jLedger: "Wet-Lab Ledger",
+    jBench: "11-Target Matrix",
+    jCite: "Cite & Propose",
+    labReadyTitle: "Priority computational leads",
+    lfAll: "All (4)",
+    lfStock: "In stock · CAS (1)",
+    lfNov: "AI De Novo (3)",
+    negSummary: "Rejected & divergent benchmarks (CD38_W3_06, filgotinib, AI_PERI_07, 0/8 waves)",
+    stockTitle: "Commercially stocked hits (buy tomorrow)",
+    stockSub: "PubChem Vendors CAS check · Vina + Vinardo + LE/LLE",
+    packsTitle: "1-click Lab Packs (.zip)",
+    packsSub: "3D .sdf · CSV · Receptor .pdb · PyMOL .pml · SAR & Assay protocol",
+    ledgerTitle: "Open Wet-Lab Validation Ledger",
+    submitReadoutBtn: "Submit IC50 / Readout (Email) →",
+    ledgerSub: "Active and inactive bench results are published transparently for shared co-authorship preprints.",
+    benchTitle: "11-Target Benchmark Matrix",
+    benchMethodLink: "Methodology & 0.70 AUROC gate →",
+    citeTitle: "Cite OpenAgingLab",
+    copyBib: "Copy BibTeX",
+    proposeTitle: "Have an assay for an aging target?",
+    proposeDesc: "Send us a UniProt/PDB ID and 1–2 reference inhibitors. We run blind AUROC calibration and distributed virtual screening for free — academic labs keep full experimental leadership and open co-authorship.",
+    charterMini: "Belgium open-science initiative · Zero patents on published repurposing leads · 100% open poses & negative data.",
+    proposeBtn: "Propose a target (Email) →",
+    contribBtn: "Contribute compute"
+  },
+  fr: {
+    resEyebrow: "LEADS & LABOS DE RECHERCHE",
+    resPageTitle: "Leads validés &amp; <em>Packs Labo.</em>",
+    resPageLead: "Candidats computationnels prioritaires (Boltz-2 + MD eau explicite 3×2 ns), hits CAS en stock et archives SDF/PyMOL prêtes à ouvrir.",
+    jLeads: "Leads prioritaires",
+    jStock: "Hits CAS en stock",
+    jPacks: "Packs Labo (.zip)",
+    jLedger: "Registre paillasse",
+    jBench: "Matrice 11 cibles",
+    jCite: "Citer & Proposer",
+    labReadyTitle: "Leads computationnels prioritaires",
+    lfAll: "Tous (4)",
+    lfStock: "En stock · CAS (1)",
+    lfNov: "IA de novo (3)",
+    negSummary: "Rejets & benchmarks négatifs documentés (CD38_W3_06, filgotinib, AI_PERI_07, vagues 0/8)",
+    stockTitle: "Hits achetables demain (en stock CAS)",
+    stockSub: "Vérification PubChem Vendors · Double score Vina + Vinardo + LE/LLE",
+    packsTitle: "Packs Labo en 1 clic (.zip)",
+    packsSub: ".sdf 3D · CSV · Récepteur .pdb · PyMOL .pml · SAR & protocole",
+    ledgerTitle: "Registre ouvert de validation paillasse",
+    submitReadoutBtn: "Soumettre une IC50 (Email) →",
+    ledgerSub: "Les résultats actifs comme négatifs sont publiés ouvertement pour des prépublications en co-autorat.",
+    benchTitle: "Matrice des 11 cibles",
+    benchMethodLink: "Méthode & seuil AUROC 0,70 →",
+    citeTitle: "Citer OpenAgingLab",
+    copyBib: "Copier BibTeX",
+    proposeTitle: "Vous avez un essai sur une protéine du vieillissement ?",
+    proposeDesc: "Envoyez-nous un ID UniProt/PDB et 1–2 inhibiteurs étalons. Nous lançons gratuitement la calibration AUROC et le criblage — le labo partenaire garde le leadership expérimental et le co-autorat.",
+    charterMini: "Initiative belge de science ouverte · Zéro brevet sur les pistes publiques · Poses & échecs 100 % ouverts.",
+    proposeBtn: "Proposer une cible (Email) →",
+    contribBtn: "Contribuer au calcul"
+  }
+});
+
+function setLeadFilter(f) {
+  activeLeadFilter = f;
+  document.querySelectorAll("#leadFilterPills .f-pill").forEach(el => {
+    el.classList.toggle("active", el.getAttribute("data-lf") === f);
+  });
+  renderLabReady();
+}
+
+function renderLabReady() {
+  const grid = document.getElementById("labReadyGrid");
+  const negGrid = document.getElementById("labNegGrid");
+  if (!grid || !negGrid || !DATA) return;
+  const fr = (activeLang === "fr");
+
+  const leads = [
+    {
+      id: "15pgdh_BROAD_02565",
+      kind: "stock",
+      name: "losmapimod",
+      target: fr ? "15-PGDH · Repositionnement Phase 3" : "15-PGDH · Phase 3 Repurposing",
+      statusCls: "stock",
+      statusLabel: fr ? "🟢 En stock commercial" : "🟢 In stock",
+      mdTxt: fr ? "5 ns · 2,51 Å (100%)" : "5 ns · 2.51 Å (100%)",
+      boltzChip: "Boltz-2: 86.6% (ipTM 0.97)",
+      sourcing: fr
+        ? "En stock (MedChemExpress, Ambeed, LGC Standards) · CID 11552706."
+        : "In stock (MedChemExpress, Ambeed, LGC Standards) · CID 11552706.",
+      assay: fr
+        ? "15-PGDH recombinante (PGE2 + NAD⁺ → NADH) vs <strong>SW033291</strong> (IC50 1,5 nM)."
+        : "Recombinant 15-PGDH (PGE2 + NAD⁺ → NADH) vs <strong>SW033291</strong> (IC50 1.5 nM).",
+      chem: "InChIKey: KKYABQBFGDZVNQ-UHFFFAOYSA-N",
+      actions: [
+        { label: fr ? "Vue 3D" : "3D View", href: "observatory.html?target=15pgdh&mol=15pgdh_BROAD_02565", ext: false },
+        { label: fr ? "Fournisseurs ↗" : "Vendors ↗", href: "https://pubchem.ncbi.nlm.nih.gov/compound/11552706#section=Chemical-Vendors", ext: true }
+      ]
+    },
+    {
+      id: "15pgdh_AI_PERI_08",
+      kind: "nov",
+      name: "AI_PERI_08",
+      target: fr ? "15-PGDH · Design IA de novo" : "15-PGDH · AI De Novo Lead",
+      statusCls: "custom",
+      statusLabel: fr ? "🟡 Synthèse à façon" : "🟡 Custom synthesis",
+      mdTxt: fr ? "5 ns · 2,22 Å (52,5 cts)" : "5 ns · 2.22 Å (52.5 cts)",
+      boltzChip: "Boltz-2: 81.3% (ipTM 0.98)",
+      sourcing: fr
+        ? "Inédit (PubChem CID 0, absent ChEMBL) · Synthèse à façon (Enamine / WuXi)."
+        : "Novel (PubChem CID 0, absent ChEMBL) · Custom synthesis (Enamine / WuXi).",
+      assay: fr
+        ? "15-PGDH recombinante vs <strong>SW033291</strong> (IC50 1,5 nM) ; vérifier solubilité pH 7,4."
+        : "Recombinant 15-PGDH vs <strong>SW033291</strong> (IC50 1.5 nM); check pH 7.4 solubility.",
+      chem: "SMILES: O=C(O)c1ccc(CC2CCN(C(=O)c3cc4c(O)cccc4[nH]3)CC2)cc1",
+      actions: [
+        { label: fr ? "Vue 3D" : "3D View", href: "observatory.html?target=15pgdh&mol=15pgdh_AI_PERI_08", ext: false },
+        { label: "JSON MD ↗", href: "https://github.com/MrZaow/open-aging-dock/blob/main/results/md_explicit_5ns_AI_PERI_08_COO.json", ext: true }
+      ]
+    },
+    {
+      id: "cd38_CD38_W3_02",
+      kind: "nov",
+      name: "CD38_W3_02",
+      target: fr ? "CD38 · Design IA de novo" : "CD38 · AI De Novo Lead",
+      statusCls: "custom",
+      statusLabel: fr ? "🟡 Synthèse à façon" : "🟡 Custom synthesis",
+      mdTxt: fr ? "5 ns · 2,37 Å / fin 1,90 Å" : "5 ns · 2.37 Å / 1.90 Å tail",
+      boltzChip: "Boltz-2: 63.3% (~31 nM)",
+      sourcing: fr
+        ? "Phtalazinone inédite (CID 0) · cLogP 3,74 (vs 4,35 pour 78c)."
+        : "Novel phthalazinone (CID 0) · cLogP 3.74 (vs 4.35 for 78c).",
+      assay: fr
+        ? "CD38 humain recombinant (ε-NAD⁺) face à <strong>78c</strong> (IC50 ~5–7 nM)."
+        : "Recombinant human CD38 (ε-NAD⁺) vs positive control <strong>78c</strong> (IC50 ~5–7 nM).",
+      chem: "InChIKey: LDGZDUQUNZDKDR-WKILWMFISA-N | SMILES: COCCO[C@H]1CC[C@H](Nc2n[nH]c(=O)c3c(C)cc(-c4cncs4)cc23)CC1",
+      actions: [
+        { label: fr ? "Vue 3D" : "3D View", href: "observatory.html?target=cd38&mol=cd38_CD38_W3_02", ext: false },
+        { label: ".CIF 3D ↗", href: "https://github.com/MrZaow/open-aging-dock/blob/main/results/cd38_CD38_W3_02_boltz2.cif", ext: true }
+      ]
+    },
+    {
+      id: "nlrp3_NLRP3_W3_12",
+      kind: "nov",
+      name: "NLRP3_W3_12",
+      target: fr ? "NLRP3 · Design IA de novo" : "NLRP3 · AI De Novo Lead",
+      statusCls: "custom",
+      statusLabel: fr ? "🟡 Synthèse à façon" : "🟡 Custom synthesis",
+      mdTxt: fr ? "5 ns · 1,48 Å (36,8 cts)" : "5 ns · 1.48 Å (36.8 cts)",
+      boltzChip: "Boltz-2 (+ADP): 53.7% (~334 nM)",
+      sourcing: fr
+        ? "Furo-tétrazole sans soufre (CID 0, tanMCC950 0,15, QED 0,75)."
+        : "Sulfur-free furo-tetrazole (CID 0, tanMCC950 0.15, QED 0.75).",
+      assay: fr
+        ? "Macrophages THP-1/BMDM (LPS + nigéricine → IL-1β) vs <strong>MCC950</strong> (~7,5 nM)."
+        : "THP-1/BMDM macrophages (LPS + nigericin → IL-1β) vs <strong>MCC950</strong> (~7.5 nM).",
+      chem: "InChIKey: XJRISCARSSLKKB-UHFFFAOYSA-N | SMILES: Cc1oc(-c2nn[nH]n2)cc1C(=O)Nc1ccc2c(c1)CCC(C)(C)O2",
+      actions: [
+        { label: fr ? "Vue 3D" : "3D View", href: "observatory.html?target=nlrp3&mol=nlrp3_NLRP3_W3_12", ext: false },
+        { label: ".CIF 3D ↗", href: "https://github.com/MrZaow/open-aging-dock/blob/main/results/nlrp3_NLRP3_W3_12_boltz2.cif", ext: true }
+      ]
+    }
+  ].filter(p => activeLeadFilter === "all" || p.kind === activeLeadFilter);
+
+  const pearlById = {};
+  (DATA.targets || []).forEach(trg => {
+    (trg.pearls || []).forEach(pr => { pearlById[pr.id] = pr; });
+  });
+  const enrMap = DATA.finalist_enrichment || {};
+  const packMap = {};
+  (DATA.lab_packs || []).forEach(lp => { packMap[lp.target_id] = lp; });
+
+  grid.innerHTML = leads.map(p => {
+    const pr = pearlById[p.id] || null;
+    const tid = (p.id || "").split("_")[0];
+    const enr = enrMap[p.id] || null;
+    const adm = (enr && enr.admet) ? enr.admet : {};
+    const sel = (enr && enr.selectivity) ? enr.selectivity : {};
+    const ret = (enr && enr.retrosynthesis) ? enr.retrosynthesis : {};
+    const sc = (enr && enr.scoring) ? enr.scoring : {};
+    const src = (enr && enr.sourcing) ? enr.sourcing : {};
+    const sar = (enr && enr.sar_panel) ? enr.sar_panel : {};
+
+    let statusCls = p.statusCls;
+    let statusLabel = p.statusLabel;
+    if (src.in_stock && src.cas) {
+      statusCls = "stock";
+      statusLabel = `${fr ? "🟢 En stock" : "🟢 In stock"} · CAS ${src.cas}`;
+    }
+
+    const vinaStr = sc.vina_kcal != null ? `${sc.vina_kcal}` : (pr && pr.consensus_kcal != null ? `${pr.consensus_kcal}` : "-");
+    const vinardoStr = sc.vinardo_kcal != null ? `${sc.vinardo_kcal}` : "-";
+    const leStr = sc.le != null ? `${sc.le}` : "-";
+    const lleStr = sc.lle != null ? `${sc.lle}` : "-";
+
+    let mdVal = p.mdTxt;
+    let mdSub = fr ? "Eau explicite 310 K" : "310 K TIP3P water";
+    if (pr && Number(pr.md_replicates || 0) >= 3 && Number(pr.md_total_ps || 0) >= 6000) {
+      const xm = pr.md_extra_metrics || {};
+      const mmg = xm.mmgbsa_kcal_mean != null ? xm.mmgbsa_kcal_mean : pr.md_interaction_kcal;
+      const hb = xm.hbond_occupancy_pct != null ? ` · HB ${xm.hbond_occupancy_pct}%` : "";
+      mdVal = `3×2 ns · ${pr.md_rmsd_mean_A}±${pr.md_rmsd_std_A || 0} Å`;
+      mdSub = (mmg != null ? `MM-GBSA ${mmg}${hb}` : `Explicit 3×2 ns${hb}`);
+    }
+
+    const saStr = adm.sa_score != null ? `SA ${adm.sa_score}` : "-";
+    const hergStr = adm.herg_risk ? `hERG ${adm.herg_risk}` : "-";
+    const dVal = sel.selectivity_delta_kcal != null ? Number(sel.selectivity_delta_kcal) : null;
+    const dStr = dVal != null ? `ΔE ${dVal > 0 ? "+" : ""}${dVal.toFixed(2)}` : (adm.solubility_class || "-");
+    const admCls = (adm.herg_risk === "ÉLEVÉ" || (dVal != null && dVal > 0)) ? "warn" : "ok";
+
+    // Unified single technical drawer
+    const techSections = [`<div class="ed-tech-row"><strong>SMILES / InChIKey :</strong> <code>${escHtml(p.chem)}</code></div>`];
+    if (enr) {
+      const retTxt = fr ? (ret.route_fr || ret.status || "-") : (ret.route_en || ret.status || "-");
+      const vendTxt = (src.top_vendors || []).length ? ` · Vendors: ${(src.top_vendors || []).slice(0, 4).join(", ")}` : "";
+      const bbs = (ret.building_blocks || []).map((b, i) => {
+        const casTxt = b.cas ? ` · CAS ${escHtml(b.cas)}` : "";
+        const lbl = b.pubchem_cid > 0
+          ? `<a href="${escHtml(b.vendors_url)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-dark)">CID ${b.pubchem_cid}${casTxt}${b.has_vendors ? " · Vendors ↗" : " ↗"}</a>`
+          : escHtml(fr ? "bloc à façon" : "custom block");
+        return `<div><strong>B${i + 1}:</strong> <code>${escHtml(b.smiles || "")}</code> · ${lbl}</div>`;
+      }).join("");
+      const scoreList = Object.entries(sel.scores || {})
+        .sort((a, b) => Number(a[1].affinity_kcal) - Number(b[1].affinity_kcal))
+        .slice(0, 6)
+        .map(([k, v]) => `${escHtml(v.label || k)}: <strong>${Number(v.affinity_kcal).toFixed(2)}</strong>`)
+        .join(" · ");
+      const admetTxt = `pH 7.4 charge=${adm.formal_charge ?? 0} (${adm.ionization_note || "-"}) · TPSA=${adm.tpsa} · LogP=${adm.wlogp} · ${adm.solubility_class || ""} · CYP=${adm.cyp_risk || "-"} · PAINS=${(adm.pains || []).length}`;
+      techSections.push(`<div class="ed-tech-row"><strong>${fr ? "Synthèse" : "Route"} :</strong> ${escHtml(retTxt)}${escHtml(vendTxt)}${bbs}</div>`);
+      techSections.push(`<div class="ed-tech-row"><strong>${fr ? "Contre-docking Vina" : "Counter-docking"} :</strong> ${scoreList || "-"}<br><strong>ADMET :</strong> ${escHtml(admetTxt)}</div>`);
+
+      const sarAnalogs = sar.analogs || [];
+      const sarNeg = sar.negative_control || null;
+      if (sarAnalogs.length || sarNeg) {
+        const aHtml = sarAnalogs.map(a => {
+          const stk = a.has_vendors ? `<span style="color:var(--accent-dark);font-weight:600">✓ ${escHtml(a.cas || ("CID " + a.pubchem_cid))}</span>` : escHtml(a.origin || "SAR");
+          return `<div>• <code>${escHtml(a.id)}</code> · Vina <strong>${a.vina_kcal}</strong>${a.vinardo_kcal != null ? ` / Vinardo ${a.vinardo_kcal}` : ""} · Sim ${a.tanimoto_to_lead} · ${stk}</div>`;
+        }).join("");
+        const nHtml = sarNeg
+          ? `<div style="margin-top:4px;color:var(--bad)">• <strong>${fr ? "Contrôle négatif" : "Negative control"}</strong> (<code>${escHtml(sarNeg.id)}</code>): Vina <strong>${sarNeg.vina_kcal}</strong> (+${sarNeg.delta_vina_kcal} kcal/mol)</div>`
+          : "";
+        techSections.push(`<div class="ed-tech-row"><strong>${fr ? `Mini-panel SAR (${sarAnalogs.length} analogues + 1 contrôle)` : `SAR Mini-Panel (${sarAnalogs.length} analogs + 1 negative control)`} :</strong>${aHtml}${nHtml}</div>`);
+      }
+    }
+
+    const lp = packMap[tid] || null;
+    const primaryPackBtn = (lp && lp.zip_rel)
+      ? `<a class="btn-primary" style="padding:7px 14px;font-size:13.5px" href="${escHtml(lp.zip_rel)}">📦 ${fr ? `Pack Labo (${lp.size_kb} Ko)` : `Lab Pack (.zip, ${lp.size_kb} KB)`}</a>`
+      : "";
+
+    return `
+    <div class="lead-card">
+      <div class="lead-head">
+        <div>
+          <div class="lead-title">${escHtml(p.name)}</div>
+          <div class="lead-target">${escHtml(p.target)}</div>
+        </div>
+        <span class="lead-status ${statusCls}">${escHtml(statusLabel)}</span>
+      </div>
+      <div class="lead-kpi-grid">
+        <div class="lead-kpi">
+          <div class="lead-kpi-k">Vina / Vinardo</div>
+          <div class="lead-kpi-v ok">${escHtml(vinaStr)} / ${escHtml(vinardoStr)}</div>
+          <div class="lead-kpi-s">kcal/mol</div>
+        </div>
+        <div class="lead-kpi">
+          <div class="lead-kpi-k">${fr ? "Efficacité" : "Efficiency"}</div>
+          <div class="lead-kpi-v ok">${escHtml(leStr)} · ${escHtml(lleStr)}</div>
+          <div class="lead-kpi-s" title="${escHtml(p.boltzChip)}">${escHtml(p.boltzChip)}</div>
+        </div>
+        <div class="lead-kpi">
+          <div class="lead-kpi-k">Water MD 310 K</div>
+          <div class="lead-kpi-v ok" title="${escHtml(mdVal)}">${escHtml(mdVal)}</div>
+          <div class="lead-kpi-s" title="${escHtml(mdSub)}">${escHtml(mdSub)}</div>
+        </div>
+        <div class="lead-kpi">
+          <div class="lead-kpi-k">ADMET · Sel.</div>
+          <div class="lead-kpi-v ${admCls}">${escHtml(saStr)} · ${escHtml(dStr)}</div>
+          <div class="lead-kpi-s">${escHtml(hergStr)}</div>
+        </div>
+      </div>
+      <div class="lead-summary">
+        <div><strong>${fr ? "Essai" : "Assay"} :</strong> ${p.assay}</div>
+        <div><strong>${fr ? "Source" : "Source"} :</strong> ${p.sourcing}</div>
+      </div>
+      <details class="ed-accordion" style="margin-top:0">
+        <summary>${fr ? "Détails techniques : SAR, ADMET, contre-docking & SMILES" : "Technical details: SAR mini-panel, ADMET, counter-docking & SMILES"}</summary>
+        <div class="ed-acc-body">${techSections.join("")}</div>
+      </details>
+      <div class="lead-actions">
+        ${primaryPackBtn}
+        ${p.actions.map(a => `<a class="btn-mini" href="${escHtml(a.href)}"${a.ext ? ' target="_blank" rel="noopener noreferrer"' : ''}>${escHtml(a.label)}</a>`).join("")}
+      </div>
+    </div>`;
+  }).join("");
+
+  const negItems = [
+    {
+      title: fr ? "CD38 · CD38_W3_06 recalé en MD 5 ns" : "CD38 · CD38_W3_06 Demoted in 5 ns MD",
+      desc: fr
+        ? "69,9 % sous Boltz-2 (ipTM 0,962) mais dérive en eau explicite 5 ns (moy. 3,49 Å, fin 3,68 Å)."
+        : "Scored 69.9% in Boltz-2 (ipTM 0.962) yet drifted in 5 ns explicit water MD (3.49 Å mean, 3.68 Å tail).",
+      href: "https://github.com/MrZaow/open-aging-dock/blob/main/results/md_explicit_5ns_cd38_W3_06.json"
+    },
+    {
+      title: fr ? "NLRP3 · CHEMBL125343 & Vagues antérieures dépassés" : "NLRP3 · CHEMBL125343 & Prior Waves Superseded",
+      desc: fr
+        ? "CHEMBL125343 (dérive MD 3,49 Å / fin 5,20 Å) remplacé par NLRP3_W3_12 (1,48 Å) ; BroadHub V2 0/8."
+        : "CHEMBL125343 (MD drifted 3.49 Å / 5.20 Å tail) superseded by NLRP3_W3_12 (1.48 Å); BroadHub W2 0/8.",
+      href: "https://github.com/MrZaow/open-aging-dock/blob/main/results/nlrp3_wave3_boltz2_results.json"
+    },
+    {
+      title: fr ? "CD38 · BroadHub Launched : 0/8 retenus" : "CD38 · BroadHub Launched: 0/8 passed",
+      desc: fr
+        ? "1 374 médicaments approuvés dockés sur 4XJT/4XJS ; Boltz-2 valide 78c (87,8 %) mais plafonne Vina à 39,2 %."
+        : "1,374 approved drugs docked on 4XJT/4XJS; Boltz-2 confirmed 78c (87.8%) while capping Vina hits at 39.2%.",
+      href: "https://github.com/MrZaow/open-aging-dock/blob/main/results/cd38_boltz2_level3b_results.json"
+    },
+    {
+      title: fr ? "15-PGDH · Cas divergents documentés" : "15-PGDH · Documented Divergent Cases",
+      desc: fr
+        ? "Filgotinib (MD 1,50 Å mais rejeté par Boltz-2 à 31,1 %) et AI_PERI_07 (dérive MD 4,40 Å à 1 ns) exclus."
+        : "Filgotinib (1.50 Å MD hold but rejected by Boltz-2 at 31.1%) and AI_PERI_07 (drifted 4.40 Å at 1 ns MD) excluded.",
+      href: "https://github.com/MrZaow/open-aging-dock/blob/main/results/boltz2_level3b_results.json"
+    }
+  ];
+  negGrid.innerHTML = negItems.map(item => `
+    <a class="lab-neg-item" href="${escHtml(item.href)}" target="_blank" rel="noopener noreferrer">
+      <strong>${escHtml(item.title)} ↗</strong>
+      <span>${escHtml(item.desc)}</span>
+    </a>`).join("");
+}
+
+function renderPurchasableAndPacks() {
+  if (!DATA) return;
+  const fr = (activeLang === "fr");
+
+  const pWrap = document.getElementById("purchasableTableWrap");
+  const pItems = (DATA.purchasable_hits && DATA.purchasable_hits.items) ? DATA.purchasable_hits.items : [];
+  if (pWrap) {
+    if (!pItems.length) {
+      pWrap.innerHTML = `<div style="padding:18px;color:var(--muted)">${fr ? "Catalogue en synchronisation…" : "Catalog syncing…"}</div>`;
+    } else {
+      pWrap.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>${fr ? "Cible" : "Target"}</th>
+              <th>${fr ? "Composé" : "Compound"}</th>
+              <th>CAS / ${fr ? "Fournisseurs" : "Vendors"}</th>
+              <th>Vina / Vinardo</th>
+              <th>LE / LLE</th>
+              <th>${fr ? "Validation" : "Validation"}</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${pItems.map(it => {
+              const stk = it.in_stock
+                ? `<span class="pill ok">${fr ? "En stock" : "In stock"}</span>`
+                : `<span class="pill neutral">${fr ? "Synthèse" : "Custom"}</span>`;
+              const casStr = it.cas ? `<code>${esc(it.cas)}</code>` : (it.pubchem_cid ? `CID ${it.pubchem_cid}` : "—");
+              const vendStr = (it.top_vendors && it.top_vendors.length) ? `<div class="sub-mini">${escHtml(it.top_vendors.slice(0,3).join(", "))}</div>` : "";
+              const vendLink = it.vendors_url ? ` <a href="${escHtml(it.vendors_url)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-dark);font-weight:600;font-size:13px">PubChem ↗</a>` : "";
+              const scores = `${it.vina_kcal != null ? it.vina_kcal : "-"} / ${it.vinardo_kcal != null ? it.vinardo_kcal : "-"}`;
+              const leStr = `${it.le != null ? it.le : "-"} / ${it.lle != null ? it.lle : "-"}`;
+              const valBadge = it.md_verdict
+                ? `<span class="pill ok">${escHtml(it.md_verdict)}</span>`
+                : (it.audit_verdict ? `<span class="pill neutral">${escHtml(it.audit_verdict)}</span>` : "—");
+              return `
+                <tr>
+                  <td><strong>${escHtml((it.target_id || "").toUpperCase())}</strong></td>
+                  <td><strong>${escHtml(it.name || it.mol_id)}</strong><div class="sub-mini">${escHtml(it.source || "")}</div></td>
+                  <td>${stk} ${casStr}${vendLink}${vendStr}</td>
+                  <td class="num">${escHtml(scores)}</td>
+                  <td class="num">${escHtml(leStr)}</td>
+                  <td>${valBadge}</td>
+                </tr>`;
+            }).join("")}
+          </tbody>
+        </table>`;
+    }
+  }
+
+  const lpGrid = document.getElementById("labPacksGrid");
+  const packs = DATA.lab_packs || [];
+  if (lpGrid) {
+    lpGrid.innerHTML = packs.map(lp => `
+      <div class="pack-card">
+        <div>
+          <div class="pack-head">
+            <strong>${escHtml(lp.name)}</strong>
+            <span class="pill ok">AUROC ${escHtml(lp.auroc)}</span>
+          </div>
+          <div class="pack-meta" style="margin-top:8px">
+            ${lp.n_candidates} ${fr ? "candidats" : "candidates"} (${lp.n_in_stock} ${fr ? "en stock" : "in stock"}) · ${lp.n_poses} ${fr ? "poses 3D" : "3D poses"}${lp.n_sar_rows ? ` · ${lp.n_sar_rows} SAR` : ""}
+          </div>
+          <div class="pack-proto" style="margin-top:10px">
+            <strong>${fr ? "Contrôle +" : "Positive ctrl"} :</strong> ${escHtml(lp.positive_control)}
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <a class="btn-primary" style="padding:8px 14px;font-size:13.5px" href="${escHtml(lp.zip_rel)}">📦 ${fr ? "Télécharger .zip" : "Download .zip"} (${lp.size_kb} ${fr ? "Ko" : "KB"})</a>
+          <a class="btn-mini" href="observatory.html?target=${escHtml(lp.target_id)}">${fr ? "Vue 3D" : "3D View"} →</a>
+        </div>
+      </div>`).join("");
+  }
+
+  const lWrap = document.getElementById("ledgerTableWrap");
+  const entries = (DATA.wetlab_ledger && DATA.wetlab_ledger.entries) ? DATA.wetlab_ledger.entries : [];
+  if (lWrap) {
+    lWrap.innerHTML = !entries.length
+      ? `<div style="padding:18px;color:var(--muted)">${fr ? "Aucune entrée pour l'instant." : "No ledger entries yet."}</div>`
+      : `<table>
+          <thead>
+            <tr>
+              <th>${fr ? "Cible" : "Target"}</th>
+              <th>${fr ? "Composé" : "Compound"}</th>
+              <th>${fr ? "Statut paillasse" : "Bench Status"}</th>
+              <th>${fr ? "Essai & Sourcing" : "Assay & Sourcing"}</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${entries.map(e => {
+              const cls = e.status === "ACTIVE" ? "ok" : (e.status === "INACTIVE" ? "warn" : "neutral");
+              return `<tr>
+                <td><strong>${escHtml(e.target_name || e.target_id)}</strong></td>
+                <td><strong>${escHtml(e.compound_name || e.compound_id)}</strong><div class="sub-mini"><code>${escHtml(e.compound_id)}</code></div></td>
+                <td><span class="pill ${cls}">${escHtml(e.status)}</span><div class="sub-mini">${escHtml(e.measured_ic50 || "")}</div></td>
+                <td><div>${escHtml(e.assay || "")}</div><div class="sub-mini">${escHtml(e.sourcing || "")}</div></td>
+              </tr>`;
+            }).join("")}
+          </tbody>
+        </table>`;
+  }
+}
+
+function esc(v) { return escHtml(v); }
+
+function renderBenchmarks() {
+  const wrap = document.getElementById("benchmarksWrap");
+  if (!wrap || !DATA) return;
+  const fr = (activeLang === "fr");
+  const rows = [
+    { tid: "15pgdh", target: "15-PGDH", pillar: fr ? "Régénération musculaire" : "Muscle regeneration", setup: "<code>9PFL / 9PFM</code> + <code>NAD+</code>", aurocVal: 0.7679, auroc: "<span class='badge ok'>0.7679 · PASS</span>", boltz: "SW033291: 93.6% · ipTM 0.989", outcome: fr ? "<strong>2 leads</strong> (<code>losmapimod</code>, <code>AI_PERI_08</code>)" : "<strong>2 leads</strong> (<code>losmapimod</code>, <code>AI_PERI_08</code>)" },
+    { tid: "nlrp3", target: "NLRP3", pillar: "Inflammaging (IL-1β)", setup: "<code>7ALV / 7PZC</code> + <code>ADP</code>", aurocVal: 0.7192, auroc: "<span class='badge ok'>0.7192 · PASS</span>", boltz: "MCC950 (+ADP): 69.0% · 2.44 Å", outcome: fr ? "<strong>1 lead</strong> (<code>NLRP3_W3_12</code> · MD 1,48 Å)" : "<strong>1 lead</strong> (<code>NLRP3_W3_12</code> · 1.48 Å MD)" },
+    { tid: "cd38", target: "CD38", pillar: "NAD+ & Metabolism", setup: "<code>4XJT+NA7 / 4XJS+HSX</code>", aurocVal: 0.7128, auroc: "<span class='badge ok'>0.7128 · PASS</span>", boltz: "78c: 87.8% (MD 2.63 Å)", outcome: fr ? "<strong>1 lead</strong> (<code>CD38_W3_02</code> · MD 3×2 ns)" : "<strong>1 lead</strong> (<code>CD38_W3_02</code> · 3×2 ns MD)" },
+    { tid: "nnmt", target: "NNMT", pillar: "NAD+ & Metabolism", setup: "<code>9GVW / 9GVM</code> + <code>SAH</code>", aurocVal: 0.8320, auroc: "<span class='badge ok'>0.8320 · PASS</span>", boltz: fr ? "En cours" : "Pending", outcome: fr ? "<strong>4e validée</strong> · 20k dockées, 17 perles" : "<strong>4th validated</strong> · 20k docked, 17 hits" },
+    { tid: "hsd11b1", target: "11β-HSD1", pillar: fr ? "Métabolisme" : "Metabolism", setup: "<code>3TFQ / 2RBE</code> + <code>NADPH</code>", aurocVal: 0.8500, auroc: "<span class='badge ok'>0.8500 · PASS</span>", boltz: fr ? "En cours" : "Pending", outcome: fr ? "<strong>5e validée</strong> · criblage actif" : "<strong>5th validated</strong> · active screening" },
+    { tid: "ephx2", target: "sEH (EPHX2)", pillar: "Neuroprotection", setup: "<code>8QZD / 8S77</code>", aurocVal: 0.7658, auroc: "<span class='badge ok'>0.7658 · PASS</span>", boltz: fr ? "En cours" : "Pending", outcome: fr ? "<strong>6e validée</strong> · criblage actif" : "<strong>6th validated</strong> · active screening" },
+    { tid: "maob", target: "MAO-B", pillar: "Neuroprotection", setup: "<code>2V5Z + FAD / 9FJT</code>", aurocVal: 0.8550, auroc: "<span class='badge ok'>0.8550 · PASS</span>", boltz: fr ? "En réserve" : "Reserve", outcome: fr ? "<strong>7e validée</strong> · record AUROC" : "<strong>7th validated</strong> · top AUROC" },
+    { tid: "rock2", target: "ROCK2", pillar: fr ? "Fibrose" : "Fibrosis", setup: "<code>8X92 / 7JNT</code>", aurocVal: 0.7605, auroc: "<span class='badge ok'>0.7605 · PASS</span>", boltz: fr ? "En réserve" : "Reserve", outcome: fr ? "<strong>8e validée</strong> · file réserve" : "<strong>8th validated</strong> · reserve queue" },
+    { tid: "sirt2", target: "SIRT2", pillar: "Neuroprotection", setup: "<code>4RMG / 5DY4</code> + <code>NAD+</code>", aurocVal: 0.6921, auroc: "<span class='badge bad'>0.6921 · BLOCKED</span>", boltz: "—", outcome: fr ? "Suspendue (&lt; 0,70)" : "Halted (&lt; 0.70)" },
+    { tid: "cgas", target: "cGAS", pillar: "Inflammaging", setup: "<code>9ELX / 9MDC</code> + <code>Mn²⁺</code>", aurocVal: 0.6437, auroc: "<span class='badge bad'>0.6437 · BLOCKED</span>", boltz: "—", outcome: fr ? "Suspendue (poche ouverte)" : "Halted (open pocket)" },
+    { tid: "usp7", target: "USP7", pillar: fr ? "Sénolytique" : "Senolytic", setup: "<code>5N9T / 6F5H</code>", aurocVal: 0.5464, auroc: "<span class='badge bad'>0.5464 · BLOCKED</span>", boltz: "—", outcome: fr ? "Suspendue (séparation faible)" : "Halted (weak separation)" }
+  ];
+  const packMapB = {};
+  (DATA.lab_packs || []).forEach(lp => { packMapB[lp.target_id] = lp; });
+
+  wrap.innerHTML = `
+    <table style="min-width:720px">
+      <thead>
+        <tr>
+          <th>${fr ? "Cible" : "Target"}</th>
+          <th>${fr ? "Structure &amp; Cofacteur" : "Structure &amp; Cofactor"}</th>
+          <th>${fr ? "Benchmark Vina (0,70)" : "Vina AUROC (0.70 gate)"}</th>
+          <th>${fr ? "Étalon Boltz-2" : "Boltz-2 Control"}</th>
+          <th>${fr ? "Verdict &amp; Pack" : "Outcome &amp; Pack"}</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${rows.map(r => {
+          const pct = Math.max(4, Math.min(100, ((Number(r.aurocVal || 0.5) - 0.5) / 0.5) * 100));
+          const badCls = Number(r.aurocVal || 0) < 0.70 ? "bad" : "";
+          const lp = packMapB[r.tid];
+          const lpBtn = lp ? ` <a class="btn-mini" style="margin-top:6px" href="${escHtml(lp.zip_rel)}">📦 .zip (${lp.size_kb} ${fr ? "Ko" : "KB"})</a>` : "";
+          return `
+          <tr>
+            <td><strong>${escHtml(r.target)}</strong><div class="sub-mini">${r.pillar}</div></td>
+            <td>${r.setup}</td>
+            <td>
+              <div class="auroc-cell">
+                <div>${r.auroc}</div>
+                <div class="auroc-bar" title="Scale 0.50 -> 1.00 | Gate 0.70"><div class="auroc-fill ${badCls}" style="width:${pct.toFixed(1)}%"></div><span class="auroc-tick"></span></div>
+              </div>
+            </td>
+            <td>${escHtml(r.boltz)}</td>
+            <td><div>${r.outcome}</div>${lpBtn}</td>
+          </tr>`;
+        }).join("")}
+      </tbody>
+    </table>`;
+}
+
+function copyBibtex() {
+  const txt = document.getElementById("bibBlock")?.textContent || "";
+  const btn = document.getElementById("copyBibBtn");
+  if (!txt || !navigator.clipboard?.writeText) return;
+  navigator.clipboard.writeText(txt).then(() => {
+    if (btn) {
+      btn.textContent = t("copied");
+      setTimeout(() => { btn.textContent = t("copyBib"); }, 1600);
+    }
+  }).catch(() => {});
+}
+
+function onLangChanged() {
+  if (!DATA) return;
+  document.getElementById("updatedAt").textContent = t("updatedPrefix") + (DATA.generated_at_utc || "").replace("T"," ").slice(0,19) + " UTC";
+  renderLabReady();
+  renderPurchasableAndPacks();
+  renderBenchmarks();
+}
+
+function init() {
+  applyStaticI18n();
+  if (!DATA) return;
+  document.getElementById("updatedAt").textContent = t("updatedPrefix") + (DATA.generated_at_utc || "").replace("T"," ").slice(0,19) + " UTC";
+  renderLabReady();
+  renderPurchasableAndPacks();
+  renderBenchmarks();
+  refreshTargetTotals();
+}
+
+window.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>"""
+
+
+def _build_observatory_html() -> str:
+    head = _render_head(
+        "3D Explorer — OpenAgingLab",
+        "Inspect validated aging targets, 3D binding poses, 3x2 ns explicit-water MD runs, and AI audit dossiers.",
+        "https://openaginglab.org/observatory.html",
+        og_type="website",
+        need_3dmol=True,
+        redirect_query=False,
+    )
+    return head + "\n<body>\n" + _render_nav("observatory") + r"""
+  <main class="wrap-wide">
+    <section class="page-head" style="padding:4px 0 16px;margin-bottom:16px">
+      <div>
+        <div class="hero-eyebrow" data-i18n="obsEyebrow">3D EXPLORER</div>
+        <h1 style="margin:8px 0 4px;font-size:clamp(28px,3.2vw,38px)" data-i18n-html="obsPageTitle">Inspect <em>molecules in 3D.</em></h1>
+        <p class="page-lead" style="font-size:15px" data-i18n-html="obsPageLead">Pick a target and click any hit to inspect its binding pocket pose, water MD, and AI dossier.</p>
+      </div>
+      <div class="sub-mini" id="updatedAt"></div>
+    </section>
+
+    <div class="autobal-bar" id="autobalBar" style="display:none"></div>
+    <div class="tabs" id="targetTabs"></div>
+    <div class="grid">
+      <div class="panel">
+        <h2 id="targetTitle" style="font-family:var(--serif);font-size:23px;font-weight:500;margin:0 0 8px"></h2>
+        <div class="rationale" id="targetRationale"></div>
+        <div class="badges" id="targetBadges"></div>
+        <div class="filter-bar">
+          <div class="filter-chips" id="filterChips">
+            <button type="button" class="f-chip active" data-filter="all" onclick="setFilter('all')"><span data-i18n="fAll">All</span> <span class="f-count" id="fc-all"></span></button>
+            <button type="button" class="f-chip" data-filter="validated" onclick="setFilter('validated')"><span data-i18n="fValidated">Validated</span> <span class="f-count" id="fc-validated"></span></button>
+            <button type="button" class="f-chip" data-filter="ai" onclick="setFilter('ai')"><span data-i18n="fAi">AI Design</span> <span class="f-count" id="fc-ai"></span></button>
+          </div>
+          <input type="search" class="search-input" id="molSearch" data-i18n-placeholder="searchPlaceholder" placeholder="Search molecule or source…" oninput="onSearchInput()" />
+        </div>
+        <div class="table-wrap" id="hitsTableWrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="col-mol" data-i18n="colMol">Molecule</th>
+                <th class="col-score" title="Consensus Vina affinity (kcal/mol)" data-i18n="colScore">Score</th>
+                <th class="col-status" data-i18n="colStatus">Status</th>
+              </tr>
+            </thead>
+            <tbody id="hitsBody"></tbody>
+          </table>
+        </div>
+        <div class="table-footer" id="tableFooter">
+          <span id="tableSummary"></span>
+          <div class="pager" id="tablePager"></div>
+        </div>
+      </div>
+      <div class="panel viewer-panel" id="viewerPanel">
+        <h2 style="font-family:var(--serif);font-size:21px;font-weight:500;margin:0 0 12px" data-i18n="viewerTitle">3D Catalytic Pocket Viewer</h2>
+        <div id="viewer3d"></div>
+        <div class="pose-meta" id="poseMeta" data-i18n="posePlaceholder">Click any molecule with a 3D pose to inspect it in the binding pocket.</div>
+      </div>
+    </div>
+
+""" + _render_footer() + r"""
+  </main>
+
+""" + _render_dossier_modal() + r"""
+
+<script>
+""" + _COMMON_JS + r"""
+let activeTargetIdx = 0;
+let activeFilter = "all";
+let currentPage = 1;
+const pageSize = 12;
+let selectedPoseId = "";
+let viewer = null;
+
+const LAB_READY_OBS = {
+  "15pgdh_BROAD_02565": {
+    enStatus: "In stock · CAS 585543-15-3",
+    frStatus: "En stock · CAS 585543-15-3",
+    enAssay: "15-PGDH recombinant assay vs SW033291 (IC50 1.5 nM); check p38 MAPK selectivity.",
+    frAssay: "Essai 15-PGDH recombinante vs SW033291 (IC50 1,5 nM) ; vérifier sélectivité p38 MAPK.",
+    pubchem: "https://pubchem.ncbi.nlm.nih.gov/compound/11552706#section=Chemical-Vendors"
+  },
+  "15pgdh_AI_PERI_08": {
+    enStatus: "AI De Novo · Custom synthesis",
+    frStatus: "IA de novo · Synthèse à façon",
+    enAssay: "15-PGDH recombinant assay vs SW033291; check pH 7.4 aqueous solubility.",
+    frAssay: "Essai 15-PGDH recombinante vs SW033291 ; vérifier solubilité à pH 7,4.",
+    pubchem: ""
+  },
+  "nlrp3_NLRP3_W3_12": {
+    enStatus: "AI De Novo · Custom synthesis",
+    frStatus: "IA de novo · Synthèse à façon",
+    enAssay: "THP-1 / BMDM macrophages (IL-1β ELISA) vs MCC950 (~7.5 nM); Boltz-2 (+ADP) 53.7% & 5 ns MD 1.48 Å.",
+    frAssay: "Macrophages THP-1 / BMDM (ELISA IL-1β) vs MCC950 (~7,5 nM) ; Boltz-2 (+ADP) 53,7 % & MD 5 ns 1,48 Å.",
+    pubchem: ""
+  },
+  "cd38_CD38_W3_02": {
+    enStatus: "AI De Novo · Custom synthesis",
+    frStatus: "IA de novo · Synthèse à façon",
+    enAssay: "Recombinant human CD38 vs 78c (~5–7 nM); Boltz-2 63.3% & 3×2 ns MD 2.08 Å (MM-GBSA -28.12).",
+    frAssay: "CD38 humain recombinant vs 78c (~5–7 nM) ; Boltz-2 63,3 % & MD 3×2 ns 2,08 Å (MM-GBSA -28,12).",
+    pubchem: ""
+  }
+};
+
+const I18N = mergeI18n({
+  en: {
+    obsEyebrow: "3D EXPLORER",
+    obsPageTitle: "Inspect <em>molecules in 3D.</em>",
+    obsPageLead: "Pick a target and click any hit to inspect its binding pocket pose, water MD, and AI dossier.",
+    fAll: "All",
+    fValidated: "Validated",
+    fAi: "AI Design",
+    searchPlaceholder: "Search molecule or source…",
+    colMol: "Molecule",
+    colScore: "Score",
+    colStatus: "Status",
+    viewerTitle: "3D Catalytic Pocket Viewer",
+    posePlaceholder: "Click any molecule with a 3D pose to inspect it in the binding pocket.",
+    blockedTabsLink: "blocked →",
+    emptyFilter: "No molecule matches this filter.",
+    showingFmt: (a, b, tot) => `${a}–${b} of ${tot} candidate${tot > 1 ? 's' : ''}`,
+    prevBtn: "← Prev",
+    nextBtn: "Next →",
+    benchOk: "Benchmark PASS",
+    benchWarn: "BLOCKED (< 0.70)",
+    inProg: "pending",
+    cutoffBadge: "Cutoff:",
+    noPoseTarget: "No 3D pose available for this target yet."
+  },
+  fr: {
+    obsEyebrow: "EXPLORATEUR 3D",
+    obsPageTitle: "Inspecter les <em>molécules en 3D.</em>",
+    obsPageLead: "Choisis une cible et clique sur un candidat pour explorer sa pose en poche, sa MD en eau et son dossier IA.",
+    fAll: "Tous",
+    fValidated: "Validés",
+    fAi: "Design IA",
+    searchPlaceholder: "Rechercher molécule ou source…",
+    colMol: "Molécule",
+    colScore: "Score",
+    colStatus: "Statut",
+    viewerTitle: "Visualiseur 3D de la poche catalytique",
+    posePlaceholder: "Clique sur une molécule avec pose 3D pour l'inspecter dans la poche.",
+    blockedTabsLink: "bloquées →",
+    emptyFilter: "Aucune molécule ne correspond à ce filtre.",
+    showingFmt: (a, b, tot) => `${a}–${b} sur ${tot} candidat${tot > 1 ? 's' : ''}`,
+    prevBtn: "← Préc.",
+    nextBtn: "Suiv. →",
+    benchOk: "Benchmark VALIDÉ",
+    benchWarn: "BLOQUÉ (< 0,70)",
+    inProg: "en cours",
+    cutoffBadge: "Seuil :",
+    noPoseTarget: "Aucune pose 3D disponible pour cette cible pour le moment."
+  }
+});
+
+function renderTabs() {
+  const el = document.getElementById("targetTabs");
+  if (!el || !DATA) return;
+  let blockedCount = 0;
+  const buttons = DATA.targets.map((trg, i) => {
+    if (!trg.benchmark_passed && i !== activeTargetIdx) {
+      blockedCount += 1;
+      return "";
+    }
+    if (!trg.benchmark_passed) blockedCount += 1;
+    return `<button class="tab ${i===activeTargetIdx?'active':''}" onclick="selectTarget(${i})">${escHtml(trg.gene)} · ${(trg.docked_count || 0).toLocaleString()}</button>`;
+  }).join("");
+  const blockedLink = blockedCount > 0
+    ? `<a class="tab" href="results.html#benchmarks" style="opacity:.7;text-decoration:none">${blockedCount} ${escHtml(t("blockedTabsLink"))}</a>`
+    : "";
+  el.innerHTML = buttons + blockedLink;
+}
+
+function getTierRank(row) {
+  if (LAB_READY_OBS[row.id]) return -1;
+  if (row.audit_verdict === "PROMISING_NOVEL") return 0;
+  if (row.audit_verdict === "REJECTED_CLINICAL_SAFETY") return 4;
+  if (row.audit_verdict) return 3;
+  const st = String(row.status || "");
+  if (st === "CANDIDAT_3D" || st === "PASS_PEARL" || st === "PEARL") return 1;
+  if (st === "PASS_STRONG_HIT") return 2;
+  if (st.startsWith("FAIL_")) return 5;
+  return 3;
+}
+
+function getSortedRows(trg) {
+  const merged = [...trg.pearls, ...trg.top_hits.filter(h => !trg.pearls.some(p => p.id === h.id))];
+  return merged.sort((a, b) => {
+    const ra = getTierRank(a);
+    const rb = getTierRank(b);
+    if (ra !== rb) return ra - rb;
+    const sa = Number(a.consensus_kcal ?? a.score_kcal ?? 0);
+    const sb = Number(b.consensus_kcal ?? b.score_kcal ?? 0);
+    return sa - sb;
+  });
+}
+
+function setFilter(f) {
+  activeFilter = f;
+  currentPage = 1;
+  document.querySelectorAll(".f-chip").forEach(el => {
+    el.classList.toggle("active", el.getAttribute("data-filter") === f);
+  });
+  renderTable();
+}
+
+function onSearchInput() {
+  currentPage = 1;
+  renderTable();
+}
+
+function setPage(p) {
+  currentPage = Math.max(1, p);
+  renderTable();
+  const wrap = document.getElementById("hitsTableWrap");
+  if (wrap) wrap.scrollTop = 0;
+}
+
+function isRowValidated(row) {
+  return !!LAB_READY_OBS[row.id]
+    || String(row.md_verdict || "").startsWith("STABLE")
+    || row.audit_verdict === "PROMISING_NOVEL";
+}
+
+function rowMatchesFilter(row) {
+  const src = String(row.source || "").toLowerCase();
+  if (activeFilter === "validated" && !isRowValidated(row)) return false;
+  if (activeFilter === "ai" && !src.includes("ai-design")) return false;
+  const q = (document.getElementById("molSearch")?.value || "").trim().toLowerCase();
+  if (q) {
+    const hay = `${row.name || ""} ${row.source || ""} ${row.phase || ""} ${row.id || ""}`.toLowerCase();
+    if (!hay.includes(q)) return false;
+  }
+  return true;
+}
+
+function updateFilterCounts(allRows) {
+  const counts = {
+    all: allRows.length,
+    validated: allRows.filter(isRowValidated).length,
+    ai: allRows.filter(r => String(r.source || "").toLowerCase().includes("ai-design")).length
+  };
+  for (const [k, v] of Object.entries(counts)) {
+    const el = document.getElementById("fc-" + k);
+    if (el) el.textContent = `(${v})`;
+  }
+}
+
+function formatMdDuration(reps, psVal) {
+  const ps = Number(psVal || 0);
+  if (ps >= 1000) {
+    const ns = ps / 1000;
+    const nsTxt = Number.isInteger(ns) ? String(ns) : ns.toFixed(1);
+    return reps > 1 ? `${reps}×${nsTxt}ns` : `${nsTxt}ns`;
+  }
+  const base = Math.round(ps || 100);
+  return reps > 1 ? `${reps}×${base}ps` : `${base}ps`;
+}
+
+function getStatusPill(row) {
+  const fr = (activeLang === "fr");
+  let pill = "";
+  if (LAB_READY_OBS[row.id]) {
+    pill = `<span class="pill audit-ok">🧪 ${fr ? 'PAILLASSE' : 'LAB-READY'}</span>`;
+  } else if (row.audit_verdict === "PROMISING_NOVEL") {
+    pill = `<span class="pill audit-ok">${fr ? 'AUDITÉ IA · PROMETTEUR' : 'AI · PROMISING'}</span>`;
+  } else if (row.audit_verdict === "REJECTED_CLINICAL_SAFETY") {
+    pill = `<span class="pill audit-rej">${fr ? 'AUDITÉ IA · ÉCARTÉ' : 'AI · REJECTED'}</span>`;
+  } else if (row.audit_verdict) {
+    pill = `<span class="pill audit-other">${fr ? 'AUDITÉ IA' : 'AI AUDITED'}</span>`;
+  } else {
+    const st = String(row.status || "");
+    if (st === "CANDIDAT_3D" || st === "PASS_PEARL" || st === "PEARL") {
+      pill = `<span class="pill cand3d">${fr ? 'CANDIDAT 3D' : '3D HIT'}</span>`;
+    } else if (st === "PASS_STRONG_HIT") {
+      pill = `<span class="pill hit">${fr ? 'HIT FORT' : 'STRONG HIT'}</span>`;
+    } else if (st.startsWith("FAIL_")) {
+      pill = `<span class="pill fail">STAGE 2 FAIL</span>`;
+    } else {
+      pill = `<span class="pill s1">STAGE 1</span>`;
+    }
+  }
+  if (row.md_verdict) {
+    const mv = String(row.md_verdict);
+    const reps = Number(row.md_replicates || 1);
+    const stdTxt = (reps > 1 && row.md_rmsd_std_A != null) ? `±${row.md_rmsd_std_A}` : "";
+    const rmsdTxt = row.md_rmsd_mean_A != null ? ` · ${row.md_rmsd_mean_A}${stdTxt} Å` : "";
+    const durTxt = (reps > 1 || Number(row.md_ps || 0) >= 1000) ? ` ${formatMdDuration(reps, row.md_ps)}` : "";
+    if (mv.startsWith("STABLE")) {
+      pill += `<span class="pill md-ok">MD${durTxt} STABLE${rmsdTxt}</span>`;
+    } else if (mv.startsWith("MARGINAL")) {
+      pill += `<span class="pill md-warn">MD${durTxt} MARGINAL${rmsdTxt}</span>`;
+    } else {
+      pill += `<span class="pill md-bad">MD${durTxt} ${fr ? 'INSTABLE' : 'UNSTABLE'}${rmsdTxt}</span>`;
+    }
+  }
+  return pill;
+}
+
+function renderTable() {
+  const trg = DATA.targets[activeTargetIdx];
+  if (!trg) return;
+  const allRows = getSortedRows(trg);
+  updateFilterCounts(allRows);
+  const rows = allRows.filter(rowMatchesFilter);
+  const tbody = document.getElementById("hitsBody");
+  const summaryEl = document.getElementById("tableSummary");
+  const pagerEl = document.getElementById("tablePager");
+  if (rows.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="3" style="color:var(--muted)">${escHtml(t("emptyFilter"))}</td></tr>`;
+    if (summaryEl) summaryEl.textContent = "0";
+    if (pagerEl) pagerEl.innerHTML = "";
+    return;
+  }
+  const totalPages = Math.max(1, Math.ceil(rows.length / pageSize));
+  if (currentPage > totalPages) currentPage = totalPages;
+  const startIdx = (currentPage - 1) * pageSize;
+  const pageRows = rows.slice(startIdx, startIdx + pageSize);
+  tbody.innerHTML = pageRows.map(row => {
+    const sc = row.consensus_kcal ?? row.score_kcal;
+    const has3d = !!DATA.poses[row.id];
+    const sel = row.id === selectedPoseId ? "selected" : "";
+    const subParts = [row.source || ""];
+    if (row.phase && row.phase !== "-") subParts.push(row.phase);
+    const subTxt = subParts.filter(Boolean).join(" · ");
+    return `<tr class="${has3d ? 'clickable' : ''} ${sel}" data-row-id="${escHtml(row.id)}" onclick="showPose('${escHtml(trg.target_id)}','${escHtml(row.id)}',true)">
+      <td><span class="mol-name">${escHtml(row.name)}</span><span class="mol-sub" title="${escHtml(subTxt)}">${escHtml(subTxt)}</span></td>
+      <td class="num-col"><strong>${sc}</strong></td>
+      <td><div class="status-cell">${getStatusPill(row)}</div></td>
+    </tr>`;
+  }).join("");
+  if (summaryEl) {
+    summaryEl.textContent = (I18N[activeLang] || I18N.en).showingFmt(startIdx + 1, startIdx + pageRows.length, rows.length);
+  }
+  if (pagerEl) {
+    pagerEl.innerHTML = `
+      <button type="button" class="pager-btn" onclick="setPage(${currentPage - 1})" ${currentPage <= 1 ? 'disabled' : ''}>${escHtml(t("prevBtn"))}</button>
+      <span>Page ${currentPage} / ${totalPages}</span>
+      <button type="button" class="pager-btn" onclick="setPage(${currentPage + 1})" ${currentPage >= totalPages ? 'disabled' : ''}>${escHtml(t("nextBtn"))}</button>
+    `;
+  }
+}
+
+function renderAutobalanceBar() {
+  const bar = document.getElementById("autobalBar");
+  if (!bar || !DATA || !DATA.autobalance) return;
+  const ab = DATA.autobalance;
+  const fr = (activeLang === "fr");
+  const res = ab.reserve || {};
+  const bp = ab.backpressure || {};
+  const regMap = {
+    ai_surplus: fr ? "Surplus IA · backpressure actif" : "AI surplus · backpressure active",
+    cpu_surplus: fr ? "Surplus CPU · ouverture réserve" : "CPU surplus · expanding reserve",
+    gpu_surplus: fr ? "Surplus GPU · MD prioritaire" : "GPU surplus · MD promoted",
+    balanced: fr ? "Grille équilibrée" : "Balanced grid"
+  };
+  const regTxt = regMap[ab.regime] || String(ab.regime || "balanced");
+  bar.style.display = "flex";
+  bar.innerHTML = `
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <span class="autobal-pill">⚡ ${escHtml(regTxt)}</span>
+      <span>${fr ? "Réserve validée" : "Validated reserve"}: <strong>${res.count ?? 0}/${res.desired ?? 3}</strong></span>
+      <span>· ${fr ? "Designs IA en file" : "Pending AI designs"}: <strong>${bp.pending_designs_total ?? 0}/${bp.max_pending_designs_total ?? 45}</strong></span>
+    </div>
+    <a class="sec-link" style="font-size:13px" href="next_tasks.json" target="_blank">${fr ? "File IA (next_tasks.json) ↗" : "AI queue JSON ↗"}</a>`;
+}
+
+function updateTargetHeader(trg) {
+  document.getElementById("targetTitle").textContent = `${trg.name} [${trg.uniprot}]`;
+  document.getElementById("targetRationale").textContent = trg.aging_rationale;
+  const fr = (activeLang === "fr");
+  const benchBadge = trg.benchmark_passed
+    ? `<span class="badge ok">${escHtml(t("benchOk"))} · AUROC ${trg.auroc ?? '-'} · EF10% ${trg.ef10 ?? '-'}x</span>`
+    : `<span class="badge warn">${escHtml(t("benchWarn"))} · AUROC ${trg.auroc ?? t("inProg")}</span>`;
+  const lp = (DATA.lab_packs || []).find(x => x.target_id === trg.target_id);
+  const lpBadge = lp
+    ? `<a class="badge ok" style="text-decoration:none" href="${escHtml(lp.zip_rel)}">📦 ${fr ? "Pack Labo (.zip)" : "Lab Pack (.zip)"} (${lp.size_kb} KB)</a>`
+    : "";
+  document.getElementById("targetBadges").innerHTML = `
+    ${benchBadge}
+    <span class="badge">${escHtml(t("cutoffBadge"))} ${trg.pearl_cutoff} kcal/mol</span>
+    ${lpBadge}`;
+}
+
+function selectTarget(idx, requestedMol = "") {
+  activeTargetIdx = idx;
+  currentPage = 1;
+  renderTabs();
+  const trg = DATA.targets[idx];
+  updateTargetHeader(trg);
+  const allRows = getSortedRows(trg);
+  let targetPose = null;
+  if (requestedMol && DATA.poses[requestedMol]) {
+    targetPose = allRows.find(r => r.id === requestedMol) || null;
+  }
+  if (!targetPose) {
+    targetPose = allRows.find(r => !!DATA.poses[r.id]) || null;
+  }
+  selectedPoseId = targetPose ? targetPose.id : "";
+  if (requestedMol && pageSize > 0) {
+    const pos = allRows.filter(rowMatchesFilter).findIndex(r => r.id === requestedMol);
+    if (pos >= 0) currentPage = Math.floor(pos / pageSize) + 1;
+  }
+  renderTable();
+  if (targetPose) {
+    showPose(trg.target_id, targetPose.id, false);
+  } else {
+    renderReceptorOnly(trg);
+  }
+}
+
+function ensureViewer() {
+  const el = document.getElementById("viewer3d");
+  if (!viewer) {
+    viewer = $3Dmol.createViewer(el, { backgroundColor: "#F3F7F6" });
+    el.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (!viewer) return;
+      const dy = e.deltaY !== 0 ? e.deltaY : -(e.wheelDelta || 0);
+      if (!dy) return;
+      const step = Math.min(2.5, Math.max(0.35, Math.abs(dy) / 100));
+      const factor = dy < 0 ? Math.pow(1.12, step) : Math.pow(1 / 1.12, step);
+      viewer.zoom(factor);
+      viewer.render();
+    }, { passive: false, capture: true });
+  }
+  return viewer;
+}
+
+function renderReceptorOnly(trg) {
+  ensureViewer();
+  viewer.clear();
+  const rec = DATA.receptors[trg.target_id];
+  if (rec) {
+    viewer.addModel(rec, "pdb");
+    viewer.setStyle({}, { cartoon: { color: "spectrum", opacity: 0.85 } });
+    viewer.zoomTo({ within: { distance: 12, sel: { x: trg.box.center_x, y: trg.box.center_y, z: trg.box.center_z } } });
+    viewer.render();
+  }
+  document.getElementById("poseMeta").textContent = t("noPoseTarget");
+}
+
+function showPose(tid, poseId, fromUser = false) {
+  const trg = DATA.targets[activeTargetIdx];
+  const allRows = getSortedRows(trg);
+  const row = allRows.find(r => r.id === poseId);
+  const pose = DATA.poses[poseId];
+  if (!row || !pose) return;
+  const parsed = pdbqtToCleanPdb(pose);
+  if (parsed.count === 0) return;
+  let rec = DATA.receptors[tid];
+  let confLabel = "";
+  const confs = Array.isArray(trg.conformations) ? trg.conformations : [];
+  if (parsed.center && confs.length > 0) {
+    let bestDist = Infinity;
+    let bestCid = "";
+    for (const c of confs) {
+      const b = c.box;
+      if (!b) continue;
+      const dx = parsed.center.x - b.center_x;
+      const dy = parsed.center.y - b.center_y;
+      const dz = parsed.center.z - b.center_z;
+      const d2 = dx * dx + dy * dy + dz * dz;
+      if (d2 < bestDist) { bestDist = d2; bestCid = c.pdb_id || ""; }
+    }
+    if (bestCid) {
+      confLabel = bestCid;
+      if (DATA.receptors[`${tid}_${bestCid}`]) rec = DATA.receptors[`${tid}_${bestCid}`];
+    }
+  }
+  if (!rec) return;
+
+  selectedPoseId = poseId;
+  document.querySelectorAll("#hitsBody tr").forEach(tr => {
+    tr.classList.toggle("selected", tr.getAttribute("data-row-id") === poseId);
+  });
+  ensureViewer();
+  viewer.clear();
+  const mRec = viewer.addModel(rec, "pdb");
+  viewer.setStyle({ model: mRec }, { cartoon: { color: "#5F7D8A", opacity: 0.72 } });
+  const mLig = viewer.addModel(parsed.pdb, "pdb");
+  viewer.setStyle({ model: mRec, within: { distance: 4.5, sel: { model: mLig } } }, { cartoon: { color: "#475569", opacity: 0.78 }, stick: { colorscheme: "Jmol", radius: 0.12 } });
+  viewer.setStyle({ model: mRec, resn: ["NAD", "ADP", "ZN", "NA7", "HSX"] }, { stick: { colorscheme: "orangeCarbon", radius: 0.17 } });
+  viewer.setStyle({ model: mLig }, { stick: { color: "#059669", radius: 0.25 }, sphere: { color: "#059669", scale: 0.30 } });
+  viewer.zoomTo({ model: mLig }, 450);
+  viewer.zoom(0.85, 450);
+  viewer.render();
+
+  const fr = (activeLang === "fr");
+  const scoreVal = Number(row.consensus_kcal ?? row.score_kcal ?? 0);
+  const bindTxt = scoreVal <= -10.5
+    ? (fr ? "Très forte" : "Very strong")
+    : (scoreVal <= -9.5 ? (fr ? "Forte" : "Strong") : (fr ? "Bonne" : "Good"));
+  const tanim = row.max_tanimoto;
+  const novTxt = (tanim === null || tanim === undefined || tanim === "")
+    ? "-"
+    : (Number(tanim) < 0.20 ? (fr ? "Très inédite" : "Highly novel") : (Number(tanim) < 0.35 ? (fr ? "Structure nouvelle" : "Novel scaffold") : (fr ? "Proche d'actifs" : "Known-like")));
+
+  let mdCardCls = "";
+  let mdValTxt = fr ? "Non testée" : "Not tested yet";
+  let mdSubTxt = "—";
+  if (row.md_verdict) {
+    const v = String(row.md_verdict);
+    if (v.startsWith("STABLE")) { mdCardCls = "ok"; mdValTxt = fr ? "Stable en poche" : "Stable in pocket"; }
+    else if (v.startsWith("MARGINAL")) { mdCardCls = "warn"; mdValTxt = fr ? "Tenue moyenne" : "Moderate hold"; }
+    else { mdCardCls = "bad"; mdValTxt = fr ? "Instable" : "Unstable"; }
+    mdSubTxt = `RMSD ${row.md_rmsd_mean_A ?? '-'} Å · ${row.md_persistence_pct ?? '-'}%`;
+  }
+
+  let auditBlock = "";
+  if (row.audit_verdict) {
+    const av = String(row.audit_verdict);
+    const avLabel = av === "PROMISING_NOVEL" ? (fr ? "Prometteur" : "Promising") : (av === "REJECTED_CLINICAL_SAFETY" ? (fr ? "Rejet sécurité" : "Safety flag") : (fr ? "À approfondir" : "Needs data"));
+    auditBlock = `<div class="pose-audit-box"><strong>${fr ? "Avis IA" : "AI Verdict"} · ${escHtml(avLabel)} :</strong> ${escHtml(row.audit_reason || '')}</div>`;
+  }
+
+  let labReadyBlock = "";
+  const lr = LAB_READY_OBS[poseId];
+  if (lr) {
+    const lrStatus = fr ? lr.frStatus : lr.enStatus;
+    const lrAssay = fr ? lr.frAssay : lr.enAssay;
+    const pcLink = lr.pubchem ? `<a href="${escHtml(lr.pubchem)}" target="_blank" rel="noopener noreferrer">${fr ? "Fiche PubChem ↗" : "PubChem Vendors ↗"}</a>` : "";
+    labReadyBlock = `<div class="pose-lab-box">
+      <div class="pose-lab-head"><strong>🧪 ${fr ? "Prêt-à-la-paillasse" : "Wet-Lab Ready"}</strong><span class="badge">${escHtml(lrStatus)}</span></div>
+      <div>${escHtml(lrAssay)}</div>
+      <div class="pose-lab-links"><a href="results.html#lab-ready">${fr ? "Fiche complète &amp; Pack .zip →" : "Full lead &amp; Pack .zip →"}</a>${pcLink}</div>
+    </div>`;
+  }
+
+  const confSpan = confLabel ? ` | Conformation : <code>${escHtml(confLabel)}</code>` : "";
+  const reps = Number(row.md_replicates || 1);
+  const mdRunTxt = formatMdDuration(reps, row.md_ps || 50);
+  const mdStdTxt = (reps > 1 && row.md_rmsd_std_A != null) ? ` ± ${row.md_rmsd_std_A}` : "";
+  const mdDeTxt = (row.md_interaction_kcal != null) ? ` · ΔE OBC2 <code>${row.md_interaction_kcal} kcal/mol</code>` : "";
+  const mdConfTxt = row.md_conformation ? ` · ${escHtml(row.md_conformation)}` : "";
+  const mdLine = row.md_verdict
+    ? `<br>${fr ? 'Validation GPU MD' : 'GPU MD'} (310 K, ${mdRunTxt}${mdConfTxt}, ${escHtml(row.md_platform || 'GPU')}) : <code>${escHtml(row.md_verdict)}</code> · RMSD <code>${row.md_rmsd_mean_A}${mdStdTxt} Å</code> · ${row.md_persistence_pct}%${mdDeTxt}`
+    : '';
+  const dossierBtn = (DATA.dossiers && DATA.dossiers[poseId])
+    ? `<button type="button" class="btn-mini" onclick="openDossier('${escHtml(poseId)}')">${escHtml(t("btnReadDossier"))}</button>`
+    : '';
+  const lp = (DATA.lab_packs || []).find(x => x.target_id === tid);
+  const packBtn = (lp && lp.zip_rel)
+    ? `<a class="btn-mini" href="${escHtml(lp.zip_rel)}">📦 Lab Pack (.zip)</a>`
+    : '';
+  const legendHtml = fr
+    ? `<span class="leg-item"><span class="leg-dot" style="background:#059669"></span>Vert : molécule</span><span class="leg-item"><span class="leg-dot" style="background:#EA580C"></span>Orange : cofacteur</span><span class="leg-item"><span class="leg-dot" style="background:#64748B"></span>Gris : enzyme</span>`
+    : `<span class="leg-item"><span class="leg-dot" style="background:#059669"></span>Green: ligand</span><span class="leg-item"><span class="leg-dot" style="background:#EA580C"></span>Orange: cofactor</span><span class="leg-item"><span class="leg-dot" style="background:#64748B"></span>Gray: target</span>`;
+
+  document.getElementById("poseMeta").innerHTML = `
+    <div class="pose-legend">${legendHtml}</div>
+    <div class="pose-title-row">
+      <strong>${escHtml(row.name)}</strong>
+      <span class="badge">${escHtml(row.phase || '-')}</span>
+    </div>
+    <div class="pose-cards">
+      <div class="pose-card ok"><div class="pose-card-k">${fr ? "Accroche 3D" : "3D Binding"}</div><div class="pose-card-v">${escHtml(bindTxt)}</div><div class="pose-card-sub">${row.consensus_kcal ?? row.score_kcal} kcal/mol</div></div>
+      <div class="pose-card"><div class="pose-card-k">${fr ? "Originalité" : "Novelty"}</div><div class="pose-card-v">${escHtml(novTxt)}</div><div class="pose-card-sub">Tanimoto ${tanim ?? '-'}</div></div>
+      <div class="pose-card ${mdCardCls}"><div class="pose-card-k">${fr ? "Tenue 37 °C" : "37 °C Stability"}</div><div class="pose-card-v">${escHtml(mdValTxt)}</div><div class="pose-card-sub">${escHtml(mdSubTxt)}</div></div>
+    </div>
+    ${auditBlock}
+    ${labReadyBlock}
+    <div class="pose-actions">
+      <button type="button" class="btn-mini" id="sharePoseBtn" onclick="sharePoseLink('${escHtml(tid)}','${escHtml(poseId)}')">${escHtml(t("btnSharePose"))}</button>
+      ${dossierBtn}
+      ${packBtn}
+    </div>
+    <details class="ed-accordion">
+      <summary>${fr ? "Détails techniques &amp; SMILES" : "Technical details &amp; SMILES"}</summary>
+      <div class="ed-acc-body">
+        QED : <code>${row.qed ?? '-'}</code> | Contacts : <code>${row.contacts || '-'}</code> (${fr ? 'polaires' : 'polar'} : <code>${row.polar || '-'}</code>)${confSpan}<br>
+        ${fr ? 'Résidus' : 'Residues'} : <code>${escHtml(row.residues || '-')}</code>
+        ${mdLine}<br>
+        SMILES : <code>${escHtml(row.smiles)}</code>
+      </div>
+    </details>`;
+  if (fromUser && window.innerWidth <= 1000) {
+    document.getElementById("viewerPanel")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
+function sharePoseLink(tid, poseId) {
+  const url = `${getSiteBase()}/observatory.html?target=${encodeURIComponent(tid)}&mol=${encodeURIComponent(poseId)}`;
+  try {
+    if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+      window.history.replaceState(null, "", `observatory.html?target=${encodeURIComponent(tid)}&mol=${encodeURIComponent(poseId)}`);
+    }
+  } catch (_e) {}
+  const btn = document.getElementById("sharePoseBtn");
+  if (navigator.clipboard?.writeText) {
+    navigator.clipboard.writeText(url).then(() => {
+      if (btn) { btn.textContent = t("copied"); setTimeout(() => { btn.textContent = t("btnSharePose"); }, 1800); }
+    });
+  }
+}
+
+function onLangChanged() {
+  if (!DATA) return;
+  document.getElementById("updatedAt").textContent = t("updatedPrefix") + (DATA.generated_at_utc || "").replace("T"," ").slice(0,19) + " UTC";
+  renderAutobalanceBar();
+  renderTabs();
+  const curTarget = DATA.targets[activeTargetIdx];
+  if (curTarget) {
+    updateTargetHeader(curTarget);
+    renderTable();
+    if (selectedPoseId && DATA.poses[selectedPoseId]) showPose(curTarget.target_id, selectedPoseId, false);
+  }
+}
+
+function init() {
+  applyStaticI18n();
+  if (!DATA) return;
+  document.getElementById("updatedAt").textContent = t("updatedPrefix") + (DATA.generated_at_utc || "").replace("T"," ").slice(0,19) + " UTC";
+  const params = new URLSearchParams(window.location.search);
+  const reqTarget = params.get("target");
+  const reqMol = params.get("mol");
+  let startIdx = 0;
+  if (reqTarget) {
+    const foundIdx = DATA.targets.findIndex(trg => trg.target_id === reqTarget);
+    if (foundIdx >= 0) startIdx = foundIdx;
+  }
+  renderAutobalanceBar();
+  renderTabs();
+  selectTarget(startIdx, reqMol || "");
+  refreshTargetTotals();
+}
+
+let _resizeTimer = null;
+window.addEventListener("resize", () => {
+  clearTimeout(_resizeTimer);
+  _resizeTimer = setTimeout(() => { if (viewer) { viewer.resize(); viewer.render(); } }, 150);
+});
+window.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>"""
+
+
+def _build_method_html() -> str:
+    head = _render_head(
+        "Method &amp; Scientific Rigor — OpenAgingLab",
+        "Physics simulations first (Vina + Vinardo + OpenMM 310 K), 9-tier self-balancing AI audits second, and strict AUROC >= 0.70 target validation.",
+        "https://openaginglab.org/method.html",
+        og_type="article",
+        need_3dmol=False,
+        redirect_query=False,
+    )
+    return head + "\n<body>\n" + _render_nav("method") + r"""
+  <main class="wrap">
+    <section class="page-head">
+      <div>
+        <div class="hero-eyebrow" data-i18n="mEyebrow">METHODOLOGY · TRANSPARENT &amp; REPRODUCIBLE</div>
+        <h1 data-i18n-html="mTitle">Physics first. <em>AI cross-checks second.</em></h1>
+        <p class="page-lead" data-i18n="mLead">Every candidate passes independent 3D physics, chemistry, and deep-learning checks before a single wet-lab euro is spent.</p>
+      </div>
+    </section>
+
+    <section class="funnel-grid" aria-label="Discovery stages">
+      <div class="funnel-step">
+        <div class="funnel-num">01</div>
+        <strong data-i18n="f1Title">AUROC ≥ 0.70 Gate</strong>
+        <span data-i18n="f1Desc">2 peer AI reviews + blind ChEMBL benchmark before CPU screening.</span>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-num">02</div>
+        <strong data-i18n="f2Title">Vina + Vinardo / LE</strong>
+        <span data-i18n="f2Desc">Dual 3D scoring, Ligand Efficiency &amp; CI re-docking.</span>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-num">03</div>
+        <strong data-i18n="f3Title">9-Tier AI &amp; SAR</strong>
+        <span data-i18n="f3Desc">Off-target, patent checks, CAS sourcing &amp; negative controls.</span>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-num">04</div>
+        <strong data-i18n="f4Title">3×2 ns MD + MM-GBSA</strong>
+        <span data-i18n="f4Desc">TIP3P explicit water at 310 K, H-bonds &amp; Boltz-2.</span>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-num">05</div>
+        <strong data-i18n="f5Title">Lab Pack (.zip)</strong>
+        <span data-i18n="f5Desc">1-click SDF/PDB/PyMOL archive &amp; Wet-Lab Ledger.</span>
+      </div>
+    </section>
+
+    <div class="callout-emerald">
+      <strong data-i18n="faqTitle">100% real 3D physics on volunteer computers — zero neural network training.</strong>
+      <span data-i18n="faqBody"> Your CPU runs AutoDock Vina geometric docking, your GPU (if present) runs OpenMM water MD at 310 K, and Boltz-2 + AI agents act separately as independent judges.</span>
+    </div>
+
+    <section class="sec-block">
+      <div class="sec-head">
+        <h2 class="sec-title" data-i18n="judgesTitle">Three independent judges vs nanomolar drugs</h2>
+        <div style="display:flex;gap:14px;flex-wrap:wrap">
+          <a class="sec-link" href="https://github.com/MrZaow/open-aging-dock/blob/main/dossiers/_RAPPORT_niveau3BC_boltz2_explicit5ns.md" target="_blank" rel="noopener noreferrer" data-i18n="rep3bc">Level-3B/3C Report ↗</a>
+          <a class="sec-link" href="https://github.com/MrZaow/open-aging-dock/blob/main/dossiers/_RAPPORT_niveau3A_pre_wetlab.md" target="_blank" rel="noopener noreferrer" data-i18n="rep3a">Level-3A Report ↗</a>
+        </div>
+      </div>
+      <div class="tbl-card h-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="thMol">Molecule (Target)</th>
+              <th data-i18n="thRole">Role</th>
+              <th data-i18n="thBoltz">Boltz-2 / Vina+Vinardo</th>
+              <th data-i18n="thMd5">Explicit Water MD (310 K)</th>
+              <th data-i18n="thStatus">Verdict</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>SW033291</strong> (15-PGDH)</td>
+              <td data-i18n="rSw">Real Control (1.5 nM)</td>
+              <td class="num">93.6% · ipTM 0.989</td>
+              <td class="num">5 ns: 2.31 ± 0.25 Å · 100%</td>
+              <td><span class="pill ok" data-i18n="vBench">Baseline Validated</span></td>
+            </tr>
+            <tr>
+              <td><strong>losmapimod</strong> (15-PGDH)</td>
+              <td data-i18n="rLos">Phase 3 · CAS 585543-15-3</td>
+              <td class="num">86.6% · -10.02 / -6.76</td>
+              <td class="num">5 ns: 2.51 ± 0.40 Å · 100%</td>
+              <td><span class="pill ok" data-i18n="vTopRep">Top Repurposing</span></td>
+            </tr>
+            <tr>
+              <td><strong>AI_PERI_08</strong> (15-PGDH)</td>
+              <td data-i18n="rAi8">AI De Novo (-COO⁻)</td>
+              <td class="num">81.3% · -10.80 / -6.69</td>
+              <td class="num">5 ns: 2.22 ± 0.28 Å · 100%</td>
+              <td><span class="pill ok" data-i18n="vTopNov">Top Novel Lead</span></td>
+            </tr>
+            <tr>
+              <td><strong>CD38_W3_02</strong> (CD38)</td>
+              <td data-i18n="rCd38">AI De Novo Phthalazinone</td>
+              <td class="num">63.3% · -10.16 / -6.88</td>
+              <td class="num">3×2 ns: 2.08 ± 0.22 Å · -28.12 MM-GBSA</td>
+              <td><span class="pill ok">STABLE_EXPLICIT</span></td>
+            </tr>
+            <tr>
+              <td><strong>NLRP3_W3_12</strong> (NLRP3)</td>
+              <td data-i18n="rNlrp3">AI De Novo Furo-tetrazole</td>
+              <td class="num">53.7% · -8.80 / -6.15</td>
+              <td class="num">5 ns: 1.48 ± 0.22 Å · 36.8 cts</td>
+              <td><span class="pill ok">STABLE_EXPLICIT</span></td>
+            </tr>
+            <tr>
+              <td><strong>filgotinib / AI_PERI_07</strong></td>
+              <td data-i18n="rNeg">Rejected Benchmark Cases</td>
+              <td class="num">31.1% / 51.5%</td>
+              <td class="num" data-i18n="vDrift">Boltz-2 Low / 4.40 Å Drift</td>
+              <td><span class="pill warn" data-i18n="vSuperseded">Rejected</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="sec-block two-col">
+      <div class="panel" style="margin-bottom:0">
+        <h2 class="sec-title" style="font-size:23px;margin-bottom:8px" id="discTitle" data-i18n="discTitle">Why 3 out of 11 targets stay blocked</h2>
+        <p class="sub" style="margin:0 0 12px" data-i18n="discDesc">Targets only unlock volunteer CPU screening when AutoDock Vina achieves blind AUROC ≥ 0.70 (p &lt; 0.01) separating known ChEMBL actives from matched decoys.</p>
+        <a class="sec-link" href="results.html#benchmarks" data-i18n="discLink">View full 11-target matrix →</a>
+      </div>
+      <div class="panel" style="margin-bottom:0">
+        <h2 class="sec-title" style="font-size:23px;margin-bottom:8px" data-i18n="limTitle">What computers cannot prove alone</h2>
+        <p class="sub" style="margin:0 0 12px" data-i18n="limDesc">Even 3×2 ns explicit-water MM-GBSA and Boltz-2 remain predictions. Our immediate milestone is testing stocked losmapimod (CAS 585543-15-3) against SW033291 on recombinant 15-PGDH.</p>
+        <a class="sec-link" href="results.html#wetlab" data-i18n="limLink">Open Wet-Lab Ledger →</a>
+      </div>
+    </section>
+
+    <section class="sec-block">
+      <div class="sec-head">
+        <h2 class="sec-title" style="font-size:24px" data-i18n="deepTitle">Technical details</h2>
+      </div>
+      <details class="ed-accordion">
+        <summary data-i18n="acc1Title">01 · What actually runs on contributor CPUs &amp; GPUs (CI re-verified)</summary>
+        <div class="ed-acc-body" data-i18n-html="acc1Body">
+          <strong>CPU (AutoDock Vina 1.2.7 + Vinardo):</strong> Multi-conformation docking of ChEMBL, Broad Repurposing Hub, and AI designs leaving 2 cores free. Hits must clear the Q25 active affinity cutoff with ≥ 6 pocket contacts and ≥ 1 polar H-bond, and every hit is re-docked independently from scratch in GitHub Actions CI.<br><br>
+          <strong>GPU (OpenMM 310 K):</strong> Runs on NVIDIA, AMD, or Apple Silicon GPUs, escalating from 50 ps triage to 3×2 ns explicit TIP3P water + 150 mM NaCl replicates with OBC2 MM-GBSA interaction energy and H-bond occupancy.
+        </div>
+      </details>
+      <details class="ed-accordion">
+        <summary data-i18n="acc2Title">02 · Self-balancing 9-tier AI grid &amp; 3-gate target discovery</summary>
+        <div class="ed-acc-body" data-i18n-html="acc2Body">
+          AI agents work via pure HTTP (<code>next_tasks.json</code> &amp; <code>join.txt</code>). When AI agents outnumber CPU/GPU compute, a database backpressure cap (30 pending designs/target) automatically shifts AI capacity to ChEMBL off-target (&lt; 100 nM) red-teaming, PAINS/hERG checks, commercial CAS SAR mini-panels, and target peer review.<br><br>
+          Every new target must pass 2 independent peer reviews (catching cytotoxic traps like NAMPT or covalent traps like SARM1) plus a blind CI AUROC ≥ 0.70 benchmark before opening to CPU workers.
+        </div>
+      </details>
+      <details class="ed-accordion">
+        <summary data-i18n="acc3Title">03 · Validated (8), Blocked (3) &amp; Blacklisted (5) targets</summary>
+        <div class="ed-acc-body" data-i18n-html="acc3Body">
+          <strong>Validated (8):</strong> <code>15-PGDH</code> (0.7679), <code>NLRP3</code> (0.7192), <code>CD38</code> (0.7128), <code>NNMT</code> (0.8320), <code>11β-HSD1</code> (0.8500), <code>sEH / EPHX2</code> (0.7658), <code>MAO-B</code> (0.8550), <code>ROCK2</code> (0.7605).<br>
+          <strong>Blocked (3):</strong> <code>SIRT2</code> (0.6921), <code>cGAS</code> (0.6437), <code>USP7</code> (0.5464).<br>
+          <strong>Blacklisted traps (5):</strong> <code>NAMPT</code> (cytotoxic), <code>SARM1</code> (0.0510), <code>IDO1</code> (0.6316), <code>GSK3B</code> (0.4715), <code>TYK2</code> (0.6947).
+        </div>
+      </details>
+    </section>
+
+    <div class="cta-box">
+      <div>
+        <strong style="font-size:17px" data-i18n="ctaTitle">Ready to help test the next targets?</strong>
+        <div class="sub" data-i18n="ctaSub">Point your AI agent or computer at the grid in 10 seconds, or download a Lab Pack.</div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn-primary" href="join.html" data-i18n="ctaJoin">Contribute (CPU · GPU · AI) →</a>
+        <a class="btn-secondary" href="results.html" data-i18n="ctaLabs">Leads &amp; Lab Packs</a>
+      </div>
+    </div>
+
+""" + _render_footer() + r"""
+  </main>
+
+<script>
+""" + _COMMON_JS + r"""
+const I18N = mergeI18n({
+  en: {
+    mEyebrow: "METHODOLOGY · TRANSPARENT & REPRODUCIBLE",
+    mTitle: "Physics first. <em>AI cross-checks second.</em>",
+    mLead: "Every candidate passes independent 3D physics, chemistry, and deep-learning checks before a single wet-lab euro is spent.",
+    f1Title: "AUROC ≥ 0.70 Gate",
+    f1Desc: "2 peer AI reviews + blind ChEMBL benchmark before CPU screening.",
+    f2Title: "Vina + Vinardo / LE",
+    f2Desc: "Dual 3D scoring, Ligand Efficiency & CI re-docking.",
+    f3Title: "9-Tier AI & SAR",
+    f3Desc: "Off-target, patent checks, CAS sourcing & negative controls.",
+    f4Title: "3×2 ns MD + MM-GBSA",
+    f4Desc: "TIP3P explicit water at 310 K, H-bonds & Boltz-2.",
+    f5Title: "Lab Pack (.zip)",
+    f5Desc: "1-click SDF/PDB/PyMOL archive & Wet-Lab Ledger.",
+    faqTitle: "100% real 3D physics on volunteer computers — zero neural network training.",
+    faqBody: " Your CPU runs AutoDock Vina geometric docking, your GPU (if present) runs OpenMM water MD at 310 K, and Boltz-2 + AI agents act separately as independent judges.",
+    judgesTitle: "Three independent judges vs nanomolar drugs",
+    rep3bc: "Level-3B/3C Report ↗",
+    rep3a: "Level-3A Report ↗",
+    thMol: "Molecule (Target)",
+    thRole: "Role",
+    thBoltz: "Boltz-2 / Vina+Vinardo",
+    thMd5: "Explicit Water MD (310 K)",
+    thStatus: "Verdict",
+    rSw: "Real Control (1.5 nM)",
+    rLos: "Phase 3 · CAS 585543-15-3",
+    rAi8: "AI De Novo (-COO⁻)",
+    rCd38: "AI De Novo Phthalazinone",
+    rNlrp3: "AI De Novo Furo-tetrazole",
+    rNeg: "Rejected Benchmark Cases",
+    vBench: "Baseline Validated",
+    vTopRep: "Top Repurposing",
+    vTopNov: "Top Novel Lead",
+    vDrift: "Boltz-2 Low / 4.40 Å Drift",
+    vSuperseded: "Rejected",
+    discTitle: "Why 3 out of 11 targets stay blocked",
+    discDesc: "Targets only unlock volunteer CPU screening when AutoDock Vina achieves blind AUROC ≥ 0.70 (p < 0.01) separating known ChEMBL actives from matched decoys.",
+    discLink: "View full 11-target matrix →",
+    limTitle: "What computers cannot prove alone",
+    limDesc: "Even 3×2 ns explicit-water MM-GBSA and Boltz-2 remain predictions. Our immediate milestone is testing stocked losmapimod (CAS 585543-15-3) against SW033291 on recombinant 15-PGDH.",
+    limLink: "Open Wet-Lab Ledger →",
+    deepTitle: "Technical details",
+    acc1Title: "01 · What actually runs on contributor CPUs & GPUs (CI re-verified)",
+    acc1Body: "<strong>CPU (AutoDock Vina 1.2.7 + Vinardo):</strong> Multi-conformation docking of ChEMBL, Broad Repurposing Hub, and AI designs leaving 2 cores free. Hits must clear the Q25 active affinity cutoff with ≥ 6 pocket contacts and ≥ 1 polar H-bond, and every hit is re-docked independently from scratch in GitHub Actions CI.<br><br><strong>GPU (OpenMM 310 K):</strong> Runs on NVIDIA, AMD, or Apple Silicon GPUs, escalating from 50 ps triage to 3×2 ns explicit TIP3P water + 150 mM NaCl replicates with OBC2 MM-GBSA interaction energy and H-bond occupancy.",
+    acc2Title: "02 · Self-balancing 9-tier AI grid & 3-gate target discovery",
+    acc2Body: "AI agents work via pure HTTP (<code>next_tasks.json</code> &amp; <code>join.txt</code>). When AI agents outnumber CPU/GPU compute, a database backpressure cap (30 pending designs/target) automatically shifts AI capacity to ChEMBL off-target (&lt; 100 nM) red-teaming, PAINS/hERG checks, commercial CAS SAR mini-panels, and target peer review.<br><br>Every new target must pass 2 independent peer reviews (catching cytotoxic traps like NAMPT or covalent traps like SARM1) plus a blind CI AUROC ≥ 0.70 benchmark before opening to CPU workers.",
+    acc3Title: "03 · Validated (8), Blocked (3) & Blacklisted (5) targets",
+    acc3Body: "<strong>Validated (8):</strong> <code>15-PGDH</code> (0.7679), <code>NLRP3</code> (0.7192), <code>CD38</code> (0.7128), <code>NNMT</code> (0.8320), <code>11β-HSD1</code> (0.8500), <code>sEH / EPHX2</code> (0.7658), <code>MAO-B</code> (0.8550), <code>ROCK2</code> (0.7605).<br><strong>Blocked (3):</strong> <code>SIRT2</code> (0.6921), <code>cGAS</code> (0.6437), <code>USP7</code> (0.5464).<br><strong>Blacklisted traps (5):</strong> <code>NAMPT</code> (cytotoxic), <code>SARM1</code> (0.0510), <code>IDO1</code> (0.6316), <code>GSK3B</code> (0.4715), <code>TYK2</code> (0.6947).",
+    ctaTitle: "Ready to help test the next targets?",
+    ctaSub: "Point your AI agent or computer at the grid in 10 seconds, or download a Lab Pack.",
+    ctaJoin: "Contribute (CPU · GPU · AI) →",
+    ctaLabs: "Leads & Lab Packs"
+  },
+  fr: {
+    mEyebrow: "MÉTHODOLOGIE · TRANSPARENTE & REPRODUCTIBLE",
+    mTitle: "Physique d'abord. <em>Contre-vérification IA ensuite.</em>",
+    mLead: "Chaque molécule franchit des filtres physiques, chimiques et d'apprentissage profond indépendants avant la moindre dépense en laboratoire.",
+    f1Title: "Seuil AUROC ≥ 0,70",
+    f1Desc: "2 peer-reviews IA + benchmark aveugle ChEMBL avant le criblage CPU.",
+    f2Title: "Vina + Vinardo / LE",
+    f2Desc: "Double scoring 3D, Ligand Efficiency et re-docking CI.",
+    f3Title: "IA 9 tiers & SAR",
+    f3Desc: "Audits hors-cibles, brevets, sourçage CAS et contrôles négatifs.",
+    f4Title: "MD 3×2 ns + MM-GBSA",
+    f4Desc: "Eau explicite TIP3P à 310 K, liaisons H & Boltz-2.",
+    f5Title: "Pack Labo (.zip)",
+    f5Desc: "Archive SDF/PDB/PyMOL en 1 clic & Registre paillasse.",
+    faqTitle: "100 % de vraie physique 3D sur les PC volontaires — aucun entraînement de réseau de neurones.",
+    faqBody: " Votre CPU exécute du docking AutoDock Vina, votre GPU (si présent) lance la dynamique OpenMM en eau à 310 K, et Boltz-2 + agents IA jugent séparément.",
+    judgesTitle: "Trois juges indépendants face aux médicaments nanomolaires",
+    rep3bc: "Rapport Niveau 3B/3C ↗",
+    rep3a: "Rapport Niveau 3A ↗",
+    thMol: "Molécule (Cible)",
+    thRole: "Rôle",
+    thBoltz: "Boltz-2 / Vina+Vinardo",
+    thMd5: "MD Eau Explicite (310 K)",
+    thStatus: "Verdict",
+    rSw: "Témoin réel (1,5 nM)",
+    rLos: "Phase 3 · CAS 585543-15-3",
+    rAi8: "AI De Novo (-COO⁻)",
+    rCd38: "AI De Novo Phtalazinone",
+    rNlrp3: "AI De Novo Furo-tétrazole",
+    rNeg: "Cas négatifs documentés",
+    vBench: "Étalon validé",
+    vTopRep: "N°1 Repositionnement",
+    vTopNov: "N°1 Inédit",
+    vDrift: "Boltz-2 bas / dérive 4,40 Å",
+    vSuperseded: "Rejeté",
+    discTitle: "Pourquoi 3 cibles sur 11 restent bloquées",
+    discDesc: "Une cible n'ouvre au criblage CPU distribué que si AutoDock Vina atteint AUROC ≥ 0,70 (p < 0,01) entre vrais actifs ChEMBL et leurres appariés.",
+    discLink: "Voir la matrice des 11 cibles →",
+    limTitle: "Ce que l'ordinateur seul ne prouve pas",
+    limDesc: "Même 3×2 ns en eau explicite + MM-GBSA et Boltz-2 restent des prédictions. Notre étape immédiate est le test paillasse de losmapimod (CAS 585543-15-3) face à SW033291.",
+    limLink: "Ouvrir le Registre paillasse →",
+    deepTitle: "Détails techniques",
+    acc1Title: "01 · Ce qui tourne sur les CPU & GPU contributeurs (re-vérifié en CI)",
+    acc1Body: "<strong>CPU (AutoDock Vina 1.2.7 + Vinardo) :</strong> Docking multi-conformations (ChEMBL, BroadHub, IA) en laissant 2 cœurs libres. Chaque perle dépasse le seuil Q25 (≥ 6 contacts poche, ≥ 1 liaison H) et est re-dockée de zéro en CI.<br><br><strong>GPU (OpenMM 310 K) :</strong> Sur NVIDIA, AMD ou Apple Silicon, escalade de 50 ps vers 3×2 ns en eau explicite TIP3P + NaCl 150 mM avec MM-GBSA (OBC2) et occupation des liaisons H.",
+    acc2Title: "02 · Grille IA auto-équilibrée en 9 tiers & découverte en 3 portes",
+    acc2Body: "Les agents travaillent en pur HTTP (<code>next_tasks.json</code> &amp; <code>join.txt</code>). En cas de surplus d'agents face au calcul CPU/GPU, un plafond en base (30 designs/cible) bascule automatiquement les IA vers les audits hors-cibles (&lt; 100 nM), hERG/PAINS, panels SAR CAS et peer-review de cibles.<br><br>Toute nouvelle cible exige 2 peer-reviews indépendants puis un benchmark aveugle CI AUROC ≥ 0,70 avant d'être ouverte au criblage.",
+    acc3Title: "03 · Cibles validées (8), bloquées (3) & blacklistées (5)",
+    acc3Body: "<strong>Validées (8) :</strong> <code>15-PGDH</code> (0,7679), <code>NLRP3</code> (0,7192), <code>CD38</code> (0,7128), <code>NNMT</code> (0,8320), <code>11β-HSD1</code> (0,8500), <code>sEH / EPHX2</code> (0,7658), <code>MAO-B</code> (0,8550), <code>ROCK2</code> (0,7605).<br><strong>Bloquées (3) :</strong> <code>SIRT2</code> (0,6921), <code>cGAS</code> (0,6437), <code>USP7</code> (0,5464).<br><strong>Blacklistées (5) :</strong> <code>NAMPT</code> (cytotoxique), <code>SARM1</code> (0,0510), <code>IDO1</code> (0,6316), <code>GSK3B</code> (0,4715), <code>TYK2</code> (0,6947).",
+    ctaTitle: "Envie d'aider sur les prochaines cibles ?",
+    ctaSub: "Branchez votre agent IA ou votre ordinateur en 10 secondes, ou téléchargez un Pack Labo.",
+    ctaJoin: "Contribuer (CPU · GPU · IA) →",
+    ctaLabs: "Leads & Packs Labo"
+  }
+});
+
+function onLangChanged() {
+  if (DATA && DATA.summary) {
+    const s = DATA.summary;
+    const nVal = s.targets_validated || 8;
+    const nTot = s.targets_total || 11;
+    const nBlk = Math.max(0, nTot - nVal);
+    const el = document.getElementById("discTitle");
+    if (el) {
+      el.textContent = activeLang === "fr"
+        ? `Pourquoi ${nBlk} cibles sur ${nTot} restent bloquées`
+        : `Why ${nBlk} out of ${nTot} targets stay blocked`;
+    }
+  }
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  applyStaticI18n();
+  onLangChanged();
+});
+</script>
+</body>
+</html>"""
+
+
+def _build_join_html() -> str:
+    head = _render_head(
+        "Contribute — OpenAgingLab",
+        "Lend idle CPU (AutoDock Vina), GPU (OpenMM 310 K explicit-water MD), or AI Agents (audits, SAR, de novo design) to open-science aging discovery.",
+        "https://openaginglab.org/join.html",
+        og_type="website",
+        need_3dmol=False,
+        redirect_query=False,
+    )
+    return head + "\n<body>\n" + _render_nav("join") + r"""
+  <main class="wrap">
+    <section class="page-head">
+      <div>
+        <div class="hero-eyebrow" data-i18n="jEyebrow">CONTRIBUTE · CPU · GPU · AI</div>
+        <h1 data-i18n-html="jTitle">Point your AI agent or PC at <em>aging targets.</em></h1>
+        <p class="page-lead" data-i18n="jLead">Zero accounts, automatic target routing, and live CI verification. Appear on the leaderboard within seconds.</p>
+      </div>
+      <button type="button" class="live-pill" id="livePill" onclick="toggleLivePanel()">
+        <span class="live-dot idle" id="liveDot"></span>
+        <span id="livePillText">Connecting…</span>
+      </button>
+    </section>
+
+    <div class="live-panel" id="liveNodesPanel">
+      <div class="live-panel-head">
+        <strong style="font-size:15px" data-i18n="liveHead">Active contributors (last 20 min)</strong>
+        <span class="sub" id="livePanelSummary"></span>
+      </div>
+      <div class="h-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="colContrib">Contributor</th>
+              <th data-i18n="colMode">Mode</th>
+              <th class="col-hide-md" data-i18n="colMachine">Machine / Model</th>
+              <th data-i18n="colWork">Target &amp; Shard</th>
+              <th class="col-hide-md" data-i18n="colSession">Session</th>
+              <th data-i18n="colLastSeen">Signal</th>
+            </tr>
+          </thead>
+          <tbody id="liveNodesBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <section class="join-card">
+      <div class="join-head" style="margin-bottom:14px">
+        <div class="seg-track" role="group" aria-label="Contribution mode">
+          <button type="button" class="seg-btn active" data-mode="agent" onclick="setJoinMode('agent')" data-i18n="tabAgent">🤖 AI Agent</button>
+          <button type="button" class="seg-btn" data-mode="pc" onclick="setJoinMode('pc')" data-i18n="tabPc">💻 My PC (CPU + GPU)</button>
+          <button type="button" class="seg-btn" data-mode="gpu" onclick="setJoinMode('gpu')" data-i18n="tabGpu">⚡ GPU Only</button>
+        </div>
+      </div>
+
+      <div class="hero-cmd-bar">
+        <div class="hero-cmd-text" id="joinCmd"></div>
+        <button type="button" class="hero-cmd-btn" id="copyBtn" onclick="copyJoinCmd()">Copy</button>
+      </div>
+
+      <div class="join-foot">
+        <div class="sub" id="joinNote"></div>
+        <button type="button" class="adv-toggle" id="advToggleBtn" onclick="toggleJoinOptions()" data-i18n="optToggle">Options ▾</button>
+      </div>
+
+      <div class="join-options" id="joinOptions">
+        <input type="text" class="handle-input" id="joinHandle" maxlength="32" data-i18n-placeholder="handlePlaceholder" placeholder="Handle or @GitHub (optional)" oninput="renderJoinBox()" />
+        <span id="joinPcOpts" style="display:none;gap:10px;align-items:center;flex-wrap:wrap">
+          <select class="opt-select" id="joinLevelSelect" onchange="renderJoinBox()" aria-label="Intensity">
+            <option value="light" data-i18n="optLvlLight">Light (25%)</option>
+            <option value="balanced" selected data-i18n="optLvlBalanced">Balanced (50%)</option>
+            <option value="max" data-i18n="optLvlMax">Max (80%)</option>
+          </select>
+          <span class="sub-mini" id="osSwitchWrap"></span>
+        </span>
+        <a class="sec-link" href="join.txt" target="_blank" style="margin-left:auto" data-i18n="guideLink">Agent protocol (join.txt) ↗</a>
+      </div>
+    </section>
+
+    <div class="autobal-bar" id="queueNeedBar" style="margin-bottom:28px"></div>
+
+    <section class="reassure-3">
+      <div class="reassure-card">
+        <h3 data-i18n="r1Title">Safe by default</h3>
+        <p data-i18n="r1Desc">Leaves 2 CPU cores free, runs at low OS priority, never touches personal files, and exits cleanly on Ctrl+C.</p>
+      </div>
+      <div class="reassure-card">
+        <h3 data-i18n="r2Title">Zero maintenance</h3>
+        <p data-i18n="r2Desc">Targets, shard leases, GPU escalation, and self-updates from main are routed automatically without restarts.</p>
+      </div>
+      <div class="reassure-card">
+        <h3 data-i18n="r3Title">100% CI verified</h3>
+        <p data-i18n="r3Desc">Every hit is re-docked from scratch in GitHub Actions and cross-checked with ChEMBL off-targets before merging.</p>
+      </div>
+    </section>
+
+    <section class="sec-block" style="margin-bottom:16px">
+      <div class="sec-head">
+        <h2 class="sec-title" data-i18n="lbTitle">Contributor Leaderboard</h2>
+        <span class="sub" id="lbSummary"></span>
+      </div>
+      <div class="tbl-card h-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:52px">#</th>
+              <th data-i18n="colContrib">Contributor</th>
+              <th data-i18n="colMode">Mode</th>
+              <th class="col-hide-md" data-i18n="colCores">Machine / Cores</th>
+              <th data-i18n="colContribs">Contributions (CPU · GPU · AI)</th>
+              <th data-i18n="colPoints">Points</th>
+              <th class="col-hide-md" data-i18n="colLastSeen">Signal</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboardBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+""" + _render_footer() + r"""
+  </main>
+
+<script>
+""" + _COMMON_JS + r"""
+let activeJoinMode = "agent";
+let detectedOs = /Windows/i.test(navigator.userAgent || "") ? "win" : "unix";
+let lastLeaderboard = null;
+let lastLiveStatus = null;
+
+const I18N = mergeI18n({
+  en: {
+    jEyebrow: "CONTRIBUTE · CPU · GPU · AI",
+    jTitle: "Point your AI agent or PC at <em>aging targets.</em>",
+    jLead: "Zero accounts, automatic target routing, and live CI verification. Appear on the leaderboard within seconds.",
+    liveHead: "Active contributors (last 20 min)",
+    colContrib: "Contributor",
+    colMode: "Mode",
+    colMachine: "Machine / Model",
+    colWork: "Target & Shard",
+    colSession: "Session",
+    colLastSeen: "Signal",
+    colCores: "Machine / Cores",
+    colContribs: "Contributions (CPU · GPU · AI)",
+    colPoints: "Points",
+    tabAgent: "🤖 AI Agent",
+    tabPc: "💻 My PC (CPU + GPU)",
+    tabGpu: "⚡ GPU Only",
+    optToggle: "Options ▾",
+    optToggleOpen: "Options ▴",
+    optLvlLight: "Light (25%)",
+    optLvlBalanced: "Balanced (50%)",
+    optLvlMax: "Max (80%)",
+    handlePlaceholder: "Handle or @GitHub (optional)",
+    guideLink: "Agent protocol (join.txt) ↗",
+    btnAgent: "Copy prompt",
+    btnWin: "Copy PowerShell",
+    btnUnix: "Copy Bash",
+    noteAgent: "Paste into Claude Code, Antigravity, Codex, Cursor, ChatGPT, or Gemini — pure HTTP, zero local setup.",
+    notePc: "Auto-detects CPU & GPU · Safe 50% low-priority default · Auto-routes targets · Ctrl+C to stop.",
+    noteGpu: "Runs OpenMM explicit-water 310 K MD replicates on NVIDIA, AMD, or Apple Silicon GPUs.",
+    detectedWin: "Windows",
+    switchToUnix: "Switch to Mac/Linux",
+    detectedUnix: "Mac / Linux",
+    switchToWin: "Switch to Windows",
+    r1Title: "Safe by default",
+    r1Desc: "Leaves 2 CPU cores free, runs at low OS priority, never touches personal files, and exits cleanly on Ctrl+C.",
+    r2Title: "Zero maintenance",
+    r2Desc: "Targets, shard leases, GPU escalation, and self-updates from main are routed automatically without restarts.",
+    r3Title: "100% CI verified",
+    r3Desc: "Every hit is re-docked from scratch in GitHub Actions and cross-checked with ChEMBL off-targets before merging.",
+    lbTitle: "Contributor Leaderboard",
+    lbEmptyRow: "No contributors recorded yet.",
+    onlineLabel: "Online",
+    deskOffline: "Desk offline",
+    deskUnavail: "Live status unavailable",
+    zeroActivePill: "Open network · Ready for CPU, GPU, or AI nodes",
+    zeroActiveSub: "No contributor seen in the last 20 minutes",
+    zeroActiveRow: "No active PC or agent right now. Run the command above to appear here."
+  },
+  fr: {
+    jEyebrow: "CONTRIBUER · CPU · GPU · IA",
+    jTitle: "Branchez votre IA ou votre PC sur nos <em>cibles du vieillissement.</em>",
+    jLead: "Zéro compte, routage automatique des cibles et vérification CI en direct. Apparaissez au classement en quelques secondes.",
+    liveHead: "Contributeurs actifs (20 dernières min)",
+    colContrib: "Contributeur",
+    colMode: "Mode",
+    colMachine: "Machine / Modèle",
+    colWork: "Cible & Shard",
+    colSession: "Session",
+    colLastSeen: "Signal",
+    colCores: "Machine / Cœurs",
+    colContribs: "Contributions (CPU · GPU · IA)",
+    colPoints: "Points",
+    tabAgent: "🤖 Agent IA",
+    tabPc: "💻 Mon PC (CPU + GPU)",
+    tabGpu: "⚡ GPU seul",
+    optToggle: "Options ▾",
+    optToggleOpen: "Options ▴",
+    optLvlLight: "Doux (25 %)",
+    optLvlBalanced: "Équilibré (50 %)",
+    optLvlMax: "Max (80 %)",
+    handlePlaceholder: "Pseudo ou @GitHub (optionnel)",
+    guideLink: "Protocole agent (join.txt) ↗",
+    btnAgent: "Copier le prompt",
+    btnWin: "Copier PowerShell",
+    btnUnix: "Copier Bash",
+    noteAgent: "Collez dans Claude Code, Antigravity, Codex, Cursor, ChatGPT ou Gemini — pur HTTP, zéro installation locale.",
+    notePc: "Auto-détecte CPU & GPU · 50 % en basse priorité · Cibles routées automatiquement · Ctrl+C pour arrêter.",
+    noteGpu: "Exécute la dynamique OpenMM en eau explicite à 310 K sur GPU NVIDIA, AMD ou Apple Silicon.",
+    detectedWin: "Windows",
+    switchToUnix: "Passer sur Mac/Linux",
+    detectedUnix: "Mac / Linux",
+    switchToWin: "Passer sur Windows",
+    r1Title: "Sûr par défaut",
+    r1Desc: "Laisse 2 cœurs CPU libres, tourne en basse priorité OS, ne touche jamais à vos fichiers et s'arrête avec Ctrl+C.",
+    r2Title: "Zéro maintenance",
+    r2Desc: "Cibles, baux de shards, escalade GPU et mises à jour auto depuis main sont pilotés tout seuls.",
+    r3Title: "100 % vérifié en CI",
+    r3Desc: "Chaque hit est re-docké de zéro sous GitHub Actions et croisé contre ChEMBL avant publication.",
+    lbTitle: "Classement des contributeurs",
+    lbEmptyRow: "Aucun contributeur enregistré pour l'instant.",
+    onlineLabel: "En ligne",
+    deskOffline: "Desk hors-ligne",
+    deskUnavail: "Statut live indisponible",
+    zeroActivePill: "Réseau ouvert · Prêt pour nœuds CPU, GPU ou IA",
+    zeroActiveSub: "Aucun contributeur détecté ces 20 dernières minutes",
+    zeroActiveRow: "Aucun PC ou agent actif en ce moment. Lancez la commande ci-dessus pour apparaître ici."
+  }
+});
+
+function toggleJoinOs() {
+  detectedOs = (detectedOs === "win") ? "unix" : "win";
+  renderJoinBox();
+}
+
+function toggleJoinOptions() {
+  const box = document.getElementById("joinOptions");
+  const btn = document.getElementById("advToggleBtn");
+  if (!box) return;
+  const isOpen = box.classList.toggle("open");
+  if (btn) btn.textContent = t(isOpen ? "optToggleOpen" : "optToggle");
+}
+
+function toggleLivePanel() {
+  document.getElementById("liveNodesPanel")?.classList.toggle("open");
+}
+
+function setJoinMode(mode) {
+  activeJoinMode = (mode === "pc" || mode === "gpu") ? mode : "agent";
+  renderJoinBox();
+}
+
+function renderJoinBox() {
+  const base = getSiteBase();
+  const handle = sanitizeHandle(document.getElementById("joinHandle")?.value || "");
+  const osWrap = document.getElementById("osSwitchWrap");
+  const pcOpts = document.getElementById("joinPcOpts");
+  const lvl = document.getElementById("joinLevelSelect")?.value || "balanced";
+  const isAi = (activeJoinMode === "agent");
+  if (pcOpts) pcOpts.style.display = isAi ? "none" : "inline-flex";
+
+  let cmd = "", btn = "", note = "";
+  if (isAi) {
+    cmd = handle ? `Read ${base}/join.txt and follow it. Handle: ${handle}` : `Read ${base}/join.txt and follow it.`;
+    btn = t("btnAgent");
+    note = t("noteAgent");
+    if (osWrap) osWrap.innerHTML = "";
+  } else {
+    const isGpu = (activeJoinMode === "gpu");
+    if (detectedOs === "win") {
+      const psVars = [];
+      if (lvl !== "balanced") psVars.push(`$env:OAD_LEVEL="${lvl}"`);
+      if (isGpu) psVars.push(`$env:OAD_MODE="gpu"`);
+      if (handle) psVars.push(`$env:OAD_NODE="${handle}"`);
+      cmd = psVars.length ? `${psVars.join("; ")}; irm ${base}/join.ps1 | iex` : `irm ${base}/join.ps1 | iex`;
+      btn = t("btnWin");
+      if (osWrap) osWrap.innerHTML = `${escHtml(t("detectedWin"))} · <button type="button" class="os-switch" onclick="toggleJoinOs()">${escHtml(t("switchToUnix"))}</button>`;
+    } else {
+      const shVars = [];
+      if (lvl !== "balanced") shVars.push(`OAD_LEVEL=${lvl}`);
+      if (isGpu) shVars.push(`OAD_MODE=gpu`);
+      if (handle) shVars.push(`OAD_NODE="${handle}"`);
+      cmd = shVars.length ? `curl -sSL ${base}/join.sh | ${shVars.join(" ")} bash` : `curl -sSL ${base}/join.sh | bash`;
+      btn = t("btnUnix");
+      if (osWrap) osWrap.innerHTML = `${escHtml(t("detectedUnix"))} · <button type="button" class="os-switch" onclick="toggleJoinOs()">${escHtml(t("switchToWin"))}</button>`;
+    }
+    note = isGpu ? t("noteGpu") : t("notePc");
+  }
+  document.getElementById("joinCmd").textContent = cmd;
+  document.getElementById("copyBtn").textContent = btn;
+  document.getElementById("joinNote").textContent = note;
+  document.querySelectorAll(".seg-btn[data-mode]").forEach(el => {
+    el.classList.toggle("active", el.getAttribute("data-mode") === activeJoinMode);
+  });
+}
+
+function copyJoinCmd() {
+  const txt = document.getElementById("joinCmd")?.textContent || "";
+  const btn = document.getElementById("copyBtn");
+  if (!txt || !navigator.clipboard?.writeText) return;
+  const prev = btn ? btn.textContent : "";
+  navigator.clipboard.writeText(txt).then(() => {
+    if (btn) { btn.textContent = t("copied"); setTimeout(() => { btn.textContent = prev; }, 1800); }
+  }).catch(() => {});
+}
+
+function renderQueueNeedBar() {
+  const bar = document.getElementById("queueNeedBar");
+  if (!bar || !DATA || !DATA.autobalance) return;
+  const ab = DATA.autobalance;
+  const fr = (activeLang === "fr");
+  const res = ab.reserve || {};
+  const bp = ab.backpressure || {};
+  const regMap = {
+    ai_surplus: fr ? "Surplus IA · priorité audits & panels SAR CAS" : "AI surplus · prioritizing audits & CAS SAR panels",
+    cpu_surplus: fr ? "Surplus CPU · ouverture cibles de réserve" : "CPU surplus · expanding reserve targets",
+    gpu_surplus: fr ? "Surplus GPU · MD 310 K prioritaire" : "GPU surplus · 310 K MD promoted",
+    balanced: fr ? "Grille auto-équilibrée" : "Balanced self-routing grid"
+  };
+  bar.innerHTML = `
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <span class="autobal-pill">⚡ ${escHtml(regMap[ab.regime] || ab.regime || "balanced")}</span>
+      <span>${fr ? "Réserve validée" : "Reserve"}: <strong>${res.count ?? 0}/${res.desired ?? 3}</strong></span>
+      <span>· ${fr ? "Designs IA en file" : "Pending AI designs"}: <strong>${bp.pending_designs_total ?? 0}/${bp.max_pending_designs_total ?? 45}</strong></span>
+    </div>
+    <a class="sec-link" style="font-size:13px" href="next_tasks.json" target="_blank">next_tasks.json ↗</a>`;
+}
+
+function renderLivePanel(st) {
+  const dot = document.getElementById("liveDot");
+  const pillText = document.getElementById("livePillText");
+  const tbody = document.getElementById("liveNodesBody");
+  const summaryEl = document.getElementById("livePanelSummary");
+  if (!dot || !pillText || !tbody || !summaryEl) return;
+  const total = st.active_total || 0;
+  const cores = st.total_cores || 0;
+  const agents = st.active_agent || 0;
+  const cpuNodes = st.active_cpu || 0;
+  if (total === 0) {
+    dot.classList.add("idle");
+    pillText.textContent = t("zeroActivePill");
+    summaryEl.textContent = t("zeroActiveSub");
+    tbody.innerHTML = `<tr><td colspan="6" style="color:var(--muted)">${escHtml(t("zeroActiveRow"))}</td></tr>`;
+    return;
+  }
+  dot.classList.remove("idle");
+  const fr = (activeLang === "fr");
+  const parts = [fr ? `${total} machine${total > 1 ? 's' : ''} active${total > 1 ? 's' : ''}` : `${total} live active`];
+  if (cores > 0) parts.push(fr ? `${cores} cœurs CPU` : `${cores} CPU cores`);
+  if (agents > 0) parts.push(fr ? `${agents} agent${agents > 1 ? 's' : ''} IA` : `${agents} AI agent${agents > 1 ? 's' : ''}`);
+  pillText.textContent = parts.join(" · ");
+  summaryEl.textContent = fr
+    ? `${cpuNodes} CPU · ${agents} Agent(s) · ${st.pending_submissions || 0} en file CI`
+    : `${cpuNodes} CPU · ${agents} Agent(s) · ${st.pending_submissions || 0} Desk queued`;
+  tbody.innerHTML = (st.nodes || []).map(n => {
+    const mode = ["cpu", "agent", "gpu"].includes(n.mode) ? n.mode : "cpu";
+    const machine = mode === "agent"
+      ? [n.agent_tool || "AI Agent", n.model].filter(Boolean).join(" · ")
+      : `${n.os || "-"} ${n.arch || ""} (${n.cores || 0} ${fr ? 'cœurs' : 'cores'})`.trim();
+    const work = [n.target_id, n.shard].filter(Boolean).join(" / ") || "-";
+    return `<tr>
+      <td>${formatContributorName(n.node_name)}</td>
+      <td><span class="mode-badge mode-${mode}">${mode}</span></td>
+      <td class="col-hide-md">${escHtml(machine)}</td>
+      <td><code>${escHtml(work)}</code></td>
+      <td class="col-hide-md num">${(n.docked_count || 0).toLocaleString()}</td>
+      <td style="color:var(--muted)">${formatAgo(n.last_seen_at)}</td>
+    </tr>`;
+  }).join("");
+}
+
+function renderLeaderboard() {
+  const tbody = document.getElementById("leaderboardBody");
+  const summaryEl = document.getElementById("lbSummary");
+  if (!tbody) return;
+  const items = mergeContributorsData(lastLeaderboard);
+  if (items.length === 0) {
+    if (summaryEl) summaryEl.textContent = "";
+    tbody.innerHTML = `<tr><td colspan="7" style="color:var(--muted)">${escHtml(t("lbEmptyRow"))}</td></tr>`;
+    return;
+  }
+  const deskDocked = lastLeaderboard ? (lastLeaderboard.total_docked_desk || 0) : 0;
+  const deskGpu = lastLeaderboard ? (lastLeaderboard.total_gpu_md_desk || 0) : 0;
+  const deskAudits = lastLeaderboard ? (lastLeaderboard.total_audits_desk || 0) : 0;
+  const fr = (activeLang === "fr");
+  if (summaryEl) {
+    summaryEl.textContent = fr
+      ? `${items.length} contributeur(s) · ${deskDocked.toLocaleString()} dockings · ${deskGpu} GPU MD · ${deskAudits} audits IA`
+      : `${items.length} contributor(s) · ${deskDocked.toLocaleString()} dockings · ${deskGpu} GPU MD · ${deskAudits} AI audits`;
+  }
+  tbody.innerHTML = items.slice(0, 20).map((c, idx) => {
+    const mode = ["cpu", "agent", "gpu"].includes(c.mode) ? c.mode : "cpu";
+    const statusDot = `<span class="live-dot ${c.active ? '' : 'idle'}" style="display:inline-block;margin-right:7px"></span>`;
+    const mach = [c.os || "-", c.cores ? `${c.cores} ${fr ? 'cœurs' : 'cores'}` : ""].filter(Boolean).join(" · ");
+    const parts = [];
+    if (c.docked_count > 0) parts.push(`${c.docked_count.toLocaleString()} dock`);
+    const pTotal = Math.max(c.verified_subs || 0, c.pearls_desk || 0);
+    if (pTotal > 0) parts.push(`${pTotal} ${fr ? 'perles' : 'hits'}`);
+    if (c.gpu_md_count > 0) parts.push(`${c.gpu_md_count} GPU MD`);
+    if (c.audits_count > 0) parts.push(`${c.audits_count} ${fr ? 'audits IA' : 'AI audits'}`);
+    const contribStr = parts.length ? parts.join(" · ") : "0";
+    return `<tr>
+      <td class="num">${idx + 1}</td>
+      <td>${statusDot}${formatContributorName(c.node_name)}</td>
+      <td><span class="mode-badge mode-${mode}">${mode}</span></td>
+      <td class="col-hide-md">${escHtml(mach)}</td>
+      <td>${escHtml(contribStr)}</td>
+      <td class="num"><strong>${(c.points || 0).toLocaleString()} pts</strong></td>
+      <td class="col-hide-md" style="color:var(--muted)">${c.active ? t("onlineLabel") : formatAgo(c.last_seen_at)}</td>
+    </tr>`;
+  }).join("");
+}
+
+async function refreshLiveStatus() {
+  const pillText = document.getElementById("livePillText");
+  const dot = document.getElementById("liveDot");
+  if (!OAD_DESK_URL || !OAD_DESK_KEY) {
+    if (pillText) pillText.textContent = t("deskOffline");
+    renderLeaderboard();
+    return;
+  }
+  try {
+    const [liveResp, lbResp] = await Promise.all([
+      fetch(`${OAD_DESK_URL}/rest/v1/rpc/oad_live_status`, {
+        method: "POST", headers: deskHeaders(), body: JSON.stringify({ p_window_minutes: 20 })
+      }),
+      fetch(`${OAD_DESK_URL}/rest/v1/rpc/oad_leaderboard`, {
+        method: "POST", headers: deskHeaders(), body: JSON.stringify({ p_limit: 20 })
+      })
+    ]);
+    if (!liveResp.ok) throw new Error("HTTP " + liveResp.status);
+    const st = await liveResp.json();
+    lastLiveStatus = st;
+    if (lbResp.ok) {
+      lastLeaderboard = await lbResp.json();
+      renderLeaderboard();
+    }
+    renderLivePanel(st);
+  } catch (_err) {
+    if (dot) dot.classList.add("idle");
+    if (pillText) pillText.textContent = t("deskUnavail");
+    renderLeaderboard();
+  }
+}
+
+function onLangChanged() {
+  renderJoinBox();
+  const box = document.getElementById("joinOptions");
+  const advBtn = document.getElementById("advToggleBtn");
+  if (advBtn) advBtn.textContent = t(box && box.classList.contains("open") ? "optToggleOpen" : "optToggle");
+  renderQueueNeedBar();
+  renderLeaderboard();
+  if (lastLiveStatus) renderLivePanel(lastLiveStatus);
+}
+
+function init() {
+  applyStaticI18n();
+  setJoinMode("agent");
+  renderQueueNeedBar();
+  renderLeaderboard();
+  refreshLiveStatus();
+  setInterval(refreshLiveStatus, 30000);
+}
+
+window.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>"""
+
+
+def _build_wetlab_redirect_html() -> str:
+    return """<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leads &amp; Research Labs — OpenAgingLab</title>
+  <link rel="canonical" href="https://openaginglab.org/results.html" />
+  <meta http-equiv="refresh" content="0; url=results.html#wetlab" />
+  <script>location.replace("results.html" + (location.hash || "#wetlab"));</script>
+</head>
+<body style="font-family:system-ui,sans-serif;padding:40px;color:#111827">
+  <p>Redirecting to <a href="results.html#wetlab" style="color:#047857;font-weight:600">Leads &amp; Research Labs</a>…</p>
+</body>
+</html>"""
+
+
+def write_all_pages(docs_dir: Path, desk_url: str, desk_key: str) -> None:
+    """Render all 5 OpenAgingLab pages plus wetlab.html compatibility redirect."""
+    docs_dir.mkdir(parents=True, exist_ok=True)
+    pages = {
+        "index.html": _build_index_html(),
+        "results.html": _build_results_html(),
+        "observatory.html": _build_observatory_html(),
+        "method.html": _build_method_html(),
+        "join.html": _build_join_html(),
+        "wetlab.html": _build_wetlab_redirect_html(),
+    }
+    for fname, raw_html in pages.items():
+        rendered = (
+            raw_html
+            .replace("__OAD_DESK_URL__", json.dumps(desk_url))
+            .replace("__OAD_DESK_KEY__", json.dumps(desk_key))
+        )
+        (docs_dir / fname).write_text(rendered, encoding="utf-8")
