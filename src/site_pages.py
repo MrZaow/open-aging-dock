@@ -301,7 +301,7 @@ _COMMON_CSS = r"""    :root {
     .lead-status { font-size:12.5px; font-weight:600; padding:4px 11px; border-radius:999px; white-space:nowrap; }
     .lead-status.stock { background:var(--accent-soft); color:var(--accent-hover); border:1px solid var(--accent-border); }
     .lead-status.custom { background:var(--warn-soft); color:var(--warn); border:1px solid var(--warn-border); }
-    .lead-kpi-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:8px; }
+    .lead-kpi-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; }
     .lead-kpi { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:10px 12px; min-width:0; }
     .lead-kpi-k { font-family:var(--mono); font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); }
     .lead-kpi-v { font-family:var(--mono); font-size:14.5px; font-weight:700; color:var(--text); margin-top:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -907,7 +907,7 @@ def _build_index_html() -> str:
     <section class="sec-block">
       <div class="sec-head">
         <h2 class="sec-title" data-i18n="secBench">Top candidates for lab testing</h2>
-        <a class="sec-link" href="results.html" data-i18n="allLeadsLink">All candidates, in-stock molecules &amp; Lab Packs →</a>
+        <a class="sec-link" href="results.html" data-i18n="allLeadsLink">All candidates, catalog compounds &amp; Lab Packs →</a>
       </div>
       <div class="bench-snap-list" id="benchSnapGrid"></div>
     </section>
@@ -983,7 +983,7 @@ const I18N = mergeI18n({
     c3Desc: "Preserves cellular NAD+ · Non-patented AI molecule CD38_W3_02, stable at 37 °C.",
     viewLeadPack: "View candidate & files →",
     secBench: "Top candidates for lab testing",
-    allLeadsLink: "All candidates, in-stock molecules & Lab Packs →",
+    allLeadsLink: "All candidates, catalog compounds & Lab Packs →",
     secContrib: "Top contributors",
     fullLbLink: "Full leaderboard & Join →",
     lbMore: "Show top 15 ↓",
@@ -1370,7 +1370,7 @@ window.addEventListener("DOMContentLoaded", init);
 def _build_results_html() -> str:
     head = _render_head(
         "Candidates &amp; Labs — OpenAgingLab",
-        "Validated aging-target candidates, in-stock CAS compounds with Vina/Vinardo/LE scoring, 1-click PyMOL/SDF Lab Packs, open Wet-Lab Ledger, and 11-target benchmarks.",
+        "Validated aging-target candidates, catalog CAS compounds with Vina/Vinardo/LE scoring, 1-click PyMOL/SDF Lab Packs, open Wet-Lab Ledger, and 11-target benchmarks.",
         "https://openaginglab.org/results.html",
         og_type="article",
         need_3dmol=False,
@@ -1381,14 +1381,14 @@ def _build_results_html() -> str:
     <section class="page-head">
       <div>
         <h1 data-i18n-html="resPageTitle">Validated candidates &amp; <em>Lab Packs.</em></h1>
-        <p class="page-lead" data-i18n="resPageLead">Top candidates verified in 3D physics &amp; 37 °C water simulations, lab-purchasable CAS hits, and downloadable SDF/PyMOL packs.</p>
+        <p class="page-lead" data-i18n="resPageLead">Top candidates verified in 3D physics &amp; 37 °C water simulations, catalog CAS compounds, and downloadable SDF/PyMOL packs.</p>
       </div>
       <div class="sub-mini" id="updatedAt"></div>
     </section>
 
     <div class="jump-bar">
       <a class="jump-pill" href="#lab-ready" data-i18n="jLeads">Priority Candidates</a>
-      <a class="jump-pill" href="#buy-tomorrow" data-i18n="jStock">In-Stock CAS</a>
+      <a class="jump-pill" href="#buy-tomorrow" data-i18n="jStock">Catalog CAS</a>
       <a class="jump-pill" href="#lab-packs" data-i18n="jPacks">Lab Packs (.zip)</a>
       <a class="jump-pill" href="#wetlab" data-i18n="jLedger">Wet-Lab Ledger</a>
       <a class="jump-pill" href="#benchmarks" data-i18n="jBench">11-Target Matrix</a>
@@ -1401,7 +1401,7 @@ def _build_results_html() -> str:
       </div>
       <div class="filter-pills" id="leadFilterPills">
         <button type="button" class="f-pill active" data-lf="all" onclick="setLeadFilter('all')" data-i18n="lfAll">All (4)</button>
-        <button type="button" class="f-pill" data-lf="stock" onclick="setLeadFilter('stock')" data-i18n="lfStock">In stock · CAS (1)</button>
+        <button type="button" class="f-pill" data-lf="stock" onclick="setLeadFilter('stock')" data-i18n="lfStock">Vendor catalog · CAS (1)</button>
         <button type="button" class="f-pill" data-lf="nov" onclick="setLeadFilter('nov')" data-i18n="lfNov">AI De Novo (3)</button>
       </div>
       <div class="lab-grid" id="labReadyGrid"></div>
@@ -1415,7 +1415,7 @@ def _build_results_html() -> str:
 
     <section class="sec-block" id="buy-tomorrow">
       <div class="sec-head">
-        <h2 class="sec-title" data-i18n="stockTitle">Commercially stocked hits (buy tomorrow)</h2>
+        <h2 class="sec-title" data-i18n="stockTitle">Commercially available compounds (by CAS)</h2>
         <span class="sub-mini" data-i18n="stockSub">PubChem Vendors CAS check · Vina + Vinardo + LE/LLE</span>
       </div>
       <div class="tbl-card h-scroll" id="purchasableTableWrap"></div>
@@ -1490,19 +1490,19 @@ let activeLeadFilter = "all";
 const I18N = mergeI18n({
   en: {
     resPageTitle: "Validated candidates &amp; <em>Lab Packs.</em>",
-    resPageLead: "Top candidates verified in 3D physics &amp; 37 °C water simulations, lab-purchasable CAS hits, and downloadable SDF/PyMOL packs.",
+    resPageLead: "Top candidates verified in 3D physics &amp; 37 °C water simulations, catalog CAS compounds, and downloadable SDF/PyMOL packs.",
     jLeads: "Priority Candidates",
-    jStock: "In-Stock CAS",
+    jStock: "Catalog CAS",
     jPacks: "Lab Packs (.zip)",
     jLedger: "Wet-Lab Ledger",
     jBench: "11-Target Matrix",
     jCite: "Cite & Propose",
     labReadyTitle: "Priority computational candidates",
     lfAll: "All (4)",
-    lfStock: "In stock · CAS (1)",
+    lfStock: "Vendor catalog · CAS (1)",
     lfNov: "AI De Novo (3)",
     negSummary: "Rejected & divergent benchmarks (CD38_W3_06, filgotinib, AI_PERI_07, 0/8 waves)",
-    stockTitle: "Purchasable compounds (in stock by CAS)",
+    stockTitle: "Commercially available compounds (by CAS)",
     stockSub: "PubChem Vendors CAS check · Vina + Vinardo + LE/LLE",
     packsTitle: "1-click Lab Packs (.zip)",
     packsSub: "3D .sdf · CSV · Receptor .pdb · PyMOL .pml · SAR & Assay protocol",
@@ -1524,17 +1524,17 @@ const I18N = mergeI18n({
     resPageTitle: "Candidats validés &amp; <em>Packs Labo.</em>",
     resPageLead: "Meilleurs candidats vérifiés en simulation 3D à 37 °C, molécules achetables avec numéro CAS et archives prêtes pour la paillasse.",
     jLeads: "Candidats prioritaires",
-    jStock: "Achetables (CAS)",
+    jStock: "Catalogue CAS",
     jPacks: "Packs Labo (.zip)",
     jLedger: "Registre paillasse",
     jBench: "Matrice 11 cibles",
     jCite: "Citer & Proposer",
     labReadyTitle: "Candidats computationnels prioritaires",
     lfAll: "Tous (4)",
-    lfStock: "En stock · CAS (1)",
+    lfStock: "Catalogue labo · CAS (1)",
     lfNov: "IA de novo (3)",
     negSummary: "Rejets & benchmarks négatifs documentés (CD38_W3_06, filgotinib, AI_PERI_07, vagues 0/8)",
-    stockTitle: "Molécules achetables dès maintenant (en stock CAS)",
+    stockTitle: "Molécules déjà commercialisées (catalogue CAS)",
     stockSub: "Vérification PubChem Vendors · Double score Vina + Vinardo + LE/LLE",
     packsTitle: "Packs Labo en 1 clic (.zip)",
     packsSub: ".sdf 3D · CSV · Récepteur .pdb · PyMOL .pml · SAR & protocole",
@@ -1575,12 +1575,12 @@ function renderLabReady() {
       name: "losmapimod",
       target: fr ? "15-PGDH · Repositionnement Phase 3" : "15-PGDH · Phase 3 Repurposing",
       statusCls: "stock",
-      statusLabel: fr ? "🟢 En stock commercial" : "🟢 In stock",
+      statusLabel: fr ? "🟢 Catalogue labo" : "🟢 Vendor catalog",
       mdTxt: fr ? "5 ns · 2,51 Å (100%)" : "5 ns · 2.51 Å (100%)",
       boltzChip: "Boltz-2: 86.6% (ipTM 0.97)",
       sourcing: fr
-        ? "En stock (MedChemExpress, Ambeed, LGC Standards) · CID 11552706."
-        : "In stock (MedChemExpress, Ambeed, LGC Standards) · CID 11552706.",
+        ? "Commercialisé par MedChemExpress, Ambeed, LGC Standards · CID 11552706."
+        : "Available via MedChemExpress, Ambeed, LGC Standards · CID 11552706.",
       assay: fr
         ? "15-PGDH recombinante (PGE2 + NAD⁺ → NADH) vs <strong>SW033291</strong> (IC50 1,5 nM)."
         : "Recombinant 15-PGDH (PGE2 + NAD⁺ → NADH) vs <strong>SW033291</strong> (IC50 1.5 nM).",
@@ -1678,7 +1678,7 @@ function renderLabReady() {
     let statusLabel = p.statusLabel;
     if (src.in_stock && src.cas) {
       statusCls = "stock";
-      statusLabel = `${fr ? "🟢 En stock" : "🟢 In stock"} · CAS ${src.cas}`;
+      statusLabel = `${fr ? "🟢 Catalogue labo" : "🟢 Vendor catalog"} · CAS ${src.cas}`;
     }
 
     const vinaStr = sc.vina_kcal != null ? `${sc.vina_kcal}` : (pr && pr.consensus_kcal != null ? `${pr.consensus_kcal}` : "-");
@@ -1850,7 +1850,7 @@ function renderPurchasableAndPacks() {
           <tbody>
             ${pItems.map(it => {
               const stk = it.in_stock
-                ? `<span class="pill ok">${fr ? "En stock" : "In stock"}</span>`
+                ? `<span class="pill ok">${fr ? "Catalogue" : "Catalog"}</span>`
                 : `<span class="pill neutral">${fr ? "Synthèse" : "Custom"}</span>`;
               const casStr = it.cas ? `<code>${esc(it.cas)}</code>` : (it.pubchem_cid ? `CID ${it.pubchem_cid}` : "—");
               const vendStr = (it.top_vendors && it.top_vendors.length) ? `<div class="sub-mini">${escHtml(it.top_vendors.slice(0,3).join(", "))}</div>` : "";
@@ -1886,7 +1886,7 @@ function renderPurchasableAndPacks() {
             <span class="pill ok">AUROC ${escHtml(lp.auroc)}</span>
           </div>
           <div class="pack-meta" style="margin-top:8px">
-            ${lp.n_candidates} ${fr ? "candidats" : "candidates"} (${lp.n_in_stock} ${fr ? "en stock" : "in stock"}) · ${lp.n_poses} ${fr ? "poses 3D" : "3D poses"}${lp.n_sar_rows ? ` · ${lp.n_sar_rows} SAR` : ""}
+            ${lp.n_candidates} ${fr ? "candidats" : "candidates"} (${lp.n_in_stock} ${fr ? "catalogue" : "catalog"}) · ${lp.n_poses} ${fr ? "poses 3D" : "3D poses"}${lp.n_sar_rows ? ` · ${lp.n_sar_rows} SAR` : ""}
           </div>
           <div class="pack-proto" style="margin-top:10px">
             <strong>${fr ? "Contrôle +" : "Positive ctrl"} :</strong> ${escHtml(lp.positive_control)}
@@ -2095,8 +2095,8 @@ let viewer = null;
 
 const LAB_READY_OBS = {
   "15pgdh_BROAD_02565": {
-    enStatus: "In stock · CAS 585543-15-3",
-    frStatus: "En stock · CAS 585543-15-3",
+    enStatus: "Vendor catalog · CAS 585543-15-3",
+    frStatus: "Catalogue labo · CAS 585543-15-3",
     enAssay: "15-PGDH recombinant assay vs SW033291 (IC50 1.5 nM); check p38 MAPK selectivity.",
     frAssay: "Essai 15-PGDH recombinante vs SW033291 (IC50 1,5 nM) ; vérifier sélectivité p38 MAPK.",
     pubchem: "https://pubchem.ncbi.nlm.nih.gov/compound/11552706#section=Chemical-Vendors"
@@ -2369,7 +2369,7 @@ function renderAutobalanceBar() {
   const res = ab.reserve || {};
   const bp = ab.backpressure || {};
   const regMap = {
-    ai_surplus: fr ? "Surplus IA · priorité sécurité & stock" : "AI surplus · prioritizing safety audits",
+    ai_surplus: fr ? "Surplus IA · priorité sécurité & fournisseurs" : "AI surplus · prioritizing safety audits",
     cpu_surplus: fr ? "Forte capacité PC · ouverture réserve" : "PC surplus · opening reserve targets",
     gpu_surplus: fr ? "Forte capacité GPU · tests 37 °C prioritaires" : "GPU surplus · 37 °C runs promoted",
     balanced: fr ? "Réseau équilibré" : "Balanced grid"
@@ -2688,8 +2688,8 @@ def _build_method_html() -> str:
       </div>
       <div class="funnel-step">
         <div class="funnel-num">03</div>
-        <strong data-i18n="f3Title">Safety &amp; Stock Checks (AI + SAR)</strong>
-        <span data-i18n="f3Desc">Off-target toxicity, patent checks, commercial stock &amp; decoy controls.</span>
+        <strong data-i18n="f3Title">Safety &amp; Availability (AI + SAR)</strong>
+        <span data-i18n="f3Desc">Off-target toxicity, patent checks, vendor catalog &amp; decoy controls.</span>
       </div>
       <div class="funnel-step">
         <div class="funnel-num">04</div>
@@ -2783,7 +2783,7 @@ def _build_method_html() -> str:
       </div>
       <div class="panel" style="margin-bottom:0">
         <h2 class="sec-title" style="font-size:23px;margin-bottom:8px" data-i18n="limTitle">What computers cannot prove alone</h2>
-        <p class="sub" style="margin:0 0 12px" data-i18n="limDesc">Even 3×2 ns explicit-water MM-GBSA and Boltz-2 remain predictions. Our immediate milestone is testing stocked losmapimod (CAS 585543-15-3) against SW033291 on recombinant 15-PGDH.</p>
+        <p class="sub" style="margin:0 0 12px" data-i18n="limDesc">Even 3×2 ns explicit-water MM-GBSA and Boltz-2 remain predictions. Our immediate milestone is testing commercial losmapimod (CAS 585543-15-3) against SW033291 on recombinant 15-PGDH.</p>
         <a class="sec-link" href="results.html#wetlab" data-i18n="limLink">Open Wet-Lab Ledger →</a>
       </div>
     </section>
@@ -2840,8 +2840,8 @@ const I18N = mergeI18n({
     f1Desc: "Proves the 3D simulator spots real drugs before volunteer PCs start.",
     f2Title: "3D Fit & Efficiency (Vina + LE)",
     f2Desc: "Volunteer PCs test fit & efficiency; every hit is re-run in cloud CI.",
-    f3Title: "Safety & Stock Checks (AI + SAR)",
-    f3Desc: "Off-target toxicity, patent checks, commercial stock & decoy controls.",
+    f3Title: "Safety & Availability (AI + SAR)",
+    f3Desc: "Off-target toxicity, patent checks, vendor catalog & decoy controls.",
     f4Title: "37 °C Water Test (3×2 ns MD)",
     f4Desc: "Simulates thermal motion in body-temp water + Boltz-2 cross-check.",
     f5Title: "Open Lab Pack (.zip)",
@@ -2871,7 +2871,7 @@ const I18N = mergeI18n({
     discDesc: "Targets only unlock volunteer CPU screening when AutoDock Vina achieves blind AUROC ≥ 0.70 (p < 0.01) separating known ChEMBL actives from matched decoys.",
     discLink: "View full 11-target matrix →",
     limTitle: "What computers cannot prove alone",
-    limDesc: "Even 3×2 ns explicit-water MM-GBSA and Boltz-2 remain predictions. Our immediate milestone is testing stocked losmapimod (CAS 585543-15-3) against SW033291 on recombinant 15-PGDH.",
+    limDesc: "Even 3×2 ns explicit-water MM-GBSA and Boltz-2 remain predictions. Our immediate milestone is testing commercial losmapimod (CAS 585543-15-3) against SW033291 on recombinant 15-PGDH.",
     limLink: "Open Wet-Lab Ledger →",
     deepTitle: "Technical details",
     acc1Title: "01 · What actually runs on contributor CPUs & GPUs (CI re-verified)",
@@ -2892,8 +2892,8 @@ const I18N = mergeI18n({
     f1Desc: "2 revues IA + test en aveugle sur médicaments connus avant d'ouvrir le criblage.",
     f2Title: "Ajustement 3D (Vina + Vinardo)",
     f2Desc: "Double score 3D, efficacité par atome (LE) et re-vérification indépendante.",
-    f3Title: "Sécurité, brevets & stock (IA + SAR)",
-    f3Desc: "Vérifie les risques hors-cibles, les brevets, l'achat CAS et les témoins négatifs.",
+    f3Title: "Sécurité, brevets & accès labo (IA + SAR)",
+    f3Desc: "Vérifie les risques hors-cibles, les brevets, l'accès catalogue CAS et les témoins négatifs.",
     f4Title: "Stabilité à 37 °C (MD 3×2 ns)",
     f4Desc: "Dynamique moléculaire en eau (MM-GBSA, liaisons H) & vérification Boltz-2.",
     f5Title: "Dossier labo prêt (.zip)",
@@ -3273,7 +3273,7 @@ function renderQueueNeedBar() {
   const res = ab.reserve || {};
   const bp = ab.backpressure || {};
   const regMap = {
-    ai_surplus: fr ? "Beaucoup d'agents IA · priorité sécurité & stock" : "High AI activity · prioritizing safety & stock checks",
+    ai_surplus: fr ? "Beaucoup d'agents IA · priorité sécurité & fournisseurs" : "High AI activity · prioritizing safety & sourcing checks",
     cpu_surplus: fr ? "Forte capacité PC · ouverture cibles prêtes" : "High PC capacity · opening new validated targets",
     gpu_surplus: fr ? "Forte capacité GPU · tests à 37 °C prioritaires" : "High GPU capacity · prioritizing 37 °C water tests",
     balanced: fr ? "Répartition équilibrée" : "Balanced workload"

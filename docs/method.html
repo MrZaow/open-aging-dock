@@ -245,7 +245,7 @@
     .lead-status { font-size:12.5px; font-weight:600; padding:4px 11px; border-radius:999px; white-space:nowrap; }
     .lead-status.stock { background:var(--accent-soft); color:var(--accent-hover); border:1px solid var(--accent-border); }
     .lead-status.custom { background:var(--warn-soft); color:var(--warn); border:1px solid var(--warn-border); }
-    .lead-kpi-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:8px; }
+    .lead-kpi-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; }
     .lead-kpi { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:10px 12px; min-width:0; }
     .lead-kpi-k { font-family:var(--mono); font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); }
     .lead-kpi-v { font-family:var(--mono); font-size:14.5px; font-weight:700; color:var(--text); margin-top:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -457,8 +457,8 @@
       </div>
       <div class="funnel-step">
         <div class="funnel-num">03</div>
-        <strong data-i18n="f3Title">Safety &amp; Stock Checks (AI + SAR)</strong>
-        <span data-i18n="f3Desc">Off-target toxicity, patent checks, commercial stock &amp; decoy controls.</span>
+        <strong data-i18n="f3Title">Safety &amp; Availability (AI + SAR)</strong>
+        <span data-i18n="f3Desc">Off-target toxicity, patent checks, vendor catalog &amp; decoy controls.</span>
       </div>
       <div class="funnel-step">
         <div class="funnel-num">04</div>
@@ -552,7 +552,7 @@
       </div>
       <div class="panel" style="margin-bottom:0">
         <h2 class="sec-title" style="font-size:23px;margin-bottom:8px" data-i18n="limTitle">What computers cannot prove alone</h2>
-        <p class="sub" style="margin:0 0 12px" data-i18n="limDesc">Even 3×2 ns explicit-water MM-GBSA and Boltz-2 remain predictions. Our immediate milestone is testing stocked losmapimod (CAS 585543-15-3) against SW033291 on recombinant 15-PGDH.</p>
+        <p class="sub" style="margin:0 0 12px" data-i18n="limDesc">Even 3×2 ns explicit-water MM-GBSA and Boltz-2 remain predictions. Our immediate milestone is testing commercial losmapimod (CAS 585543-15-3) against SW033291 on recombinant 15-PGDH.</p>
         <a class="sec-link" href="results.html#wetlab" data-i18n="limLink">Open Wet-Lab Ledger →</a>
       </div>
     </section>
@@ -931,8 +931,8 @@ const I18N = mergeI18n({
     f1Desc: "Proves the 3D simulator spots real drugs before volunteer PCs start.",
     f2Title: "3D Fit & Efficiency (Vina + LE)",
     f2Desc: "Volunteer PCs test fit & efficiency; every hit is re-run in cloud CI.",
-    f3Title: "Safety & Stock Checks (AI + SAR)",
-    f3Desc: "Off-target toxicity, patent checks, commercial stock & decoy controls.",
+    f3Title: "Safety & Availability (AI + SAR)",
+    f3Desc: "Off-target toxicity, patent checks, vendor catalog & decoy controls.",
     f4Title: "37 °C Water Test (3×2 ns MD)",
     f4Desc: "Simulates thermal motion in body-temp water + Boltz-2 cross-check.",
     f5Title: "Open Lab Pack (.zip)",
@@ -962,7 +962,7 @@ const I18N = mergeI18n({
     discDesc: "Targets only unlock volunteer CPU screening when AutoDock Vina achieves blind AUROC ≥ 0.70 (p < 0.01) separating known ChEMBL actives from matched decoys.",
     discLink: "View full 11-target matrix →",
     limTitle: "What computers cannot prove alone",
-    limDesc: "Even 3×2 ns explicit-water MM-GBSA and Boltz-2 remain predictions. Our immediate milestone is testing stocked losmapimod (CAS 585543-15-3) against SW033291 on recombinant 15-PGDH.",
+    limDesc: "Even 3×2 ns explicit-water MM-GBSA and Boltz-2 remain predictions. Our immediate milestone is testing commercial losmapimod (CAS 585543-15-3) against SW033291 on recombinant 15-PGDH.",
     limLink: "Open Wet-Lab Ledger →",
     deepTitle: "Technical details",
     acc1Title: "01 · What actually runs on contributor CPUs & GPUs (CI re-verified)",
@@ -983,8 +983,8 @@ const I18N = mergeI18n({
     f1Desc: "2 revues IA + test en aveugle sur médicaments connus avant d'ouvrir le criblage.",
     f2Title: "Ajustement 3D (Vina + Vinardo)",
     f2Desc: "Double score 3D, efficacité par atome (LE) et re-vérification indépendante.",
-    f3Title: "Sécurité, brevets & stock (IA + SAR)",
-    f3Desc: "Vérifie les risques hors-cibles, les brevets, l'achat CAS et les témoins négatifs.",
+    f3Title: "Sécurité, brevets & accès labo (IA + SAR)",
+    f3Desc: "Vérifie les risques hors-cibles, les brevets, l'accès catalogue CAS et les témoins négatifs.",
     f4Title: "Stabilité à 37 °C (MD 3×2 ns)",
     f4Desc: "Dynamique moléculaire en eau (MM-GBSA, liaisons H) & vérification Boltz-2.",
     f5Title: "Dossier labo prêt (.zip)",

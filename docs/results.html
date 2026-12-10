@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Candidates &amp; Labs — OpenAgingLab</title>
-  <meta name="description" content="Validated aging-target candidates, in-stock CAS compounds with Vina/Vinardo/LE scoring, 1-click PyMOL/SDF Lab Packs, open Wet-Lab Ledger, and 11-target benchmarks." />
+  <meta name="description" content="Validated aging-target candidates, catalog CAS compounds with Vina/Vinardo/LE scoring, 1-click PyMOL/SDF Lab Packs, open Wet-Lab Ledger, and 11-target benchmarks." />
   <link rel="canonical" href="https://openaginglab.org/results.html" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <meta property="og:url" content="https://openaginglab.org/results.html" />
   <meta property="og:title" content="Candidates &amp; Labs — OpenAgingLab" />
-  <meta property="og:description" content="Validated aging-target candidates, in-stock CAS compounds with Vina/Vinardo/LE scoring, 1-click PyMOL/SDF Lab Packs, open Wet-Lab Ledger, and 11-target benchmarks." />
+  <meta property="og:description" content="Validated aging-target candidates, catalog CAS compounds with Vina/Vinardo/LE scoring, 1-click PyMOL/SDF Lab Packs, open Wet-Lab Ledger, and 11-target benchmarks." />
   <meta property="og:image" content="https://openaginglab.org/og-image.jpg" />
   <meta property="og:type" content="article" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -245,7 +245,7 @@
     .lead-status { font-size:12.5px; font-weight:600; padding:4px 11px; border-radius:999px; white-space:nowrap; }
     .lead-status.stock { background:var(--accent-soft); color:var(--accent-hover); border:1px solid var(--accent-border); }
     .lead-status.custom { background:var(--warn-soft); color:var(--warn); border:1px solid var(--warn-border); }
-    .lead-kpi-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:8px; }
+    .lead-kpi-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; }
     .lead-kpi { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:10px 12px; min-width:0; }
     .lead-kpi-k { font-family:var(--mono); font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); }
     .lead-kpi-v { font-family:var(--mono); font-size:14.5px; font-weight:700; color:var(--text); margin-top:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -440,14 +440,14 @@
     <section class="page-head">
       <div>
         <h1 data-i18n-html="resPageTitle">Validated candidates &amp; <em>Lab Packs.</em></h1>
-        <p class="page-lead" data-i18n="resPageLead">Top candidates verified in 3D physics &amp; 37 °C water simulations, lab-purchasable CAS hits, and downloadable SDF/PyMOL packs.</p>
+        <p class="page-lead" data-i18n="resPageLead">Top candidates verified in 3D physics &amp; 37 °C water simulations, catalog CAS compounds, and downloadable SDF/PyMOL packs.</p>
       </div>
       <div class="sub-mini" id="updatedAt"></div>
     </section>
 
     <div class="jump-bar">
       <a class="jump-pill" href="#lab-ready" data-i18n="jLeads">Priority Candidates</a>
-      <a class="jump-pill" href="#buy-tomorrow" data-i18n="jStock">In-Stock CAS</a>
+      <a class="jump-pill" href="#buy-tomorrow" data-i18n="jStock">Catalog CAS</a>
       <a class="jump-pill" href="#lab-packs" data-i18n="jPacks">Lab Packs (.zip)</a>
       <a class="jump-pill" href="#wetlab" data-i18n="jLedger">Wet-Lab Ledger</a>
       <a class="jump-pill" href="#benchmarks" data-i18n="jBench">11-Target Matrix</a>
@@ -460,7 +460,7 @@
       </div>
       <div class="filter-pills" id="leadFilterPills">
         <button type="button" class="f-pill active" data-lf="all" onclick="setLeadFilter('all')" data-i18n="lfAll">All (4)</button>
-        <button type="button" class="f-pill" data-lf="stock" onclick="setLeadFilter('stock')" data-i18n="lfStock">In stock · CAS (1)</button>
+        <button type="button" class="f-pill" data-lf="stock" onclick="setLeadFilter('stock')" data-i18n="lfStock">Vendor catalog · CAS (1)</button>
         <button type="button" class="f-pill" data-lf="nov" onclick="setLeadFilter('nov')" data-i18n="lfNov">AI De Novo (3)</button>
       </div>
       <div class="lab-grid" id="labReadyGrid"></div>
@@ -474,7 +474,7 @@
 
     <section class="sec-block" id="buy-tomorrow">
       <div class="sec-head">
-        <h2 class="sec-title" data-i18n="stockTitle">Commercially stocked hits (buy tomorrow)</h2>
+        <h2 class="sec-title" data-i18n="stockTitle">Commercially available compounds (by CAS)</h2>
         <span class="sub-mini" data-i18n="stockSub">PubChem Vendors CAS check · Vina + Vinardo + LE/LLE</span>
       </div>
       <div class="tbl-card h-scroll" id="purchasableTableWrap"></div>
@@ -879,19 +879,19 @@ let activeLeadFilter = "all";
 const I18N = mergeI18n({
   en: {
     resPageTitle: "Validated candidates &amp; <em>Lab Packs.</em>",
-    resPageLead: "Top candidates verified in 3D physics &amp; 37 °C water simulations, lab-purchasable CAS hits, and downloadable SDF/PyMOL packs.",
+    resPageLead: "Top candidates verified in 3D physics &amp; 37 °C water simulations, catalog CAS compounds, and downloadable SDF/PyMOL packs.",
     jLeads: "Priority Candidates",
-    jStock: "In-Stock CAS",
+    jStock: "Catalog CAS",
     jPacks: "Lab Packs (.zip)",
     jLedger: "Wet-Lab Ledger",
     jBench: "11-Target Matrix",
     jCite: "Cite & Propose",
     labReadyTitle: "Priority computational candidates",
     lfAll: "All (4)",
-    lfStock: "In stock · CAS (1)",
+    lfStock: "Vendor catalog · CAS (1)",
     lfNov: "AI De Novo (3)",
     negSummary: "Rejected & divergent benchmarks (CD38_W3_06, filgotinib, AI_PERI_07, 0/8 waves)",
-    stockTitle: "Purchasable compounds (in stock by CAS)",
+    stockTitle: "Commercially available compounds (by CAS)",
     stockSub: "PubChem Vendors CAS check · Vina + Vinardo + LE/LLE",
     packsTitle: "1-click Lab Packs (.zip)",
     packsSub: "3D .sdf · CSV · Receptor .pdb · PyMOL .pml · SAR & Assay protocol",
@@ -913,17 +913,17 @@ const I18N = mergeI18n({
     resPageTitle: "Candidats validés &amp; <em>Packs Labo.</em>",
     resPageLead: "Meilleurs candidats vérifiés en simulation 3D à 37 °C, molécules achetables avec numéro CAS et archives prêtes pour la paillasse.",
     jLeads: "Candidats prioritaires",
-    jStock: "Achetables (CAS)",
+    jStock: "Catalogue CAS",
     jPacks: "Packs Labo (.zip)",
     jLedger: "Registre paillasse",
     jBench: "Matrice 11 cibles",
     jCite: "Citer & Proposer",
     labReadyTitle: "Candidats computationnels prioritaires",
     lfAll: "Tous (4)",
-    lfStock: "En stock · CAS (1)",
+    lfStock: "Catalogue labo · CAS (1)",
     lfNov: "IA de novo (3)",
     negSummary: "Rejets & benchmarks négatifs documentés (CD38_W3_06, filgotinib, AI_PERI_07, vagues 0/8)",
-    stockTitle: "Molécules achetables dès maintenant (en stock CAS)",
+    stockTitle: "Molécules déjà commercialisées (catalogue CAS)",
     stockSub: "Vérification PubChem Vendors · Double score Vina + Vinardo + LE/LLE",
     packsTitle: "Packs Labo en 1 clic (.zip)",
     packsSub: ".sdf 3D · CSV · Récepteur .pdb · PyMOL .pml · SAR & protocole",
@@ -964,12 +964,12 @@ function renderLabReady() {
       name: "losmapimod",
       target: fr ? "15-PGDH · Repositionnement Phase 3" : "15-PGDH · Phase 3 Repurposing",
       statusCls: "stock",
-      statusLabel: fr ? "🟢 En stock commercial" : "🟢 In stock",
+      statusLabel: fr ? "🟢 Catalogue labo" : "🟢 Vendor catalog",
       mdTxt: fr ? "5 ns · 2,51 Å (100%)" : "5 ns · 2.51 Å (100%)",
       boltzChip: "Boltz-2: 86.6% (ipTM 0.97)",
       sourcing: fr
-        ? "En stock (MedChemExpress, Ambeed, LGC Standards) · CID 11552706."
-        : "In stock (MedChemExpress, Ambeed, LGC Standards) · CID 11552706.",
+        ? "Commercialisé par MedChemExpress, Ambeed, LGC Standards · CID 11552706."
+        : "Available via MedChemExpress, Ambeed, LGC Standards · CID 11552706.",
       assay: fr
         ? "15-PGDH recombinante (PGE2 + NAD⁺ → NADH) vs <strong>SW033291</strong> (IC50 1,5 nM)."
         : "Recombinant 15-PGDH (PGE2 + NAD⁺ → NADH) vs <strong>SW033291</strong> (IC50 1.5 nM).",
@@ -1067,7 +1067,7 @@ function renderLabReady() {
     let statusLabel = p.statusLabel;
     if (src.in_stock && src.cas) {
       statusCls = "stock";
-      statusLabel = `${fr ? "🟢 En stock" : "🟢 In stock"} · CAS ${src.cas}`;
+      statusLabel = `${fr ? "🟢 Catalogue labo" : "🟢 Vendor catalog"} · CAS ${src.cas}`;
     }
 
     const vinaStr = sc.vina_kcal != null ? `${sc.vina_kcal}` : (pr && pr.consensus_kcal != null ? `${pr.consensus_kcal}` : "-");
@@ -1239,7 +1239,7 @@ function renderPurchasableAndPacks() {
           <tbody>
             ${pItems.map(it => {
               const stk = it.in_stock
-                ? `<span class="pill ok">${fr ? "En stock" : "In stock"}</span>`
+                ? `<span class="pill ok">${fr ? "Catalogue" : "Catalog"}</span>`
                 : `<span class="pill neutral">${fr ? "Synthèse" : "Custom"}</span>`;
               const casStr = it.cas ? `<code>${esc(it.cas)}</code>` : (it.pubchem_cid ? `CID ${it.pubchem_cid}` : "—");
               const vendStr = (it.top_vendors && it.top_vendors.length) ? `<div class="sub-mini">${escHtml(it.top_vendors.slice(0,3).join(", "))}</div>` : "";
@@ -1275,7 +1275,7 @@ function renderPurchasableAndPacks() {
             <span class="pill ok">AUROC ${escHtml(lp.auroc)}</span>
           </div>
           <div class="pack-meta" style="margin-top:8px">
-            ${lp.n_candidates} ${fr ? "candidats" : "candidates"} (${lp.n_in_stock} ${fr ? "en stock" : "in stock"}) · ${lp.n_poses} ${fr ? "poses 3D" : "3D poses"}${lp.n_sar_rows ? ` · ${lp.n_sar_rows} SAR` : ""}
+            ${lp.n_candidates} ${fr ? "candidats" : "candidates"} (${lp.n_in_stock} ${fr ? "catalogue" : "catalog"}) · ${lp.n_poses} ${fr ? "poses 3D" : "3D poses"}${lp.n_sar_rows ? ` · ${lp.n_sar_rows} SAR` : ""}
           </div>
           <div class="pack-proto" style="margin-top:10px">
             <strong>${fr ? "Contrôle +" : "Positive ctrl"} :</strong> ${escHtml(lp.positive_control)}
