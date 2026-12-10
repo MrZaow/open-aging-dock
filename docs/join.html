@@ -475,15 +475,13 @@
     </div>
 
     <section class="join-card">
-      <div class="join-head" style="margin-bottom:14px">
-        <div class="seg-track" role="group" aria-label="Contribution mode">
-          <button type="button" class="seg-btn active" data-mode="agent" onclick="setJoinMode('agent')" data-i18n="tabAgent">🤖 AI Agent</button>
-          <button type="button" class="seg-btn" data-mode="pc" onclick="setJoinMode('pc')" data-i18n="tabPc">💻 My PC (CPU + GPU)</button>
-          <button type="button" class="seg-btn" data-mode="gpu" onclick="setJoinMode('gpu')" data-i18n="tabGpu">⚡ GPU Only</button>
-        </div>
-      </div>
-
       <div class="hero-cmd-bar">
+        <div class="cmd-mode-slot">
+          <div class="seg-track" role="group" aria-label="Contribution mode">
+            <button type="button" class="seg-btn active" data-mode="agent" onclick="setJoinMode('agent')" data-i18n="tabAgent">AI Agent</button>
+            <button type="button" class="seg-btn" data-mode="pc" onclick="setJoinMode('pc')" data-i18n="tabPc">My PC</button>
+          </div>
+        </div>
         <div class="hero-cmd-text" id="joinCmd"></div>
         <button type="button" class="hero-cmd-btn" id="copyBtn" onclick="copyJoinCmd()">Copy</button>
       </div>
@@ -496,6 +494,10 @@
       <div class="join-options" id="joinOptions">
         <input type="text" class="handle-input" id="joinHandle" maxlength="32" data-i18n-placeholder="handlePlaceholder" placeholder="Handle or @GitHub (optional)" oninput="renderJoinBox()" />
         <span id="joinPcOpts" style="display:none;gap:10px;align-items:center;flex-wrap:wrap">
+          <select class="opt-select" id="joinHwSelect" onchange="renderJoinBox()" aria-label="Hardware">
+            <option value="auto" selected data-i18n="optHwAuto">CPU + GPU (auto)</option>
+            <option value="gpu" data-i18n="optHwGpu">GPU only</option>
+          </select>
           <select class="opt-select" id="joinLevelSelect" onchange="renderJoinBox()" aria-label="Intensity">
             <option value="light" data-i18n="optLvlLight">Light (25%)</option>
             <option value="balanced" selected data-i18n="optLvlBalanced">Balanced (50%)</option>
@@ -896,19 +898,20 @@ const I18N = mergeI18n({
     colCores: "Machine / Cores",
     colContribs: "Contributions (CPU · GPU · AI)",
     colPoints: "Points",
-    tabAgent: "🤖 AI Agent",
-    tabPc: "💻 My PC (CPU + GPU)",
-    tabGpu: "⚡ GPU Only",
+    tabAgent: "AI Agent",
+    tabPc: "My PC",
     optToggle: "Options ▾",
     optToggleOpen: "Options ▴",
+    optHwAuto: "CPU + GPU (auto)",
+    optHwGpu: "GPU only",
     optLvlLight: "Light (25%)",
     optLvlBalanced: "Balanced (50%)",
     optLvlMax: "Max (80%)",
     handlePlaceholder: "Handle or @GitHub (optional)",
     guideLink: "Agent protocol (join.txt) ↗",
-    btnAgent: "Copy prompt",
-    btnWin: "Copy PowerShell",
-    btnUnix: "Copy Bash",
+    btnAgent: "Copy",
+    btnWin: "Copy",
+    btnUnix: "Copy",
     noteAgent: "Paste into Claude Code, Antigravity, Codex, Cursor, ChatGPT, or Gemini — works directly via web instructions, nothing to install.",
     notePc: "Auto-detects CPU & GPU · Runs gently in the background (50%) · Press Ctrl+C anytime to stop.",
     noteGpu: "Runs 37 °C water-stability tests on NVIDIA, AMD, or Apple Silicon GPUs.",
@@ -944,19 +947,20 @@ const I18N = mergeI18n({
     colCores: "Machine / Cœurs",
     colContribs: "Contributions (CPU · GPU · IA)",
     colPoints: "Points",
-    tabAgent: "🤖 Agent IA",
-    tabPc: "💻 Mon PC (CPU + GPU)",
-    tabGpu: "⚡ GPU seul",
+    tabAgent: "Agent IA",
+    tabPc: "Mon PC",
     optToggle: "Options ▾",
     optToggleOpen: "Options ▴",
+    optHwAuto: "CPU + GPU (auto)",
+    optHwGpu: "GPU seul",
     optLvlLight: "Doux (25 %)",
     optLvlBalanced: "Équilibré (50 %)",
     optLvlMax: "Max (80 %)",
     handlePlaceholder: "Pseudo ou @GitHub (optionnel)",
     guideLink: "Protocole agent (join.txt) ↗",
-    btnAgent: "Copier le prompt",
-    btnWin: "Copier PowerShell",
-    btnUnix: "Copier Bash",
+    btnAgent: "Copier",
+    btnWin: "Copier",
+    btnUnix: "Copier",
     noteAgent: "À coller dans Claude Code, Antigravity, Codex, Cursor, ChatGPT ou Gemini — zéro installation locale.",
     notePc: "Détecte auto CPU & GPU · Tourne discrètement à 50 % · Ctrl+C pour arrêter à tout moment.",
     noteGpu: "Teste la stabilité des candidats à 37 °C sur GPU NVIDIA, AMD ou Apple Silicon.",
@@ -999,7 +1003,7 @@ function toggleLivePanel() {
 }
 
 function setJoinMode(mode) {
-  activeJoinMode = (mode === "pc" || mode === "gpu") ? mode : "agent";
+  activeJoinMode = (mode === "pc") ? "pc" : "agent";
   renderJoinBox();
 }
 
@@ -1019,7 +1023,7 @@ function renderJoinBox() {
     note = t("noteAgent");
     if (osWrap) osWrap.innerHTML = "";
   } else {
-    const isGpu = (activeJoinMode === "gpu");
+    const isGpu = (document.getElementById("joinHwSelect")?.value === "gpu");
     if (detectedOs === "win") {
       const psVars = [];
       if (lvl !== "balanced") psVars.push(`$env:OAD_LEVEL="${lvl}"`);
