@@ -2715,11 +2715,6 @@ def _build_method_html() -> str:
       </div>
     </section>
 
-    <div class="callout-emerald">
-      <strong data-i18n="faqTitle">100% real 3D physics on volunteer computers — zero neural network training.</strong>
-      <span data-i18n="faqBody"> Your CPU runs AutoDock Vina geometric docking, your GPU (if present) runs OpenMM water MD at 310 K, and Boltz-2 + AI agents act separately as independent judges.</span>
-    </div>
-
     <section class="sec-block">
       <div class="sec-head">
         <h2 class="sec-title" data-i18n="judgesTitle">Three independent judges vs nanomolar drugs</h2>
@@ -2858,8 +2853,6 @@ const I18N = mergeI18n({
     f4Desc: "Simulates thermal motion in body-temp water + Boltz-2 cross-check.",
     f5Title: "Open Lab Pack (.zip)",
     f5Desc: "1-click 3D files & assay protocol for partner wet labs.",
-    faqTitle: "100% real 3D physics on volunteer computers — zero neural network training.",
-    faqBody: " Your CPU runs AutoDock Vina geometric docking, your GPU (if present) runs OpenMM water MD at 310 K, and Boltz-2 + AI agents act separately as independent judges.",
     judgesTitle: "Three independent judges vs nanomolar drugs",
     rep3bc: "Level-3B/3C Report ↗",
     rep3a: "Level-3A Report ↗",
@@ -2910,8 +2903,6 @@ const I18N = mergeI18n({
     f4Desc: "Dynamique moléculaire en eau (MM-GBSA, liaisons H) & vérification Boltz-2.",
     f5Title: "Dossier labo prêt (.zip)",
     f5Desc: "Archive SDF/PDB/PyMOL prête à tester & Registre paillasse ouvert.",
-    faqTitle: "100 % de vraie physique 3D sur les PC volontaires — aucun entraînement de réseau de neurones.",
-    faqBody: " Votre CPU exécute du docking AutoDock Vina, votre GPU (si présent) lance la dynamique OpenMM en eau à 310 K, et Boltz-2 + agents IA jugent séparément.",
     judgesTitle: "Trois juges indépendants face aux médicaments nanomolaires",
     rep3bc: "Rapport Niveau 3B/3C ↗",
     rep3a: "Rapport Niveau 3A ↗",
