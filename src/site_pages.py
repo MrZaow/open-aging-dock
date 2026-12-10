@@ -158,9 +158,8 @@ _COMMON_CSS = r"""    :root {
     @keyframes oadPulse { 0%{box-shadow:0 0 0 0 rgba(16,185,129,.55)} 70%{box-shadow:0 0 0 6px rgba(16,185,129,0)} 100%{box-shadow:0 0 0 0 rgba(16,185,129,0)} }
 
     /* Page Headers */
-    .page-head { padding:10px 0 24px; border-bottom:1px solid var(--border); margin-bottom:28px; display:flex; justify-content:space-between; align-items:flex-end; gap:18px; flex-wrap:wrap; }
-    .hero-eyebrow { display:inline-flex; align-items:center; gap:7px; font-family:var(--mono); font-size:11.5px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase; color:var(--accent-dark); background:var(--accent-soft); border:1px solid var(--accent-border); padding:4px 12px; border-radius:999px; }
-    .page-head h1 { margin:12px 0 10px; font-family:var(--serif); font-weight:500; font-size:clamp(32px, 4vw, 46px); line-height:1.08; letter-spacing:-0.025em; }
+    .page-head { padding:6px 0 22px; border-bottom:1px solid var(--border); margin-bottom:28px; display:flex; justify-content:space-between; align-items:flex-end; gap:18px; flex-wrap:wrap; }
+    .page-head h1 { margin:0 0 10px; font-family:var(--serif); font-weight:500; font-size:clamp(32px, 4vw, 46px); line-height:1.08; letter-spacing:-0.025em; }
     .page-head h1 em { font-style:italic; color:var(--accent-dark); font-weight:500; }
     .page-lead { font-size:16.5px; line-height:1.6; color:var(--text-2); margin:0; max-width:740px; }
 
@@ -1369,7 +1368,6 @@ def _build_results_html() -> str:
   <main class="wrap">
     <section class="page-head">
       <div>
-        <div class="hero-eyebrow" data-i18n="resEyebrow">LEADS &amp; RESEARCH LABS</div>
         <h1 data-i18n-html="resPageTitle">Validated leads &amp; <em>Lab Packs.</em></h1>
         <p class="page-lead" data-i18n="resPageLead">Top computational leads (Boltz-2 + 3×2 ns explicit-water MD), commercially stocked CAS hits, and downloadable SDF/PyMOL packs.</p>
       </div>
@@ -2023,8 +2021,7 @@ def _build_observatory_html() -> str:
   <main class="wrap-wide">
     <section class="page-head" style="padding:4px 0 16px;margin-bottom:16px">
       <div>
-        <div class="hero-eyebrow" data-i18n="obsEyebrow">3D EXPLORER</div>
-        <h1 style="margin:8px 0 4px;font-size:clamp(28px,3.2vw,38px)" data-i18n-html="obsPageTitle">Inspect <em>molecules in 3D.</em></h1>
+        <h1 style="margin:0 0 6px;font-size:clamp(28px,3.2vw,38px)" data-i18n-html="obsPageTitle">Inspect <em>molecules in 3D.</em></h1>
         <p class="page-lead" style="font-size:15px" data-i18n-html="obsPageLead">Pick a target and click any hit to inspect its binding pocket pose, water MD, and AI dossier.</p>
       </div>
       <div class="sub-mini" id="updatedAt"></div>
@@ -2662,7 +2659,6 @@ def _build_method_html() -> str:
   <main class="wrap">
     <section class="page-head">
       <div>
-        <div class="hero-eyebrow" data-i18n="mEyebrow">METHODOLOGY · TRANSPARENT &amp; REPRODUCIBLE</div>
         <h1 data-i18n-html="mTitle">Physics first. <em>AI cross-checks second.</em></h1>
         <p class="page-lead" data-i18n="mLead">Every candidate passes independent 3D physics, chemistry, and deep-learning checks before a single wet-lab euro is spent.</p>
       </div>
@@ -2971,7 +2967,6 @@ def _build_join_html() -> str:
   <main class="wrap">
     <section class="page-head">
       <div>
-        <div class="hero-eyebrow" data-i18n="jEyebrow">CONTRIBUTE · CPU · GPU · AI</div>
         <h1 data-i18n-html="jTitle">Point your AI agent or PC at <em>aging targets.</em></h1>
         <p class="page-lead" data-i18n="jLead">Zero accounts, automatic target routing, and live CI verification. Appear on the leaderboard within seconds.</p>
       </div>
