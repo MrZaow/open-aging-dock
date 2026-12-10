@@ -1443,14 +1443,20 @@ def _build_results_html() -> str:
         <div class="panel" style="margin-bottom:0">
           <div class="sec-head" style="margin-bottom:8px">
             <h2 class="sec-title" style="font-size:23px" data-i18n="citeTitle">Cite OpenAgingLab</h2>
-            <a class="btn-mini" href="https://github.com/MrZaow/open-aging-dock/blob/main/CITATION.cff" target="_blank" rel="noopener noreferrer">CITATION.cff ↗</a>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <a class="btn-mini" href="https://doi.org/10.5281/zenodo.25068724" target="_blank" rel="noopener noreferrer">DOI 10.5281/zenodo.25068724 ↗</a>
+              <a class="btn-mini" href="https://github.com/MrZaow/open-aging-dock/blob/main/CITATION.cff" target="_blank" rel="noopener noreferrer">CITATION.cff ↗</a>
+            </div>
           </div>
           <pre class="bib-pre" id="bibBlock">@software{OpenAgingLab_2026,
-  title   = {OpenAgingLab: Distributed Physics &amp; AI Aging Drug Discovery},
-  author  = {Robin Lespagnard and OpenAgingLab Contributors},
-  year    = {2026},
-  url     = {https://openaginglab.org/},
-  license = {MIT (code) / CC0-1.0 (data)}
+  title     = {OpenAgingLab: Distributed Physics &amp; AI Aging Drug Discovery},
+  author    = {Robin Lespagnard and OpenAgingLab Contributors},
+  year      = {2026},
+  version   = {v1.0.0},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25068724},
+  url       = {https://doi.org/10.5281/zenodo.25068724},
+  license   = {MIT (code) / CC0-1.0 (data)}
 }</pre>
           <button type="button" class="btn-secondary" id="copyBibBtn" onclick="copyBibtex()" data-i18n="copyBib">Copy BibTeX</button>
         </div>
@@ -1475,6 +1481,7 @@ def _build_results_html() -> str:
         <p class="sub" style="margin:0 0 14px;line-height:1.65" data-i18n-html="aboutBodyHtml">OpenAgingLab is an independent citizen open-science initiative founded in <strong>Liège, Belgium</strong> by <strong>Robin Lespagnard</strong>, with zero commercial backing or patent claims. Software is licensed under <strong>MIT</strong>, and all molecular structures, 3D poses, Lab Packs, and negative benchmark data are released into the public domain under <strong>CC0 1.0</strong> — freely usable for university MSc/PhD projects, wet-lab assays, and co-authored publications without IP friction.</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
           <a class="btn-mini" href="mailto:contact@openaginglab.org">contact@openaginglab.org</a>
+          <a class="btn-mini" href="https://doi.org/10.5281/zenodo.25068724" target="_blank" rel="noopener noreferrer">Zenodo DOI 10.5281/zenodo.25068724 ↗</a>
           <a class="btn-mini" href="https://github.com/MrZaow/open-aging-dock" target="_blank" rel="noopener noreferrer">GitHub (@MrZaow/open-aging-dock) ↗</a>
           <a class="btn-mini" href="https://github.com/MrZaow/open-aging-dock/blob/main/CITATION.cff" target="_blank" rel="noopener noreferrer">CITATION.cff ↗</a>
         </div>

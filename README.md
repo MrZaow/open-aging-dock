@@ -1,5 +1,7 @@
 # OpenAgingDock — Criblage 3D physique + Active Learning sur cibles du vieillissement
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25068724.svg)](https://doi.org/10.5281/zenodo.25068724)
+
 Architecture modulaire (prête pour ouverture publique GitHub / GitHub Pages / CI) :
 - **Vérificateur déterministe 3D** (`tools/verify_candidate.py`) : évalue toute molécule candidate de zéro (standardisation RDKit, filtres PAINS/Brenk, nouveauté Tanimoto < 0,40 vs ChEMBL, docking d'ensemble AutoDock Vina 1.2.7 multi-conformations, contacts 3D dans la poche).
 - **Benchmark aveugle Actifs vs Leurres** (`src/benchmark_target.py`) : chaque cible doit prouver sa sélectivité sur les vrais inhibiteurs ChEMBL avant tout criblage.
