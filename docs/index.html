@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>OpenAgingLab — Open Drug Discovery for Healthy Aging</title>
-  <meta name="description" content="Distributed 3D physics simulations (AutoDock Vina + OpenMM 310 K) and AI audits producing open, wet-lab ready aging leads." />
+  <meta name="description" content="Open-source 3D physics simulations and AI checks searching for safe, lab-testable molecules against aging." />
   <link rel="canonical" href="https://openaginglab.org/" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <meta property="og:url" content="https://openaginglab.org/" />
   <meta property="og:title" content="OpenAgingLab — Open Drug Discovery for Healthy Aging" />
-  <meta property="og:description" content="Distributed 3D physics simulations (AutoDock Vina + OpenMM 310 K) and AI audits producing open, wet-lab ready aging leads." />
+  <meta property="og:description" content="Open-source 3D physics simulations and AI checks searching for safe, lab-testable molecules against aging." />
   <meta property="og:image" content="https://openaginglab.org/og-image.jpg" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -417,7 +417,7 @@
         <span>OpenAgingLab</span>
       </a>
       <div class="nav-links">
-        <a href="results.html" data-i18n="navResults">Leads &amp; Labs</a>
+        <a href="results.html" data-i18n="navResults">Candidates &amp; Labs</a>
         <a href="observatory.html" data-i18n="navObservatory">3D Explorer</a>
         <a href="method.html" data-i18n="navMethod">Method</a>
       </div>
@@ -431,7 +431,7 @@
     </div>
     <div class="mobile-nav">
       <a href="./" class="active" data-i18n="navHome">Home</a>
-      <a href="results.html" data-i18n="navResults">Leads &amp; Labs</a>
+      <a href="results.html" data-i18n="navResults">Candidates &amp; Labs</a>
       <a href="observatory.html" data-i18n="navObservatory">3D Explorer</a>
       <a href="method.html" data-i18n="navMethod">Method</a>
       <a href="join.html" data-i18n="navContribute">Contribute</a>
@@ -450,9 +450,9 @@
               <th data-i18n="colContrib">Contributor</th>
               <th data-i18n="colMode">Mode</th>
               <th class="col-hide-md" data-i18n="colMachine">Machine / Model</th>
-              <th data-i18n="colWork">Target &amp; Shard</th>
+              <th data-i18n="colWork">Active target</th>
               <th class="col-hide-md" data-i18n="colSession">Session</th>
-              <th data-i18n="colLastSeen">Signal</th>
+              <th data-i18n="colLastSeen">Last seen</th>
             </tr>
           </thead>
           <tbody id="liveNodesBody"></tbody>
@@ -466,7 +466,7 @@
         <span id="livePillText">Connecting…</span>
       </button>
       <h1 data-i18n-html="heroTitleHtml">Open drug discovery for <em>healthy aging.</em></h1>
-      <p class="hero-sub" data-i18n="heroSub">Distributed 3D physics simulations and AI audits producing open, wet-lab ready leads.</p>
+      <p class="hero-sub" data-i18n="heroSub">Volunteers and AI agents run 3D molecule simulations around the clock to find testable treatments for healthy aging.</p>
 
       <div class="cmd-box">
         <div class="hero-cmd-bar">
@@ -480,11 +480,11 @@
           <button type="button" class="hero-cmd-btn" id="quickCopyBtn" onclick="copyQuickCmd()">Copy</button>
         </div>
         <div class="hero-quick-links">
-          <a href="join.html" data-i18n="linkJoinFull">All hardware options &amp; live queue →</a>
+          <a href="join.html" data-i18n="linkJoinFull">All PC &amp; GPU options · Live queue →</a>
           <span>·</span>
-          <a href="results.html" data-i18n="linkResults">Explore Leads &amp; Lab Packs →</a>
+          <a href="results.html" data-i18n="linkResults">Explore Candidates &amp; Lab Packs →</a>
           <span>·</span>
-          <a href="observatory.html" data-i18n="link3d">Open 3D Explorer</a>
+          <a href="observatory.html" data-i18n="link3d">Inspect molecules in 3D</a>
         </div>
       </div>
     </section>
@@ -493,38 +493,38 @@
 
     <section class="sec-block">
       <div class="sec-head">
-        <h2 class="sec-title" data-i18n="secTargets">Active targets</h2>
-        <a class="sec-link" href="results.html#benchmarks" data-i18n="allBenchLink">All 11 benchmarks →</a>
+        <h2 class="sec-title" data-i18n="secTargets">Current targets</h2>
+        <a class="sec-link" href="results.html#benchmarks" data-i18n="allBenchLink">All 11 targets &amp; reliability →</a>
       </div>
       <div class="campaigns-3">
         <div class="camp-card-clean">
           <div class="camp-top">
-            <h3>15-PGDH</h3>
-            <span class="badge ok" data-i18n="c1Badge">2 Leads</span>
+            <h3><span data-i18n="c1Title">Muscle regeneration</span> <span style="font-family:var(--mono);font-size:12px;color:var(--muted);font-weight:500">15-PGDH</span></h3>
+            <span class="badge ok" data-i18n="c1Badge">2 Candidates</span>
           </div>
-          <p class="camp-desc" data-i18n="c1Desc">Muscle regeneration · Losmapimod (CAS in stock) &amp; AI_PERI_08.</p>
+          <p class="camp-desc" data-i18n="c1Desc">Existing drug losmapimod (purchasable for lab testing) + AI molecule AI_PERI_08.</p>
           <div class="camp-stat" id="pgdhLiveLine"></div>
-          <a class="camp-link" href="results.html#lab-ready" data-i18n="viewLeadPack">View lead &amp; Pack →</a>
+          <a class="camp-link" href="results.html#lab-ready" data-i18n="viewLeadPack">View candidate &amp; files →</a>
         </div>
 
         <div class="camp-card-clean">
           <div class="camp-top">
-            <h3>NLRP3</h3>
-            <span class="badge ok" data-i18n="c2Badge">1 Lead</span>
+            <h3><span data-i18n="c2Title">Chronic inflammation</span> <span style="font-family:var(--mono);font-size:12px;color:var(--muted);font-weight:500">NLRP3</span></h3>
+            <span class="badge ok" data-i18n="c2Badge">1 Candidate</span>
           </div>
-          <p class="camp-desc" data-i18n="c2Desc">Inflammaging (IL-1β) · Sulfur-free NLRP3_W3_12 (1.48 Å MD).</p>
+          <p class="camp-desc" data-i18n="c2Desc">Blocks IL-1β inflammatory signaling · AI molecule NLRP3_W3_12, steady at 37 °C.</p>
           <div class="camp-stat" id="nlrp3LiveLine"></div>
-          <a class="camp-link" href="results.html#lab-ready" data-i18n="viewLeadPack">View lead &amp; Pack →</a>
+          <a class="camp-link" href="results.html#lab-ready" data-i18n="viewLeadPack">View candidate &amp; files →</a>
         </div>
 
         <div class="camp-card-clean">
           <div class="camp-top">
-            <h3>CD38</h3>
-            <span class="badge ok" data-i18n="c3Badge">1 Lead</span>
+            <h3><span data-i18n="c3Title">Cellular energy (NAD+)</span> <span style="font-family:var(--mono);font-size:12px;color:var(--muted);font-weight:500">CD38</span></h3>
+            <span class="badge ok" data-i18n="c3Badge">1 Candidate</span>
           </div>
-          <p class="camp-desc" data-i18n="c3Desc">NAD+ &amp; metabolism · Phthalazinone CD38_W3_02 (3×2 ns MD).</p>
+          <p class="camp-desc" data-i18n="c3Desc">Preserves cellular NAD+ · Non-patented AI molecule CD38_W3_02, stable at 37 °C.</p>
           <div class="camp-stat" id="cd38LiveLine"></div>
-          <a class="camp-link" href="results.html#lab-ready" data-i18n="viewLeadPack">View lead &amp; Pack →</a>
+          <a class="camp-link" href="results.html#lab-ready" data-i18n="viewLeadPack">View candidate &amp; files →</a>
         </div>
       </div>
       <div class="reserve-strip" id="reserveStrip"></div>
@@ -532,8 +532,8 @@
 
     <section class="sec-block">
       <div class="sec-head">
-        <h2 class="sec-title" data-i18n="secBench">Ready for the bench</h2>
-        <a class="sec-link" href="results.html" data-i18n="allLeadsLink">All leads, CAS hits &amp; Lab Packs →</a>
+        <h2 class="sec-title" data-i18n="secBench">Top candidates for lab testing</h2>
+        <a class="sec-link" href="results.html" data-i18n="allLeadsLink">All candidates, in-stock molecules &amp; Lab Packs →</a>
       </div>
       <div class="bench-snap-list" id="benchSnapGrid"></div>
     </section>
@@ -572,7 +572,7 @@
       </div>
       <div class="footer-links">
         <a href="./" data-i18n="navHome">Home</a>
-        <a href="results.html" data-i18n="navResults">Leads &amp; Labs</a>
+        <a href="results.html" data-i18n="navResults">Candidates &amp; Labs</a>
         <a href="observatory.html" data-i18n="navObservatory">3D Explorer</a>
         <a href="method.html" data-i18n="navMethod">Method</a>
         <a href="join.html" data-i18n="navContribute">Contribute</a>
@@ -598,7 +598,7 @@ let activeLang = (() => {
 const COMMON_I18N = {
   en: {
     navHome: "Home",
-    navResults: "Leads & Labs",
+    navResults: "Candidates & Labs",
     navObservatory: "3D Explorer",
     navMethod: "Method",
     navContribute: "Contribute",
@@ -611,7 +611,7 @@ const COMMON_I18N = {
   },
   fr: {
     navHome: "Accueil",
-    navResults: "Leads & Labos",
+    navResults: "Candidats & Labos",
     navObservatory: "Explorateur 3D",
     navMethod: "Méthode",
     navContribute: "Contribuer",
@@ -905,44 +905,47 @@ const I18N = mergeI18n({
     colContrib: "Contributor",
     colMode: "Mode",
     colMachine: "Machine / Model",
-    colWork: "Target & Shard",
+    colWork: "Active target",
     colSession: "Session",
-    colLastSeen: "Signal",
+    colLastSeen: "Last seen",
     colContribs: "Contributions (CPU · GPU · AI)",
     colPoints: "Points",
     heroTitleHtml: "Open drug discovery for <em>healthy aging.</em>",
-    heroSub: "Distributed 3D physics simulations and AI audits producing open, wet-lab ready leads.",
+    heroSub: "Volunteers and AI agents run 3D molecule simulations around the clock to find testable treatments for healthy aging.",
     tabAgent: "AI Agent",
     tabPc: "My PC",
     copyBtn: "Copy",
-    linkJoinFull: "All hardware options & live queue →",
-    linkResults: "Explore Leads & Lab Packs →",
-    link3d: "Open 3D Explorer",
-    secTargets: "Active targets",
-    allBenchLink: "All 11 benchmarks →",
-    c1Badge: "2 Leads",
-    c1Desc: "Muscle regeneration · Losmapimod (CAS in stock) & AI_PERI_08.",
-    c2Badge: "1 Lead",
-    c2Desc: "Inflammaging (IL-1β) · Sulfur-free NLRP3_W3_12 (1.48 Å MD).",
-    c3Badge: "1 Lead",
-    c3Desc: "NAD+ & metabolism · Phthalazinone CD38_W3_02 (3×2 ns MD).",
-    viewLeadPack: "View lead & Pack →",
-    secBench: "Ready for the bench",
-    allLeadsLink: "All leads, CAS hits & Lab Packs →",
+    linkJoinFull: "All PC & GPU options · Live queue →",
+    linkResults: "Explore Candidates & Lab Packs →",
+    link3d: "Inspect molecules in 3D",
+    secTargets: "Current targets",
+    allBenchLink: "All 11 targets & reliability →",
+    c1Title: "Muscle regeneration",
+    c1Badge: "2 Candidates",
+    c1Desc: "Existing drug losmapimod (purchasable for lab testing) + AI molecule AI_PERI_08.",
+    c2Title: "Chronic inflammation",
+    c2Badge: "1 Candidate",
+    c2Desc: "Blocks IL-1β inflammatory signaling · AI molecule NLRP3_W3_12, steady at 37 °C.",
+    c3Title: "Cellular energy (NAD+)",
+    c3Badge: "1 Candidate",
+    c3Desc: "Preserves cellular NAD+ · Non-patented AI molecule CD38_W3_02, stable at 37 °C.",
+    viewLeadPack: "View candidate & files →",
+    secBench: "Top candidates for lab testing",
+    allLeadsLink: "All candidates, in-stock molecules & Lab Packs →",
     secContrib: "Top contributors",
     fullLbLink: "Full leaderboard & Join →",
     lbMore: "Show top 15 ↓",
     lbLess: "Show top 5 ↑",
     lbEmptyRow: "No contributors recorded yet.",
-    dockedKpi: "Verified dockings",
+    dockedKpi: "3D simulations run",
     targetsKpi: "Validated targets",
-    casKpi: "In-stock CAS hits",
+    casKpi: "Lab-purchasable hits",
     packsKpi: "Lab Packs (.zip)",
-    deskOffline: "Desk offline",
+    deskOffline: "Server offline",
     deskUnavail: "Live status unavailable",
-    zeroActivePill: "Open network · Ready for CPU, GPU, or AI nodes",
+    zeroActivePill: "Open network · Ready for your PC or AI agent",
     zeroActiveSub: "No contributor seen in the last 20 minutes",
-    zeroActiveRow: "No active PC or AI agent right now. Run the command above to appear here."
+    zeroActiveRow: "No active PC or AI agent right now. Copy the command above to join."
   },
   fr: {
     livePillTitle: "Voir les contributeurs actifs",
@@ -950,44 +953,47 @@ const I18N = mergeI18n({
     colContrib: "Contributeur",
     colMode: "Mode",
     colMachine: "Machine / Modèle",
-    colWork: "Cible & Shard",
+    colWork: "Cible en cours",
     colSession: "Session",
-    colLastSeen: "Signal",
+    colLastSeen: "Dernier signal",
     colContribs: "Contributions (CPU · GPU · IA)",
     colPoints: "Points",
     heroTitleHtml: "Découverte ouverte contre le <em>vieillissement.</em>",
-    heroSub: "Simulations physiques 3D distribuées et audits IA produisant des candidats ouverts prêts pour la paillasse.",
+    heroSub: "Des ordinateurs et agents IA simulent en continu l'effet de millions de molécules en 3D pour découvrir des traitements contre le vieillissement.",
     tabAgent: "Agent IA",
     tabPc: "Mon PC",
     copyBtn: "Copier",
-    linkJoinFull: "Options matérielles & file en direct →",
-    linkResults: "Explorer Leads & Packs Labo →",
-    link3d: "Ouvrir l'Explorateur 3D",
-    secTargets: "Cibles actives",
-    allBenchLink: "Les 11 benchmarks →",
-    c1Badge: "2 Leads",
-    c1Desc: "Régénération musculaire · Losmapimod (CAS en stock) & AI_PERI_08.",
-    c2Badge: "1 Lead",
-    c2Desc: "Inflammaging (IL-1β) · NLRP3_W3_12 sans soufre (MD 1,48 Å).",
-    c3Badge: "1 Lead",
-    c3Desc: "NAD+ & métabolisme · Phtalazinone CD38_W3_02 (MD 3×2 ns).",
-    viewLeadPack: "Voir lead & Pack →",
-    secBench: "Prêts pour la paillasse",
-    allLeadsLink: "Tous les leads, hits CAS & Packs →",
+    linkJoinFull: "Options PC/GPU & file d'attente →",
+    linkResults: "Voir Candidats & Dossiers labo →",
+    link3d: "Voir les molécules en 3D",
+    secTargets: "Cibles biologiques en cours",
+    allBenchLink: "Les 11 cibles & fiabilité →",
+    c1Title: "Régénération musculaire",
+    c1Badge: "2 Candidats",
+    c1Desc: "Médicament connu losmapimod (achetable en labo) + molécule IA AI_PERI_08.",
+    c2Title: "Inflammation chronique",
+    c2Badge: "1 Candidat",
+    c2Desc: "Freine l'inflammation liée à l'âge · Molécule NLRP3_W3_12, très stable en simulation à 37 °C.",
+    c3Title: "Énergie cellulaire (NAD+)",
+    c3Badge: "1 Candidat",
+    c3Desc: "Préserve le NAD+ cellulaire · Molécule originale CD38_W3_02, stable sur 3 tests répétés à 37 °C.",
+    viewLeadPack: "Voir candidat & dossier →",
+    secBench: "Candidats prioritaires pour les labos",
+    allLeadsLink: "Tous les candidats, molécules achetables & dossiers →",
     secContrib: "Meilleurs contributeurs",
     fullLbLink: "Classement complet & Rejoindre →",
     lbMore: "Afficher le top 15 ↓",
     lbLess: "Réduire au top 5 ↑",
     lbEmptyRow: "Aucun contributeur enregistré pour l'instant.",
-    dockedKpi: "Dockings vérifiés",
+    dockedKpi: "Simulations 3D vérifiées",
     targetsKpi: "Cibles validées",
-    casKpi: "Hits CAS en stock",
-    packsKpi: "Packs Labo (.zip)",
-    deskOffline: "Desk hors-ligne",
-    deskUnavail: "Statut live indisponible",
-    zeroActivePill: "Réseau ouvert · Prêt pour nœuds CPU, GPU ou IA",
+    casKpi: "Molécules achetables en labo",
+    packsKpi: "Dossiers labo (.zip)",
+    deskOffline: "Serveur hors-ligne",
+    deskUnavail: "Statut en direct indisponible",
+    zeroActivePill: "Réseau ouvert · Prêt pour votre PC ou agent IA",
     zeroActiveSub: "Aucun contributeur détecté ces 20 dernières minutes",
-    zeroActiveRow: "Aucun PC ou agent actif en ce moment. Lancez la commande ci-dessus pour apparaître ici."
+    zeroActiveRow: "Aucun PC ou agent actif en ce moment. Copiez la commande ci-dessus pour participer."
   }
 });
 
@@ -1049,14 +1055,14 @@ function renderLivePanel(st) {
   if (agents > 0) parts.push(fr ? `${agents} agent${agents > 1 ? 's' : ''} IA` : `${agents} AI agent${agents > 1 ? 's' : ''}`);
   pillText.textContent = parts.join(" · ");
   summaryEl.textContent = fr
-    ? `${cpuNodes} CPU · ${agents} Agent(s) · ${st.pending_submissions || 0} en file CI`
-    : `${cpuNodes} CPU · ${agents} Agent(s) · ${st.pending_submissions || 0} Desk queued`;
+    ? `${cpuNodes} PC · ${agents} Agent(s) IA · ${st.pending_submissions || 0} en attente`
+    : `${cpuNodes} PC · ${agents} AI Agent(s) · ${st.pending_submissions || 0} queued`;
   tbody.innerHTML = (st.nodes || []).map(n => {
     const mode = ["cpu", "agent", "gpu"].includes(n.mode) ? n.mode : "cpu";
     const machine = mode === "agent"
       ? [n.agent_tool || "AI Agent", n.model].filter(Boolean).join(" · ")
       : `${n.os || "-"} ${n.arch || ""} (${n.cores || 0} ${fr ? 'cœurs' : 'cores'})`.trim();
-    const work = [n.target_id, n.shard].filter(Boolean).join(" / ") || "-";
+    const work = n.target_id || "-";
     return `<tr>
       <td>${formatContributorName(n.node_name)}</td>
       <td><span class="mode-badge mode-${mode}">${mode}</span></td>
@@ -1132,21 +1138,27 @@ function renderCampaignLines() {
 
   const elPgdh = document.getElementById("pgdhLiveLine");
   if (elPgdh && pgdh) {
+    const rel = pgdh.auroc != null ? `${Math.round(pgdh.auroc * 100)} %` : "-";
+    const relEn = pgdh.auroc != null ? `${Math.round(pgdh.auroc * 100)}%` : "-";
     elPgdh.textContent = fr
-      ? `${(pgdh.docked_count || 0).toLocaleString()} dockés · AUROC ${pgdh.auroc ?? "-"}`
-      : `${(pgdh.docked_count || 0).toLocaleString()} docked · AUROC ${pgdh.auroc ?? "-"}`;
+      ? `${(pgdh.docked_count || 0).toLocaleString()} molécules testées · Fiabilité ${rel}`
+      : `${(pgdh.docked_count || 0).toLocaleString()} tested · ${relEn} test reliability`;
   }
   const elNlrp3 = document.getElementById("nlrp3LiveLine");
   if (elNlrp3 && nlrp3) {
+    const rel = nlrp3.auroc != null ? `${Math.round(nlrp3.auroc * 100)} %` : "-";
+    const relEn = nlrp3.auroc != null ? `${Math.round(nlrp3.auroc * 100)}%` : "-";
     elNlrp3.textContent = fr
-      ? `${(nlrp3.docked_count || 0).toLocaleString()} dockés · AUROC ${nlrp3.auroc ?? "-"}`
-      : `${(nlrp3.docked_count || 0).toLocaleString()} docked · AUROC ${nlrp3.auroc ?? "-"}`;
+      ? `${(nlrp3.docked_count || 0).toLocaleString()} molécules testées · Fiabilité ${rel}`
+      : `${(nlrp3.docked_count || 0).toLocaleString()} tested · ${relEn} test reliability`;
   }
   const elCd38 = document.getElementById("cd38LiveLine");
   if (elCd38 && cd38) {
+    const rel = cd38.auroc != null ? `${Math.round(cd38.auroc * 100)} %` : "-";
+    const relEn = cd38.auroc != null ? `${Math.round(cd38.auroc * 100)}%` : "-";
     elCd38.textContent = fr
-      ? `${(cd38.docked_count || 0).toLocaleString()} dockés · AUROC ${cd38.auroc ?? "-"}`
-      : `${(cd38.docked_count || 0).toLocaleString()} docked · AUROC ${cd38.auroc ?? "-"}`;
+      ? `${(cd38.docked_count || 0).toLocaleString()} molécules testées · Fiabilité ${rel}`
+      : `${(cd38.docked_count || 0).toLocaleString()} tested · ${relEn} test reliability`;
   }
 
   const resEl = document.getElementById("reserveStrip");
@@ -1157,11 +1169,11 @@ function renderCampaignLines() {
       resEl.style.display = "none";
     } else {
       resEl.style.display = "flex";
-      const lbl = fr ? "Autres cibles validées" : "Next validated targets";
+      const lbl = fr ? "Prochaines cibles prêtes" : "Next ready targets";
       const chipsHtml = moreTargets.map(trg => `
         <a class="reserve-chip" href="observatory.html?target=${encodeURIComponent(trg.target_id)}">
           <span>${escHtml(trg.gene || trg.target_id)}</span>
-          <span class="au">${trg.auroc ?? "-"}</span>
+          <span class="au">${trg.auroc != null ? Math.round(trg.auroc * 100) + "%" : "-"}</span>
         </a>
       `).join("");
       resEl.innerHTML = `<span class="reserve-label">${escHtml(lbl)}</span><div class="reserve-list">${chipsHtml}</div>`;
@@ -1180,28 +1192,28 @@ function renderBenchSnap() {
       tid: "15pgdh",
       molId: "15pgdh_BROAD_02565",
       name: "losmapimod",
-      target: "15-PGDH",
+      target: fr ? "Muscle (15-PGDH)" : "Muscle (15-PGDH)",
       badgeCls: "ok",
-      badge: fr ? "En stock · CAS 585543-15-3" : "In stock · CAS 585543-15-3",
-      stat: fr ? "Boltz-2 86,6 % · MD 5 ns 2,51 Å" : "Boltz-2 86.6% · 5 ns MD 2.51 Å"
+      badge: fr ? "Achetable · CAS 585543-15-3" : "Purchasable · CAS 585543-15-3",
+      stat: fr ? "Accord IA 86,6 % · Stable à 37 °C en eau" : "86.6% AI confidence · Stable at 37 °C"
     },
     {
       tid: "cd38",
       molId: "cd38_CD38_W3_02",
       name: "CD38_W3_02",
-      target: "CD38",
+      target: fr ? "Énergie cellulaire (CD38)" : "Cellular energy (CD38)",
       badgeCls: "warn",
-      badge: fr ? "IA de novo" : "AI De Novo",
-      stat: fr ? "3×2 ns MD 2,08 Å · MM-GBSA -28,1" : "3×2 ns MD 2.08 Å · MM-GBSA -28.1"
+      badge: fr ? "Molécule IA originale" : "AI-designed molecule",
+      stat: fr ? "Stable sur 3 simulations à 37 °C · Liaison solide" : "Stable across 3 repeated 37 °C runs"
     },
     {
       tid: "nlrp3",
       molId: "nlrp3_NLRP3_W3_12",
       name: "NLRP3_W3_12",
-      target: "NLRP3",
+      target: fr ? "Inflammation (NLRP3)" : "Inflammation (NLRP3)",
       badgeCls: "warn",
-      badge: fr ? "IA de novo" : "AI De Novo",
-      stat: fr ? "MD 5 ns 1,48 Å · 36,8 contacts" : "5 ns MD 1.48 Å · 36.8 contacts"
+      badge: fr ? "Molécule IA originale" : "AI-designed molecule",
+      stat: fr ? "Très rigide à 37 °C · Formule sans soufre" : "Ultra-steady at 37 °C · Sulfur-free"
     }
   ];
   el.innerHTML = items.map(it => {
@@ -1243,8 +1255,8 @@ function renderLeaderboard() {
   const fr = (activeLang === "fr");
   if (summaryEl) {
     summaryEl.textContent = fr
-      ? `${items.length} contributeur(s) · ${deskDocked.toLocaleString()} dockings · ${deskGpu} GPU MD · ${deskAudits} audits IA`
-      : `${items.length} contributor(s) · ${deskDocked.toLocaleString()} dockings · ${deskGpu} GPU MD · ${deskAudits} AI audits`;
+      ? `${items.length} contributeur(s) · ${deskDocked.toLocaleString()} simulations · ${deskGpu} validations 37 °C · ${deskAudits} audits IA`
+      : `${items.length} contributor(s) · ${deskDocked.toLocaleString()} simulations · ${deskGpu} 37 °C runs · ${deskAudits} AI audits`;
   }
   if (moreBtn) {
     moreBtn.style.display = items.length > 5 ? "inline-flex" : "none";
@@ -1254,10 +1266,10 @@ function renderLeaderboard() {
     const mode = ["cpu", "agent", "gpu"].includes(c.mode) ? c.mode : "cpu";
     const statusDot = `<span class="live-dot ${c.active ? '' : 'idle'}" style="display:inline-block;margin-right:7px"></span>`;
     const parts = [];
-    if (c.docked_count > 0) parts.push(`${c.docked_count.toLocaleString()} dock`);
+    if (c.docked_count > 0) parts.push(`${c.docked_count.toLocaleString()} sim`);
     const pTotal = Math.max(c.verified_subs || 0, c.pearls_desk || 0);
     if (pTotal > 0) parts.push(`${pTotal} ${fr ? 'perles' : 'hits'}`);
-    if (c.gpu_md_count > 0) parts.push(`${c.gpu_md_count} GPU MD`);
+    if (c.gpu_md_count > 0) parts.push(`${c.gpu_md_count} GPU 37°C`);
     if (c.audits_count > 0) parts.push(`${c.audits_count} ${fr ? 'audits IA' : 'AI audits'}`);
     const contribStr = parts.length ? parts.join(" · ") : "0";
     return `<tr>

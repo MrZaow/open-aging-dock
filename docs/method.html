@@ -416,7 +416,7 @@
         <span>OpenAgingLab</span>
       </a>
       <div class="nav-links">
-        <a href="results.html" data-i18n="navResults">Leads &amp; Labs</a>
+        <a href="results.html" data-i18n="navResults">Candidates &amp; Labs</a>
         <a href="observatory.html" data-i18n="navObservatory">3D Explorer</a>
         <a href="method.html" class="active" data-i18n="navMethod">Method</a>
       </div>
@@ -430,7 +430,7 @@
     </div>
     <div class="mobile-nav">
       <a href="./" data-i18n="navHome">Home</a>
-      <a href="results.html" data-i18n="navResults">Leads &amp; Labs</a>
+      <a href="results.html" data-i18n="navResults">Candidates &amp; Labs</a>
       <a href="observatory.html" data-i18n="navObservatory">3D Explorer</a>
       <a href="method.html" class="active" data-i18n="navMethod">Method</a>
       <a href="join.html" data-i18n="navContribute">Contribute</a>
@@ -447,28 +447,28 @@
     <section class="funnel-grid" aria-label="Discovery stages">
       <div class="funnel-step">
         <div class="funnel-num">01</div>
-        <strong data-i18n="f1Title">AUROC ≥ 0.70 Gate</strong>
-        <span data-i18n="f1Desc">2 peer AI reviews + blind ChEMBL benchmark before CPU screening.</span>
+        <strong data-i18n="f1Title">0.70 Reliability Gate (AUROC)</strong>
+        <span data-i18n="f1Desc">Proves the 3D simulator spots real drugs before volunteer PCs start.</span>
       </div>
       <div class="funnel-step">
         <div class="funnel-num">02</div>
-        <strong data-i18n="f2Title">Vina + Vinardo / LE</strong>
-        <span data-i18n="f2Desc">Dual 3D scoring, Ligand Efficiency &amp; CI re-docking.</span>
+        <strong data-i18n="f2Title">3D Fit &amp; Efficiency (Vina + LE)</strong>
+        <span data-i18n="f2Desc">Volunteer PCs test fit &amp; efficiency; every hit is re-run in cloud CI.</span>
       </div>
       <div class="funnel-step">
         <div class="funnel-num">03</div>
-        <strong data-i18n="f3Title">9-Tier AI &amp; SAR</strong>
-        <span data-i18n="f3Desc">Off-target, patent checks, CAS sourcing &amp; negative controls.</span>
+        <strong data-i18n="f3Title">Safety &amp; Stock Checks (AI + SAR)</strong>
+        <span data-i18n="f3Desc">Off-target toxicity, patent checks, commercial stock &amp; decoy controls.</span>
       </div>
       <div class="funnel-step">
         <div class="funnel-num">04</div>
-        <strong data-i18n="f4Title">3×2 ns MD + MM-GBSA</strong>
-        <span data-i18n="f4Desc">TIP3P explicit water at 310 K, H-bonds &amp; Boltz-2.</span>
+        <strong data-i18n="f4Title">37 °C Water Test (3×2 ns MD)</strong>
+        <span data-i18n="f4Desc">Simulates thermal motion in body-temp water + Boltz-2 cross-check.</span>
       </div>
       <div class="funnel-step">
         <div class="funnel-num">05</div>
-        <strong data-i18n="f5Title">Lab Pack (.zip)</strong>
-        <span data-i18n="f5Desc">1-click SDF/PDB/PyMOL archive &amp; Wet-Lab Ledger.</span>
+        <strong data-i18n="f5Title">Open Lab Pack (.zip)</strong>
+        <span data-i18n="f5Desc">1-click 3D files &amp; assay protocol for partner wet labs.</span>
       </div>
     </section>
 
@@ -592,7 +592,7 @@
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
         <a class="btn-primary" href="join.html" data-i18n="ctaJoin">Contribute (CPU · GPU · AI) →</a>
-        <a class="btn-secondary" href="results.html" data-i18n="ctaLabs">Leads &amp; Lab Packs</a>
+        <a class="btn-secondary" href="results.html" data-i18n="ctaLabs">Candidates &amp; Lab Packs</a>
       </div>
     </div>
 
@@ -603,7 +603,7 @@
       </div>
       <div class="footer-links">
         <a href="./" data-i18n="navHome">Home</a>
-        <a href="results.html" data-i18n="navResults">Leads &amp; Labs</a>
+        <a href="results.html" data-i18n="navResults">Candidates &amp; Labs</a>
         <a href="observatory.html" data-i18n="navObservatory">3D Explorer</a>
         <a href="method.html" data-i18n="navMethod">Method</a>
         <a href="join.html" data-i18n="navContribute">Contribute</a>
@@ -629,7 +629,7 @@ let activeLang = (() => {
 const COMMON_I18N = {
   en: {
     navHome: "Home",
-    navResults: "Leads & Labs",
+    navResults: "Candidates & Labs",
     navObservatory: "3D Explorer",
     navMethod: "Method",
     navContribute: "Contribute",
@@ -642,7 +642,7 @@ const COMMON_I18N = {
   },
   fr: {
     navHome: "Accueil",
-    navResults: "Leads & Labos",
+    navResults: "Candidats & Labos",
     navObservatory: "Explorateur 3D",
     navMethod: "Méthode",
     navContribute: "Contribuer",
@@ -925,19 +925,18 @@ function closeDossier() {
 window.addEventListener("keydown", e => { if (e.key === "Escape") closeDossier(); });
 const I18N = mergeI18n({
   en: {
-    mEyebrow: "METHODOLOGY · TRANSPARENT & REPRODUCIBLE",
     mTitle: "Physics first. <em>AI cross-checks second.</em>",
     mLead: "Every candidate passes independent 3D physics, chemistry, and deep-learning checks before a single wet-lab euro is spent.",
-    f1Title: "AUROC ≥ 0.70 Gate",
-    f1Desc: "2 peer AI reviews + blind ChEMBL benchmark before CPU screening.",
-    f2Title: "Vina + Vinardo / LE",
-    f2Desc: "Dual 3D scoring, Ligand Efficiency & CI re-docking.",
-    f3Title: "9-Tier AI & SAR",
-    f3Desc: "Off-target, patent checks, CAS sourcing & negative controls.",
-    f4Title: "3×2 ns MD + MM-GBSA",
-    f4Desc: "TIP3P explicit water at 310 K, H-bonds & Boltz-2.",
-    f5Title: "Lab Pack (.zip)",
-    f5Desc: "1-click SDF/PDB/PyMOL archive & Wet-Lab Ledger.",
+    f1Title: "0.70 Reliability Gate (AUROC)",
+    f1Desc: "Proves the 3D simulator spots real drugs before volunteer PCs start.",
+    f2Title: "3D Fit & Efficiency (Vina + LE)",
+    f2Desc: "Volunteer PCs test fit & efficiency; every hit is re-run in cloud CI.",
+    f3Title: "Safety & Stock Checks (AI + SAR)",
+    f3Desc: "Off-target toxicity, patent checks, commercial stock & decoy controls.",
+    f4Title: "37 °C Water Test (3×2 ns MD)",
+    f4Desc: "Simulates thermal motion in body-temp water + Boltz-2 cross-check.",
+    f5Title: "Open Lab Pack (.zip)",
+    f5Desc: "1-click 3D files & assay protocol for partner wet labs.",
     faqTitle: "100% real 3D physics on volunteer computers — zero neural network training.",
     faqBody: " Your CPU runs AutoDock Vina geometric docking, your GPU (if present) runs OpenMM water MD at 310 K, and Boltz-2 + AI agents act separately as independent judges.",
     judgesTitle: "Three independent judges vs nanomolar drugs",
@@ -956,7 +955,7 @@ const I18N = mergeI18n({
     rNeg: "Rejected Benchmark Cases",
     vBench: "Baseline Validated",
     vTopRep: "Top Repurposing",
-    vTopNov: "Top Novel Lead",
+    vTopNov: "Top Novel Candidate",
     vDrift: "Boltz-2 Low / 4.40 Å Drift",
     vSuperseded: "Rejected",
     discTitle: "Why 3 out of 11 targets stay blocked",
@@ -975,22 +974,21 @@ const I18N = mergeI18n({
     ctaTitle: "Ready to help test the next targets?",
     ctaSub: "Point your AI agent or computer at the grid in 10 seconds, or download a Lab Pack.",
     ctaJoin: "Contribute (CPU · GPU · AI) →",
-    ctaLabs: "Leads & Lab Packs"
+    ctaLabs: "Candidates & Lab Packs"
   },
   fr: {
-    mEyebrow: "MÉTHODOLOGIE · TRANSPARENTE & REPRODUCTIBLE",
     mTitle: "Physique d'abord. <em>Contre-vérification IA ensuite.</em>",
     mLead: "Chaque molécule franchit des filtres physiques, chimiques et d'apprentissage profond indépendants avant la moindre dépense en laboratoire.",
-    f1Title: "Seuil AUROC ≥ 0,70",
-    f1Desc: "2 peer-reviews IA + benchmark aveugle ChEMBL avant le criblage CPU.",
-    f2Title: "Vina + Vinardo / LE",
-    f2Desc: "Double scoring 3D, Ligand Efficiency et re-docking CI.",
-    f3Title: "IA 9 tiers & SAR",
-    f3Desc: "Audits hors-cibles, brevets, sourçage CAS et contrôles négatifs.",
-    f4Title: "MD 3×2 ns + MM-GBSA",
-    f4Desc: "Eau explicite TIP3P à 310 K, liaisons H & Boltz-2.",
-    f5Title: "Pack Labo (.zip)",
-    f5Desc: "Archive SDF/PDB/PyMOL en 1 clic & Registre paillasse.",
+    f1Title: "Fiabilité prouvée (AUROC ≥ 0,70)",
+    f1Desc: "2 revues IA + test en aveugle sur médicaments connus avant d'ouvrir le criblage.",
+    f2Title: "Ajustement 3D (Vina + Vinardo)",
+    f2Desc: "Double score 3D, efficacité par atome (LE) et re-vérification indépendante.",
+    f3Title: "Sécurité, brevets & stock (IA + SAR)",
+    f3Desc: "Vérifie les risques hors-cibles, les brevets, l'achat CAS et les témoins négatifs.",
+    f4Title: "Stabilité à 37 °C (MD 3×2 ns)",
+    f4Desc: "Dynamique moléculaire en eau (MM-GBSA, liaisons H) & vérification Boltz-2.",
+    f5Title: "Dossier labo prêt (.zip)",
+    f5Desc: "Archive SDF/PDB/PyMOL prête à tester & Registre paillasse ouvert.",
     faqTitle: "100 % de vraie physique 3D sur les PC volontaires — aucun entraînement de réseau de neurones.",
     faqBody: " Votre CPU exécute du docking AutoDock Vina, votre GPU (si présent) lance la dynamique OpenMM en eau à 310 K, et Boltz-2 + agents IA jugent séparément.",
     judgesTitle: "Trois juges indépendants face aux médicaments nanomolaires",
@@ -1009,7 +1007,7 @@ const I18N = mergeI18n({
     rNeg: "Cas négatifs documentés",
     vBench: "Étalon validé",
     vTopRep: "N°1 Repositionnement",
-    vTopNov: "N°1 Inédit",
+    vTopNov: "N°1 Candidat inédit",
     vDrift: "Boltz-2 bas / dérive 4,40 Å",
     vSuperseded: "Rejeté",
     discTitle: "Pourquoi 3 cibles sur 11 restent bloquées",
@@ -1028,7 +1026,7 @@ const I18N = mergeI18n({
     ctaTitle: "Envie d'aider sur les prochaines cibles ?",
     ctaSub: "Branchez votre agent IA ou votre ordinateur en 10 secondes, ou téléchargez un Pack Labo.",
     ctaJoin: "Contribuer (CPU · GPU · IA) →",
-    ctaLabs: "Leads & Packs Labo"
+    ctaLabs: "Candidats & Packs Labo"
   }
 });
 

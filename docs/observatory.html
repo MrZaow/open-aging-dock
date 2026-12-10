@@ -417,7 +417,7 @@
         <span>OpenAgingLab</span>
       </a>
       <div class="nav-links">
-        <a href="results.html" data-i18n="navResults">Leads &amp; Labs</a>
+        <a href="results.html" data-i18n="navResults">Candidates &amp; Labs</a>
         <a href="observatory.html" class="active" data-i18n="navObservatory">3D Explorer</a>
         <a href="method.html" data-i18n="navMethod">Method</a>
       </div>
@@ -431,7 +431,7 @@
     </div>
     <div class="mobile-nav">
       <a href="./" data-i18n="navHome">Home</a>
-      <a href="results.html" data-i18n="navResults">Leads &amp; Labs</a>
+      <a href="results.html" data-i18n="navResults">Candidates &amp; Labs</a>
       <a href="observatory.html" class="active" data-i18n="navObservatory">3D Explorer</a>
       <a href="method.html" data-i18n="navMethod">Method</a>
       <a href="join.html" data-i18n="navContribute">Contribute</a>
@@ -441,7 +441,7 @@
     <section class="page-head" style="padding:4px 0 16px;margin-bottom:16px">
       <div>
         <h1 style="margin:0 0 6px;font-size:clamp(28px,3.2vw,38px)" data-i18n-html="obsPageTitle">Inspect <em>molecules in 3D.</em></h1>
-        <p class="page-lead" style="font-size:15px" data-i18n-html="obsPageLead">Pick a target and click any hit to inspect its binding pocket pose, water MD, and AI dossier.</p>
+        <p class="page-lead" style="font-size:15px" data-i18n-html="obsPageLead">Pick a protein target and click any molecule to see how it fits inside the 3D pocket, holds at 37 °C, and scores in AI safety checks.</p>
       </div>
       <div class="sub-mini" id="updatedAt"></div>
     </section>
@@ -492,7 +492,7 @@
       </div>
       <div class="footer-links">
         <a href="./" data-i18n="navHome">Home</a>
-        <a href="results.html" data-i18n="navResults">Leads &amp; Labs</a>
+        <a href="results.html" data-i18n="navResults">Candidates &amp; Labs</a>
         <a href="observatory.html" data-i18n="navObservatory">3D Explorer</a>
         <a href="method.html" data-i18n="navMethod">Method</a>
         <a href="join.html" data-i18n="navContribute">Contribute</a>
@@ -528,7 +528,7 @@ let activeLang = (() => {
 const COMMON_I18N = {
   en: {
     navHome: "Home",
-    navResults: "Leads & Labs",
+    navResults: "Candidates & Labs",
     navObservatory: "3D Explorer",
     navMethod: "Method",
     navContribute: "Contribute",
@@ -541,7 +541,7 @@ const COMMON_I18N = {
   },
   fr: {
     navHome: "Accueil",
-    navResults: "Leads & Labos",
+    navResults: "Candidats & Labos",
     navObservatory: "Explorateur 3D",
     navMethod: "Méthode",
     navContribute: "Contribuer",
@@ -862,9 +862,8 @@ const LAB_READY_OBS = {
 
 const I18N = mergeI18n({
   en: {
-    obsEyebrow: "3D EXPLORER",
     obsPageTitle: "Inspect <em>molecules in 3D.</em>",
-    obsPageLead: "Pick a target and click any hit to inspect its binding pocket pose, water MD, and AI dossier.",
+    obsPageLead: "Pick a protein target and click any molecule to see how it fits inside the 3D pocket, holds at 37 °C, and scores in AI safety checks.",
     fAll: "All",
     fValidated: "Validated",
     fAi: "AI Design",
@@ -874,21 +873,20 @@ const I18N = mergeI18n({
     colStatus: "Status",
     viewerTitle: "3D Catalytic Pocket Viewer",
     posePlaceholder: "Click any molecule with a 3D pose to inspect it in the binding pocket.",
-    blockedTabsLink: "blocked →",
+    blockedTabsLink: "paused →",
     emptyFilter: "No molecule matches this filter.",
     showingFmt: (a, b, tot) => `${a}–${b} of ${tot} candidate${tot > 1 ? 's' : ''}`,
     prevBtn: "← Prev",
     nextBtn: "Next →",
-    benchOk: "Benchmark PASS",
-    benchWarn: "BLOCKED (< 0.70)",
+    benchOk: "Simulator Validated",
+    benchWarn: "PAUSED (< 0.70 AUROC)",
     inProg: "pending",
     cutoffBadge: "Cutoff:",
     noPoseTarget: "No 3D pose available for this target yet."
   },
   fr: {
-    obsEyebrow: "EXPLORATEUR 3D",
     obsPageTitle: "Inspecter les <em>molécules en 3D.</em>",
-    obsPageLead: "Choisis une cible et clique sur un candidat pour explorer sa pose en poche, sa MD en eau et son dossier IA.",
+    obsPageLead: "Choisissez une cible biologique et cliquez sur une molécule pour voir comment elle s'ajuste en 3D, tient à 37 °C et passe nos vérifications.",
     fAll: "Tous",
     fValidated: "Validés",
     fAi: "Design IA",
@@ -897,14 +895,14 @@ const I18N = mergeI18n({
     colScore: "Score",
     colStatus: "Statut",
     viewerTitle: "Visualiseur 3D de la poche catalytique",
-    posePlaceholder: "Clique sur une molécule avec pose 3D pour l'inspecter dans la poche.",
-    blockedTabsLink: "bloquées →",
+    posePlaceholder: "Cliquez sur une molécule avec pose 3D pour l'inspecter dans la poche.",
+    blockedTabsLink: "en pause →",
     emptyFilter: "Aucune molécule ne correspond à ce filtre.",
     showingFmt: (a, b, tot) => `${a}–${b} sur ${tot} candidat${tot > 1 ? 's' : ''}`,
     prevBtn: "← Préc.",
     nextBtn: "Suiv. →",
-    benchOk: "Benchmark VALIDÉ",
-    benchWarn: "BLOQUÉ (< 0,70)",
+    benchOk: "Simulateur validé",
+    benchWarn: "EN PAUSE (< 0,70 AUROC)",
     inProg: "en cours",
     cutoffBadge: "Seuil :",
     noPoseTarget: "Aucune pose 3D disponible pour cette cible pour le moment."
@@ -1107,20 +1105,20 @@ function renderAutobalanceBar() {
   const res = ab.reserve || {};
   const bp = ab.backpressure || {};
   const regMap = {
-    ai_surplus: fr ? "Surplus IA · backpressure actif" : "AI surplus · backpressure active",
-    cpu_surplus: fr ? "Surplus CPU · ouverture réserve" : "CPU surplus · expanding reserve",
-    gpu_surplus: fr ? "Surplus GPU · MD prioritaire" : "GPU surplus · MD promoted",
-    balanced: fr ? "Grille équilibrée" : "Balanced grid"
+    ai_surplus: fr ? "Surplus IA · priorité sécurité & stock" : "AI surplus · prioritizing safety audits",
+    cpu_surplus: fr ? "Forte capacité PC · ouverture réserve" : "PC surplus · opening reserve targets",
+    gpu_surplus: fr ? "Forte capacité GPU · tests 37 °C prioritaires" : "GPU surplus · 37 °C runs promoted",
+    balanced: fr ? "Réseau équilibré" : "Balanced grid"
   };
   const regTxt = regMap[ab.regime] || String(ab.regime || "balanced");
   bar.style.display = "flex";
   bar.innerHTML = `
     <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
       <span class="autobal-pill">⚡ ${escHtml(regTxt)}</span>
-      <span>${fr ? "Réserve validée" : "Validated reserve"}: <strong>${res.count ?? 0}/${res.desired ?? 3}</strong></span>
-      <span>· ${fr ? "Designs IA en file" : "Pending AI designs"}: <strong>${bp.pending_designs_total ?? 0}/${bp.max_pending_designs_total ?? 45}</strong></span>
+      <span>${fr ? "Cibles en réserve" : "Validated reserve"}: <strong>${res.count ?? 0}/${res.desired ?? 3}</strong></span>
+      <span>· ${fr ? "Tâches IA en attente" : "Queued AI tasks"}: <strong>${bp.pending_designs_total ?? 0}/${bp.max_pending_designs_total ?? 45}</strong></span>
     </div>
-    <a class="sec-link" style="font-size:13px" href="next_tasks.json" target="_blank">${fr ? "File IA (next_tasks.json) ↗" : "AI queue JSON ↗"}</a>`;
+    <a class="sec-link" style="font-size:13px" href="next_tasks.json" target="_blank">${fr ? "File de travail IA ↗" : "AI queue JSON ↗"}</a>`;
 }
 
 function updateTargetHeader(trg) {
@@ -1282,7 +1280,7 @@ function showPose(tid, poseId, fromUser = false) {
     labReadyBlock = `<div class="pose-lab-box">
       <div class="pose-lab-head"><strong>🧪 ${fr ? "Prêt-à-la-paillasse" : "Wet-Lab Ready"}</strong><span class="badge">${escHtml(lrStatus)}</span></div>
       <div>${escHtml(lrAssay)}</div>
-      <div class="pose-lab-links"><a href="results.html#lab-ready">${fr ? "Fiche complète &amp; Pack .zip →" : "Full lead &amp; Pack .zip →"}</a>${pcLink}</div>
+      <div class="pose-lab-links"><a href="results.html#lab-ready">${fr ? "Fiche complète &amp; Pack .zip →" : "Full candidate &amp; Pack .zip →"}</a>${pcLink}</div>
     </div>`;
   }
 
