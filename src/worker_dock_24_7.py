@@ -150,6 +150,7 @@ def verify_stage2_task(args: tuple) -> dict:
         exhaustiveness=12,
         save_pose=pose_out,
         timeout_s=300,
+        clinical_phase=mol_row.get("clinical_phase", ""),
     )
     return {"mol_row": mol_row, "verify": res}
 
@@ -423,6 +424,8 @@ def export_submission(
         "pose_pdbqt": pose_path.read_text(encoding="utf-8", errors="replace").replace("\x00", "") if pose_path.exists() else "",
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
     }
+    if vr.get("known_primary_target") is not None:
+        payload["known_primary_target"] = vr["known_primary_target"]
     out_path = SUBMISSIONS_DIR / f"{sub_id}.json"
     out_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
     return out_path
@@ -598,13 +601,16 @@ def main() -> None:
     parser.add_argument("--auto-update", action="store_true", help="Exit code 42 when origin/main has new commits.")
     parser.add_argument("--no-desk", action="store_true", help="Disable Supabase Desk live telemetry & shard leases.")
     parser.add_argument("--no-auto-expand", action="store_true", help="Stop when local shards finish instead of downloading next ChEMBL shards.")
-    parser.add_argument("--clinical-first", action="store_true", help="Prioritize Launched/Phase 3/Phase 2 clinical molecules before preclinical rows.")
+    parser.add_argument("--include-catalog", action="store_true", help="Also screen non-clinical ChEMBL catalog shards after clinical shards (or set OAD_INCLUDE_CATALOG=1).")
+    parser.add_argument("--clinical-first", dest="clinical_first", action="store_true", default=True, help="Prioritize Launched/Phase 3/Phase 2 clinical molecules before other rows (default: True).")
+    parser.add_argument("--no-clinical-first", dest="clinical_first", action="store_false", help="Disable clinical phase prioritization inside shards.")
     parser.add_argument("--stage1-margin", type=float, default=0.6, help="Margin above pearl_affinity_cutoff (kcal/mol) to queue Stage-2 verification (default: 0.6).")
     parser.add_argument("--batch-size", type=int, default=0, help="Override batch size per target cycle (default: 50, or 10 in smoke test).")
     parser.add_argument("--smoke-test", action="store_true", help="Fast bounded verification run.")
     parser.add_argument("--max-minutes", type=float, default=0.0)
     args = parser.parse_args()
     args.auto_update = bool(args.auto_update or os.environ.get("OAD_AUTO_UPDATE", "").strip() == "1")
+    args.include_catalog = bool(args.include_catalog or os.environ.get("OAD_INCLUDE_CATALOG", "").strip() == "1")
     args.node_name = (args.node_name or os.environ.get("OAD_NODE", "")).strip() or default_anonymous_node_name(STATE_DIR, mode="cpu")
 
     if args.low_priority:
@@ -637,21 +643,33 @@ def main() -> None:
     if not targets_meta:
         raise RuntimeError("No benchmark-passed targets available.")
 
-    shards = sorted(SHARDS_DIR.glob("shard_*.tsv"))
+    all_shards = sorted(SHARDS_DIR.glob("shard_*.tsv"))
+    clinical_priority = {
+        "shard_000_approved.tsv": 0,
+        "shard_000_clinical_p4.tsv": 1,
+        "shard_000_clinical_p123.tsv": 2,
+    }
+    clinical_shards = sorted(
+        [s for s in all_shards if s.name.startswith("shard_000_")],
+        key=lambda s: (clinical_priority.get(s.name, 9), s.name),
+    )
+    catalog_shards = [s for s in all_shards if not s.name.startswith("shard_000_")]
     node_seed = int.from_bytes(hashlib.sha256(args.node_name.encode("utf-8")).digest()[:4], "little")
     if args.shards == "even":
-        shards = [s for i, s in enumerate(shards) if i % 2 == 0]
+        shards = [s for i, s in enumerate(all_shards) if i % 2 == 0]
     elif args.shards == "odd":
-        shards = [s for i, s in enumerate(shards) if i % 2 == 1]
+        shards = [s for i, s in enumerate(all_shards) if i % 2 == 1]
     elif args.shards == "auto":
-        # Deterministically distribute N machines across non-approved shards first, then approved
-        approved = [s for s in shards if s.name == "shard_000_approved.tsv"]
-        others = [s for s in shards if s.name != "shard_000_approved.tsv"]
-        perm = np.random.default_rng(node_seed).permutation(len(others)) if others else []
-        shards = [others[int(i)] for i in perm] + approved
-    elif args.shards != "all":
+        if not args.include_catalog and clinical_shards:
+            shards = list(clinical_shards)
+        else:
+            perm = np.random.default_rng(node_seed).permutation(len(catalog_shards)) if catalog_shards else []
+            shards = list(clinical_shards) + [catalog_shards[int(i)] for i in perm]
+    elif args.shards == "all":
+        shards = list(clinical_shards) + (list(catalog_shards) if args.include_catalog else [])
+    else:
         wanted = {x.strip() for x in args.shards.split(",") if x.strip()}
-        shards = [s for s in shards if s.name in wanted or s.stem in wanted]
+        shards = [s for s in all_shards if s.name in wanted or s.stem in wanted]
     if not shards:
         raise RuntimeError(f"No molecule shards matched --shards={args.shards!r} in data/shards/.")
 
@@ -670,9 +688,10 @@ def main() -> None:
 
     print(
         f"[worker] Starting node={args.node_name} with {args.workers} workers | "
+        f"repurposing_only={not args.include_catalog} | "
         f"targets={initial_targets if initial_from_policy else target_ids} "
         f"(policy={'desk' if initial_from_policy else 'local'}) | "
-        f"shards={len(shards)} ({args.shards}) | smoke_test={args.smoke_test}"
+        f"shards={len(shards)} ({args.shards}: {[s.name for s in shards]}) | smoke_test={args.smoke_test}"
     )
 
     total_docked_all = conn.execute("SELECT COUNT(*) FROM dock_results").fetchone()[0]
@@ -1102,7 +1121,8 @@ def main() -> None:
 
             if not progressed_any:
                 if (
-                    not args.smoke_test
+                    args.include_catalog
+                    and not args.smoke_test
                     and not args.no_auto_expand
                     and not args.no_desk
                     and args.shards in ("auto", "all")
@@ -1120,6 +1140,31 @@ def main() -> None:
                             continue
                     except Exception as exc:
                         print(f"[auto-expand] Skipped cleanly: {exc}")
+                if not args.include_catalog and not args.smoke_test and time.time() - t0 < max_seconds:
+                    hb_state["shard"] = "idle:clinical-sweep-done"
+                    print(f"[dispatch] All clinical shards done for active targets — sleeping {idle_sleep_s}s (0% CPU)...")
+                    if not args.no_desk and time.time() - last_beat_ts >= 30.0:
+                        send_heartbeat(
+                            node_name=args.node_name,
+                            mode="cpu",
+                            cores=args.workers,
+                            target_id=hb_state["target_id"],
+                            shard=hb_state["shard"],
+                            docked_count=hb_state["docked_count"],
+                            pearls_count=hb_state["pearls_count"],
+                            state_dir=STATE_DIR,
+                        )
+                        last_beat_ts = time.time()
+                    sleep_left = min(float(idle_sleep_s), max(0.0, max_seconds - (time.time() - t0)))
+                    while sleep_left > 0 and time.time() - t0 < max_seconds:
+                        time.sleep(min(5.0, sleep_left))
+                        sleep_left -= 5.0
+                    if args.auto_update and _has_remote_update():
+                        flush_gh_submissions(force=True)
+                        hb_stop.set()
+                        conn.close()
+                        trigger_auto_update(ROOT_DIR, reason="idle-wake")
+                    continue
                 break
             if args.smoke_test:
                 break

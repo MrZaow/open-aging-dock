@@ -13,6 +13,29 @@ AI_SURPLUS_RATIO = 3.0
 CPU_SURPLUS_RATIO = 3.0
 GPU_SURPLUS_RATIO = 2.0
 
+CLINICAL_REPURPOSING_PHASES = {
+    "launched",
+    "approved",
+    "phase 4",
+    "phase 3",
+    "phase 2/phase 3",
+    "phase 2",
+    "phase 1/phase 2",
+    "phase 1",
+    "early phase 1",
+}
+
+CLINICAL_REPURPOSING_CHECKLIST = [
+    "PubMed novelty: verify whether this drug is already published as an inhibitor/modulator of this exact aging target.",
+    "Clinical PK/dose realism: compare known human clinical Cmax (unbound) at approved/Phase 2-3 doses against predicted affinity.",
+    "Regimen & safety fit: classify as CHRONIC_DAILY_CANDIDATE vs INTERMITTENT_PULSE_ONLY vs REJECTED_CLINICAL_SAFETY (cytotoxic, hERG, DILI, black-box toxicity).",
+    "Lab access: confirm CAS number and commercial vendor availability for immediate IC50 testing.",
+]
+
+
+def _is_clinical_phase(phase: Any) -> bool:
+    return str(phase or "").strip().lower() in CLINICAL_REPURPOSING_PHASES
+
 
 def _pearl_is_explicit_or_stable(pearl: dict[str, Any], gpu_entry: dict[str, Any] | None) -> bool:
     verdict = str((gpu_entry or {}).get("verdict") or pearl.get("md_verdict") or "")
@@ -273,13 +296,14 @@ def build_balanced_ai_tasks(
 
     # Tier 1: primary_audit (always top priority)
     for cand in interleaved_unaudited[: int(quotas.get("primary_audit", 25))]:
-        tasks_out.append(
-            {
-                "task_key": f"primary_audit:{cand['id']}",
-                "task_type": "primary_audit",
-                **cand,
-            }
-        )
+        t_item = {
+            "task_key": f"primary_audit:{cand['id']}",
+            "task_type": "primary_audit",
+            **cand,
+        }
+        if _is_clinical_phase(cand.get("phase") or cand.get("clinical_phase")):
+            t_item["clinical_audit_checklist"] = CLINICAL_REPURPOSING_CHECKLIST
+        tasks_out.append(t_item)
 
     # Tier 2: target_peer_review (adversarial review before spending CI benchmark compute)
     peer_review_tasks: list[dict[str, Any]] = []
@@ -352,11 +376,11 @@ def build_balanced_ai_tasks(
             )
 
     # Tier 4 / 5 / 6 / 7 pools from validated targets
-    red_team_pool: list[tuple[int, int, float, dict[str, Any]]] = []
+    red_team_pool: list[tuple[int, int, int, float, dict[str, Any]]] = []
     design_pool: list[tuple[int, float, dict[str, Any]]] = []
-    deep_red_pool: list[tuple[int, int, float, dict[str, Any]]] = []
-    synthesis_pool: list[tuple[int, float, dict[str, Any]]] = []
-    sar_pool: list[tuple[int, float, dict[str, Any]]] = []
+    deep_red_pool: list[tuple[int, int, int, float, dict[str, Any]]] = []
+    synthesis_pool: list[tuple[int, int, float, dict[str, Any]]] = []
+    sar_pool: list[tuple[int, int, float, dict[str, Any]]] = []
 
     for t in targets_out:
         if not t.get("benchmark_passed"):
@@ -370,33 +394,33 @@ def build_balanced_ai_tasks(
             mdv = p.get("md_verdict")
             sc = float(p.get("consensus_kcal") if p.get("consensus_kcal") is not None else 0.0)
             rep_cnt = report_counts.get(pid, 0)
+            phase_val = p.get("phase") or p.get("clinical_phase") or ""
+            is_clin = _is_clinical_phase(phase_val)
+            clin_rank = 0 if is_clin else 1
 
             if av in ("PROMISING_NOVEL", "UNCERTAIN_NEEDS_DATA"):
-                # Prioritize PROMISING_NOVEL without MD yet so AI catches pitfalls before GPU work
+                # Prioritize clinical repurposing + PROMISING_NOVEL without MD yet before GPU work
                 has_md = 1 if mdv else 0
                 is_uncertain = 1 if av != "PROMISING_NOVEL" else 0
-                red_team_pool.append(
-                    (
-                        is_uncertain,
-                        has_md,
-                        sc,
-                        {
-                            "task_key": f"red_team_audit:{pid}",
-                            "task_type": "red_team_audit",
-                            "candidate_id": pid,
-                            "target_id": tid,
-                            "target_name": t["name"],
-                            "mol_id": p["mol_id"],
-                            "name": p["name"],
-                            "smiles": p["smiles"],
-                            "prior_verdict": av,
-                            "prior_reason": p.get("audit_reason", ""),
-                            "consensus_kcal": p.get("consensus_kcal"),
-                            "md_verdict": mdv,
-                            "md_rmsd_mean_A": p.get("md_rmsd_mean_A"),
-                        },
-                    )
-                )
+                rt_item: dict[str, Any] = {
+                    "task_key": f"red_team_audit:{pid}",
+                    "task_type": "red_team_audit",
+                    "candidate_id": pid,
+                    "target_id": tid,
+                    "target_name": t["name"],
+                    "mol_id": p["mol_id"],
+                    "name": p["name"],
+                    "smiles": p["smiles"],
+                    "phase": phase_val,
+                    "prior_verdict": av,
+                    "prior_reason": p.get("audit_reason", ""),
+                    "consensus_kcal": p.get("consensus_kcal"),
+                    "md_verdict": mdv,
+                    "md_rmsd_mean_A": p.get("md_rmsd_mean_A"),
+                }
+                if is_clin:
+                    rt_item["clinical_audit_checklist"] = CLINICAL_REPURPOSING_CHECKLIST
+                red_team_pool.append((clin_rank, is_uncertain, has_md, sc, rt_item))
 
             if tid not in saturated_targets and av in ("REJECTED_CLINICAL_SAFETY", "UNCERTAIN_NEEDS_DATA"):
                 design_pool.append(
@@ -422,31 +446,36 @@ def build_balanced_ai_tasks(
 
             if av == "PROMISING_NOVEL" and (rep_cnt >= 1 or mdv in ("STABLE_BINDER", "STABLE_EXPLICIT")) and rep_cnt < 3:
                 round_idx = rep_cnt + 1
+                drt_item: dict[str, Any] = {
+                    "task_key": f"deep_red_team:{pid}:r{round_idx}",
+                    "task_type": "deep_red_team",
+                    "candidate_id": pid,
+                    "target_id": tid,
+                    "target_name": t["name"],
+                    "target_chembl_id": t["chembl_target_id"],
+                    "mol_id": p["mol_id"],
+                    "name": p["name"],
+                    "smiles": p["smiles"],
+                    "phase": phase_val,
+                    "review_round": round_idx,
+                    "prior_reports_count": rep_cnt,
+                    "consensus_kcal": p.get("consensus_kcal"),
+                    "md_verdict": mdv,
+                    "focus": [
+                        "Patent / freedom-to-operate & prior-art search",
+                        "ChEMBL close-analog selectivity (>= 0.70 Tanimoto)",
+                        "AMES/hERG/DILI/hERG toxicity & PK liability flags",
+                    ],
+                }
+                if is_clin:
+                    drt_item["clinical_audit_checklist"] = CLINICAL_REPURPOSING_CHECKLIST
                 deep_red_pool.append(
                     (
+                        clin_rank,
                         rep_cnt,
                         0 if mdv == "STABLE_EXPLICIT" else (1 if mdv == "STABLE_BINDER" else 2),
                         sc,
-                        {
-                            "task_key": f"deep_red_team:{pid}:r{round_idx}",
-                            "task_type": "deep_red_team",
-                            "candidate_id": pid,
-                            "target_id": tid,
-                            "target_name": t["name"],
-                            "target_chembl_id": t["chembl_target_id"],
-                            "mol_id": p["mol_id"],
-                            "name": p["name"],
-                            "smiles": p["smiles"],
-                            "review_round": round_idx,
-                            "prior_reports_count": rep_cnt,
-                            "consensus_kcal": p.get("consensus_kcal"),
-                            "md_verdict": mdv,
-                            "focus": [
-                                "Patent / freedom-to-operate & prior-art search",
-                                "ChEMBL close-analog selectivity (>= 0.70 Tanimoto)",
-                                "AMES/hERG/DILI/hERG toxicity & PK liability flags",
-                            ],
-                        },
+                        drt_item,
                     )
                 )
 
@@ -457,6 +486,7 @@ def build_balanced_ai_tasks(
             ):
                 synthesis_pool.append(
                     (
+                        clin_rank,
                         0 if mdv == "STABLE_EXPLICIT" else 1,
                         sc,
                         {
@@ -468,6 +498,7 @@ def build_balanced_ai_tasks(
                             "mol_id": p["mol_id"],
                             "name": p["name"],
                             "smiles": p["smiles"],
+                            "phase": phase_val,
                             "consensus_kcal": p.get("consensus_kcal"),
                             "md_verdict": mdv,
                             "md_rmsd_mean_A": p.get("md_rmsd_mean_A"),
@@ -487,6 +518,7 @@ def build_balanced_ai_tasks(
             ):
                 sar_pool.append(
                     (
+                        clin_rank,
                         0 if mdv == "STABLE_EXPLICIT" else 1,
                         sc,
                         {
@@ -498,6 +530,7 @@ def build_balanced_ai_tasks(
                             "mol_id": p["mol_id"],
                             "name": p["name"],
                             "smiles": p["smiles"],
+                            "phase": phase_val,
                             "residues": p.get("residues", ""),
                             "consensus_kcal": p.get("consensus_kcal"),
                             "md_verdict": mdv,
@@ -510,17 +543,17 @@ def build_balanced_ai_tasks(
                     )
                 )
 
-    red_team_pool.sort(key=lambda x: (x[0], x[1], x[2]))
+    red_team_pool.sort(key=lambda x: (x[0], x[1], x[2], x[3]))
     design_pool.sort(key=lambda x: (x[0], x[1]))
-    deep_red_pool.sort(key=lambda x: (x[0], x[1], x[2]))
-    synthesis_pool.sort(key=lambda x: (x[0], x[1]))
-    sar_pool.sort(key=lambda x: (x[0], x[1]))
+    deep_red_pool.sort(key=lambda x: (x[0], x[1], x[2], x[3]))
+    synthesis_pool.sort(key=lambda x: (x[0], x[1], x[2]))
+    sar_pool.sort(key=lambda x: (x[0], x[1], x[2]))
 
-    tasks_out.extend(x[3] for x in red_team_pool[: int(quotas.get("red_team_audit", 15))])
+    tasks_out.extend(x[4] for x in red_team_pool[: int(quotas.get("red_team_audit", 15))])
     tasks_out.extend(x[2] for x in design_pool[: int(quotas.get("de_novo_design", 15))])
-    tasks_out.extend(x[3] for x in deep_red_pool[: int(quotas.get("deep_red_team", 5))])
-    tasks_out.extend(x[2] for x in synthesis_pool[: int(quotas.get("synthesis_dossier", 5))])
-    tasks_out.extend(x[2] for x in sar_pool[: int(quotas.get("sar_panel", 5))])
+    tasks_out.extend(x[4] for x in deep_red_pool[: int(quotas.get("deep_red_team", 5))])
+    tasks_out.extend(x[3] for x in synthesis_pool[: int(quotas.get("synthesis_dossier", 5))])
+    tasks_out.extend(x[3] for x in sar_pool[: int(quotas.get("sar_panel", 5))])
 
     # Tier 8: target_unblock
     unblock_tasks: list[dict[str, Any]] = []

@@ -25,6 +25,7 @@ from build_site import build_site
 from desk_client import claim_gpu_job, default_anonymous_node_name, fetch_dispatch_policy, send_heartbeat, submit_gpu_md_to_desk
 from gpu_md_explicit_water import run_explicit_water_md
 from gpu_md_validate import GPU_MD_PATH, save_gpu_md_result, validate_candidate_md
+from verify_candidate import is_clinical_repurposing_phase
 
 STATE_DIR = ROOT_DIR / "state"
 SUBMISSIONS_DIR = ROOT_DIR / "submissions"
@@ -84,16 +85,17 @@ def _build_gpu_job_queue(
 
     subs = _load_submissions_map()
     target_rank = {t: i for i, t in enumerate(allowed_targets)} if allowed_targets is not None else {}
-    stage1_jobs: list[tuple[int, int, float, dict]] = []
-    stage2_jobs: list[tuple[int, int, float, dict]] = []
-    stage3_jobs: list[tuple[int, int, float, dict]] = []
-    stage4_jobs: list[tuple[int, int, float, dict]] = []
+    stage1_jobs: list[tuple[int, int, int, float, dict]] = []
+    stage2_jobs: list[tuple[int, int, int, float, dict]] = []
+    stage3_jobs: list[tuple[int, int, int, float, dict]] = []
+    stage4_jobs: list[tuple[int, int, int, float, dict]] = []
 
     for sid, sub in subs.items():
         tid = str(sub.get("target_id") or "")
         trank = target_rank.get(tid, 999 if allowed_targets is not None else 0)
         aud_verdict = (audited.get(sid) or {}).get("verdict", "")
         tier = 0 if aud_verdict == "PROMISING_NOVEL" else (2 if aud_verdict == "REJECTED_CLINICAL_SAFETY" else 1)
+        clin_rank = 0 if is_clinical_repurposing_phase(sub.get("clinical_phase")) else 1
         score = float(sub.get("consensus_kcal") if sub.get("consensus_kcal") is not None else 0.0)
         cur = gpu_done.get(sid)
 
@@ -115,7 +117,7 @@ def _build_gpu_job_queue(
         if allow_explicit and aud_verdict != "REJECTED_CLINICAL_SAFETY" and (
             verdict == "STABLE_EXPLICIT" or sid in STAGE4_FINALISTS
         ) and (rep < 3 or total_ps < 6000.0):
-            stage4_jobs.append((trank, tier, rmsd, {
+            stage4_jobs.append((trank, tier, clin_rank, rmsd, {
                 "job_key": f"{sid}|3x2ns_explicit",
                 "stage": "3x2ns_explicit",
                 "ps": 2000.0,
@@ -128,7 +130,7 @@ def _build_gpu_job_queue(
             continue
 
         if cur is None:
-            stage1_jobs.append((trank, tier, score, {
+            stage1_jobs.append((trank, tier, clin_rank, score, {
                 "job_key": f"{sid}|50ps",
                 "stage": "50ps",
                 "ps": 50.0,
@@ -138,7 +140,7 @@ def _build_gpu_job_queue(
             continue
 
         if aud_verdict != "REJECTED_CLINICAL_SAFETY" and verdict in ("STABLE_BINDER", "MARGINAL_BINDER") and rep < 3 and total_ps < 5000.0:
-            stage2_jobs.append((trank, tier, rmsd, {
+            stage2_jobs.append((trank, tier, clin_rank, rmsd, {
                 "job_key": f"{sid}|3x100ps",
                 "stage": "3x100ps",
                 "ps": 100.0,
@@ -150,7 +152,7 @@ def _build_gpu_job_queue(
         if allow_explicit and aud_verdict != "REJECTED_CLINICAL_SAFETY" and total_ps < 5000.0 and (
             aud_verdict == "PROMISING_NOVEL" or (verdict == "STABLE_BINDER" and rep >= 3 and rmsd <= 2.5)
         ):
-            stage3_jobs.append((trank, tier, rmsd, {
+            stage3_jobs.append((trank, tier, clin_rank, rmsd, {
                 "job_key": f"{sid}|5ns_explicit",
                 "stage": "5ns_explicit",
                 "ps": 5000.0,
@@ -158,11 +160,11 @@ def _build_gpu_job_queue(
                 "sub": sub,
             }))
 
-    stage4_jobs.sort(key=lambda x: (x[0], x[1], x[2]))
-    stage1_jobs.sort(key=lambda x: (x[0], x[1], x[2]))
-    stage2_jobs.sort(key=lambda x: (x[0], x[1], x[2]))
-    stage3_jobs.sort(key=lambda x: (x[0], x[1], x[2]))
-    combined = [x[3] for x in stage4_jobs] + [x[3] for x in stage1_jobs] + [x[3] for x in stage2_jobs] + [x[3] for x in stage3_jobs]
+    stage4_jobs.sort(key=lambda x: (x[0], x[1], x[2], x[3]))
+    stage1_jobs.sort(key=lambda x: (x[0], x[1], x[2], x[3]))
+    stage2_jobs.sort(key=lambda x: (x[0], x[1], x[2], x[3]))
+    stage3_jobs.sort(key=lambda x: (x[0], x[1], x[2], x[3]))
+    combined = [x[4] for x in stage4_jobs] + [x[4] for x in stage1_jobs] + [x[4] for x in stage2_jobs] + [x[4] for x in stage3_jobs]
     return combined[:max_jobs]
 
 

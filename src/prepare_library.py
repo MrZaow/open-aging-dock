@@ -12,6 +12,7 @@ import csv
 import gzip
 import re
 import sys
+import time
 from pathlib import Path
 
 import requests
@@ -19,7 +20,7 @@ import requests
 ROOT_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT_DIR / "src"))
 
-from dock_core import standardize_and_profile
+from dock_core import ORGANIC_ELEMENTS, standardize_and_profile
 
 RAW_DIR = ROOT_DIR / "data" / "raw"
 SHARDS_DIR = ROOT_DIR / "data" / "shards"
@@ -293,13 +294,171 @@ def build_next_chembl_shards(
     return written_paths
 
 
+CHEMBL_CLINICAL_API_URL = "https://www.ebi.ac.uk/chembl/api/data/molecule.json"
+
+
+def _load_existing_approved_keys() -> tuple[set[str], set[str]]:
+    """Load canonical InChIKeys and canonical SMILES from shard_000_approved.tsv."""
+    seen_ik: set[str] = set()
+    seen_smi: set[str] = set()
+    approved_path = SHARDS_DIR / "shard_000_approved.tsv"
+    if not approved_path.exists():
+        return seen_ik, seen_smi
+    with approved_path.open("r", encoding="utf-8", newline="") as fh:
+        for row in csv.DictReader(fh, delimiter="\t"):
+            smi = (row.get("smiles") or "").strip()
+            if not smi:
+                continue
+            _, prof = standardize_and_profile(smi, skip_heavy_checks=False)
+            if "inchi_key" in prof:
+                seen_ik.add(prof["inchi_key"])
+            if "canonical_smiles" in prof:
+                seen_smi.add(prof["canonical_smiles"])
+            else:
+                seen_smi.add(smi)
+    return seen_ik, seen_smi
+
+
+def build_chembl_clinical_shards() -> tuple[Path, Path]:
+    """Fetch all ChEMBL 37 clinical small molecules (max_phase >= 1) into P4 and P1-P3 shards."""
+    SHARDS_DIR.mkdir(parents=True, exist_ok=True)
+    seen_ik, seen_smi = _load_existing_approved_keys()
+    print(f"[clinical] Loaded {len(seen_ik):,} existing BroadHub InChIKeys to deduplicate against.")
+
+    p4_rows: list[list[str]] = []
+    p123_rows: list[list[str]] = []
+    offset = 0
+    limit = 1000
+    total_fetched = 0
+
+    while True:
+        params = {
+            "max_phase__gte": 1,
+            "molecule_type": "Small molecule",
+            "limit": limit,
+            "offset": offset,
+        }
+        data = None
+        last_exc: Exception | None = None
+        for attempt in range(3):
+            try:
+                resp = requests.get(CHEMBL_CLINICAL_API_URL, params=params, timeout=30)
+                resp.raise_for_status()
+                data = resp.json()
+                break
+            except Exception as exc:
+                last_exc = exc
+                time.sleep(2.0 * (attempt + 1))
+        if data is None:
+            raise RuntimeError(f"ChEMBL clinical API failed at offset={offset}: {last_exc}")
+
+        molecules = data.get("molecules") or []
+        if not molecules:
+            break
+        total_fetched += len(molecules)
+
+        for m in molecules:
+            structs = m.get("molecule_structures") or {}
+            smi = (structs.get("canonical_smiles") or "").strip()
+            if not smi:
+                continue
+            mol, prof = standardize_and_profile(smi, skip_heavy_checks=False)
+            if mol is None or prof.get("pains_count", 0) > 0:
+                continue
+            if not (180.0 <= prof["mw"] <= 560.0 and prof["rotb"] <= 9):
+                continue
+            elems = {a.GetSymbol() for a in mol.GetAtoms()}
+            if not elems.issubset(ORGANIC_ELEMENTS):
+                continue
+            ik = prof["inchi_key"]
+            can_smi = prof["canonical_smiles"]
+            if ik in seen_ik or can_smi in seen_smi:
+                continue
+            seen_ik.add(ik)
+            seen_smi.add(can_smi)
+
+            try:
+                mp = float(m.get("max_phase") or 0.0)
+            except (TypeError, ValueError):
+                mp = 0.0
+            if mp < 0.5:
+                continue
+            if mp >= 3.5:
+                phase_label = "Launched"
+            elif mp >= 2.5:
+                phase_label = "Phase 3"
+            elif mp >= 1.5:
+                phase_label = "Phase 2"
+            else:
+                phase_label = "Phase 1"
+
+            mol_id = str(m.get("molecule_chembl_id") or "").strip()
+            if not mol_id:
+                continue
+            name = (m.get("pref_name") or mol_id).strip().replace("\t", " ")
+            moa_meta = (
+                f"oral={'Y' if m.get('oral') else 'N'}"
+                f"|withdrawn={'Y' if m.get('withdrawn_flag') else 'N'}"
+                f"|bbw={1 if m.get('black_box_warning') else 0}"
+                f"|approved={m.get('first_approval') or ''}"
+            )
+            row = [
+                mol_id,
+                name,
+                can_smi,
+                "ChEMBL37-Clinical",
+                phase_label,
+                moa_meta,
+                str(prof["mw"]),
+                str(prof["clogp"]),
+                str(prof["qed"]),
+                str(prof["rotb"]),
+            ]
+            if phase_label == "Launched":
+                p4_rows.append(row)
+            else:
+                p123_rows.append(row)
+
+        page_meta = data.get("page_meta") or {}
+        next_url = page_meta.get("next")
+        print(f"[clinical] offset={offset} fetched={total_fetched} -> P4={len(p4_rows)}, P1-3={len(p123_rows)}")
+        if not next_url:
+            break
+        offset += limit
+
+    p4_rows.sort(key=lambda r: r[1].lower())
+    phase_rank = {"Phase 3": 0, "Phase 2": 1, "Phase 1": 2}
+    p123_rows.sort(key=lambda r: (phase_rank.get(r[4], 9), r[1].lower()))
+
+    header = ["mol_id", "name", "smiles", "source", "clinical_phase", "moa", "mw", "clogp", "qed", "rotb"]
+
+    def _write_atomic(path: Path, rows: list[list[str]]) -> None:
+        tmp = path.with_suffix(".tsv.tmp")
+        with tmp.open("w", encoding="utf-8", newline="") as fh:
+            w = csv.writer(fh, delimiter="\t")
+            w.writerow(header)
+            w.writerows(rows)
+        tmp.replace(path)
+
+    p4_path = SHARDS_DIR / "shard_000_clinical_p4.tsv"
+    p123_path = SHARDS_DIR / "shard_000_clinical_p123.tsv"
+    _write_atomic(p4_path, p4_rows)
+    _write_atomic(p123_path, p123_rows)
+    print(f"[clinical] Wrote {len(p4_rows):,} Launched -> {p4_path.name} and {len(p123_rows):,} Phase 1-3 -> {p123_path.name}")
+    return p4_path, p123_path
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build sharded molecule libraries for 3D docking.")
     parser.add_argument("--max-shards", type=int, default=10, help="Number of 10k ChEMBL shards to build.")
     parser.add_argument("--shard-size", type=int, default=10000)
     parser.add_argument("--next-chembl-shards", type=int, default=0, help="Append N new non-overlapping ChEMBL shards cleanly.")
     parser.add_argument("--auto-shard-size", type=int, default=5000)
+    parser.add_argument("--clinical-shards", action="store_true", help="Build ChEMBL 37 clinical repurposing shards (Launched + Phase 1-3).")
     args = parser.parse_args()
+    if args.clinical_shards:
+        build_chembl_clinical_shards()
+        return
     if args.next_chembl_shards > 0:
         build_next_chembl_shards(count=args.next_chembl_shards, shard_size=args.auto_shard_size)
         return

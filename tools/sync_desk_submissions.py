@@ -82,6 +82,7 @@ def _verify_single_desk_row(task: tuple[dict, int, int]) -> dict:
         exhaustiveness=exhaustiveness,
         save_pose=pose_path,
         timeout_s=timeout_s,
+        clinical_phase=str(row.get("clinical_phase") or ""),
     )
     if res.get("verdict") != "PASS_PEARL":
         if pose_path.exists():
@@ -118,6 +119,8 @@ def _verify_single_desk_row(task: tuple[dict, int, int]) -> dict:
         "pose_pdbqt": pose_path.read_text(encoding="utf-8", errors="replace") if pose_path.exists() else "",
         "created_at_utc": row.get("created_at") or datetime.now(timezone.utc).isoformat(),
     }
+    if res.get("known_primary_target") is not None:
+        payload["known_primary_target"] = res["known_primary_target"]
     return {"ok": True, "sub_id": sub_id, "payload": payload}
 
 

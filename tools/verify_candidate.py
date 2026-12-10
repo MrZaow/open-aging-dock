@@ -33,6 +33,23 @@ TARGETS_DIR = ROOT_DIR / "targets"
 VINA_EXE = resolve_vina_exe(ROOT_DIR)
 _CHEMBL_ID_RE = re.compile(r"^CHEMBL\d+$", re.IGNORECASE)
 
+CLINICAL_REPURPOSING_PHASES = {
+    "launched",
+    "approved",
+    "phase 4",
+    "phase 3",
+    "phase 2/phase 3",
+    "phase 2",
+    "phase 1/phase 2",
+    "phase 1",
+    "early phase 1",
+}
+
+
+def is_clinical_repurposing_phase(phase: str | None) -> bool:
+    """Return True when `phase` represents an approved or clinical-stage human drug."""
+    return str(phase or "").strip().lower() in CLINICAL_REPURPOSING_PHASES
+
 
 def check_chembl_offtarget(
     mol_id: str,
@@ -117,6 +134,7 @@ def verify_candidate(
     save_pose: Path | None = None,
     timeout_s: int = 300,
     check_offtarget: bool = True,
+    clinical_phase: str = "",
 ) -> dict:
     """Run full deterministic 3D verification for a candidate SMILES on `target_id`."""
     t_dir = TARGETS_DIR / target_id
@@ -143,19 +161,23 @@ def verify_candidate(
             "reason": f"Too similar to known ChEMBL active (Tanimoto={max_tan:.3f} >= 0.40)",
         }
 
+    known_primary_target: dict | None = None
     if check_offtarget and source_id:
         ot = check_chembl_offtarget(source_id, str(meta.get("chembl_target_id") or ""))
         if ot.get("flagged"):
-            return {
-                "verdict": "FAIL_KNOWN_OFFTARGET",
-                "profile": prof,
-                "max_tanimoto": max_tan,
-                "offtarget": ot,
-                "reason": (
-                    f"Known potent off-target: {ot['offtarget_name']} "
-                    f"({ot['standard_type']}={ot['best_nm']} nM < 100 nM)"
-                ),
-            }
+            if is_clinical_repurposing_phase(clinical_phase):
+                known_primary_target = ot
+            else:
+                return {
+                    "verdict": "FAIL_KNOWN_OFFTARGET",
+                    "profile": prof,
+                    "max_tanimoto": max_tan,
+                    "offtarget": ot,
+                    "reason": (
+                        f"Known potent off-target: {ot['offtarget_name']} "
+                        f"({ot['standard_type']}={ot['best_nm']} nM < 100 nM)"
+                    ),
+                }
 
     pdbqt_str, err = prepare_ligand_pdbqt(mol, seed=42)
     if not pdbqt_str:
@@ -211,7 +233,7 @@ def verify_candidate(
         save_pose.parent.mkdir(parents=True, exist_ok=True)
         save_pose.write_text(best_pose_pdbqt, encoding="utf-8")
 
-    return {
+    out = {
         "verdict": verdict,
         "target_id": target_id,
         "name": name,
@@ -226,6 +248,9 @@ def verify_candidate(
         "conformations": conf_results,
         "profile": prof,
     }
+    if known_primary_target is not None:
+        out["known_primary_target"] = known_primary_target
+    return out
 
 
 def main() -> None:
@@ -234,6 +259,7 @@ def main() -> None:
     parser.add_argument("--smiles", required=True, help="Candidate SMILES string")
     parser.add_argument("--name", default="", help="Optional molecule name")
     parser.add_argument("--source-id", default="", help="Optional catalog/ChEMBL ID")
+    parser.add_argument("--clinical-phase", default="", help="Optional clinical phase (e.g. Launched, Phase 3)")
     parser.add_argument("--exhaustiveness", type=int, default=12)
     parser.add_argument("--timeout", type=int, default=300)
     parser.add_argument("--save-pose", type=str, default="", help="Optional path to save top pose PDBQT")
@@ -249,6 +275,7 @@ def main() -> None:
         save_pose=Path(args.save_pose) if args.save_pose else None,
         timeout_s=args.timeout,
         check_offtarget=not args.skip_offtarget,
+        clinical_phase=args.clinical_phase,
     )
     print(json.dumps(res, indent=2))
     sys.exit(0 if res["verdict"].startswith("PASS_") else 1)

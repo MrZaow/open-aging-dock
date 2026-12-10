@@ -50,6 +50,14 @@ except Exception:
         return []
 
 from autobalance import build_balanced_ai_tasks, compute_autobalance_plan
+try:
+    from verify_candidate import is_clinical_repurposing_phase
+except Exception:
+    def is_clinical_repurposing_phase(phase: str | None) -> bool:
+        return str(phase or "").strip().lower() in {
+            "launched", "approved", "phase 4", "phase 3",
+            "phase 2/phase 3", "phase 2", "phase 1/phase 2", "phase 1", "early phase 1",
+        }
 
 TARGETS_DIR = ROOT_DIR / "targets"
 RESULTS_DIR = ROOT_DIR / "results"
@@ -365,6 +373,80 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
     total_docked = sum(t["docked_count"] for t in targets_out)
     total_pearls = sum(len(t["pearls"]) for t in targets_out)
     targets_validated = sum(1 for t in targets_out if t.get("benchmark_passed"))
+
+    # Repurposing-First Open Atlas statistics
+    def _norm_clinical_bucket(phase_str: str | None) -> str | None:
+        pl = str(phase_str or "").strip().lower()
+        if pl in ("launched", "approved", "phase 4"):
+            return "Launched"
+        if pl in ("phase 3", "phase 2/phase 3"):
+            return "Phase 3"
+        if pl in ("phase 2", "phase 1/phase 2"):
+            return "Phase 2"
+        if pl in ("phase 1", "early phase 1"):
+            return "Phase 1"
+        return None
+
+    clinical_pearls_total = 0
+    clinical_unique_keys: set[str] = set()
+    clinical_by_phase = {"Launched": 0, "Phase 3": 0, "Phase 2": 0, "Phase 1": 0}
+    drug_targets_map: dict[str, dict] = {}
+    for t in targets_out:
+        tid_t = str(t.get("target_id") or "")
+        is_val = bool(t.get("benchmark_passed"))
+        for p in t.get("pearls", []):
+            phase_raw = p.get("phase") or ""
+            if not is_clinical_repurposing_phase(phase_raw):
+                continue
+            clinical_pearls_total += 1
+            bucket = _norm_clinical_bucket(phase_raw)
+            if bucket:
+                clinical_by_phase[bucket] += 1
+            d_key = str(p.get("mol_id") or "").strip() or str(p.get("name") or "").strip().lower()
+            if d_key:
+                clinical_unique_keys.add(d_key)
+            if is_val and tid_t and d_key:
+                m_key = str(p.get("name") or "").strip().lower() or d_key
+                rec = drug_targets_map.setdefault(
+                    m_key,
+                    {
+                        "name": p.get("name") or d_key,
+                        "mol_id": p.get("mol_id") or "",
+                        "phase": phase_raw,
+                        "targets": [],
+                        "best_kcal": 0.0,
+                    },
+                )
+                if tid_t not in rec["targets"]:
+                    rec["targets"].append(tid_t)
+                sc_val = p.get("consensus_kcal")
+                if sc_val is not None and (rec["best_kcal"] == 0.0 or float(sc_val) < float(rec["best_kcal"])):
+                    rec["best_kcal"] = round(float(sc_val), 3)
+
+    multitarget_clinical_drugs = sorted(
+        [v for v in drug_targets_map.values() if len(v["targets"]) >= 2],
+        key=lambda x: (-len(x["targets"]), float(x["best_kcal"])),
+    )[:25]
+
+    clinical_library_size = 0
+    shards_dir = ROOT_DIR / "data" / "shards"
+    if shards_dir.exists():
+        for sp in sorted(shards_dir.glob("shard_000_*.tsv")):
+            try:
+                with sp.open("r", encoding="utf-8", errors="replace") as fh:
+                    n_lines = sum(1 for ln in fh if ln.strip())
+                clinical_library_size += max(0, n_lines - 1)
+            except Exception:
+                pass
+
+    repurposing_stats = {
+        "clinical_pearls_total": clinical_pearls_total,
+        "clinical_unique_drugs": len(clinical_unique_keys),
+        "clinical_by_phase": clinical_by_phase,
+        "multitarget_clinical_drugs": multitarget_clinical_drugs,
+        "clinical_library_size": clinical_library_size,
+    }
+
     contributors_static = [
         {"node_name": k, "verified_submissions": v}
         for k, v in sorted(contrib_counts.items(), key=lambda kv: (-kv[1], kv[0]))
@@ -414,7 +496,9 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
             "targets_validated": targets_validated,
             "targets_total": len(targets_out),
             "targets_active": len(targets_out),
+            "repurposing_stats": repurposing_stats,
         },
+        "repurposing": repurposing_stats,
         "autobalance": autobalance_summary,
         "targets": targets_out,
         "receptors": receptors_inline,
@@ -463,9 +547,11 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
                 "md_verdict": p.get("md_verdict"),
                 "md_rmsd_mean_A": p.get("md_rmsd_mean_A"),
                 "md_interaction_kcal": p.get("md_interaction_kcal"),
+                "is_clinical_repurposing": is_clinical_repurposing_phase(p.get("phase")),
             })
         t_list.sort(
             key=lambda x: (
+                0 if x.get("is_clinical_repurposing") else 1,
                 0 if x.get("md_verdict") == "STABLE_BINDER" else (1 if x.get("md_verdict") else 2),
                 0 if (x.get("polar") or 0) >= 2 else 1,
                 float(x["consensus_kcal"]) if x.get("consensus_kcal") is not None else 0.0,
