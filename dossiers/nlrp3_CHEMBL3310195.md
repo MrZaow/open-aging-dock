@@ -1,0 +1,5 @@
+### Structural & Physicochemical Audit (`nlrp3_CHEMBL3310195` / `CID 118706339`)
+- **Scaffold**: `O=c1[nH]c(=O)c2c(-c3ccc4c(c3)CCCC4)ccnc2[nH]1`, MW 293.33, ALogP 2.16, 0 Ro5 violations, QED 0.7213, `PAINS = []`.
+- **3D & MD Profile**: Consensus `-9.369 kcal/mol` on `7ALV` (`ALA227_A`, `ALA228_A`, `ARG578_A`, `THR439_A`, `THR524_A`), 50 ps OpenCL MD returns **`MARGINAL_BINDER`** (`md_rmsd_mean_A = 4.291 A`, `md_interaction_kcal = -26.27 kcal/mol`).
+- **ChEMBL Bioactivity**: Document `CHEMBL3351261` reports broad antiproliferative/cytotoxic readouts: `NON-PROTEIN TARGET IC50 = 18.6 ug/mL` (`~63 uM`), `MCF7 = 24.4 ug/mL`, `HeLa = 29.1 ug/mL`, and `HepG2 = 39.9 ug/mL`. Zero NLRP3 biochemical or IL-1beta data.
+- **Verdict (`UNCERTAIN_NEEDS_DATA`)**: Weak MD retention and micromolar cytotoxicity across four cell lines prevent advancement without sub-micromolar NLRP3 potency and selectivity index proof.

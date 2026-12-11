@@ -1,0 +1,5 @@
+### Structural & Physicochemical Audit (`nnmt_CHEMBL119807` / `CID 44343732`)
+- **Scaffold**: `[[3-[(Z)-but-1-enyl]phenyl]-difluoromethyl]phosphonic acid`, freebase MW 262.19, ALogP 3.34, TPSA 57.53 A^2, QED 0.818, `PAINS = []`, alerts `Dundee:phosphor`, `MLSMR:Phosphoric acid`, `Glaxo:N2 Polyenes`.
+- **3D & Pocket Profile**: Consensus `-8.57 kcal/mol` on NNMT (`ASP167_A`, `ASP197_A`, `SER201_A`, `SER213_A`, `TYR204_A`; 13 contacts, 6 polar); `md_verdict = null`.
+- **ChEMBL Bioactivity**: Document `CHEMBL1134993` profiles this as a non-hydrolyzable phosphotyrosine mimetic against **`PTP1B` (`Tyrosine-protein phosphatase non-receptor type 1`)**; `0` NNMT assay or PubMed data.
+- **Verdict (`UNCERTAIN_NEEDS_DATA`)**: Dianionic `-CF2PO3H2` phosphonic acid severely limits passive cellular permeability and raises PTP1B off-target risk; needs NNMT `IC50` and prodrug/bioisostere replacement if active.

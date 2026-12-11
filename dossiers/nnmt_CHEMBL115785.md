@@ -1,0 +1,5 @@
+### Structural & Physicochemical Audit (`nnmt_CHEMBL115785` / `CID 44343820`)
+- **Scaffold**: `[[3-[(Z)-2-chloroethenyl]phenyl]-difluoromethyl]phosphonic acid`, freebase MW 268.58, ALogP 3.12, TPSA 57.53 A^2, QED 0.8282, `PAINS = []`, alerts `Dundee:phosphor`, `MLSMR:alkyl halide`, `MLSMR:Phosphoric acid`.
+- **3D & Pocket Profile**: Consensus `-8.479 kcal/mol` on NNMT (`ASP167_A`, `ASP197_A`, `SER201_A`, `SER213_A`, `TYR20_A`, `TYR204_A`; 13 contacts, 5 polar); `md_verdict = null`.
+- **ChEMBL Bioactivity**: Document `CHEMBL1134993` tests it as a **`PTP1B` (`Tyrosine-protein phosphatase non-receptor type 1`)** phosphotyrosine mimetic; `0` NNMT data.
+- **Verdict (`UNCERTAIN_NEEDS_DATA`)**: Combines poor permeability (`-CF2PO3H2` dianion), vinyl chloride alert, PTP1B class origin, and absent MD/NNMT `IC50`.

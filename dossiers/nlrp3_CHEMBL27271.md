@@ -1,0 +1,5 @@
+### Structural & Physicochemical Audit (`nlrp3_CHEMBL27271` / `CID 13016646`)
+- **Scaffold**: `O=C1NC(Cc2ccccc2)C2(CCN(CC(O)C3COc4ccccc4O3)CC2)O1`, MW 424.50, ALogP 2.37, 0 Ro5 violations, QED 0.7673, `PAINS = []`, `alerts = []`.
+- **3D & MD Profile**: Consensus `-9.655 kcal/mol` on `7PZC` (`ARG578_A`, `ASP662_A`, `THR439_A`, `TYR443_A`), 4 polar contacts, `3x100 ps` MD (`md_interaction_kcal = -37.08 kcal/mol`), **`MARGINAL_BINDER`** (`md_rmsd_mean_A = 3.037 A`, `std = 0.902 A`).
+- **ChEMBL Bioactivity & Off-Target Risk**: ChEMBL `non_nm_activities` (`CHEMBL1121744`) documents repeated in vivo **`Rattus norvegicus Decrease in blood pressure`** effects (benzodioxane-aminoalcohol adrenergic/vascular pharmacophore). No NLRP3 inflammasome data exists.
+- **Verdict (`UNCERTAIN_NEEDS_DATA`)**: Requires both NLRP3 `IC50` screening and alpha-adrenergic/cardiovascular counter-screening to deconvolute hypotensive off-target pharmacology.

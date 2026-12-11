@@ -1,0 +1,5 @@
+### Structural & Physicochemical Audit (`nlrp3_CHEMBL31986` / `CID 44278983`)
+- **Scaffold**: `Cc1nc(-c2ccncc2)sc1C(=O)N1CCC(N2C(=O)OCc3ccccc32)CC1`, MW 434.52, ALogP 4.27, 0 Ro5 violations, QED 0.6152, `PAINS = []`, `alerts = []`.
+- **3D & MD Profile**: Consensus `-9.50 kcal/mol` on `7PZC` (`ALA227_A`, `ARG578_A`, `ASP662_A`, `TYR443_A`), 4 polar contacts, **`MARGINAL_BINDER`** (`md_rmsd_mean_A = 3.07 A`, 50 ps, `md_interaction_kcal = -29.97 kcal/mol`).
+- **ChEMBL Bioactivity**: Document `CHEMBL1135944` establishes primary GPCR activity at the human/rat **`Oxytocin receptor` with `Ki = 125.89 nM`**. No NLRP3 or inflammasome assay records exist.
+- **Verdict (`UNCERTAIN_NEEDS_DATA`)**: Existing `125.89 nM` oxytocin receptor off-target potency and `MARGINAL_BINDER` status require NLRP3 `IC50` confirmation before considering repurposing/redesign.

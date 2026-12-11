@@ -1,0 +1,7 @@
+<!-- task_key=red_team_audit:15pgdh_BROAD_02340 | type=red_team_audit | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification
+- **Identity Confirmed**: `JNJ-38877618` (`CHEMBL5095255`, PubChem CID `57654476`, CAS `943540-74-7`) is synonymized in PubChem as **`OMO-1`** (`6-[difluoro-(6-pyridin-4-yl-[1,2,4]triazolo[4,3-b]pyridazin-3-yl)methyl]quinoline`), an oral selective **c-MET tyrosine kinase inhibitor**.
+- **Critical Class Safety Liability**: Close triazolopyridazine-quinoline analog `JNJ-38877605` triggered **dose-limiting Phase 1 clinical renal toxicity** even at subtherapeutic doses due to **aldehyde oxidase (AO)-mediated oxidation** of the quinoline/aza-heterocycle forming insoluble intra-renal crystals (missed in rat/dog tox, reproduced in rabbit).
+- **ChEMBL / PubMed Check**: `0` ChEMBL nM activities recorded directly under `CHEMBL5095255` (`0 / 78` PubChem active assays; `0` PubMed 15-PGDH hits). Despite OpenMM `STABLE_BINDER` (`RMSD 0.949 A`), potent c-MET oncology kinase inhibition + AO crystal nephrotoxicity risk makes it unsuitable for chronic 15-PGDH aging repurposing.
+- **Verdict**: **`DOWNGRADE_RISK`** (`REJECTED_CLINICAL_SAFETY` pending c-MET IC50 and human hepatocyte/S9 aldehyde oxidase metabolite profiling).

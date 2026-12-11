@@ -1,0 +1,5 @@
+### Structural & Physicochemical Audit (`nlrp3_CHEMBL9968` / `CID 44266194`)
+- **Scaffold**: `(14S,17R)-4-methyl-17-(4-phenylbutyl)-12,15-dioxa-4-azahexacyclo...trien-10-ol`, MW 431.58, ALogP 4.47, 0 Ro5 violations, QED 0.7096, `PAINS = []`, `Dundee:Aliphatic long chain`, max Tanimoto 0.17.
+- **3D & MD Profile**: Consensus `-9.319 kcal/mol` on NLRP3 (`ARG578_A`, `ASP662_A`, `PHE410_A`, `PHE575_A`), 1 polar contact; 50 ps OpenCL MD returns **`MARGINAL_BINDER`** (`md_rmsd_mean_A = 3.553 A`, `md_interaction_kcal = -23.57 kcal/mol`).
+- **Literature & Bioactivity**: Zero ChEMBL nM/non-nM activities, zero PubChem bioassays, `0` PubMed NLRP3 hits. The morphinan phenol core carries strong opioid receptor (MOR/KOR/DOR) off-target risk.
+- **Verdict (`UNCERTAIN_NEEDS_DATA`)**: Needs NLRP3 inflammasome `IC50` verification, 3x100 ps MD, and opioid GPCR counter-screening.

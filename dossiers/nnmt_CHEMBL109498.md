@@ -1,0 +1,5 @@
+### Structural & Physicochemical Audit (`nnmt_CHEMBL109498` / `CID 11149841`)
+- **Scaffold**: `5-[4-[3-(trifluoromethyl)phenyl]butyl]-1H-imidazole`, MW 268.28, ALogP 3.99, TPSA 28.68 A^2, 0 Ro5 violations, QED 0.8159, `PAINS = []`, `Dundee:Aliphatic long chain`.
+- **3D & Pocket Profile**: Consensus Vina `-8.608 kcal/mol` in NNMT (`ALA168_A`, `ASP167_A`, `ASP197_A`, `SER201_A`, `TYR20_A`, `TYR204_A`; 13 contacts, 5 polar); no OpenMM MD trajectory yet (`md_verdict = null`).
+- **ChEMBL Bioactivity**: Document `CHEMBL1149177` demonstrates potent **`Rattus norvegicus Histamine H3 receptor Ki = 38.0 nM`** (`0/3` active PubChem bioassays, `0` NNMT PubMed hits).
+- **Verdict (`UNCERTAIN_NEEDS_DATA`)**: Requires NNMT enzymatic `IC50`, MD stability check, and selectivity profiling away from `38 nM` Histamine H3 antagonism.

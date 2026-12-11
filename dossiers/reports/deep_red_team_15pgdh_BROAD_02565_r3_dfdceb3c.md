@@ -1,0 +1,7 @@
+<!-- task_key=deep_red_team:15pgdh_BROAD_02565:r3 | type=deep_red_team | verdict=CONFIRMED | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Round 3 Deep Red-Team Audit — Losmapimod (`BROAD_02565`)
+- **Patent / FTO**: Core GSK composition-of-matter patents (`CAS 585543-15-3`, early 2000s) are expired/expiring; Fulcrum Therapeutics filings cover specific solid forms and FSHD method-of-use (FSHD Phase 3 REACH failed endpoints in late 2024). Method-of-use FTO for 15-PGDH regeneration appears open (verify polymorph claims before clinical translation).
+- **ChEMBL >=0.70 Selectivity**: All 6 close analogs (`72.1–77.6%` Tanimoto: `CHEMBL1784172`, `CHEMBL1784173`, `CHEMBL1784177`, `CHEMBL1784176`, `CHEMBL5849787`, `CHEMBL5864316`) show selective **p38alpha (`MAPK14`, Ki 6.3–12.6 nM) / p38beta (`MAPK11`, Ki 25.1 nM)** pharmacology (`ACSL5 Kd = 1,690 nM`, `BUB1 Kd = 1,921 nM`). Zero hERG or DILI ChEMBL alerts.
+- **Clinical PK & Safety**: 15 mg BID achieves `Cmax ~ 85 ng/mL` (~`221 nM` total; ~`20–45 nM` unbound, skeletal muscle/plasma `0.67–1.0`) with favorable multi-trial human tolerability (`CHRONIC_DAILY_CANDIDATE`).
+- **Verdict**: **`CONFIRMED`** — top clinical `15pgdh` repurposing lead; test recombinant 15-PGDH IC50 vs `MAPK14` (`7.9 nM`).

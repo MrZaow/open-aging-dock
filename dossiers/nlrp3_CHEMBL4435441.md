@@ -1,0 +1,5 @@
+### Structural & Physicochemical Audit (`nlrp3_CHEMBL4435441` / `CID 155511298`)
+- **Scaffold**: `3-[4-(5-isoquinolylsulfonyl)piperazine-1-carbonyl]benzonitrile`, MW 406.47, ALogP 2.25, 0 Ro5 violations, QED 0.6649, `PAINS = []`.
+- **3D & MD Profile**: Consensus `-9.588 kcal/mol` on NLRP3 `7PZC` (`ALA228_A`, `ARG578_A`, `ASP662_A`, `TYR443_A`, `TYR632_A`); 300 ps MD gives `md_interaction_kcal = -34.51 kcal/mol`, but **`MARGINAL_BINDER`** (`md_rmsd_mean_A = 3.361 A`, `std = 2.282 A`).
+- **ChEMBL Bioactivity & Kinase Liability**: Document `CHEMBL4393693` records `Unchecked IC50 = 8,600.0 nM` and `M. tuberculosis MIC90 = 25,000.0 nM`. Structurally, the 5-isoquinolinesulfonamide core is a canonical fasudil/H-89-class ATP-hinge binder (ROCK1/2, PKA, PKC).
+- **Verdict (`UNCERTAIN_NEEDS_DATA`)**: Needs direct NLRP3 `IC50` plus a ROCK/PKA kinase panel counter-screen to rule out promiscuous kinase inhibition.

@@ -1,0 +1,5 @@
+### Structural & Physicochemical Audit (`nlrp3_CHEMBL23810` / `CID 9977805`)
+- **Scaffold**: `1-[2-[4-[3-(trifluoromethyl)phenyl]piperazin-1-yl]ethyl]-[1,3]oxazolo[5,4-b]pyridin-2-one`, MW 392.38, ALogP 2.83, 0 Ro5 violations, QED 0.6836, `PAINS = []`, `alerts = []`.
+- **3D & MD Profile**: Consensus `-9.492 kcal/mol` on `7PZC` with 15 contacts (5 polar) including `ARG578_A`, `ASP662_A`, `GLY229_A`, `PHE575_A`, and strong `md_interaction_kcal = -44.76 kcal/mol`, yet 50 ps OpenCL MD marks it **`MARGINAL_BINDER`** (`md_rmsd_mean_A = 3.235 A`).
+- **ChEMBL Bioactivity**: `CHEMBL1128726` logs only low-magnitude `Mus musculus` (10%) and `Rattus norvegicus` (11%) readouts; structurally resembles trazodone/etoperidone (known 5-HT/alpha1 arylpiperazine CNS motif). No NLRP3 data.
+- **Verdict (`UNCERTAIN_NEEDS_DATA`)**: Requires 3x100 ps MD replication, direct NLRP3 `IC50`, and serotonin/adrenergic/hERG panel profiling.

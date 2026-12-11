@@ -1,0 +1,7 @@
+<!-- task_key=red_team_audit:nlrp3_BROAD_00575 | type=red_team_audit | verdict=NEEDS_COUNTER_SCREEN | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification
+- **Compound**: Baloxavir active acid (`CHEMBL4297215`, PubChem CID `124081876`, CAS `1985605-59-1`, MW `483.5`), influenza PA endonuclease inhibitor (`IC50 = 1.0 nM`; `39/100` ChEMBL viral/endonuclease acts <100 nM; `0 / 188` PubChem active assays; `0` PubMed NLRP3 hits), OpenMM `STABLE_BINDER` (`RMSD 0.992 A`).
+- **Clinical PK Realism**: Single oral 40 mg and 80 mg doses of prodrug baloxavir marboxil yield active baloxavir acid `Cmax = 107.6` and `206.9 ng/mL` (`222–428 nM` total). With **92.9%–93.9% plasma protein binding** (`fu ~ 0.065`), unbound **`Cmax,u` is only `14–28 nM`**, and `t1/2` is **40–90 h**.
+- **Safety & Mechanistic Confounder**: Approved exclusively as a single-dose acute antiviral (`INTERMITTENT_PULSE_ONLY`; chronic daily safety unestablished). Its hydroxy-pyridone **Mg2+-chelating** warhead can non-specifically sequester catalytic Mg2+ in the NLRP3 NACHT ATPase pocket.
+- **Verdict**: **`NEEDS_COUNTER_SCREEN`** — test NLRP3 ATPase & IL-1beta IC50 (must be `<= 30 nM` to match `Cmax,u`) with Mg2+ concentration-shift controls.

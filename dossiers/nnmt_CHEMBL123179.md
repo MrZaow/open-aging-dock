@@ -1,0 +1,5 @@
+### Structural & Physicochemical Audit (`nnmt_CHEMBL123179` / `CID 23183424`)
+- **Scaffold**: `5-(1-hydroxynaphthalen-2-yl)pentanoic acid`, MW 244.29, ALogP 3.34, TPSA 57.53 A^2, 0 Ro5 violations, QED 0.7929, `PAINS = []`, alerts `Dundee:Aliphatic long chain`, `Glaxo:N2 Polyenes`.
+- **3D & Pocket Profile**: Consensus `-8.517 kcal/mol` on NNMT contacting cofactor **`SAH302_A`**, `ASP167_A`, `SER201_A`, `SER213_A`, `TYR20_A`, `TYR204_A`, `TYR242_A` (10 contacts, 5 polar); `md_verdict = null`.
+- **ChEMBL Bioactivity**: Document `CHEMBL1124955` establishes **`5-lipoxygenase IC50 = 4,200.0 nM`** (`4.2 uM`) and weak `Cyclooxygenase IC50 = 720,000.0 nM`. `0/5` active PubChem assays, `0` NNMT data.
+- **Verdict (`UNCERTAIN_NEEDS_DATA`)**: Needs NNMT biochemical `IC50`, MD validation, and quinone-forming 1-naphthol redox liability evaluation.

@@ -1,0 +1,5 @@
+### Structural & Physicochemical Audit (`nnmt_CHEMBL42867` / `CID 384618` / `CAS 319-76-6`)
+- **Scaffold**: `2,2,2-trifluoro-N-[2-(1H-indol-3-yl)ethyl]acetamide`, MW 256.23, ALogP 2.39, TPSA 44.89 A^2, Ro3 pass `Y`, QED 0.8697, `PAINS = []`, alerts `MLSMR:Perhalo_ketone`, `Glaxo:N2 Polyenes`.
+- **3D & Pocket Profile**: Consensus `-8.546 kcal/mol` on NNMT contacting cofactor **`SAH302_A`**, `SER201_A`, `TYR20_A`, `TYR24_A`, `TYR25_A`, `TYR204_A`, `TYR242_A` (9 contacts, 5 polar); `md_verdict = null`.
+- **ChEMBL & PubChem Bioactivity**: Surprisingly clean across broad HTS (`0/793` active PubChem bioassays), while ChEMBL logs **`Melatonin receptor Ki = 377.0 nM`** (`CHEMBL1151537`) and `CHEMBL1201862` qHTS potencies (`Unchecked 517.4 nM`, `BAZ2B 707.9 nM`, `ATAD5 819.9 nM`). Zero NNMT data.
+- **Verdict (`UNCERTAIN_NEEDS_DATA`)**: Clean `SAH302_A`-adjacent fragment (`QED 0.87`); merits OpenMM MD and direct NNMT biochemical `IC50` testing.

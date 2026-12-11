@@ -1,0 +1,5 @@
+### Structural & Physicochemical Audit (`nlrp3_CHEMBL16146` / `CID 44270868`)
+- **Scaffold**: `4-fluoro-N-[(3S)-3-hydroxy-2,2-dimethyl-6-phenyl-3,4-dihydrochromen-4-yl]benzamide`, MW 391.44, ALogP 4.50, TPSA 58.56 A^2, QED 0.6914, `PAINS = []` (`MLSMR:polyene`, `MLSMR:vinyl michael acceptor1` false-positive on biphenyl).
+- **3D & MD Profile**: Consensus `-9.264 kcal/mol` on NLRP3 (`ARG578_A`, `ASP662_A`, `GLU629_A`, `MET408_A`, `SER626_A`); 50 ps OpenCL MD shows strong `md_interaction_kcal = -35.84 kcal/mol` but **`MARGINAL_BINDER`** (`md_rmsd_mean_A = 3.156 A`).
+- **Bioactivity**: ChEMBL `CHEMBL1128157` lists only `Mus musculus 20%` change (`0/1` active PubChem bioassay). The 3-hydroxy-2,2-dimethylchroman-4-yl benzamide resembles K_ATP channel openers (cromakalim series).
+- **Verdict (`UNCERTAIN_NEEDS_DATA`)**: Promising pocket interaction; needs 3x100 ps MD, direct NLRP3 `IC50`, and Kir6/SUR K_ATP off-target check.

@@ -1,0 +1,5 @@
+### Structural & Physicochemical Audit (`nlrp3_CHEMBL19769` / `CID 44272665`)
+- **Scaffold**: `CC1CC(Cc2ccc(F)cc2)CC(C)N1CC#Cc1ccc2[nH]c(O)nc2c1`, MW 391.49, ALogP 4.49, 0 Ro5 violations, QED 0.647, `PAINS = []`, `Dundee:triple bond` alert.
+- **3D & MD Profile**: Consensus `-9.396 kcal/mol` on `7PZC` (`ARG578_A`, `ASP662_A`, `THR439_A`, `TYR443_A`), `3x100 ps` MD (`md_interaction_kcal = -44.26 kcal/mol`), **`MARGINAL_BINDER`** (`md_rmsd_mean_A = 3.874 A`, `std = 0.729 A`).
+- **ChEMBL Bioactivity & Off-Target Liability**: Document `CHEMBL1147596` proves potent antagonism of **`Glutamate NMDA receptor Grin1/Grin2b` (`IC50 = 157.0 nM`)**. High lipophilicity (`ALogP 4.49`) + dominant NR2B CNS activity + internal alkyne flag with zero NLRP3 potency.
+- **Verdict (`UNCERTAIN_NEEDS_DATA`)**: Requires NLRP3 `IC50` testing and chemical modification to remove the `157 nM` NMDA NR2B liability.

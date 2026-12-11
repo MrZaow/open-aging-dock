@@ -1,0 +1,6 @@
+<!-- task_key=deep_red_team:cd38_CHEMBL31478:r2 | type=deep_red_team | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Round 2 Deep Red-Team Audit — `CHEMBL31478`
+- **Patent / FTO**: Published in *Bioorg Med Chem Lett* 2001 (`CHEMBL1134079`, PMID `11378363`) for in vitro antiplatelet activity — public domain FTO. Close ChEMBL analogs (`CHEMBL31709`, `CHEMBL30675`, `CHEMBL288323`, `CHEMBL30742` at `87–100%` Tanimoto) show weak `25–200 uM` guinea pig antiplatelet activity and `SN12C GI50 = 45.2 uM`.
+- **Verified RDKit & Structural Stability Liability**: `MW = 350.47`, `MolLogP = 4.01`, `TPSA = 41.49 A^2`, `QED = 0.818`, `PAINS = 0`. However, C5 of the `5H-[1]benzopyrano[4,3-d]pyrimidine` is an **N,O-hemiaminal ether (`-O-CH(N1CCCCC1)-Ar`)**, which is **chemically unstable to acidic hydrolysis** (gastric pH 1.5–3.0 or acidic buffers), cleaving to release piperidine and a reactive aldehyde/hemiacetal.
+- **Verdict**: **`DOWNGRADE_RISK`** — do not test as-is orally; convert the C5 N,O-acetal to a stable lactone (`C=O`) or `CH2`/amine-free chromane via `de_novo_design` and counter-screen antiplatelet/hERG.

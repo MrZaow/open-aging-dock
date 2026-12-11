@@ -1,0 +1,7 @@
+<!-- task_key=red_team_audit:nlrp3_BROAD_03637 | type=red_team_audit | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification
+- **Identity & Target Audit**: `PYM50028` (`CHEMBL4794429`, PubChem CID `92095`, CAS `126-19-2`) is **sarsasapogenin** (`(25S)-5beta-spirostan-3beta-ol`, Cogane), a plant-derived steroidal sapogenin (`0` PubMed hits for `PYM50028 AND NLRP3`; ChEMBL has only `SARS-CoV-2 IC50 = 19.95 uM`; `0 / 46` PubChem assays). Note that the prior audit rationale erroneously cited 15-PGDH and SDR superfamily enzymes despite `target_id = nlrp3`.
+- **Key Risks**: Spirostan-3-ol sapogenins are hydrophobic, poorly soluble amphiphiles prone to **colloidal aggregation** in biochemical assays and non-specific membrane perturbation (which can give false-positive NLRP3/cytokine inhibition in cells via cytotoxicity/solubility artifacts).
+- **Regimen & Lab Access**: Commercially available (`CAS 126-19-2`), but clinical Cogane/PYM50028 programs failed in neurodegeneration and lack clean human unbound PK data.
+- **Verdict**: **`DOWNGRADE_RISK`** — deprioritize unless activity survives strict detergent (Tween-20/Triton X-100) + DLS colloidal aggregation counter-screens and LDH cytotoxicity controls.

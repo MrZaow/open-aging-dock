@@ -1,0 +1,5 @@
+### Structural & Physicochemical Audit (`nlrp3_CHEMBL13477` / `CID 44268713`)
+- **Scaffold**: Camphorsulfonyl spiroindene-piperidine (`COc1ccc2c(c1)C=CC21CCN(S(=O)(=O)C[C@]23CCC(CC2=O)C3(C)C)CC1`), MW 429.58, ALogP 3.78, 0 Ro5 violations, QED 0.7307, `PAINS = []`, max Tanimoto 0.20.
+- **3D & MD Profile**: Consensus `-9.979 kcal/mol` on NLRP3 `7PZC` (`ALA227_A`, `ALA228_A`, `ARG578_A`, `ASP662_A`, `THR439_A`). Three 100 ps MD replicates (`300 ps` total) yield `md_interaction_kcal = -35.69 kcal/mol` and 100% persistence, but `md_rmsd_mean_A = 3.04 A` (`std = 1.254 A`) classifying it as **`MARGINAL_BINDER`**.
+- **Literature & ChEMBL Bioactivity**: Document `CHEMBL1125325` reports inactivity on Oxytocin (`> 10,000 nM`) and Vasopressin (`> 100,000 nM`) receptors. Zero NLRP3/ASC-speck/IL-1beta potency records.
+- **Verdict (`UNCERTAIN_NEEDS_DATA`)**: Clean Lipinski/PAINS-free spiro chemotype needing direct THP-1/BMDM NLRP3 inflammasome `IC50` verification.

@@ -1,0 +1,5 @@
+### Structural & Physicochemical Audit (`nlrp3_CHEMBL14369` / `CID 44269397`)
+- **Scaffold**: `9-[(1,5-dimethyl-3-oxo-2-phenylpyrazol-4-yl)hydrazinylidene]-6-methyl-4-oxo-7,8-dihydro-6H-pyrido[1,2-a]pyrimidine-3-carboxylic acid`, MW 422.45, ALogP 1.91, TPSA 123.51 A^2, QED 0.6193, `PAINS = []`, `Dundee:imine`, `Dundee:Michael acceptor`, `Dundee:Oxygen-nitrogen single bond`.
+- **3D & MD Profile**: Consensus `-9.277 kcal/mol` on NLRP3 (`ALA228_A`, `ARG578_A`, `ASP662_A`, `THR439_A`, `TYR632_A`), 5 polar contacts; 50 ps MD gives **`MARGINAL_BINDER`** (`md_rmsd_mean_A = 3.197 A`, `md_interaction_kcal = -25.95 kcal/mol`).
+- **Bioactivity**: ChEMBL `CHEMBL1122265` logs rat in vivo `ID50 = 31.0 / 100.0 umol.kg-1`; `0/2` active PubChem bioassays; `0` NLRP3 records.
+- **Verdict (`UNCERTAIN_NEEDS_DATA`)**: Hydrazone reactivity alerts, marginal 50 ps RMSD, and zero NLRP3 activity require direct biochemical/cellular NLRP3 proof.

@@ -1,0 +1,5 @@
+### Structural & Physicochemical Audit (`15pgdh_CHEMBL3309322` / `CID 110793746`)
+- **Scaffold**: `O=C(NCc1ccc(Oc2ccccc2)cc1)c1ccccn1`, MW 304.35, ALogP 3.80, 0 Ro5 violations, QED 0.7797, `PAINS = []`, max Tanimoto 0.25.
+- **3D & MD Profile**: Consensus Vina score `-10.025 kcal/mol` (`9PFL`) with 15 contacts including cofactor `NAD302_A`, `ALA140_A`, `GLY184_A`, `GLN148_A`, `ILE190_A`, `PHE185_A`. However, OpenCL MD (50 ps, 1 replicate) returns **`MARGINAL_BINDER`** (`md_rmsd_mean_A = 4.016 A`, `md_interaction_kcal = -31.87 kcal/mol`).
+- **Literature & ChEMBL Bioactivity**: Only recorded in ChEMBL (`CHEMBL3351678`) with inactive `Botulinum neurotoxin type A IC50 = 570,000.0 nM` (`570 uM`). No 15-PGDH enzymatic `IC50` or cellular `PGE2` data exists.
+- **Verdict (`UNCERTAIN_NEEDS_DATA`)**: Clean drug-like anchor touching `NAD302_A`, requiring 3x100 ps MD confirmation and direct 15-PGDH biochemical `IC50` profiling.
