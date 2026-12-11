@@ -50,15 +50,8 @@ except Exception:
     def fetch_rejected_targets() -> list[dict]:
         return []
 
+from autobalance import _is_clinical_phase as is_clinical_repurposing_phase
 from autobalance import build_balanced_ai_tasks, compute_autobalance_plan
-try:
-    from verify_candidate import is_clinical_repurposing_phase
-except Exception:
-    def is_clinical_repurposing_phase(phase: str | None) -> bool:
-        return str(phase or "").strip().lower() in {
-            "launched", "approved", "phase 4", "phase 3",
-            "phase 2/phase 3", "phase 2", "phase 1/phase 2", "phase 1", "early phase 1",
-        }
 
 TARGETS_DIR = ROOT_DIR / "targets"
 RESULTS_DIR = ROOT_DIR / "results"
