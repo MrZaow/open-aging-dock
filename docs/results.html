@@ -463,14 +463,9 @@
       <div class="sec-head">
         <h2 class="sec-title" data-i18n="labReadyTitle">Priority computational candidates</h2>
       </div>
-      <div class="filter-pills" id="leadFilterPills">
-        <button type="button" class="f-pill active" data-lf="all" onclick="setLeadFilter('all')" data-i18n="lfAll">All (4)</button>
-        <button type="button" class="f-pill" data-lf="stock" onclick="setLeadFilter('stock')" data-i18n="lfStock">Clinical Repurposing (1)</button>
-        <button type="button" class="f-pill" data-lf="nov" onclick="setLeadFilter('nov')" data-i18n="lfNov">De Novo Archive (3)</button>
-      </div>
       <div class="lab-grid" id="labReadyGrid"></div>
       <details class="ed-accordion" style="margin-top:18px" id="labNegDetails">
-        <summary data-i18n="negSummary">Rejected &amp; divergent benchmarks (CD38_W3_06, filgotinib, AI_PERI_07, 0/8 waves)</summary>
+        <summary data-i18n="negSummary">Rejected repurposing benchmarks (filgotinib, CD38 / NLRP3 0/8 waves)</summary>
         <div class="ed-acc-body">
           <div class="lab-neg-grid" id="labNegGrid"></div>
         </div>
@@ -556,7 +551,7 @@
     <section class="sec-block" id="about" style="margin-bottom:16px">
       <div class="panel" style="margin-bottom:0">
         <h2 class="sec-title" style="font-size:23px;margin-bottom:10px" data-i18n="aboutTitle">About this initiative &amp; open licensing</h2>
-        <p class="sub" style="margin:0 0 14px;line-height:1.65" data-i18n-html="aboutBodyHtml">OpenAgingLab is an independent citizen open-science initiative founded in <strong>Liège, Belgium</strong> by <strong>Robin Lespagnard</strong> (<a href="https://x.com/RobinLespagnard" target="_blank" rel="noopener noreferrer" style="color:var(--accent-dark);font-weight:600;text-decoration:none">@RobinLespagnard</a>), with zero commercial backing or patent claims. Software is licensed under <strong>MIT</strong>, and all molecular structures, 3D poses, Lab Packs, and negative benchmark data are released into the public domain under <strong>CC0 1.0</strong> — freely usable for university MSc/PhD projects, wet-lab assays, and co-authored publications without IP friction.</p>
+        <p class="sub" style="margin:0 0 14px;line-height:1.65" data-i18n-html="aboutBodyHtml">OpenAgingLab is an independent citizen open-science initiative founded in <strong>Liège, Belgium</strong> by <strong>Robin Lespagnard</strong> (<a href="https://x.com/RobinLespagnard" target="_blank" rel="noopener noreferrer" style="color:var(--accent-dark);font-weight:600;text-decoration:none">@RobinLespagnard</a>), with zero commercial backing or patent claims. Software is licensed under <strong>MIT</strong>, and all molecular structures, 3D poses, Lab Packs, and negative benchmark data are released into the public domain under <strong>CC0 1.0</strong> — freely usable for university MSc/PhD projects, wet-lab assays, and co-authored publications without IP friction. Earlier experimental <em>de novo</em> chemistry waves remain archived in release <strong>v1.0.0</strong>.</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
           <a class="btn-mini" href="mailto:contact@openaginglab.org">contact@openaginglab.org</a>
           <a class="btn-mini" href="https://x.com/RobinLespagnard" target="_blank" rel="noopener noreferrer">X (@RobinLespagnard) ↗</a>
@@ -907,8 +902,6 @@ function closeDossier() {
   if (el) el.classList.remove("open");
 }
 window.addEventListener("keydown", e => { if (e.key === "Escape") closeDossier(); });
-let activeLeadFilter = "all";
-
 const I18N = mergeI18n({
   en: {
     resPageTitle: "<em>In silico</em> candidates &amp; Lab Packs.",
@@ -921,10 +914,7 @@ const I18N = mergeI18n({
     jCite: "Cite & Propose",
     jAbout: "About & License",
     labReadyTitle: "Priority computational candidates",
-    lfAll: "All (4)",
-    lfStock: "Clinical Repurposing (1)",
-    lfNov: "De Novo Archive (3)",
-    negSummary: "Rejected & divergent benchmarks (CD38_W3_06, filgotinib, AI_PERI_07, 0/8 waves)",
+    negSummary: "Rejected repurposing benchmarks (filgotinib, CD38 / NLRP3 0/8 waves)",
     stockTitle: "Commercially available compounds (by CAS)",
     stockSub: "PubChem Vendors CAS check · Vina + Vinardo + LE/LLE",
     packsTitle: "1-click Lab Packs (.zip)",
@@ -943,7 +933,7 @@ const I18N = mergeI18n({
     proposeBtn: "Propose a target (Email) →",
     contribBtn: "Contribute compute",
     aboutTitle: "About this initiative & open licensing",
-    aboutBodyHtml: "OpenAgingLab is an independent citizen open-science initiative founded in <strong>Liège, Belgium</strong> by <strong>Robin Lespagnard</strong> (<a href='https://x.com/RobinLespagnard' target='_blank' rel='noopener noreferrer' style='color:var(--accent-dark);font-weight:600;text-decoration:none'>@RobinLespagnard</a>), with zero commercial backing or patent claims. Software is licensed under <strong>MIT</strong>, and all molecular structures, 3D poses, Lab Packs, and negative benchmark data are released into the public domain under <strong>CC0 1.0</strong> — freely usable for university MSc/PhD projects, wet-lab assays, and co-authored publications without IP friction."
+    aboutBodyHtml: "OpenAgingLab is an independent citizen open-science initiative founded in <strong>Liège, Belgium</strong> by <strong>Robin Lespagnard</strong> (<a href='https://x.com/RobinLespagnard' target='_blank' rel='noopener noreferrer' style='color:var(--accent-dark);font-weight:600;text-decoration:none'>@RobinLespagnard</a>), with zero commercial backing or patent claims. Software is licensed under <strong>MIT</strong>, and all molecular structures, 3D poses, Lab Packs, and negative benchmark data are released into the public domain under <strong>CC0 1.0</strong> — freely usable for university MSc/PhD projects, wet-lab assays, and co-authored publications without IP friction. Earlier experimental <em>de novo</em> chemistry waves remain archived in release <strong>v1.0.0</strong>."
   },
   fr: {
     resPageTitle: "Candidats <em>in silico</em> &amp; Packs Labo.",
@@ -956,10 +946,7 @@ const I18N = mergeI18n({
     jCite: "Citer & Proposer",
     jAbout: "À propos & Licence",
     labReadyTitle: "Candidats computationnels prioritaires",
-    lfAll: "Tous (4)",
-    lfStock: "Repositionnement clinique (1)",
-    lfNov: "Archive de novo (3)",
-    negSummary: "Rejets & benchmarks négatifs documentés (CD38_W3_06, filgotinib, AI_PERI_07, vagues 0/8)",
+    negSummary: "Rejets & contrôles négatifs documentés (filgotinib, vagues CD38 / NLRP3 0/8)",
     stockTitle: "Molécules déjà commercialisées (catalogue CAS)",
     stockSub: "Vérification PubChem Vendors · Double score Vina + Vinardo + LE/LLE",
     packsTitle: "Packs Labo en 1 clic (.zip)",
@@ -978,17 +965,9 @@ const I18N = mergeI18n({
     proposeBtn: "Proposer une cible (Email) →",
     contribBtn: "Contribuer au calcul",
     aboutTitle: "À propos de l'initiative & licences ouvertes",
-    aboutBodyHtml: "OpenAgingLab est une initiative citoyenne et indépendante de science ouverte fondée à <strong>Liège (Belgique)</strong> par <strong>Robin Lespagnard</strong> (<a href='https://x.com/RobinLespagnard' target='_blank' rel='noopener noreferrer' style='color:var(--accent-dark);font-weight:600;text-decoration:none'>@RobinLespagnard</a>), sans financement commercial ni conflit d'intérêt. Le code est publié sous licence <strong>MIT</strong>, et toutes les structures moléculaires, poses 3D, Packs Labo et résultats négatifs sont versés dans le domaine public (<strong>CC0 1.0</strong>) — librement utilisables par les universités (mémoires, thèses, essais paillasse, co-publications) sans aucun blocage de propriété intellectuelle."
+    aboutBodyHtml: "OpenAgingLab est une initiative citoyenne et indépendante de science ouverte fondée à <strong>Liège (Belgique)</strong> par <strong>Robin Lespagnard</strong> (<a href='https://x.com/RobinLespagnard' target='_blank' rel='noopener noreferrer' style='color:var(--accent-dark);font-weight:600;text-decoration:none'>@RobinLespagnard</a>), sans financement commercial ni conflit d'intérêt. Le code est publié sous licence <strong>MIT</strong>, et toutes les structures moléculaires, poses 3D, Packs Labo et résultats négatifs sont versés dans le domaine public (<strong>CC0 1.0</strong>) — librement utilisables par les universités (mémoires, thèses, essais paillasse, co-publications) sans aucun blocage de propriété intellectuelle. Les premières pistes expérimentales de chimie <em>de novo</em> restent archivées dans la release <strong>v1.0.0</strong>."
   }
 });
-
-function setLeadFilter(f) {
-  activeLeadFilter = f;
-  document.querySelectorAll("#leadFilterPills .f-pill").forEach(el => {
-    el.classList.toggle("active", el.getAttribute("data-lf") === f);
-  });
-  renderLabReady();
-}
 
 function renderLabReady() {
   const grid = document.getElementById("labReadyGrid");
@@ -1017,71 +996,9 @@ function renderLabReady() {
         { label: fr ? "Vue 3D" : "3D View", href: "observatory.html?target=15pgdh&mol=15pgdh_BROAD_02565", ext: false },
         { label: fr ? "Fournisseurs ↗" : "Vendors ↗", href: "https://pubchem.ncbi.nlm.nih.gov/compound/11552706#section=Chemical-Vendors", ext: true }
       ]
-    },
-    {
-      id: "15pgdh_AI_PERI_08",
-      kind: "nov",
-      name: "AI_PERI_08",
-      target: fr ? "15-PGDH · Chimie ouverte (benchmark de novo)" : "15-PGDH · Open Chemistry (de novo benchmark)",
-      statusCls: "custom",
-      statusLabel: fr ? "🟡 Synthèse à façon" : "🟡 Custom synthesis",
-      mdTxt: fr ? "5 ns · 2,22 Å (100%)" : "5 ns · 2.22 Å (100%)",
-      boltzChip: "Boltz-2: 81.3% (ipTM 0.98)",
-      sourcing: fr
-        ? "Inédit (PubChem CID 0, absent ChEMBL) · Synthèse à façon (Enamine / WuXi)."
-        : "Novel (PubChem CID 0, absent ChEMBL) · Custom synthesis (Enamine / WuXi).",
-      assay: fr
-        ? "15-PGDH recombinante vs <strong>SW033291</strong> (IC50 1,5 nM) ; vérifier solubilité pH 7,4."
-        : "Recombinant 15-PGDH vs <strong>SW033291</strong> (IC50 1.5 nM); check pH 7.4 solubility.",
-      chem: "SMILES: O=C(O)c1ccc(CC2CCN(C(=O)c3cc4c(O)cccc4[nH]3)CC2)cc1",
-      actions: [
-        { label: fr ? "Vue 3D" : "3D View", href: "observatory.html?target=15pgdh&mol=15pgdh_AI_PERI_08", ext: false },
-        { label: "JSON MD ↗", href: "https://github.com/MrZaow/open-aging-dock/blob/main/results/md_explicit_5ns_AI_PERI_08_COO.json", ext: true }
-      ]
-    },
-    {
-      id: "cd38_CD38_W3_02",
-      kind: "nov",
-      name: "CD38_W3_02",
-      target: fr ? "CD38 · Chimie ouverte (benchmark de novo)" : "CD38 · Open Chemistry (de novo benchmark)",
-      statusCls: "custom",
-      statusLabel: fr ? "🟡 Synthèse à façon" : "🟡 Custom synthesis",
-      mdTxt: fr ? "3×2 ns · 2,08 Å" : "3×2 ns · 2.08 Å",
-      boltzChip: "Boltz-2: 63.3% (~31 nM)",
-      sourcing: fr
-        ? "Phtalazinone inédite (CID 0) · cLogP 3,74 (vs 4,35 pour 78c)."
-        : "Novel phthalazinone (CID 0) · cLogP 3.74 (vs 4.35 for 78c).",
-      assay: fr
-        ? "CD38 humain recombinant (ε-NAD⁺) face à <strong>78c</strong> (IC50 ~5–7 nM)."
-        : "Recombinant human CD38 (ε-NAD⁺) vs positive control <strong>78c</strong> (IC50 ~5–7 nM).",
-      chem: "InChIKey: LDGZDUQUNZDKDR-WKILWMFISA-N | SMILES: COCCO[C@H]1CC[C@H](Nc2n[nH]c(=O)c3c(C)cc(-c4cncs4)cc23)CC1",
-      actions: [
-        { label: fr ? "Vue 3D" : "3D View", href: "observatory.html?target=cd38&mol=cd38_CD38_W3_02", ext: false },
-        { label: ".CIF 3D ↗", href: "https://github.com/MrZaow/open-aging-dock/blob/main/results/cd38_CD38_W3_02_boltz2.cif", ext: true }
-      ]
-    },
-    {
-      id: "nlrp3_NLRP3_W3_12",
-      kind: "nov",
-      name: "NLRP3_W3_12",
-      target: fr ? "NLRP3 · Chimie ouverte (benchmark de novo)" : "NLRP3 · Open Chemistry (de novo benchmark)",
-      statusCls: "custom",
-      statusLabel: fr ? "🟡 Synthèse à façon" : "🟡 Custom synthesis",
-      mdTxt: fr ? "5 ns · 1,48 Å (100%)" : "5 ns · 1.48 Å (100%)",
-      boltzChip: "Boltz-2 (+ADP): 53.7% (~334 nM)",
-      sourcing: fr
-        ? "Furo-tétrazole sans soufre (CID 0, tanMCC950 0,15, QED 0,75)."
-        : "Sulfur-free furo-tetrazole (CID 0, tanMCC950 0.15, QED 0.75).",
-      assay: fr
-        ? "Macrophages THP-1/BMDM (LPS + nigéricine → IL-1β) vs <strong>MCC950</strong> (~7,5 nM)."
-        : "THP-1/BMDM macrophages (LPS + nigericin → IL-1β) vs <strong>MCC950</strong> (~7.5 nM).",
-      chem: "InChIKey: XJRISCARSSLKKB-UHFFFAOYSA-N | SMILES: Cc1oc(-c2nn[nH]n2)cc1C(=O)Nc1ccc2c(c1)CCC(C)(C)O2",
-      actions: [
-        { label: fr ? "Vue 3D" : "3D View", href: "observatory.html?target=nlrp3&mol=nlrp3_NLRP3_W3_12", ext: false },
-        { label: ".CIF 3D ↗", href: "https://github.com/MrZaow/open-aging-dock/blob/main/results/nlrp3_NLRP3_W3_12_boltz2.cif", ext: true }
-      ]
     }
-  ].filter(p => activeLeadFilter === "all" || p.kind === activeLeadFilter);
+  ];
+  grid.style.gridTemplateColumns = leads.length === 1 ? "minmax(0, 760px)" : "";
 
   const pearlById = {};
   (DATA.targets || []).forEach(trg => {
@@ -1221,32 +1138,25 @@ function renderLabReady() {
 
   const negItems = [
     {
-      title: fr ? "CD38 · CD38_W3_06 recalé en MD 5 ns" : "CD38 · CD38_W3_06 Demoted in 5 ns MD",
+      title: fr ? "15-PGDH · Filgotinib écarté par Boltz-2" : "15-PGDH · Filgotinib Excluded by Boltz-2",
       desc: fr
-        ? "69,9 % sous Boltz-2 (ipTM 0,962) mais dérive en eau explicite 5 ns (moy. 3,49 Å, fin 3,68 Å)."
-        : "Scored 69.9% in Boltz-2 (ipTM 0.962) yet drifted in 5 ns explicit water MD (3.49 Å mean, 3.68 Å tail).",
-      href: "https://github.com/MrZaow/open-aging-dock/blob/main/results/md_explicit_5ns_cd38_W3_06.json"
-    },
-    {
-      title: fr ? "NLRP3 · CHEMBL125343 & Vagues antérieures dépassés" : "NLRP3 · CHEMBL125343 & Prior Waves Superseded",
-      desc: fr
-        ? "CHEMBL125343 (dérive MD 3,49 Å / fin 5,20 Å) remplacé par NLRP3_W3_12 (1,48 Å) ; BroadHub V2 0/8."
-        : "CHEMBL125343 (MD drifted 3.49 Å / 5.20 Å tail) superseded by NLRP3_W3_12 (1.48 Å); BroadHub W2 0/8.",
-      href: "https://github.com/MrZaow/open-aging-dock/blob/main/results/nlrp3_wave3_boltz2_results.json"
+        ? "Stable en MD 5 ns (1,50 Å) mais rejeté par Boltz-2 à 31,1 % — conservé comme contrôle négatif."
+        : "Held 1.50 Å in 5 ns MD yet rejected by Boltz-2 at 31.1% — kept as negative repurposing control.",
+      href: "https://github.com/MrZaow/open-aging-dock/blob/main/results/boltz2_level3b_results.json"
     },
     {
       title: fr ? "CD38 · BroadHub Launched : 0/8 retenus" : "CD38 · BroadHub Launched: 0/8 passed",
       desc: fr
-        ? "1 374 médicaments approuvés dockés sur 4XJT/4XJS ; Boltz-2 valide 78c (87,8 %) mais plafonne Vina à 39,2 %."
+        ? "1 374 médicaments approuvés dockés sur 4XJT/4XJS ; Boltz-2 valide 78c (87,8 %) mais plafonne les hits Vina à 39,2 %."
         : "1,374 approved drugs docked on 4XJT/4XJS; Boltz-2 confirmed 78c (87.8%) while capping Vina hits at 39.2%.",
       href: "https://github.com/MrZaow/open-aging-dock/blob/main/results/cd38_boltz2_level3b_results.json"
     },
     {
-      title: fr ? "15-PGDH · Cas divergents documentés" : "15-PGDH · Documented Divergent Cases",
+      title: fr ? "NLRP3 · Vague 2 BroadHub : 0/8 retenus" : "NLRP3 · BroadHub Wave 2: 0/8 passed",
       desc: fr
-        ? "Filgotinib (MD 1,50 Å mais rejeté par Boltz-2 à 31,1 %) et AI_PERI_07 (dérive MD 4,40 Å à 1 ns) exclus."
-        : "Filgotinib (1.50 Å MD hold but rejected by Boltz-2 at 31.1%) and AI_PERI_07 (drifted 4.40 Å at 1 ns MD) excluded.",
-      href: "https://github.com/MrZaow/open-aging-dock/blob/main/results/boltz2_level3b_results.json"
+        ? "Les premiers candidats BroadHub V2 ont échoué au contrôle strict MD eau + Boltz-2 (+ADP), évitant des faux positifs."
+        : "Initial BroadHub W2 hits failed strict explicit-water MD + Boltz-2 (+ADP) cross-check, preventing false positives.",
+      href: "https://github.com/MrZaow/open-aging-dock/blob/main/results/nlrp3_wave3_boltz2_results.json"
     }
   ];
   negGrid.innerHTML = negItems.map(item => `
@@ -1421,9 +1331,9 @@ function renderBenchmarks() {
   if (!wrap || !DATA) return;
   const fr = (activeLang === "fr");
   const rows = [
-    { tid: "15pgdh", target: "15-PGDH", pillar: fr ? "Régénération musculaire" : "Muscle regeneration", setup: "<code>9PFL / 9PFM</code> + <code>NAD+</code>", aurocVal: 0.7679, auroc: "<span class='badge ok'>0.7679 · PASS</span>", boltz: "SW033291: 93.6% · ipTM 0.989", outcome: fr ? "<strong>2 candidats</strong> (<code>losmapimod</code>, <code>AI_PERI_08</code>)" : "<strong>2 candidates</strong> (<code>losmapimod</code>, <code>AI_PERI_08</code>)" },
-    { tid: "nlrp3", target: "NLRP3", pillar: "Inflammaging (IL-1β)", setup: "<code>7ALV / 7PZC</code> + <code>ADP</code>", aurocVal: 0.7192, auroc: "<span class='badge ok'>0.7192 · PASS</span>", boltz: "MCC950 (+ADP): 69.0% · 2.44 Å", outcome: fr ? "<strong>1 candidat</strong> (<code>NLRP3_W3_12</code> · MD 1,48 Å)" : "<strong>1 candidate</strong> (<code>NLRP3_W3_12</code> · 1.48 Å MD)" },
-    { tid: "cd38", target: "CD38", pillar: "NAD+ & Metabolism", setup: "<code>4XJT+NA7 / 4XJS+HSX</code>", aurocVal: 0.7128, auroc: "<span class='badge ok'>0.7128 · PASS</span>", boltz: "78c: 87.8% (MD 2.63 Å)", outcome: fr ? "<strong>1 candidat</strong> (<code>CD38_W3_02</code> · MD 3×2 ns)" : "<strong>1 candidate</strong> (<code>CD38_W3_02</code> · 3×2 ns MD)" },
+    { tid: "15pgdh", target: "15-PGDH", pillar: fr ? "Régénération musculaire" : "Muscle regeneration", setup: "<code>9PFL / 9PFM</code> + <code>NAD+</code>", aurocVal: 0.7679, auroc: "<span class='badge ok'>0.7679 · PASS</span>", boltz: "SW033291: 93.6% · ipTM 0.989", outcome: "<strong>losmapimod</strong> (Phase 3 · CAS 585543-15-3)" },
+    { tid: "nlrp3", target: "NLRP3", pillar: "Inflammaging (IL-1β)", setup: "<code>7ALV / 7PZC</code> + <code>ADP</code>", aurocVal: 0.7192, auroc: "<span class='badge ok'>0.7192 · PASS</span>", boltz: "MCC950 (+ADP): 69.0% · 2.44 Å", outcome: fr ? "Criblage OTC &amp; clinique actif" : "Active OTC &amp; clinical sweep" },
+    { tid: "cd38", target: "CD38", pillar: "NAD+ & Metabolism", setup: "<code>4XJT+NA7 / 4XJS+HSX</code>", aurocVal: 0.7128, auroc: "<span class='badge ok'>0.7128 · PASS</span>", boltz: "78c: 87.8% (MD 2.63 Å)", outcome: fr ? "Criblage OTC &amp; clinique actif" : "Active OTC &amp; clinical sweep" },
     { tid: "nnmt", target: "NNMT", pillar: "NAD+ & Metabolism", setup: "<code>9GVW / 9GVM</code> + <code>SAH</code>", aurocVal: 0.8320, auroc: "<span class='badge ok'>0.8320 · PASS</span>", boltz: fr ? "En cours" : "Pending", outcome: fr ? "<strong>4e validée</strong> · 20k dockées, 17 perles" : "<strong>4th validated</strong> · 20k docked, 17 hits" },
     { tid: "hsd11b1", target: "11β-HSD1", pillar: fr ? "Métabolisme" : "Metabolism", setup: "<code>3TFQ / 2RBE</code> + <code>NADPH</code>", aurocVal: 0.8500, auroc: "<span class='badge ok'>0.8500 · PASS</span>", boltz: fr ? "En cours" : "Pending", outcome: fr ? "<strong>5e validée</strong> · criblage actif" : "<strong>5th validated</strong> · active screening" },
     { tid: "ephx2", target: "sEH (EPHX2)", pillar: "Neuroprotection", setup: "<code>8QZD / 8S77</code>", aurocVal: 0.7658, auroc: "<span class='badge ok'>0.7658 · PASS</span>", boltz: fr ? "En cours" : "Pending", outcome: fr ? "<strong>6e validée</strong> · criblage actif" : "<strong>6th validated</strong> · active screening" },

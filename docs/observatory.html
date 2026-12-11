@@ -460,9 +460,8 @@
         <div class="filter-bar">
           <div class="filter-chips" id="filterChips">
             <button type="button" class="f-chip active" data-filter="all" onclick="setFilter('all')"><span data-i18n="fAll">All</span> <span class="f-count" id="fc-all"></span></button>
-            <button type="button" class="f-chip" data-filter="clinical" onclick="setFilter('clinical')"><span data-i18n="fClinical">Clinical</span> <span class="f-count" id="fc-clinical"></span></button>
+            <button type="button" class="f-chip" data-filter="clinical" onclick="setFilter('clinical')"><span data-i18n="fClinical">Clinical &amp; OTC</span> <span class="f-count" id="fc-clinical"></span></button>
             <button type="button" class="f-chip" data-filter="validated" onclick="setFilter('validated')"><span data-i18n="fValidated">Validated</span> <span class="f-count" id="fc-validated"></span></button>
-            <button type="button" class="f-chip" data-filter="ai" onclick="setFilter('ai')"><span data-i18n="fAi">AI Design</span> <span class="f-count" id="fc-ai"></span></button>
           </div>
           <input type="search" class="search-input" id="molSearch" data-i18n-placeholder="searchPlaceholder" placeholder="Search molecule or source…" oninput="onSearchInput()" />
         </div>
@@ -844,27 +843,6 @@ const LAB_READY_OBS = {
     enAssay: "15-PGDH recombinant assay vs SW033291 (IC50 1.5 nM); check p38 MAPK selectivity.",
     frAssay: "Essai 15-PGDH recombinante vs SW033291 (IC50 1,5 nM) ; vérifier sélectivité p38 MAPK.",
     pubchem: "https://pubchem.ncbi.nlm.nih.gov/compound/11552706#section=Chemical-Vendors"
-  },
-  "15pgdh_AI_PERI_08": {
-    enStatus: "AI De Novo · Custom synthesis",
-    frStatus: "IA de novo · Synthèse à façon",
-    enAssay: "15-PGDH recombinant assay vs SW033291; check pH 7.4 aqueous solubility.",
-    frAssay: "Essai 15-PGDH recombinante vs SW033291 ; vérifier solubilité à pH 7,4.",
-    pubchem: ""
-  },
-  "nlrp3_NLRP3_W3_12": {
-    enStatus: "AI De Novo · Custom synthesis",
-    frStatus: "IA de novo · Synthèse à façon",
-    enAssay: "THP-1 / BMDM macrophages (IL-1β ELISA) vs MCC950 (~7.5 nM); Boltz-2 (+ADP) 53.7% & 5 ns MD 1.48 Å.",
-    frAssay: "Macrophages THP-1 / BMDM (ELISA IL-1β) vs MCC950 (~7,5 nM) ; Boltz-2 (+ADP) 53,7 % & MD 5 ns 1,48 Å.",
-    pubchem: ""
-  },
-  "cd38_CD38_W3_02": {
-    enStatus: "AI De Novo · Custom synthesis",
-    frStatus: "IA de novo · Synthèse à façon",
-    enAssay: "Recombinant human CD38 vs 78c (~5–7 nM); Boltz-2 63.3% & 3×2 ns MD 2.08 Å (MM-GBSA -28.12).",
-    frAssay: "CD38 humain recombinant vs 78c (~5–7 nM) ; Boltz-2 63,3 % & MD 3×2 ns 2,08 Å (MM-GBSA -28,12).",
-    pubchem: ""
   }
 };
 
@@ -873,9 +851,8 @@ const I18N = mergeI18n({
     obsPageTitle: "Inspect <em>molecules in 3D.</em>",
     obsPageLead: "Pick a protein target and click any molecule to see how it fits inside the 3D pocket, holds at 37 °C, and scores in AI safety checks.",
     fAll: "All",
-    fClinical: "Clinical",
+    fClinical: "Clinical & OTC",
     fValidated: "Validated",
-    fAi: "AI Design",
     searchPlaceholder: "Search molecule or source…",
     colMol: "Molecule",
     colScore: "Score",
@@ -897,9 +874,8 @@ const I18N = mergeI18n({
     obsPageTitle: "Inspecter les <em>molécules en 3D.</em>",
     obsPageLead: "Choisissez une cible biologique et cliquez sur une molécule pour voir comment elle s'ajuste en 3D, tient à 37 °C et passe nos vérifications.",
     fAll: "Tous",
-    fClinical: "Cliniques",
+    fClinical: "Cliniques & OTC",
     fValidated: "Validés",
-    fAi: "Design IA",
     searchPlaceholder: "Rechercher molécule ou source…",
     colMol: "Molécule",
     colScore: "Score",
@@ -1004,10 +980,8 @@ function isRowValidated(row) {
 }
 
 function rowMatchesFilter(row) {
-  const src = String(row.source || "").toLowerCase();
   if (activeFilter === "clinical" && !isRowClinical(row)) return false;
   if (activeFilter === "validated" && !isRowValidated(row)) return false;
-  if (activeFilter === "ai" && !src.includes("ai-design")) return false;
   const q = (document.getElementById("molSearch")?.value || "").trim().toLowerCase();
   if (q) {
     const hay = `${row.name || ""} ${row.source || ""} ${row.phase || ""} ${row.id || ""}`.toLowerCase();
@@ -1020,8 +994,7 @@ function updateFilterCounts(allRows) {
   const counts = {
     all: allRows.length,
     clinical: allRows.filter(isRowClinical).length,
-    validated: allRows.filter(isRowValidated).length,
-    ai: allRows.filter(r => String(r.source || "").toLowerCase().includes("ai-design")).length
+    validated: allRows.filter(isRowValidated).length
   };
   for (const [k, v] of Object.entries(counts)) {
     const el = document.getElementById("fc-" + k);

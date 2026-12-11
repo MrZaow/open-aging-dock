@@ -457,7 +457,7 @@
       <div class="funnel-step">
         <div class="funnel-num">02</div>
         <strong data-i18n="f2Title">3D Fit &amp; Efficiency (Vina + LE)</strong>
-        <span data-i18n="f2Desc">Volunteer PCs screen BroadHub &amp; ChEMBL 37 human drugs (Approved &amp; Phase 1–3); every hit is re-run in CI.</span>
+        <span data-i18n="f2Desc">Volunteer PCs screen 9,120 OTC supplements &amp; human drugs; every hit is re-run in CI.</span>
       </div>
       <div class="funnel-step">
         <div class="funnel-num">03</div>
@@ -511,31 +511,10 @@
               <td><span class="pill ok" data-i18n="vTopRep">Top Repurposing</span></td>
             </tr>
             <tr>
-              <td><strong>AI_PERI_08</strong> (15-PGDH)</td>
-              <td data-i18n="rAi8">AI De Novo (-COO⁻)</td>
-              <td class="num">81.3% · -10.80 / -6.69</td>
-              <td class="num">5 ns: 2.22 ± 0.28 Å · 100%</td>
-              <td><span class="pill ok" data-i18n="vTopNov">Top Novel Candidate</span></td>
-            </tr>
-            <tr>
-              <td><strong>CD38_W3_02</strong> (CD38)</td>
-              <td data-i18n="rCd38">AI De Novo Phthalazinone</td>
-              <td class="num">63.3% · -10.16 / -6.88</td>
-              <td class="num">3×2 ns: 2.08 ± 0.22 Å · -28.12 MM-GBSA</td>
-              <td><span class="pill ok">STABLE_EXPLICIT</span></td>
-            </tr>
-            <tr>
-              <td><strong>NLRP3_W3_12</strong> (NLRP3)</td>
-              <td data-i18n="rNlrp3">AI De Novo Furo-tetrazole</td>
-              <td class="num">53.7% · -8.80 / -6.15</td>
-              <td class="num">5 ns: 1.48 ± 0.22 Å · 36.8 cts</td>
-              <td><span class="pill ok">STABLE_EXPLICIT</span></td>
-            </tr>
-            <tr>
-              <td><strong>filgotinib / AI_PERI_07</strong></td>
-              <td data-i18n="rNeg">Rejected Benchmark Cases</td>
-              <td class="num">31.1% / 51.5%</td>
-              <td class="num" data-i18n="vDrift">Boltz-2 Low / 4.40 Å Drift</td>
+              <td><strong>filgotinib</strong> (15-PGDH)</td>
+              <td data-i18n="rNeg">Rejected Repurposing Control</td>
+              <td class="num">31.1% (Boltz-2)</td>
+              <td class="num" data-i18n="vDrift">5 ns: 1.50 Å (False positive caught)</td>
               <td><span class="pill warn" data-i18n="vSuperseded">Rejected</span></td>
             </tr>
           </tbody>
@@ -932,7 +911,7 @@ const I18N = mergeI18n({
     f1Title: "0.70 Reliability Gate (AUROC)",
     f1Desc: "Proves the 3D simulator spots real drugs before volunteer PCs start.",
     f2Title: "3D Fit & Efficiency (Vina + LE)",
-    f2Desc: "Volunteer PCs screen BroadHub & ChEMBL 37 human drugs (Approved & Phase 1–3); every hit is re-run in CI.",
+    f2Desc: "Volunteer PCs screen 9,120 OTC supplements & human drugs; every hit is re-run in CI.",
     f3Title: "Clinical Feasibility & Safety (AI + PK)",
     f3Desc: "PubMed novelty, human Cmax/dose fit, chronic vs intermittent safety & CAS vendor access.",
     f4Title: "37 °C Water Test (3×2 ns MD)",
@@ -949,14 +928,10 @@ const I18N = mergeI18n({
     thStatus: "Verdict",
     rSw: "Real Control (1.5 nM)",
     rLos: "Phase 3 · CAS 585543-15-3",
-    rAi8: "AI De Novo (-COO⁻)",
-    rCd38: "AI De Novo Phthalazinone",
-    rNlrp3: "AI De Novo Furo-tetrazole",
-    rNeg: "Rejected Benchmark Cases",
+    rNeg: "Rejected Repurposing Control",
     vBench: "Baseline Validated",
     vTopRep: "Top Repurposing",
-    vTopNov: "Top Novel Candidate",
-    vDrift: "Boltz-2 Low / 4.40 Å Drift",
+    vDrift: "5 ns: 1.50 Å (False positive caught)",
     vSuperseded: "Rejected",
     discTitle: "Why 3 out of 11 targets stay blocked",
     discDesc: "Targets only unlock volunteer CPU screening when AutoDock Vina achieves blind AUROC ≥ 0.70 (p < 0.01) separating known ChEMBL actives from matched decoys.",
@@ -982,9 +957,9 @@ const I18N = mergeI18n({
     f1Title: "Fiabilité prouvée (AUROC ≥ 0,70)",
     f1Desc: "2 revues IA + test en aveugle sur médicaments connus avant d'ouvrir le criblage.",
     f2Title: "Ajustement 3D (Vina + Vinardo)",
-    f2Desc: "Les PC volontaires criblent les médicaments humains BroadHub & ChEMBL 37 (Approuvés & Phase 1–3), re-vérifiés en CI.",
+    f2Desc: "Les PC volontaires criblent 9 120 compléments libre-service & médicaments humains, re-vérifiés en CI.",
     f3Title: "Faisabilité clinique & sécurité (IA + PK)",
-    f3Desc: "Nouveauté PubMed, dose/Cmax humaine, usage chronique vs cure courte & accès CAS.",
+    f3Desc: "Nouveauté PubMed, biodisponibilité orale, dose/Cmax, usage chronique vs cure courte & CAS.",
     f4Title: "Stabilité à 37 °C (MD 3×2 ns)",
     f4Desc: "Dynamique moléculaire en eau (MM-GBSA, liaisons H) & vérification Boltz-2.",
     f5Title: "Dossier labo prêt (.zip)",
@@ -999,14 +974,10 @@ const I18N = mergeI18n({
     thStatus: "Verdict",
     rSw: "Témoin réel (1,5 nM)",
     rLos: "Phase 3 · CAS 585543-15-3",
-    rAi8: "AI De Novo (-COO⁻)",
-    rCd38: "AI De Novo Phtalazinone",
-    rNlrp3: "AI De Novo Furo-tétrazole",
-    rNeg: "Cas négatifs documentés",
+    rNeg: "Contrôle négatif repositionnement",
     vBench: "Étalon validé",
     vTopRep: "N°1 Repositionnement",
-    vTopNov: "N°1 Candidat inédit",
-    vDrift: "Boltz-2 bas / dérive 4,40 Å",
+    vDrift: "5 ns : 1,50 Å (Faux positif recalé)",
     vSuperseded: "Rejeté",
     discTitle: "Pourquoi 3 cibles sur 11 restent bloquées",
     discDesc: "Une cible n'ouvre au criblage CPU distribué que si AutoDock Vina atteint AUROC ≥ 0,70 (p < 0,01) entre vrais actifs ChEMBL et leurres appariés.",

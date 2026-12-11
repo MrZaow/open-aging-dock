@@ -494,9 +494,9 @@
         <div class="camp-card-clean">
           <div class="camp-top">
             <h3><span data-i18n="c1Title">Muscle regeneration</span> <span style="font-family:var(--mono);font-size:12px;color:var(--muted);font-weight:500">15-PGDH</span></h3>
-            <span class="badge ok" data-i18n="c1Badge">2 Candidates</span>
+            <span class="badge ok" data-i18n="c1Badge">1 Candidate</span>
           </div>
-          <p class="camp-desc" data-i18n="c1Desc">Phase 3 drug losmapimod (purchasable) + AI benchmark AI_PERI_08.</p>
+          <p class="camp-desc" data-i18n="c1Desc">Phase 3 drug losmapimod (purchasable for lab testing) · 9,120-compound sweep active.</p>
           <div class="camp-stat" id="pgdhLiveLine"></div>
           <a class="camp-link" href="results.html#lab-ready" data-i18n="viewLeadPack">View candidate &amp; files →</a>
         </div>
@@ -504,9 +504,9 @@
         <div class="camp-card-clean">
           <div class="camp-top">
             <h3><span data-i18n="c2Title">Chronic inflammation</span> <span style="font-family:var(--mono);font-size:12px;color:var(--muted);font-weight:500">NLRP3</span></h3>
-            <span class="badge ok" data-i18n="c2Badge">1 Candidate</span>
+            <span class="badge ok" data-i18n="c2Badge">Active sweep</span>
           </div>
-          <p class="camp-desc" data-i18n="c2Desc">9,120-compound OTC &amp; human drug sweep · + benchmark NLRP3_W3_12.</p>
+          <p class="camp-desc" data-i18n="c2Desc">Blocks age-linked IL-1β inflammation · 9,120 OTC &amp; human drugs in progress.</p>
           <div class="camp-stat" id="nlrp3LiveLine"></div>
           <a class="camp-link" href="results.html#lab-ready" data-i18n="viewLeadPack">View candidate &amp; files →</a>
         </div>
@@ -514,9 +514,9 @@
         <div class="camp-card-clean">
           <div class="camp-top">
             <h3><span data-i18n="c3Title">Cellular energy (NAD+)</span> <span style="font-family:var(--mono);font-size:12px;color:var(--muted);font-weight:500">CD38</span></h3>
-            <span class="badge ok" data-i18n="c3Badge">1 Candidate</span>
+            <span class="badge ok" data-i18n="c3Badge">Active sweep</span>
           </div>
-          <p class="camp-desc" data-i18n="c3Desc">9,120-compound OTC &amp; human drug sweep · + benchmark CD38_W3_02.</p>
+          <p class="camp-desc" data-i18n="c3Desc">Preserves cellular NAD+ · 9,120 OTC &amp; human drugs in progress.</p>
           <div class="camp-stat" id="cd38LiveLine"></div>
           <a class="camp-link" href="results.html#lab-ready" data-i18n="viewLeadPack">View candidate &amp; files →</a>
         </div>
@@ -913,14 +913,14 @@ const I18N = mergeI18n({
     secTargets: "Current targets",
     allBenchLink: "All 11 targets & reliability →",
     c1Title: "Muscle regeneration",
-    c1Badge: "2 Candidates",
-    c1Desc: "Phase 3 drug losmapimod (purchasable) + AI benchmark AI_PERI_08.",
+    c1Badge: "1 Candidate",
+    c1Desc: "Phase 3 drug losmapimod (purchasable for lab testing) · 9,120-compound sweep active.",
     c2Title: "Chronic inflammation",
-    c2Badge: "1 Candidate",
-    c2Desc: "9,120-compound OTC & human drug sweep · + benchmark NLRP3_W3_12.",
+    c2Badge: "Active sweep",
+    c2Desc: "Blocks age-linked IL-1β inflammation · 9,120 OTC & human drugs in progress.",
     c3Title: "Cellular energy (NAD+)",
-    c3Badge: "1 Candidate",
-    c3Desc: "9,120-compound OTC & human drug sweep · + benchmark CD38_W3_02.",
+    c3Badge: "Active sweep",
+    c3Desc: "Preserves cellular NAD+ · 9,120 OTC & human drugs in progress.",
     viewLeadPack: "View candidate & files →",
     secBench: "Top candidates for lab testing",
     allLeadsLink: "All candidates, catalog compounds & Lab Packs →",
@@ -958,14 +958,14 @@ const I18N = mergeI18n({
     secTargets: "Cibles biologiques en cours",
     allBenchLink: "Les 11 cibles & fiabilité →",
     c1Title: "Régénération musculaire",
-    c1Badge: "2 Candidats",
-    c1Desc: "Médicament Phase 3 losmapimod (achetable) + benchmark IA AI_PERI_08.",
+    c1Badge: "1 Candidat",
+    c1Desc: "Médicament Phase 3 losmapimod (achetable en labo) · balayage des 9 120 molécules actif.",
     c2Title: "Inflammation chronique",
-    c2Badge: "1 Candidat",
-    c2Desc: "Balayage de 9 120 compléments & médicaments humains · + benchmark NLRP3_W3_12.",
+    c2Badge: "Criblage actif",
+    c2Desc: "Freine l'inflammation liée à l'âge · balayage de 9 120 compléments & médicaments.",
     c3Title: "Énergie cellulaire (NAD+)",
-    c3Badge: "1 Candidat",
-    c3Desc: "Balayage de 9 120 compléments & médicaments humains · + benchmark CD38_W3_02.",
+    c3Badge: "Criblage actif",
+    c3Desc: "Préserve le NAD+ cellulaire · balayage de 9 120 compléments & médicaments.",
     viewLeadPack: "Voir candidat & dossier →",
     secBench: "Candidats prioritaires pour les labos",
     allLeadsLink: "Tous les candidats, molécules achetables & dossiers →",
@@ -1165,6 +1165,62 @@ function renderBenchSnap() {
   const fr = (activeLang === "fr");
   const packs = {};
   (DATA.lab_packs || []).forEach(lp => { packs[lp.target_id] = lp; });
+
+  const SNAP_PHASES = new Set(["otc/nutra", "otc", "nutraceutical", "gras", "launched", "approved", "phase 4", "phase 3", "phase 2/phase 3", "phase 2", "phase 1/phase 2", "phase 1"]);
+  const TIER0_PHASES = new Set(["otc/nutra", "otc", "nutraceutical", "gras", "launched", "approved", "phase 4"]);
+  const TIER1_PHASES = new Set(["phase 3", "phase 2/phase 3"]);
+  const phaseTier = (ph) => {
+    const pl = String(ph || "").trim().toLowerCase();
+    if (TIER0_PHASES.has(pl)) return 0;
+    if (TIER1_PHASES.has(pl)) return 1;
+    return 2;
+  };
+  const phaseBadge = (ph) => {
+    const pl = String(ph || "").trim().toLowerCase();
+    if (pl === "launched" || pl === "approved" || pl === "phase 4") return fr ? "Approuvé · Pharmacie" : "Approved · Rx/OTC";
+    if (pl === "otc/nutra" || pl === "otc" || pl === "nutraceutical" || pl === "gras") return fr ? "Libre-service · OTC" : "OTC / Supplement";
+    return ph || "Clinical";
+  };
+
+  const pool = [];
+  (DATA.targets || []).forEach(trg => {
+    if (!trg.benchmark_passed) return;
+    (trg.pearls || []).forEach(pr => {
+      if (pr.id === "15pgdh_BROAD_02565") return;
+      if (pr.audit_verdict === "REJECTED_CLINICAL_SAFETY") return;
+      const pl = String(pr.phase || "").trim().toLowerCase();
+      if (!SNAP_PHASES.has(pl)) return;
+      const mdStab = String(pr.md_verdict || "").startsWith("STABLE");
+      pool.push({
+        tid: trg.target_id,
+        molId: pr.id,
+        name: pr.name || pr.mol_id,
+        target: `${trg.gene || trg.target_id.toUpperCase()} · ${trg.pillar || ""}`,
+        badgeCls: (mdStab || phaseTier(pr.phase) === 0) ? "ok" : "neutral",
+        badge: phaseBadge(pr.phase),
+        stat: `Vina ${pr.consensus_kcal != null ? pr.consensus_kcal : "-"} kcal/mol` + (mdStab ? (fr ? " · Stable à 37 °C" : " · Stable at 37 °C") : ` · ${pr.contacts || 0} ${fr ? "contacts" : "contacts"}`),
+        _tier: phaseTier(pr.phase),
+        _md: mdStab ? 0 : (pr.md_verdict ? 1 : 2),
+        _score: Number(pr.consensus_kcal ?? 0)
+      });
+    });
+  });
+  pool.sort((a, b) => (a._tier - b._tier) || (a._md - b._md) || (a._score - b._score));
+
+  const picked = [];
+  const usedTargets = new Set(["15pgdh"]);
+  for (const row of pool) {
+    if (picked.length >= 2) break;
+    if (!usedTargets.has(row.tid)) {
+      usedTargets.add(row.tid);
+      picked.push(row);
+    }
+  }
+  for (const row of pool) {
+    if (picked.length >= 2) break;
+    if (!picked.some(x => x.molId === row.molId)) picked.push(row);
+  }
+
   const items = [
     {
       tid: "15pgdh",
@@ -1175,24 +1231,7 @@ function renderBenchSnap() {
       badge: fr ? "Achetable · CAS 585543-15-3" : "Purchasable · CAS 585543-15-3",
       stat: fr ? "Accord IA 86,6 % · Stable à 37 °C en eau" : "86.6% AI confidence · Stable at 37 °C"
     },
-    {
-      tid: "cd38",
-      molId: "cd38_CD38_W3_02",
-      name: "CD38_W3_02",
-      target: fr ? "Énergie cellulaire (CD38)" : "Cellular energy (CD38)",
-      badgeCls: "warn",
-      badge: fr ? "Molécule IA originale" : "AI-designed molecule",
-      stat: fr ? "Stable sur 3 simulations à 37 °C · Liaison solide" : "Stable across 3 repeated 37 °C runs"
-    },
-    {
-      tid: "nlrp3",
-      molId: "nlrp3_NLRP3_W3_12",
-      name: "NLRP3_W3_12",
-      target: fr ? "Inflammation (NLRP3)" : "Inflammation (NLRP3)",
-      badgeCls: "warn",
-      badge: fr ? "Molécule IA originale" : "AI-designed molecule",
-      stat: fr ? "Très rigide à 37 °C · Formule sans soufre" : "Ultra-steady at 37 °C · Sulfur-free"
-    }
+    ...picked
   ];
   el.innerHTML = items.map(it => {
     const lp = packs[it.tid];
