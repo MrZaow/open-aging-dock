@@ -1170,8 +1170,19 @@ function renderPurchasableAndPacks() {
   if (!DATA) return;
   const fr = (activeLang === "fr");
 
+  const CLINICAL_PHASES_RES = new Set(["otc/nutra", "otc", "nutraceutical", "gras", "launched", "approved", "phase 4", "phase 3", "phase 2/phase 3", "phase 2", "phase 1/phase 2", "phase 1", "early phase 1"]);
+  function formatPhaseRes(phaseVal) {
+    const pl = String(phaseVal || "").trim().toLowerCase();
+    if (!pl) return "";
+    if (fr && pl === "launched") return "Approuvé";
+    if (pl === "otc/nutra" || pl === "otc" || pl === "nutraceutical" || pl === "gras") {
+      return fr ? "Libre-service" : "OTC / Nutra";
+    }
+    return String(phaseVal);
+  }
   const pWrap = document.getElementById("purchasableTableWrap");
-  const pItems = (DATA.purchasable_hits && DATA.purchasable_hits.items) ? DATA.purchasable_hits.items : [];
+  const rawItems = (DATA.purchasable_hits && DATA.purchasable_hits.items) ? DATA.purchasable_hits.items : [];
+  const pItems = rawItems.filter(it => !it.phase || CLINICAL_PHASES_RES.has(String(it.phase).trim().toLowerCase()));
   if (pWrap) {
     if (!pItems.length) {
       pWrap.innerHTML = `<div style="padding:18px;color:var(--muted)">${fr ? "Catalogue en synchronisation…" : "Catalog syncing…"}</div>`;
@@ -1195,7 +1206,9 @@ function renderPurchasableAndPacks() {
                 : `<span class="pill neutral">${fr ? "Synthèse" : "Custom"}</span>`;
               const casStr = it.cas ? `<code>${esc(it.cas)}</code>` : (it.pubchem_cid ? `CID ${it.pubchem_cid}` : "—");
               const vendStr = (it.top_vendors && it.top_vendors.length) ? `<div class="sub-mini">${escHtml(it.top_vendors.slice(0,3).join(", "))}</div>` : "";
-              const vendLink = it.vendors_url ? ` <a href="${escHtml(it.vendors_url)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-dark);font-weight:600;font-size:13px">PubChem ↗</a>` : "";
+              const vendLink = it.vendors_url ? `<a href="${escHtml(it.vendors_url)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-dark);font-weight:600;font-size:13px;white-space:nowrap">PubChem ↗</a>` : "";
+              const phTxt = formatPhaseRes(it.phase);
+              const srcHtml = [escHtml(it.source || ""), phTxt ? `<span style="color:var(--accent-dark);font-weight:600">${escHtml(phTxt)}</span>` : ""].filter(Boolean).join(" · ");
               const scores = `${it.vina_kcal != null ? it.vina_kcal : "-"} / ${it.vinardo_kcal != null ? it.vinardo_kcal : "-"}`;
               const leStr = `${it.le != null ? it.le : "-"} / ${it.lle != null ? it.lle : "-"}`;
               const valBadge = it.md_verdict
@@ -1204,8 +1217,8 @@ function renderPurchasableAndPacks() {
               return `
                 <tr>
                   <td><strong>${escHtml((it.target_id || "").toUpperCase())}</strong></td>
-                  <td><strong>${escHtml(it.name || it.mol_id)}</strong><div class="sub-mini">${escHtml(it.source || "")}</div></td>
-                  <td>${stk} ${casStr}${vendLink}${vendStr}</td>
+                  <td><strong>${escHtml(it.name || it.mol_id)}</strong><div class="sub-mini">${srcHtml}</div></td>
+                  <td><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">${stk} ${casStr}${vendLink}</div>${vendStr}</td>
                   <td class="num">${escHtml(scores)}</td>
                   <td class="num">${escHtml(leStr)}</td>
                   <td>${valBadge}</td>

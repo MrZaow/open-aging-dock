@@ -30,6 +30,7 @@ sys.path.insert(0, str(ROOT_DIR / "tools"))
 sys.path.insert(0, str(Path(RDConfig.RDContribDir) / "SA_Score"))
 
 import sascorer  # type: ignore  # noqa: E402
+from autobalance import _is_clinical_phase  # noqa: E402
 from dock_core import morgan_fp, prepare_ligand_pdbqt, resolve_vina_exe, run_vina_dock  # noqa: E402
 from prepare_targets import add_polar_hydrogens_pdb, pdb_lines_to_pdbqt  # noqa: E402
 from pre_wetlab_3a import _boiled_egg_metrics, _catalog_alerts, chembl_similarity_radar  # noqa: E402
@@ -75,6 +76,7 @@ CORE_FINALISTS: list[dict[str, str]] = [
         "target_id": "15pgdh",
         "mol_id": "BROAD_02565",
         "name": "losmapimod",
+        "phase": "Phase 3",
         "smiles": "Cc1c(F)cc(C(=O)NC2CC2)cc1-c1ccc(C(=O)NCC(C)(C)C)cn1",
     },
     {
@@ -1123,8 +1125,17 @@ def _sourcing_from_retro(retro: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def _catalog_phase_rank(phase: Any) -> int:
+    pl = str(phase or "").strip().lower()
+    if pl in {"otc/nutra", "otc", "nutraceutical", "gras", "launched", "approved", "phase 4"}:
+        return 0
+    if "phase 3" in pl:
+        return 1
+    return 2
+
+
 def build_purchasable_catalog(workers: int = 4, force: bool = False) -> int:
-    """Scan top catalog & validated pearls across targets and cache stock/CAS + Vinardo/LE/LLE."""
+    """Scan OTC & clinical repurposing hits across validated targets and cache stock/CAS + Vinardo/LE/LLE."""
     STATE_DIR.mkdir(parents=True, exist_ok=True)
     cached_by_id: dict[str, dict[str, Any]] = {}
     if PURCHASABLE_PATH.exists():
@@ -1136,20 +1147,24 @@ def build_purchasable_catalog(workers: int = 4, force: bool = False) -> int:
         except Exception:
             cached_by_id = {}
 
-    pool: list[tuple[int, float, dict[str, Any]]] = []
+    pool: list[tuple[int, int, float, dict[str, Any]]] = []
     seen_ids: set[str] = set()
 
-    # Always include core finalists first
+    # Always include clinical core finalists first (skipping legacy de novo benchmarks)
     for cf in CORE_FINALISTS:
+        ph = str(cf.get("phase") or "")
+        if not _is_clinical_phase(ph):
+            continue
         seen_ids.add(cf["id"])
-        pool.append((0, -10.0, {
+        pool.append((0, _catalog_phase_rank(ph), -10.0, {
             "id": cf["id"],
             "target_id": cf["target_id"],
             "target_name": cf["target_id"].upper(),
             "mol_id": cf["mol_id"],
             "name": cf["name"],
             "smiles": cf["smiles"],
-            "source": "Finalist",
+            "source": "BroadHub",
+            "phase": ph,
             "vina_kcal": None,
             "md_verdict": "STABLE_EXPLICIT",
             "audit_verdict": "PROMISING_NOVEL",
@@ -1166,17 +1181,26 @@ def build_purchasable_catalog(workers: int = 4, force: bool = False) -> int:
             tid = str(t.get("target_id") or "")
             tname = str(t.get("name") or tid.upper())
             t_cands: list[tuple[int, int, float, dict[str, Any]]] = []
-            for p in t.get("pearls", []):
+            merged_rows: list[dict[str, Any]] = list(t.get("pearls", []))
+            pearl_ids = {str(x.get("id") or "") for x in merged_rows}
+            for h in t.get("top_hits", []):
+                hid = str(h.get("id") or "")
+                if hid and hid not in pearl_ids:
+                    merged_rows.append(h)
+            for p in merged_rows:
                 pid = str(p.get("id") or "")
                 smi = str(p.get("smiles") or "")
                 if not pid or not smi or pid in seen_ids:
+                    continue
+                ph = str(p.get("phase") or "")
+                if not _is_clinical_phase(ph):
                     continue
                 av = str(p.get("audit_verdict") or "")
                 if av == "REJECTED_CLINICAL_SAFETY":
                     continue
                 mdv = str(p.get("md_verdict") or "")
                 src = str(p.get("source") or "")
-                is_catalog = 0 if ("BroadHub" in src or "ChEMBL" in src or str(p.get("mol_id") or "").startswith("CHEMBL")) else 1
+                ph_rank = _catalog_phase_rank(ph)
                 if mdv == "STABLE_EXPLICIT":
                     tier = 0
                 elif av == "PROMISING_NOVEL":
@@ -1185,8 +1209,8 @@ def build_purchasable_catalog(workers: int = 4, force: bool = False) -> int:
                     tier = 2
                 else:
                     tier = 3
-                sc = float(p.get("consensus_kcal") if p.get("consensus_kcal") is not None else 0.0)
-                t_cands.append((is_catalog, tier, sc, {
+                sc = float(p.get("consensus_kcal") if p.get("consensus_kcal") is not None else (p.get("score_kcal") if p.get("score_kcal") is not None else 0.0))
+                t_cands.append((tier, ph_rank, sc, {
                     "id": pid,
                     "target_id": tid,
                     "target_name": tname,
@@ -1194,17 +1218,18 @@ def build_purchasable_catalog(workers: int = 4, force: bool = False) -> int:
                     "name": str(p.get("name") or pid),
                     "smiles": smi,
                     "source": src,
+                    "phase": ph,
                     "vina_kcal": sc,
                     "md_verdict": mdv or None,
                     "audit_verdict": av or None,
                 }))
             t_cands.sort(key=lambda x: (x[0], x[1], x[2]))
-            for _, tier, sc, item in t_cands[:4]:
+            for tier, ph_rank, sc, item in t_cands[:6]:
                 seen_ids.add(item["id"])
-                pool.append((tier + 1, sc, item))
+                pool.append((tier + 1, ph_rank, sc, item))
 
-    pool.sort(key=lambda x: (x[0], x[1]))
-    selected = [x[2] for x in pool[:24]]
+    pool.sort(key=lambda x: (x[0], x[1], x[2]))
+    selected = [x[3] for x in pool[:24]]
 
     updated = 0
     out_items: list[dict[str, Any]] = []
@@ -1217,6 +1242,7 @@ def build_purchasable_catalog(workers: int = 4, force: bool = False) -> int:
         if not force and cur and cur.get("smiles") == item["smiles"] and cur.get("vinardo_kcal") is not None:
             cur["md_verdict"] = item.get("md_verdict") or cur.get("md_verdict")
             cur["audit_verdict"] = item.get("audit_verdict") or cur.get("audit_verdict")
+            cur["phase"] = item.get("phase") or cur.get("phase") or ""
             out_items.append(cur)
             continue
 
@@ -1277,6 +1303,7 @@ def build_purchasable_catalog(workers: int = 4, force: bool = False) -> int:
             "name": item["name"],
             "smiles": item["smiles"],
             "source": item["source"],
+            "phase": item.get("phase") or "",
             "md_verdict": item.get("md_verdict"),
             "audit_verdict": item.get("audit_verdict"),
             "pubchem_cid": pub.get("pubchem_cid") or 0,
@@ -1296,6 +1323,8 @@ def build_purchasable_catalog(workers: int = 4, force: bool = False) -> int:
 
     out_items.sort(key=lambda x: (
         0 if x.get("in_stock") else 1,
+        0 if x.get("md_verdict") == "STABLE_EXPLICIT" else (1 if x.get("audit_verdict") == "PROMISING_NOVEL" else (2 if x.get("md_verdict") == "STABLE_BINDER" else 3)),
+        _catalog_phase_rank(x.get("phase")),
         float(x.get("dual_consensus_kcal") if x.get("dual_consensus_kcal") is not None else 0.0),
     ))
     catalog_payload = {

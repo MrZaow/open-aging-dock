@@ -460,7 +460,7 @@
         <div class="filter-bar">
           <div class="filter-chips" id="filterChips">
             <button type="button" class="f-chip active" data-filter="all" onclick="setFilter('all')"><span data-i18n="fAll">All</span> <span class="f-count" id="fc-all"></span></button>
-            <button type="button" class="f-chip" data-filter="clinical" onclick="setFilter('clinical')"><span data-i18n="fClinical">Clinical &amp; OTC</span> <span class="f-count" id="fc-clinical"></span></button>
+            <button type="button" class="f-chip" data-filter="accessible" onclick="setFilter('accessible')"><span data-i18n="fAccessible">OTC &amp; Approved</span> <span class="f-count" id="fc-accessible"></span></button>
             <button type="button" class="f-chip" data-filter="validated" onclick="setFilter('validated')"><span data-i18n="fValidated">Validated</span> <span class="f-count" id="fc-validated"></span></button>
           </div>
           <input type="search" class="search-input" id="molSearch" data-i18n-placeholder="searchPlaceholder" placeholder="Search molecule or source…" oninput="onSearchInput()" />
@@ -851,7 +851,7 @@ const I18N = mergeI18n({
     obsPageTitle: "Inspect <em>molecules in 3D.</em>",
     obsPageLead: "Pick a protein target and click any molecule to see how it fits inside the 3D pocket, holds at 37 °C, and scores in AI safety checks.",
     fAll: "All",
-    fClinical: "Clinical & OTC",
+    fAccessible: "OTC & Approved",
     fValidated: "Validated",
     searchPlaceholder: "Search molecule or source…",
     colMol: "Molecule",
@@ -861,6 +861,7 @@ const I18N = mergeI18n({
     posePlaceholder: "Click any molecule with a 3D pose to inspect it in the binding pocket.",
     blockedTabsLink: "paused →",
     emptyFilter: "No molecule matches this filter.",
+    emptyTargetClinical: "Screening OTC supplements and clinical drugs on this target in progress…",
     showingFmt: (a, b, tot) => `${a}–${b} of ${tot} candidate${tot > 1 ? 's' : ''}`,
     prevBtn: "← Prev",
     nextBtn: "Next →",
@@ -874,7 +875,7 @@ const I18N = mergeI18n({
     obsPageTitle: "Inspecter les <em>molécules en 3D.</em>",
     obsPageLead: "Choisissez une cible biologique et cliquez sur une molécule pour voir comment elle s'ajuste en 3D, tient à 37 °C et passe nos vérifications.",
     fAll: "Tous",
-    fClinical: "Cliniques & OTC",
+    fAccessible: "Libre-service & Approuvés",
     fValidated: "Validés",
     searchPlaceholder: "Rechercher molécule ou source…",
     colMol: "Molécule",
@@ -884,6 +885,7 @@ const I18N = mergeI18n({
     posePlaceholder: "Cliquez sur une molécule avec pose 3D pour l'inspecter dans la poche.",
     blockedTabsLink: "en pause →",
     emptyFilter: "Aucune molécule ne correspond à ce filtre.",
+    emptyTargetClinical: "Criblage des compléments libre-service et médicaments cliniques en cours sur cette cible…",
     showingFmt: (a, b, tot) => `${a}–${b} sur ${tot} candidat${tot > 1 ? 's' : ''}`,
     prevBtn: "← Préc.",
     nextBtn: "Suiv. →",
@@ -916,17 +918,18 @@ function renderTabs() {
 function getTierRank(row) {
   if (LAB_READY_OBS[row.id]) return -1;
   if (row.audit_verdict === "PROMISING_NOVEL") return 0;
-  if (row.audit_verdict === "REJECTED_CLINICAL_SAFETY") return 4;
-  if (row.audit_verdict) return 3;
+  if (row.audit_verdict === "REJECTED_CLINICAL_SAFETY") return 6;
+  if (String(row.md_verdict || "").startsWith("STABLE")) return 1;
+  if (isRowAccessible(row)) return 2;
+  if (String(row.phase || "").toLowerCase().includes("phase 3")) return 3;
   const st = String(row.status || "");
-  if (st === "CANDIDAT_3D" || st === "PASS_PEARL" || st === "PEARL") return 1;
-  if (st === "PASS_STRONG_HIT") return 2;
   if (st.startsWith("FAIL_")) return 5;
-  return 3;
+  return 4;
 }
 
 function getSortedRows(trg) {
-  const merged = [...trg.pearls, ...trg.top_hits.filter(h => !trg.pearls.some(p => p.id === h.id))];
+  const merged = [...trg.pearls, ...trg.top_hits.filter(h => !trg.pearls.some(p => p.id === h.id))]
+    .filter(isRowClinical);
   return merged.sort((a, b) => {
     const ra = getTierRank(a);
     const rb = getTierRank(b);
@@ -959,6 +962,7 @@ function setPage(p) {
 }
 
 const CLINICAL_PHASES = new Set(["otc/nutra", "otc", "nutraceutical", "gras", "launched", "approved", "phase 4", "phase 3", "phase 2/phase 3", "phase 2", "phase 1/phase 2", "phase 1", "early phase 1"]);
+const ACCESSIBLE_PHASES = new Set(["otc/nutra", "otc", "nutraceutical", "gras", "launched", "approved", "phase 4"]);
 
 function formatPhaseLabel(phaseVal, fr) {
   const pl = String(phaseVal || "").trim().toLowerCase();
@@ -973,6 +977,10 @@ function isRowClinical(row) {
   return CLINICAL_PHASES.has(String(row.phase || "").trim().toLowerCase());
 }
 
+function isRowAccessible(row) {
+  return ACCESSIBLE_PHASES.has(String(row.phase || "").trim().toLowerCase());
+}
+
 function isRowValidated(row) {
   return !!LAB_READY_OBS[row.id]
     || String(row.md_verdict || "").startsWith("STABLE")
@@ -980,7 +988,7 @@ function isRowValidated(row) {
 }
 
 function rowMatchesFilter(row) {
-  if (activeFilter === "clinical" && !isRowClinical(row)) return false;
+  if (activeFilter === "accessible" && !isRowAccessible(row)) return false;
   if (activeFilter === "validated" && !isRowValidated(row)) return false;
   const q = (document.getElementById("molSearch")?.value || "").trim().toLowerCase();
   if (q) {
@@ -993,7 +1001,7 @@ function rowMatchesFilter(row) {
 function updateFilterCounts(allRows) {
   const counts = {
     all: allRows.length,
-    clinical: allRows.filter(isRowClinical).length,
+    accessible: allRows.filter(isRowAccessible).length,
     validated: allRows.filter(isRowValidated).length
   };
   for (const [k, v] of Object.entries(counts)) {
@@ -1063,7 +1071,8 @@ function renderTable() {
   const summaryEl = document.getElementById("tableSummary");
   const pagerEl = document.getElementById("tablePager");
   if (rows.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="3" style="color:var(--muted)">${escHtml(t("emptyFilter"))}</td></tr>`;
+    const msg = allRows.length === 0 ? t("emptyTargetClinical") : t("emptyFilter");
+    tbody.innerHTML = `<tr><td colspan="3" style="color:var(--muted)">${escHtml(msg)}</td></tr>`;
     if (summaryEl) summaryEl.textContent = "0";
     if (pagerEl) pagerEl.innerHTML = "";
     return;

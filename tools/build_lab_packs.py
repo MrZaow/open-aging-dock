@@ -19,6 +19,11 @@ from rdkit import Chem
 from rdkit.Chem import AllChem
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
+if str(ROOT_DIR / "src") not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR / "src"))
+
+from autobalance import _is_clinical_phase  # noqa: E402
+
 DOCS_DIR = ROOT_DIR / "docs"
 LAB_PACKS_DIR = DOCS_DIR / "lab_packs"
 POSES_DIR = DOCS_DIR / "poses"
@@ -118,16 +123,34 @@ def _mol3d_from_smiles(smiles: str, name: str) -> Chem.Mol | None:
     return out
 
 
+def _pack_phase_rank(phase: Any) -> int:
+    pl = str(phase or "").strip().lower()
+    if pl in {"otc/nutra", "otc", "nutraceutical", "gras", "launched", "approved", "phase 4"}:
+        return 0
+    if "phase 3" in pl:
+        return 1
+    return 2
+
+
 def _select_top_candidates(
     t: dict[str, Any],
     enr_map: dict[str, dict[str, Any]],
     purch_by_id: dict[str, dict[str, Any]],
     limit: int = 15,
 ) -> list[dict[str, Any]]:
-    ranked: list[tuple[int, int, float, dict[str, Any]]] = []
-    for p in t.get("pearls", []):
+    ranked: list[tuple[int, int, int, float, dict[str, Any]]] = []
+    merged: list[dict[str, Any]] = list(t.get("pearls", []))
+    seen = {str(x.get("id") or "") for x in merged}
+    for h in t.get("top_hits", []):
+        hid = str(h.get("id") or "")
+        if hid and hid not in seen:
+            merged.append(h)
+            seen.add(hid)
+    for p in merged:
         pid = str(p.get("id") or "")
         if not pid:
+            continue
+        if not _is_clinical_phase(p.get("phase")):
             continue
         av = str(p.get("audit_verdict") or "")
         if av == "REJECTED_CLINICAL_SAFETY":
@@ -144,11 +167,12 @@ def _select_top_candidates(
             tier = 2
         else:
             tier = 3
+        ph_rank = _pack_phase_rank(p.get("phase"))
         stock_rank = 0 if in_stock else 1
-        sc = float(p.get("consensus_kcal") if p.get("consensus_kcal") is not None else 0.0)
-        ranked.append((tier, stock_rank, sc, p))
-    ranked.sort(key=lambda x: (x[0], x[1], x[2]))
-    return [x[3] for x in ranked[:limit]]
+        sc = float(p.get("consensus_kcal") if p.get("consensus_kcal") is not None else (p.get("score_kcal") if p.get("score_kcal") is not None else 0.0))
+        ranked.append((tier, ph_rank, stock_rank, sc, p))
+    ranked.sort(key=lambda x: (x[0], x[1], x[2], x[3]))
+    return [x[4] for x in ranked[:limit]]
 
 
 def _build_pymol_script(tid: str, primary_pdb: str, pose_files: list[str], pocket_residues: list[str]) -> str:
@@ -210,7 +234,7 @@ def build_lab_packs(
 
     manifest: list[dict[str, Any]] = []
     for t in targets_out:
-        if not t.get("benchmark_passed") or not (t.get("pearls") or []):
+        if not t.get("benchmark_passed") or not (t.get("pearls") or t.get("top_hits")):
             continue
         tid = str(t.get("target_id") or "")
         if not tid:
@@ -219,6 +243,11 @@ def build_lab_packs(
         top_cands = _select_top_candidates(t, finalist_enrichment, purch_by_id, limit=15)
         if not top_cands:
             continue
+        clinical_ids = {
+            str(x.get("id") or "")
+            for x in (list(t.get("pearls") or []) + list(t.get("top_hits") or []))
+            if _is_clinical_phase(x.get("phase"))
+        }
 
         t_json_path = TARGETS_DIR / tid / "target.json"
         t_meta = json.loads(t_json_path.read_text(encoding="utf-8")) if t_json_path.exists() else {}
@@ -296,10 +325,10 @@ def build_lab_packs(
                 if pdb_txt.strip():
                     pose_entries.append((f"poses/{pid}_pose.pdb", pdb_txt))
 
-        # Append SAR mini-panel analogs & negative controls for finalists targeting tid
+        # Append SAR mini-panel analogs & negative controls for clinical finalists targeting tid
         sar_notes: list[str] = []
         for fid, enr in finalist_enrichment.items():
-            if str(enr.get("target_id") or "") != tid:
+            if str(enr.get("target_id") or "") != tid or str(fid) not in clinical_ids:
                 continue
             sar = enr.get("sar_panel") or {}
             lead_name = str(enr.get("name") or fid)
