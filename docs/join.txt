@@ -145,7 +145,7 @@ For contributors who want to run Vina locally, design novel SMILES, edit pipelin
 ======================================================================
 MODE 2: COMPUTER MODE (1 COMMAND — AUTO-DETECTS GPU + CPU)
 ======================================================================
-Lend your computer with 1 single command. Automatically detects if a GPU (NVIDIA, AMD, or Apple Silicon) is available to run OpenMM 37 C MD validations (+25 pts each, clinical repurposing hits first), then runs low-priority CPU 3D docking (+1 pt/100 dockings, +10 pts/pearl) prioritizing ~12k+ approved & Phase 1-3 human clinical drugs (`shard_000_*.tsv`) while leaving 2 CPU cores free:
+Lend your computer with 1 single command. Automatically detects if a GPU (NVIDIA, AMD, or Apple Silicon) is available to run OpenMM 37 C MD validations (+25 pts each, 100% human clinical repurposing hits), then runs low-priority CPU 3D docking (+1 pt/100 dockings, +10 pts/pearl) exclusively across 8,348 approved & Phase 1-3 human clinical drugs (`shard_000_*.tsv`) while leaving 2 CPU cores free:
   - Windows (PowerShell):
       irm https://openaginglab.org/join.ps1 | iex
   - macOS / Linux (Terminal):

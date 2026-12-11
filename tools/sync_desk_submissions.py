@@ -36,7 +36,7 @@ from desk_client import (
 )
 from dock_core import standardize_and_profile
 from enrich_finalists import enrich_finalists
-from verify_candidate import verify_candidate
+from verify_candidate import is_clinical_repurposing_phase, verify_candidate
 
 SUBMISSIONS_DIR = ROOT_DIR / "submissions"
 POSES_DIR = ROOT_DIR / "docs" / "poses"
@@ -468,6 +468,7 @@ def _apply_autobalance_policy_updates() -> tuple[int, dict, tuple]:
         rejected_targets=rejected_targets,
         audited_map=audited_map,
         gpu_md_map=gpu_md_map,
+        repurposing_only=True,
     )
 
     policy_updated = 0
@@ -505,6 +506,7 @@ def main() -> None:
     parser.add_argument("--timeout", type=int, default=300)
     parser.add_argument("--dry-run", action="store_true", help="List pending items without verifying or writing files.")
     parser.add_argument("--force-build", action="store_true", help="Rebuild docs even if no new Desk rows were merged.")
+    parser.add_argument("--include-catalog", action="store_true", help="Also verify non-clinical catalog submissions and AI designs.")
     args = parser.parse_args()
 
     SUBMISSIONS_DIR.mkdir(parents=True, exist_ok=True)
@@ -512,12 +514,27 @@ def main() -> None:
 
     existing_ids = [p.stem for p in SUBMISSIONS_DIR.glob("*.json")]
     target_filter = args.target.strip().lower()
-    fetch_lim = 250 if target_filter else args.limit
+    fetch_lim = 250 if (target_filter or not args.include_catalog) else args.limit
     pending = fetch_pending_submissions(limit=fetch_lim, exclude_ids=existing_ids)
+    if not args.include_catalog:
+        _phase_rank = {
+            "launched": 0,
+            "approved": 0,
+            "phase 4": 0,
+            "phase 3": 1,
+            "phase 2/phase 3": 1,
+            "phase 2": 2,
+            "phase 1/phase 2": 2,
+            "phase 1": 3,
+            "early phase 1": 3,
+        }
+        pending = [r for r in pending if is_clinical_repurposing_phase(r.get("clinical_phase"))]
+        pending.sort(key=lambda r: (_phase_rank.get(str(r.get("clinical_phase") or "").strip().lower(), 9), str(r.get("created_at") or "")))
     if target_filter:
         pending = [
             r for r in pending if str(r.get("target_id") or "").strip().lower() == target_filter
-        ][: args.limit]
+        ]
+    pending = pending[: args.limit]
 
     if args.dry_run:
         pending_gpu = fetch_pending_gpu_md(limit=50, exclude_ids=[])
@@ -559,7 +576,11 @@ def main() -> None:
                 written_files.append(str(out_path.relative_to(ROOT_DIR)))
 
     known_ids = _load_known_pearl_ids()
-    designs_accepted = _verify_pending_ai_designs(existing_ids, args.exhaustiveness, args.timeout, args.workers)
+    designs_accepted = (
+        _verify_pending_ai_designs(existing_ids, args.exhaustiveness, args.timeout, args.workers)
+        if args.include_catalog
+        else 0
+    )
     if designs_accepted > 0:
         known_ids = _load_known_pearl_ids()
     gpu_merged = _merge_pending_gpu_md(known_ids)

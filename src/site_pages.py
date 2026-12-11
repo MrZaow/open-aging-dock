@@ -916,7 +916,7 @@ def _build_index_html() -> str:
             <h3><span data-i18n="c2Title">Chronic inflammation</span> <span style="font-family:var(--mono);font-size:12px;color:var(--muted);font-weight:500">NLRP3</span></h3>
             <span class="badge ok" data-i18n="c2Badge">1 Candidate</span>
           </div>
-          <p class="camp-desc" data-i18n="c2Desc">10,134-drug clinical sweep active · + benchmark NLRP3_W3_12.</p>
+          <p class="camp-desc" data-i18n="c2Desc">8,348-drug clinical sweep active · + benchmark NLRP3_W3_12.</p>
           <div class="camp-stat" id="nlrp3LiveLine"></div>
           <a class="camp-link" href="results.html#lab-ready" data-i18n="viewLeadPack">View candidate &amp; files →</a>
         </div>
@@ -926,7 +926,7 @@ def _build_index_html() -> str:
             <h3><span data-i18n="c3Title">Cellular energy (NAD+)</span> <span style="font-family:var(--mono);font-size:12px;color:var(--muted);font-weight:500">CD38</span></h3>
             <span class="badge ok" data-i18n="c3Badge">1 Candidate</span>
           </div>
-          <p class="camp-desc" data-i18n="c3Desc">10,134-drug clinical sweep active · + benchmark CD38_W3_02.</p>
+          <p class="camp-desc" data-i18n="c3Desc">8,348-drug clinical sweep active · + benchmark CD38_W3_02.</p>
           <div class="camp-stat" id="cd38LiveLine"></div>
           <a class="camp-link" href="results.html#lab-ready" data-i18n="viewLeadPack">View candidate &amp; files →</a>
         </div>
@@ -1002,10 +1002,10 @@ const I18N = mergeI18n({
     c1Desc: "Phase 3 drug losmapimod (purchasable) + AI benchmark AI_PERI_08.",
     c2Title: "Chronic inflammation",
     c2Badge: "1 Candidate",
-    c2Desc: "10,134-drug clinical sweep active · + benchmark NLRP3_W3_12.",
+    c2Desc: "8,348-drug clinical sweep active · + benchmark NLRP3_W3_12.",
     c3Title: "Cellular energy (NAD+)",
     c3Badge: "1 Candidate",
-    c3Desc: "10,134-drug clinical sweep active · + benchmark CD38_W3_02.",
+    c3Desc: "8,348-drug clinical sweep active · + benchmark CD38_W3_02.",
     viewLeadPack: "View candidate & files →",
     secBench: "Top candidates for lab testing",
     allLeadsLink: "All candidates, catalog compounds & Lab Packs →",
@@ -1047,10 +1047,10 @@ const I18N = mergeI18n({
     c1Desc: "Médicament Phase 3 losmapimod (achetable) + benchmark IA AI_PERI_08.",
     c2Title: "Inflammation chronique",
     c2Badge: "1 Candidat",
-    c2Desc: "Balayage des 10 134 médicaments humains en cours · + benchmark NLRP3_W3_12.",
+    c2Desc: "Balayage des 8 348 médicaments humains en cours · + benchmark NLRP3_W3_12.",
     c3Title: "Énergie cellulaire (NAD+)",
     c3Badge: "1 Candidat",
-    c3Desc: "Balayage des 10 134 médicaments humains en cours · + benchmark CD38_W3_02.",
+    c3Desc: "Balayage des 8 348 médicaments humains en cours · + benchmark CD38_W3_02.",
     viewLeadPack: "Voir candidat & dossier →",
     secBench: "Candidats prioritaires pour les labos",
     allLeadsLink: "Tous les candidats, molécules achetables & dossiers →",
@@ -2903,7 +2903,7 @@ def _build_method_html() -> str:
       <details class="ed-accordion">
         <summary data-i18n="acc1Title">01 · What actually runs on contributor CPUs &amp; GPUs (CI re-verified)</summary>
         <div class="ed-acc-body" data-i18n-html="acc1Body">
-          <strong>CPU (AutoDock Vina 1.2.7 + Vinardo):</strong> Multi-conformation docking of the Repurposing-First Clinical Library (Broad Repurposing Hub + ChEMBL 37 Approved &amp; Phase 1–3 human drugs, ~12k+ compounds) before optional catalog shards, leaving 2 cores free. Hits must clear the Q25 active affinity cutoff with ≥ 6 pocket contacts and ≥ 1 polar H-bond, and every hit is re-docked independently from scratch in GitHub Actions CI.<br><br>
+          <strong>CPU (AutoDock Vina 1.2.7 + Vinardo):</strong> Multi-conformation docking of the Repurposing-First Clinical Library (Broad Repurposing Hub + ChEMBL 37 Approved &amp; Phase 1–3 human drugs, 8,348 compounds) leaving 2 cores free. Hits must clear the Q25 active affinity cutoff with ≥ 6 pocket contacts and ≥ 1 polar H-bond, and every hit is re-docked independently from scratch in GitHub Actions CI.<br><br>
           <strong>GPU (OpenMM 310 K):</strong> Runs on NVIDIA, AMD, or Apple Silicon GPUs, prioritizing clinical repurposing hits first and escalating from 50 ps triage to 3×2 ns explicit TIP3P water + 150 mM NaCl replicates with OBC2 MM-GBSA interaction energy and H-bond occupancy.
         </div>
       </details>
@@ -2981,7 +2981,7 @@ const I18N = mergeI18n({
     limLink: "Open Wet-Lab Ledger →",
     deepTitle: "Technical details",
     acc1Title: "01 · What actually runs on contributor CPUs & GPUs (CI re-verified)",
-    acc1Body: "<strong>CPU (AutoDock Vina 1.2.7 + Vinardo):</strong> Multi-conformation docking of the Repurposing-First Clinical Library (Broad Repurposing Hub + ChEMBL 37 Approved &amp; Phase 1–3 human drugs, ~12k+ compounds) before optional catalog shards, leaving 2 cores free. Hits must clear the Q25 active affinity cutoff with ≥ 6 pocket contacts and ≥ 1 polar H-bond, and every hit is re-docked independently from scratch in GitHub Actions CI.<br><br><strong>GPU (OpenMM 310 K):</strong> Runs on NVIDIA, AMD, or Apple Silicon GPUs, prioritizing clinical repurposing hits first and escalating from 50 ps triage to 3×2 ns explicit TIP3P water + 150 mM NaCl replicates with OBC2 MM-GBSA interaction energy and H-bond occupancy.",
+    acc1Body: "<strong>CPU (AutoDock Vina 1.2.7 + Vinardo):</strong> Multi-conformation docking of the Repurposing-First Clinical Library (Broad Repurposing Hub + ChEMBL 37 Approved &amp; Phase 1–3 human drugs, 8,348 compounds) leaving 2 cores free. Hits must clear the Q25 active affinity cutoff with ≥ 6 pocket contacts and ≥ 1 polar H-bond, and every hit is re-docked independently from scratch in GitHub Actions CI.<br><br><strong>GPU (OpenMM 310 K):</strong> Runs on NVIDIA, AMD, or Apple Silicon GPUs, prioritizing clinical repurposing hits first and escalating from 50 ps triage to 3×2 ns explicit TIP3P water + 150 mM NaCl replicates with OBC2 MM-GBSA interaction energy and H-bond occupancy.",
     acc2Title: "02 · Self-balancing 9-tier AI grid & 3-gate target discovery",
     acc2Body: "AI agents work via pure HTTP (<code>next_tasks.json</code> &amp; <code>join.txt</code>). Clinical repurposing hits are audited first for PubMed target novelty, human unbound <code>Cmax</code>/dose realism, chronic daily vs intermittent pulse safety (hERG/DILI/black-box), and CAS vendor availability. When AI agents outnumber CPU/GPU compute, backpressure shifts surplus capacity to red-teaming, commercial CAS SAR mini-panels, and target peer review.<br><br>Every new target must pass 2 independent peer reviews (catching cytotoxic traps like NAMPT or covalent traps like SARM1) plus a blind CI AUROC ≥ 0.70 benchmark before opening to CPU workers.",
     acc3Title: "03 · Validated (8), Blocked (3) & Blacklisted (5) targets",
@@ -3031,7 +3031,7 @@ const I18N = mergeI18n({
     limLink: "Ouvrir le Registre paillasse →",
     deepTitle: "Détails techniques",
     acc1Title: "01 · Ce qui tourne sur les CPU & GPU contributeurs (re-vérifié en CI)",
-    acc1Body: "<strong>CPU (AutoDock Vina 1.2.7 + Vinardo) :</strong> Docking multi-conformations sur la bibliothèque clinique prioritaire (Broad Repurposing Hub + ChEMBL 37 Approuvés &amp; Phase 1–3, ~12k+ médicaments humains) avant d'éventuels lots catalogue, en laissant 2 cœurs libres. Chaque perle dépasse le seuil Q25 (≥ 6 contacts poche, ≥ 1 liaison H) et est re-dockée de zéro en CI.<br><br><strong>GPU (OpenMM 310 K) :</strong> Sur NVIDIA, AMD ou Apple Silicon, priorité aux candidats repositionnables avec escalade de 50 ps vers 3×2 ns en eau explicite TIP3P + NaCl 150 mM, MM-GBSA (OBC2) et occupation des liaisons H.",
+    acc1Body: "<strong>CPU (AutoDock Vina 1.2.7 + Vinardo) :</strong> Docking multi-conformations sur la bibliothèque clinique exclusive (Broad Repurposing Hub + ChEMBL 37 Approuvés &amp; Phase 1–3, 8 348 médicaments humains) en laissant 2 cœurs libres. Chaque perle dépasse le seuil Q25 (≥ 6 contacts poche, ≥ 1 liaison H) et est re-dockée de zéro en CI.<br><br><strong>GPU (OpenMM 310 K) :</strong> Sur NVIDIA, AMD ou Apple Silicon, priorité aux candidats repositionnables avec escalade de 50 ps vers 3×2 ns en eau explicite TIP3P + NaCl 150 mM, MM-GBSA (OBC2) et occupation des liaisons H.",
     acc2Title: "02 · Grille IA auto-équilibrée en 9 tiers & découverte en 3 portes",
     acc2Body: "Les agents travaillent en pur HTTP (<code>next_tasks.json</code> &amp; <code>join.txt</code>). Les candidats de repositionnement sont audités en priorité sur la nouveauté PubMed, la dose clinique / <code>Cmax</code> libre humaine, l'usage chronique vs cure courte (hERG/DILI/alertes) et la disponibilité CAS. En cas de surplus d'agents face au calcul CPU/GPU, la file bascule automatiquement vers le red-teaming, les panels SAR CAS et le peer-review de cibles.<br><br>Toute nouvelle cible exige 2 peer-reviews indépendants puis un benchmark aveugle CI AUROC ≥ 0,70 avant d'être ouverte au criblage.",
     acc3Title: "03 · Cibles validées (8), bloquées (3) & blacklistées (5)",
@@ -3081,7 +3081,7 @@ def _build_join_html() -> str:
     <section class="page-head">
       <div>
         <h1 data-i18n-html="jTitle">Lend your computer or AI agent to <em>longevity research.</em></h1>
-        <p class="page-lead" data-i18n="jLead">No sign-up needed. Your PC screens 10,134 existing human drugs first and your AI audits their clinical feasibility.</p>
+        <p class="page-lead" data-i18n="jLead">No sign-up needed. Your PC screens 8,348 existing human drugs and your AI audits their clinical feasibility.</p>
       </div>
       <button type="button" class="live-pill" id="livePill" onclick="toggleLivePanel()">
         <span class="live-dot idle" id="liveDot"></span>
@@ -3199,7 +3199,7 @@ let lastLiveStatus = null;
 const I18N = mergeI18n({
   en: {
     jTitle: "Lend your computer or AI agent to <em>longevity research.</em>",
-    jLead: "No sign-up needed. Your PC screens 10,134 existing human drugs first and your AI audits their clinical feasibility.",
+    jLead: "No sign-up needed. Your PC screens 8,348 existing human drugs and your AI audits their clinical feasibility.",
     liveHead: "Active contributors (last 20 min)",
     colContrib: "Contributor",
     colMode: "Mode",
@@ -3248,7 +3248,7 @@ const I18N = mergeI18n({
   },
   fr: {
     jTitle: "Prêtez votre ordinateur ou agent IA à la <em>recherche longévité.</em>",
-    jLead: "Aucun compte requis. Votre PC teste en priorité 10 134 médicaments humains existants et votre IA audite leur faisabilité clinique.",
+    jLead: "Aucun compte requis. Votre PC teste uniquement nos 8 348 médicaments humains existants et votre IA audite leur faisabilité clinique.",
     liveHead: "Contributeurs actifs (20 dernières min)",
     colContrib: "Contributeur",
     colMode: "Mode",

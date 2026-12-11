@@ -67,6 +67,7 @@ def _build_gpu_job_queue(
     max_jobs: int = 20,
     allow_explicit: bool = False,
     allowed_targets: list[str] | None = None,
+    repurposing_only: bool = True,
 ) -> list[dict]:
     """Build prioritized 4-stage GPU MD jobs: Stage 4 (3x2ns+MMGBSA) -> Stage 1 (50ps) -> Stage 2 (3x100ps) -> Stage 3 (5ns TIP3P)."""
     gpu_done: dict[str, dict] = {}
@@ -91,6 +92,8 @@ def _build_gpu_job_queue(
     stage4_jobs: list[tuple[int, int, int, float, dict]] = []
 
     for sid, sub in subs.items():
+        if repurposing_only and not is_clinical_repurposing_phase(sub.get("clinical_phase")):
+            continue
         tid = str(sub.get("target_id") or "")
         trank = target_rank.get(tid, 999 if allowed_targets is not None else 0)
         aud_verdict = (audited.get(sid) or {}).get("verdict", "")
@@ -295,14 +298,18 @@ def main() -> None:
     parser.add_argument("--auto-update", action="store_true", help="Restart cleanly on new origin/main commits (code 42 or execv).")
     parser.add_argument("--node-name", default="")
     parser.add_argument("--no-desk", action="store_true")
+    parser.add_argument("--include-catalog", action="store_true", help="Also run GPU MD on non-clinical catalog/de-novo hits (or set OAD_INCLUDE_CATALOG=1).")
     args = parser.parse_args()
     args.auto_update = bool(args.auto_update or os.environ.get("OAD_AUTO_UPDATE", "").strip() == "1")
+    args.include_catalog = bool(args.include_catalog or os.environ.get("OAD_INCLUDE_CATALOG", "").strip() == "1")
+    repurposing_only = not args.include_catalog
     if args.deep:
         args.ps = max(args.ps, 100.0)
         args.replicates = max(args.replicates, 3)
     if args.perpetual:
         args.allow_explicit = True
     args.node_name = (args.node_name or os.environ.get("OAD_NODE", "")).strip() or default_anonymous_node_name(STATE_DIR, mode="gpu")
+    print(f"[gpu-worker] Starting node={args.node_name} | repurposing_only={repurposing_only} | allow_explicit={args.allow_explicit}")
 
     allowed_targets, _ = _resolve_gpu_policy(args.no_desk, args.node_name)
     if allowed_targets == [] and not args.perpetual:
@@ -313,6 +320,7 @@ def main() -> None:
         max_jobs=max(args.max_candidates, 30),
         allow_explicit=args.allow_explicit,
         allowed_targets=allowed_targets,
+        repurposing_only=repurposing_only,
     )
     if not queue and not args.perpetual:
         print("[gpu-worker] All eligible PASS_PEARL candidates already have GPU MD validations.")
@@ -368,6 +376,7 @@ def main() -> None:
                 max_jobs=max(args.max_candidates, 30),
                 allow_explicit=args.allow_explicit,
                 allowed_targets=allowed_targets,
+                repurposing_only=repurposing_only,
             )
             if not queue:
                 if not args.perpetual:

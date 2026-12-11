@@ -49,6 +49,7 @@ def compute_autobalance_plan(
     rejected_targets: list[dict[str, Any]] | None,
     audited_map: dict[str, dict[str, Any]],
     gpu_md_map: dict[str, dict[str, Any]],
+    repurposing_only: bool = False,
 ) -> dict[str, Any]:
     """Compute regime, backpressure caps, tier quotas, and safe policy updates."""
     tel = telemetry if isinstance(telemetry, dict) else {}
@@ -133,7 +134,7 @@ def compute_autobalance_plan(
     else:
         regime = "balanced"
 
-    if pending_designs_total >= MAX_PENDING_DESIGNS_TOTAL:
+    if repurposing_only or pending_designs_total >= MAX_PENDING_DESIGNS_TOTAL:
         de_novo_quota = 0
     elif regime == "ai_surplus":
         de_novo_quota = 3
@@ -238,6 +239,7 @@ def compute_autobalance_plan(
 
     return {
         "regime": regime,
+        "repurposing_only": bool(repurposing_only),
         "active_nodes": {
             "cpu": active_cpu,
             "gpu": active_gpu,
@@ -279,6 +281,7 @@ def build_balanced_ai_tasks(
     pending_proposals: list[dict[str, Any]] | None,
     rejected_targets: list[dict[str, Any]] | None,
     telemetry: dict[str, Any] | None,
+    repurposing_only: bool = False,
 ) -> list[dict[str, Any]]:
     """Build the ordered 8-tier perpetual AI queue honoring autobalance quotas and caps."""
     tel = telemetry if isinstance(telemetry, dict) else {}
@@ -295,7 +298,12 @@ def build_balanced_ai_tasks(
     tasks_out: list[dict[str, Any]] = []
 
     # Tier 1: primary_audit (always top priority)
-    for cand in interleaved_unaudited[: int(quotas.get("primary_audit", 25))]:
+    tier1_pool = (
+        [c for c in interleaved_unaudited if _is_clinical_phase(c.get("phase") or c.get("clinical_phase"))]
+        if repurposing_only
+        else interleaved_unaudited
+    )
+    for cand in tier1_pool[: int(quotas.get("primary_audit", 25))]:
         t_item = {
             "task_key": f"primary_audit:{cand['id']}",
             "task_type": "primary_audit",
@@ -396,6 +404,8 @@ def build_balanced_ai_tasks(
             rep_cnt = report_counts.get(pid, 0)
             phase_val = p.get("phase") or p.get("clinical_phase") or ""
             is_clin = _is_clinical_phase(phase_val)
+            if repurposing_only and not is_clin:
+                continue
             clin_rank = 0 if is_clin else 1
 
             if av in ("PROMISING_NOVEL", "UNCERTAIN_NEEDS_DATA"):
@@ -503,6 +513,10 @@ def build_balanced_ai_tasks(
                             "md_verdict": mdv,
                             "md_rmsd_mean_A": p.get("md_rmsd_mean_A"),
                             "deliverables": [
+                                "Verified CAS / PubChem vendor catalog sourcing (<= 1 week delivery)",
+                                "Clinical PK/dose & unbound Cmax vs IC50 feasibility check (chronic vs pulse regimen)",
+                                "Biochemical IC50/Ki assay protocol & wet-lab test pitch vs reference inhibitor",
+                            ] if is_clin else [
                                 "Concise retrosynthetic route (<= 5 steps) or verified catalog sourcing",
                                 "Commercial building-block availability / CAS / vendor check",
                                 "Biochemical IC50/Ki assay protocol & wet-lab test pitch",

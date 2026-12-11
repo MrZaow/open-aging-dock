@@ -45,7 +45,7 @@ from desk_client import (
 )
 from dock_core import ORGANIC_ELEMENTS, max_tanimoto_to_fps, prepare_ligand_pdbqt, resolve_vina_exe, run_vina_dock, standardize_and_profile
 from prepare_library import build_next_chembl_shards
-from verify_candidate import verify_candidate
+from verify_candidate import is_clinical_repurposing_phase, verify_candidate
 
 TARGETS_DIR = ROOT_DIR / "targets"
 SHARDS_DIR = ROOT_DIR / "data" / "shards"
@@ -218,17 +218,20 @@ def init_db(conn: sqlite3.Connection) -> None:
     conn.commit()
 
 
-def load_shard(shard_path: Path) -> list[dict]:
-    """Read a molecule shard TSV."""
+def load_shard(shard_path: Path, clinical_only: bool = False) -> list[dict]:
+    """Read a molecule shard TSV, optionally filtering strictly to human clinical phases."""
     rows = []
     with shard_path.open("r", encoding="utf-8", newline="") as fh:
         for row in csv.DictReader(fh, delimiter="\t"):
+            phase = row["clinical_phase"]
+            if clinical_only and not is_clinical_repurposing_phase(phase):
+                continue
             rows.append({
                 "mol_id": row["mol_id"],
                 "name": row["name"],
                 "smiles": row["smiles"],
                 "source": row["source"],
-                "clinical_phase": row["clinical_phase"],
+                "clinical_phase": phase,
                 "moa": row.get("moa", ""),
                 "mw": float(row["mw"]),
                 "clogp": float(row["clogp"]),
@@ -764,7 +767,7 @@ def main() -> None:
         batches_done = 0
 
         def _process_pending_ai_designs() -> int:
-            if args.no_desk or args.smoke_test:
+            if args.no_desk or args.smoke_test or not args.include_catalog:
                 return 0
             designs = fetch_pending_designs(limit=8)
             if not designs:
@@ -899,7 +902,7 @@ def main() -> None:
                     claimed_name = claim_shard(tid, candidate_names, args.node_name, state_dir=STATE_DIR)
                     if claimed_name and claimed_name in shard_by_name:
                         sp_claimed = shard_by_name[claimed_name]
-                        rows_claimed = load_shard(sp_claimed)
+                        rows_claimed = load_shard(sp_claimed, clinical_only=(not args.include_catalog))
                         done_claimed = {
                             r[0]
                             for r in conn.execute(
@@ -915,7 +918,7 @@ def main() -> None:
 
                 while not undocked and shard_cursor[tid] < len(shards):
                     sp = shards[shard_cursor[tid]]
-                    rows = load_shard(sp)
+                    rows = load_shard(sp, clinical_only=(not args.include_catalog))
                     done_ids = {
                         r[0]
                         for r in conn.execute(

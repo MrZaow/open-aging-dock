@@ -268,13 +268,56 @@ def test_target_peer_review_priority() -> None:
     assert tasks[0]["task_key"] == "target_peer_review:prop_fap_1234abcd:r2"
 
 
+def test_repurposing_only_mode() -> None:
+    targets = _sample_targets()
+    # Tag one pearl as clinical Launched and leave others without clinical phase
+    targets[0]["pearls"][0]["phase"] = "Launched"
+    targets[0]["pearls"][1]["phase"] = "Catalog"
+    targets[0]["pearls"][2]["phase"] = "AI Design"
+    targets[1]["pearls"][0]["phase"] = "Phase 3"
+    for idx in range(1, 5):
+        targets[1]["pearls"][idx]["phase"] = "Preclinical"
+
+    telemetry = {
+        "active_cpu": 1,
+        "active_gpu": 1,
+        "active_agent": 2,
+        "pending_designs_total": 0,
+        "policy": [
+            {"target_id": "cd38", "enabled": True, "gpu_enabled": True, "priority": 100, "docked_cap": 30000, "docked_total": 5000},
+            {"target_id": "hsd11b1", "enabled": True, "gpu_enabled": False, "priority": 80, "docked_cap": 20000, "docked_total": 1000},
+        ],
+    }
+    plan = compute_autobalance_plan(telemetry, targets, [], [], {}, {}, repurposing_only=True)
+    assert plan["repurposing_only"] is True
+    assert plan["quotas"]["de_novo_design"] == 0
+
+    unaudited = [
+        {"id": "cd38_CATALOG1", "target_id": "cd38", "phase": "Catalog"},
+        {"id": "cd38_BROAD1", "target_id": "cd38", "phase": "Launched"},
+        {"id": "hsd11b1_PRE1", "target_id": "hsd11b1", "phase": "Preclinical"},
+    ]
+    tasks = build_balanced_ai_tasks(plan, unaudited, targets, [], [], telemetry, repurposing_only=True)
+    for t in tasks:
+        assert t["task_type"] != "de_novo_design"
+        if t["task_type"] in ("primary_audit", "red_team_audit", "deep_red_team", "synthesis_dossier", "sar_panel"):
+            ph = str(t.get("phase") or "").strip().lower()
+            assert ph in ("launched", "phase 3", "phase 2", "phase 1"), f"Non-clinical task leaked: {t}"
+        if t["task_type"] == "primary_audit":
+            assert "clinical_audit_checklist" in t
+    task_types = {t["task_type"] for t in tasks}
+    assert "primary_audit" in task_types
+    assert "target_unblock" in task_types
+
+
 def main() -> None:
     test_5x_ai_surplus_and_saturation()
     test_extreme_design_spam_hard_cut()
     test_cpu_surplus_low_reserve_and_empty_reserve_bump()
     test_gpu_surplus_and_auto_promote()
     test_target_peer_review_priority()
-    print("All 5 autobalance test scenarios PASSED.")
+    test_repurposing_only_mode()
+    print("All 6 autobalance test scenarios PASSED.")
 
 
 if __name__ == "__main__":

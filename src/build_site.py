@@ -8,6 +8,7 @@ if os.name == "nt":
     os.environ.setdefault("OPENBLAS_CORETYPE", "SANDYBRIDGE")
 
 import argparse
+import csv
 import json
 import sqlite3
 import sys
@@ -429,13 +430,20 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
     )[:25]
 
     clinical_library_size = 0
+    clinical_library_by_phase = {"Launched": 0, "Phase 3": 0, "Phase 2": 0, "Phase 1": 0}
     shards_dir = ROOT_DIR / "data" / "shards"
     if shards_dir.exists():
         for sp in sorted(shards_dir.glob("shard_000_*.tsv")):
             try:
-                with sp.open("r", encoding="utf-8", errors="replace") as fh:
-                    n_lines = sum(1 for ln in fh if ln.strip())
-                clinical_library_size += max(0, n_lines - 1)
+                with sp.open("r", encoding="utf-8", errors="replace", newline="") as fh:
+                    for row in csv.DictReader(fh, delimiter="\t"):
+                        ph = row.get("clinical_phase") or ""
+                        if not is_clinical_repurposing_phase(ph):
+                            continue
+                        clinical_library_size += 1
+                        bkt = _norm_clinical_bucket(ph)
+                        if bkt:
+                            clinical_library_by_phase[bkt] += 1
             except Exception:
                 pass
 
@@ -445,6 +453,7 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
         "clinical_by_phase": clinical_by_phase,
         "multitarget_clinical_drugs": multitarget_clinical_drugs,
         "clinical_library_size": clinical_library_size,
+        "clinical_library_by_phase": clinical_library_by_phase,
     }
 
     contributors_static = [
@@ -472,6 +481,7 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
         rejected_targets=rejected_targets,
         audited_map=audited_map,
         gpu_md_map=gpu_md_map,
+        repurposing_only=True,
     )
     autobalance_summary = {
         k: v for k, v in autobalance_plan.items() if k != "policy_recommendations"
@@ -525,6 +535,8 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
         t_list: list[dict] = []
         for p in t.get("pearls", []):
             if p["id"] in audited_map:
+                continue
+            if not is_clinical_repurposing_phase(p.get("phase")):
                 continue
             t_list.append({
                 "id": p["id"],
@@ -594,6 +606,7 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
         pending_proposals=pending_proposals,
         rejected_targets=rejected_targets,
         telemetry=queue_telemetry,
+        repurposing_only=True,
     )
 
     next_tasks_payload = {
