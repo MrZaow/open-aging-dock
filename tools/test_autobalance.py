@@ -291,6 +291,11 @@ def test_repurposing_only_mode() -> None:
     plan = compute_autobalance_plan(telemetry, targets, [], [], {}, {}, repurposing_only=True)
     assert plan["repurposing_only"] is True
     assert plan["quotas"]["de_novo_design"] == 0
+    recs = plan.get("policy_recommendations") or []
+    assert any(
+        r.get("target_id") == "hsd11b1" and (r.get("patch") or {}).get("gpu_enabled") is True
+        for r in recs
+    ), f"Expected immediate GPU auto-enable recommendation for hsd11b1, got {recs}"
 
     unaudited = [
         {"id": "cd38_CATALOG1", "target_id": "cd38", "phase": "Catalog"},

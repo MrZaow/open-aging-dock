@@ -192,27 +192,55 @@ def compute_autobalance_plan(
         if bool(row.get("gpu_enabled")):
             continue
         t_obj = targets_by_id[tid]
-        non_rejected_pearls = 0
-        for p in t_obj.get("pearls", []):
-            pid = str(p.get("id") or "")
-            verdict = (audited_map.get(pid) or {}).get("verdict") or p.get("audit_verdict") or ""
-            if verdict != "REJECTED_CLINICAL_SAFETY":
-                non_rejected_pearls += 1
         docked = int(row.get("docked_total") or 0)
         cap = int(row.get("docked_cap") or 0)
-        if non_rejected_pearls >= 3 and (
-            docked >= 5000 or (cap > 0 and docked >= cap) or regime == "gpu_surplus"
-        ):
-            policy_recommendations.append(
-                {
-                    "target_id": tid,
-                    "patch": {"gpu_enabled": True},
-                    "reason": (
-                        f"Auto-enable GPU MD: {non_rejected_pearls} non-rejected pearls, "
-                        f"docked={docked}, regime={regime}"
-                    ),
-                }
-            )
+        if repurposing_only:
+            merged_rows: list[dict[str, Any]] = list(t_obj.get("pearls", []))
+            seen_pids = {str(p.get("id") or "") for p in merged_rows}
+            for h in t_obj.get("top_hits", []):
+                hid = str(h.get("id") or "")
+                if hid and hid not in seen_pids:
+                    merged_rows.append(h)
+                    seen_pids.add(hid)
+            non_rejected_clinical = 0
+            for p in merged_rows:
+                if not _is_clinical_phase(p.get("phase")):
+                    continue
+                pid = str(p.get("id") or "")
+                verdict = (audited_map.get(pid) or {}).get("verdict") or p.get("audit_verdict") or ""
+                if verdict != "REJECTED_CLINICAL_SAFETY":
+                    non_rejected_clinical += 1
+            if non_rejected_clinical >= 1:
+                policy_recommendations.append(
+                    {
+                        "target_id": tid,
+                        "patch": {"gpu_enabled": True},
+                        "reason": (
+                            f"Auto-enable GPU MD (repurposing): {non_rejected_clinical} clinical/OTC candidate(s), "
+                            f"docked={docked}, regime={regime}"
+                        ),
+                    }
+                )
+        else:
+            non_rejected_pearls = 0
+            for p in t_obj.get("pearls", []):
+                pid = str(p.get("id") or "")
+                verdict = (audited_map.get(pid) or {}).get("verdict") or p.get("audit_verdict") or ""
+                if verdict != "REJECTED_CLINICAL_SAFETY":
+                    non_rejected_pearls += 1
+            if non_rejected_pearls >= 3 and (
+                docked >= 5000 or (cap > 0 and docked >= cap) or regime == "gpu_surplus"
+            ):
+                policy_recommendations.append(
+                    {
+                        "target_id": tid,
+                        "patch": {"gpu_enabled": True},
+                        "reason": (
+                            f"Auto-enable GPU MD: {non_rejected_pearls} non-rejected pearls, "
+                            f"docked={docked}, regime={regime}"
+                        ),
+                    }
+                )
 
     if len(reserve_targets) == 0:
         enabled_capped = [
