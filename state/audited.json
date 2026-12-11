@@ -5491,5 +5491,230 @@
     "audited_by": "agent-8df1e0",
     "agent_tool": "claude-code",
     "model": "claude-opus-5"
+  },
+  "nnmt_CHEMBL105687": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "No <100 nM ChEMBL value (CA II recorded as ND, PMID 1920359), but primary arylsulfonamide carbonic-anhydrase warhead and labile plasma acetate ester require CA I/II counter-screen, stability, and NNMT IC50 data.",
+    "dossier_path": "dossiers/nnmt_CHEMBL105687.md",
+    "audited_at_utc": "2026-12-10T20:28:40.188453+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "Gemini"
+  },
+  "maob_CHEMBL108653": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "No <100 nM ChEMBL off-targets, but 5 PubChem qHTS hits (1.58-89.1 uM, CHEMBL1201862), N,N-diacylhydrazine DILI/frequent-hitter alerts, and missing MAO-B/A, hERG, and Ames data require counter-screening.",
+    "dossier_path": "dossiers/maob_CHEMBL108653.md",
+    "audited_at_utc": "2026-12-10T20:28:19.222865+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "Gemini"
+  },
+  "hsd11b1_CHEMBL109841": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Confirmed potent 9-alpha-fluorinated corticosteroid agonist (17.7x hydrocortisone potency in vivo, PMID 6827553); directly opposes 11-beta-HSD1 inhibition and causes severe systemic glucocorticoid/mineralocorticoid toxicity.",
+    "dossier_path": "dossiers/hsd11b1_CHEMBL109841.md",
+    "audited_at_utc": "2026-12-10T20:27:45.440942+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "Gemini"
+  },
+  "ephx2_CHEMBL110481": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Confirmed potent human retinoic acid receptor (RAR) ligand (IC50 = 19.0 nM, functional ED1/3 = 0.9 nM; PMID 7636879) with high lipophilicity (ALogP 5.79), failing the <100 nM off-target safety gate.",
+    "dossier_path": "dossiers/ephx2_CHEMBL110481.md",
+    "audited_at_utc": "2026-12-10T20:27:15.392103+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "Gemini"
+  },
+  "15pgdh_CHEMBL19590": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Potent human NMDA GRIN1/GRIN2B antagonist (0.1x ifenprodil IC50 on human NR1/NR2B, PMID 20692832; 142 nM rat NR2B, PMID 14980668) with BBB-permeant PSA 52.15 and propargylamine/hERG alerts; fails off-target CNS safety gate.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL19590.md",
+    "audited_at_utc": "2026-12-10T20:26:53.921403+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "Gemini"
+  },
+  "cd38_BROAD_00748": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "BMS-754807 (CHEMBL575448, Phase 2 oncology kinase drug; PMID 19778024) inhibits human IGF-1R at 2.0 nM and AKT1 at 22.0 nM, failing the <100 nM off-target safety gate with metabolic/cytotoxic risk.",
+    "dossier_path": "dossiers/cd38_BROAD_00748.md",
+    "audited_at_utc": "2026-12-10T20:26:19.095762+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "Gemini"
+  },
+  "nlrp3_CHEMBL11988": {
+    "verdict": "PROMISING_NOVEL",
+    "one_line_reason": "Novel NLRP3 sulfonylurea chromene-pyridone (max Tanimoto 0.2632, QED 0.73) validated STABLE_BINDER in MD (1.407 A, -41.41 kcal/mol) with no <1 uM ChEMBL off-targets (rat SUR2A Kd = 5.62 uM, PMID 11855989); counter-screen SUR1/2.",
+    "dossier_path": "dossiers/nlrp3_CHEMBL11988.md",
+    "audited_at_utc": "2026-12-10T20:25:31.022408+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "Gemini"
+  },
+  "nnmt_CHEMBL102587": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "No <100 nM ChEMBL off-targets and 8 polar contacts in NNMT, but PMID 2857792 shows 0% oral activity at 100 mg/kg p.o. in rats plus a formanilide-to-aniline metabolic alert; needs NNMT IC50, Ames, and PK data.",
+    "dossier_path": "dossiers/nnmt_CHEMBL102587.md",
+    "audited_at_utc": "2026-12-10T20:24:58.46143+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "Gemini"
+  },
+  "maob_CHEMBL4300673": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "No <100 nM ChEMBL off-targets (only 9.13 uM human AChE, PMID 39243456), but PSA 20.31 and ALogP 4.98 on a basic benzylpiperidine alpha-aminoketone carry strong hERG/CYP2D6/sigma-1 risk; needs MAO-B/A and hERG data.",
+    "dossier_path": "dossiers/maob_CHEMBL4300673.md",
+    "audited_at_utc": "2026-12-10T20:24:37.439366+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "Gemini"
+  },
+  "hsd11b1_CHEMBL111080": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Confirmed active synthetic corticosteroid agonist with 3.0x hydrocortisone potency in vivo (PMID 6827553); directly opposes 11-beta-HSD1 inhibition and carries Cushingoid/sarcopenic/metabolic glucocorticoid toxicity.",
+    "dossier_path": "dossiers/hsd11b1_CHEMBL111080.md",
+    "audited_at_utc": "2026-12-10T20:21:18.340995+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "Gemini"
+  },
+  "ephx2_CHEMBL101048": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Confirmed broad-spectrum 1-phenyl-6-fluoroquinolone antibiotic (E. coli MIC 0.4 ug/mL, P. aeruginosa/S. aureus 1.6 ug/mL; PMID 7636859), unsuitable for chronic sEH longevity dosing due to microbiome/AMR and fluoroquinolone class toxicities.",
+    "dossier_path": "dossiers/ephx2_CHEMBL101048.md",
+    "audited_at_utc": "2026-12-10T20:20:57.224269+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "Gemini"
+  },
+  "15pgdh_CHEMBL19945": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Strong 15-PGDH MD (STABLE_BINDER, 0.866 A) and no <100 nM ChEMBL off-targets, but confirmed 481 nM rat NMDA NR2B binding (PMID 14980668), propargylamine bioactivation, and basic-amine hERG risk need counter-screening.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL19945.md",
+    "audited_at_utc": "2026-12-10T20:20:40.391075+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "Gemini"
+  },
+  "cd38_CHEMBL41407": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Confirmed broad-spectrum 1-(4-fluorophenyl)fluoroquinolone antibiotic (S. aureus MIC 0.2 ug/mL, E. coli 1.56 ug/mL; PMID 3934382), unsuitable for chronic longevity dosing due to microbiome/AMR and fluoroquinolone class toxicities.",
+    "dossier_path": "dossiers/cd38_CHEMBL41407.md",
+    "audited_at_utc": "2026-12-10T20:20:16.348908+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "Gemini"
+  },
+  "nlrp3_CHEMBL23620": {
+    "verdict": "PROMISING_NOVEL",
+    "one_line_reason": "STABLE_BINDER in NLRP3 MD (1.518 A, -37.99 kcal/mol) with clean Ro5/QED (0.69, ALogP 2.50) and no <1 uM ChEMBL off-targets (only weak 6.2-35.5 uM muscarinic M1-M4 allosteric binding, PMID 11881995).",
+    "dossier_path": "dossiers/nlrp3_CHEMBL23620.md",
+    "audited_at_utc": "2026-12-10T20:19:53.508751+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "Gemini"
+  },
+  "nnmt_CHEMBL104070": {
+    "verdict": "PROMISING_NOVEL",
+    "one_line_reason": "Clean Ro3 fragment (QED 0.78, max Tanimoto 0.25, 6 polar contacts in NNMT) with no <100 nM ChEMBL off-targets (only weak 88 uM on prostatic acid phosphatase, CHEMBL1128966) and no structural alerts.",
+    "dossier_path": "dossiers/nnmt_CHEMBL104070.md",
+    "audited_at_utc": "2026-12-10T20:19:24.697481+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "Gemini"
+  },
+  "maob_CHEMBL96205": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "No <100 nM single-target IC50, but confirmed 340 nM human mixed leukocyte immunosuppression (PMID 9873623) and 4-trifluoromethylanilide risk require MAO-B/A, DHODH/cytotoxicity, and hERG counter-screens.",
+    "dossier_path": "dossiers/maob_CHEMBL96205.md",
+    "audited_at_utc": "2026-12-10T20:18:57.496169+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "Gemini"
+  },
+  "hsd11b1_CHEMBL104218": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Confirmed potent 28.8 nM (and 95.2 nM) steroid 5-alpha-reductase off-target inhibition (CHEMBL1129816) on an ALogP 5.02 steroid-dione scaffold, failing the <100 nM safety gate with endocrine/teratogenic liability.",
+    "dossier_path": "dossiers/hsd11b1_CHEMBL104218.md",
+    "audited_at_utc": "2026-12-10T20:18:35.707411+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "Gemini"
+  },
+  "ephx2_CHEMBL4301136": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "No <100 nM off-targets in ChEMBL (100% analog CHEMBL4175341 only shows 19.2 uM Mtb MIC50), but cycloguanil-like dihydrotriazine DHFR pharmacophore and absent sEH/DHFR/hERG data require counter-screening.",
+    "dossier_path": "dossiers/ephx2_CHEMBL4301136.md",
+    "audited_at_utc": "2026-12-10T20:18:13.393759+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "Gemini"
+  },
+  "15pgdh_CHEMBL19929": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Strong 15-PGDH MD (STABLE_BINDER, 1.438 A) and rat NR2B IC50 > 1000 nM (PMID 14980668), but basic fluorobenzylpiperidine hERG risk (ALogP 4.49) and aryl-alkyne alert need hERG, 15-PGDH, and >10 uM NR2B data.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL19929.md",
+    "audited_at_utc": "2026-12-10T20:17:30.169977+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "Gemini"
+  },
+  "cd38_CHEMBL58765": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Confirmed 3.162 nM human 5-HT2C (CHEMBL225) and 125.89 nM 5-HT2B (CHEMBL1833) GPCR off-target binding plus 1.2 mg/kg in vivo rat CNS activity (PMID 10969986), failing the <100 nM safety gate.",
+    "dossier_path": "dossiers/cd38_CHEMBL58765.md",
+    "audited_at_utc": "2026-12-10T20:17:00.265306+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "Gemini"
+  },
+  "nlrp3_CHEMBL27790": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Strong NLRP3 MD (STABLE_BINDER, 1.517 A) and no <100 nM ChEMBL off-targets, but confirmed rat MES anticonvulsant activity (ED50 18.1 mg/kg; NaV-blocker PMID 11170622) on a basic morphinan core needs NaV/hERG/opioid counter-screens.",
+    "dossier_path": "dossiers/nlrp3_CHEMBL27790.md",
+    "audited_at_utc": "2026-12-10T20:14:34.829+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "Gemini"
+  },
+  "nnmt_CHEMBL122750": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Confirmed potent 22.91 nM human MAO-B (CHEMBL2039) and 501.19 nM human MAO-A (CHEMBL1951) off-target inhibition in ChEMBL (PMID 15203146), failing the <100 nM off-target safety gate.",
+    "dossier_path": "dossiers/nnmt_CHEMBL122750.md",
+    "audited_at_utc": "2026-12-10T20:13:57.369517+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "Gemini"
+  },
+  "maob_CHEMBL108888": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "No <100 nM human off-target, but 400 nM Pfmrk (CDK7 homolog) activity (PMID 20627564), N,N-diacylhydrazine DILI/hydrolysis alert, and missing MAO-B/A, human CDK, and hERG data.",
+    "dossier_path": "dossiers/maob_CHEMBL108888.md",
+    "audited_at_utc": "2026-12-10T20:13:27.762763+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "Gemini"
+  },
+  "hsd11b1_CHEMBL111792": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Moderate 430 nM rat GABA-A TBPS off-target (10.12x PAM at 10 uM) on an anesthetic neurosteroid scaffold (PMID 10966737) with low PSA (40.54) and no human HSD1/HSD2, GABA-A, or hERG data.",
+    "dossier_path": "dossiers/hsd11b1_CHEMBL111792.md",
+    "audited_at_utc": "2026-12-10T20:12:40.93092+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "Gemini"
+  },
+  "ephx2_CHEMBL95277": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "No <100 nM ChEMBL off-targets, but PMID 10956193 shows CNS anticonvulsant/AMPA-class scaffold with narrow mouse PI=2.2 plus aniline and methylenedioxy alerts; needs hERG, AMPA, Ames, and sEH IC50 data.",
+    "dossier_path": "dossiers/ephx2_CHEMBL95277.md",
+    "audited_at_utc": "2026-12-10T20:11:59.674341+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "Gemini"
   }
 }
