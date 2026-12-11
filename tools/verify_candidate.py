@@ -34,6 +34,10 @@ VINA_EXE = resolve_vina_exe(ROOT_DIR)
 _CHEMBL_ID_RE = re.compile(r"^CHEMBL\d+$", re.IGNORECASE)
 
 CLINICAL_REPURPOSING_PHASES = {
+    "otc/nutra",
+    "otc",
+    "nutraceutical",
+    "gras",
     "launched",
     "approved",
     "phase 4",

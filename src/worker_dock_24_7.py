@@ -648,9 +648,10 @@ def main() -> None:
 
     all_shards = sorted(SHARDS_DIR.glob("shard_*.tsv"))
     clinical_priority = {
-        "shard_000_approved.tsv": 0,
-        "shard_000_clinical_p4.tsv": 1,
-        "shard_000_clinical_p123.tsv": 2,
+        "shard_000_otc_nutra.tsv": 0,
+        "shard_000_approved.tsv": 1,
+        "shard_000_clinical_p4.tsv": 2,
+        "shard_000_clinical_p123.tsv": 3,
     }
     clinical_shards = sorted(
         [s for s in all_shards if s.name.startswith("shard_000_")],
@@ -945,7 +946,7 @@ def main() -> None:
                 progressed_any = True
                 pool = undocked
                 if args.clinical_first:
-                    for tier in ("launched", "phase 3", "phase 2/phase 3", "phase 2", "phase 1/phase 2", "phase 1"):
+                    for tier in ("otc/nutra", "launched", "phase 3", "phase 2/phase 3", "phase 2", "phase 1/phase 2", "phase 1"):
                         tier_rows = [
                             r for r in undocked
                             if str(r.get("clinical_phase", "")).strip().lower() == tier

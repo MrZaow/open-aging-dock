@@ -294,6 +294,7 @@ def test_repurposing_only_mode() -> None:
 
     unaudited = [
         {"id": "cd38_CATALOG1", "target_id": "cd38", "phase": "Catalog"},
+        {"id": "cd38_NUTRA1", "target_id": "cd38", "phase": "OTC/Nutra"},
         {"id": "cd38_BROAD1", "target_id": "cd38", "phase": "Launched"},
         {"id": "hsd11b1_PRE1", "target_id": "hsd11b1", "phase": "Preclinical"},
     ]
@@ -302,12 +303,15 @@ def test_repurposing_only_mode() -> None:
         assert t["task_type"] != "de_novo_design"
         if t["task_type"] in ("primary_audit", "red_team_audit", "deep_red_team", "synthesis_dossier", "sar_panel"):
             ph = str(t.get("phase") or "").strip().lower()
-            assert ph in ("launched", "phase 3", "phase 2", "phase 1"), f"Non-clinical task leaked: {t}"
+            assert ph in ("otc/nutra", "launched", "phase 3", "phase 2", "phase 1"), f"Non-clinical task leaked: {t}"
         if t["task_type"] == "primary_audit":
-            assert "clinical_audit_checklist" in t
+            chk = " ".join(t.get("clinical_audit_checklist") or [])
+            assert "Oral bioavailability" in chk, f"Missing oral bioavailability check: {chk}"
     task_types = {t["task_type"] for t in tasks}
     assert "primary_audit" in task_types
     assert "target_unblock" in task_types
+    primary_audits = [t for t in tasks if t["task_type"] == "primary_audit"]
+    assert any(t.get("phase") == "OTC/Nutra" for t in primary_audits)
 
 
 def main() -> None:

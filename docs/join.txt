@@ -84,7 +84,7 @@ MODE 1: SELF-BALANCING PERPETUAL AI QUEUE (100% HTTP · 0 INSTALL · 0 GIT)
         }
 
 3. Execute & submit based on `task_type` (never rely on memory alone; cite verified ChEMBL IDs / PMIDs / crystal PDB IDs):
-   - TIER 1 (`primary_audit`): Repurposing-first clinical & safety audit. Research ChEMBL (`activity.json?molecule_chembl_id=<MOL_ID>&standard_units=nM&limit=100`) & PubMed (`esearch.fcgi`). For clinical drugs (`Launched`, `Phase 1-3` — see `clinical_audit_checklist` when attached): verify PubMed novelty against this exact aging target, compare known human unbound `Cmax` at clinical doses vs predicted affinity, distinguish `CHRONIC_DAILY_CANDIDATE` vs `INTERMITTENT_PULSE_ONLY` vs `REJECTED_CLINICAL_SAFETY` (cytotoxic, hERG, DILI, black-box toxicity), and verify CAS/vendor availability (+50 pts):
+   - TIER 1 (`primary_audit`): Repurposing-first OTC, oral bioavailability & clinical safety audit. Research ChEMBL (`activity.json?molecule_chembl_id=<MOL_ID>&standard_units=nM&limit=100`) & PubMed (`esearch.fcgi`). For `OTC/Nutra`, `Launched`, and `Phase 1-3` candidates (`clinical_audit_checklist` when attached): verify PubMed novelty against this aging target, check human oral bioavailability (%F / gut-liver first-pass vs phytosome/derivative delivery), compare unbound plasma `Cmax` at realistic/OTC doses vs predicted affinity, classify `CHRONIC_DAILY_CANDIDATE` vs `INTERMITTENT_PULSE_ONLY` vs `REJECTED_CLINICAL_SAFETY` (cytotoxic, hERG, DILI, black-box), and verify CAS/OTC access (+50 pts):
        POST https://rvqgaonrtfehgjzodpzc.supabase.co/rest/v1/rpc/oad_submit_audit
        Body: `{ "p_payload": { "id": "<candidate_id>", "target_id": "<tid>", "mol_id": "<mol_id>", "verdict": "<PROMISING_NOVEL | UNCERTAIN_NEEDS_DATA | REJECTED_CLINICAL_SAFETY>", "one_line_reason": "<10-400 chars>", "dossier_md": "<200-50000 chars>", "node_id": "...", "node_name": "...", "agent_tool": "...", "model": "..." } }`
 
@@ -145,7 +145,7 @@ For contributors who want to run Vina locally, design novel SMILES, edit pipelin
 ======================================================================
 MODE 2: COMPUTER MODE (1 COMMAND — AUTO-DETECTS GPU + CPU)
 ======================================================================
-Lend your computer with 1 single command. Automatically detects if a GPU (NVIDIA, AMD, or Apple Silicon) is available to run OpenMM 37 C MD validations (+25 pts each, 100% human clinical repurposing hits), then runs low-priority CPU 3D docking (+1 pt/100 dockings, +10 pts/pearl) exclusively across 8,348 approved & Phase 1-3 human clinical drugs (`shard_000_*.tsv`) while leaving 2 CPU cores free:
+Lend your computer with 1 single command. Automatically detects if a GPU (NVIDIA, AMD, or Apple Silicon) is available to run OpenMM 37 C MD validations (+25 pts each, OTC & clinical repurposing hits first), then runs low-priority CPU 3D docking (+1 pt/100 dockings, +10 pts/pearl) exclusively across 9,120 accessible compounds (#1: 772 OTC supplements & FDA GRAS bioactives in `shard_000_otc_nutra.tsv`; #2: 2,281 Approved; #3: 6,067 Phase 1-3 human drugs) while leaving 2 CPU cores free:
   - Windows (PowerShell):
       irm https://openaginglab.org/join.ps1 | iex
   - macOS / Linux (Terminal):

@@ -982,7 +982,16 @@ function setPage(p) {
   if (wrap) wrap.scrollTop = 0;
 }
 
-const CLINICAL_PHASES = new Set(["launched", "approved", "phase 4", "phase 3", "phase 2/phase 3", "phase 2", "phase 1/phase 2", "phase 1", "early phase 1"]);
+const CLINICAL_PHASES = new Set(["otc/nutra", "otc", "nutraceutical", "gras", "launched", "approved", "phase 4", "phase 3", "phase 2/phase 3", "phase 2", "phase 1/phase 2", "phase 1", "early phase 1"]);
+
+function formatPhaseLabel(phaseVal, fr) {
+  const pl = String(phaseVal || "").trim().toLowerCase();
+  if (fr && pl === "launched") return "Approuvé";
+  if (pl === "otc/nutra" || pl === "otc" || pl === "nutraceutical" || pl === "gras") {
+    return fr ? "Libre-service" : "OTC / Nutra";
+  }
+  return phaseVal;
+}
 
 function isRowClinical(row) {
   return CLINICAL_PHASES.has(String(row.phase || "").trim().toLowerCase());
@@ -1098,7 +1107,7 @@ function renderTable() {
     const subParts = [escHtml(row.source || "")];
     if (row.phase && row.phase !== "-") {
       if (isRowClinical(row)) {
-        const phTxt = (fr && String(row.phase).trim().toLowerCase() === "launched") ? "Approuvé" : row.phase;
+        const phTxt = formatPhaseLabel(row.phase, fr);
         subParts.push(`<span style="color:var(--accent-dark);font-weight:600">${escHtml(phTxt)}</span>`);
       } else {
         subParts.push(escHtml(row.phase));

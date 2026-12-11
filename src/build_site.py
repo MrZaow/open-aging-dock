@@ -378,6 +378,8 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
     # Repurposing-First Open Atlas statistics
     def _norm_clinical_bucket(phase_str: str | None) -> str | None:
         pl = str(phase_str or "").strip().lower()
+        if pl in ("otc/nutra", "otc", "nutraceutical", "gras"):
+            return "OTC/Nutra"
         if pl in ("launched", "approved", "phase 4"):
             return "Launched"
         if pl in ("phase 3", "phase 2/phase 3"):
@@ -388,9 +390,19 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
             return "Phase 1"
         return None
 
+    def _clinical_sort_rank(phase_str: str | None) -> int:
+        pl = str(phase_str or "").strip().lower()
+        if pl in ("otc/nutra", "otc", "nutraceutical", "gras", "launched", "approved", "phase 4"):
+            return 0
+        if pl in ("phase 3", "phase 2/phase 3"):
+            return 1
+        if pl in ("phase 2", "phase 1/phase 2", "phase 1", "early phase 1"):
+            return 2
+        return 3
+
     clinical_pearls_total = 0
     clinical_unique_keys: set[str] = set()
-    clinical_by_phase = {"Launched": 0, "Phase 3": 0, "Phase 2": 0, "Phase 1": 0}
+    clinical_by_phase = {"OTC/Nutra": 0, "Launched": 0, "Phase 3": 0, "Phase 2": 0, "Phase 1": 0}
     drug_targets_map: dict[str, dict] = {}
     for t in targets_out:
         tid_t = str(t.get("target_id") or "")
@@ -430,7 +442,7 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
     )[:25]
 
     clinical_library_size = 0
-    clinical_library_by_phase = {"Launched": 0, "Phase 3": 0, "Phase 2": 0, "Phase 1": 0}
+    clinical_library_by_phase = {"OTC/Nutra": 0, "Launched": 0, "Phase 3": 0, "Phase 2": 0, "Phase 1": 0}
     shards_dir = ROOT_DIR / "data" / "shards"
     if shards_dir.exists():
         for sp in sorted(shards_dir.glob("shard_000_*.tsv")):
@@ -560,15 +572,18 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
                 "md_rmsd_mean_A": p.get("md_rmsd_mean_A"),
                 "md_interaction_kcal": p.get("md_interaction_kcal"),
                 "is_clinical_repurposing": is_clinical_repurposing_phase(p.get("phase")),
+                "_phase_rank": _clinical_sort_rank(p.get("phase")),
             })
         t_list.sort(
             key=lambda x: (
-                0 if x.get("is_clinical_repurposing") else 1,
+                x.get("_phase_rank", 3),
                 0 if x.get("md_verdict") == "STABLE_BINDER" else (1 if x.get("md_verdict") else 2),
                 0 if (x.get("polar") or 0) >= 2 else 1,
                 float(x["consensus_kcal"]) if x.get("consensus_kcal") is not None else 0.0,
             )
         )
+        for item in t_list:
+            item.pop("_phase_rank", None)
         if t_list:
             unaudited_by_target[tid] = t_list
 

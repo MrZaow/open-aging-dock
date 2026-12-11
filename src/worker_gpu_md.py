@@ -98,7 +98,15 @@ def _build_gpu_job_queue(
         trank = target_rank.get(tid, 999 if allowed_targets is not None else 0)
         aud_verdict = (audited.get(sid) or {}).get("verdict", "")
         tier = 0 if aud_verdict == "PROMISING_NOVEL" else (2 if aud_verdict == "REJECTED_CLINICAL_SAFETY" else 1)
-        clin_rank = 0 if is_clinical_repurposing_phase(sub.get("clinical_phase")) else 1
+        ph_l = str(sub.get("clinical_phase") or "").strip().lower()
+        if ph_l in ("otc/nutra", "otc", "nutraceutical", "gras", "launched", "approved", "phase 4"):
+            clin_rank = 0
+        elif ph_l in ("phase 3", "phase 2/phase 3"):
+            clin_rank = 1
+        elif ph_l in ("phase 2", "phase 1/phase 2", "phase 1", "early phase 1"):
+            clin_rank = 2
+        else:
+            clin_rank = 3
         score = float(sub.get("consensus_kcal") if sub.get("consensus_kcal") is not None else 0.0)
         cur = gpu_done.get(sid)
 

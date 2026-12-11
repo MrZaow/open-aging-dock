@@ -518,15 +518,19 @@ def main() -> None:
     pending = fetch_pending_submissions(limit=fetch_lim, exclude_ids=existing_ids)
     if not args.include_catalog:
         _phase_rank = {
-            "launched": 0,
-            "approved": 0,
-            "phase 4": 0,
-            "phase 3": 1,
-            "phase 2/phase 3": 1,
-            "phase 2": 2,
-            "phase 1/phase 2": 2,
-            "phase 1": 3,
-            "early phase 1": 3,
+            "otc/nutra": 0,
+            "otc": 0,
+            "nutraceutical": 0,
+            "gras": 0,
+            "launched": 1,
+            "approved": 1,
+            "phase 4": 1,
+            "phase 3": 2,
+            "phase 2/phase 3": 2,
+            "phase 2": 3,
+            "phase 1/phase 2": 3,
+            "phase 1": 4,
+            "early phase 1": 4,
         }
         pending = [r for r in pending if is_clinical_repurposing_phase(r.get("clinical_phase"))]
         pending.sort(key=lambda r: (_phase_rank.get(str(r.get("clinical_phase") or "").strip().lower(), 9), str(r.get("created_at") or "")))

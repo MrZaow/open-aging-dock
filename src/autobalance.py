@@ -14,6 +14,10 @@ CPU_SURPLUS_RATIO = 3.0
 GPU_SURPLUS_RATIO = 2.0
 
 CLINICAL_REPURPOSING_PHASES = {
+    "otc/nutra",
+    "otc",
+    "nutraceutical",
+    "gras",
     "launched",
     "approved",
     "phase 4",
@@ -26,15 +30,27 @@ CLINICAL_REPURPOSING_PHASES = {
 }
 
 CLINICAL_REPURPOSING_CHECKLIST = [
-    "PubMed novelty: verify whether this drug is already published as an inhibitor/modulator of this exact aging target.",
-    "Clinical PK/dose realism: compare known human clinical Cmax (unbound) at approved/Phase 2-3 doses against predicted affinity.",
+    "PubMed novelty: verify whether this drug/supplement is already published as an inhibitor/modulator of this exact aging target.",
+    "Oral bioavailability & delivery check: verify human oral absorption (%F), first-pass gut/liver metabolism (glucuronidation/sulfation), and unbound plasma Cmax at realistic doses — flag poor oral absorption and note whether phytosome/liposomal, sublingual, or derivative delivery is needed.",
+    "Clinical PK/dose realism: compare known human clinical Cmax (unbound) at realistic/OTC doses against predicted affinity.",
     "Regimen & safety fit: classify as CHRONIC_DAILY_CANDIDATE vs INTERMITTENT_PULSE_ONLY vs REJECTED_CLINICAL_SAFETY (cytotoxic, hERG, DILI, black-box toxicity).",
-    "Lab access: confirm CAS number and commercial vendor availability for immediate IC50 testing.",
+    "Lab & OTC access: confirm CAS number, commercial vendor availability, and whether available OTC / as a cheap generic.",
 ]
 
 
 def _is_clinical_phase(phase: Any) -> bool:
     return str(phase or "").strip().lower() in CLINICAL_REPURPOSING_PHASES
+
+
+def _clinical_tier_rank(phase: Any) -> int:
+    pl = str(phase or "").strip().lower()
+    if pl in ("otc/nutra", "otc", "nutraceutical", "gras", "launched", "approved", "phase 4"):
+        return 0
+    if pl in ("phase 3", "phase 2/phase 3"):
+        return 1
+    if pl in ("phase 2", "phase 1/phase 2", "phase 1", "early phase 1"):
+        return 2
+    return 3
 
 
 def _pearl_is_explicit_or_stable(pearl: dict[str, Any], gpu_entry: dict[str, Any] | None) -> bool:
@@ -406,7 +422,7 @@ def build_balanced_ai_tasks(
             is_clin = _is_clinical_phase(phase_val)
             if repurposing_only and not is_clin:
                 continue
-            clin_rank = 0 if is_clin else 1
+            clin_rank = _clinical_tier_rank(phase_val)
 
             if av in ("PROMISING_NOVEL", "UNCERTAIN_NEEDS_DATA"):
                 # Prioritize clinical repurposing + PROMISING_NOVEL without MD yet before GPU work

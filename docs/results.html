@@ -1311,9 +1311,11 @@ function renderPurchasableAndPacks() {
   if (repStrip && rep) {
     const bp = rep.clinical_by_phase || {};
     const mtCount = (rep.multitarget_clinical_drugs || []).length;
+    const otcPartFr = (bp["OTC/Nutra"] || 0) > 0 ? `${bp["OTC/Nutra"]} Libre-service · ` : "";
+    const otcPartEn = (bp["OTC/Nutra"] || 0) > 0 ? `${bp["OTC/Nutra"]} OTC/Nutra · ` : "";
     repStrip.textContent = fr
-      ? `Atlas clinique : ${rep.clinical_unique_drugs || 0} médicaments détectés (${bp["Launched"] || 0} Approuvés · ${bp["Phase 3"] || 0} Phase 3 · ${bp["Phase 2"] || 0} Phase 2 · ${bp["Phase 1"] || 0} Phase 1)${mtCount ? ` · ${mtCount} multi-cibles` : ""}`
-      : `Live clinical atlas: ${rep.clinical_unique_drugs || 0} drugs flagged (${bp["Launched"] || 0} Approved · ${bp["Phase 3"] || 0} Phase 3 · ${bp["Phase 2"] || 0} Phase 2 · ${bp["Phase 1"] || 0} Phase 1)${mtCount ? ` · ${mtCount} multi-target` : ""}`;
+      ? `Atlas clinique : ${rep.clinical_unique_drugs || 0} candidats détectés (${otcPartFr}${bp["Launched"] || 0} Approuvés · ${bp["Phase 3"] || 0} Phase 3 · ${bp["Phase 2"] || 0} Phase 2 · ${bp["Phase 1"] || 0} Phase 1)${mtCount ? ` · ${mtCount} multi-cibles` : ""}`
+      : `Live clinical atlas: ${rep.clinical_unique_drugs || 0} candidates flagged (${otcPartEn}${bp["Launched"] || 0} Approved · ${bp["Phase 3"] || 0} Phase 3 · ${bp["Phase 2"] || 0} Phase 2 · ${bp["Phase 1"] || 0} Phase 1)${mtCount ? ` · ${mtCount} multi-target` : ""}`;
   }
   const mtDet = document.getElementById("multitargetDetails");
   const mtSum = document.getElementById("multitargetSummary");
