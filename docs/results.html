@@ -465,8 +465,8 @@
       </div>
       <div class="filter-pills" id="leadFilterPills">
         <button type="button" class="f-pill active" data-lf="all" onclick="setLeadFilter('all')" data-i18n="lfAll">All (4)</button>
-        <button type="button" class="f-pill" data-lf="stock" onclick="setLeadFilter('stock')" data-i18n="lfStock">Vendor catalog · CAS (1)</button>
-        <button type="button" class="f-pill" data-lf="nov" onclick="setLeadFilter('nov')" data-i18n="lfNov">AI De Novo (3)</button>
+        <button type="button" class="f-pill" data-lf="stock" onclick="setLeadFilter('stock')" data-i18n="lfStock">Clinical Repurposing (1)</button>
+        <button type="button" class="f-pill" data-lf="nov" onclick="setLeadFilter('nov')" data-i18n="lfNov">De Novo Archive (3)</button>
       </div>
       <div class="lab-grid" id="labReadyGrid"></div>
       <details class="ed-accordion" style="margin-top:18px" id="labNegDetails">
@@ -482,7 +482,12 @@
         <h2 class="sec-title" data-i18n="stockTitle">Commercially available compounds (by CAS)</h2>
         <span class="sub-mini" data-i18n="stockSub">PubChem Vendors CAS check · Vina + Vinardo + LE/LLE</span>
       </div>
+      <div id="repurposingMiniStrip" class="sub" style="margin:0 0 12px;font-size:13px"></div>
       <div class="tbl-card h-scroll" id="purchasableTableWrap"></div>
+      <details class="ed-accordion" style="margin-top:14px;display:none" id="multitargetDetails">
+        <summary id="multitargetSummary"></summary>
+        <div class="ed-acc-body" id="multitargetTableWrap" style="padding:0"></div>
+      </details>
     </section>
 
     <section class="sec-block" id="lab-packs">
@@ -917,8 +922,8 @@ const I18N = mergeI18n({
     jAbout: "About & License",
     labReadyTitle: "Priority computational candidates",
     lfAll: "All (4)",
-    lfStock: "Vendor catalog · CAS (1)",
-    lfNov: "Open Chemistry De Novo (3)",
+    lfStock: "Clinical Repurposing (1)",
+    lfNov: "De Novo Archive (3)",
     negSummary: "Rejected & divergent benchmarks (CD38_W3_06, filgotinib, AI_PERI_07, 0/8 waves)",
     stockTitle: "Commercially available compounds (by CAS)",
     stockSub: "PubChem Vendors CAS check · Vina + Vinardo + LE/LLE",
@@ -952,8 +957,8 @@ const I18N = mergeI18n({
     jAbout: "À propos & Licence",
     labReadyTitle: "Candidats computationnels prioritaires",
     lfAll: "Tous (4)",
-    lfStock: "Catalogue labo · CAS (1)",
-    lfNov: "Chimie ouverte de novo (3)",
+    lfStock: "Repositionnement clinique (1)",
+    lfNov: "Archive de novo (3)",
     negSummary: "Rejets & benchmarks négatifs documentés (CD38_W3_06, filgotinib, AI_PERI_07, vagues 0/8)",
     stockTitle: "Molécules déjà commercialisées (catalogue CAS)",
     stockSub: "Vérification PubChem Vendors · Double score Vina + Vinardo + LE/LLE",
@@ -1020,7 +1025,7 @@ function renderLabReady() {
       target: fr ? "15-PGDH · Chimie ouverte (benchmark de novo)" : "15-PGDH · Open Chemistry (de novo benchmark)",
       statusCls: "custom",
       statusLabel: fr ? "🟡 Synthèse à façon" : "🟡 Custom synthesis",
-      mdTxt: fr ? "5 ns · 2,22 Å (52,5 cts)" : "5 ns · 2.22 Å (52.5 cts)",
+      mdTxt: fr ? "5 ns · 2,22 Å (100%)" : "5 ns · 2.22 Å (100%)",
       boltzChip: "Boltz-2: 81.3% (ipTM 0.98)",
       sourcing: fr
         ? "Inédit (PubChem CID 0, absent ChEMBL) · Synthèse à façon (Enamine / WuXi)."
@@ -1041,7 +1046,7 @@ function renderLabReady() {
       target: fr ? "CD38 · Chimie ouverte (benchmark de novo)" : "CD38 · Open Chemistry (de novo benchmark)",
       statusCls: "custom",
       statusLabel: fr ? "🟡 Synthèse à façon" : "🟡 Custom synthesis",
-      mdTxt: fr ? "5 ns · 2,37 Å / fin 1,90 Å" : "5 ns · 2.37 Å / 1.90 Å tail",
+      mdTxt: fr ? "3×2 ns · 2,08 Å" : "3×2 ns · 2.08 Å",
       boltzChip: "Boltz-2: 63.3% (~31 nM)",
       sourcing: fr
         ? "Phtalazinone inédite (CID 0) · cLogP 3,74 (vs 4,35 pour 78c)."
@@ -1062,7 +1067,7 @@ function renderLabReady() {
       target: fr ? "NLRP3 · Chimie ouverte (benchmark de novo)" : "NLRP3 · Open Chemistry (de novo benchmark)",
       statusCls: "custom",
       statusLabel: fr ? "🟡 Synthèse à façon" : "🟡 Custom synthesis",
-      mdTxt: fr ? "5 ns · 1,48 Å (36,8 cts)" : "5 ns · 1.48 Å (36.8 cts)",
+      mdTxt: fr ? "5 ns · 1,48 Å (100%)" : "5 ns · 1.48 Å (100%)",
       boltzChip: "Boltz-2 (+ADP): 53.7% (~334 nM)",
       sourcing: fr
         ? "Furo-tétrazole sans soufre (CID 0, tanMCC950 0,15, QED 0,75)."
@@ -1298,6 +1303,59 @@ function renderPurchasableAndPacks() {
             }).join("")}
           </tbody>
         </table>`;
+    }
+  }
+
+  const rep = (DATA.summary && DATA.summary.repurposing_stats) || DATA.repurposing || null;
+  const repStrip = document.getElementById("repurposingMiniStrip");
+  if (repStrip && rep) {
+    const bp = rep.clinical_by_phase || {};
+    const mtCount = (rep.multitarget_clinical_drugs || []).length;
+    repStrip.textContent = fr
+      ? `Atlas clinique : ${rep.clinical_unique_drugs || 0} médicaments détectés (${bp["Launched"] || 0} Approuvés · ${bp["Phase 3"] || 0} Phase 3 · ${bp["Phase 2"] || 0} Phase 2 · ${bp["Phase 1"] || 0} Phase 1)${mtCount ? ` · ${mtCount} multi-cibles` : ""}`
+      : `Live clinical atlas: ${rep.clinical_unique_drugs || 0} drugs flagged (${bp["Launched"] || 0} Approved · ${bp["Phase 3"] || 0} Phase 3 · ${bp["Phase 2"] || 0} Phase 2 · ${bp["Phase 1"] || 0} Phase 1)${mtCount ? ` · ${mtCount} multi-target` : ""}`;
+  }
+  const mtDet = document.getElementById("multitargetDetails");
+  const mtSum = document.getElementById("multitargetSummary");
+  const mtWrap = document.getElementById("multitargetTableWrap");
+  const mtList = (rep && rep.multitarget_clinical_drugs) ? rep.multitarget_clinical_drugs : [];
+  if (mtDet && mtSum && mtWrap) {
+    if (!mtList.length) {
+      mtDet.style.display = "none";
+    } else {
+      mtDet.style.display = "block";
+      mtSum.textContent = fr
+        ? `Voir les ${mtList.length} médicaments cliniques multi-cibles (2+ cibles)`
+        : `View ${mtList.length} multi-target clinical drugs (2+ targets)`;
+      mtWrap.innerHTML = `
+        <div class="h-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>${fr ? "Médicament" : "Drug"}</th>
+                <th>${fr ? "Phase" : "Phase"}</th>
+                <th>${fr ? "Cibles" : "Targets"}</th>
+                <th>${fr ? "Meilleur score" : "Best score"}</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${mtList.map(d => {
+                const tgs = d.targets || [];
+                const firstTid = tgs[0] || "";
+                const href = `observatory.html?target=${encodeURIComponent(firstTid)}&mol=${encodeURIComponent(firstTid + "_" + (d.mol_id || ""))}`;
+                const tgBadges = tgs.map(tg => `<a class="pill ok" style="text-decoration:none;margin-right:4px" href="observatory.html?target=${encodeURIComponent(tg)}&mol=${encodeURIComponent(tg + "_" + (d.mol_id || ""))}">${escHtml(tg.toUpperCase())}</a>`).join("");
+                const ph = (fr && String(d.phase || "").toLowerCase() === "launched") ? "Approuvé" : (d.phase || "-");
+                return `
+                  <tr>
+                    <td><a href="${href}" style="color:var(--ink);font-weight:700;text-decoration:none">${escHtml(d.name || d.mol_id)}</a></td>
+                    <td><span class="pill neutral">${escHtml(ph)}</span></td>
+                    <td>${tgBadges}</td>
+                    <td class="num">${d.best_kcal != null ? escHtml(d.best_kcal) + " kcal/mol" : "—"}</td>
+                  </tr>`;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>`;
     }
   }
 

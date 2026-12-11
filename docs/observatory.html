@@ -460,6 +460,7 @@
         <div class="filter-bar">
           <div class="filter-chips" id="filterChips">
             <button type="button" class="f-chip active" data-filter="all" onclick="setFilter('all')"><span data-i18n="fAll">All</span> <span class="f-count" id="fc-all"></span></button>
+            <button type="button" class="f-chip" data-filter="clinical" onclick="setFilter('clinical')"><span data-i18n="fClinical">Clinical</span> <span class="f-count" id="fc-clinical"></span></button>
             <button type="button" class="f-chip" data-filter="validated" onclick="setFilter('validated')"><span data-i18n="fValidated">Validated</span> <span class="f-count" id="fc-validated"></span></button>
             <button type="button" class="f-chip" data-filter="ai" onclick="setFilter('ai')"><span data-i18n="fAi">AI Design</span> <span class="f-count" id="fc-ai"></span></button>
           </div>
@@ -872,6 +873,7 @@ const I18N = mergeI18n({
     obsPageTitle: "Inspect <em>molecules in 3D.</em>",
     obsPageLead: "Pick a protein target and click any molecule to see how it fits inside the 3D pocket, holds at 37 °C, and scores in AI safety checks.",
     fAll: "All",
+    fClinical: "Clinical",
     fValidated: "Validated",
     fAi: "AI Design",
     searchPlaceholder: "Search molecule or source…",
@@ -895,6 +897,7 @@ const I18N = mergeI18n({
     obsPageTitle: "Inspecter les <em>molécules en 3D.</em>",
     obsPageLead: "Choisissez une cible biologique et cliquez sur une molécule pour voir comment elle s'ajuste en 3D, tient à 37 °C et passe nos vérifications.",
     fAll: "Tous",
+    fClinical: "Cliniques",
     fValidated: "Validés",
     fAi: "Design IA",
     searchPlaceholder: "Rechercher molécule ou source…",
@@ -979,6 +982,12 @@ function setPage(p) {
   if (wrap) wrap.scrollTop = 0;
 }
 
+const CLINICAL_PHASES = new Set(["launched", "approved", "phase 4", "phase 3", "phase 2/phase 3", "phase 2", "phase 1/phase 2", "phase 1", "early phase 1"]);
+
+function isRowClinical(row) {
+  return CLINICAL_PHASES.has(String(row.phase || "").trim().toLowerCase());
+}
+
 function isRowValidated(row) {
   return !!LAB_READY_OBS[row.id]
     || String(row.md_verdict || "").startsWith("STABLE")
@@ -987,6 +996,7 @@ function isRowValidated(row) {
 
 function rowMatchesFilter(row) {
   const src = String(row.source || "").toLowerCase();
+  if (activeFilter === "clinical" && !isRowClinical(row)) return false;
   if (activeFilter === "validated" && !isRowValidated(row)) return false;
   if (activeFilter === "ai" && !src.includes("ai-design")) return false;
   const q = (document.getElementById("molSearch")?.value || "").trim().toLowerCase();
@@ -1000,6 +1010,7 @@ function rowMatchesFilter(row) {
 function updateFilterCounts(allRows) {
   const counts = {
     all: allRows.length,
+    clinical: allRows.filter(isRowClinical).length,
     validated: allRows.filter(isRowValidated).length,
     ai: allRows.filter(r => String(r.source || "").toLowerCase().includes("ai-design")).length
   };
@@ -1079,15 +1090,24 @@ function renderTable() {
   if (currentPage > totalPages) currentPage = totalPages;
   const startIdx = (currentPage - 1) * pageSize;
   const pageRows = rows.slice(startIdx, startIdx + pageSize);
+  const fr = (activeLang === "fr");
   tbody.innerHTML = pageRows.map(row => {
     const sc = row.consensus_kcal ?? row.score_kcal;
     const has3d = !!DATA.poses[row.id];
     const sel = row.id === selectedPoseId ? "selected" : "";
-    const subParts = [row.source || ""];
-    if (row.phase && row.phase !== "-") subParts.push(row.phase);
-    const subTxt = subParts.filter(Boolean).join(" · ");
+    const subParts = [escHtml(row.source || "")];
+    if (row.phase && row.phase !== "-") {
+      if (isRowClinical(row)) {
+        const phTxt = (fr && String(row.phase).trim().toLowerCase() === "launched") ? "Approuvé" : row.phase;
+        subParts.push(`<span style="color:var(--accent-dark);font-weight:600">${escHtml(phTxt)}</span>`);
+      } else {
+        subParts.push(escHtml(row.phase));
+      }
+    }
+    const subHtml = subParts.filter(Boolean).join(" · ");
+    const subTitle = [row.source || "", (row.phase && row.phase !== "-") ? row.phase : ""].filter(Boolean).join(" · ");
     return `<tr class="${has3d ? 'clickable' : ''} ${sel}" data-row-id="${escHtml(row.id)}" onclick="showPose('${escHtml(trg.target_id)}','${escHtml(row.id)}',true)">
-      <td><span class="mol-name">${escHtml(row.name)}</span><span class="mol-sub" title="${escHtml(subTxt)}">${escHtml(subTxt)}</span></td>
+      <td><span class="mol-name">${escHtml(row.name)}</span><span class="mol-sub" title="${escHtml(subTitle)}">${subHtml}</span></td>
       <td class="num-col"><strong>${sc}</strong></td>
       <td><div class="status-cell">${getStatusPill(row)}</div></td>
     </tr>`;

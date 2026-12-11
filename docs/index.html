@@ -496,7 +496,7 @@
             <h3><span data-i18n="c1Title">Muscle regeneration</span> <span style="font-family:var(--mono);font-size:12px;color:var(--muted);font-weight:500">15-PGDH</span></h3>
             <span class="badge ok" data-i18n="c1Badge">2 Candidates</span>
           </div>
-          <p class="camp-desc" data-i18n="c1Desc">Existing drug losmapimod (purchasable for lab testing) + AI molecule AI_PERI_08.</p>
+          <p class="camp-desc" data-i18n="c1Desc">Phase 3 drug losmapimod (purchasable) + AI benchmark AI_PERI_08.</p>
           <div class="camp-stat" id="pgdhLiveLine"></div>
           <a class="camp-link" href="results.html#lab-ready" data-i18n="viewLeadPack">View candidate &amp; files →</a>
         </div>
@@ -506,7 +506,7 @@
             <h3><span data-i18n="c2Title">Chronic inflammation</span> <span style="font-family:var(--mono);font-size:12px;color:var(--muted);font-weight:500">NLRP3</span></h3>
             <span class="badge ok" data-i18n="c2Badge">1 Candidate</span>
           </div>
-          <p class="camp-desc" data-i18n="c2Desc">Blocks IL-1β inflammatory signaling · AI molecule NLRP3_W3_12, steady at 37 °C.</p>
+          <p class="camp-desc" data-i18n="c2Desc">10,134-drug clinical sweep active · + benchmark NLRP3_W3_12.</p>
           <div class="camp-stat" id="nlrp3LiveLine"></div>
           <a class="camp-link" href="results.html#lab-ready" data-i18n="viewLeadPack">View candidate &amp; files →</a>
         </div>
@@ -516,7 +516,7 @@
             <h3><span data-i18n="c3Title">Cellular energy (NAD+)</span> <span style="font-family:var(--mono);font-size:12px;color:var(--muted);font-weight:500">CD38</span></h3>
             <span class="badge ok" data-i18n="c3Badge">1 Candidate</span>
           </div>
-          <p class="camp-desc" data-i18n="c3Desc">Preserves cellular NAD+ · Non-patented AI molecule CD38_W3_02, stable at 37 °C.</p>
+          <p class="camp-desc" data-i18n="c3Desc">10,134-drug clinical sweep active · + benchmark CD38_W3_02.</p>
           <div class="camp-stat" id="cd38LiveLine"></div>
           <a class="camp-link" href="results.html#lab-ready" data-i18n="viewLeadPack">View candidate &amp; files →</a>
         </div>
@@ -914,13 +914,13 @@ const I18N = mergeI18n({
     allBenchLink: "All 11 targets & reliability →",
     c1Title: "Muscle regeneration",
     c1Badge: "2 Candidates",
-    c1Desc: "Existing drug losmapimod (purchasable for lab testing) + AI molecule AI_PERI_08.",
+    c1Desc: "Phase 3 drug losmapimod (purchasable) + AI benchmark AI_PERI_08.",
     c2Title: "Chronic inflammation",
     c2Badge: "1 Candidate",
-    c2Desc: "Blocks IL-1β inflammatory signaling · AI molecule NLRP3_W3_12, steady at 37 °C.",
+    c2Desc: "10,134-drug clinical sweep active · + benchmark NLRP3_W3_12.",
     c3Title: "Cellular energy (NAD+)",
     c3Badge: "1 Candidate",
-    c3Desc: "Preserves cellular NAD+ · Non-patented AI molecule CD38_W3_02, stable at 37 °C.",
+    c3Desc: "10,134-drug clinical sweep active · + benchmark CD38_W3_02.",
     viewLeadPack: "View candidate & files →",
     secBench: "Top candidates for lab testing",
     allLeadsLink: "All candidates, catalog compounds & Lab Packs →",
@@ -931,7 +931,7 @@ const I18N = mergeI18n({
     lbEmptyRow: "No contributors recorded yet.",
     dockedKpi: "3D simulations run",
     targetsKpi: "Validated targets",
-    casKpi: "Lab-purchasable hits",
+    casKpi: "Clinical drug hits",
     packsKpi: "Lab Packs (.zip)",
     deskOffline: "Server offline",
     deskUnavail: "Live status unavailable",
@@ -959,13 +959,13 @@ const I18N = mergeI18n({
     allBenchLink: "Les 11 cibles & fiabilité →",
     c1Title: "Régénération musculaire",
     c1Badge: "2 Candidats",
-    c1Desc: "Médicament connu losmapimod (achetable en labo) + molécule IA AI_PERI_08.",
+    c1Desc: "Médicament Phase 3 losmapimod (achetable) + benchmark IA AI_PERI_08.",
     c2Title: "Inflammation chronique",
     c2Badge: "1 Candidat",
-    c2Desc: "Freine l'inflammation liée à l'âge · Molécule NLRP3_W3_12, très stable en simulation à 37 °C.",
+    c2Desc: "Balayage des 10 134 médicaments humains en cours · + benchmark NLRP3_W3_12.",
     c3Title: "Énergie cellulaire (NAD+)",
     c3Badge: "1 Candidat",
-    c3Desc: "Préserve le NAD+ cellulaire · Molécule originale CD38_W3_02, stable sur 3 tests répétés à 37 °C.",
+    c3Desc: "Balayage des 10 134 médicaments humains en cours · + benchmark CD38_W3_02.",
     viewLeadPack: "Voir candidat & dossier →",
     secBench: "Candidats prioritaires pour les labos",
     allLeadsLink: "Tous les candidats, molécules achetables & dossiers →",
@@ -976,7 +976,7 @@ const I18N = mergeI18n({
     lbEmptyRow: "Aucun contributeur enregistré pour l'instant.",
     dockedKpi: "Simulations 3D vérifiées",
     targetsKpi: "Cibles validées",
-    casKpi: "Molécules achetables en labo",
+    casKpi: "Médicaments candidats",
     packsKpi: "Dossiers labo (.zip)",
     deskOffline: "Serveur hors-ligne",
     deskUnavail: "Statut en direct indisponible",
@@ -1083,16 +1083,17 @@ function renderSummaryStats() {
   const deskDocked = lastLeaderboard ? (lastLeaderboard.total_docked_desk || 0) : 0;
   const dockedDisplay = Math.max(s.total_docked || 0, deskDocked);
   const inStock = (DATA.purchasable_hits && DATA.purchasable_hits.in_stock_count != null) ? DATA.purchasable_hits.in_stock_count : 6;
+  const rep = s.repurposing_stats || DATA.repurposing || {};
+  const clinHits = rep.clinical_unique_drugs != null ? rep.clinical_unique_drugs : inStock;
   const nPacks = (DATA.lab_packs || []).length || 5;
   el.innerHTML = [
     [dockedDisplay.toLocaleString(), t("dockedKpi")],
     [valLabel, t("targetsKpi")],
-    [String(inStock), t("casKpi")],
+    [String(clinHits), t("casKpi")],
     [String(nPacks), t("packsKpi")]
   ].map(([num, lbl]) => `<div class="kpi-cell"><div class="kpi-num">${escHtml(num)}</div><div class="kpi-label">${escHtml(lbl)}</div></div>`).join("");
   const libEl = document.getElementById("clinicalLibNote");
   if (libEl) {
-    const rep = s.repurposing_stats || DATA.repurposing || {};
     const libSize = Number(rep.clinical_library_size || 0);
     const fr = (activeLang === "fr");
     if (libSize > 0) {

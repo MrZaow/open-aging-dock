@@ -906,7 +906,7 @@ def _build_index_html() -> str:
             <h3><span data-i18n="c1Title">Muscle regeneration</span> <span style="font-family:var(--mono);font-size:12px;color:var(--muted);font-weight:500">15-PGDH</span></h3>
             <span class="badge ok" data-i18n="c1Badge">2 Candidates</span>
           </div>
-          <p class="camp-desc" data-i18n="c1Desc">Existing drug losmapimod (purchasable for lab testing) + AI molecule AI_PERI_08.</p>
+          <p class="camp-desc" data-i18n="c1Desc">Phase 3 drug losmapimod (purchasable) + AI benchmark AI_PERI_08.</p>
           <div class="camp-stat" id="pgdhLiveLine"></div>
           <a class="camp-link" href="results.html#lab-ready" data-i18n="viewLeadPack">View candidate &amp; files →</a>
         </div>
@@ -916,7 +916,7 @@ def _build_index_html() -> str:
             <h3><span data-i18n="c2Title">Chronic inflammation</span> <span style="font-family:var(--mono);font-size:12px;color:var(--muted);font-weight:500">NLRP3</span></h3>
             <span class="badge ok" data-i18n="c2Badge">1 Candidate</span>
           </div>
-          <p class="camp-desc" data-i18n="c2Desc">Blocks IL-1β inflammatory signaling · AI molecule NLRP3_W3_12, steady at 37 °C.</p>
+          <p class="camp-desc" data-i18n="c2Desc">10,134-drug clinical sweep active · + benchmark NLRP3_W3_12.</p>
           <div class="camp-stat" id="nlrp3LiveLine"></div>
           <a class="camp-link" href="results.html#lab-ready" data-i18n="viewLeadPack">View candidate &amp; files →</a>
         </div>
@@ -926,7 +926,7 @@ def _build_index_html() -> str:
             <h3><span data-i18n="c3Title">Cellular energy (NAD+)</span> <span style="font-family:var(--mono);font-size:12px;color:var(--muted);font-weight:500">CD38</span></h3>
             <span class="badge ok" data-i18n="c3Badge">1 Candidate</span>
           </div>
-          <p class="camp-desc" data-i18n="c3Desc">Preserves cellular NAD+ · Non-patented AI molecule CD38_W3_02, stable at 37 °C.</p>
+          <p class="camp-desc" data-i18n="c3Desc">10,134-drug clinical sweep active · + benchmark CD38_W3_02.</p>
           <div class="camp-stat" id="cd38LiveLine"></div>
           <a class="camp-link" href="results.html#lab-ready" data-i18n="viewLeadPack">View candidate &amp; files →</a>
         </div>
@@ -999,13 +999,13 @@ const I18N = mergeI18n({
     allBenchLink: "All 11 targets & reliability →",
     c1Title: "Muscle regeneration",
     c1Badge: "2 Candidates",
-    c1Desc: "Existing drug losmapimod (purchasable for lab testing) + AI molecule AI_PERI_08.",
+    c1Desc: "Phase 3 drug losmapimod (purchasable) + AI benchmark AI_PERI_08.",
     c2Title: "Chronic inflammation",
     c2Badge: "1 Candidate",
-    c2Desc: "Blocks IL-1β inflammatory signaling · AI molecule NLRP3_W3_12, steady at 37 °C.",
+    c2Desc: "10,134-drug clinical sweep active · + benchmark NLRP3_W3_12.",
     c3Title: "Cellular energy (NAD+)",
     c3Badge: "1 Candidate",
-    c3Desc: "Preserves cellular NAD+ · Non-patented AI molecule CD38_W3_02, stable at 37 °C.",
+    c3Desc: "10,134-drug clinical sweep active · + benchmark CD38_W3_02.",
     viewLeadPack: "View candidate & files →",
     secBench: "Top candidates for lab testing",
     allLeadsLink: "All candidates, catalog compounds & Lab Packs →",
@@ -1016,7 +1016,7 @@ const I18N = mergeI18n({
     lbEmptyRow: "No contributors recorded yet.",
     dockedKpi: "3D simulations run",
     targetsKpi: "Validated targets",
-    casKpi: "Lab-purchasable hits",
+    casKpi: "Clinical drug hits",
     packsKpi: "Lab Packs (.zip)",
     deskOffline: "Server offline",
     deskUnavail: "Live status unavailable",
@@ -1044,13 +1044,13 @@ const I18N = mergeI18n({
     allBenchLink: "Les 11 cibles & fiabilité →",
     c1Title: "Régénération musculaire",
     c1Badge: "2 Candidats",
-    c1Desc: "Médicament connu losmapimod (achetable en labo) + molécule IA AI_PERI_08.",
+    c1Desc: "Médicament Phase 3 losmapimod (achetable) + benchmark IA AI_PERI_08.",
     c2Title: "Inflammation chronique",
     c2Badge: "1 Candidat",
-    c2Desc: "Freine l'inflammation liée à l'âge · Molécule NLRP3_W3_12, très stable en simulation à 37 °C.",
+    c2Desc: "Balayage des 10 134 médicaments humains en cours · + benchmark NLRP3_W3_12.",
     c3Title: "Énergie cellulaire (NAD+)",
     c3Badge: "1 Candidat",
-    c3Desc: "Préserve le NAD+ cellulaire · Molécule originale CD38_W3_02, stable sur 3 tests répétés à 37 °C.",
+    c3Desc: "Balayage des 10 134 médicaments humains en cours · + benchmark CD38_W3_02.",
     viewLeadPack: "Voir candidat & dossier →",
     secBench: "Candidats prioritaires pour les labos",
     allLeadsLink: "Tous les candidats, molécules achetables & dossiers →",
@@ -1061,7 +1061,7 @@ const I18N = mergeI18n({
     lbEmptyRow: "Aucun contributeur enregistré pour l'instant.",
     dockedKpi: "Simulations 3D vérifiées",
     targetsKpi: "Cibles validées",
-    casKpi: "Molécules achetables en labo",
+    casKpi: "Médicaments candidats",
     packsKpi: "Dossiers labo (.zip)",
     deskOffline: "Serveur hors-ligne",
     deskUnavail: "Statut en direct indisponible",
@@ -1168,16 +1168,17 @@ function renderSummaryStats() {
   const deskDocked = lastLeaderboard ? (lastLeaderboard.total_docked_desk || 0) : 0;
   const dockedDisplay = Math.max(s.total_docked || 0, deskDocked);
   const inStock = (DATA.purchasable_hits && DATA.purchasable_hits.in_stock_count != null) ? DATA.purchasable_hits.in_stock_count : 6;
+  const rep = s.repurposing_stats || DATA.repurposing || {};
+  const clinHits = rep.clinical_unique_drugs != null ? rep.clinical_unique_drugs : inStock;
   const nPacks = (DATA.lab_packs || []).length || 5;
   el.innerHTML = [
     [dockedDisplay.toLocaleString(), t("dockedKpi")],
     [valLabel, t("targetsKpi")],
-    [String(inStock), t("casKpi")],
+    [String(clinHits), t("casKpi")],
     [String(nPacks), t("packsKpi")]
   ].map(([num, lbl]) => `<div class="kpi-cell"><div class="kpi-num">${escHtml(num)}</div><div class="kpi-label">${escHtml(lbl)}</div></div>`).join("");
   const libEl = document.getElementById("clinicalLibNote");
   if (libEl) {
-    const rep = s.repurposing_stats || DATA.repurposing || {};
     const libSize = Number(rep.clinical_library_size || 0);
     const fr = (activeLang === "fr");
     if (libSize > 0) {
@@ -1406,8 +1407,8 @@ def _build_results_html() -> str:
       </div>
       <div class="filter-pills" id="leadFilterPills">
         <button type="button" class="f-pill active" data-lf="all" onclick="setLeadFilter('all')" data-i18n="lfAll">All (4)</button>
-        <button type="button" class="f-pill" data-lf="stock" onclick="setLeadFilter('stock')" data-i18n="lfStock">Vendor catalog · CAS (1)</button>
-        <button type="button" class="f-pill" data-lf="nov" onclick="setLeadFilter('nov')" data-i18n="lfNov">AI De Novo (3)</button>
+        <button type="button" class="f-pill" data-lf="stock" onclick="setLeadFilter('stock')" data-i18n="lfStock">Clinical Repurposing (1)</button>
+        <button type="button" class="f-pill" data-lf="nov" onclick="setLeadFilter('nov')" data-i18n="lfNov">De Novo Archive (3)</button>
       </div>
       <div class="lab-grid" id="labReadyGrid"></div>
       <details class="ed-accordion" style="margin-top:18px" id="labNegDetails">
@@ -1423,7 +1424,12 @@ def _build_results_html() -> str:
         <h2 class="sec-title" data-i18n="stockTitle">Commercially available compounds (by CAS)</h2>
         <span class="sub-mini" data-i18n="stockSub">PubChem Vendors CAS check · Vina + Vinardo + LE/LLE</span>
       </div>
+      <div id="repurposingMiniStrip" class="sub" style="margin:0 0 12px;font-size:13px"></div>
       <div class="tbl-card h-scroll" id="purchasableTableWrap"></div>
+      <details class="ed-accordion" style="margin-top:14px;display:none" id="multitargetDetails">
+        <summary id="multitargetSummary"></summary>
+        <div class="ed-acc-body" id="multitargetTableWrap" style="padding:0"></div>
+      </details>
     </section>
 
     <section class="sec-block" id="lab-packs">
@@ -1525,8 +1531,8 @@ const I18N = mergeI18n({
     jAbout: "About & License",
     labReadyTitle: "Priority computational candidates",
     lfAll: "All (4)",
-    lfStock: "Vendor catalog · CAS (1)",
-    lfNov: "Open Chemistry De Novo (3)",
+    lfStock: "Clinical Repurposing (1)",
+    lfNov: "De Novo Archive (3)",
     negSummary: "Rejected & divergent benchmarks (CD38_W3_06, filgotinib, AI_PERI_07, 0/8 waves)",
     stockTitle: "Commercially available compounds (by CAS)",
     stockSub: "PubChem Vendors CAS check · Vina + Vinardo + LE/LLE",
@@ -1560,8 +1566,8 @@ const I18N = mergeI18n({
     jAbout: "À propos & Licence",
     labReadyTitle: "Candidats computationnels prioritaires",
     lfAll: "Tous (4)",
-    lfStock: "Catalogue labo · CAS (1)",
-    lfNov: "Chimie ouverte de novo (3)",
+    lfStock: "Repositionnement clinique (1)",
+    lfNov: "Archive de novo (3)",
     negSummary: "Rejets & benchmarks négatifs documentés (CD38_W3_06, filgotinib, AI_PERI_07, vagues 0/8)",
     stockTitle: "Molécules déjà commercialisées (catalogue CAS)",
     stockSub: "Vérification PubChem Vendors · Double score Vina + Vinardo + LE/LLE",
@@ -1628,7 +1634,7 @@ function renderLabReady() {
       target: fr ? "15-PGDH · Chimie ouverte (benchmark de novo)" : "15-PGDH · Open Chemistry (de novo benchmark)",
       statusCls: "custom",
       statusLabel: fr ? "🟡 Synthèse à façon" : "🟡 Custom synthesis",
-      mdTxt: fr ? "5 ns · 2,22 Å (52,5 cts)" : "5 ns · 2.22 Å (52.5 cts)",
+      mdTxt: fr ? "5 ns · 2,22 Å (100%)" : "5 ns · 2.22 Å (100%)",
       boltzChip: "Boltz-2: 81.3% (ipTM 0.98)",
       sourcing: fr
         ? "Inédit (PubChem CID 0, absent ChEMBL) · Synthèse à façon (Enamine / WuXi)."
@@ -1649,7 +1655,7 @@ function renderLabReady() {
       target: fr ? "CD38 · Chimie ouverte (benchmark de novo)" : "CD38 · Open Chemistry (de novo benchmark)",
       statusCls: "custom",
       statusLabel: fr ? "🟡 Synthèse à façon" : "🟡 Custom synthesis",
-      mdTxt: fr ? "5 ns · 2,37 Å / fin 1,90 Å" : "5 ns · 2.37 Å / 1.90 Å tail",
+      mdTxt: fr ? "3×2 ns · 2,08 Å" : "3×2 ns · 2.08 Å",
       boltzChip: "Boltz-2: 63.3% (~31 nM)",
       sourcing: fr
         ? "Phtalazinone inédite (CID 0) · cLogP 3,74 (vs 4,35 pour 78c)."
@@ -1670,7 +1676,7 @@ function renderLabReady() {
       target: fr ? "NLRP3 · Chimie ouverte (benchmark de novo)" : "NLRP3 · Open Chemistry (de novo benchmark)",
       statusCls: "custom",
       statusLabel: fr ? "🟡 Synthèse à façon" : "🟡 Custom synthesis",
-      mdTxt: fr ? "5 ns · 1,48 Å (36,8 cts)" : "5 ns · 1.48 Å (36.8 cts)",
+      mdTxt: fr ? "5 ns · 1,48 Å (100%)" : "5 ns · 1.48 Å (100%)",
       boltzChip: "Boltz-2 (+ADP): 53.7% (~334 nM)",
       sourcing: fr
         ? "Furo-tétrazole sans soufre (CID 0, tanMCC950 0,15, QED 0,75)."
@@ -1909,6 +1915,59 @@ function renderPurchasableAndPacks() {
     }
   }
 
+  const rep = (DATA.summary && DATA.summary.repurposing_stats) || DATA.repurposing || null;
+  const repStrip = document.getElementById("repurposingMiniStrip");
+  if (repStrip && rep) {
+    const bp = rep.clinical_by_phase || {};
+    const mtCount = (rep.multitarget_clinical_drugs || []).length;
+    repStrip.textContent = fr
+      ? `Atlas clinique : ${rep.clinical_unique_drugs || 0} médicaments détectés (${bp["Launched"] || 0} Approuvés · ${bp["Phase 3"] || 0} Phase 3 · ${bp["Phase 2"] || 0} Phase 2 · ${bp["Phase 1"] || 0} Phase 1)${mtCount ? ` · ${mtCount} multi-cibles` : ""}`
+      : `Live clinical atlas: ${rep.clinical_unique_drugs || 0} drugs flagged (${bp["Launched"] || 0} Approved · ${bp["Phase 3"] || 0} Phase 3 · ${bp["Phase 2"] || 0} Phase 2 · ${bp["Phase 1"] || 0} Phase 1)${mtCount ? ` · ${mtCount} multi-target` : ""}`;
+  }
+  const mtDet = document.getElementById("multitargetDetails");
+  const mtSum = document.getElementById("multitargetSummary");
+  const mtWrap = document.getElementById("multitargetTableWrap");
+  const mtList = (rep && rep.multitarget_clinical_drugs) ? rep.multitarget_clinical_drugs : [];
+  if (mtDet && mtSum && mtWrap) {
+    if (!mtList.length) {
+      mtDet.style.display = "none";
+    } else {
+      mtDet.style.display = "block";
+      mtSum.textContent = fr
+        ? `Voir les ${mtList.length} médicaments cliniques multi-cibles (2+ cibles)`
+        : `View ${mtList.length} multi-target clinical drugs (2+ targets)`;
+      mtWrap.innerHTML = `
+        <div class="h-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>${fr ? "Médicament" : "Drug"}</th>
+                <th>${fr ? "Phase" : "Phase"}</th>
+                <th>${fr ? "Cibles" : "Targets"}</th>
+                <th>${fr ? "Meilleur score" : "Best score"}</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${mtList.map(d => {
+                const tgs = d.targets || [];
+                const firstTid = tgs[0] || "";
+                const href = `observatory.html?target=${encodeURIComponent(firstTid)}&mol=${encodeURIComponent(firstTid + "_" + (d.mol_id || ""))}`;
+                const tgBadges = tgs.map(tg => `<a class="pill ok" style="text-decoration:none;margin-right:4px" href="observatory.html?target=${encodeURIComponent(tg)}&mol=${encodeURIComponent(tg + "_" + (d.mol_id || ""))}">${escHtml(tg.toUpperCase())}</a>`).join("");
+                const ph = (fr && String(d.phase || "").toLowerCase() === "launched") ? "Approuvé" : (d.phase || "-");
+                return `
+                  <tr>
+                    <td><a href="${href}" style="color:var(--ink);font-weight:700;text-decoration:none">${escHtml(d.name || d.mol_id)}</a></td>
+                    <td><span class="pill neutral">${escHtml(ph)}</span></td>
+                    <td>${tgBadges}</td>
+                    <td class="num">${d.best_kcal != null ? escHtml(d.best_kcal) + " kcal/mol" : "—"}</td>
+                  </tr>`;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>`;
+    }
+  }
+
   const lpGrid = document.getElementById("labPacksGrid");
   const packs = DATA.lab_packs || [];
   if (lpGrid) {
@@ -2084,6 +2143,7 @@ def _build_observatory_html() -> str:
         <div class="filter-bar">
           <div class="filter-chips" id="filterChips">
             <button type="button" class="f-chip active" data-filter="all" onclick="setFilter('all')"><span data-i18n="fAll">All</span> <span class="f-count" id="fc-all"></span></button>
+            <button type="button" class="f-chip" data-filter="clinical" onclick="setFilter('clinical')"><span data-i18n="fClinical">Clinical</span> <span class="f-count" id="fc-clinical"></span></button>
             <button type="button" class="f-chip" data-filter="validated" onclick="setFilter('validated')"><span data-i18n="fValidated">Validated</span> <span class="f-count" id="fc-validated"></span></button>
             <button type="button" class="f-chip" data-filter="ai" onclick="setFilter('ai')"><span data-i18n="fAi">AI Design</span> <span class="f-count" id="fc-ai"></span></button>
           </div>
@@ -2163,6 +2223,7 @@ const I18N = mergeI18n({
     obsPageTitle: "Inspect <em>molecules in 3D.</em>",
     obsPageLead: "Pick a protein target and click any molecule to see how it fits inside the 3D pocket, holds at 37 °C, and scores in AI safety checks.",
     fAll: "All",
+    fClinical: "Clinical",
     fValidated: "Validated",
     fAi: "AI Design",
     searchPlaceholder: "Search molecule or source…",
@@ -2186,6 +2247,7 @@ const I18N = mergeI18n({
     obsPageTitle: "Inspecter les <em>molécules en 3D.</em>",
     obsPageLead: "Choisissez une cible biologique et cliquez sur une molécule pour voir comment elle s'ajuste en 3D, tient à 37 °C et passe nos vérifications.",
     fAll: "Tous",
+    fClinical: "Cliniques",
     fValidated: "Validés",
     fAi: "Design IA",
     searchPlaceholder: "Rechercher molécule ou source…",
@@ -2270,6 +2332,12 @@ function setPage(p) {
   if (wrap) wrap.scrollTop = 0;
 }
 
+const CLINICAL_PHASES = new Set(["launched", "approved", "phase 4", "phase 3", "phase 2/phase 3", "phase 2", "phase 1/phase 2", "phase 1", "early phase 1"]);
+
+function isRowClinical(row) {
+  return CLINICAL_PHASES.has(String(row.phase || "").trim().toLowerCase());
+}
+
 function isRowValidated(row) {
   return !!LAB_READY_OBS[row.id]
     || String(row.md_verdict || "").startsWith("STABLE")
@@ -2278,6 +2346,7 @@ function isRowValidated(row) {
 
 function rowMatchesFilter(row) {
   const src = String(row.source || "").toLowerCase();
+  if (activeFilter === "clinical" && !isRowClinical(row)) return false;
   if (activeFilter === "validated" && !isRowValidated(row)) return false;
   if (activeFilter === "ai" && !src.includes("ai-design")) return false;
   const q = (document.getElementById("molSearch")?.value || "").trim().toLowerCase();
@@ -2291,6 +2360,7 @@ function rowMatchesFilter(row) {
 function updateFilterCounts(allRows) {
   const counts = {
     all: allRows.length,
+    clinical: allRows.filter(isRowClinical).length,
     validated: allRows.filter(isRowValidated).length,
     ai: allRows.filter(r => String(r.source || "").toLowerCase().includes("ai-design")).length
   };
@@ -2370,15 +2440,24 @@ function renderTable() {
   if (currentPage > totalPages) currentPage = totalPages;
   const startIdx = (currentPage - 1) * pageSize;
   const pageRows = rows.slice(startIdx, startIdx + pageSize);
+  const fr = (activeLang === "fr");
   tbody.innerHTML = pageRows.map(row => {
     const sc = row.consensus_kcal ?? row.score_kcal;
     const has3d = !!DATA.poses[row.id];
     const sel = row.id === selectedPoseId ? "selected" : "";
-    const subParts = [row.source || ""];
-    if (row.phase && row.phase !== "-") subParts.push(row.phase);
-    const subTxt = subParts.filter(Boolean).join(" · ");
+    const subParts = [escHtml(row.source || "")];
+    if (row.phase && row.phase !== "-") {
+      if (isRowClinical(row)) {
+        const phTxt = (fr && String(row.phase).trim().toLowerCase() === "launched") ? "Approuvé" : row.phase;
+        subParts.push(`<span style="color:var(--accent-dark);font-weight:600">${escHtml(phTxt)}</span>`);
+      } else {
+        subParts.push(escHtml(row.phase));
+      }
+    }
+    const subHtml = subParts.filter(Boolean).join(" · ");
+    const subTitle = [row.source || "", (row.phase && row.phase !== "-") ? row.phase : ""].filter(Boolean).join(" · ");
     return `<tr class="${has3d ? 'clickable' : ''} ${sel}" data-row-id="${escHtml(row.id)}" onclick="showPose('${escHtml(trg.target_id)}','${escHtml(row.id)}',true)">
-      <td><span class="mol-name">${escHtml(row.name)}</span><span class="mol-sub" title="${escHtml(subTxt)}">${escHtml(subTxt)}</span></td>
+      <td><span class="mol-name">${escHtml(row.name)}</span><span class="mol-sub" title="${escHtml(subTitle)}">${subHtml}</span></td>
       <td class="num-col"><strong>${sc}</strong></td>
       <td><div class="status-cell">${getStatusPill(row)}</div></td>
     </tr>`;
@@ -3002,7 +3081,7 @@ def _build_join_html() -> str:
     <section class="page-head">
       <div>
         <h1 data-i18n-html="jTitle">Lend your computer or AI agent to <em>longevity research.</em></h1>
-        <p class="page-lead" data-i18n="jLead">No sign-up needed. Target assignment, safety checks, and self-updates happen automatically.</p>
+        <p class="page-lead" data-i18n="jLead">No sign-up needed. Your PC screens 10,134 existing human drugs first and your AI audits their clinical feasibility.</p>
       </div>
       <button type="button" class="live-pill" id="livePill" onclick="toggleLivePanel()">
         <span class="live-dot idle" id="liveDot"></span>
@@ -3120,7 +3199,7 @@ let lastLiveStatus = null;
 const I18N = mergeI18n({
   en: {
     jTitle: "Lend your computer or AI agent to <em>longevity research.</em>",
-    jLead: "No sign-up needed. Target assignment, safety checks, and self-updates happen automatically.",
+    jLead: "No sign-up needed. Your PC screens 10,134 existing human drugs first and your AI audits their clinical feasibility.",
     liveHead: "Active contributors (last 20 min)",
     colContrib: "Contributor",
     colMode: "Mode",
@@ -3169,7 +3248,7 @@ const I18N = mergeI18n({
   },
   fr: {
     jTitle: "Prêtez votre ordinateur ou agent IA à la <em>recherche longévité.</em>",
-    jLead: "Aucun compte requis. Choix des cibles, vérifications et mises à jour se font automatiquement.",
+    jLead: "Aucun compte requis. Votre PC teste en priorité 10 134 médicaments humains existants et votre IA audite leur faisabilité clinique.",
     liveHead: "Contributeurs actifs (20 dernières min)",
     colContrib: "Contributeur",
     colMode: "Mode",
