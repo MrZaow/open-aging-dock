@@ -1,0 +1,7 @@
+<!-- task_key=deep_red_team:nlrp3_CHEMBL1163524 | type=deep_red_team | verdict=CONFIRMED | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Deep Red-Team Audit: `nlrp3_CHEMBL1163524` (`CID 46906281`)
+- **Close-Analog Selectivity & DMPK (`CHEMBL1165992`)**: `3-[4-(4-fluorobenzoyl)piperidine-1-carbonyl]benzenesulfonamide` demonstrates clean selectivity against `11b-HSD1` (`IC50 > 30,000 nM`) and good baseline liver microsomal clearance (`CL = 13.0 mL/min/g`). Close 72-80% neighbors maintain >21-30 uM `11b-HSD1` inactivity: `CHEMBL1163720` (`3-SO2Me`, 79.6%, `>30,000 nM`), `CHEMBL1164371` (`4-SO2NH2`, 76.6%, `>30,000 nM`), `CHEMBL1163155` (`3-F`, 72.3%, `21,900 nM`).
+- **Structural De-risking**: Unlike butyrophenone antipsychotics, N-acylation removes the basic piperidine amine (`pKa`), drastically lowering hERG/D2/5-HT2A risk while preserving `ARG578_A`/`ASP662_A`/`GLU629_A` binding (`STABLE_BINDER 1.598 A`).
+- **Residual Counter-Screens**: Primary arylsulfonamide `-SO2NH2` warrants Carbonic Anhydrase II/IX (`CA2`/`CA9`) counter-screening; compare directly against `3-SO2Me` (`CHEMBL1163720`) which eliminates CA binding!
+- **Conclusion (`CONFIRMED`)**: Clean preclinical NLRP3 finalist with built-in sulfone SAR rescue.

@@ -1,0 +1,7 @@
+<!-- task_key=deep_red_team:cd38_CHEMBL59397 | type=deep_red_team | verdict=CONFIRMED | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Deep Red-Team Audit: `cd38_CHEMBL59397` (`CID 14969530`)
+- **Close-Analog Selectivity (>=79% Tanimoto, `CHEMBL1126733`)**: `CHEMBL59397` (`NC(=O)c1ccc(C(=O)N2CCC(N3C(=O)CCc4ccccc43)CC2)cc1`) exhibits weak `Vasopressin V1a IC50 = 11,000 nM` and inactive `V2 IC50 > 100,000 nM`. Neighboring non-polar para-substituents sharpen V1a potency: `CHEMBL59896` (`p-Me`, 79.2%, `V1a = 500 nM`), `CHEMBL60054` (`p-OH`, `1,300 nM`), `CHEMBL60502` (`p-F`, `1,400 nM`), `CHEMBL59947` (`H`, `1,900 nM`). Critically, **`CHEMBL59567` (`p-COOH`, 80.9%) eliminates both V1a and V2 (`>100,000 nM`)**.
+- **FTO & PK**: Tool compound series (`CHEMBL1126733`), clean drug-like properties (`MW 377.44`, `ALogP 2.37`, `TPSA 83.71`, `QED 0.89`, `0` Ro5). Stable MD on CD38 (`RMSD 2.114 A`, `-24.71 kcal/mol`, `GLU146_A`, `TRP125_A`, `TRP189_A`).
+- **Counter-Screens**: Human CD38 `e-NAD+` `IC50`, V1a radioligand displacement, hERG patch-clamp, AMES, and primary hepatocyte viability.
+- **Conclusion (`CONFIRMED`)**: Strongest CD38 small-molecule lead; `p-CONH2` and `p-COOH` (`CHEMBL59567`) cleanly avoid sub-uM V1a.

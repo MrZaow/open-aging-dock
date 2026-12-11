@@ -1,0 +1,4 @@
+### Clinical & Safety Audit (`nlrp3_BROAD_00202` / **ADAPALENE**)
+- **Identity & 3D Profile**: `CHEMBL1265`, `CID 60164`, `CAS 106685-40-9` (`Phase 4`, `oral: False`, `bbw: 0`, `ALogP 6.68`, `QED 0.52`, `-10.114 kcal/mol` on NLRP3 `ARG578_A`/`ASP662_A`, `md = null`).
+- **Pharmacology, PK & Literature**: Potent 3rd-generation **`RAR-beta (EC50 = 2.0 nM)` / `RAR-gamma (3.1 nM)` / `RAR-alpha (22 nM)` agonist** (`CHEMBL4190387`) with clean `hERG > 30,000 nM` (`CHEMBL5291721`). Strictly topical (`0.1-0.3%` gel; human plasma `Cmax < 0.25 ng/mL` = sub-nanomolar) — systemic oral dosing is unsafe due to retinoid teratogenicity & mucocutaneous toxicity. PubMed (`PMID 30333233`) links the RXR/NLRP3 axis indirectly without direct NLRP3 ATPase/IL-1beta `IC50`.
+- **Verdict (`UNCERTAIN_NEEDS_DATA` | Topical/Local Only)**: Evaluate GPU MD & keratinocyte NLRP3 `IC50` solely for topical dermatological inflammaging.

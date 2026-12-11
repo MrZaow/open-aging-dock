@@ -7876,5 +7876,158 @@
     "audited_by": "agent-f60bd8",
     "agent_tool": "antigravity",
     "model": "gemini-4-neon"
+  },
+  "15pgdh_BROAD_02384": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "KETANSERIN (CHEMBL51, CAS 74050-98-9; -10.367 kcal/mol) has picomolar 5-HT2A potency (Ki = 0.23 nM) paired with well-established clinical QT prolongation / Torsades de Pointes cardiotoxicity and oral=False.",
+    "dossier_path": "dossiers/15pgdh_BROAD_02384.md",
+    "audited_at_utc": "2026-12-11T18:15:04.217408+00:00",
+    "audited_by": "agent-f60bd8",
+    "agent_tool": "antigravity",
+    "model": "gemini-4-neon"
+  },
+  "15pgdh_BROAD_03982": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "SELINEXOR (CHEMBL3545185, CAS 1393477-72-9; -10.535 kcal/mol) is a covalent XPO1 oncology cytotoxin (Kd 18.7 nM, NSCLC IC50 25 nM) that also potently inhibits COX-2 (61 nM), functionally depleting PGE2.",
+    "dossier_path": "dossiers/15pgdh_BROAD_03982.md",
+    "audited_at_utc": "2026-12-11T18:15:04.160214+00:00",
+    "audited_by": "agent-f60bd8",
+    "agent_tool": "antigravity",
+    "model": "gemini-4-neon"
+  },
+  "nlrp3_BROAD_00202": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "ADAPALENE (CHEMBL1265, CAS 106685-40-9; -10.114 kcal/mol) is a topical-only retinoid (oral=False, ALogP 6.68, hERG >30 uM) with 2-3 nM RAR-beta/gamma potency limiting systemic use to dermal/local inflammasome.",
+    "dossier_path": "dossiers/nlrp3_BROAD_00202.md",
+    "audited_at_utc": "2026-12-11T18:15:04.083081+00:00",
+    "audited_by": "agent-f60bd8",
+    "agent_tool": "antigravity",
+    "model": "gemini-4-neon"
+  },
+  "nlrp3_BROAD_01611": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "ENASIDENIB (CHEMBL3989908, CAS 1446502-11-9) carries an FDA Black Box Warning (fatal Differentiation Syndrome), 10 nM U-87 MG cytotoxicity, 3 nM ADORA3, 9 nM IDH2, and 9.02 uM hERG inhibition.",
+    "dossier_path": "dossiers/nlrp3_BROAD_01611.md",
+    "audited_at_utc": "2026-12-11T18:15:04.011689+00:00",
+    "audited_by": "agent-f60bd8",
+    "agent_tool": "antigravity",
+    "model": "gemini-4-neon"
+  },
+  "nlrp3_BROAD_00695": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "BICTEGRAVIR (CHEMBL3989866, CAS 1611493-60-7, oral Phase 4, bbw=0, QED 0.74) hits -10.111 kcal/mol on NLRP3 with clean lifelong oral tolerability (137 nM unbound Cmax), needing MD & THP-1 IL-1beta IC50.",
+    "dossier_path": "dossiers/nlrp3_BROAD_00695.md",
+    "audited_at_utc": "2026-12-11T18:15:03.900966+00:00",
+    "audited_by": "agent-f60bd8",
+    "agent_tool": "antigravity",
+    "model": "gemini-4-neon"
+  },
+  "nlrp3_BROAD_02316": {
+    "verdict": "PROMISING_NOVEL",
+    "one_line_reason": "CHRONIC_DAILY_CANDIDATE (pending NLRP3 IC50): Oral Phase 2 PDE1 inhibitor ITI-214/lenrispodun (CHEMBL3769414, CAS 1160521-50-5) has 0 PubMed NLRP3 hits, 0/17 PubChem promiscuity, -10.89 kcal/mol docking, and clean Phase 1/2 safety up to 30-90 mg.",
+    "dossier_path": "dossiers/nlrp3_BROAD_02316.md",
+    "audited_at_utc": "2026-12-11T10:20:57.252093+00:00",
+    "audited_by": "agent-f60bd8",
+    "agent_tool": "antigravity",
+    "model": "gemini-4-neon"
+  },
+  "nlrp3_BROAD_00206": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "UNCERTAIN_NEEDS_DATA (INTERMITTENT_PULSE_ONLY / local IA): Adavivint/lorecivivint (CHEMBL4297639, CAS 1467093-03-3) has 0 PubMed NLRP3 hits and 5-8 nM CLK2/DYRK1A potency, but is dosed intra-articularly with minimal systemic Cmax.",
+    "dossier_path": "dossiers/nlrp3_BROAD_00206.md",
+    "audited_at_utc": "2026-12-11T10:20:57.161825+00:00",
+    "audited_by": "agent-f60bd8",
+    "agent_tool": "antigravity",
+    "model": "gemini-4-neon"
+  },
+  "hsd11b1_BROAD_03319": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "REJECTED_CLINICAL_SAFETY: Perfluorodecalin (CHEMBL1371129, CAS 306-94-5) is a metabolically inert C10F18 perfluorocarbon liquid with ~0% oral absorption, tissue retention toxicity, and false-positive Vina fluorine scoring (-12.71 kcal/mol).",
+    "dossier_path": "dossiers/hsd11b1_BROAD_03319.md",
+    "audited_at_utc": "2026-12-11T10:20:57.068931+00:00",
+    "audited_by": "agent-f60bd8",
+    "agent_tool": "antigravity",
+    "model": "gemini-4-neon"
+  },
+  "hsd11b1_BROAD_02698": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "REJECTED_CLINICAL_SAFETY: Megestrol (CHEMBL1201139, CAS 3562-63-8) is an 8.8 nM glucocorticoid-receptor agonist / 1.4 nM progestin causing Cushing syndrome, HPA adrenal suppression, diabetes, and thromboembolism.",
+    "dossier_path": "dossiers/hsd11b1_BROAD_02698.md",
+    "audited_at_utc": "2026-12-11T10:19:57.676817+00:00",
+    "audited_by": "agent-f60bd8",
+    "agent_tool": "antigravity",
+    "model": "gemini-4-neon"
+  },
+  "hsd11b1_BROAD_02692": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "REJECTED_CLINICAL_SAFETY: Medroxyprogesterone (CHEMBL717, CAS 520-85-4) has FDA Black Box Warnings (vascular/cardiac/BMD loss), 0.1-2.9 nM PR/AR activity, and 6 PubMed hits linking it to 11beta-HSD1.",
+    "dossier_path": "dossiers/hsd11b1_BROAD_02692.md",
+    "audited_at_utc": "2026-12-11T10:19:57.611226+00:00",
+    "audited_by": "agent-f60bd8",
+    "agent_tool": "antigravity",
+    "model": "gemini-4-neon"
+  },
+  "hsd11b1_BROAD_00148": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "REJECTED_CLINICAL_SAFETY: Abiraterone (CHEMBL254328, CAS 154229-19-3) is a 1 nM CYP17A1 inhibitor causing severe mineralocorticoid excess, adrenal insufficiency (requiring chronic prednisone), hepatotoxicity, and 17x food-effect Cmax spikes.",
+    "dossier_path": "dossiers/hsd11b1_BROAD_00148.md",
+    "audited_at_utc": "2026-12-11T10:19:57.530299+00:00",
+    "audited_by": "agent-f60bd8",
+    "agent_tool": "antigravity",
+    "model": "gemini-4-neon"
+  },
+  "cd38_BROAD_04614": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "REJECTED_CLINICAL_SAFETY: Verubecestat (CHEMBL3301601, CAS 1286770-55-5) is a 0.4 nM BACE1/BACE2 inhibitor halted in Phase 3 (EPOCH/APECS) after causing cognitive worsening, falls, rash, and suicidal ideation in older adults.",
+    "dossier_path": "dossiers/cd38_BROAD_04614.md",
+    "audited_at_utc": "2026-12-11T10:19:57.447793+00:00",
+    "audited_by": "agent-f60bd8",
+    "agent_tool": "antigravity",
+    "model": "gemini-4-neon"
+  },
+  "cd38_BROAD_03842": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "REJECTED_CLINICAL_SAFETY: Rubitecan (CHEMBL77305, CAS 91421-42-0) is a cytotoxic DNA Topoisomerase I poison (9-nitrocamptothecin) with 128-138 nM cell lethality, severe myelosuppression/GI DLT, and an aromatic nitro alert.",
+    "dossier_path": "dossiers/cd38_BROAD_03842.md",
+    "audited_at_utc": "2026-12-11T10:19:03.359109+00:00",
+    "audited_by": "agent-f60bd8",
+    "agent_tool": "antigravity",
+    "model": "gemini-4-neon"
+  },
+  "cd38_BROAD_01933": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "REJECTED_CLINICAL_SAFETY: GDC-0941/pictilisib (CHEMBL521851, CAS 957054-30-7) is a 3 nM pan-class I PI3K oncology inhibitor (19 ChEMBL acts <100 nM; AKT1 IC50=28 nM) causing hyperglycemia, rash DLT, and immunosuppression.",
+    "dossier_path": "dossiers/cd38_BROAD_01933.md",
+    "audited_at_utc": "2026-12-11T10:19:03.293824+00:00",
+    "audited_by": "agent-f60bd8",
+    "agent_tool": "antigravity",
+    "model": "gemini-4-neon"
+  },
+  "15pgdh_BROAD_03765": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "REJECTED_CLINICAL_SAFETY: Risperidone (CHEMBL85, CAS 106266-06-2) carries an FDA Black Box Warning (elderly dementia mortality), potent hERG block (IC50 151.4 nM), and 0.16-0.44 nM 5-HT2A/D2 off-target potency (78/100 acts <100 nM).",
+    "dossier_path": "dossiers/15pgdh_BROAD_03765.md",
+    "audited_at_utc": "2026-12-11T10:19:03.168332+00:00",
+    "audited_by": "agent-f60bd8",
+    "agent_tool": "antigravity",
+    "model": "gemini-4-neon"
+  },
+  "15pgdh_BROAD_03242": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "REJECTED_CLINICAL_SAFETY: Paliperidone (CHEMBL1621, CAS 147663-01-2) carries an FDA Black Box Warning (elderly dementia mortality), hERG block (IC50 1000-1300 nM), and 0.83-1.6 nM 5-HT2A/D2 antagonism incompatible with aging repurposing.",
+    "dossier_path": "dossiers/15pgdh_BROAD_03242.md",
+    "audited_at_utc": "2026-12-11T10:19:03.110877+00:00",
+    "audited_by": "agent-f60bd8",
+    "agent_tool": "antigravity",
+    "model": "gemini-4-neon"
+  },
+  "15pgdh_BROAD_02382": {
+    "verdict": "PROMISING_NOVEL",
+    "one_line_reason": "FDA-approved ROCK2 inhibitor belumosudil (CHEMBL2005186, CAS 911417-87-3): 0 PubMed 15-PGDH hits, 0/278 PubChem promiscuity, strong -10.98 kcal/mol docking; requires <50 nM IC50 due to fu<=0.002 (Cmax,u ~5-11 nM) & monthly LFT risk (INTERMITTENT_PULSE_ONLY / biochemical test first).",
+    "dossier_path": "dossiers/15pgdh_BROAD_02382.md",
+    "audited_at_utc": "2026-12-11T10:18:15.036599+00:00",
+    "audited_by": "agent-f60bd8",
+    "agent_tool": "antigravity",
+    "model": "gemini-4-neon"
   }
 }

@@ -1,0 +1,4 @@
+### Clinical & Safety Audit (`nlrp3_BROAD_01611` / **ENASIDENIB**)
+- **Identity & 3D Profile**: `CHEMBL3989908`, `CID 89683805`, `CAS 1446502-11-9` (`Phase 4`, `oral: True`, `-9.996 kcal/mol` on NLRP3, `md = null`, `0` PubMed NLRP3 hits).
+- **Safety & Off-Target Liabilities**: Carries an **FDA Black Box Warning (`bbw = 1`)** for life-threatening **Differentiation Syndrome** alongside AML oncology toxicities (indirect hyperbilirubinemia, tumor lysis syndrome). ChEMBL records **`Adenosine A3 receptor AC50 = 3.0 nM`** (`CHEMBL5291721`), **`IDH2 IC50 = 9.0 nM`** (`CHEMBL4334545`), **`U-87 MG cytotoxicity IC50 = 10.0 nM`** (`CHEMBL6103547`), and **`hERG IC50 = 9,020 nM`** (`CHEMBL5365483`).
+- **Verdict (`REJECTED_CLINICAL_SAFETY`)**: Black Box differentiation syndrome, `10 nM` cellular cytotoxicity, and `9 uM hERG` prohibit geroprotective NLRP3 repurposing.

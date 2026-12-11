@@ -1,0 +1,6 @@
+<!-- task_key=deep_red_team:15pgdh_CHEMBL16303 | type=deep_red_team | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Deep Red-Team Audit: `15pgdh_CHEMBL16303` (`CID 44270821`)
+- **Off-Target Liability Discovery (`CHEMBL1129921`)**: Although PubChem bioassays show `0/45` active flags and ligand efficiency on 15-PGDH (`-10.122 kcal/mol`, `STABLE_BINDER 2.803 A`, direct `TYR151_A` + `NAD302_A` contacts) is notable, ChEMBL `CHEMBL1129921` reveals micromolar antagonism at **Glutamate receptor ionotropic AMPA (`IC50 = 1,300 nM`, alongside `3,200 / 13,400 / 14,900 nM` across GluA subtypes)** and weak NMDA (`98,000->100,000 nM`).
+- **Structural Rescue via Close Analog (`CHEMBL280498`, 77.8% Tanimoto)**: Shifting the phenyl-tetrazole from *para* (`CHEMBL16303`) to *meta* (`CHEMBL280498`) attenuates AMPA binding **51-fold (`IC50 = 66,900 nM`, NMDA >100 uM)**. High TPSA (`103.8 A^2`) and zwitterionic character (`ALogP 1.81`) also limit CNS exposure, reducing peripheral neurotoxicity risk if >100x 15-PGDH potency is achieved.
+- **Conclusion (`DOWNGRADE_RISK`)**: Must evaluate both `CHEMBL16303` and `CHEMBL280498` in parallel for `15-PGDH` vs `GluA2` AMPA selectivity and PAMPA/MDCK permeability.

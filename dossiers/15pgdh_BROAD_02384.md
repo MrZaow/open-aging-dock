@@ -1,0 +1,4 @@
+### Clinical & Safety Audit (`15pgdh_BROAD_02384` / **KETANSERIN**)
+- **Identity & 3D Profile**: `CHEMBL51`, `CID 3822`, `CAS 74050-98-9` (`Phase 4`, `oral: False` — restricted topically as wound gel / limited parenteral use; `-10.367 kcal/mol` on 15-PGDH, `0` PubMed hits).
+- **Pharmacology & Clinical Safety**: Sub-nanomolar **`5-HT2A` receptor antagonist (`Ki = 0.23 nM` `CHEMBL1142528`, `0.28 nM` `CHEMBL1128861`)** with concomitant `alpha1-adrenergic` and `H1` blockade. Clinically notorious for **dose-dependent `QTc` prolongation, ventricular arrhythmias (`Torsades de Pointes`), and severe orthostatic hypotension** (which precluded FDA systemic hypertension approval).
+- **Verdict (`REJECTED_CLINICAL_SAFETY`)**: `0.23 nM 5-HT2A` hemodynamic overload and clinical QT/TdP arrhythmogenic toxicity bar chronic `15-PGDH` repurposing.

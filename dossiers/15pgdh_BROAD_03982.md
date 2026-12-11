@@ -1,0 +1,4 @@
+### Clinical & Safety Audit (`15pgdh_BROAD_03982` / **SELINEXOR**)
+- **Identity & 3D Profile**: `CHEMBL3545185`, `CID 71481097`, `CAS 1393477-72-9` (`Phase 4`, `oral: True`, `QED 0.36`, `-10.535 kcal/mol` on 15-PGDH, `0` PubMed `15-PGDH` hits).
+- **Safety & Mechanistic Conflict**: Covalent selective inhibitor of nuclear export (`Exportin-1 / XPO1 Kd = 18.74 nM`, `CHEMBL4402590`) used in refractory myeloma/DLBCL with severe dose-limiting thrombocytopenia, neutropenia, nausea/anorexia, and hyponatremia. ChEMBL records **`NSCLC cytotoxicity IC50 = 25.0 nM`** (`CHEMBL5230156`) and **`COX-2 / PTGS2 AC50 = 61.0 nM`** / `COX-1 = 230 nM` (`CHEMBL5291721`) — directly suppressing prostaglandin synthesis opposite to pro-regenerative `15-PGDH` inhibition!
+- **Verdict (`REJECTED_CLINICAL_SAFETY`)**: Severe `XPO1` cytotoxicity (`25 nM`) plus `61 nM COX-2` functional antagonism.
