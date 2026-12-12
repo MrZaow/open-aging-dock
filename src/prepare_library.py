@@ -546,6 +546,18 @@ def _http_get_json(url: str, timeout: int = 25, retries: int = 3) -> dict | None
     return None
 
 
+_NON_EDIBLE_DYE_RE = re.compile(
+    r"(c\.i\.|\bvat\s|\bpigment\b|\bd&c\b|\bfd&c\b|aluminum\s+lake|phthalocyanin|perylene|"
+    r"\bsolvent\s+(?:red|blue|yellow|green|orange|black|violet)\b|"
+    r"\bdisperse\s+(?:red|blue|yellow|green|orange|black|violet)\b|"
+    r"\bacid\s+(?:red|blue|yellow|green|orange|black|violet)\b|"
+    r"\bbasic\s+(?:red|blue|yellow|green|orange|violet)\b|"
+    r"\bdirect\s+(?:red|blue|yellow|green|black)\b|"
+    r"\breactive\s+(?:red|blue|yellow|black)\b)",
+    re.I,
+)
+
+
 def build_otc_nutra_shard() -> Path:
     """Build Priority #1 OTC supplements, nutraceuticals, and FDA food/GRAS shard."""
     SHARDS_DIR.mkdir(parents=True, exist_ok=True)
@@ -564,6 +576,8 @@ def build_otc_nutra_shard() -> Path:
         moa: str,
         dest: list[list[str]],
     ) -> bool:
+        if source == "FDA-GRAS" and _NON_EDIBLE_DYE_RE.search(name):
+            return False
         mol, prof = standardize_and_profile(smi, skip_heavy_checks=False)
         if mol is None or prof.get("pains_count", 0) > 0:
             return False

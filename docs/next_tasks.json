@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-12-11T20:10:07.271576+00:00",
-  "total_tasks": 52,
+  "generated_at_utc": "2026-12-12T08:04:36.711718+00:00",
+  "total_tasks": 50,
   "autobalance": {
     "regime": "ai_surplus",
     "repurposing_only": true,
@@ -17,8 +17,6 @@
     },
     "reserve": {
       "targets": [
-        "cd38",
-        "hsd11b1",
         "nnmt",
         "nlrp3",
         "15pgdh",
@@ -26,14 +24,14 @@
         "maob",
         "rock2"
       ],
-      "count": 8,
+      "count": 6,
       "desired": 4,
       "inflight_proposals": 0,
       "deficit": 0,
       "blacklisted_count": 5
     },
     "backpressure": {
-      "pending_submissions": 1251,
+      "pending_submissions": 1371,
       "pending_designs_total": 38,
       "max_pending_designs_total": 45,
       "max_pending_designs_per_target": 30,
@@ -65,7 +63,7 @@
     "target_proposal": 0,
     "red_team_audit": 18,
     "de_novo_design": 0,
-    "deep_red_team": 2,
+    "deep_red_team": 0,
     "synthesis_dossier": 0,
     "sar_panel": 4,
     "target_unblock": 3
@@ -1291,62 +1289,6 @@
       "consensus_kcal": -9.604,
       "md_verdict": "STABLE_BINDER",
       "md_rmsd_mean_A": 1.374,
-      "clinical_audit_checklist": [
-        "PubMed novelty: verify whether this drug/supplement is already published as an inhibitor/modulator of this exact aging target.",
-        "Oral bioavailability & delivery check: verify human oral absorption (%F), first-pass gut/liver metabolism (glucuronidation/sulfation), and unbound plasma Cmax at realistic doses \u2014 flag poor oral absorption and note whether phytosome/liposomal, sublingual, or derivative delivery is needed.",
-        "Clinical PK/dose realism: compare known human clinical Cmax (unbound) at realistic/OTC doses against predicted affinity.",
-        "Regimen & safety fit: classify as CHRONIC_DAILY_CANDIDATE vs INTERMITTENT_PULSE_ONLY vs REJECTED_CLINICAL_SAFETY (cytotoxic, hERG, DILI, black-box toxicity).",
-        "Lab & OTC access: confirm CAS number, commercial vendor availability, and whether available OTC / as a cheap generic."
-      ]
-    },
-    {
-      "task_key": "deep_red_team:15pgdh_BROAD_02382:r2",
-      "task_type": "deep_red_team",
-      "candidate_id": "15pgdh_BROAD_02382",
-      "target_id": "15pgdh",
-      "target_name": "15-Hydroxyprostaglandin dehydrogenase [NAD(+)] (15-PGDH)",
-      "target_chembl_id": "CHEMBL1293255",
-      "mol_id": "BROAD_02382",
-      "name": "KD025",
-      "smiles": "CC(C)NC(=O)COc1cccc(-c2nc(Nc3ccc4n[nH]cc4c3)c3ccccc3n2)c1",
-      "phase": "Phase 2",
-      "review_round": 2,
-      "prior_reports_count": 1,
-      "consensus_kcal": -10.977,
-      "md_verdict": "STABLE_BINDER",
-      "focus": [
-        "Patent / freedom-to-operate & prior-art search",
-        "ChEMBL close-analog selectivity (>= 0.70 Tanimoto)",
-        "AMES/hERG/DILI/hERG toxicity & PK liability flags"
-      ],
-      "clinical_audit_checklist": [
-        "PubMed novelty: verify whether this drug/supplement is already published as an inhibitor/modulator of this exact aging target.",
-        "Oral bioavailability & delivery check: verify human oral absorption (%F), first-pass gut/liver metabolism (glucuronidation/sulfation), and unbound plasma Cmax at realistic doses \u2014 flag poor oral absorption and note whether phytosome/liposomal, sublingual, or derivative delivery is needed.",
-        "Clinical PK/dose realism: compare known human clinical Cmax (unbound) at realistic/OTC doses against predicted affinity.",
-        "Regimen & safety fit: classify as CHRONIC_DAILY_CANDIDATE vs INTERMITTENT_PULSE_ONLY vs REJECTED_CLINICAL_SAFETY (cytotoxic, hERG, DILI, black-box toxicity).",
-        "Lab & OTC access: confirm CAS number, commercial vendor availability, and whether available OTC / as a cheap generic."
-      ]
-    },
-    {
-      "task_key": "deep_red_team:nlrp3_BROAD_02316:r2",
-      "task_type": "deep_red_team",
-      "candidate_id": "nlrp3_BROAD_02316",
-      "target_id": "nlrp3",
-      "target_name": "NACHT, LRR and PYD domains-containing protein 3 (NLRP3)",
-      "target_chembl_id": "CHEMBL1741208",
-      "mol_id": "BROAD_02316",
-      "name": "ITI214",
-      "smiles": "CN1C(=O)c2c(nn(Cc3ccc(-c4cccc(F)n4)cc3)c2Nc2ccccc2)N2C1=N[C@@H]1CCC[C@@H]12",
-      "phase": "Phase 1/Phase 2",
-      "review_round": 2,
-      "prior_reports_count": 1,
-      "consensus_kcal": -10.89,
-      "md_verdict": "STABLE_BINDER",
-      "focus": [
-        "Patent / freedom-to-operate & prior-art search",
-        "ChEMBL close-analog selectivity (>= 0.70 Tanimoto)",
-        "AMES/hERG/DILI/hERG toxicity & PK liability flags"
-      ],
       "clinical_audit_checklist": [
         "PubMed novelty: verify whether this drug/supplement is already published as an inhibitor/modulator of this exact aging target.",
         "Oral bioavailability & delivery check: verify human oral absorption (%F), first-pass gut/liver metabolism (glucuronidation/sulfation), and unbound plasma Cmax at realistic doses \u2014 flag poor oral absorption and note whether phytosome/liposomal, sublingual, or derivative delivery is needed.",
