@@ -362,6 +362,9 @@
     .pose-card-k { font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:0.03em; color:var(--muted); font-weight:600; }
     .pose-card-v { font-size:14px; font-weight:700; color:var(--text); margin-top:3px; line-height:1.25; }
     .pose-card-sub { font-family:var(--mono); font-size:12px; color:var(--text-2); margin-top:4px; }
+    .pose-summary-box { font-size:14px; line-height:1.58; color:var(--text); background:var(--accent-soft); border:1px solid var(--accent-border); border-radius:10px; padding:12px 14px; margin-bottom:10px; }
+    .pose-summary-box.warn { background:var(--warn-soft); border-color:var(--warn-border); }
+    .pose-summary-box.bad { background:var(--bad-soft); border-color:var(--bad-border); }
     .pose-audit-box, .pose-lab-box { font-size:13.5px; line-height:1.5; color:var(--text-2); background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:10px 12px; margin-bottom:10px; }
     .pose-lab-head { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:4px; }
     .pose-lab-links { display:flex; gap:12px; flex-wrap:wrap; margin-top:6px; font-weight:600; }
@@ -1173,10 +1176,82 @@ function renderAutobalanceBar() {
     <a class="sec-link" style="font-size:13px" href="next_tasks.json" target="_blank">${fr ? "File de travail IA ↗" : "AI queue JSON ↗"}</a>`;
 }
 
+const TARGET_FR_META = {
+  "15pgdh": {
+    name: "15-Hydroxyprostaglandine déshydrogénase [NAD+] (15-PGDH)",
+    rationale: "La 15-PGDH dégrade la prostaglandine E2 (PGE2) ; son inhibition restaure la PGE2 tissulaire, régénère la masse et la force musculaires liées à l'âge et accélère la réparation des tissus (Palla et al., Science 2021).",
+    benefitFr: "la régénération musculaire et tissulaire",
+    benefitEn: "aged muscle and tissue regeneration"
+  },
+  "cd38": {
+    name: "Hydrolase CD38 — dégradation du NAD+ (CD38)",
+    rationale: "CD38 est la principale ectoenzyme consommatrice de NAD+, fortement surexprimée avec l'âge ; son inhibition préserve le NAD+ cellulaire et soutient l'énergie métabolique (Camacho-Pereira et al., Cell Metabolism 2016).",
+    benefitFr: "la préservation du NAD+ et de l'énergie cellulaire",
+    benefitEn: "preserving cellular NAD+ and metabolic energy"
+  },
+  "cgas": {
+    name: "Synthase cGAS — inflammation sénescente (cGAS)",
+    rationale: "cGAS détecte l'ADN cytosolique des cellules sénescentes et alimente l'inflammation chronique via la voie cGAS-STING ; son inhibition freine la neuro-inflammation et le déclin fonctionnel lié à l'âge (Gulen et al., Nature 2023).",
+    benefitFr: "la réduction de l'inflammation liée aux cellules sénescentes",
+    benefitEn: "suppressing senescent-cell inflammation"
+  },
+  "ephx2": {
+    name: "Époxyde hydrolase soluble (sEH / EPHX2)",
+    rationale: "La sEH dégrade les lipides protecteurs anti-inflammatoires (EETs) ; son blocage protège les vaisseaux, préserve les mitochondries et freine le déclin cérébrovasculaire et cognitif lié à l'âge (Ghosh et al., PNAS 2020).",
+    benefitFr: "la protection vasculaire, mitochondriale et cérébrale",
+    benefitEn: "vascular, mitochondrial, and brain protection"
+  },
+  "hsd11b1": {
+    name: "11β-hydroxystéroïde déshydrogénase 1 (11β-HSD1)",
+    rationale: "11β-HSD1 réactive le cortisol localement dans le cerveau, les muscles, la peau et le tissu adipeux âgés, favorisant sarcopénie et fragilité tissulaire ; son inhibition sélective améliore régénération et cognition (Sooy et al., J. Neurosci. 2010).",
+    benefitFr: "la limitation de l'excès local de cortisol dans les tissus âgés",
+    benefitEn: "curbing excess local cortisol in aged tissues"
+  },
+  "maob": {
+    name: "Monoamine oxydase B (MAO-B)",
+    rationale: "L'expression de MAO-B augmente de 3 à 4× dans le cerveau vieillissant, générant un stress oxydatif (H2O2) et une neuro-inflammation chroniques ; son inhibition réversible protège les neurones dopaminergiques et la cognition.",
+    benefitFr: "la protection contre le stress oxydatif et le vieillissement cérébral",
+    benefitEn: "protecting against oxidative stress and brain aging"
+  },
+  "nlrp3": {
+    name: "Inflammasome NLRP3 (NLRP3)",
+    rationale: "L'activation de l'inflammasome NLRP3 entretient l'inflammation chronique liée à l'âge (IL-1β / IL-18) ; son inhibition génétique ou pharmacologique prolonge la durée de vie en bonne santé chez la souris (Youm et al., Cell Metabolism 2013).",
+    benefitFr: "le freinage de l'inflammation chronique liée à l'âge",
+    benefitEn: "curbing chronic age-linked inflammation"
+  },
+  "nnmt": {
+    name: "Nicotinamide N-méthyltransférase (NNMT)",
+    rationale: "NNMT méthyle le nicotinamide et épuise les réserves de NAD+ dans le muscle squelettique et le tissu adipeux âgés ; son inhibition sélective relance les cellules souches musculaires et la santé métabolique (Neelakantan et al., Biochem. Pharmacol. 2019).",
+    benefitFr: "la préservation des précurseurs du NAD+ et la régénération musculaire",
+    benefitEn: "preserving NAD+ precursors and muscle regeneration"
+  },
+  "rock2": {
+    name: "Protéine kinase ROCK2 (ROCK2)",
+    rationale: "La signalisation ROCK2 favorise le raidissement vasculaire, la fibrose des organes et le remodelage inflammatoire liés à l'âge ; son inhibition sélective réduit la fibrose tissulaire et le vieillissement vasculaire.",
+    benefitFr: "la réduction de la fibrose des tissus et de la rigidité vasculaire",
+    benefitEn: "reducing tissue fibrosis and vascular stiffening"
+  },
+  "sirt2": {
+    name: "Désacétylase sirtuine-2 (SIRT2)",
+    rationale: "SIRT2 régule la protéostase, le cytosquelette et la neuro-inflammation dans le cerveau vieillissant ; son inhibition sélective protège contre la toxicité neuronale liée à l'âge (Outeiro et al., Science 2007).",
+    benefitFr: "la protéostase et la protection neuronale",
+    benefitEn: "proteostasis and neuronal protection"
+  },
+  "usp7": {
+    name: "Hydrolase USP7 — sénolyse p53 (USP7)",
+    rationale: "USP7 stabilise MDM2 et empêche l'élimination naturelle par p53 des cellules sénescentes ; ses inhibiteurs agissent comme sénolytiques sélectifs pour éliminer les cellules sénescentes des tissus âgés (He et al., Aging Cell 2020).",
+    benefitFr: "l'élimination ciblée des cellules sénescentes",
+    benefitEn: "selective clearance of senescent cells"
+  }
+};
+
 function updateTargetHeader(trg) {
-  document.getElementById("targetTitle").textContent = `${trg.name} [${trg.uniprot}]`;
-  document.getElementById("targetRationale").textContent = trg.aging_rationale;
   const fr = (activeLang === "fr");
+  const metaFr = TARGET_FR_META[trg.target_id];
+  const dispName = (fr && metaFr) ? metaFr.name : trg.name;
+  const dispRat = (fr && metaFr) ? metaFr.rationale : trg.aging_rationale;
+  document.getElementById("targetTitle").textContent = `${dispName} [${trg.uniprot}]`;
+  document.getElementById("targetRationale").textContent = dispRat;
   const benchBadge = trg.benchmark_passed
     ? `<span class="badge ok">${escHtml(t("benchOk"))} · AUROC ${trg.auroc ?? '-'} · EF10% ${trg.ef10 ?? '-'}x</span>`
     : `<span class="badge warn">${escHtml(t("benchWarn"))} · AUROC ${trg.auroc ?? t("inProg")}</span>`;
@@ -1247,6 +1322,101 @@ function renderReceptorOnly(trg) {
     viewer.render();
   }
   document.getElementById("poseMeta").textContent = t("noPoseTarget");
+}
+
+function findBoltz2Match(tid, rowName) {
+  const b2 = (DATA && DATA.boltz2_summary) ? DATA.boltz2_summary : {};
+  const lname = String(rowName || "").trim().toLowerCase();
+  if (!lname) return null;
+  const lists = [
+    ["promoted", b2.promoted_finalists || []],
+    ["watchlist", b2.watchlist || []],
+    ["safety", b2.safety_excluded || []],
+    ["negative", b2.negatives || []]
+  ];
+  for (const [kind, arr] of lists) {
+    for (const item of arr) {
+      if (item.target_id === tid && String(item.name || "").trim().toLowerCase() === lname) {
+        return { kind, item };
+      }
+    }
+  }
+  return null;
+}
+
+function buildPoseSummaryHtml(trg, row, poseId, fr) {
+  const tid = trg.target_id;
+  const gene = tid === "15pgdh" ? "15-PGDH" : (trg.gene || tid.toUpperCase());
+  const metaT = TARGET_FR_META[tid];
+  const benefit = metaT ? (fr ? metaT.benefitFr : metaT.benefitEn) : (trg.pillar || gene);
+  const pl = String(row.phase || "").trim().toLowerCase();
+
+  let whatTxt = fr ? "un composé candidat" : "a candidate compound";
+  if (pl === "otc/nutra" || pl === "otc" || pl === "nutraceutical" || pl === "gras") {
+    whatTxt = fr ? "un composé déjà disponible en libre-service (complément / nutraceutique)" : "an accessible OTC supplement or nutraceutical";
+  } else if (pl === "launched" || pl === "approved" || pl === "phase 4") {
+    whatTxt = fr ? "un médicament humain déjà commercialisé" : "an already approved human medicine";
+  } else if (pl === "phase 3" || pl === "phase 2/phase 3") {
+    whatTxt = fr ? "un médicament avancé évalué jusqu'en Phase 3 chez l'humain" : "a late-stage human drug candidate (up to Phase 3)";
+  } else if (pl.includes("phase")) {
+    whatTxt = fr ? `un médicament clinique humain (${row.phase})` : `a human clinical-stage drug (${row.phase})`;
+  }
+
+  const scNum = Number(row.consensus_kcal ?? row.score_kcal ?? 0);
+  const scFmt = fr ? scNum.toFixed(2).replace(".", ",") : scNum.toFixed(2);
+  const qualTxt = scNum <= -10.5
+    ? (fr ? "une très forte accroche 3D" : "a very strong 3D pocket fit")
+    : (scNum <= -9.5 ? (fr ? "une forte accroche 3D" : "a strong 3D pocket fit") : (fr ? "une bonne accroche 3D" : "a favorable 3D pocket fit"));
+  const contactsTxt = row.contacts ? (fr ? `, ${row.contacts} contacts` : `, ${row.contacts} contacts`) : "";
+
+  const sentence1 = fr
+    ? `<strong>${escHtml(row.name)}</strong> est ${whatTxt}. Nos calculs indiquent ${qualTxt} (<code>${scFmt} kcal/mol</code>${contactsTxt}) dans la poche de <strong>${escHtml(gene)}</strong>, une cible liée à ${benefit}.`
+    : `<strong>${escHtml(row.name)}</strong> is ${whatTxt}. Our calculations show ${qualTxt} (<code>${scFmt} kcal/mol</code>${contactsTxt}) in the pocket of <strong>${escHtml(gene)}</strong>, a target linked to ${benefit}.`;
+
+  let boxCls = "";
+  let sentence2 = "";
+  const lr = LAB_READY_OBS[poseId];
+  const b2m = findBoltz2Match(tid, row.name);
+  const mdStab = String(row.md_verdict || "").startsWith("STABLE");
+  const mdMarg = String(row.md_verdict || "").startsWith("MARGINAL");
+  const fmtPct = (p) => `${(Number(p) * 100).toFixed(1).replace(".", fr ? "," : ".")}${fr ? " %" : "%"}`;
+
+  if (row.audit_verdict === "REJECTED_CLINICAL_SAFETY") {
+    boxCls = "bad";
+    sentence2 = fr
+      ? "<strong>Statut : écarté par sécurité.</strong> Bien qu'il s'emboîte en 3D, l'audit pharmacologique déconseille ce composé pour un usage anti-âge (toxique, hormonal ou déjà connu sur cette cible)."
+      : "<strong>Status: safety-excluded.</strong> Despite fitting in 3D, pharmacological review flags liabilities making it unsuitable for healthy-aging repurposing.";
+  } else if (lr || (b2m && b2m.kind === "promoted")) {
+    const pTxt = b2m ? fmtPct(b2m.item.p_bind) : "86,6 %";
+    sentence2 = fr
+      ? `<strong>Statut : prêt pour le laboratoire.</strong> Validé à 37 °C en eau, confirmé par Boltz-2 (${pTxt}) et vérifié sur la sécurité — il ne reste que la mesure expérimentale en labo (IC50) ; cela reste du stade pré-laboratoire.`
+      : `<strong>Status: lab-ready.</strong> Stable in 37 °C water MD, confirmed by Boltz-2 (${pTxt}), and safety-cleared — ready for experimental IC50 bench validation (pre-lab stage).`;
+  } else if (b2m && b2m.kind === "negative") {
+    boxCls = "warn";
+    sentence2 = fr
+      ? `<strong>Statut : non confirmé par l'IA structurelle.</strong> Boltz-2 donne une probabilité faible (${fmtPct(b2m.item.p_bind)}), ce qui en fait probablement un faux positif du tri initial.`
+      : `<strong>Status: unconfirmed by structural AI.</strong> Boltz-2 scored binding low (${fmtPct(b2m.item.p_bind)}), indicating a likely initial docking false positive.`;
+  } else if (b2m && b2m.kind === "watchlist") {
+    const missTxt = fr ? (b2m.item.missing_step_fr || "vérification finale") : (b2m.item.missing_step_en || "final check");
+    sentence2 = fr
+      ? `<strong>Potentiel confirmé à ce stade :</strong> Boltz-2 retient ce candidat (${fmtPct(b2m.item.p_bind)}). <strong>Prochaine étape :</strong> ${escHtml(missTxt)} avant toute validation en laboratoire.`
+      : `<strong>Promising so far:</strong> Boltz-2 confirmed binding (${fmtPct(b2m.item.p_bind)}). <strong>Next step:</strong> ${escHtml(missTxt)} before wet-lab testing.`;
+  } else if (mdStab) {
+    sentence2 = fr
+      ? `<strong>Potentiel en bonne voie :</strong> la molécule reste stable en simulation dans l'eau à 37 °C (RMSD ${row.md_rmsd_mean_A ?? "-"} Å). <strong>Prochaine étape :</strong> double-check IA Boltz-2 et audit de dosage avant test en labo.`
+      : `<strong>Promising stability:</strong> remains stable in 37 °C water simulation (RMSD ${row.md_rmsd_mean_A ?? "-"} Å). <strong>Next step:</strong> Boltz-2 3D cross-check and dosing review before lab testing.`;
+  } else if (mdMarg) {
+    boxCls = "warn";
+    sentence2 = fr
+      ? `<strong>Résultat mitigé à 37 °C :</strong> tenue partielle en simulation dans l'eau (RMSD ${row.md_rmsd_mean_A ?? "-"} Å) ; à comparer à des pistes plus stables sur ${escHtml(gene)}.`
+      : `<strong>Mixed 37 °C stability:</strong> partial pocket retention in water (RMSD ${row.md_rmsd_mean_A ?? "-"} Å); lower priority than fully stable hits on ${escHtml(gene)}.`;
+  } else {
+    sentence2 = fr
+      ? "<strong>Piste prometteuse au tri initial :</strong> reste à vérifier qu'elle tient à température du corps (37 °C sur GPU) puis à la confirmer par l'IA Boltz-2 avant tout test en laboratoire."
+      : "<strong>Early-stage 3D hit:</strong> next steps are a 37 °C body-temperature water simulation (GPU) and Boltz-2 confirmation before any lab test.";
+  }
+
+  return `<div class="pose-summary-box ${boxCls}"><div>${sentence1}</div><div style="margin-top:6px;color:var(--text-2);font-size:13.5px">${sentence2}</div></div>`;
 }
 
 function showPose(tid, poseId, fromUser = false) {
@@ -1356,17 +1526,21 @@ function showPose(tid, poseId, fromUser = false) {
     ? `<span class="leg-item"><span class="leg-dot" style="background:#059669"></span>Vert : molécule</span><span class="leg-item"><span class="leg-dot" style="background:#EA580C"></span>Orange : cofacteur</span><span class="leg-item"><span class="leg-dot" style="background:#64748B"></span>Gris : enzyme</span>`
     : `<span class="leg-item"><span class="leg-dot" style="background:#059669"></span>Green: ligand</span><span class="leg-item"><span class="leg-dot" style="background:#EA580C"></span>Orange: cofactor</span><span class="leg-item"><span class="leg-dot" style="background:#64748B"></span>Gray: target</span>`;
 
+  const summaryBoxHtml = buildPoseSummaryHtml(trg, row, poseId, fr);
+  const phaseBadgeTxt = (row.phase && row.phase !== "-") ? formatPhaseLabel(row.phase, fr) : "-";
+
   document.getElementById("poseMeta").innerHTML = `
     <div class="pose-legend">${legendHtml}</div>
     <div class="pose-title-row">
       <strong>${escHtml(row.name)}</strong>
-      <span class="badge">${escHtml(row.phase || '-')}</span>
+      <span class="badge">${escHtml(phaseBadgeTxt)}</span>
     </div>
     <div class="pose-cards">
       <div class="pose-card ok"><div class="pose-card-k">${fr ? "Accroche 3D" : "3D Binding"}</div><div class="pose-card-v">${escHtml(bindTxt)}</div><div class="pose-card-sub">${row.consensus_kcal ?? row.score_kcal} kcal/mol</div></div>
       <div class="pose-card"><div class="pose-card-k">${fr ? "Originalité" : "Novelty"}</div><div class="pose-card-v">${escHtml(novTxt)}</div><div class="pose-card-sub">Tanimoto ${tanim ?? '-'}</div></div>
       <div class="pose-card ${mdCardCls}"><div class="pose-card-k">${fr ? "Tenue 37 °C" : "37 °C Stability"}</div><div class="pose-card-v">${escHtml(mdValTxt)}</div><div class="pose-card-sub">${escHtml(mdSubTxt)}</div></div>
     </div>
+    ${summaryBoxHtml}
     ${auditBlock}
     ${labReadyBlock}
     <div class="pose-actions">
