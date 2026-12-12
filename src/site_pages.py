@@ -1704,6 +1704,7 @@ function renderLabReady() {
   const b2 = DATA.boltz2_summary || {};
   const promoted = Array.isArray(b2.promoted_finalists) ? b2.promoted_finalists : [];
   const watch = Array.isArray(b2.watchlist) ? b2.watchlist : [];
+  const b2Safety = Array.isArray(b2.safety_excluded) ? b2.safety_excluded : [];
   const b2Negs = Array.isArray(b2.negatives) ? b2.negatives : [];
 
   function fmtPhaseB2(ph) {
@@ -1995,6 +1996,22 @@ function renderLabReady() {
       href: "https://github.com/MrZaow/open-aging-dock/blob/main/results/nlrp3_wave3_boltz2_results.json"
     }
   ];
+  b2Safety.forEach(sx => {
+    const pPct = (Number(sx.p_bind || 0) * 100).toFixed(1).replace(".", fr ? "," : ".");
+    const tLabel = sx.target_name || String(sx.target_id || "").toUpperCase();
+    const isPreg = String(sx.name || "").toLowerCase() === "pregnenolone";
+    negItems.push({
+      title: fr
+        ? `${tLabel} · ${sx.name} écartée (${isPreg ? "risque hormonal" : "sécurité"})`
+        : `${tLabel} · ${sx.name} excluded (${isPreg ? "endocrine risk" : "safety"})`,
+      desc: isPreg
+        ? (fr
+          ? `Boltz-2 ${pPct} % (vrai liant stéroïdien), mais volontairement écartée : prohormone précurseur du cortisol et de la progestérone/alloprégnanolone (risque TDPM et rétrocontrôle hormonal). Priorité aux bloqueurs non-hormonaux.`
+          : `Boltz-2 ${pPct}% (true steroidal fit), intentionally excluded: endogenous prohormone converting to cortisol and progesterone/allopregnanolone (PMDD & HPA feedback risk). Prioritizing non-steroidal blockers.`)
+        : (sx.audit_reason || `Boltz-2 ${pPct}% — ${fr ? "écartée par audit sécurité clinique." : "excluded by clinical safety audit."}`),
+      href: sx.id ? `observatory.html?target=${encodeURIComponent(sx.target_id)}&mol=${encodeURIComponent(sx.id)}` : "https://github.com/MrZaow/open-aging-dock/blob/main/results/boltz2_repurposing_wave1_results.json"
+    });
+  });
   if (b2Negs.length) {
     const sampleTxt = b2Negs.slice(0, 5).map(x => `${x.name} ${(Number(x.p_bind || 0) * 100).toFixed(1)}%`).join(", ");
     negItems.push({

@@ -198,6 +198,7 @@ def _build_boltz2_summary(
 
     promoted_finalists: list[dict] = []
     watchlist: list[dict] = []
+    safety_excluded: list[dict] = []
     negatives: list[dict] = []
     for entry in merged_entries.values():
         is_losma = entry["id"] == "15pgdh_BROAD_02565" or (
@@ -211,7 +212,9 @@ def _build_boltz2_summary(
 
         if not is_losma and p_bind_f >= 0.70 and md_ok and aud_ok:
             promoted_finalists.append(entry)
-        elif not is_losma and p_bind_f >= 0.50 and aud != "REJECTED_CLINICAL_SAFETY":
+        elif not is_losma and p_bind_f >= 0.50 and aud == "REJECTED_CLINICAL_SAFETY":
+            safety_excluded.append(entry)
+        elif not is_losma and p_bind_f >= 0.50:
             miss_fr: list[str] = []
             miss_en: list[str] = []
             if not md_ok:
@@ -231,10 +234,12 @@ def _build_boltz2_summary(
 
     promoted_finalists.sort(key=lambda x: (-float(x["p_bind"]), float(x.get("consensus_kcal") or 0.0)))
     watchlist.sort(key=lambda x: (-float(x["p_bind"]), float(x.get("consensus_kcal") or 0.0)))
+    safety_excluded.sort(key=lambda x: (-float(x["p_bind"]), float(x.get("consensus_kcal") or 0.0)))
     negatives.sort(key=lambda x: float(x["p_bind"]))
     return {
         "promoted_finalists": promoted_finalists,
         "watchlist": watchlist,
+        "safety_excluded": safety_excluded,
         "negatives": negatives,
         "total_tested": len(merged_entries),
     }
@@ -665,7 +670,7 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
         if etid:
             b2_watch_by_tid.setdefault(etid, []).append(e)
             b2_tested_counts[etid] = b2_tested_counts.get(etid, 0) + 1
-    for e in boltz2_summary.get("negatives") or []:
+    for e in (boltz2_summary.get("negatives") or []) + (boltz2_summary.get("safety_excluded") or []):
         etid = str(e.get("target_id") or "")
         ename = str(e.get("name") or "").strip().lower()
         if etid:
