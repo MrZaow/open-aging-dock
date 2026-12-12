@@ -275,13 +275,14 @@ _COMMON_CSS = r"""    :root {
     .pipe-k { font-family:var(--mono); font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); }
     .pipe-step.final .pipe-k { color:var(--accent-dark); }
     .pipe-num { font-family:var(--serif); font-size:32px; font-weight:500; color:var(--text); font-variant-numeric:tabular-nums; line-height:1.08; letter-spacing:-0.02em; }
+    .pipe-extra { font-family:var(--sans); font-size:13px; font-weight:600; color:var(--accent-dark); margin-left:6px; vertical-align:middle; }
     .pipe-lbl { font-size:14px; font-weight:600; color:var(--text); line-height:1.3; }
     .pipe-sub { font-size:12.5px; color:var(--text-2); line-height:1.4; margin-top:auto; }
     .pipe-sub a { color:var(--accent-dark); font-weight:600; text-decoration:none; }
     .pipe-sub a:hover { text-decoration:underline; }
 
     .target-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:14px; }
-    .tprog-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px 20px; display:flex; flex-direction:column; gap:10px; transition:border-color .15s, box-shadow .15s; }
+    .tprog-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px 18px; display:flex; flex-direction:column; gap:11px; transition:border-color .15s, box-shadow .15s; }
     .tprog-card:hover { border-color:var(--accent-border); box-shadow:0 4px 16px rgba(5,150,105,.05); }
     .tprog-title { margin:0; font-family:var(--serif); font-weight:500; font-size:21px; color:var(--text); line-height:1.2; display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; }
     .tprog-gene { font-family:var(--mono); font-size:12px; font-weight:600; color:var(--muted); }
@@ -1144,43 +1145,26 @@ function renderSummaryStats() {
 
   const libSize = Number(rep.clinical_library_size || 0);
   const otcCount = Number(byPh["OTC/Nutra"] || 0);
-  const appCount = Number(byPh["Launched"] || 0);
-  const clinTrialsCount = Number(byPh["Phase 3"] || 0) + Number(byPh["Phase 2"] || 0) + Number(byPh["Phase 1"] || 0);
-
   const deskDocked = lastLeaderboard ? (lastLeaderboard.total_docked_desk || 0) : 0;
   const dockedDisplay = Math.max(s.total_docked || 0, deskDocked);
   const clinHits = Number(rep.clinical_unique_drugs || 0);
-  const hitsByPh = rep.clinical_by_phase || {};
-  const hitsAccessible = Number(hitsByPh["OTC/Nutra"] || 0) + Number(hitsByPh["Launched"] || 0);
-  const hitsTrials = Number(hitsByPh["Phase 3"] || 0) + Number(hitsByPh["Phase 2"] || 0) + Number(hitsByPh["Phase 1"] || 0);
-
   const deskGpu = lastLeaderboard ? (lastLeaderboard.total_gpu_md_desk || 0) : 0;
   const gpuTotal = Math.max(Number(s.total_gpu_validated || 0), deskGpu);
-  const deskAudits = lastLeaderboard ? (lastLeaderboard.total_audits_desk || 0) : 0;
-  const auditsTotal = Math.max(Number(s.total_audited || 0), deskAudits);
-  const reportsTotal = Number(s.total_task_reports || 0);
   const mdStableClin = Number(s.clinical_md_stable_total || 0);
-
+  const step3Main = mdStableClin > 0 ? mdStableClin : gpuTotal;
   const readyCount = 1 + ((b2.promoted_finalists || []).length);
-  const watchList = b2.watchlist || [];
-  const watchCount = watchList.length;
-  const b2Tested = Number(b2.total_tested || 0) + 1;
-  const b2Rejected = Math.max(0, b2Tested - readyCount - watchCount);
+  const watchCount = (b2.watchlist || []).length;
   const valTargets = Number(s.targets_validated || 0);
 
   const goalTitle = fr
-    ? `Objectif : filtrer ${libSize.toLocaleString()} molécules existantes jusqu'aux tests en laboratoire`
-    : `Goal: narrow ${libSize.toLocaleString()} existing molecules down to lab-ready candidates`;
+    ? "Objectif : trouver des médicaments prêts pour le labo"
+    : "Goal: find existing drugs ready for lab testing";
   const goalSub = fr
-    ? `${otcCount.toLocaleString()} compléments en libre-service · ${appCount.toLocaleString()} approuvés pharmacie · ${clinTrialsCount.toLocaleString()} en essais cliniques`
-    : `${otcCount.toLocaleString()} OTC supplements · ${appCount.toLocaleString()} approved Rx/OTC · ${clinTrialsCount.toLocaleString()} clinical-trial drugs`;
-  const milestonePill = fr
-    ? `${valTargets} cibles actives · ${readyCount} prêt labo · ${watchCount} en validation finale`
-    : `${valTargets} active targets · ${readyCount} lab-ready · ${watchCount} in final check`;
-
-  const step3Main = mdStableClin > 0 ? mdStableClin : gpuTotal;
-  const step3ReportsBit = reportsTotal > 0 ? (fr ? ` · ${reportsTotal}+ dossiers` : ` · ${reportsTotal}+ reports`) : "";
-  const step4Main = watchCount > 0 ? `${readyCount} (+${watchCount})` : String(readyCount);
+    ? `Chaque molécule passe 4 filtres successifs sur ${valTargets} protéines du vieillissement.`
+    : `Every compound passes 4 filters across ${valTargets} aging proteins.`;
+  const extraHtml = watchCount > 0
+    ? `<span class="pipe-extra">${fr ? `+${watchCount} en finale` : `+${watchCount} in final check`}</span>`
+    : "";
 
   el.innerHTML = `
     <div class="mission-head">
@@ -1188,32 +1172,31 @@ function renderSummaryStats() {
         <div class="mission-goal">${escHtml(goalTitle)}</div>
         <div class="mission-sub">${escHtml(goalSub)}</div>
       </div>
-      <span class="mission-pill">${escHtml(milestonePill)}</span>
     </div>
     <div class="pipe-grid">
       <div class="pipe-step">
-        <div class="pipe-k">${fr ? "Étape 1 · Catalogue de départ" : "Step 1 · Starting library"}</div>
+        <div class="pipe-k">${fr ? "1 · Catalogue" : "1 · Library"}</div>
         <div class="pipe-num">${libSize.toLocaleString()}</div>
         <div class="pipe-lbl">${fr ? "Compléments & médicaments" : "OTC & human medicines"}</div>
-        <div class="pipe-sub">${fr ? `${otcCount.toLocaleString()} libre-service en priorité #1` : `${otcCount.toLocaleString()} OTC supplements tested #1`}</div>
+        <div class="pipe-sub">${fr ? `dont ${otcCount.toLocaleString()} en libre-service` : `incl. ${otcCount.toLocaleString()} OTC supplements`}</div>
       </div>
       <div class="pipe-step">
-        <div class="pipe-k">${fr ? "Étape 2 · Accroche 3D (CPU)" : "Step 2 · 3D pocket fit (CPU)"}</div>
+        <div class="pipe-k">${fr ? "2 · Tri 3D" : "2 · 3D screen"}</div>
         <div class="pipe-num">${clinHits.toLocaleString()}</div>
-        <div class="pipe-lbl">${fr ? "Molécules qui bloquent une cible" : "Clinical/OTC hits found"}</div>
-        <div class="pipe-sub">${fr ? `Sur ${dockedDisplay.toLocaleString()} tests 3D · ${hitsAccessible} OTC/Pharmacie · ${hitsTrials} Phase 1–3` : `Out of ${dockedDisplay.toLocaleString()} 3D runs · ${hitsAccessible} OTC/Rx · ${hitsTrials} Phase 1–3`}</div>
+        <div class="pipe-lbl">${fr ? "Bloquent une cible" : "Hit an aging target"}</div>
+        <div class="pipe-sub">${fr ? `sur ${dockedDisplay.toLocaleString()} tests 3D` : `from ${dockedDisplay.toLocaleString()} 3D runs`}</div>
       </div>
       <div class="pipe-step">
-        <div class="pipe-k">${fr ? "Étape 3 · Chaleur 37 °C & Sécurité" : "Step 3 · 37 °C stability & safety"}</div>
+        <div class="pipe-k">${fr ? "3 · Stabilité 37 °C" : "3 · 37 °C stability"}</div>
         <div class="pipe-num">${step3Main.toLocaleString()}</div>
-        <div class="pipe-lbl">${fr ? "Stables à 37 °C en eau + IA" : "Stable at 37 °C + AI checked"}</div>
-        <div class="pipe-sub">${fr ? `${gpuTotal.toLocaleString()} tests GPU · ${auditsTotal.toLocaleString()} audits IA${step3ReportsBit}` : `${gpuTotal.toLocaleString()} GPU runs · ${auditsTotal.toLocaleString()} AI audits${step3ReportsBit}`}</div>
+        <div class="pipe-lbl">${fr ? "Stables à température du corps" : "Stable at body temperature"}</div>
+        <div class="pipe-sub">${fr ? "validés GPU + sécurité IA" : "GPU + AI safety verified"}</div>
       </div>
       <div class="pipe-step final">
-        <div class="pipe-k">${fr ? "Étape 4 · Prêts pour le labo" : "Step 4 · Ready for lab testing"}</div>
-        <div class="pipe-num">${escHtml(step4Main)}</div>
-        <div class="pipe-lbl">${fr ? "Validés par l'IA 3D Boltz-2" : "Passed Boltz-2 3D check"}</div>
-        <div class="pipe-sub">${fr ? `${b2Tested} vérifiés · ${b2Rejected} faux positifs écartés · ` : `${b2Tested} checked · ${b2Rejected} false positives cut · `}<a href="results.html#lab-ready">${fr ? "Dossiers →" : "Dossiers →"}</a></div>
+        <div class="pipe-k">${fr ? "4 · Prêts labo" : "4 · Lab ready"}</div>
+        <div class="pipe-num">${readyCount}${extraHtml}</div>
+        <div class="pipe-lbl">${fr ? "Prêt à tester en laboratoire" : "Ready for lab testing"}</div>
+        <div class="pipe-sub"><a href="results.html#lab-ready">${fr ? "Voir les dossiers →" : "View dossiers →"}</a></div>
       </div>
     </div>
   `;
@@ -1224,6 +1207,7 @@ function renderCampaignLines() {
   const grid = document.getElementById("targetsProgressGrid");
   if (!grid) return;
   const fr = (activeLang === "fr");
+  const fmtPct = (p) => `${(Number(p) * 100).toFixed(1).replace(".", fr ? "," : ".")}${fr ? " %" : "%"}`;
 
   const ROLE_LABELS = {
     "15pgdh": ["Régénération musculaire", "Muscle regeneration"],
@@ -1246,18 +1230,19 @@ function renderCampaignLines() {
   );
 
   const stageLabel = (st) => {
-    if (st >= 4) return fr ? ["Prêt labo", "Étape 4/4 : Prêt pour tests en laboratoire", "ok"] : ["Lab ready", "Step 4/4: Ready for wet-lab assay", "ok"];
-    if (st === 3) return fr ? ["Validation Boltz-2", "Étape 3/4 : Double-check IA 3D en cours", "audit-other"] : ["Boltz-2 check", "Step 3/4: Boltz-2 3D verification", "audit-other"];
-    if (st === 2) return fr ? ["Tests 37 °C GPU", "Étape 2/4 : Stabilité en eau à 37 °C vérifiée", "hit"] : ["37 °C GPU checks", "Step 2/4: Stability in water at 37 °C", "hit"];
-    return fr ? ["Criblage 3D", "Étape 1/4 : Balayage 3D des compléments & médicaments", "neutral"] : ["3D screening", "Step 1/4: 3D sweep of OTC & clinical drugs", "neutral"];
+    if (st >= 4) return fr ? ["Prêt labo", "Étape 4/4", "ok"] : ["Lab ready", "Step 4/4", "ok"];
+    if (st === 3) return fr ? ["Validation finale", "Étape 3/4", "audit-other"] : ["Final check", "Step 3/4", "audit-other"];
+    if (st === 2) return fr ? ["Tests 37 °C", "Étape 2/4", "hit"] : ["37 °C checks", "Step 2/4", "hit"];
+    return fr ? ["Criblage 3D", "Étape 1/4", "neutral"] : ["3D screening", "Step 1/4", "neutral"];
   };
 
   grid.innerHTML = targets.map(trg => {
     const tid = trg.target_id;
     const rolePair = ROLE_LABELS[tid];
     const roleTitle = rolePair ? (fr ? rolePair[0] : rolePair[1]) : (trg.pillar || trg.name || tid);
+    const geneTag = tid === "15pgdh" ? "15-PGDH" : (trg.gene || tid.toUpperCase());
     const stage = Math.max(1, Math.min(4, Number(trg.milestone_stage || 1)));
-    const [badgeTxt, stageDesc, badgeCls] = stageLabel(stage);
+    const [badgeTxt, stepLabel, badgeCls] = stageLabel(stage);
 
     const segsHtml = [1, 2, 3, 4].map(idx => {
       let cls = "mseg";
@@ -1266,21 +1251,19 @@ function renderCampaignLines() {
       return `<div class="${cls}"></div>`;
     }).join("");
 
-    const dockedN = Number(trg.docked_count || 0);
     const clinN = Number(trg.clinical_hits_count || 0);
     const mdN = Number(trg.clinical_md_stable_count || 0);
-    const aurocPct = trg.auroc != null ? `${Math.round(trg.auroc * 100)}${fr ? " %" : "%"}` : "-";
-    const metaLine = fr
-      ? `${dockedN.toLocaleString()} molécules testées · ${clinN} candidat${clinN > 1 ? "s" : ""} · ${mdN} stable${mdN > 1 ? "s" : ""} 37 °C · fiabilité ${aurocPct}`
-      : `${dockedN.toLocaleString()} tested · ${clinN} clinical hit${clinN === 1 ? "" : "s"} · ${mdN} stable at 37 °C · ${aurocPct} reliability`;
-
     const top = trg.top_clinical;
-    let leadHtml = fr ? "Criblage en cours — aucun candidat prioritaire classé" : "Screening in progress — ranking top candidates";
+    let leadHtml = fr ? "Criblage 3D en cours" : "3D screening in progress";
     let href = `observatory.html?target=${encodeURIComponent(tid)}`;
     if (top && top.name) {
-      const b2Str = top.boltz2_prob != null ? ` · Boltz-2 ${(Number(top.boltz2_prob) * 100).toFixed(1).replace(".", fr ? "," : ".")}${fr ? " %" : "%"}` : "";
-      const phStr = top.phase ? ` (${top.phase})` : "";
-      leadHtml = `${fr ? "Piste #1" : "Top lead"} : <strong>${escHtml(top.name)}</strong>${escHtml(phStr + b2Str)}`;
+      if (top.boltz2_prob != null) {
+        leadHtml = `${fr ? "Piste #1" : "Top lead"} : <strong>${escHtml(top.name)}</strong> · ${fmtPct(top.boltz2_prob)}`;
+      } else if (mdN > 0) {
+        leadHtml = `${fr ? "Piste #1" : "Top lead"} : <strong>${escHtml(top.name)}</strong> · ${fr ? `${mdN} stable${mdN > 1 ? "s" : ""} 37 °C` : `${mdN} stable at 37 °C`}`;
+      } else if (clinN > 0) {
+        leadHtml = `${fr ? "Piste #1" : "Top lead"} : <strong>${escHtml(top.name)}</strong> · ${fr ? `${clinN} candidat${clinN > 1 ? "s" : ""}` : `${clinN} clinical hit${clinN > 1 ? "s" : ""}`}`;
+      }
       if (stage >= 4) href = "results.html#lab-ready";
       else if (top.id) href = `observatory.html?target=${encodeURIComponent(tid)}&mol=${encodeURIComponent(top.id)}`;
     }
@@ -1288,15 +1271,13 @@ function renderCampaignLines() {
     return `
       <div class="tprog-card">
         <div class="camp-top">
-          <h3 class="tprog-title"><span>${escHtml(roleTitle)}</span> <span class="tprog-gene">${escHtml(trg.gene || tid.toUpperCase())}</span></h3>
+          <h3 class="tprog-title"><span>${escHtml(roleTitle)}</span> <span class="tprog-gene">${escHtml(geneTag)}</span></h3>
           <span class="pill ${badgeCls}">${escHtml(badgeTxt)}</span>
         </div>
-        <div class="mseg-bar" aria-label="${escHtml(stageDesc)}">${segsHtml}</div>
-        <div class="tprog-stage">${escHtml(stageDesc)}</div>
-        <div class="tprog-meta">${escHtml(metaLine)}</div>
+        <div class="mseg-bar" aria-label="${escHtml(stepLabel)}">${segsHtml}</div>
         <div class="tprog-foot">
           <span class="tprog-lead">${leadHtml}</span>
-          <a class="camp-link" href="${escHtml(href)}">${stage >= 4 ? (fr ? "Dossier labo →" : "Lab dossier →") : (fr ? "Voir 3D →" : "View 3D →")}</a>
+          <a class="camp-link" href="${escHtml(href)}">${stage >= 4 ? (fr ? "Dossier →" : "Dossier →") : (fr ? "Voir →" : "View →")}</a>
         </div>
       </div>
     `;
@@ -1328,8 +1309,8 @@ function renderBenchSnap() {
       badgeCls: "ok",
       badge: fr ? "Prêt labo · CAS 585543-15-3" : "Lab ready · CAS 585543-15-3",
       stat: fr
-        ? "Confiance IA 86,6 % · Stable 5 ns à 37 °C · Médicament Phase 3 achetable"
-        : "86.6% AI confidence · Stable 5 ns at 37 °C · Purchasable Phase 3 drug"
+        ? "Confiance IA 86,6 % · Stable à 37 °C"
+        : "86.6% AI confidence · Stable at 37 °C"
     }
   ];
   const seenKeys = new Set(["15pgdh::losmapimod"]);
@@ -1353,8 +1334,8 @@ function renderBenchSnap() {
       badgeCls: isProm ? "ok" : "audit-other",
       badge: isProm ? (fr ? "Prêt labo" : "Lab ready") : (fr ? "Validation finale" : "Final validation"),
       stat: isProm
-        ? (fr ? `Confiance IA ${fmtPct(w.p_bind)} · Stable 37 °C · Dossier complet` : `${fmtPct(w.p_bind)} AI confidence · Stable at 37 °C`)
-        : (fr ? `Confiance IA ${fmtPct(w.p_bind)} · À finaliser : ${missTxt}` : `${fmtPct(w.p_bind)} AI confidence · Next: ${missTxt}`)
+        ? (fr ? `Confiance IA ${fmtPct(w.p_bind)} · Stable à 37 °C` : `${fmtPct(w.p_bind)} AI confidence · Stable at 37 °C`)
+        : (fr ? `Confiance IA ${fmtPct(w.p_bind)} · Reste : ${missTxt}` : `${fmtPct(w.p_bind)} AI confidence · Next: ${missTxt}`)
     });
   }
 
