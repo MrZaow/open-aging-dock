@@ -1,0 +1,4 @@
+### Clinical & Safety Audit (`nlrp3_BROAD_02219` / **imatinib**)
+- **Identity & Potency Profile**: `CHEMBL941` (`Phase 4`, `oral: True`, `MW 493.62`, `ALogP 4.59`, `QED 0.39`, `-9.618 kcal/mol`). Potent oncology TKI: **`EOL1 IC50 = 0.2 nM`** (`CHEMBL1153406`), **`ABL1 Kd = 2.2 nM`** (`CHEMBL1144455`), `ABL2 = 13 nM`, `PDGFRB = 28 nM`.
+- **Safety & Mechanistic Conflict (`9` PubMed hits)**: Rather than cleanly inhibiting NLRP3, peer-reviewed literature demonstrates **imatinib induces hepatotoxicity and cutaneous reactions via ROS-driven `NLRP3` inflammasome activation and pyroptosis (`PMID 35190838`, `PMID 43008464`)**, alongside chronic edema, cytopenias, and cardiotoxicity (LVEF reduction).
+- **Verdict (`REJECTED_CLINICAL_SAFETY`)**: Sub-nM ABL/KIT/PDGFR oncology toxicity and documented `NLRP3`-activating liver injury (`PMID 35190838`).

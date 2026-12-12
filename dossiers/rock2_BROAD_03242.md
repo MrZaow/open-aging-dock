@@ -1,0 +1,4 @@
+### Clinical & Safety Audit (`rock2_BROAD_03242` / **paliperidone**)
+- **Identity & 3D Profile**: `CHEMBL1621` (`Phase 4`, `oral: True`, `ALogP 3.08`, `QED 0.69`, `-10.25 kcal/mol` on `ROCK2` `ALA119_A`/`ASP232_A`, `0` PubMed `ROCK2` hits).
+- **Clinical Safety Liabilities (`CHEMBL5523761`, `CHEMBL3430320`)**: Carries an **FDA Black Box Warning (`bbw = 1`) for increased mortality in elderly dementia-related psychosis**. Potent **`5-HT2A (Ki = 0.83 nM)`**, **`D2 (1.6 nM)`**, **`alpha-2C (2.7 nM)`**, and **`hERG IC50 = 1,000–1,259 nM`** driving QTc prolongation, cerebrovascular events, EPS, and hyperprolactinemia.
+- **Verdict (`REJECTED_CLINICAL_SAFETY`)**: Black Box elderly mortality warning and `1 uM hERG` exclude geroprotective `ROCK2` repurposing.

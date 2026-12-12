@@ -1,0 +1,4 @@
+### Clinical & Safety Audit (`rock2_BROAD_01532` / **droperidol**)
+- **Identity & Warnings**: `CHEMBL1108` (`max_phase 4.0`, `oral: False`, `MW 379.44`, `ALogP 3.68`, `QED 0.66`; alerts `MLSMR:Ketone`, `MLSMR:vinyl michael acceptor1`; `-9.861 kcal/mol` on `ROCK2` `GLU170_A`, `LEU221_A`). Flagged **`Black Box Warning` (`cardiotoxicity`) and `Withdrawn` (`Serious cardiac adverse effects`)**.
+- **Cardiotoxicity & GPCR Off-Targets**: Direct **`hERG` blockade (`IC50 = 32.2 nM` `CHEMBL1135758`; `32.36 nM` `CHEMBL1136167`/`CHEMBL1142050`)** driving fatal Torsades de Pointes, plus sub-nM `Alpha-1A` (`Ki = 0.669 nM`), `5-HT2A` (`Ki = 0.738 nM`), and `D2` (`Ki = 0.802 nM`) (`CHEMBL1909046`; `0` ROCK2 activity).
+- **Verdict (`REJECTED_CLINICAL_SAFETY`)**: Withdrawn/BBW 32 nM `hERG` arrhythmogenic toxicity.

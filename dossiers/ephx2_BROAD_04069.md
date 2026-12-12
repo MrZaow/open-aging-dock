@@ -1,0 +1,4 @@
+### Clinical & Safety Audit (`ephx2_BROAD_04069` / **sorafenib**)
+- **Identity & Non-Novelty**: `CHEMBL1336` (`Phase 4`, `oral: True`, `ALogP 5.55` `1` Ro5, `QED 0.46`, `-11.469 kcal/mol` on `EPHX2` catalytic `ASP335_A`/`TYR383_A`/`TRP336_A`). **Non-novel (`12` PubMed `EPHX2` hits, e.g., `PMID 23726028`, `36937889`, `34955823`)**.
+- **Oncology Toxicity**: Potent multi-kinase cytotoxic inhibitor (**`BRAF IC50 = 1.0 nM`**, **`RAF1 = 1.0 nM`** `CHEMBL1152273`, plus VEGFR2/3/PDGFR/FLT3) causing clinically frequent hypertension, cardiac ischemia, GI perforation, hemorrhage, hand-foot skin reaction, and fatal drug-induced liver injury.
+- **Verdict (`REJECTED_CLINICAL_SAFETY`)**: Already well-characterized non-novel sEH scaffold compromised by severe `1 nM` RAF/VEGFR oncology toxicity.

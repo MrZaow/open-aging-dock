@@ -1,0 +1,4 @@
+### Clinical & Safety Audit (`hsd11b1_CHEMBL207538` / **BREXANOLONE**)
+- **Identity & Discovery**: `CID 92786`, `CAS 516-54-1` (IV allopregnanolone, `Phase 4`, `oral: False`). CPU Vina `-10.739 kcal/mol`, RTX 3060 MD **`STABLE_BINDER`** (`RMSD = 2.406 A`, 100% contacts). `0` PubMed `HSD11B1` hits.
+- **Clinical Safety & Pharmacology**: Carries an **FDA Black Box Warning** (`bbw = 1`, FDA REMS for excessive sedation and sudden loss of consciousness requiring continuous 60-hour inpatient monitoring). ChEMBL documents potent **`GABA-A receptor PAM IC50 = 22.0 nM`** / `EC50 = 75.5 nM` (`CHEMBL3425450`, `CHEMBL4038335`) and `EHMT2 = 22.4 nM` (`CHEMBL1201862`).
+- **Verdict (`REJECTED_CLINICAL_SAFETY`)**: IV-only REMS restriction, `22 nM` GABA-A CNS depression, and FDA Black Box Warning prevent systemic repurposing for chronic aging `11b-HSD1`.

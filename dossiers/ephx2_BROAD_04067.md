@@ -1,0 +1,4 @@
+### Clinical & Safety Audit (`ephx2_BROAD_04067` / **sonidegib**)
+- **Identity & 3D Profile**: `CHEMBL2105737` (`Phase 4`, `oral: True`, `ALogP 5.82` `1` Ro5, `QED 0.49`, `-11.66 kcal/mol` on `EPHX2`, `0` PubMed `EPHX2` hits).
+- **Clinical Safety & Target Liability**: Carries an **FDA Black Box Warning (`bbw = 1`) for embryo-fetal death and severe teratogenicity** (Odomzo REMS program). Potently blocks developmental Hedgehog pathway **`Protein smoothened (Ki = 6.0 nM` `CHEMBL2157904`, `SHH IC50 = 5.5 nM` `CHEMBL3091400`)**, causing frequent musculoskeletal spasms, elevated CPK / rhabdomyolysis, alopecia, dysgeusia, and ~40h-day long half-life (`t1/2 ~28 days`!). (`hERG > 30 uM`).
+- **Verdict (`REJECTED_CLINICAL_SAFETY`)**: Black Box teratogenicity, `28-day` accumulation / rhabdomyolysis, and `6 nM SMO` oncology toxicity preclude sEH repurposing.

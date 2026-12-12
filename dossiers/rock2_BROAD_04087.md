@@ -1,0 +1,4 @@
+### Clinical & Safety Audit (`rock2_BROAD_04087` / **spiperone**)
+- **Identity & 3D Profile**: `CHEMBL267930` (`max_phase 2.0` clinical antipsychotic; `MW 395.48`, `ALogP 3.22`, `TPSA 52.65 A^2`, `QED 0.76`; alerts `MLSMR:Ketone`, `MLSMR:vinyl michael acceptor1`; `-10.032 kcal/mol` at `ROCK2` hinge `MET172_A`, `GLU170_A`).
+- **CNS Polypharmacology**: Extreme sub-nanomolar promiscuity (`100` nM records, `61` sub-100 nM): **`D(2) dopamine receptor` (`CHEMBL217`, `Ki = 0.06 nM` `CHEMBL1125791`; rat `Ki = 0.015 nM` `CHEMBL1125116`)**, plus serotonin/adrenergic antagonism (`425` PubMed hits, `0` linking spiperone to ROCK2 inhibition). Chronic systemic D2 blockade induces extrapyramidal symptoms, akathisia, hyperprolactinemia, and irreversible tardive dyskinesia.
+- **Verdict (`REJECTED_CLINICAL_SAFETY`)**: Picomolar D2 neuroleptic toxicity precludes chronic `ROCK2` repurposing.

@@ -1,0 +1,4 @@
+### Clinical & Safety Audit (`hsd11b1_BROAD_03065` / **norethindrone-acetate**)
+- **Identity & Prodrug Profile**: `CHEMBL4091490` (`MW 340.46`, `ALogP 4.06`, `TPSA 43.37 A^2`, `QED 0.53`; alerts `Dundee:triple bond`, `MLSMR:Ketone`, `MLSMR:Ester`; `-10.535 kcal/mol` on `HSD11B1` `NDP501_A`, `SER170_A`). Ester prodrug rapidly hydrolyzed in vivo to `norethindrone`, a potent 19-nortestosterone progestin/androgenic steroid (`188` PubMed clinical gynecology papers `PMID 33596357`, `36116480`).
+- **Safety Liabilities**: Parent inhibits hepatic **`Bile salt export pump` (`BSEP`, `IC50 = 36 uM` `CHEMBL4028801`)** associated with drug-induced cholestasis, while active norethindrone drives potent systemic PR/AR signaling, venous thromboembolism, lipid derangements, and HPG-axis suppression (`0` HSD11B1 inhibition data).
+- **Verdict (`REJECTED_CLINICAL_SAFETY`)**: Synthetic hormonal progestin with BSEP inhibition and systemic endocrine/thrombotic toxicity.

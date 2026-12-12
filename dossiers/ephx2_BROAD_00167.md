@@ -1,0 +1,4 @@
+### Clinical & Safety Audit (`ephx2_BROAD_00167` / **acalabrutinib**)
+- **Identity & 3D Profile**: `CHEMBL3707348` (`Phase 4`, `oral: True`, `QED 0.45`, `-11.269 kcal/mol` on `EPHX2`, `0` PubMed `EPHX2` hits; `hERG > 30 uM`).
+- **Oncology Toxicity & Covalent Mechanism (`CHEMBL5131445`, `CHEMBL5149979`)**: Irreversible covalent butynamide electrophile targeting Cys481 of **`BTK (Kd = 2.6 nM`, `IC50 = 3.0 nM`)** and **`TEC (Kd = 5.5 nM)`** with **`TMD8 cytotoxicity IC50 = 0.014 nM`**. Clinical CLL/MCL dosing causes atrial fibrillation/flutter, Grade >=3 serious hemorrhage, opportunistic infections (PJP/PML/fungal), cytopenias, and second primary malignancies.
+- **Verdict (`REJECTED_CLINICAL_SAFETY`)**: Covalent `2.6 nM BTK` immunosuppressive oncology drug unsuitable for systemic aging `EPHX2`.

@@ -1,0 +1,6 @@
+<!-- task_key=deep_red_team:nlrp3_CHEMBL21908 | type=deep_red_team | verdict=CONFIRMED | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Deep Red-Team Audit: `nlrp3_CHEMBL21908` (`CID 10090114`)
+- **Close-Analog Selectivity (`CHEMBL1127840`, `CHEMBL1125479`)**: `1-methyl-6-[[3-(4-methyloxan-4-yl)phenoxy]methyl]quinolin-2-one` drops `5-LOX` affinity **15-fold** (`440 nM`) vs `4-OMe` comparator `CHEMBL316091` (`79.3%`, `30 nM`) and 3-fold vs `4-Et` `CHEMBL21383` (`79.3%`, `150 nM`), while hydrophilic analogs `CHEMBL20448` (`4-CH2OH`, `2,300 nM`) and `CHEMBL277212` (`4-CHO`, `9,900 nM`) prove further dial-out is trivial.
+- **3D & DMPK Profile**: Strongest MD interaction energy across the NLRP3 catalog (`md_interaction_kcal = -45.70 kcal/mol`, `RMSD = 1.892 A`, `ARG578_A`/`GLU629_A`/`MET661_A`). Watch lipophilicity (`ALogP 4.19`, `TPSA 40.46`) — CYP3A4 oxidation on `4-Me` or `N-Me` should be tracked.
+- **Conclusion (`CONFIRMED`)**: Top MD-scoring non-sulfonylurea NLRP3 scaffold; evaluate alongside `-OH` `CHEMBL21841` and `-CH2OH` `CHEMBL20448`.

@@ -1,0 +1,4 @@
+### Clinical & Safety Audit (`rock2_BROAD_01815` / **flibanserin**)
+- **Identity & 3D Profile**: `CHEMBL231068` (`Phase 4`, `oral: True`, `ALogP 3.17`, `QED 0.74`, `-10.135 kcal/mol` on `ROCK2` hinge `GLU170_A`/`ASP232_A`, `0` PubMed `ROCK2` hits).
+- **Clinical Safety & Off-Target Profile (`CHEMBL5291721`)**: Bears an **FDA Black Box Warning (`bbw = 1`) for severe hypotension and syncope** with CNS depression/somnolence due to **`5-HT1A (AC50 = 3.0 nM`, `Ki = 11.75 nM`)** and **`VMAT2 (AC50 = 72.0 nM)`** activity (`hERG 13 uM`). Additionally a classic trazodone-like arylpiperazine `CYP3A4` substrate.
+- **Verdict (`REJECTED_CLINICAL_SAFETY`)**: Boxed Warning syncope/hypotension and `3 nM` monoamine receptor engagement prevent systemic `ROCK2` repurposing.

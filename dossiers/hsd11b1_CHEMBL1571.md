@@ -1,0 +1,4 @@
+### Clinical & Safety Audit (`hsd11b1_CHEMBL1571` / **TESTOLACTONE**)
+- **Identity & Discovery**: `CID 13769`, `CAS 968-93-4` (`Phase 4`, `oral: True`, `bbw: 0`, `withdrawn: False`). CPU Vina **`-10.909 kcal/mol`** and RTX 3060 MD **`STABLE_BINDER`** (`RMSD = 2.731 A`, 100% contacts). MW `300.40`, ALogP `3.59`, TPSA `43.37`, QED `0.64`.
+- **Pharmacology & Safety**: First-generation **`CYP19A1` aromatase inhibitor** (`CHEMBL1978`) lacking androgenic/virilizing or 17alpha-alkylated liver toxicity. ChEMBL `CHEMBL5291721` shows clean safety counter-screens (`hERG AC50 > 30,000 nM`, `Cav1.2/NMDA/ADRB1/ADRB2/DAT/nAChR > 10,000 nM`). PubMed `PMID 37255841` (2023) independently identified Testolactone in silico for `11b-HSD1` in T2D.
+- **Verdict (`UNCERTAIN_NEEDS_DATA`)**: Cleanest repurposed clinical `STABLE_BINDER` in this set; requires direct human `11b-HSD1` `IC50` verification vs `CYP19A1` aromatase potency to evaluate therapeutic window or intermittent dosing.

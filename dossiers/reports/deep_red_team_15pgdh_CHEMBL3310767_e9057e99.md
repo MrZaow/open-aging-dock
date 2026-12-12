@@ -1,0 +1,6 @@
+<!-- task_key=deep_red_team:15pgdh_CHEMBL3310767 | type=deep_red_team | verdict=CONFIRMED | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Deep Red-Team Audit: `15pgdh_CHEMBL3310767` (`CID 118706786`)
+- **Close-Analog Selectivity (`CHEMBL3351812`)**: Swapping the phenyl/p-methoxyphenyl core to a hydrophilic `pyridin-4-ylmethyl` amine drops **`Metabotropic glutamate receptor 5 (mGlu5)` potency ~8.9-fold (`EC50 = 2,570.4 nM`)** compared to lipophilic matched neighbors `CHEMBL3310765` (`p-OMe`, 78.6%, `288.4 nM`), `CHEMBL3310763` (`p-F`, 80.0%, `316.2 nM`), `CHEMBL3310759` (`Ph`, 88.0%, `631.0 nM`), and `CHEMBL3310764` (`p-Cl`, 80.0%, `631.0 nM`). Meta-pyridyl isomer `CHEMBL3310766` (`80.4%`) stays similarly attenuated (`2,818 nM`).
+- **DMPK & Safety Profile**: `MW 334.42`, `ALogP 3.48` (lowest in series vs `4.74` for `3310764`), `QED 0.75`, `TPSA 51.97 A^2`. Secondary benzylic NH risks weak CYP2D6/hERG basicity and CNS `mGlu5` penetration.
+- **Conclusion (`CONFIRMED`)**: Best mGlu5-spared tetrahydropyrazolo[1,5-a]pyridine in ChEMBL; test `15-PGDH IC50` + N-acylated/neutral amide to fully abolish `mGlu5`.

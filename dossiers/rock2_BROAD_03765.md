@@ -1,0 +1,4 @@
+### Clinical & Safety Audit (`rock2_BROAD_03765` / **risperidone**)
+- **Identity & Warnings**: `CHEMBL85` (`max_phase 4.0`, `oral: True`, `MW 410.49`, `ALogP 3.59`, `QED 0.66`; **`black_box_warning = 1`** for elderly dementia mortality; `-10.441 kcal/mol` on `ROCK2` `ASP232_A`, `LEU221_A`).
+- **Cardiotoxicity & Neuroleptic Polypharmacology**: Direct **`hERG` inhibition (`IC50 = 151.36 nM` `CHEMBL1136167`; `162-163 nM` `CHEMBL1142050`/`CHEMBL1135758`)** and **`78` sub-100 nM off-target hits**: **`5-HT2A Ki = 0.14-0.16 nM`**, **`D2 Ki = 0.44 nM`** (`CHEMBL1134342`), causing EPS, tardive dyskinesia, metabolic syndrome, and QT risk (`0` ROCK2 hits).
+- **Verdict (`REJECTED_CLINICAL_SAFETY`)**: Black Box Warning, 151 nM `hERG` block, and sub-nanomolar antipsychotic toxicity.

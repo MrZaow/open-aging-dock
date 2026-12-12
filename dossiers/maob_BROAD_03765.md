@@ -1,0 +1,4 @@
+### Clinical & Safety Audit (`maob_BROAD_03765` / **risperidone**)
+- **Identity & 3D Profile**: `CHEMBL85` (`Phase 4`, `oral: True`, `ALogP 3.59`, `QED 0.66`, `-12.159 kcal/mol` on `MAO-B`, `6` PubMed neuropsychiatry co-hits).
+- **Clinical Safety & Cardiotoxicity**: Carries an **FDA Black Box Warning (`bbw = 1`) for increased mortality in elderly patients with dementia-related psychosis**. ChEMBL documents picomolar **`5-HT2A Ki = 0.16 nM`** (`CHEMBL1149193`), **`D2 Ki = 0.44 nM`** (`CHEMBL1134342`), and **potent `hERG` K+ channel blockade (`IC50 = 151.36–260.0 nM` across `CHEMBL1136167`/`1142050`)**, driving extrapyramidal symptoms, orthostasis, tardive dyskinesia, and metabolic syndrome.
+- **Verdict (`REJECTED_CLINICAL_SAFETY`)**: Elderly dementia mortality BBW and `151 nM hERG` prohibit aging repurposing.

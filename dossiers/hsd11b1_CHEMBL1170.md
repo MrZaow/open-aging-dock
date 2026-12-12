@@ -1,0 +1,4 @@
+### Clinical & Safety Audit (`hsd11b1_CHEMBL1170` / **TESTOSTERONE PROPIONATE**)
+- **Identity & Discovery**: `CID 5995`, `CAS 57-85-2` (`Phase 4`, `oral: False`). CPU Vina `-10.790 kcal/mol`, RTX 3060 MD **`STABLE_BINDER`** (`RMSD = 1.995 A`, 100% contacts).
+- **Pharmacology & Safety**: IM ester prodrug of testosterone with **`Androgen receptor Ki = 0.25 nM`** (`CHEMBL1149563`), `Activity = 1.5 nM` (`CHEMBL2176865`), `Prelamin-A/C = 7.9 nM` (`CHEMBL1201862`), though `hERG > 30,000 nM` (`CHEMBL5291721`). Rapid in vivo hydrolysis yields supraphysiologic testosterone with class androgen warnings (erythrocytosis, VTE, HPG shutdown, virilization).
+- **Verdict (`REJECTED_CLINICAL_SAFETY`)**: Sub-nanomolar AR agonism (`0.25 nM`) and parenteral testosterone class toxicity bar chronic `11b-HSD1` repurposing.

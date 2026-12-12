@@ -1,0 +1,4 @@
+### Clinical & Safety Audit (`rock2_BROAD_01049` / **chidamide**)
+- **Identity & Structural Flags**: `CHEMBL3621988` (`TUCIDINOSTAT`, `max_phase 3.0`, approved oncology HDACi; `MW 390.42`, `ALogP 3.38`, `TPSA 97.11 A^2`, `QED 0.44`; alerts `Dundee:Michael acceptor`, `MLSMR:vinyl michael acceptor1`; `-9.982 kcal/mol` on `ROCK2` `MET172_A`, `GLU170_A`).
+- **Oncology Epigenetic Toxicity**: Sub-100 nM cytotoxic HDAC inhibitor (`HL-60 IC50 = 2.2 nM`, `HEL IC50 = 13.0 nM` `CHEMBL4334541`; `HDAC1 IC50 = 95.0 nM` `CHEMBL5344407`; `HDAC10 IC50 = 100.0 nM` `CHEMBL4765362`; `144` oncology PubMed articles `PMID 39084226`, `41366419`; `0` ROCK2 data). Causes grade 3-4 thrombocytopenia, neutropenia, anemia, and QTc prolongation.
+- **Verdict (`REJECTED_CLINICAL_SAFETY`)**: Cytotoxic antineoplastic HDAC inhibitor unacceptable for chronic preventive `ROCK2` dosing.

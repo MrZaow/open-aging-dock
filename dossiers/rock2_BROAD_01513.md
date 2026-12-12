@@ -1,0 +1,4 @@
+### Clinical & Safety Audit (`rock2_BROAD_01513` / **doxazosin**)
+- **Identity & 3D Profile**: `CHEMBL707` (`Phase 4`, `oral: True`, `MW 451.48`, `ALogP 1.72`, `QED 0.63`, `-10.405 kcal/mol` on `ROCK2`, `3` PubMed co-mentions).
+- **Cardiovascular & Ion-Channel Liabilities**: Sub-nanomolar **`alpha-1B adrenergic Kd = 0.309 nM`** (`CHEMBL1134501`), **`alpha-1A Ki = 0.537 nM`** (`CHEMBL1141864`), plus direct **`hERG` potassium channel inhibition (`IC50 = 588.84 nM` `CHEMBL1671772`, `1,815-2,216 nM` `CHEMBL1909046`)**. Clinically causes first-dose syncope, orthostatic falls in older adults, and doubled heart-failure hospitalization risk vs chlorthalidone (ALLHAT trial termination).
+- **Verdict (`REJECTED_CLINICAL_SAFETY`)**: `589 nM hERG`, `0.3 nM` alpha1 vasodilation, and heart-failure excess prohibit geroprotective `ROCK2` repurposing.

@@ -1,0 +1,4 @@
+### Clinical & Safety Audit (`rock2_BROAD_04397` / **tivozanib**)
+- **Identity & Literature Context**: `CHEMBL1289494` (`max_phase 4.0`, `oral: True`, `MW 454.87`, `ALogP 5.64`, `TPSA 107.74 A^2`, `QED 0.39`, `1` Ro5 violation; `-9.922 kcal/mol` on `ROCK2` `ASP232_A`, `ARG100_A`). Appears in 1 virtual-screening repurposing hit (`PMID 40657111`) alongside `97` oncology RCC trials (`PMID 39284329`, `31810797`).
+- **Oncology Target Toxicity**: Picomolar pan-VEGFR tyrosine kinase inhibitor: **`VEGFR2 IC50 = 0.16 nM`** (`CHEMBL1287660`), **`VEGFR1 IC50 = 0.21 nM`**, **`VEGFR3 IC50 = 0.24 nM`** (`CHEMBL2177017`), and **`PDGFRalpha IC50 = 2.26 nM`** (`CHEMBL3425418`). Chronic anti-VEGF blockade causes refractory hypertension, arterial thromboembolism, proteinuria, hypothyroidism, and impaired wound healing.
+- **Verdict (`REJECTED_CLINICAL_SAFETY`)**: Sub-nanomolar VEGFR oncology toxicity prohibits chronic preventive `ROCK2` repurposing.

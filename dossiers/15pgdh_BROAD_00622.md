@@ -1,0 +1,4 @@
+### Clinical & Safety Audit (`15pgdh_BROAD_00622` / **belinostat**)
+- **Identity & 3D Profile**: `CHEMBL408513` (`Phase 4`, `oral: False` — IV infusion for PTCL; `QED 0.45`, `-10.349 kcal/mol` on `15-PGDH`, `0` PubMed hits).
+- **Oncology Cytotoxicity & Epigenetic Promiscuity (`CHEMBL3351972`, `CHEMBL1212811`)**: Potent hydroxamate pan-HDAC inhibitor: **`RAW264.7 = 0.059 nM`**, **`HDAC1 Ki = 0.85 nM`**, **`HDAC2 Ki = 0.85 nM`**, **`HDAC3 = 1.5 nM`**, **`HDAC6 = 1.6 nM`** (`hERG > 30,000 nM` `CHEMBL1806458`). Causes grade 3-4 thrombocytopenia, anemia, serious infections, hepatotoxicity, and tumor lysis syndrome.
+- **Verdict (`REJECTED_CLINICAL_SAFETY`)**: IV cytotoxic pan-HDAC chromatin modifier (`0.85 nM`) unviable for chronic `15-PGDH` aging therapy.

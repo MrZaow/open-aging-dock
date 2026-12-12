@@ -1,0 +1,4 @@
+### Clinical & Safety Audit (`hsd11b1_CHEMBL386630` / **TESTOSTERONE**)
+- **Identity & Discovery**: `CID 6013`, `CAS 58-22-0` (`Phase 4`, `oral: False`). CPU Vina `-10.858 kcal/mol`, RTX 3060 MD **`STABLE_BINDER`** (`RMSD = 1.186 A`).
+- **Pharmacology, Safety & Novelty**: ChEMBL records `black_box_warning: 1` alongside picomolar/low-nM **`SHBG Kd = 0.631 nM`** (`CHEMBL1142400`) and **`Androgen receptor Ki = 1.4 nM` / `IC50 = 2.7 nM`** (`CHEMBL1133109`, `CHEMBL1149417`). Non-novel with **149 PubMed articles** linking testosterone & `HSD11B1` (e.g., `PMID 36194433`, `37315428`).
+- **Verdict (`REJECTED_CLINICAL_SAFETY`)**: FDA Black Box Warning (virilization, erythrocytosis/VTE, endocrine suppression) plus `1.4 nM` primary AR agonism and non-novelty rule out repurposing.

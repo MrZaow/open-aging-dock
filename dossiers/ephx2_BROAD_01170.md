@@ -1,0 +1,4 @@
+### Clinical & Safety Audit (`ephx2_BROAD_01170` / **clofazimine**)
+- **Identity & Structural Flags**: `CHEMBL1292` (`max_phase 4.0`, `oral: True`, `MW 473.41`, **`ALogP 7.49`**, `QED 0.27`, `1` Ro5 violation; `-11.237 kcal/mol` on `EPHX2` `ASP335_A`, `LEU408_A`, `PHE387_A`). Triggers **`PAINS: quinone_A(370)`** plus `Dundee:chinone`, `Dundee:imine`, `MLSMR:Dye 7`, `MLSMR:quinone`.
+- **Safety & Off-Target Liabilities**: Annotated as **`DNA inhibitor` (`CHEMBL2366041`)** and **`ABCB1` P-gp inhibitor (`IC50 = 600 nM`, `CHEMBL2074145`)**, with `0` `EPHX2` literature/biochemical data (`489` TB/leprosy articles `PMID 33837535`, `PMID 40414233`). Extreme lipophilicity (`ALogP 7.49`) drives massive macrophage/adipose/gut **crystal-storing enteropathy**, persistent brownish-red skin pigmentation, and QT prolongation.
+- **Verdict (`REJECTED_CLINICAL_SAFETY`)**: Extreme lipophilicity, tissue crystal toxicity, and quinone-imine PAINS alert.

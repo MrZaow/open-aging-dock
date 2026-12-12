@@ -1,0 +1,4 @@
+### Clinical & Safety Audit (`hsd11b1_BROAD_01681` / **estradiol-cypionate**)
+- **Identity & PK Profile**: `CHEMBL3039335` (`Phase 4` prodrug ester, `oral: False` — IM oil depot; `ALogP 6.13` `1` Ro5, `QED 0.62`, `-10.828 kcal/mol` on `11b-HSD1` `NDP501_A`, `0` PubMed `HSD11B1` hits).
+- **Endocrine & Clinical Safety Liabilities**: In vivo esterase cleavage rapidly releases potent endogenous **17beta-estradiol** (`picomolar ERalpha/ERbeta agonist`), carrying class estrogen Boxed Warnings (venous thromboembolism, stroke, coronary risk in older adults, endometrial carcinoma without progestin opposition, ER+ breast neoplasm risk, gynecomastia in men).
+- **Verdict (`REJECTED_CLINICAL_SAFETY`)**: Parenteral estrogen depot with class thromboembolic/oncogenic endocrine liabilities.

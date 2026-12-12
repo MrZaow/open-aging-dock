@@ -1,0 +1,6 @@
+<!-- task_key=deep_red_team:15pgdh_CHEMBL14698 | type=deep_red_team | verdict=CONFIRMED | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Deep Red-Team Audit: `15pgdh_CHEMBL14698` (`CID 54681279`)
+- **Close-Analog & Host Selectivity (`CHEMBL1149949`)**: `3-benzylsulfanyl-4-hydroxy-6-(2-methylphenyl)pyran-2-one` belongs to the 1990s Pharmacia/Upjohn non-peptidic HIV-1 protease series (expired IP), where ortho-methylation drops exogenous viral `HIV-1 PR` inhibition **55-fold (`IC50 = 14,160 nM`)** vs `CHEMBL14437` (`250 nM`) and `CHEMBL14751` (`260 nM`). Zero nanomolar human off-targets reported.
+- **3D & ADME Flags**: Exceptional `1.27 A` OpenMM trajectory stability (`-34.54 kcal/mol`) touching `NAD302_A` and `GLN148_A`. Main liabilities are `ALogP = 4.61` (CYP3A4 / sulfoxide S-oxidation risk) and weakly acidic `4-hydroxypyrone` enol (`pKa ~4.5`).
+- **Conclusion (`CONFIRMED`)**: Strongest 4-hydroxypyrone anchor (`1.27 A`); pair with `-COOH` polar analogs (`CHEMBL280520`/`14855`) to lower `ALogP` <4.0.

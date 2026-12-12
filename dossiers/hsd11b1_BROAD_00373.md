@@ -1,0 +1,4 @@
+### Clinical & Safety Audit (`hsd11b1_BROAD_00373` / **anecortave-acetate**)
+- **Identity & 3D Pocket Fit**: `CHEMBL4781942` (`MW 386.49`, `ALogP 3.30`, `QED 0.59`, `0` Ro5, `bbw: 0`, `oral: False`). Docks at **`-10.91 kcal/mol`** into `11b-HSD1` touching cofactor **`NDP501_A`** and catalytic **`SER170_A`**, `LEU217_A`, `MET233_A`; `md_verdict = null`, **`0` PubMed `HSD11B1` hits**.
+- **Pharmacology & PK Constraints**: Specifically engineered `9(11)-ene` steroid analog stripping classic C11-oxygen glucocorticoid receptor activation (`0` nanomolar host off-targets in ChEMBL, only `SARS-CoV-2 19.95 uM` `CHEMBL4651402`), developed only as a juxtascleral ophthalmic depot (`Retaane`, commercial/oral bioavailability absent, systemic `%F` unknown).
+- **Verdict (`UNCERTAIN_NEEDS_DATA` | Topical/Local or Analog Probe)**: Requires OpenMM GPU MD, direct human `11b-HSD1 IC50`, and verification of oral hydrolysis/deacetylation PK.

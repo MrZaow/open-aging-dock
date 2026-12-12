@@ -1,0 +1,4 @@
+### Clinical & Safety Audit (`maob_BROAD_01815` / **flibanserin**)
+- **Identity & 3D Profile**: `CHEMBL231068` (`Phase 4`, `oral: True`, `ALogP 3.17`, `QED 0.74`, `-11.492 kcal/mol` on `MAO-B` `FAD600_A`, `0` PubMed `MAO-B` hits).
+- **Clinical Safety & Pharmacology (`CHEMBL5291721`, `CHEMBL1148798`)**: Carries an **FDA Black Box Warning (`bbw = 1`) for severe hypotension and syncope** (exacerbated with alcohol or moderate/strong CYP3A4 inhibitors, Addyi REMS). Potent **`5-HT1A agonist (AC50 = 3.0 nM`, `Ki = 11.75 nM`)** and **`VMAT2 (AC50 = 72.0 nM)`**, causing somnolence, CNS depression, and orthostatic fainting.
+- **Verdict (`REJECTED_CLINICAL_SAFETY`)**: Black Box syncope/hypotension warning and `3 nM 5-HT1A` / `72 nM VMAT2` liability bar chronic MAO-B use.

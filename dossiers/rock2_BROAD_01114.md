@@ -1,0 +1,4 @@
+### Clinical & Safety Audit (`rock2_BROAD_01114` / **cinacalcet**)
+- **Identity & PK Profile**: `CHEMBL1201284` (`max_phase 4.0`, `oral: True`, `MW 357.42`, **`ALogP 6.14`**, **`TPSA 12.03 A^2`**, `QED 0.52`, `1` Ro5 violation; `-10.168 kcal/mol` on `ROCK2` `GLU170_A`, `ASP232_A`).
+- **Endocrine, Cardiac & DDI Liabilities**: Potent **`Calcium-sensing receptor` positive modulator (`EC50 = 4.0 nM` `CHEMBL5346964`)** causing dose-limiting systemic **hypocalcemia, hypocalcemic seizures, and QTc prolongation**, amplified by direct **`hERG AC50 = 1,300 nM`** (`CHEMBL5291721`) and severe **`CYP2D6` inhibition (`IC50 = 50.0 nM` `CHEMBL3886989`)** (`265` PK/clinical papers `PMID 28097356`, `28431775`; `0` ROCK2 activity).
+- **Verdict (`REJECTED_CLINICAL_SAFETY`)**: 4 nM CaSR hypocalcemia, 50 nM CYP2D6 DDI, and 1.3 uM `hERG` liability.

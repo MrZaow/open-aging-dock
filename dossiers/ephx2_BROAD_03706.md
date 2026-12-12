@@ -1,0 +1,4 @@
+### Clinical & Safety Audit (`ephx2_BROAD_03706` / **regorafenib**)
+- **Identity, Novelty & Target Potency (`CHEMBL2396585`)**: `CHEMBL1946170` (`Phase 4`, `oral: True`, `ALogP 5.69`, `QED 0.41`, `-11.675 kcal/mol`). Non-novel on `EPHX2`: directly measured **`Bifunctional epoxide hydrolase 2 (EPHX2) IC50 = 0.5 nM`** (`PMID 23726028`, 2013).
+- **Clinical Safety Liability**: Carries an **FDA Black Box Warning (`bbw = 1`) for severe and fatal hepatotoxicity**, alongside **`BRAF IC50 = 19.0 nM`** (`CHEMBL1944549`), `VEGFR/RET/KIT/FGFR/TIE2` multi-kinase inhibition causing hypertension, hand-foot skin reaction, hemorrhage, and GI perforation.
+- **Verdict (`REJECTED_CLINICAL_SAFETY`)**: Known `0.5 nM` sEH hit already disqualified clinically by Black Box fatal DILI and multi-kinase oncology toxicity.

@@ -1,0 +1,4 @@
+### Clinical & Safety Audit (`hsd11b1_BROAD_01334` / **danazol**)
+- **Identity & Regulatory Alerts**: `CHEMBL1479` (`max_phase 4.0`, `oral: True`, `MW 337.46`, `ALogP 4.22`, `TPSA 46.26 A^2`, `QED 0.72`; `-10.552 kcal/mol` on `HSD11B1` `NDP501_A`, `SER170_A`). Carries **`black_box_warning = 1` across five classes** (`hepatotoxicity`, `teratogenicity`, `vascular toxicity`, `carcinogenicity`, `neurotoxicity`).
+- **Endocrine & Off-Target Liability**: Potent `Androgen Receptor` agonist (`Ki = 7.99 nM`, `IC50 = 12.0 nM` `CHEMBL1909046`), `Sex hormone-binding globulin Kd = 6.31 nM` (`CHEMBL1142400`), `CYP2J2 IC50 = 12.0 nM` (`CHEMBL3526133`), and `Progesterone receptor` agonist (`100` nM records, `9` sub-100 nM).
+- **Verdict (`REJECTED_CLINICAL_SAFETY`)**: Multi-organ Black Box Warnings and sub-10 nM virilizing androgen/CYP2J2 liabilities rule out chronic preventive use.

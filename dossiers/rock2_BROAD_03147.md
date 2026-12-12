@@ -1,0 +1,4 @@
+### Clinical & Safety Audit (`rock2_BROAD_03147` / **olaparib**)
+- **Identity & 3D Profile**: `CHEMBL521686` (`Phase 4`, `oral: True`, `MW 434.47`, `ALogP 2.35`, `QED 0.68`, `-10.766 kcal/mol` on `ROCK2` hinge/P-loop `ALA119_A`/`ASP232_A`, `md = null`). `1` PubMed co-mention (`PMID 36010871`).
+- **Oncology Toxicity & Potency (`CHEMBL1140140`, `CHEMBL2321760`)**: Potent DNA-damage repair inhibitor against **`PARP2 (IC50 = 1.0 nM)`**, **`PARP1 (IC50 = 4.0 nM)`**, and **`PARP1/2/3 (20.9 nM)`** with **`CC50 = 43.2 nM`**. Causes grade 3-4 anemia, neutropenia, fatigue, pneumonitis, and secondary **myelodysplastic syndrome / acute myeloid leukemia (MDS/AML)**.
+- **Verdict (`REJECTED_CLINICAL_SAFETY`)**: Nanomolar genotoxic DNA-repair oncology agent unfit for geroprotective `ROCK2` therapy.

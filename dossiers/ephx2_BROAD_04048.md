@@ -1,0 +1,4 @@
+### Clinical & Safety Audit (`ephx2_BROAD_04048` / **SN-38**)
+- **Identity & 3D Profile**: `CHEMBL837` (`7-ETHYL-10-HYDROXYCAMPTOTHECIN`, active metabolite of irinotecan; `MW 392.41`, `ALogP 2.35`, `TPSA 101.65 A^2`, `QED 0.51`; alerts `Glaxo:N2 Polyenes`, `MLSMR:Ester`, `MLSMR:polyene`; `-11.244 kcal/mol` on `EPHX2` `ASP335_A`, `TRP336_A`).
+- **Oncology Cytotoxicity**: Annotated as **`DNA topoisomerase I inhibitor` (`CHEMBL1781`)** with **`89` sub-100 nM cytotoxic cell-line hits** (e.g., `Log IC50 = -9.0` across U373 MG, A-427, DU-145, FaDu in `CHEMBL1144441`; `1,165` PubMed chemotherapy articles including `PMID 32664667`, `PMID 29520731`). Induces life-threatening myelosuppression/neutropenia and severe UGT1A1-dependent delayed diarrhea.
+- **Verdict (`REJECTED_CLINICAL_SAFETY`)**: Genotoxic chemotherapy poison unacceptable for chronic `ephx2` preventive dosing.

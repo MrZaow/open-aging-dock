@@ -1,0 +1,4 @@
+### Clinical & Safety Audit (`hsd11b1_CHEMBL1395` / **METHYLTESTOSTERONE**)
+- **Identity & Discovery**: `CID 6010`, `CAS 58-18-4` (`Phase 4`, `oral: True`). CPU Vina `-10.416 kcal/mol`, RTX 3060 MD **`MARGINAL_BINDER`** (`RMSD = 3.085 A`, 100% contacts). `0` PubMed `HSD11B1` hits.
+- **Pharmacology & Safety**: Oral `17alpha-methylated` **Androgen Receptor agonist** (`SHBG Kd = 3.715 nM` `CHEMBL1142400`; `AR Ki = 4.266 nM` `CHEMBL1909046`; **`Glucocorticoid receptor = 12.6 nM`**, **`FXR/Bile acid receptor = 15.8 nM`** `CHEMBL1201862`; `hERG > 30,000 nM`). Known clinical cause of cholestatic DILI, peliosis hepatis, and virilization.
+- **Verdict (`REJECTED_CLINICAL_SAFETY`)**: Multi-nuclear receptor activation (`4.3 nM AR`, `12.6 nM GR`, `15.8 nM FXR`), 17alpha-methyl hepatotoxicity, and marginal MD preclude repurposing.

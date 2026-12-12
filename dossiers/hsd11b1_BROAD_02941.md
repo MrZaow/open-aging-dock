@@ -1,0 +1,4 @@
+### Clinical & Safety Audit (`hsd11b1_BROAD_02941` / **nafamostat**)
+- **Identity & PK Failure**: `CHEMBL273264` (`max_phase 3.0`, `oral: False` IV-only, `MW 347.38`, `ALogP 2.65`, **`TPSA 138.07 A^2`**, **`QED 0.21`**; `6` structural alerts including `MLSMR:Ester`, `Dundee:imine`; `-10.298 kcal/mol` on `HSD11B1` `NDP501_A`, `THR124_A`). Bis-amidine/guanidino phenolic ester undergoes rapid plasma esterase cleavage, requiring continuous IV infusion (`175` clinical anticoagulation/COVID articles `PMID 41444652`, `38296543`).
+- **Off-Target & Safety**: Ultra-potent broad-spectrum serine protease anticoagulant (`ST14 Ki = 0.02 nM`, `hepsin Ki = 0.53 nM` `CHEMBL3352254`) causing bleeding risk, hyperkalemia, agranulocytosis, and anaphylactoid reactions, plus **`hERG AC50 = 3.3 uM`** (`CHEMBL5291721`) and `0` HSD11B1 data.
+- **Verdict (`REJECTED_CLINICAL_SAFETY`)**: IV-only labile anticoagulant ester unsuitable for chronic oral `HSD11B1` dosing.

@@ -1,0 +1,4 @@
+### Clinical & Safety Audit (`maob_BROAD_01532` / **droperidol**)
+- **Identity & Regulatory Status**: `CHEMBL1108` (`max_phase 4.0`, `oral: False`, `MW 379.44`, `ALogP 3.68`, `QED 0.66`; alerts `MLSMR:Ketone`, `MLSMR:vinyl michael acceptor1`; `-11.351 kcal/mol` on `MAO-B` `CYS172_A`, `ILE199_A`, `GLN206_A`). Flagged **`Black Box Warning` (`cardiotoxicity`) AND `Withdrawn` (`Serious cardiac adverse effects`)**.
+- **Arrhythmogenic & CNS Polypharmacology**: Direct **`hERG` (`CHEMBL240`) blockade at `IC50 = 32.2 nM` (`CHEMBL1135758`) and `32.36 nM` (`CHEMBL1136167`, `CHEMBL1142050`)**, causing fatal QT prolongation and Torsades de Pointes, compounded by sub-nanomolar **`Alpha-1A Ki = 0.669 nM`**, **`5-HT2A Ki = 0.738 nM`**, and **`D2 Ki = 0.802 nM`** (`CHEMBL1909046`; `0` MAO-B data).
+- **Verdict (`REJECTED_CLINICAL_SAFETY`)**: Withdrawn/BBW cardiotoxic 32 nM `hERG` blocker.

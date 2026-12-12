@@ -1,0 +1,4 @@
+### Clinical & Safety Audit (`maob_BROAD_03452` / **pimozide**)
+- **Identity & 3D Profile**: `CHEMBL1423` (`Phase 4`, `oral: True`, `MW 461.56`, `ALogP 5.86` `1` Ro5, `QED 0.37`, `-11.78 kcal/mol` on `MAO-B` `FAD600_A`, `2` PubMed neuro hits `PMID 23360954`, `6747915`).
+- **Cardiotoxicity & CNS Liabilities**: Textbook clinical **`hERG` channel blocker (`IC50 = 3.02 nM` `CHEMBL1154445`; `18.0 nM` `CHEMBL1135758`)** causing lethal QT prolongation and **Torsades de Pointes** (strictly contraindicated with CYP3A4/2D6 inhibitors), alongside sub-nanomolar **`Dopamine D2 Ki = 0.6 nM` (`IC50 = 0.4 nM`)** and **`5-HT7 Ki = 0.5 nM`** extrapyramidal/tardive dyskinesia toxicity.
+- **Verdict (`REJECTED_CLINICAL_SAFETY`)**: Single-digit nM (`3.02 nM`) `hERG` arrhythmogenic toxicity forbids systemic repurposing.
