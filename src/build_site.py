@@ -645,6 +645,130 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
 
     boltz2_summary = _build_boltz2_summary(targets_out, purchasable_hits)
 
+    # Enrich each target + summary with pure-stdlib repurposing milestone progress metrics
+    reports_dir = ROOT_DIR / "dossiers" / "reports"
+    local_report_count = len(list(reports_dir.glob("*.md"))) if reports_dir.exists() else 0
+    desk_rep_est = len(queue_telemetry.get("pk_done_candidates") or []) + len(queue_telemetry.get("otc_themes_done") or [])
+    total_task_reports = max(local_report_count, desk_rep_est)
+
+    b2_promoted_by_tid: dict[str, list[dict]] = {}
+    b2_watch_by_tid: dict[str, list[dict]] = {}
+    b2_tested_counts: dict[str, int] = {}
+    b2_neg_keys: set[tuple[str, str]] = set()
+    for e in boltz2_summary.get("promoted_finalists") or []:
+        etid = str(e.get("target_id") or "")
+        if etid:
+            b2_promoted_by_tid.setdefault(etid, []).append(e)
+            b2_tested_counts[etid] = b2_tested_counts.get(etid, 0) + 1
+    for e in boltz2_summary.get("watchlist") or []:
+        etid = str(e.get("target_id") or "")
+        if etid:
+            b2_watch_by_tid.setdefault(etid, []).append(e)
+            b2_tested_counts[etid] = b2_tested_counts.get(etid, 0) + 1
+    for e in boltz2_summary.get("negatives") or []:
+        etid = str(e.get("target_id") or "")
+        ename = str(e.get("name") or "").strip().lower()
+        if etid:
+            b2_tested_counts[etid] = b2_tested_counts.get(etid, 0) + 1
+            if ename:
+                b2_neg_keys.add((etid, ename))
+
+    clinical_md_stable_keys: set[str] = set()
+    clinical_audited_keys: set[str] = set()
+    for t in targets_out:
+        tid_t = str(t.get("target_id") or "")
+        clin_pearls = [
+            p for p in t.get("pearls", [])
+            if is_clinical_repurposing_phase(p.get("phase")) and p.get("audit_verdict") != "REJECTED_CLINICAL_SAFETY"
+        ]
+        md_stable = [p for p in clin_pearls if str(p.get("md_verdict") or "").startswith("STABLE")]
+        audited_p = [p for p in clin_pearls if p.get("audit_verdict")]
+        otc_app = [p for p in clin_pearls if _norm_clinical_bucket(p.get("phase")) in ("OTC/Nutra", "Launched")]
+
+        if t.get("benchmark_passed"):
+            for p in md_stable:
+                clinical_md_stable_keys.add(str(p.get("mol_id") or p.get("name") or p.get("id") or ""))
+            for p in audited_p:
+                clinical_audited_keys.add(str(p.get("mol_id") or p.get("name") or p.get("id") or ""))
+
+        ready_list = list(b2_promoted_by_tid.get(tid_t, []))
+        if tid_t == "15pgdh":
+            losma = next((p for p in clin_pearls if p.get("id") == "15pgdh_BROAD_02565" or str(p.get("name") or "").lower() == "losmapimod"), None)
+            if losma and not any(str(x.get("name") or "").lower() == "losmapimod" for x in ready_list):
+                ready_list.insert(0, {
+                    "id": losma.get("id"),
+                    "name": losma.get("name") or "losmapimod",
+                    "phase": losma.get("phase") or "Phase 3",
+                    "consensus_kcal": losma.get("consensus_kcal"),
+                    "md_verdict": losma.get("md_verdict") or "STABLE_5NS",
+                    "p_bind": 0.866,
+                })
+        watch_list = sorted(b2_watch_by_tid.get(tid_t, []), key=lambda x: -float(x.get("p_bind") or 0.0))
+        tested_n = b2_tested_counts.get(tid_t, 0) + (1 if tid_t == "15pgdh" else 0)
+
+        top_clin = None
+        if ready_list:
+            r0 = ready_list[0]
+            top_clin = {
+                "id": r0.get("id") or "",
+                "name": r0.get("name") or "",
+                "phase": r0.get("phase") or "Phase 3",
+                "consensus_kcal": r0.get("consensus_kcal"),
+                "md_verdict": r0.get("md_verdict") or "STABLE",
+                "boltz2_prob": r0.get("p_bind"),
+            }
+        elif watch_list:
+            w0 = watch_list[0]
+            top_clin = {
+                "id": w0.get("id") or "",
+                "name": w0.get("name") or "",
+                "phase": w0.get("phase") or "",
+                "consensus_kcal": w0.get("consensus_kcal"),
+                "md_verdict": w0.get("md_verdict") or "",
+                "boltz2_prob": w0.get("p_bind"),
+            }
+        elif clin_pearls:
+            non_neg_pearls = [
+                p for p in clin_pearls
+                if (tid_t, str(p.get("name") or "").strip().lower()) not in b2_neg_keys
+            ] or clin_pearls
+            ranked = sorted(
+                non_neg_pearls,
+                key=lambda p: (
+                    0 if str(p.get("md_verdict") or "").startswith("STABLE") else 1,
+                    _clinical_sort_rank(p.get("phase")),
+                    float(p.get("consensus_kcal") or 0.0),
+                ),
+            )
+            c0 = ranked[0]
+            top_clin = {
+                "id": c0.get("id") or "",
+                "name": c0.get("name") or "",
+                "phase": c0.get("phase") or "",
+                "consensus_kcal": c0.get("consensus_kcal"),
+                "md_verdict": c0.get("md_verdict") or "",
+                "boltz2_prob": None,
+            }
+
+        if ready_list:
+            m_stage = 4
+        elif watch_list:
+            m_stage = 3
+        elif md_stable:
+            m_stage = 2
+        else:
+            m_stage = 1
+
+        t["clinical_hits_count"] = len(clin_pearls)
+        t["clinical_otc_approved_count"] = len(otc_app)
+        t["clinical_md_stable_count"] = len(md_stable)
+        t["clinical_audited_count"] = len(audited_p)
+        t["boltz2_tested_count"] = tested_n
+        t["boltz2_watchlist_count"] = len(watch_list)
+        t["boltz2_ready_count"] = len(ready_list)
+        t["top_clinical"] = top_clin
+        t["milestone_stage"] = m_stage
+
     payload = {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "summary": {
@@ -652,6 +776,9 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
             "total_pearls": total_pearls,
             "total_gpu_validated": len(gpu_md_map),
             "total_audited": max(len(audited_map), dossier_count),
+            "total_task_reports": total_task_reports,
+            "clinical_md_stable_total": len(clinical_md_stable_keys),
+            "clinical_audited_total": len(clinical_audited_keys),
             "targets_validated": targets_validated,
             "targets_total": len(targets_out),
             "targets_active": len(targets_out),

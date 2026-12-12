@@ -9,6 +9,7 @@ if os.name == "nt":
 
 import argparse
 from concurrent.futures import ProcessPoolExecutor, as_completed
+import csv
 import json
 import re
 import sys
@@ -16,6 +17,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import requests
+from rdkit import Chem
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT_DIR / "src"))
@@ -34,14 +36,17 @@ from desk_client import (
     fetch_target_proposals,
     get_desk_config,
 )
-from dock_core import standardize_and_profile
+from dock_core import ORGANIC_ELEMENTS, standardize_and_profile
 from enrich_finalists import enrich_finalists
+from prepare_library import _NON_EDIBLE_DYE_RE
 from verify_candidate import is_clinical_repurposing_phase, verify_candidate
 
 SUBMISSIONS_DIR = ROOT_DIR / "submissions"
 POSES_DIR = ROOT_DIR / "docs" / "poses"
 STATE_DIR = ROOT_DIR / "state"
 DOSSIERS_DIR = ROOT_DIR / "dossiers"
+SHARDS_DIR = ROOT_DIR / "data" / "shards"
+OTC_COMMUNITY_SHARD = SHARDS_DIR / "shard_000_otc_community.tsv"
 GPU_MD_PATH = STATE_DIR / "gpu_md_results.json"
 AUDITED_PATH = STATE_DIR / "audited.json"
 
@@ -384,7 +389,7 @@ def _merge_pending_task_reports() -> int:
     reports_dir = DOSSIERS_DIR / "reports"
     reports_dir.mkdir(parents=True, exist_ok=True)
     existing_ids = [p.stem for p in reports_dir.glob("*.md")]
-    rows = fetch_pending_task_reports(limit=30, exclude_ids=existing_ids)
+    rows = fetch_pending_task_reports(limit=100, exclude_ids=existing_ids)
     if not rows:
         return 0
 
@@ -405,6 +410,185 @@ def _merge_pending_task_reports() -> int:
             merged += 1
         _patch_desk_table("oad_task_reports", "report_id", str(r.get("report_id") or ""), {"merged": True})
     return merged
+
+
+def _strip_md_cell(val: str) -> str:
+    """Remove outer backticks, bold/italic markers, and whitespace from a Markdown table cell."""
+    s = str(val or "").strip()
+    if s.startswith("`") and s.endswith("`") and len(s) >= 2:
+        s = s[1:-1].strip()
+    s = re.sub(r"^\*\*|\*\*$", "", s).strip()
+    return s.replace("\t", " ").replace("\r", "").replace("\n", " ").strip()
+
+
+def _parse_otc_markdown_rows(report_md: str, default_moa: str = "") -> list[dict]:
+    """Extract (name, cid, smiles, moa) rows from Markdown pipe tables in an otc_expansion report."""
+    parsed: list[dict] = []
+    lines = str(report_md or "").splitlines()
+    col_map: dict[str, int] = {}
+    for raw in lines:
+        line = raw.strip()
+        if "|" not in line:
+            col_map = {}
+            continue
+        cells = [_strip_md_cell(c) for c in line.strip("|").split("|")]
+        if not cells:
+            continue
+        if all(re.fullmatch(r":?-{2,}:?", c.replace(" ", "")) or c == "" for c in cells):
+            continue
+        low = [c.lower().replace(" ", "_") for c in cells]
+        if "smiles" in low and any("name" in c for c in low):
+            col_map = {}
+            for idx, h in enumerate(low):
+                if h == "smiles" or "smiles" in h:
+                    col_map.setdefault("smiles", idx)
+                elif h == "name" or h.endswith("_name") or "compound" in h:
+                    col_map.setdefault("name", idx)
+                elif "cid" in h:
+                    col_map.setdefault("cid", idx)
+                elif "source" in h or "dietary" in h or "otc" in h or "moa" in h:
+                    col_map.setdefault("moa", idx)
+            continue
+        if not col_map or "smiles" not in col_map or "name" not in col_map:
+            continue
+        max_req = max(col_map["smiles"], col_map["name"])
+        if len(cells) <= max_req:
+            continue
+        name = cells[col_map["name"]]
+        smiles = cells[col_map["smiles"]]
+        cid = cells[col_map["cid"]] if "cid" in col_map and col_map["cid"] < len(cells) else ""
+        moa = cells[col_map["moa"]] if "moa" in col_map and col_map["moa"] < len(cells) else ""
+        cid_digits = re.sub(r"[^0-9]", "", cid)
+        if name and smiles:
+            parsed.append({
+                "name": name,
+                "cid": cid_digits,
+                "smiles": smiles,
+                "moa": (moa or default_moa)[:80],
+            })
+    return parsed
+
+
+def _ingest_otc_expansion_reports() -> int:
+    """Deterministically validate (RDKit/PAINS/MW/RotB/non-dye) and append otc_expansion compounds to shard_000_otc_community.tsv."""
+    SHARDS_DIR.mkdir(parents=True, exist_ok=True)
+    seen_ik: set[str] = set()
+    seen_smi: set[str] = set()
+    seen_ids: set[str] = set()
+
+    for sp in sorted(SHARDS_DIR.glob("shard_000_*.tsv")):
+        try:
+            with sp.open("r", encoding="utf-8", errors="replace", newline="") as fh:
+                for row in csv.DictReader(fh, delimiter="\t"):
+                    mid = (row.get("mol_id") or "").strip()
+                    if sp == OTC_COMMUNITY_SHARD and mid:
+                        seen_ids.add(mid)
+                    smi = (row.get("smiles") or "").strip()
+                    if not smi:
+                        continue
+                    mol = Chem.MolFromSmiles(smi)
+                    if mol is None:
+                        continue
+                    seen_ik.add(Chem.MolToInchiKey(mol))
+                    seen_smi.add(Chem.MolToSmiles(mol, isomericSmiles=True))
+        except Exception:
+            continue
+
+    candidate_docs: list[tuple[str, str]] = []
+    seen_keys: set[str] = set()
+
+    # 1. Fetch all otc_expansion reports directly from Supabase Desk via public SECURITY DEFINER RPC
+    try:
+        desk_url, desk_key = get_desk_config()
+        if desk_url and desk_key:
+            headers = {"apikey": desk_key, "Content-Type": "application/json"}
+            if desk_key.startswith("eyJ"):
+                headers["Authorization"] = f"Bearer {desk_key}"
+            resp = requests.post(
+                f"{desk_url}/rest/v1/rpc/oad_fetch_otc_reports",
+                headers=headers,
+                json={"p_limit": 500},
+                timeout=20,
+            )
+            if resp.ok and isinstance(resp.json(), list):
+                for r in resp.json():
+                    rk = str(r.get("report_id") or r.get("task_key") or "")
+                    tk = str(r.get("task_key") or "")
+                    md = str(r.get("report_md") or "")
+                    if md and rk not in seen_keys:
+                        seen_keys.add(rk)
+                        candidate_docs.append((tk, md))
+    except Exception as exc:
+        print(f"[otc_ingest] Desk fetch skipped: {exc}", file=sys.stderr)
+
+    # 2. Also include any local otc_expansion report files in dossiers/reports/
+    reports_dir = DOSSIERS_DIR / "reports"
+    if reports_dir.exists():
+        for rp in sorted(reports_dir.glob("*otc_expansion*.md")):
+            rk = rp.stem
+            if rk in seen_keys:
+                continue
+            seen_keys.add(rk)
+            candidate_docs.append((rk, rp.read_text(encoding="utf-8", errors="replace")))
+
+    if not candidate_docs:
+        return 0
+
+    new_rows: list[list[str]] = []
+    for task_key, md in candidate_docs:
+        parts = task_key.split(":")
+        theme_hint = parts[1] if len(parts) >= 2 else task_key
+        for item in _parse_otc_markdown_rows(md, default_moa=theme_hint):
+            name = item["name"]
+            if _NON_EDIBLE_DYE_RE.search(name):
+                continue
+            mol, prof = standardize_and_profile(item["smiles"])
+            if mol is None or prof.get("error"):
+                continue
+            elems = {a.GetSymbol() for a in mol.GetAtoms()}
+            if not elems.issubset(ORGANIC_ELEMENTS):
+                continue
+            if int(prof.get("pains_count") or 0) > 0:
+                continue
+            if not (180.0 <= float(prof["mw"]) <= 560.0 and int(prof["rotb"]) <= 9):
+                continue
+            ik = prof["inchi_key"]
+            csmi = prof["canonical_smiles"]
+            if ik in seen_ik or csmi in seen_smi:
+                continue
+
+            cid = item["cid"]
+            mol_id = f"OTCC_{cid}" if cid and f"OTCC_{cid}" not in seen_ids else f"OTCC_{ik[:10]}"
+            if mol_id in seen_ids:
+                continue
+
+            seen_ik.add(ik)
+            seen_smi.add(csmi)
+            seen_ids.add(mol_id)
+            new_rows.append([
+                mol_id,
+                name[:120],
+                csmi,
+                "OTC-Community",
+                "OTC/Nutra",
+                (item["moa"] or theme_hint or "Community OTC")[:80],
+                str(prof["mw"]),
+                str(prof["clogp"]),
+                str(prof["qed"]),
+                str(prof["rotb"]),
+            ])
+
+    if not new_rows:
+        return 0
+
+    write_header = not OTC_COMMUNITY_SHARD.exists() or OTC_COMMUNITY_SHARD.stat().st_size == 0
+    with OTC_COMMUNITY_SHARD.open("a", encoding="utf-8", newline="") as fh:
+        w = csv.writer(fh, delimiter="\t")
+        if write_header:
+            w.writerow(["mol_id", "name", "smiles", "source", "clinical_phase", "moa", "mw", "clogp", "qed", "rotb"])
+        w.writerows(new_rows)
+
+    return len(new_rows)
 
 
 def _load_next_tasks_projection() -> tuple:
@@ -595,6 +779,7 @@ def main() -> None:
         finalists_enriched = 0
     audits_merged = _merge_pending_audits(known_ids)
     reports_merged = _merge_pending_task_reports()
+    otc_ingested = _ingest_otc_expansion_reports()
     policy_updated, autobalance_plan, new_nt_sig = _apply_autobalance_policy_updates()
     queue_shifted = bool(new_nt_sig and new_nt_sig != old_nt_sig)
 
@@ -605,6 +790,7 @@ def main() -> None:
         or finalists_enriched > 0
         or audits_merged > 0
         or reports_merged > 0
+        or otc_ingested > 0
         or policy_updated > 0
         or queue_shifted
         or args.force_build
@@ -623,6 +809,7 @@ def main() -> None:
                 "finalists_enriched": finalists_enriched,
                 "audits_merged": audits_merged,
                 "reports_merged": reports_merged,
+                "otc_ingested": otc_ingested,
                 "policy_updated": policy_updated,
                 "queue_shifted": queue_shifted,
                 "autobalance_regime": autobalance_plan.get("regime"),

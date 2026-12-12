@@ -177,6 +177,38 @@
     .reserve-chip:hover { border-color:var(--accent-border); background:var(--accent-soft); color:var(--accent-dark); }
     .reserve-chip .au { font-family:var(--mono); font-size:12px; color:var(--accent-dark); font-weight:700; }
 
+    /* Home Mission Funnel & 8-Target Progress Grid */
+    .mission-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px 22px; margin-bottom:40px; }
+    .mission-head { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:10px 18px; margin-bottom:16px; }
+    .mission-goal { font-family:var(--serif); font-size:21px; font-weight:500; color:var(--text); line-height:1.25; }
+    .mission-sub { font-size:13.5px; color:var(--text-2); margin-top:4px; }
+    .mission-pill { font-family:var(--mono); font-size:12px; font-weight:600; padding:5px 11px; border-radius:999px; background:var(--accent-soft); border:1px solid var(--accent-border); color:var(--accent-dark); white-space:nowrap; }
+    .pipe-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:12px; }
+    .pipe-step { position:relative; background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:15px 16px; display:flex; flex-direction:column; gap:5px; }
+    .pipe-step.final { background:var(--accent-soft); border-color:var(--accent-border); }
+    .pipe-k { font-family:var(--mono); font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); }
+    .pipe-step.final .pipe-k { color:var(--accent-dark); }
+    .pipe-num { font-family:var(--serif); font-size:32px; font-weight:500; color:var(--text); font-variant-numeric:tabular-nums; line-height:1.08; letter-spacing:-0.02em; }
+    .pipe-lbl { font-size:14px; font-weight:600; color:var(--text); line-height:1.3; }
+    .pipe-sub { font-size:12.5px; color:var(--text-2); line-height:1.4; margin-top:auto; }
+    .pipe-sub a { color:var(--accent-dark); font-weight:600; text-decoration:none; }
+    .pipe-sub a:hover { text-decoration:underline; }
+
+    .target-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:14px; }
+    .tprog-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px 20px; display:flex; flex-direction:column; gap:10px; transition:border-color .15s, box-shadow .15s; }
+    .tprog-card:hover { border-color:var(--accent-border); box-shadow:0 4px 16px rgba(5,150,105,.05); }
+    .tprog-title { margin:0; font-family:var(--serif); font-weight:500; font-size:21px; color:var(--text); line-height:1.2; display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; }
+    .tprog-gene { font-family:var(--mono); font-size:12px; font-weight:600; color:var(--muted); }
+    .mseg-bar { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:5px; height:6px; }
+    .mseg { border-radius:999px; background:var(--surface-alt); border:1px solid var(--border); }
+    .mseg.done { background:var(--accent); border-color:var(--accent); }
+    .mseg.active { background:#93C5FD; border-color:#60A5FA; }
+    .tprog-stage { font-size:12.5px; font-weight:600; color:var(--text-2); }
+    .tprog-meta { font-family:var(--mono); font-size:12.5px; color:var(--muted); }
+    .tprog-foot { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; padding-top:8px; border-top:1px solid var(--border); margin-top:auto; font-size:13.5px; }
+    .tprog-lead { color:var(--text-2); overflow-wrap:anywhere; }
+    .tprog-lead strong { color:var(--text); font-weight:600; }
+
     /* Home Bench Snapshot */
     .bench-snap-list { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; }
     .bench-snap-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px 22px; display:flex; flex-direction:column; gap:10px; }
@@ -385,11 +417,12 @@
       .viewer-panel { position:static; }
       .pack-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
       .funnel-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+      .pipe-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 900px) {
       .nav-links { display:none; }
       .mobile-nav { display:flex; }
-      .campaigns-3, .bench-snap-list, .lab-grid, .two-col, .reassure-3 { grid-template-columns:1fr; }
+      .campaigns-3, .bench-snap-list, .lab-grid, .two-col, .reassure-3, .target-grid { grid-template-columns:1fr; }
       .kpi-strip { grid-template-columns:repeat(2, minmax(0, 1fr)); }
       .kpi-cell { border-bottom:1px solid var(--border); }
     }
@@ -401,8 +434,8 @@
       .cmd-mode-slot { border-right:0; border-bottom:1px solid var(--border); }
       .hero-cmd-btn { width:100%; min-height:44px; }
       .lead-kpi-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
-      .pack-grid, .funnel-grid, .lab-neg-grid, .pose-cards { grid-template-columns:1fr; }
-      .kpi-num { font-size:28px; }
+      .pack-grid, .funnel-grid, .lab-neg-grid, .pose-cards, .pipe-grid { grid-template-columns:1fr; }
+      .kpi-num, .pipe-num { font-size:28px; }
       #viewer3d { height:320px; }
       th, td { padding:10px 10px; font-size:13.5px; }
     }
@@ -470,7 +503,7 @@
         <span id="livePillText">Connecting…</span>
       </button>
       <h1 data-i18n-html="heroTitleHtml">Open drug repurposing for <em>healthy aging.</em></h1>
-      <p class="hero-sub" data-i18n="heroSub">Volunteer PCs and AI screen thousands of existing human drugs in 3D against aging.</p>
+      <p class="hero-sub" data-i18n="heroSub">We filter thousands of existing supplements and human medicines down to candidates ready for lab testing against aging.</p>
 
       <div class="hero-cta-row">
         <a class="btn-primary" href="results.html" data-i18n="heroLabsBtn">Explore candidates &amp; dossiers →</a>
@@ -482,46 +515,14 @@
       </div>
     </section>
 
-    <div class="kpi-strip" id="summaryStats"></div>
-    <div id="clinicalLibNote" style="text-align:center;font-size:12px;color:var(--muted);margin:-10px 0 26px"></div>
+    <div class="mission-card" id="summaryStats"></div>
 
     <section class="sec-block">
       <div class="sec-head">
-        <h2 class="sec-title" data-i18n="secTargets">Current targets</h2>
-        <a class="sec-link" href="results.html#benchmarks" data-i18n="allBenchLink">All 11 targets &amp; reliability →</a>
+        <h2 class="sec-title" data-i18n="secTargets">Progress across our aging targets</h2>
+        <a class="sec-link" href="results.html#benchmarks" data-i18n="allBenchLink">All targets &amp; reliability →</a>
       </div>
-      <div class="campaigns-3">
-        <div class="camp-card-clean">
-          <div class="camp-top">
-            <h3><span data-i18n="c1Title">Muscle regeneration</span> <span style="font-family:var(--mono);font-size:12px;color:var(--muted);font-weight:500">15-PGDH</span></h3>
-            <span class="badge ok" data-i18n="c1Badge">1 Candidate</span>
-          </div>
-          <p class="camp-desc" data-i18n="c1Desc">Phase 3 drug losmapimod (purchasable for lab testing) · 9,120-compound sweep active.</p>
-          <div class="camp-stat" id="pgdhLiveLine"></div>
-          <a class="camp-link" href="results.html#lab-ready" data-i18n="viewLeadPack">View candidate &amp; files →</a>
-        </div>
-
-        <div class="camp-card-clean">
-          <div class="camp-top">
-            <h3><span data-i18n="c2Title">Chronic inflammation</span> <span style="font-family:var(--mono);font-size:12px;color:var(--muted);font-weight:500">NLRP3</span></h3>
-            <span class="badge ok" data-i18n="c2Badge">Active sweep</span>
-          </div>
-          <p class="camp-desc" data-i18n="c2Desc">Blocks age-linked IL-1β inflammation · 9,120 OTC &amp; human drugs in progress.</p>
-          <div class="camp-stat" id="nlrp3LiveLine"></div>
-          <a class="camp-link" href="results.html#lab-ready" data-i18n="viewLeadPack">View candidate &amp; files →</a>
-        </div>
-
-        <div class="camp-card-clean">
-          <div class="camp-top">
-            <h3><span data-i18n="c3Title">Cellular energy (NAD+)</span> <span style="font-family:var(--mono);font-size:12px;color:var(--muted);font-weight:500">CD38</span></h3>
-            <span class="badge ok" data-i18n="c3Badge">Active sweep</span>
-          </div>
-          <p class="camp-desc" data-i18n="c3Desc">Preserves cellular NAD+ · 9,120 OTC &amp; human drugs in progress.</p>
-          <div class="camp-stat" id="cd38LiveLine"></div>
-          <a class="camp-link" href="results.html#lab-ready" data-i18n="viewLeadPack">View candidate &amp; files →</a>
-        </div>
-      </div>
-      <div class="reserve-strip" id="reserveStrip"></div>
+      <div class="target-grid" id="targetsProgressGrid"></div>
     </section>
 
     <section class="sec-block">
@@ -906,33 +907,20 @@ const I18N = mergeI18n({
     colContribs: "Contributions (CPU · GPU · AI)",
     colPoints: "Points",
     heroTitleHtml: "Open drug repurposing for <em>healthy aging.</em>",
-    heroSub: "Volunteer PCs and AI screen thousands of existing human drugs in 3D against aging.",
+    heroSub: "We filter thousands of existing supplements and human medicines down to candidates ready for lab testing against aging.",
     heroLabsBtn: "Explore candidates & dossiers →",
     hero3dBtn: "Inspect in 3D",
     linkJoinSimple: "Lend an idle PC or AI agent →",
-    secTargets: "Current targets",
-    allBenchLink: "All 11 targets & reliability →",
-    c1Title: "Muscle regeneration",
-    c1Badge: "1 Candidate",
-    c1Desc: "Phase 3 drug losmapimod (purchasable for lab testing) · 9,120-compound sweep active.",
-    c2Title: "Chronic inflammation",
-    c2Badge: "Active sweep",
-    c2Desc: "Blocks age-linked IL-1β inflammation · 9,120 OTC & human drugs in progress.",
-    c3Title: "Cellular energy (NAD+)",
-    c3Badge: "Active sweep",
-    c3Desc: "Preserves cellular NAD+ · 9,120 OTC & human drugs in progress.",
+    secTargets: "Progress across our aging targets",
+    allBenchLink: "All targets & reliability →",
     viewLeadPack: "View candidate & files →",
-    secBench: "Top candidates for lab testing",
+    secBench: "Top candidates right now",
     allLeadsLink: "All candidates, catalog compounds & Lab Packs →",
     secContrib: "Top contributors",
     fullLbLink: "Full leaderboard & Join →",
     lbMore: "Show top 15 ↓",
     lbLess: "Show top 5 ↑",
     lbEmptyRow: "No contributors recorded yet.",
-    dockedKpi: "3D simulations run",
-    targetsKpi: "Validated targets",
-    casKpi: "Clinical drug hits",
-    packsKpi: "Lab Packs (.zip)",
     deskOffline: "Server offline",
     deskUnavail: "Live status unavailable",
     zeroActivePill: "Open network · Ready for your PC or AI agent",
@@ -951,33 +939,20 @@ const I18N = mergeI18n({
     colContribs: "Contributions (CPU · GPU · IA)",
     colPoints: "Points",
     heroTitleHtml: "Repositionnement ouvert contre le <em>vieillissement.</em>",
-    heroSub: "Ordinateurs et IA testent en 3D des milliers de médicaments humains existants contre le vieillissement.",
+    heroSub: "Nous trions des milliers de compléments et médicaments existants pour isoler ceux prêts pour des tests en laboratoire contre le vieillissement.",
     heroLabsBtn: "Voir les candidats & dossiers →",
     hero3dBtn: "Explorer en 3D",
     linkJoinSimple: "Prêter un PC ou un agent IA →",
-    secTargets: "Cibles biologiques en cours",
-    allBenchLink: "Les 11 cibles & fiabilité →",
-    c1Title: "Régénération musculaire",
-    c1Badge: "1 Candidat",
-    c1Desc: "Médicament Phase 3 losmapimod (achetable en labo) · balayage des 9 120 molécules actif.",
-    c2Title: "Inflammation chronique",
-    c2Badge: "Criblage actif",
-    c2Desc: "Freine l'inflammation liée à l'âge · balayage de 9 120 compléments & médicaments.",
-    c3Title: "Énergie cellulaire (NAD+)",
-    c3Badge: "Criblage actif",
-    c3Desc: "Préserve le NAD+ cellulaire · balayage de 9 120 compléments & médicaments.",
+    secTargets: "Progression sur nos cibles du vieillissement",
+    allBenchLink: "Toutes les cibles & fiabilité →",
     viewLeadPack: "Voir candidat & dossier →",
-    secBench: "Candidats prioritaires pour les labos",
+    secBench: "Meilleurs candidats du moment",
     allLeadsLink: "Tous les candidats, molécules achetables & dossiers →",
     secContrib: "Meilleurs contributeurs",
     fullLbLink: "Classement complet & Rejoindre →",
     lbMore: "Afficher le top 15 ↓",
     lbLess: "Réduire au top 5 ↑",
     lbEmptyRow: "Aucun contributeur enregistré pour l'instant.",
-    dockedKpi: "Simulations 3D vérifiées",
-    targetsKpi: "Cibles validées",
-    casKpi: "Médicaments candidats",
-    packsKpi: "Dossiers labo (.zip)",
     deskOffline: "Serveur hors-ligne",
     deskUnavail: "Statut en direct indisponible",
     zeroActivePill: "Réseau ouvert · Prêt pour votre PC ou agent IA",
@@ -1005,6 +980,7 @@ function renderLivePanel(st) {
   const cores = st.total_cores || 0;
   const agents = st.active_agent || 0;
   const cpuNodes = st.active_cpu || 0;
+  const gpuNodes = st.active_gpu || 0;
   if (total === 0) {
     dot.classList.add("idle");
     pillText.textContent = t("zeroActivePill");
@@ -1014,13 +990,15 @@ function renderLivePanel(st) {
   }
   dot.classList.remove("idle");
   const fr = (activeLang === "fr");
-  const parts = [fr ? `${total} machine${total > 1 ? 's' : ''} active${total > 1 ? 's' : ''}` : `${total} live active`];
-  if (cores > 0) parts.push(fr ? `${cores} cœurs CPU` : `${cores} CPU cores`);
+  const parts = [];
+  if (cpuNodes > 0) parts.push(fr ? `${cpuNodes} PC (${cores} cœurs)` : `${cpuNodes} PC (${cores} cores)`);
+  if (gpuNodes > 0) parts.push(`${gpuNodes} GPU`);
   if (agents > 0) parts.push(fr ? `${agents} agent${agents > 1 ? 's' : ''} IA` : `${agents} AI agent${agents > 1 ? 's' : ''}`);
+  if (!parts.length) parts.push(fr ? `${total} nœud(s) actif(s)` : `${total} active node(s)`);
   pillText.textContent = parts.join(" · ");
   summaryEl.textContent = fr
-    ? `${cpuNodes} PC · ${agents} Agent(s) IA · ${st.pending_submissions || 0} en attente`
-    : `${cpuNodes} PC · ${agents} AI Agent(s) · ${st.pending_submissions || 0} queued`;
+    ? `${cpuNodes} PC · ${gpuNodes} GPU · ${agents} Agent(s) IA · ${st.pending_submissions || 0} en attente`
+    : `${cpuNodes} PC · ${gpuNodes} GPU · ${agents} AI Agent(s) · ${st.pending_submissions || 0} queued`;
   tbody.innerHTML = (st.nodes || []).map(n => {
     const mode = ["cpu", "agent", "gpu"].includes(n.mode) ? n.mode : "cpu";
     const machine = mode === "agent"
@@ -1076,87 +1054,171 @@ function renderSummaryStats() {
   if (!DATA) return;
   const el = document.getElementById("summaryStats");
   if (!el) return;
+  const fr = (activeLang === "fr");
   const s = DATA.summary || {};
-  const valLabel = (s.targets_validated !== undefined && s.targets_total !== undefined)
-    ? `${s.targets_validated} / ${s.targets_total}`
-    : String(s.targets_active ?? "8 / 11");
+  const rep = s.repurposing_stats || DATA.repurposing || {};
+  const byPh = rep.clinical_library_by_phase || {};
+  const b2 = DATA.boltz2_summary || {};
+
+  const libSize = Number(rep.clinical_library_size || 0);
+  const otcCount = Number(byPh["OTC/Nutra"] || 0);
+  const appCount = Number(byPh["Launched"] || 0);
+  const clinTrialsCount = Number(byPh["Phase 3"] || 0) + Number(byPh["Phase 2"] || 0) + Number(byPh["Phase 1"] || 0);
+
   const deskDocked = lastLeaderboard ? (lastLeaderboard.total_docked_desk || 0) : 0;
   const dockedDisplay = Math.max(s.total_docked || 0, deskDocked);
-  const inStock = (DATA.purchasable_hits && DATA.purchasable_hits.in_stock_count != null) ? DATA.purchasable_hits.in_stock_count : 6;
-  const rep = s.repurposing_stats || DATA.repurposing || {};
-  const clinHits = rep.clinical_unique_drugs != null ? rep.clinical_unique_drugs : inStock;
-  const nPacks = (DATA.lab_packs || []).length || 5;
-  el.innerHTML = [
-    [dockedDisplay.toLocaleString(), t("dockedKpi")],
-    [valLabel, t("targetsKpi")],
-    [String(clinHits), t("casKpi")],
-    [String(nPacks), t("packsKpi")]
-  ].map(([num, lbl]) => `<div class="kpi-cell"><div class="kpi-num">${escHtml(num)}</div><div class="kpi-label">${escHtml(lbl)}</div></div>`).join("");
-  const libEl = document.getElementById("clinicalLibNote");
-  if (libEl) {
-    const libSize = Number(rep.clinical_library_size || 0);
-    const fr = (activeLang === "fr");
-    if (libSize > 0) {
-      libEl.textContent = fr
-        ? `Atlas repositionnement : ${libSize.toLocaleString()} molécules (compléments libre-service en priorité + médicaments humains)`
-        : `Repurposing-first atlas: ${libSize.toLocaleString()} compounds (OTC supplements #1 + approved & clinical human drugs)`;
-    } else {
-      libEl.textContent = "";
-    }
-  }
+  const clinHits = Number(rep.clinical_unique_drugs || 0);
+  const hitsByPh = rep.clinical_by_phase || {};
+  const hitsAccessible = Number(hitsByPh["OTC/Nutra"] || 0) + Number(hitsByPh["Launched"] || 0);
+  const hitsTrials = Number(hitsByPh["Phase 3"] || 0) + Number(hitsByPh["Phase 2"] || 0) + Number(hitsByPh["Phase 1"] || 0);
+
+  const deskGpu = lastLeaderboard ? (lastLeaderboard.total_gpu_md_desk || 0) : 0;
+  const gpuTotal = Math.max(Number(s.total_gpu_validated || 0), deskGpu);
+  const deskAudits = lastLeaderboard ? (lastLeaderboard.total_audits_desk || 0) : 0;
+  const auditsTotal = Math.max(Number(s.total_audited || 0), deskAudits);
+  const reportsTotal = Number(s.total_task_reports || 0);
+  const mdStableClin = Number(s.clinical_md_stable_total || 0);
+
+  const readyCount = 1 + ((b2.promoted_finalists || []).length);
+  const watchList = b2.watchlist || [];
+  const watchCount = watchList.length;
+  const b2Tested = Number(b2.total_tested || 0) + 1;
+  const b2Rejected = Math.max(0, b2Tested - readyCount - watchCount);
+  const valTargets = Number(s.targets_validated || 0);
+
+  const goalTitle = fr
+    ? `Objectif : filtrer ${libSize.toLocaleString()} molécules existantes jusqu'aux tests en laboratoire`
+    : `Goal: narrow ${libSize.toLocaleString()} existing molecules down to lab-ready candidates`;
+  const goalSub = fr
+    ? `${otcCount.toLocaleString()} compléments en libre-service · ${appCount.toLocaleString()} approuvés pharmacie · ${clinTrialsCount.toLocaleString()} en essais cliniques`
+    : `${otcCount.toLocaleString()} OTC supplements · ${appCount.toLocaleString()} approved Rx/OTC · ${clinTrialsCount.toLocaleString()} clinical-trial drugs`;
+  const milestonePill = fr
+    ? `${valTargets} cibles actives · ${readyCount} prêt labo · ${watchCount} en validation finale`
+    : `${valTargets} active targets · ${readyCount} lab-ready · ${watchCount} in final check`;
+
+  const step3Main = mdStableClin > 0 ? mdStableClin : gpuTotal;
+  const step3ReportsBit = reportsTotal > 0 ? (fr ? ` · ${reportsTotal}+ dossiers` : ` · ${reportsTotal}+ reports`) : "";
+  const step4Main = watchCount > 0 ? `${readyCount} (+${watchCount})` : String(readyCount);
+
+  el.innerHTML = `
+    <div class="mission-head">
+      <div>
+        <div class="mission-goal">${escHtml(goalTitle)}</div>
+        <div class="mission-sub">${escHtml(goalSub)}</div>
+      </div>
+      <span class="mission-pill">${escHtml(milestonePill)}</span>
+    </div>
+    <div class="pipe-grid">
+      <div class="pipe-step">
+        <div class="pipe-k">${fr ? "Étape 1 · Catalogue de départ" : "Step 1 · Starting library"}</div>
+        <div class="pipe-num">${libSize.toLocaleString()}</div>
+        <div class="pipe-lbl">${fr ? "Compléments & médicaments" : "OTC & human medicines"}</div>
+        <div class="pipe-sub">${fr ? `${otcCount.toLocaleString()} libre-service en priorité #1` : `${otcCount.toLocaleString()} OTC supplements tested #1`}</div>
+      </div>
+      <div class="pipe-step">
+        <div class="pipe-k">${fr ? "Étape 2 · Accroche 3D (CPU)" : "Step 2 · 3D pocket fit (CPU)"}</div>
+        <div class="pipe-num">${clinHits.toLocaleString()}</div>
+        <div class="pipe-lbl">${fr ? "Molécules qui bloquent une cible" : "Clinical/OTC hits found"}</div>
+        <div class="pipe-sub">${fr ? `Sur ${dockedDisplay.toLocaleString()} tests 3D · ${hitsAccessible} OTC/Pharmacie · ${hitsTrials} Phase 1–3` : `Out of ${dockedDisplay.toLocaleString()} 3D runs · ${hitsAccessible} OTC/Rx · ${hitsTrials} Phase 1–3`}</div>
+      </div>
+      <div class="pipe-step">
+        <div class="pipe-k">${fr ? "Étape 3 · Chaleur 37 °C & Sécurité" : "Step 3 · 37 °C stability & safety"}</div>
+        <div class="pipe-num">${step3Main.toLocaleString()}</div>
+        <div class="pipe-lbl">${fr ? "Stables à 37 °C en eau + IA" : "Stable at 37 °C + AI checked"}</div>
+        <div class="pipe-sub">${fr ? `${gpuTotal.toLocaleString()} tests GPU · ${auditsTotal.toLocaleString()} audits IA${step3ReportsBit}` : `${gpuTotal.toLocaleString()} GPU runs · ${auditsTotal.toLocaleString()} AI audits${step3ReportsBit}`}</div>
+      </div>
+      <div class="pipe-step final">
+        <div class="pipe-k">${fr ? "Étape 4 · Prêts pour le labo" : "Step 4 · Ready for lab testing"}</div>
+        <div class="pipe-num">${escHtml(step4Main)}</div>
+        <div class="pipe-lbl">${fr ? "Validés par l'IA 3D Boltz-2" : "Passed Boltz-2 3D check"}</div>
+        <div class="pipe-sub">${fr ? `${b2Tested} vérifiés · ${b2Rejected} faux positifs écartés · ` : `${b2Tested} checked · ${b2Rejected} false positives cut · `}<a href="results.html#lab-ready">${fr ? "Dossiers →" : "Dossiers →"}</a></div>
+      </div>
+    </div>
+  `;
 }
 
 function renderCampaignLines() {
   if (!DATA) return;
+  const grid = document.getElementById("targetsProgressGrid");
+  if (!grid) return;
   const fr = (activeLang === "fr");
-  const targets = DATA.targets || [];
-  const pgdh = targets.find(trg => trg.target_id === "15pgdh");
-  const nlrp3 = targets.find(trg => trg.target_id === "nlrp3");
-  const cd38 = targets.find(trg => trg.target_id === "cd38");
 
-  const elPgdh = document.getElementById("pgdhLiveLine");
-  if (elPgdh && pgdh) {
-    const rel = pgdh.auroc != null ? `${Math.round(pgdh.auroc * 100)} %` : "-";
-    const relEn = pgdh.auroc != null ? `${Math.round(pgdh.auroc * 100)}%` : "-";
-    elPgdh.textContent = fr
-      ? `${(pgdh.docked_count || 0).toLocaleString()} molécules testées · Fiabilité ${rel}`
-      : `${(pgdh.docked_count || 0).toLocaleString()} tested · ${relEn} test reliability`;
-  }
-  const elNlrp3 = document.getElementById("nlrp3LiveLine");
-  if (elNlrp3 && nlrp3) {
-    const rel = nlrp3.auroc != null ? `${Math.round(nlrp3.auroc * 100)} %` : "-";
-    const relEn = nlrp3.auroc != null ? `${Math.round(nlrp3.auroc * 100)}%` : "-";
-    elNlrp3.textContent = fr
-      ? `${(nlrp3.docked_count || 0).toLocaleString()} molécules testées · Fiabilité ${rel}`
-      : `${(nlrp3.docked_count || 0).toLocaleString()} tested · ${relEn} test reliability`;
-  }
-  const elCd38 = document.getElementById("cd38LiveLine");
-  if (elCd38 && cd38) {
-    const rel = cd38.auroc != null ? `${Math.round(cd38.auroc * 100)} %` : "-";
-    const relEn = cd38.auroc != null ? `${Math.round(cd38.auroc * 100)}%` : "-";
-    elCd38.textContent = fr
-      ? `${(cd38.docked_count || 0).toLocaleString()} molécules testées · Fiabilité ${rel}`
-      : `${(cd38.docked_count || 0).toLocaleString()} tested · ${relEn} test reliability`;
-  }
+  const ROLE_LABELS = {
+    "15pgdh": ["Régénération musculaire", "Muscle regeneration"],
+    "nlrp3": ["Inflammation chronique", "Chronic inflammation"],
+    "cd38": ["Énergie cellulaire (NAD+)", "Cellular energy (NAD+)"],
+    "hsd11b1": ["Stress cellulaire & cortisol", "Cellular cortisol stress"],
+    "ephx2": ["Inflammation vasculaire", "Vascular inflammation"],
+    "maob": ["Vieillissement cérébral", "Brain & neuronal aging"],
+    "rock2": ["Fibrose & rigidité tissulaire", "Tissue fibrosis & stiffness"],
+    "nnmt": ["Métabolisme & NAD+", "Metabolism & NAD+"]
+  };
 
-  const resEl = document.getElementById("reserveStrip");
-  if (resEl) {
-    const mainIds = new Set(["15pgdh", "nlrp3", "cd38"]);
-    const moreTargets = targets.filter(trg => trg.benchmark_passed && !mainIds.has(trg.target_id));
-    if (!moreTargets.length) {
-      resEl.style.display = "none";
-    } else {
-      resEl.style.display = "flex";
-      const lbl = fr ? "Prochaines cibles prêtes" : "Next ready targets";
-      const chipsHtml = moreTargets.map(trg => `
-        <a class="reserve-chip" href="observatory.html?target=${encodeURIComponent(trg.target_id)}">
-          <span>${escHtml(trg.gene || trg.target_id)}</span>
-          <span class="au">${trg.auroc != null ? Math.round(trg.auroc * 100) + "%" : "-"}</span>
-        </a>
-      `).join("");
-      resEl.innerHTML = `<span class="reserve-label">${escHtml(lbl)}</span><div class="reserve-list">${chipsHtml}</div>`;
+  const targets = (DATA.targets || []).filter(trg => trg.benchmark_passed);
+  targets.sort((a, b) =>
+    ((b.milestone_stage || 1) - (a.milestone_stage || 1))
+    || ((b.boltz2_watchlist_count || 0) - (a.boltz2_watchlist_count || 0))
+    || ((b.clinical_md_stable_count || 0) - (a.clinical_md_stable_count || 0))
+    || ((b.clinical_hits_count || 0) - (a.clinical_hits_count || 0))
+    || ((b.docked_count || 0) - (a.docked_count || 0))
+  );
+
+  const stageLabel = (st) => {
+    if (st >= 4) return fr ? ["Prêt labo", "Étape 4/4 : Prêt pour tests en laboratoire", "ok"] : ["Lab ready", "Step 4/4: Ready for wet-lab assay", "ok"];
+    if (st === 3) return fr ? ["Validation Boltz-2", "Étape 3/4 : Double-check IA 3D en cours", "audit-other"] : ["Boltz-2 check", "Step 3/4: Boltz-2 3D verification", "audit-other"];
+    if (st === 2) return fr ? ["Tests 37 °C GPU", "Étape 2/4 : Stabilité en eau à 37 °C vérifiée", "hit"] : ["37 °C GPU checks", "Step 2/4: Stability in water at 37 °C", "hit"];
+    return fr ? ["Criblage 3D", "Étape 1/4 : Balayage 3D des compléments & médicaments", "neutral"] : ["3D screening", "Step 1/4: 3D sweep of OTC & clinical drugs", "neutral"];
+  };
+
+  grid.innerHTML = targets.map(trg => {
+    const tid = trg.target_id;
+    const rolePair = ROLE_LABELS[tid];
+    const roleTitle = rolePair ? (fr ? rolePair[0] : rolePair[1]) : (trg.pillar || trg.name || tid);
+    const stage = Math.max(1, Math.min(4, Number(trg.milestone_stage || 1)));
+    const [badgeTxt, stageDesc, badgeCls] = stageLabel(stage);
+
+    const segsHtml = [1, 2, 3, 4].map(idx => {
+      let cls = "mseg";
+      if (idx < stage || (idx === stage && stage === 4)) cls = "mseg done";
+      else if (idx === stage) cls = "mseg active";
+      return `<div class="${cls}"></div>`;
+    }).join("");
+
+    const dockedN = Number(trg.docked_count || 0);
+    const clinN = Number(trg.clinical_hits_count || 0);
+    const mdN = Number(trg.clinical_md_stable_count || 0);
+    const aurocPct = trg.auroc != null ? `${Math.round(trg.auroc * 100)}${fr ? " %" : "%"}` : "-";
+    const metaLine = fr
+      ? `${dockedN.toLocaleString()} molécules testées · ${clinN} candidat${clinN > 1 ? "s" : ""} · ${mdN} stable${mdN > 1 ? "s" : ""} 37 °C · fiabilité ${aurocPct}`
+      : `${dockedN.toLocaleString()} tested · ${clinN} clinical hit${clinN === 1 ? "" : "s"} · ${mdN} stable at 37 °C · ${aurocPct} reliability`;
+
+    const top = trg.top_clinical;
+    let leadHtml = fr ? "Criblage en cours — aucun candidat prioritaire classé" : "Screening in progress — ranking top candidates";
+    let href = `observatory.html?target=${encodeURIComponent(tid)}`;
+    if (top && top.name) {
+      const b2Str = top.boltz2_prob != null ? ` · Boltz-2 ${(Number(top.boltz2_prob) * 100).toFixed(1).replace(".", fr ? "," : ".")}${fr ? " %" : "%"}` : "";
+      const phStr = top.phase ? ` (${top.phase})` : "";
+      leadHtml = `${fr ? "Piste #1" : "Top lead"} : <strong>${escHtml(top.name)}</strong>${escHtml(phStr + b2Str)}`;
+      if (stage >= 4) href = "results.html#lab-ready";
+      else if (top.id) href = `observatory.html?target=${encodeURIComponent(tid)}&mol=${encodeURIComponent(top.id)}`;
     }
-  }
+
+    return `
+      <div class="tprog-card">
+        <div class="camp-top">
+          <h3 class="tprog-title"><span>${escHtml(roleTitle)}</span> <span class="tprog-gene">${escHtml(trg.gene || tid.toUpperCase())}</span></h3>
+          <span class="pill ${badgeCls}">${escHtml(badgeTxt)}</span>
+        </div>
+        <div class="mseg-bar" aria-label="${escHtml(stageDesc)}">${segsHtml}</div>
+        <div class="tprog-stage">${escHtml(stageDesc)}</div>
+        <div class="tprog-meta">${escHtml(metaLine)}</div>
+        <div class="tprog-foot">
+          <span class="tprog-lead">${leadHtml}</span>
+          <a class="camp-link" href="${escHtml(href)}">${stage >= 4 ? (fr ? "Dossier labo →" : "Lab dossier →") : (fr ? "Voir 3D →" : "View 3D →")}</a>
+        </div>
+      </div>
+    `;
+  }).join("");
 }
 
 function renderBenchSnap() {
@@ -1165,79 +1227,107 @@ function renderBenchSnap() {
   const fr = (activeLang === "fr");
   const packs = {};
   (DATA.lab_packs || []).forEach(lp => { packs[lp.target_id] = lp; });
+  const b2 = DATA.boltz2_summary || {};
+  const fmtPct = (p) => `${(Number(p) * 100).toFixed(1).replace(".", fr ? "," : ".")}${fr ? " %" : "%"}`;
 
-  const SNAP_PHASES = new Set(["otc/nutra", "otc", "nutraceutical", "gras", "launched", "approved", "phase 4", "phase 3", "phase 2/phase 3", "phase 2", "phase 1/phase 2", "phase 1"]);
-  const TIER0_PHASES = new Set(["otc/nutra", "otc", "nutraceutical", "gras", "launched", "approved", "phase 4"]);
-  const TIER1_PHASES = new Set(["phase 3", "phase 2/phase 3"]);
-  const phaseTier = (ph) => {
-    const pl = String(ph || "").trim().toLowerCase();
-    if (TIER0_PHASES.has(pl)) return 0;
-    if (TIER1_PHASES.has(pl)) return 1;
-    return 2;
-  };
   const phaseBadge = (ph) => {
     const pl = String(ph || "").trim().toLowerCase();
     if (pl === "launched" || pl === "approved" || pl === "phase 4") return fr ? "Approuvé · Pharmacie" : "Approved · Rx/OTC";
-    if (pl === "otc/nutra" || pl === "otc" || pl === "nutraceutical" || pl === "gras") return fr ? "Libre-service · OTC" : "OTC / Supplement";
-    return ph || "Clinical";
+    if (pl === "otc/nutra" || pl === "otc" || pl === "nutraceutical" || pl === "gras") return fr ? "Complément OTC" : "OTC / Supplement";
+    return ph || (fr ? "Essai clinique" : "Clinical");
   };
-
-  const pool = [];
-  (DATA.targets || []).forEach(trg => {
-    if (!trg.benchmark_passed) return;
-    (trg.pearls || []).forEach(pr => {
-      if (pr.id === "15pgdh_BROAD_02565") return;
-      if (pr.audit_verdict === "REJECTED_CLINICAL_SAFETY") return;
-      const pl = String(pr.phase || "").trim().toLowerCase();
-      if (!SNAP_PHASES.has(pl)) return;
-      const mdStab = String(pr.md_verdict || "").startsWith("STABLE");
-      pool.push({
-        tid: trg.target_id,
-        molId: pr.id,
-        name: pr.name || pr.mol_id,
-        target: `${trg.gene || trg.target_id.toUpperCase()} · ${trg.pillar || ""}`,
-        badgeCls: (mdStab || phaseTier(pr.phase) === 0) ? "ok" : "neutral",
-        badge: phaseBadge(pr.phase),
-        stat: `Vina ${pr.consensus_kcal != null ? pr.consensus_kcal : "-"} kcal/mol` + (mdStab ? (fr ? " · Stable à 37 °C" : " · Stable at 37 °C") : ` · ${pr.contacts || 0} ${fr ? "contacts" : "contacts"}`),
-        _tier: phaseTier(pr.phase),
-        _md: mdStab ? 0 : (pr.md_verdict ? 1 : 2),
-        _score: Number(pr.consensus_kcal ?? 0)
-      });
-    });
-  });
-  pool.sort((a, b) => (a._tier - b._tier) || (a._md - b._md) || (a._score - b._score));
-
-  const picked = [];
-  const usedTargets = new Set(["15pgdh"]);
-  for (const row of pool) {
-    if (picked.length >= 2) break;
-    if (!usedTargets.has(row.tid)) {
-      usedTargets.add(row.tid);
-      picked.push(row);
-    }
-  }
-  for (const row of pool) {
-    if (picked.length >= 2) break;
-    if (!picked.some(x => x.molId === row.molId)) picked.push(row);
-  }
 
   const items = [
     {
       tid: "15pgdh",
       molId: "15pgdh_BROAD_02565",
       name: "losmapimod",
-      target: fr ? "Muscle (15-PGDH)" : "Muscle (15-PGDH)",
+      target: fr ? "Régénération musculaire · 15-PGDH" : "Muscle regeneration · 15-PGDH",
       badgeCls: "ok",
-      badge: fr ? "Achetable · CAS 585543-15-3" : "Purchasable · CAS 585543-15-3",
-      stat: fr ? "Accord IA 86,6 % · Stable à 37 °C en eau" : "86.6% AI confidence · Stable at 37 °C"
-    },
-    ...picked
+      badge: fr ? "Prêt labo · CAS 585543-15-3" : "Lab ready · CAS 585543-15-3",
+      stat: fr
+        ? "Confiance IA 86,6 % · Stable 5 ns à 37 °C · Médicament Phase 3 achetable"
+        : "86.6% AI confidence · Stable 5 ns at 37 °C · Purchasable Phase 3 drug"
+    }
   ];
-  el.innerHTML = items.map(it => {
+  const seenKeys = new Set(["15pgdh::losmapimod"]);
+  const usedTargets = new Set(["15pgdh"]);
+
+  // Prioritize Boltz-2 promoted + watchlist candidates across distinct targets
+  const b2Pool = [...(b2.promoted_finalists || []), ...(b2.watchlist || [])];
+  for (const w of b2Pool) {
+    if (items.length >= 3) break;
+    const k = `${w.target_id}::${String(w.name || "").toLowerCase()}`;
+    if (seenKeys.has(k)) continue;
+    seenKeys.add(k);
+    usedTargets.add(w.target_id);
+    const missTxt = fr ? (w.missing_step_fr || "Vérification finale") : (w.missing_step_en || "Final check");
+    const isProm = Boolean(w.md_verdict && String(w.md_verdict).startsWith("STABLE") && w.audit_verdict === "PROMISING_NOVEL" && Number(w.p_bind) >= 0.70);
+    items.push({
+      tid: w.target_id,
+      molId: w.id || "",
+      name: w.name || w.mol_id,
+      target: `${w.target_name || w.target_id.toUpperCase()} · ${phaseBadge(w.phase)}`,
+      badgeCls: isProm ? "ok" : "audit-other",
+      badge: isProm ? (fr ? "Prêt labo" : "Lab ready") : (fr ? "Validation finale" : "Final validation"),
+      stat: isProm
+        ? (fr ? `Confiance IA ${fmtPct(w.p_bind)} · Stable 37 °C · Dossier complet` : `${fmtPct(w.p_bind)} AI confidence · Stable at 37 °C`)
+        : (fr ? `Confiance IA ${fmtPct(w.p_bind)} · À finaliser : ${missTxt}` : `${fmtPct(w.p_bind)} AI confidence · Next: ${missTxt}`)
+    });
+  }
+
+  // Fallback to best MD-stable OTC/Approved clinical pearls if < 3 cards
+  if (items.length < 3) {
+    const SNAP_PHASES = new Set(["otc/nutra", "otc", "nutraceutical", "gras", "launched", "approved", "phase 4", "phase 3", "phase 2/phase 3", "phase 2", "phase 1/phase 2", "phase 1"]);
+    const TIER0 = new Set(["otc/nutra", "otc", "nutraceutical", "gras", "launched", "approved", "phase 4"]);
+    const pool = [];
+    (DATA.targets || []).forEach(trg => {
+      if (!trg.benchmark_passed) return;
+      (trg.pearls || []).forEach(pr => {
+        if (pr.audit_verdict === "REJECTED_CLINICAL_SAFETY") return;
+        const pl = String(pr.phase || "").trim().toLowerCase();
+        if (!SNAP_PHASES.has(pl)) return;
+        const k = `${trg.target_id}::${String(pr.name || "").toLowerCase()}`;
+        if (seenKeys.has(k)) return;
+        const mdStab = String(pr.md_verdict || "").startsWith("STABLE");
+        pool.push({
+          tid: trg.target_id,
+          molId: pr.id,
+          name: pr.name || pr.mol_id,
+          target: `${trg.gene || trg.target_id.toUpperCase()} · ${phaseBadge(pr.phase)}`,
+          badgeCls: mdStab ? "ok" : "neutral",
+          badge: mdStab ? (fr ? "Stable à 37 °C" : "Stable at 37 °C") : phaseBadge(pr.phase),
+          stat: fr
+            ? `Accroche 3D : ${pr.consensus_kcal != null ? pr.consensus_kcal : "-"} kcal/mol` + (mdStab ? " · Validé GPU 37 °C" : "")
+            : `3D fit: ${pr.consensus_kcal != null ? pr.consensus_kcal : "-"} kcal/mol` + (mdStab ? " · 37 °C GPU verified" : ""),
+          _tier: TIER0.has(pl) ? 0 : 1,
+          _md: mdStab ? 0 : 1,
+          _score: Number(pr.consensus_kcal ?? 0)
+        });
+      });
+    });
+    pool.sort((a, b) => (a._tier - b._tier) || (a._md - b._md) || (a._score - b._score));
+    for (const row of pool) {
+      if (items.length >= 3) break;
+      if (!usedTargets.has(row.tid)) {
+        usedTargets.add(row.tid);
+        items.push(row);
+      }
+    }
+    for (const row of pool) {
+      if (items.length >= 3) break;
+      if (!items.some(x => x.molId === row.molId)) items.push(row);
+    }
+  }
+
+  el.innerHTML = items.slice(0, 3).map(it => {
     const lp = packs[it.tid];
     const packBtn = lp && lp.zip_rel
       ? `<a class="btn-mini" href="${escHtml(lp.zip_rel)}">📦 Pack .zip</a>`
       : "";
+    const viewHref = it.molId
+      ? `observatory.html?target=${encodeURIComponent(it.tid)}&mol=${encodeURIComponent(it.molId)}`
+      : `observatory.html?target=${encodeURIComponent(it.tid)}`;
     return `
       <div class="bench-snap-card">
         <div class="camp-top">
@@ -1248,7 +1338,7 @@ function renderBenchSnap() {
         <div class="bench-snap-stat">${escHtml(it.stat)}</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto">
           ${packBtn}
-          <a class="btn-mini" href="observatory.html?target=${encodeURIComponent(it.tid)}&mol=${encodeURIComponent(it.molId)}">${fr ? "Vue 3D" : "3D"}</a>
+          <a class="btn-mini" href="${escHtml(viewHref)}">${fr ? "Vue 3D" : "3D"}</a>
         </div>
       </div>`;
   }).join("");

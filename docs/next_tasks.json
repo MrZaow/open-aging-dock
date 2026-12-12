@@ -1,17 +1,17 @@
 {
-  "generated_at_utc": "2026-12-12T18:48:08.460759+00:00",
-  "total_tasks": 94,
+  "generated_at_utc": "2026-12-12T20:18:16.740512+00:00",
+  "total_tasks": 81,
   "autobalance": {
     "regime": "ai_surplus",
     "repurposing_only": true,
     "active_nodes": {
       "cpu": 2,
       "gpu": 1,
-      "agent": 0,
+      "agent": 1,
       "cpu_cores": 16
     },
     "ratios": {
-      "ai_to_compute": 0.0,
+      "ai_to_compute": 0.33,
       "cpu_to_gpu": 2.0,
       "gpu_to_cpu": 0.5
     },
@@ -26,12 +26,12 @@
       ],
       "count": 6,
       "desired": 4,
-      "inflight_proposals": 0,
+      "inflight_proposals": 2,
       "deficit": 0,
       "blacklisted_count": 5
     },
     "backpressure": {
-      "pending_submissions": 1584,
+      "pending_submissions": 1588,
       "pending_designs_total": 38,
       "max_pending_designs_total": 45,
       "max_pending_designs_per_target": 30,
@@ -61,7 +61,7 @@
   },
   "tier_counts": {
     "primary_audit": 25,
-    "target_peer_review": 0,
+    "target_peer_review": 2,
     "target_proposal": 2,
     "red_team_audit": 25,
     "de_novo_design": 0,
@@ -883,6 +883,80 @@
         "Clinical PK/dose realism: compare known human clinical Cmax (unbound) at realistic/OTC doses against predicted affinity.",
         "Regimen & safety fit: classify as CHRONIC_DAILY_CANDIDATE vs INTERMITTENT_PULSE_ONLY vs REJECTED_CLINICAL_SAFETY (cytotoxic, hERG, DILI, black-box toxicity).",
         "Lab & OTC access: confirm CAS number, commercial vendor availability, and whether available OTC / as a cheap generic."
+      ]
+    },
+    {
+      "task_key": "target_peer_review:prop_ripk1_c228b718:r1",
+      "task_type": "target_peer_review",
+      "proposal_id": "prop_ripk1_c228b718",
+      "target_id": "ripk1",
+      "name": "Receptor-interacting serine/threonine-protein kinase 1",
+      "gene": "RIPK1",
+      "pillar": "Inflammaging & Necroptosis",
+      "uniprot": "Q13546",
+      "chembl_target_id": "CHEMBL5464",
+      "aging_rationale": "RIPK1 kinase activity is a central driver of TNF-alpha-induced necroptosis, DAMP release, and age-associated chronic inflammation (inflammaging) across neurodegeneration and peripheral organ aging. In aging human brains, reduced expression of the endogenous RIPK1 suppressor TAK1 removes a critical brake on RIPK1 activation, promoting neuroinflammation, axonal degeneration, TDP-43 pathology, and neuronal loss (PMID:30146158, PMID:30467385). Phosphorylated RIPK1, RIPK3, and MLKL also accumulate in aging liver to drive chronic necroptotic inflammation and fibrosis (PMID:34761505). In Alzheimer's disease models, microglial RIPK1 drives disease-associated microglial transition via Cst7 induction and lysosomal impairment, impairing amyloid clearance (PMID:28904096), while in ALS models RIPK1 mediates progressive CNS axonal degeneration (PMID:27493188). Structurally, RIPK1 possesses a unique enclosed hydrophobic Type-III allosteric back-pocket behind its DLG motif (D156-L157-G158), enabling high-selectivity non-hinge inhibition without broad kinase promiscuity (PMID:32669658).",
+      "inhibition_evidence": "Pharmacological and genetic inhibition of RIPK1 kinase activity cleanly suppresses inflammaging and neurodegeneration without the developmental or cytotoxic liabilities of total protein ablation. Whereas Ripk1-/- knockout causes perinatal lethality due to loss of scaffolding functions, kinase-dead Ripk1 K45A knock-in mice develop normally into adulthood (PMID:24821786), proving catalytic/allosteric kinase inhibition is safe and non-cytotoxic. Pharmacological RIPK1 inhibition blocks neuroinflammation and behavioral deficits in aging Tbk1+/- mice (PMID:30146158), reduces amyloid burden, inflammatory cytokines, and memory deficits in APP/PS1 Alzheimer's mice (PMID:28904096), and prevents axonal degeneration in ALS (PMID:27493188). Selective Type-III allosteric RIPK1 inhibitors have demonstrated preclinical and human clinical trial safety (PMID:32669658). Live ChEMBL verification for human SINGLE PROTEIN CHEMBL5464 confirms 2,476 unique active molecules with IC50/Ki <= 1000 nM (1,888 unique IC50 <= 1000 nM across 3,764 activity records).",
+      "box_size": 22,
+      "conformations": [
+        {
+          "pdb_id": "4ITJ",
+          "resolution": 1.8,
+          "keep_cofactors": [],
+          "ligand_resname": "1HX"
+        },
+        {
+          "pdb_id": "7FD0",
+          "resolution": 2.0,
+          "keep_cofactors": [],
+          "ligand_resname": "3IU"
+        }
+      ],
+      "approvals_count": 0,
+      "rejections_count": 0,
+      "proposer_node_name": "agent-f60bd8",
+      "reviewer_node_names": [],
+      "review_checklist": [
+        "Verify catalytic INHIBITION (not activation) is pro-longevity without cytotoxic liability like NAMPT.",
+        "Confirm both PDB conformations are <= 2.8 A holo structures with non-solvent, non-covalent ligands.",
+        "Confirm >= 15 ChEMBL human IC50 <= 1 uM actives exist and target is not a duplicate or blacklisted."
+      ]
+    },
+    {
+      "task_key": "target_peer_review:prop_dpp4_b4251deb:r1",
+      "task_type": "target_peer_review",
+      "proposal_id": "prop_dpp4_b4251deb",
+      "target_id": "dpp4",
+      "name": "Dipeptidyl peptidase 4",
+      "gene": "DPP4",
+      "pillar": "Metabolic Aging & Vascular Senescence",
+      "uniprot": "P27487",
+      "chembl_target_id": "CHEMBL284",
+      "aging_rationale": "Dipeptidyl peptidase 4 (DPP4/CD26) is a membrane-associated and soluble serine exopeptidase that cleaves N-terminal X-Pro/Ala dipeptides, inactivating incretins (GLP-1, GIP) and bioactive peptides that maintain metabolic, vascular, and neuroprotective homeostasis during aging. Proteomic profiling identified DPP4 as selectively upregulated on the surface of senescent human fibroblasts compared with proliferating cells, linking DPP4 directly to cellular senescence phenotypes (PMID:28877934). Age-related increases in circulating soluble DPP4 and diminished GLP-1 signaling promote endothelial dysfunction, vascular inflammation, atherosclerotic progression, and brain insulin resistance (PMID:22240132, PMID:26010513). DPP4 also modulates T-cell activation and immunosenescence-linked inflammation (PMID:26919392). Its enclosed S1/S2 serine peptidase active site (Glu205/Glu206 anchor, Ser630 catalytic triad without metal cofactors) accommodates diverse non-covalent gliptin inhibitors with high structural specificity.",
+      "inhibition_evidence": "Small-molecule catalytic inhibition of DPP4 is clinically validated as safe, non-cytotoxic, and protective across metabolic, vascular, and cognitive aging endpoints. In ApoE-/- mice, the non-covalent sitagliptin analog des-fluoro-sitagliptin improves endothelium-dependent vasorelaxation via eNOS phosphorylation and reduces atherosclerotic lesion area (PMID:22240132). In neuronal models, linagliptin restores insulin signaling, activates AMPK, and prevents GSK3beta activation and tau hyperphosphorylation against Abeta neurotoxicity (PMID:26010513). In a prospective study of 205 elderly patients (including 52 with Alzheimer's disease), sitagliptin therapy improved MMSE cognitive scores (PMID:28056430). Pooled safety across 25 randomized trials (14,611 patients, PMID:23700194) and the CAROLINA trial (6,042 patients, PMID:31536101) confirm long-term human tolerability. Live ChEMBL verification for human SINGLE PROTEIN CHEMBL284 confirms 3,752 unique active molecules with IC50/Ki <= 1000 nM (3,307 unique IC50 <= 1000 nM across 4,611 records).",
+      "box_size": 22,
+      "conformations": [
+        {
+          "pdb_id": "5T4B",
+          "resolution": 1.76,
+          "keep_cofactors": [],
+          "ligand_resname": "75N"
+        },
+        {
+          "pdb_id": "4PNZ",
+          "resolution": 1.9,
+          "keep_cofactors": [],
+          "ligand_resname": "2VH"
+        }
+      ],
+      "approvals_count": 0,
+      "rejections_count": 0,
+      "proposer_node_name": "agent-f60bd8",
+      "reviewer_node_names": [],
+      "review_checklist": [
+        "Verify catalytic INHIBITION (not activation) is pro-longevity without cytotoxic liability like NAMPT.",
+        "Confirm both PDB conformations are <= 2.8 A holo structures with non-solvent, non-covalent ligands.",
+        "Confirm >= 15 ChEMBL human IC50 <= 1 uM actives exist and target is not a duplicate or blacklisted."
       ]
     },
     {
@@ -1725,168 +1799,16 @@
       ]
     },
     {
-      "task_key": "pk_cmax_audit:maob_BROAD_01943",
+      "task_key": "pk_cmax_audit:ephx2_BROAD_01771",
       "task_type": "pk_cmax_audit",
-      "candidate_id": "maob_BROAD_01943",
-      "target_id": "maob",
-      "target_name": "Monoamine oxidase B (MAO-B)",
-      "mol_id": "BROAD_01943",
-      "name": "gemigliptin",
-      "smiles": "N[C@@H](CC(=O)N1CCc2c(nc(C(F)(F)F)nc2C(F)(F)F)C1)CN1CC(F)(F)CCC1=O",
-      "phase": "Launched",
-      "consensus_kcal": -11.364,
-      "md_verdict": "STABLE_BINDER",
-      "deliverables": [
-        "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
-        "Extract human peak plasma Cmax (total & unbound nM/uM) and BBB penetration from FDA/EMA labels or PubMed PK papers.",
-        "Compare unbound human Cmax vs predicted target IC50/potency and check ClinicalTrials.gov aging/age-related trials.",
-        "Conclude verdict: PK_REACHABLE_CHRONIC | PK_PULSE_ONLY | PK_LOW_EXPOSURE | PK_SAFETY_BLOCK."
-      ]
-    },
-    {
-      "task_key": "pk_cmax_audit:hsd11b1_BROAD_03559",
-      "task_type": "pk_cmax_audit",
-      "candidate_id": "hsd11b1_BROAD_03559",
-      "target_id": "hsd11b1",
-      "target_name": "11-beta-hydroxysteroid dehydrogenase 1 (11\u03b2-HSD1)",
-      "mol_id": "BROAD_03559",
-      "name": "pregnenolone",
-      "smiles": "CC(=O)[C@H]1CC[C@H]2[C@@H]3CC=C4C[C@@H](O)CC[C@]4(C)[C@H]3CC[C@]12C",
-      "phase": "Launched",
-      "consensus_kcal": -11.279,
-      "md_verdict": "STABLE_BINDER",
-      "deliverables": [
-        "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
-        "Extract human peak plasma Cmax (total & unbound nM/uM) and BBB penetration from FDA/EMA labels or PubMed PK papers.",
-        "Compare unbound human Cmax vs predicted target IC50/potency and check ClinicalTrials.gov aging/age-related trials.",
-        "Conclude verdict: PK_REACHABLE_CHRONIC | PK_PULSE_ONLY | PK_LOW_EXPOSURE | PK_SAFETY_BLOCK."
-      ]
-    },
-    {
-      "task_key": "pk_cmax_audit:hsd11b1_BROAD_04290",
-      "task_type": "pk_cmax_audit",
-      "candidate_id": "hsd11b1_BROAD_04290",
-      "target_id": "hsd11b1",
-      "target_name": "11-beta-hydroxysteroid dehydrogenase 1 (11\u03b2-HSD1)",
-      "mol_id": "BROAD_04290",
-      "name": "tecovirimat",
-      "smiles": "O=C(NN1C(=O)[C@@H]2[C@@H]3C=C[C@@H]([C@H]4C[C@@H]34)[C@@H]2C1=O)c1ccc(C(F)(F)F)cc1",
-      "phase": "Launched",
-      "consensus_kcal": -10.94,
-      "md_verdict": "STABLE_BINDER",
-      "deliverables": [
-        "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
-        "Extract human peak plasma Cmax (total & unbound nM/uM) and BBB penetration from FDA/EMA labels or PubMed PK papers.",
-        "Compare unbound human Cmax vs predicted target IC50/potency and check ClinicalTrials.gov aging/age-related trials.",
-        "Conclude verdict: PK_REACHABLE_CHRONIC | PK_PULSE_ONLY | PK_LOW_EXPOSURE | PK_SAFETY_BLOCK."
-      ]
-    },
-    {
-      "task_key": "pk_cmax_audit:hsd11b1_BROAD_00373",
-      "task_type": "pk_cmax_audit",
-      "candidate_id": "hsd11b1_BROAD_00373",
-      "target_id": "hsd11b1",
-      "target_name": "11-beta-hydroxysteroid dehydrogenase 1 (11\u03b2-HSD1)",
-      "mol_id": "BROAD_00373",
-      "name": "anecortave-acetate",
-      "smiles": "CC(=O)OCC(=O)[C@@]1(O)CC[C@H]2[C@@H]3CCC4=CC(=O)CC[C@]4(C)C3=CC[C@@]21C",
-      "phase": "Launched",
-      "consensus_kcal": -10.91,
-      "md_verdict": "STABLE_BINDER",
-      "deliverables": [
-        "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
-        "Extract human peak plasma Cmax (total & unbound nM/uM) and BBB penetration from FDA/EMA labels or PubMed PK papers.",
-        "Compare unbound human Cmax vs predicted target IC50/potency and check ClinicalTrials.gov aging/age-related trials.",
-        "Conclude verdict: PK_REACHABLE_CHRONIC | PK_PULSE_ONLY | PK_LOW_EXPOSURE | PK_SAFETY_BLOCK."
-      ]
-    },
-    {
-      "task_key": "pk_cmax_audit:hsd11b1_CHEMBL2105722",
-      "task_type": "pk_cmax_audit",
-      "candidate_id": "hsd11b1_CHEMBL2105722",
-      "target_id": "hsd11b1",
-      "target_name": "11-beta-hydroxysteroid dehydrogenase 1 (11\u03b2-HSD1)",
-      "mol_id": "CHEMBL2105722",
-      "name": "NOMEGESTROL",
-      "smiles": "CC(=O)[C@@]1(O)CC[C@H]2[C@@H]3C=C(C)C4=CC(=O)CC[C@@H]4[C@H]3CC[C@@]21C",
-      "phase": "Launched",
-      "consensus_kcal": -10.84,
-      "md_verdict": "STABLE_BINDER",
-      "deliverables": [
-        "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
-        "Extract human peak plasma Cmax (total & unbound nM/uM) and BBB penetration from FDA/EMA labels or PubMed PK papers.",
-        "Compare unbound human Cmax vs predicted target IC50/potency and check ClinicalTrials.gov aging/age-related trials.",
-        "Conclude verdict: PK_REACHABLE_CHRONIC | PK_PULSE_ONLY | PK_LOW_EXPOSURE | PK_SAFETY_BLOCK."
-      ]
-    },
-    {
-      "task_key": "pk_cmax_audit:nlrp3_BROAD_02583",
-      "task_type": "pk_cmax_audit",
-      "candidate_id": "nlrp3_BROAD_02583",
-      "target_id": "nlrp3",
-      "target_name": "NACHT, LRR and PYD domains-containing protein 3 (NLRP3)",
-      "mol_id": "BROAD_02583",
-      "name": "lumacaftor",
-      "smiles": "Cc1ccc(NC(=O)C2(c3ccc4c(c3)OC(F)(F)O4)CC2)nc1-c1cccc(C(=O)O)c1",
-      "phase": "Launched",
-      "consensus_kcal": -10.53,
-      "md_verdict": "STABLE_BINDER",
-      "deliverables": [
-        "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
-        "Extract human peak plasma Cmax (total & unbound nM/uM) and BBB penetration from FDA/EMA labels or PubMed PK papers.",
-        "Compare unbound human Cmax vs predicted target IC50/potency and check ClinicalTrials.gov aging/age-related trials.",
-        "Conclude verdict: PK_REACHABLE_CHRONIC | PK_PULSE_ONLY | PK_LOW_EXPOSURE | PK_SAFETY_BLOCK."
-      ]
-    },
-    {
-      "task_key": "pk_cmax_audit:nlrp3_BROAD_00202",
-      "task_type": "pk_cmax_audit",
-      "candidate_id": "nlrp3_BROAD_00202",
-      "target_id": "nlrp3",
-      "target_name": "NACHT, LRR and PYD domains-containing protein 3 (NLRP3)",
-      "mol_id": "BROAD_00202",
-      "name": "adapalene",
-      "smiles": "COc1ccc(-c2ccc3cc(C(=O)O)ccc3c2)cc1C12CC3CC(CC(C3)C1)C2",
-      "phase": "Launched",
-      "consensus_kcal": -10.114,
-      "md_verdict": "STABLE_BINDER",
-      "deliverables": [
-        "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
-        "Extract human peak plasma Cmax (total & unbound nM/uM) and BBB penetration from FDA/EMA labels or PubMed PK papers.",
-        "Compare unbound human Cmax vs predicted target IC50/potency and check ClinicalTrials.gov aging/age-related trials.",
-        "Conclude verdict: PK_REACHABLE_CHRONIC | PK_PULSE_ONLY | PK_LOW_EXPOSURE | PK_SAFETY_BLOCK."
-      ]
-    },
-    {
-      "task_key": "pk_cmax_audit:nlrp3_BROAD_00695",
-      "task_type": "pk_cmax_audit",
-      "candidate_id": "nlrp3_BROAD_00695",
-      "target_id": "nlrp3",
-      "target_name": "NACHT, LRR and PYD domains-containing protein 3 (NLRP3)",
-      "mol_id": "BROAD_00695",
-      "name": "bictegravir",
-      "smiles": "O=C(NCc1c(F)cc(F)cc1F)c1cn2c(c(O)c1=O)C(=O)N1[C@H]3CC[C@H](C3)O[C@@H]1C2",
-      "phase": "Launched",
-      "consensus_kcal": -10.111,
-      "md_verdict": "STABLE_BINDER",
-      "deliverables": [
-        "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
-        "Extract human peak plasma Cmax (total & unbound nM/uM) and BBB penetration from FDA/EMA labels or PubMed PK papers.",
-        "Compare unbound human Cmax vs predicted target IC50/potency and check ClinicalTrials.gov aging/age-related trials.",
-        "Conclude verdict: PK_REACHABLE_CHRONIC | PK_PULSE_ONLY | PK_LOW_EXPOSURE | PK_SAFETY_BLOCK."
-      ]
-    },
-    {
-      "task_key": "pk_cmax_audit:ephx2_CHEMBL277100",
-      "task_type": "pk_cmax_audit",
-      "candidate_id": "ephx2_CHEMBL277100",
+      "candidate_id": "ephx2_BROAD_01771",
       "target_id": "ephx2",
       "target_name": "Soluble epoxide hydrolase (sEH / EPHX2)",
-      "mol_id": "CHEMBL277100",
-      "name": "TEMAFLOXACIN",
-      "smiles": "CC1CN(c2cc3c(cc2F)c(=O)c(C(=O)O)cn3-c2ccc(F)cc2F)CCN1",
+      "mol_id": "BROAD_01771",
+      "name": "fenofibrate",
+      "smiles": "CC(C)OC(=O)C(C)(C)Oc1ccc(C(=O)c2ccc(Cl)cc2)cc1",
       "phase": "Launched",
-      "consensus_kcal": -11.305,
+      "consensus_kcal": -9.218,
       "md_verdict": null,
       "deliverables": [
         "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
@@ -1896,282 +1818,16 @@
       ]
     },
     {
-      "task_key": "pk_cmax_audit:hsd11b1_BROAD_01547",
+      "task_key": "pk_cmax_audit:ephx2_BROAD_01404",
       "task_type": "pk_cmax_audit",
-      "candidate_id": "hsd11b1_BROAD_01547",
-      "target_id": "hsd11b1",
-      "target_name": "11-beta-hydroxysteroid dehydrogenase 1 (11\u03b2-HSD1)",
-      "mol_id": "BROAD_01547",
-      "name": "dydrogesterone",
-      "smiles": "CC(=O)[C@H]1CC[C@H]2[C@@H]3C=CC4=CC(=O)CC[C@@]4(C)[C@@H]3CC[C@]12C",
-      "phase": "Launched",
-      "consensus_kcal": -10.995,
-      "md_verdict": "MARGINAL_BINDER",
-      "deliverables": [
-        "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
-        "Extract human peak plasma Cmax (total & unbound nM/uM) and BBB penetration from FDA/EMA labels or PubMed PK papers.",
-        "Compare unbound human Cmax vs predicted target IC50/potency and check ClinicalTrials.gov aging/age-related trials.",
-        "Conclude verdict: PK_REACHABLE_CHRONIC | PK_PULSE_ONLY | PK_LOW_EXPOSURE | PK_SAFETY_BLOCK."
-      ]
-    },
-    {
-      "task_key": "pk_cmax_audit:hsd11b1_CHEMBL1571",
-      "task_type": "pk_cmax_audit",
-      "candidate_id": "hsd11b1_CHEMBL1571",
-      "target_id": "hsd11b1",
-      "target_name": "11-beta-hydroxysteroid dehydrogenase 1 (11\u03b2-HSD1)",
-      "mol_id": "CHEMBL1571",
-      "name": "TESTOLACTONE",
-      "smiles": "C[C@]12C=CC(=O)C=C1CC[C@@H]1[C@@H]2CC[C@]2(C)OC(=O)CC[C@@H]12",
-      "phase": "Launched",
-      "consensus_kcal": -10.907,
-      "md_verdict": "MARGINAL_BINDER",
-      "deliverables": [
-        "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
-        "Extract human peak plasma Cmax (total & unbound nM/uM) and BBB penetration from FDA/EMA labels or PubMed PK papers.",
-        "Compare unbound human Cmax vs predicted target IC50/potency and check ClinicalTrials.gov aging/age-related trials.",
-        "Conclude verdict: PK_REACHABLE_CHRONIC | PK_PULSE_ONLY | PK_LOW_EXPOSURE | PK_SAFETY_BLOCK."
-      ]
-    },
-    {
-      "task_key": "pk_cmax_audit:cd38_BROAD_00695",
-      "task_type": "pk_cmax_audit",
-      "candidate_id": "cd38_BROAD_00695",
-      "target_id": "cd38",
-      "target_name": "ADP-ribosyl cyclase/cyclic ADP-ribose hydrolase 1 (CD38)",
-      "mol_id": "BROAD_00695",
-      "name": "bictegravir",
-      "smiles": "O=C(NCc1c(F)cc(F)cc1F)c1cn2c(c(O)c1=O)C(=O)N1[C@H]3CC[C@H](C3)O[C@@H]1C2",
-      "phase": "Launched",
-      "consensus_kcal": -10.899,
-      "md_verdict": "MARGINAL_BINDER",
-      "deliverables": [
-        "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
-        "Extract human peak plasma Cmax (total & unbound nM/uM) and BBB penetration from FDA/EMA labels or PubMed PK papers.",
-        "Compare unbound human Cmax vs predicted target IC50/potency and check ClinicalTrials.gov aging/age-related trials.",
-        "Conclude verdict: PK_REACHABLE_CHRONIC | PK_PULSE_ONLY | PK_LOW_EXPOSURE | PK_SAFETY_BLOCK."
-      ]
-    },
-    {
-      "task_key": "pk_cmax_audit:nlrp3_BROAD_01541",
-      "task_type": "pk_cmax_audit",
-      "candidate_id": "nlrp3_BROAD_01541",
-      "target_id": "nlrp3",
-      "target_name": "NACHT, LRR and PYD domains-containing protein 3 (NLRP3)",
-      "mol_id": "BROAD_01541",
-      "name": "dutasteride",
-      "smiles": "C[C@]12C=CC(=O)N[C@@H]1CC[C@@H]1[C@@H]2CC[C@]2(C)[C@@H](C(=O)Nc3cc(C(F)(F)F)ccc3C(F)(F)F)CC[C@@H]12",
-      "phase": "Launched",
-      "consensus_kcal": -10.712,
-      "md_verdict": null,
-      "deliverables": [
-        "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
-        "Extract human peak plasma Cmax (total & unbound nM/uM) and BBB penetration from FDA/EMA labels or PubMed PK papers.",
-        "Compare unbound human Cmax vs predicted target IC50/potency and check ClinicalTrials.gov aging/age-related trials.",
-        "Conclude verdict: PK_REACHABLE_CHRONIC | PK_PULSE_ONLY | PK_LOW_EXPOSURE | PK_SAFETY_BLOCK."
-      ]
-    },
-    {
-      "task_key": "pk_cmax_audit:15pgdh_BROAD_03442",
-      "task_type": "pk_cmax_audit",
-      "candidate_id": "15pgdh_BROAD_03442",
-      "target_id": "15pgdh",
-      "target_name": "15-Hydroxyprostaglandin dehydrogenase [NAD(+)] (15-PGDH)",
-      "mol_id": "BROAD_03442",
-      "name": "piketoprofen",
-      "smiles": "Cc1ccnc(NC(=O)[C@H](C)c2cccc(C(=O)c3ccccc3)c2)c1",
-      "phase": "Launched",
-      "consensus_kcal": -10.633,
-      "md_verdict": "MARGINAL_BINDER",
-      "deliverables": [
-        "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
-        "Extract human peak plasma Cmax (total & unbound nM/uM) and BBB penetration from FDA/EMA labels or PubMed PK papers.",
-        "Compare unbound human Cmax vs predicted target IC50/potency and check ClinicalTrials.gov aging/age-related trials.",
-        "Conclude verdict: PK_REACHABLE_CHRONIC | PK_PULSE_ONLY | PK_LOW_EXPOSURE | PK_SAFETY_BLOCK."
-      ]
-    },
-    {
-      "task_key": "pk_cmax_audit:rock2_CHEMBL4594250",
-      "task_type": "pk_cmax_audit",
-      "candidate_id": "rock2_CHEMBL4594250",
-      "target_id": "rock2",
-      "target_name": "Rho-associated protein kinase 2 (ROCK2)",
-      "mol_id": "CHEMBL4594250",
-      "name": "NETARSUDIL",
-      "smiles": "Cc1ccc(C(=O)OCc2ccc([C@@H](CN)C(=O)Nc3ccc4cnccc4c3)cc2)c(C)c1",
-      "phase": "Launched",
-      "consensus_kcal": -10.516,
-      "md_verdict": null,
-      "deliverables": [
-        "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
-        "Extract human peak plasma Cmax (total & unbound nM/uM) and BBB penetration from FDA/EMA labels or PubMed PK papers.",
-        "Compare unbound human Cmax vs predicted target IC50/potency and check ClinicalTrials.gov aging/age-related trials.",
-        "Conclude verdict: PK_REACHABLE_CHRONIC | PK_PULSE_ONLY | PK_LOW_EXPOSURE | PK_SAFETY_BLOCK."
-      ]
-    },
-    {
-      "task_key": "pk_cmax_audit:rock2_BROAD_04753",
-      "task_type": "pk_cmax_audit",
-      "candidate_id": "rock2_BROAD_04753",
-      "target_id": "rock2",
-      "target_name": "Rho-associated protein kinase 2 (ROCK2)",
-      "mol_id": "BROAD_04753",
-      "name": "zanubrutinib",
-      "smiles": "C=CC(=O)N1CCC([C@@H]2CCNc3c(C(N)=O)c(-c4ccc(Oc5ccccc5)cc4)nn32)CC1",
-      "phase": "Launched",
-      "consensus_kcal": -10.477,
-      "md_verdict": null,
-      "deliverables": [
-        "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
-        "Extract human peak plasma Cmax (total & unbound nM/uM) and BBB penetration from FDA/EMA labels or PubMed PK papers.",
-        "Compare unbound human Cmax vs predicted target IC50/potency and check ClinicalTrials.gov aging/age-related trials.",
-        "Conclude verdict: PK_REACHABLE_CHRONIC | PK_PULSE_ONLY | PK_LOW_EXPOSURE | PK_SAFETY_BLOCK."
-      ]
-    },
-    {
-      "task_key": "pk_cmax_audit:rock2_BROAD_01628",
-      "task_type": "pk_cmax_audit",
-      "candidate_id": "rock2_BROAD_01628",
-      "target_id": "rock2",
-      "target_name": "Rho-associated protein kinase 2 (ROCK2)",
-      "mol_id": "BROAD_01628",
-      "name": "enzalutamide",
-      "smiles": "CNC(=O)c1ccc(N2C(=S)N(c3ccc(C#N)c(C(F)(F)F)c3)C(=O)C2(C)C)cc1F",
-      "phase": "Launched",
-      "consensus_kcal": -10.448,
-      "md_verdict": null,
-      "deliverables": [
-        "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
-        "Extract human peak plasma Cmax (total & unbound nM/uM) and BBB penetration from FDA/EMA labels or PubMed PK papers.",
-        "Compare unbound human Cmax vs predicted target IC50/potency and check ClinicalTrials.gov aging/age-related trials.",
-        "Conclude verdict: PK_REACHABLE_CHRONIC | PK_PULSE_ONLY | PK_LOW_EXPOSURE | PK_SAFETY_BLOCK."
-      ]
-    },
-    {
-      "task_key": "pk_cmax_audit:rock2_CHEMBL1200412",
-      "task_type": "pk_cmax_audit",
-      "candidate_id": "rock2_CHEMBL1200412",
-      "target_id": "rock2",
-      "target_name": "Rho-associated protein kinase 2 (ROCK2)",
-      "mol_id": "CHEMBL1200412",
-      "name": "NANDROLONE PHENPROPIONATE",
-      "smiles": "C[C@]12CC[C@H]3[C@@H](CCC4=CC(=O)CC[C@@H]43)[C@@H]1CC[C@@H]2OC(=O)CCc1ccccc1",
-      "phase": "Launched",
-      "consensus_kcal": -10.421,
-      "md_verdict": null,
-      "deliverables": [
-        "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
-        "Extract human peak plasma Cmax (total & unbound nM/uM) and BBB penetration from FDA/EMA labels or PubMed PK papers.",
-        "Compare unbound human Cmax vs predicted target IC50/potency and check ClinicalTrials.gov aging/age-related trials.",
-        "Conclude verdict: PK_REACHABLE_CHRONIC | PK_PULSE_ONLY | PK_LOW_EXPOSURE | PK_SAFETY_BLOCK."
-      ]
-    },
-    {
-      "task_key": "pk_cmax_audit:rock2_BROAD_00695",
-      "task_type": "pk_cmax_audit",
-      "candidate_id": "rock2_BROAD_00695",
-      "target_id": "rock2",
-      "target_name": "Rho-associated protein kinase 2 (ROCK2)",
-      "mol_id": "BROAD_00695",
-      "name": "bictegravir",
-      "smiles": "O=C(NCc1c(F)cc(F)cc1F)c1cn2c(c(O)c1=O)C(=O)N1[C@H]3CC[C@H](C3)O[C@@H]1C2",
-      "phase": "Launched",
-      "consensus_kcal": -10.332,
-      "md_verdict": null,
-      "deliverables": [
-        "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
-        "Extract human peak plasma Cmax (total & unbound nM/uM) and BBB penetration from FDA/EMA labels or PubMed PK papers.",
-        "Compare unbound human Cmax vs predicted target IC50/potency and check ClinicalTrials.gov aging/age-related trials.",
-        "Conclude verdict: PK_REACHABLE_CHRONIC | PK_PULSE_ONLY | PK_LOW_EXPOSURE | PK_SAFETY_BLOCK."
-      ]
-    },
-    {
-      "task_key": "pk_cmax_audit:rock2_BROAD_03271",
-      "task_type": "pk_cmax_audit",
-      "candidate_id": "rock2_BROAD_03271",
-      "target_id": "rock2",
-      "target_name": "Rho-associated protein kinase 2 (ROCK2)",
-      "mol_id": "BROAD_03271",
-      "name": "pazopanib",
-      "smiles": "Cc1ccc(Nc2nccc(N(C)c3ccc4c(C)n(C)nc4c3)n2)cc1S(N)(=O)=O",
-      "phase": "Launched",
-      "consensus_kcal": -10.288,
-      "md_verdict": null,
-      "deliverables": [
-        "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
-        "Extract human peak plasma Cmax (total & unbound nM/uM) and BBB penetration from FDA/EMA labels or PubMed PK papers.",
-        "Compare unbound human Cmax vs predicted target IC50/potency and check ClinicalTrials.gov aging/age-related trials.",
-        "Conclude verdict: PK_REACHABLE_CHRONIC | PK_PULSE_ONLY | PK_LOW_EXPOSURE | PK_SAFETY_BLOCK."
-      ]
-    },
-    {
-      "task_key": "pk_cmax_audit:nlrp3_BROAD_00407",
-      "task_type": "pk_cmax_audit",
-      "candidate_id": "nlrp3_BROAD_00407",
-      "target_id": "nlrp3",
-      "target_name": "NACHT, LRR and PYD domains-containing protein 3 (NLRP3)",
-      "mol_id": "BROAD_00407",
-      "name": "aprepitant",
-      "smiles": "C[C@@H](O[C@H]1OCCN(Cc2n[nH]c(=O)[nH]2)[C@H]1c1ccc(F)cc1)c1cc(C(F)(F)F)cc(C(F)(F)F)c1",
-      "phase": "Launched",
-      "consensus_kcal": -10.2,
-      "md_verdict": null,
-      "deliverables": [
-        "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
-        "Extract human peak plasma Cmax (total & unbound nM/uM) and BBB penetration from FDA/EMA labels or PubMed PK papers.",
-        "Compare unbound human Cmax vs predicted target IC50/potency and check ClinicalTrials.gov aging/age-related trials.",
-        "Conclude verdict: PK_REACHABLE_CHRONIC | PK_PULSE_ONLY | PK_LOW_EXPOSURE | PK_SAFETY_BLOCK."
-      ]
-    },
-    {
-      "task_key": "pk_cmax_audit:rock2_BROAD_03542",
-      "task_type": "pk_cmax_audit",
-      "candidate_id": "rock2_BROAD_03542",
-      "target_id": "rock2",
-      "target_name": "Rho-associated protein kinase 2 (ROCK2)",
-      "mol_id": "BROAD_03542",
-      "name": "pranlukast",
-      "smiles": "O=C(Nc1cccc2c(=O)cc(-c3nn[nH]n3)oc12)c1ccc(OCCCCc2ccccc2)cc1",
-      "phase": "Launched",
-      "consensus_kcal": -9.928,
-      "md_verdict": null,
-      "deliverables": [
-        "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
-        "Extract human peak plasma Cmax (total & unbound nM/uM) and BBB penetration from FDA/EMA labels or PubMed PK papers.",
-        "Compare unbound human Cmax vs predicted target IC50/potency and check ClinicalTrials.gov aging/age-related trials.",
-        "Conclude verdict: PK_REACHABLE_CHRONIC | PK_PULSE_ONLY | PK_LOW_EXPOSURE | PK_SAFETY_BLOCK."
-      ]
-    },
-    {
-      "task_key": "pk_cmax_audit:rock2_NUTRA_441764",
-      "task_type": "pk_cmax_audit",
-      "candidate_id": "rock2_NUTRA_441764",
-      "target_id": "rock2",
-      "target_name": "Rho-associated protein kinase 2 (ROCK2)",
-      "mol_id": "NUTRA_441764",
-      "name": "silicristin",
-      "smiles": "COc1cc([C@@H]2Oc3c(O)cc([C@H]4Oc5cc(O)cc(O)c5C(=O)[C@@H]4O)cc3[C@H]2CO)ccc1O",
-      "phase": "OTC/Nutra",
-      "consensus_kcal": -9.886,
-      "md_verdict": null,
-      "deliverables": [
-        "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
-        "Extract human peak plasma Cmax (total & unbound nM/uM) and BBB penetration from FDA/EMA labels or PubMed PK papers.",
-        "Compare unbound human Cmax vs predicted target IC50/potency and check ClinicalTrials.gov aging/age-related trials.",
-        "Conclude verdict: PK_REACHABLE_CHRONIC | PK_PULSE_ONLY | PK_LOW_EXPOSURE | PK_SAFETY_BLOCK."
-      ]
-    },
-    {
-      "task_key": "pk_cmax_audit:ephx2_BROAD_01781",
-      "task_type": "pk_cmax_audit",
-      "candidate_id": "ephx2_BROAD_01781",
+      "candidate_id": "ephx2_BROAD_01404",
       "target_id": "ephx2",
       "target_name": "Soluble epoxide hydrolase (sEH / EPHX2)",
-      "mol_id": "BROAD_01781",
-      "name": "fenticonazole",
-      "smiles": "Clc1ccc([C@@H](Cn2ccnc2)OCc2ccc(Sc3ccccc3)cc2)c(Cl)c1",
+      "mol_id": "BROAD_01404",
+      "name": "dexamethasone-acetate",
+      "smiles": "CC(=O)OCC(=O)[C@@]1(O)[C@H](C)C[C@H]2[C@@H]3CCC4=CC(=O)C=C[C@]4(C)[C@@]3(F)[C@@H](O)C[C@@]21C",
       "phase": "Launched",
-      "consensus_kcal": -9.53,
+      "consensus_kcal": -9.105,
       "md_verdict": null,
       "deliverables": [
         "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
@@ -2181,16 +1837,16 @@
       ]
     },
     {
-      "task_key": "pk_cmax_audit:ephx2_BROAD_02217",
+      "task_key": "pk_cmax_audit:ephx2_BROAD_04165",
       "task_type": "pk_cmax_audit",
-      "candidate_id": "ephx2_BROAD_02217",
+      "candidate_id": "ephx2_BROAD_04165",
       "target_id": "ephx2",
       "target_name": "Soluble epoxide hydrolase (sEH / EPHX2)",
-      "mol_id": "BROAD_02217",
-      "name": "iloperidone",
-      "smiles": "COc1cc(C(C)=O)ccc1OCCCN1CCC(c2noc3cc(F)ccc23)CC1",
+      "mol_id": "BROAD_04165",
+      "name": "sulfaphenazole",
+      "smiles": "Nc1ccc(S(=O)(=O)Nc2ccnn2-c2ccccc2)cc1",
       "phase": "Launched",
-      "consensus_kcal": -9.462,
+      "consensus_kcal": -9.037,
       "md_verdict": null,
       "deliverables": [
         "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
@@ -2200,12 +1856,145 @@
       ]
     },
     {
-      "task_key": "otc_expansion:flavonoids_polyphenols:w1",
+      "task_key": "pk_cmax_audit:ephx2_BROAD_03466",
+      "task_type": "pk_cmax_audit",
+      "candidate_id": "ephx2_BROAD_03466",
+      "target_id": "ephx2",
+      "target_name": "Soluble epoxide hydrolase (sEH / EPHX2)",
+      "mol_id": "BROAD_03466",
+      "name": "piperidolate",
+      "smiles": "CCN1CCC[C@H](OC(=O)C(c2ccccc2)c2ccccc2)C1",
+      "phase": "Launched",
+      "consensus_kcal": -8.725,
+      "md_verdict": null,
+      "deliverables": [
+        "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
+        "Extract human peak plasma Cmax (total & unbound nM/uM) and BBB penetration from FDA/EMA labels or PubMed PK papers.",
+        "Compare unbound human Cmax vs predicted target IC50/potency and check ClinicalTrials.gov aging/age-related trials.",
+        "Conclude verdict: PK_REACHABLE_CHRONIC | PK_PULSE_ONLY | PK_LOW_EXPOSURE | PK_SAFETY_BLOCK."
+      ]
+    },
+    {
+      "task_key": "pk_cmax_audit:ephx2_BROAD_02862",
+      "task_type": "pk_cmax_audit",
+      "candidate_id": "ephx2_BROAD_02862",
+      "target_id": "ephx2",
+      "target_name": "Soluble epoxide hydrolase (sEH / EPHX2)",
+      "mol_id": "BROAD_02862",
+      "name": "moclobemide",
+      "smiles": "O=C(NCCN1CCOCC1)c1ccc(Cl)cc1",
+      "phase": "Launched",
+      "consensus_kcal": -7.47,
+      "md_verdict": null,
+      "deliverables": [
+        "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
+        "Extract human peak plasma Cmax (total & unbound nM/uM) and BBB penetration from FDA/EMA labels or PubMed PK papers.",
+        "Compare unbound human Cmax vs predicted target IC50/potency and check ClinicalTrials.gov aging/age-related trials.",
+        "Conclude verdict: PK_REACHABLE_CHRONIC | PK_PULSE_ONLY | PK_LOW_EXPOSURE | PK_SAFETY_BLOCK."
+      ]
+    },
+    {
+      "task_key": "pk_cmax_audit:ephx2_BROAD_02995",
+      "task_type": "pk_cmax_audit",
+      "candidate_id": "ephx2_BROAD_02995",
+      "target_id": "ephx2",
+      "target_name": "Soluble epoxide hydrolase (sEH / EPHX2)",
+      "mol_id": "BROAD_02995",
+      "name": "netilmicin",
+      "smiles": "CCN[C@@H]1C[C@H](N)[C@@H](O[C@H]2OC(CN)=CC[C@H]2N)[C@H](O)[C@H]1O[C@H]1OC[C@](C)(O)[C@H](NC)[C@H]1O",
+      "phase": "Launched",
+      "consensus_kcal": -7.374,
+      "md_verdict": null,
+      "deliverables": [
+        "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
+        "Extract human peak plasma Cmax (total & unbound nM/uM) and BBB penetration from FDA/EMA labels or PubMed PK papers.",
+        "Compare unbound human Cmax vs predicted target IC50/potency and check ClinicalTrials.gov aging/age-related trials.",
+        "Conclude verdict: PK_REACHABLE_CHRONIC | PK_PULSE_ONLY | PK_LOW_EXPOSURE | PK_SAFETY_BLOCK."
+      ]
+    },
+    {
+      "task_key": "pk_cmax_audit:ephx2_BROAD_00175",
+      "task_type": "pk_cmax_audit",
+      "candidate_id": "ephx2_BROAD_00175",
+      "target_id": "ephx2",
+      "target_name": "Soluble epoxide hydrolase (sEH / EPHX2)",
+      "mol_id": "BROAD_00175",
+      "name": "acefylline",
+      "smiles": "Cn1c(=O)c2c(ncn2CC(=O)O)n(C)c1=O",
+      "phase": "Launched",
+      "consensus_kcal": -7.252,
+      "md_verdict": null,
+      "deliverables": [
+        "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
+        "Extract human peak plasma Cmax (total & unbound nM/uM) and BBB penetration from FDA/EMA labels or PubMed PK papers.",
+        "Compare unbound human Cmax vs predicted target IC50/potency and check ClinicalTrials.gov aging/age-related trials.",
+        "Conclude verdict: PK_REACHABLE_CHRONIC | PK_PULSE_ONLY | PK_LOW_EXPOSURE | PK_SAFETY_BLOCK."
+      ]
+    },
+    {
+      "task_key": "pk_cmax_audit:ephx2_BROAD_00700",
+      "task_type": "pk_cmax_audit",
+      "candidate_id": "ephx2_BROAD_00700",
+      "target_id": "ephx2",
+      "target_name": "Soluble epoxide hydrolase (sEH / EPHX2)",
+      "mol_id": "BROAD_00700",
+      "name": "bifendate",
+      "smiles": "COC(=O)c1cc(OC)c2c(c1-c1c(C(=O)OC)cc(OC)c3c1OCO3)OCO2",
+      "phase": "Launched",
+      "consensus_kcal": -6.132,
+      "md_verdict": null,
+      "deliverables": [
+        "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
+        "Extract human peak plasma Cmax (total & unbound nM/uM) and BBB penetration from FDA/EMA labels or PubMed PK papers.",
+        "Compare unbound human Cmax vs predicted target IC50/potency and check ClinicalTrials.gov aging/age-related trials.",
+        "Conclude verdict: PK_REACHABLE_CHRONIC | PK_PULSE_ONLY | PK_LOW_EXPOSURE | PK_SAFETY_BLOCK."
+      ]
+    },
+    {
+      "task_key": "pk_cmax_audit:hsd11b1_BROAD_02245",
+      "task_type": "pk_cmax_audit",
+      "candidate_id": "hsd11b1_BROAD_02245",
+      "target_id": "hsd11b1",
+      "target_name": "11-beta-hydroxysteroid dehydrogenase 1 (11\u03b2-HSD1)",
+      "mol_id": "BROAD_02245",
+      "name": "indirubin",
+      "smiles": "O=C1Nc2ccccc2/C1=C1/Nc2ccccc2C1=O",
+      "phase": "Phase 2/Phase 3",
+      "consensus_kcal": -10.361,
+      "md_verdict": "MARGINAL_BINDER",
+      "deliverables": [
+        "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
+        "Extract human peak plasma Cmax (total & unbound nM/uM) and BBB penetration from FDA/EMA labels or PubMed PK papers.",
+        "Compare unbound human Cmax vs predicted target IC50/potency and check ClinicalTrials.gov aging/age-related trials.",
+        "Conclude verdict: PK_REACHABLE_CHRONIC | PK_PULSE_ONLY | PK_LOW_EXPOSURE | PK_SAFETY_BLOCK."
+      ]
+    },
+    {
+      "task_key": "pk_cmax_audit:nlrp3_BROAD_02316",
+      "task_type": "pk_cmax_audit",
+      "candidate_id": "nlrp3_BROAD_02316",
+      "target_id": "nlrp3",
+      "target_name": "NACHT, LRR and PYD domains-containing protein 3 (NLRP3)",
+      "mol_id": "BROAD_02316",
+      "name": "ITI214",
+      "smiles": "CN1C(=O)c2c(nn(Cc3ccc(-c4cccc(F)n4)cc3)c2Nc2ccccc2)N2C1=N[C@@H]1CCC[C@@H]12",
+      "phase": "Phase 1/Phase 2",
+      "consensus_kcal": -10.89,
+      "md_verdict": "STABLE_BINDER",
+      "deliverables": [
+        "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
+        "Extract human peak plasma Cmax (total & unbound nM/uM) and BBB penetration from FDA/EMA labels or PubMed PK papers.",
+        "Compare unbound human Cmax vs predicted target IC50/potency and check ClinicalTrials.gov aging/age-related trials.",
+        "Conclude verdict: PK_REACHABLE_CHRONIC | PK_PULSE_ONLY | PK_LOW_EXPOSURE | PK_SAFETY_BLOCK."
+      ]
+    },
+    {
+      "task_key": "otc_expansion:dietary_saponins_triterpenes:w1",
       "task_type": "otc_expansion",
       "target_id": "otc_atlas",
       "wave": 1,
-      "theme_id": "flavonoids_polyphenols",
-      "theme_description": "Dietary flavonoids, isoflavones, anthocyanins & catechins (edible plant polyphenols)",
+      "theme_id": "dietary_saponins_triterpenes",
+      "theme_description": "Edible plant saponins & pentacyclic triterpenes (ginsenosides, asiaticoside aglycones, oleanolic derivatives)",
       "constraints": {
         "must_be_edible_or_otc": true,
         "forbid_industrial_dyes_packaging_metals": true,
@@ -2225,12 +2014,12 @@
       ]
     },
     {
-      "task_key": "otc_expansion:endogenous_human_metabolites:w1",
+      "task_key": "otc_expansion:stilbenes_chalcones_coumarins:w1",
       "task_type": "otc_expansion",
       "target_id": "otc_atlas",
       "wave": 1,
-      "theme_id": "endogenous_human_metabolites",
-      "theme_description": "Safe endogenous human metabolites, NAD+/TCA/polyamine intermediates & cofactors",
+      "theme_id": "stilbenes_chalcones_coumarins",
+      "theme_description": "Dietary stilbenes, chalcones & edible coumarins (pterostilbene, xanthohumol, umbelliferone)",
       "constraints": {
         "must_be_edible_or_otc": true,
         "forbid_industrial_dyes_packaging_metals": true,
@@ -2250,12 +2039,12 @@
       ]
     },
     {
-      "task_key": "otc_expansion:adaptogens_herbal_alkaloids:w1",
+      "task_key": "otc_expansion:fatty_acid_amides_lipids:w1",
       "task_type": "otc_expansion",
       "target_id": "otc_atlas",
       "wave": 1,
-      "theme_id": "adaptogens_herbal_alkaloids",
-      "theme_description": "Edible adaptogen & longevity herbal alkaloids (ashwagandha, rhodiola, berberine-class, astragalus)",
+      "theme_id": "fatty_acid_amides_lipids",
+      "theme_description": "Endocannabinoid-like dietary lipid amides & specialized pro-resolving mediators (PEA, OEA, lipoxins)",
       "constraints": {
         "must_be_edible_or_otc": true,
         "forbid_industrial_dyes_packaging_metals": true,
@@ -2275,12 +2064,12 @@
       ]
     },
     {
-      "task_key": "otc_expansion:terpenoids_carotenoids:w1",
+      "task_key": "otc_expansion:fermented_food_bioactives:w1",
       "task_type": "otc_expansion",
       "target_id": "otc_atlas",
       "wave": 1,
-      "theme_id": "terpenoids_carotenoids",
-      "theme_description": "Food-grade terpenoids, triterpenoids, monoterpenes & carotenoids (ursolic, astaxanthin, celastrol analogs)",
+      "theme_id": "fermented_food_bioactives",
+      "theme_description": "Fermented food & tea/coffee/cocoa small molecules (theaflavins, spermidine/spermine-safe analogs, trigonelline)",
       "constraints": {
         "must_be_edible_or_otc": true,
         "forbid_industrial_dyes_packaging_metals": true,
@@ -2300,12 +2089,12 @@
       ]
     },
     {
-      "task_key": "otc_expansion:vitamins_coenzymes_amino:w1",
+      "task_key": "otc_expansion:otc_topical_oral_repurposing:w1",
       "task_type": "otc_expansion",
       "target_id": "otc_atlas",
       "wave": 1,
-      "theme_id": "vitamins_coenzymes_amino",
-      "theme_description": "Vitamins, vitamers, coenzymes, non-standard amino acids & peptides available OTC",
+      "theme_id": "otc_topical_oral_repurposing",
+      "theme_description": "Non-prescription OTC pharmacy actives & topical/oral cosmeceuticals with human safety history",
       "constraints": {
         "must_be_edible_or_otc": true,
         "forbid_industrial_dyes_packaging_metals": true,
@@ -2325,12 +2114,12 @@
       ]
     },
     {
-      "task_key": "otc_expansion:microbiome_postbiotics:w1",
+      "task_key": "otc_expansion:natural_enzyme_modulators_food:w1",
       "task_type": "otc_expansion",
       "target_id": "otc_atlas",
       "wave": 1,
-      "theme_id": "microbiome_postbiotics",
-      "theme_description": "Human gut microbiome postbiotics, urolithins, short-chain/indole metabolites & bile-acid derivatives",
+      "theme_id": "natural_enzyme_modulators_food",
+      "theme_description": "Lesser-explored GRAS flavor/aroma & botanical enzyme modulators excluding industrial dyes or plasticizers",
       "constraints": {
         "must_be_edible_or_otc": true,
         "forbid_industrial_dyes_packaging_metals": true,
@@ -2350,12 +2139,12 @@
       ]
     },
     {
-      "task_key": "otc_expansion:marine_fungal_bioactives:w1",
+      "task_key": "otc_expansion:dietary_saponins_triterpenes:w2",
       "task_type": "otc_expansion",
       "target_id": "otc_atlas",
-      "wave": 1,
-      "theme_id": "marine_fungal_bioactives",
-      "theme_description": "Edible mushroom / marine algae bioactives (ergothioneine, fucoidan small molecules, hericenones)",
+      "wave": 2,
+      "theme_id": "dietary_saponins_triterpenes",
+      "theme_description": "Edible plant saponins & pentacyclic triterpenes (ginsenosides, asiaticoside aglycones, oleanolic derivatives)",
       "constraints": {
         "must_be_edible_or_otc": true,
         "forbid_industrial_dyes_packaging_metals": true,
@@ -2375,12 +2164,12 @@
       ]
     },
     {
-      "task_key": "otc_expansion:organosulfur_cruciferous:w1",
+      "task_key": "otc_expansion:stilbenes_chalcones_coumarins:w2",
       "task_type": "otc_expansion",
       "target_id": "otc_atlas",
-      "wave": 1,
-      "theme_id": "organosulfur_cruciferous",
-      "theme_description": "Cruciferous & allium organosulfur food bioactives (sulforaphane, allicin, indole-3-carbinol stable analogs)",
+      "wave": 2,
+      "theme_id": "stilbenes_chalcones_coumarins",
+      "theme_description": "Dietary stilbenes, chalcones & edible coumarins (pterostilbene, xanthohumol, umbelliferone)",
       "constraints": {
         "must_be_edible_or_otc": true,
         "forbid_industrial_dyes_packaging_metals": true,
@@ -2400,12 +2189,12 @@
       ]
     },
     {
-      "task_key": "otc_expansion:phenolic_acids_lignans:w1",
+      "task_key": "otc_expansion:fatty_acid_amides_lipids:w2",
       "task_type": "otc_expansion",
       "target_id": "otc_atlas",
-      "wave": 1,
-      "theme_id": "phenolic_acids_lignans",
-      "theme_description": "Dietary phenolic acids, hydroxycinnamates & flax/sesame lignans (rosmarinic, chlorogenic, sesamin)",
+      "wave": 2,
+      "theme_id": "fatty_acid_amides_lipids",
+      "theme_description": "Endocannabinoid-like dietary lipid amides & specialized pro-resolving mediators (PEA, OEA, lipoxins)",
       "constraints": {
         "must_be_edible_or_otc": true,
         "forbid_industrial_dyes_packaging_metals": true,
@@ -2425,12 +2214,12 @@
       ]
     },
     {
-      "task_key": "otc_expansion:traditional_longevity_botanicals:w1",
+      "task_key": "otc_expansion:fermented_food_bioactives:w2",
       "task_type": "otc_expansion",
       "target_id": "otc_atlas",
-      "wave": 1,
-      "theme_id": "traditional_longevity_botanicals",
-      "theme_description": "Well-documented culinary spices & longevity botanicals (gingerols, curcuminoids, boswellic acids)",
+      "wave": 2,
+      "theme_id": "fermented_food_bioactives",
+      "theme_description": "Fermented food & tea/coffee/cocoa small molecules (theaflavins, spermidine/spermine-safe analogs, trigonelline)",
       "constraints": {
         "must_be_edible_or_otc": true,
         "forbid_industrial_dyes_packaging_metals": true,

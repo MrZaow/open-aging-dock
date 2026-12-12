@@ -649,9 +649,10 @@ def main() -> None:
     all_shards = sorted(SHARDS_DIR.glob("shard_*.tsv"))
     clinical_priority = {
         "shard_000_otc_nutra.tsv": 0,
-        "shard_000_approved.tsv": 1,
-        "shard_000_clinical_p4.tsv": 2,
-        "shard_000_clinical_p123.tsv": 3,
+        "shard_000_otc_community.tsv": 1,
+        "shard_000_approved.tsv": 2,
+        "shard_000_clinical_p4.tsv": 3,
+        "shard_000_clinical_p123.tsv": 4,
     }
     clinical_shards = sorted(
         [s for s in all_shards if s.name.startswith("shard_000_")],
