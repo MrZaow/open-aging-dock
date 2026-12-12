@@ -1620,6 +1620,20 @@ function renderLabReady() {
   if (!grid || !negGrid || !DATA) return;
   const fr = (activeLang === "fr");
 
+  const b2 = DATA.boltz2_summary || {};
+  const promoted = Array.isArray(b2.promoted_finalists) ? b2.promoted_finalists : [];
+  const watch = Array.isArray(b2.watchlist) ? b2.watchlist : [];
+  const b2Negs = Array.isArray(b2.negatives) ? b2.negatives : [];
+
+  function fmtPhaseB2(ph) {
+    const pl = String(ph || "").trim().toLowerCase();
+    if (fr && pl === "launched") return "Approuvé";
+    if (pl === "otc/nutra" || pl === "otc" || pl === "nutraceutical" || pl === "gras") {
+      return fr ? "Libre-service" : "OTC / Nutra";
+    }
+    return ph || "";
+  }
+
   const leads = [
     {
       id: "15pgdh_BROAD_02565",
@@ -1643,7 +1657,50 @@ function renderLabReady() {
       ]
     }
   ];
-  grid.style.gridTemplateColumns = leads.length === 1 ? "minmax(0, 760px)" : "";
+
+  promoted.forEach(it => {
+    const rid = it.id || `${it.target_id}_${it.mol_id || it.name}`;
+    if (leads.some(x => x.id === rid)) return;
+    const pPct = (Number(it.p_bind || 0) * 100).toFixed(1);
+    const ipStr = it.ipTM != null ? Number(it.ipTM).toFixed(2) : "-";
+    const rmsdTxt = it.md_rmsd_mean_A != null ? `${it.md_rmsd_mean_A} Å` : "MD";
+    const phTxt = fmtPhaseB2(it.phase);
+    const vList = Array.isArray(it.top_vendors) && it.top_vendors.length
+      ? it.top_vendors.slice(0, 3).join(", ")
+      : "";
+    const acts = [];
+    if (it.id) {
+      acts.push({ label: fr ? "Vue 3D" : "3D View", href: `observatory.html?target=${encodeURIComponent(it.target_id)}&mol=${encodeURIComponent(it.id)}`, ext: false });
+    }
+    if (it.vendors_url) {
+      acts.push({ label: fr ? "Fournisseurs ↗" : "Vendors ↗", href: it.vendors_url, ext: true });
+    }
+    leads.push({
+      id: rid,
+      kind: it.in_stock ? "stock" : "synth",
+      name: it.name || it.mol_id,
+      target: `${it.target_name || String(it.target_id || "").toUpperCase()} · ${phTxt}`,
+      statusCls: it.in_stock ? "stock" : "synth",
+      statusLabel: it.in_stock
+        ? `${fr ? "🟢 Catalogue labo" : "🟢 Vendor catalog"}${it.cas ? " · CAS " + it.cas : ""}`
+        : (fr ? "🧪 En validation sourcing" : "🧪 Sourcing check"),
+      mdTxt: rmsdTxt,
+      boltzChip: `Boltz-2: ${pPct}% (ipTM ${ipStr})`,
+      vina_kcal: it.consensus_kcal,
+      vinardo_kcal: it.vinardo_kcal,
+      le: it.le,
+      lle: it.lle,
+      sourcing: vList
+        ? `${fr ? "Commercialisé par" : "Available via"} ${vList}${it.pubchem_cid ? " · CID " + it.pubchem_cid : ""}.`
+        : (it.pubchem_cid ? `PubChem CID ${it.pubchem_cid}.` : (fr ? "Référence clinique indexée PubChem." : "Clinical compound indexed on PubChem.")),
+      assay: it.audit_reason || (fr ? `Repositionnement sur ${it.target_name || it.target_id}.` : `Repurposing candidate on ${it.target_name || it.target_id}.`),
+      chem: it.smiles || "",
+      actions: acts
+    });
+  });
+
+  const showWatchCard = (leads.length === 1 && watch.length > 0);
+  grid.style.gridTemplateColumns = (leads.length === 1 && !showWatchCard) ? "minmax(0, 760px)" : "";
 
   const pearlById = {};
   (DATA.targets || []).forEach(trg => {
@@ -1671,10 +1728,10 @@ function renderLabReady() {
       statusLabel = `${fr ? "🟢 Catalogue labo" : "🟢 Vendor catalog"} · CAS ${src.cas}`;
     }
 
-    const vinaStr = sc.vina_kcal != null ? `${sc.vina_kcal}` : (pr && pr.consensus_kcal != null ? `${pr.consensus_kcal}` : "-");
-    const vinardoStr = sc.vinardo_kcal != null ? `${sc.vinardo_kcal}` : "-";
-    const leStr = sc.le != null ? `${sc.le}` : "-";
-    const lleStr = sc.lle != null ? `${sc.lle}` : "-";
+    const vinaStr = sc.vina_kcal != null ? `${sc.vina_kcal}` : (p.vina_kcal != null ? `${p.vina_kcal}` : (pr && pr.consensus_kcal != null ? `${pr.consensus_kcal}` : "-"));
+    const vinardoStr = sc.vinardo_kcal != null ? `${sc.vinardo_kcal}` : (p.vinardo_kcal != null ? `${p.vinardo_kcal}` : "-");
+    const leStr = sc.le != null ? `${sc.le}` : (p.le != null ? `${p.le}` : "-");
+    const lleStr = sc.lle != null ? `${sc.lle}` : (p.lle != null ? `${p.lle}` : "-");
 
     let mdVal = p.mdTxt;
     let mdSub = fr ? "Eau explicite 310 K" : "310 K TIP3P water";
@@ -1742,7 +1799,7 @@ function renderLabReady() {
         <span class="lead-status ${statusCls}">${escHtml(statusLabel)}</span>
       </div>
       <div class="lead-mol-box">
-        <img src="mol_2d/${escHtml(p.id)}.svg" alt="${escHtml(p.name)} 2D structure" loading="lazy" />
+        <img src="mol_2d/${escHtml(p.id)}.svg" alt="${escHtml(p.name)} 2D structure" loading="lazy" onerror="this.parentElement.style.display='none'" />
       </div>
       <div class="lead-kpi-grid">
         <div class="lead-kpi">
@@ -1781,6 +1838,59 @@ function renderLabReady() {
     </div>`;
   }).join("");
 
+  if (showWatchCard) {
+    const watchRowsHtml = watch.slice(0, 5).map(w => {
+      const pPct = (Number(w.p_bind || 0) * 100).toFixed(1);
+      const ipStr = w.ipTM != null ? Number(w.ipTM).toFixed(2) : "-";
+      const phTxt = fmtPhaseB2(w.phase);
+      const mdTxt = w.md_verdict
+        ? `<span class="pill ok">MD ${w.md_rmsd_mean_A != null ? w.md_rmsd_mean_A + " Å" : "OK"}</span>`
+        : `<span class="pill neutral">${fr ? "MD en attente" : "MD pending"}</span>`;
+      const missTxt = fr ? (w.missing_step_fr || "") : (w.missing_step_en || "");
+      const viewLink = w.id
+        ? `<a class="btn-mini" style="padding:4px 10px;font-size:12px" href="observatory.html?target=${encodeURIComponent(w.target_id)}&mol=${encodeURIComponent(w.id)}">${fr ? "Vue 3D" : "3D"} →</a>`
+        : "";
+      return `
+        <div style="padding:12px 14px;border:1px solid var(--border);border-radius:10px;background:var(--bg);display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <div>
+              <strong style="font-size:16px">${escHtml(w.name)}</strong>
+              <span class="sub-mini" style="margin-left:6px">${escHtml(w.target_name || String(w.target_id || "").toUpperCase())} · ${escHtml(phTxt)}</span>
+            </div>
+            <span class="pill ok">Boltz-2 ${pPct}% (ipTM ${ipStr})</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted)">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">${mdTxt} <span>${fr ? "Reste :" : "Missing:"} <strong>${escHtml(missTxt)}</strong></span></div>
+            ${viewLink}
+          </div>
+        </div>`;
+    }).join("");
+    grid.innerHTML += `
+      <div class="lead-card" style="justify-content:space-between">
+        <div>
+          <div class="lead-head">
+            <div>
+              <div class="lead-title">${fr ? "En validation finale (Boltz-2 ≥ 50 %)" : "In Final Validation (Boltz-2 ≥ 50%)"}</div>
+              <div class="lead-target">${fr ? "Candidats en cours de qualification automatique" : "Candidates progressing toward auto-promotion"}</div>
+            </div>
+            <span class="lead-status synth">⏳ ${fr ? "Suivi temps réel" : "Live queue"}</span>
+          </div>
+          <p style="font-size:13.5px;color:var(--muted);line-height:1.5;margin:10px 0 14px">
+            ${fr
+              ? "Toute molécule qui franchit les 4 filtres (Accroche 3D + MD eau 37 °C + Boltz-2 ≥ 70 % + Audit IA sécurité) est automatiquement promue en carte prioritaire ici."
+              : "Any molecule clearing all 4 gates (3D docking + 37 °C explicit-water MD + Boltz-2 ≥ 70% + AI safety audit) is automatically promoted to a full Priority card here."}
+          </p>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            ${watchRowsHtml}
+          </div>
+        </div>
+        <div class="lead-actions" style="margin-top:16px">
+          <a class="btn-mini" href="#buy-tomorrow">${fr ? "Voir tout le catalogue clinique ↓" : "See full clinical catalog ↓"}</a>
+          <a class="btn-mini" href="observatory.html">${fr ? "Explorateur 3D →" : "3D Explorer →"}</a>
+        </div>
+      </div>`;
+  }
+
   const negItems = [
     {
       title: fr ? "15-PGDH · Filgotinib écarté par Boltz-2" : "15-PGDH · Filgotinib Excluded by Boltz-2",
@@ -1804,6 +1914,18 @@ function renderLabReady() {
       href: "https://github.com/MrZaow/open-aging-dock/blob/main/results/nlrp3_wave3_boltz2_results.json"
     }
   ];
+  if (b2Negs.length) {
+    const sampleTxt = b2Negs.slice(0, 5).map(x => `${x.name} ${(Number(x.p_bind || 0) * 100).toFixed(1)}%`).join(", ");
+    negItems.push({
+      title: fr
+        ? `Vague 1 Repositionnement · ${b2Negs.length} candidats écartés par Boltz-2`
+        : `Repurposing Wave 1 · ${b2Negs.length} candidates excluded by Boltz-2`,
+      desc: fr
+        ? `Faux positifs Vina/OTC filtrés sous le seuil Boltz-2 : ${sampleTxt}${b2Negs.length > 5 ? "…" : "."}`
+        : `Docking/OTC false positives filtered below Boltz-2 cutoff: ${sampleTxt}${b2Negs.length > 5 ? "…" : "."}`,
+      href: "https://github.com/MrZaow/open-aging-dock/blob/main/results/boltz2_repurposing_wave1_results.json"
+    });
+  }
   negGrid.innerHTML = negItems.map(item => `
     <a class="lab-neg-item" href="${escHtml(item.href)}" target="_blank" rel="noopener noreferrer">
       <strong>${escHtml(item.title)} ↗</strong>

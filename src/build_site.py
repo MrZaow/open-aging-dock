@@ -98,6 +98,148 @@ def _load_audited_map() -> dict[str, dict]:
     return _load_json_dict(AUDITED_PATH)
 
 
+def _build_boltz2_summary(
+    targets_out: list[dict],
+    purchasable_hits: dict,
+) -> dict:
+    """Aggregate Boltz-2 repurposing runs and automatically promote 4-gate finalists."""
+    cand_by_key: dict[tuple[str, str], dict] = {}
+    target_names: dict[str, str] = {}
+    for t in targets_out:
+        tid = str(t.get("target_id") or "").strip().lower()
+        target_names[tid] = str(t.get("name") or tid.upper())
+        if not t.get("benchmark_passed"):
+            continue
+        for src_list in (t.get("pearls", []), t.get("top_hits", [])):
+            for r in src_list:
+                if not is_clinical_repurposing_phase(r.get("phase")):
+                    continue
+                nm = str(r.get("name") or "").strip().lower()
+                mid = str(r.get("mol_id") or "").strip().lower()
+                if nm and (tid, nm) not in cand_by_key:
+                    cand_by_key[(tid, nm)] = r
+                if mid and (tid, mid) not in cand_by_key:
+                    cand_by_key[(tid, mid)] = r
+
+    purch_by_id: dict[str, dict] = {}
+    for it in (purchasable_hits.get("items") or []) if isinstance(purchasable_hits, dict) else []:
+        if it.get("id"):
+            purch_by_id[str(it["id"])] = it
+
+    merged_entries: dict[tuple[str, str], dict] = {}
+    for bpath in sorted(RESULTS_DIR.glob("boltz2_*.json")):
+        try:
+            raw = json.loads(bpath.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        rows = raw.get("candidates") if isinstance(raw, dict) else raw
+        if not isinstance(rows, list):
+            continue
+        for row in rows:
+            if not isinstance(row, dict) or row.get("is_control"):
+                continue
+            key = str(row.get("key") or row.get("candidate") or "").strip()
+            phase = str(row.get("phase") or "").strip()
+            if key.startswith("CTRL_") or phase.lower() == "control":
+                continue
+            tid = str(row.get("target_id") or "").strip().lower()
+            if not tid:
+                continue
+            p_bind = row.get("binder_probability")
+            if p_bind is None:
+                continue
+            label = str(row.get("label") or row.get("candidate") or key).strip()
+            cand = cand_by_key.get((tid, label.lower()))
+            if not cand and "_" in key:
+                suffix = key.split("_", 1)[1].strip().lower()
+                cand = cand_by_key.get((tid, suffix))
+            eff_phase = str((cand or {}).get("phase") or phase)
+            if not is_clinical_repurposing_phase(eff_phase):
+                continue
+
+            cid = str((cand or {}).get("id") or "")
+            pur = purch_by_id.get(cid) or {}
+            p_bind_f = round(float(p_bind), 4)
+            entry = {
+                "key": key,
+                "id": cid,
+                "target_id": tid,
+                "target_name": target_names.get(tid, tid.upper()),
+                "name": str((cand or {}).get("name") or label),
+                "mol_id": str((cand or {}).get("mol_id") or ""),
+                "phase": eff_phase,
+                "smiles": str((cand or {}).get("smiles") or row.get("smiles") or ""),
+                "p_bind": p_bind_f,
+                "ipTM": row.get("ipTM"),
+                "ligand_ipTM": row.get("ligand_ipTM"),
+                "complex_pLDDT": row.get("complex_pLDDT"),
+                "logIC50": row.get("affinity_pred_logIC50_uM"),
+                "consensus_kcal": (cand or {}).get("consensus_kcal") or (cand or {}).get("score_kcal") or pur.get("vina_kcal"),
+                "vinardo_kcal": pur.get("vinardo_kcal"),
+                "le": pur.get("le"),
+                "lle": pur.get("lle"),
+                "cas": pur.get("cas") or "",
+                "pubchem_cid": pur.get("pubchem_cid") or 0,
+                "vendors_url": pur.get("vendors_url") or "",
+                "top_vendors": pur.get("top_vendors") or [],
+                "in_stock": bool(pur.get("in_stock")),
+                "md_verdict": (cand or {}).get("md_verdict"),
+                "md_rmsd_mean_A": (cand or {}).get("md_rmsd_mean_A"),
+                "md_replicates": (cand or {}).get("md_replicates"),
+                "md_total_ps": (cand or {}).get("md_total_ps") or (cand or {}).get("md_ps"),
+                "audit_verdict": (cand or {}).get("audit_verdict"),
+                "audit_reason": (cand or {}).get("audit_reason") or "",
+                "source_file": f"results/{bpath.name}",
+            }
+            dedup_key = (tid, entry["name"].lower())
+            prev = merged_entries.get(dedup_key)
+            if prev is None or p_bind_f > float(prev.get("p_bind") or 0.0):
+                merged_entries[dedup_key] = entry
+
+    promoted_finalists: list[dict] = []
+    watchlist: list[dict] = []
+    negatives: list[dict] = []
+    for entry in merged_entries.values():
+        is_losma = entry["id"] == "15pgdh_BROAD_02565" or (
+            entry["target_id"] == "15pgdh" and entry["name"].lower() == "losmapimod"
+        )
+        mdv = str(entry.get("md_verdict") or "")
+        md_ok = mdv.startswith("STABLE")
+        aud = str(entry.get("audit_verdict") or "")
+        aud_ok = aud == "PROMISING_NOVEL"
+        p_bind_f = float(entry["p_bind"])
+
+        if not is_losma and p_bind_f >= 0.70 and md_ok and aud_ok:
+            promoted_finalists.append(entry)
+        elif not is_losma and p_bind_f >= 0.50 and aud != "REJECTED_CLINICAL_SAFETY":
+            miss_fr: list[str] = []
+            miss_en: list[str] = []
+            if not md_ok:
+                miss_fr.append("MD 37 °C")
+                miss_en.append("37 °C MD")
+            elif int(entry.get("md_total_ps") or 0) < 5000:
+                miss_fr.append("MD long 5 ns")
+                miss_en.append("5 ns MD")
+            if not aud_ok:
+                miss_fr.append("Audit IA & sélectivité")
+                miss_en.append("AI audit & selectivity")
+            entry["missing_step_fr"] = " + ".join(miss_fr) if miss_fr else "Vérification finale"
+            entry["missing_step_en"] = " + ".join(miss_en) if miss_en else "Final check"
+            watchlist.append(entry)
+        elif p_bind_f < 0.50:
+            negatives.append(entry)
+
+    promoted_finalists.sort(key=lambda x: (-float(x["p_bind"]), float(x.get("consensus_kcal") or 0.0)))
+    watchlist.sort(key=lambda x: (-float(x["p_bind"]), float(x.get("consensus_kcal") or 0.0)))
+    negatives.sort(key=lambda x: float(x["p_bind"]))
+    return {
+        "promoted_finalists": promoted_finalists,
+        "watchlist": watchlist,
+        "negatives": negatives,
+        "total_tested": len(merged_entries),
+    }
+
+
 def build_site(conn: sqlite3.Connection | None = None) -> None:
     """Export docs/data.json, docs/site_data.js (zero-CORS), and docs/index.html."""
     DOCS_DIR.mkdir(parents=True, exist_ok=True)
@@ -501,6 +643,8 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
         print(f"[site] build_lab_packs skipped: {exc}", file=sys.stderr)
         lab_packs = []
 
+    boltz2_summary = _build_boltz2_summary(targets_out, purchasable_hits)
+
     payload = {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "summary": {
@@ -521,6 +665,7 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
         "dossiers": dossiers_inline,
         "finalist_enrichment": finalist_enrichment_map,
         "purchasable_hits": purchasable_hits,
+        "boltz2_summary": boltz2_summary,
         "lab_packs": lab_packs,
         "wetlab_ledger": wetlab_ledger,
         "contributors": contributors_static,
