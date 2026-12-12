@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT_DIR / "src"))
 
-from autobalance import build_balanced_ai_tasks, compute_autobalance_plan
+from autobalance import OTC_EXPANSION_THEMES, build_balanced_ai_tasks, compute_autobalance_plan
 
 
 def _sample_targets() -> list[dict]:
@@ -291,6 +291,9 @@ def test_repurposing_only_mode() -> None:
     plan = compute_autobalance_plan(telemetry, targets, [], [], {}, {}, repurposing_only=True)
     assert plan["repurposing_only"] is True
     assert plan["quotas"]["de_novo_design"] == 0
+    assert plan["quotas"]["target_proposal"] > 0, "Expected continuous target_proposal slots in repurposing_only mode"
+    assert plan["quotas"]["pk_cmax_audit"] == 25
+    assert plan["quotas"]["otc_expansion"] == 10
     recs = plan.get("policy_recommendations") or []
     assert any(
         r.get("target_id") == "hsd11b1" and (r.get("patch") or {}).get("gpu_enabled") is True
@@ -303,10 +306,12 @@ def test_repurposing_only_mode() -> None:
         {"id": "cd38_BROAD1", "target_id": "cd38", "phase": "Launched"},
         {"id": "hsd11b1_PRE1", "target_id": "hsd11b1", "phase": "Preclinical"},
     ]
+    telemetry["pk_done_candidates"] = ["hsd11b1_M0"]
+    telemetry["otc_themes_done"] = [f"otc_expansion:{tid}:w1" for tid, _ in OTC_EXPANSION_THEMES]
     tasks = build_balanced_ai_tasks(plan, unaudited, targets, [], [], telemetry, repurposing_only=True)
     for t in tasks:
         assert t["task_type"] != "de_novo_design"
-        if t["task_type"] in ("primary_audit", "red_team_audit", "deep_red_team", "synthesis_dossier", "sar_panel"):
+        if t["task_type"] in ("primary_audit", "red_team_audit", "deep_red_team", "synthesis_dossier", "sar_panel", "pk_cmax_audit"):
             ph = str(t.get("phase") or "").strip().lower()
             assert ph in ("otc/nutra", "launched", "phase 3", "phase 2", "phase 1"), f"Non-clinical task leaked: {t}"
         if t["task_type"] == "primary_audit":
@@ -314,7 +319,14 @@ def test_repurposing_only_mode() -> None:
             assert "Oral bioavailability" in chk, f"Missing oral bioavailability check: {chk}"
     task_types = {t["task_type"] for t in tasks}
     assert "primary_audit" in task_types
+    assert "target_proposal" in task_types
     assert "target_unblock" in task_types
+    assert "pk_cmax_audit" in task_types
+    assert "otc_expansion" in task_types
+    pk_keys = {t["candidate_id"] for t in tasks if t["task_type"] == "pk_cmax_audit"}
+    assert "hsd11b1_M0" not in pk_keys and "cd38_CD38_W3_02" in pk_keys
+    otc_tasks = [t for t in tasks if t["task_type"] == "otc_expansion"]
+    assert len(otc_tasks) == 10 and all(t["wave"] == 2 for t in otc_tasks), f"Expected 10 wave-2 otc_expansion tasks, got {otc_tasks}"
     primary_audits = [t for t in tasks if t["task_type"] == "primary_audit"]
     assert any(t.get("phase") == "OTC/Nutra" for t in primary_audits)
 

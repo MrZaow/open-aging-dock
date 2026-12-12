@@ -8,10 +8,30 @@ MAX_PENDING_DESIGNS_PER_TARGET = 30
 MAX_PENDING_DESIGNS_TOTAL = 45
 MIN_RESERVE_TARGETS = 3
 MAX_RESERVE_TARGETS = 8
+MAX_ATLAS_TARGETS = 40
 MAX_INFLIGHT_PROPOSALS = 4
 AI_SURPLUS_RATIO = 3.0
 CPU_SURPLUS_RATIO = 3.0
 GPU_SURPLUS_RATIO = 2.0
+
+OTC_EXPANSION_THEMES: list[tuple[str, str]] = [
+    ("flavonoids_polyphenols", "Dietary flavonoids, isoflavones, anthocyanins & catechins (edible plant polyphenols)"),
+    ("endogenous_human_metabolites", "Safe endogenous human metabolites, NAD+/TCA/polyamine intermediates & cofactors"),
+    ("adaptogens_herbal_alkaloids", "Edible adaptogen & longevity herbal alkaloids (ashwagandha, rhodiola, berberine-class, astragalus)"),
+    ("terpenoids_carotenoids", "Food-grade terpenoids, triterpenoids, monoterpenes & carotenoids (ursolic, astaxanthin, celastrol analogs)"),
+    ("vitamins_coenzymes_amino", "Vitamins, vitamers, coenzymes, non-standard amino acids & peptides available OTC"),
+    ("microbiome_postbiotics", "Human gut microbiome postbiotics, urolithins, short-chain/indole metabolites & bile-acid derivatives"),
+    ("marine_fungal_bioactives", "Edible mushroom / marine algae bioactives (ergothioneine, fucoidan small molecules, hericenones)"),
+    ("organosulfur_cruciferous", "Cruciferous & allium organosulfur food bioactives (sulforaphane, allicin, indole-3-carbinol stable analogs)"),
+    ("phenolic_acids_lignans", "Dietary phenolic acids, hydroxycinnamates & flax/sesame lignans (rosmarinic, chlorogenic, sesamin)"),
+    ("traditional_longevity_botanicals", "Well-documented culinary spices & longevity botanicals (gingerols, curcuminoids, boswellic acids)"),
+    ("dietary_saponins_triterpenes", "Edible plant saponins & pentacyclic triterpenes (ginsenosides, asiaticoside aglycones, oleanolic derivatives)"),
+    ("stilbenes_chalcones_coumarins", "Dietary stilbenes, chalcones & edible coumarins (pterostilbene, xanthohumol, umbelliferone)"),
+    ("fatty_acid_amides_lipids", "Endocannabinoid-like dietary lipid amides & specialized pro-resolving mediators (PEA, OEA, lipoxins)"),
+    ("fermented_food_bioactives", "Fermented food & tea/coffee/cocoa small molecules (theaflavins, spermidine/spermine-safe analogs, trigonelline)"),
+    ("otc_topical_oral_repurposing", "Non-prescription OTC pharmacy actives & topical/oral cosmeceuticals with human safety history"),
+    ("natural_enzyme_modulators_food", "Lesser-explored GRAS flavor/aroma & botanical enzyme modulators excluding industrial dyes or plasticizers"),
+]
 
 CLINICAL_REPURPOSING_PHASES = {
     "otc/nutra",
@@ -162,6 +182,15 @@ def compute_autobalance_plan(
         if (reserve_deficit > 0 and inflight_proposals < MAX_INFLIGHT_PROPOSALS)
         else 0
     )
+    if (
+        repurposing_only
+        and len(validated_ids) < MAX_ATLAS_TARGETS
+        and inflight_proposals < MAX_INFLIGHT_PROPOSALS
+    ):
+        target_proposal_quota = max(
+            target_proposal_quota,
+            min(2, MAX_INFLIGHT_PROPOSALS - inflight_proposals),
+        )
 
     quotas = {
         "primary_audit": 25,
@@ -173,6 +202,8 @@ def compute_autobalance_plan(
         "synthesis_dossier": 15 if regime == "ai_surplus" else 5,
         "sar_panel": 10 if regime == "ai_surplus" else 5,
         "target_unblock": 10,
+        "pk_cmax_audit": 25 if repurposing_only else 0,
+        "otc_expansion": 10 if repurposing_only else 0,
     }
 
     saturated_design_targets = sorted(
@@ -338,6 +369,8 @@ def build_balanced_ai_tasks(
     }
     synthesis_done = {str(x) for x in (tel.get("synthesis_done_candidates") or []) if x}
     sar_done = {str(x) for x in (tel.get("sar_panel_done_candidates") or []) if x}
+    pk_done = {str(x) for x in (tel.get("pk_done_candidates") or []) if x}
+    otc_done = {str(x) for x in (tel.get("otc_themes_done") or []) if x}
 
     tasks_out: list[dict[str, Any]] = []
 
@@ -634,5 +667,105 @@ def build_balanced_ai_tasks(
             }
         )
     tasks_out.extend(unblock_tasks[: int(quotas.get("target_unblock", 10))])
+
+    # Tier 10: pk_cmax_audit (human PK, unbound Cmax, oral %F, BBB & ClinicalTrials cross-check)
+    n_pk = int(quotas.get("pk_cmax_audit") or 0)
+    if n_pk > 0:
+        pk_pool: list[tuple[int, int, float, dict[str, Any]]] = []
+        for t in targets_out:
+            if not t.get("benchmark_passed"):
+                continue
+            tid = str(t["target_id"])
+            merged_rows: list[dict[str, Any]] = list(t.get("pearls", []))
+            seen_ids = {str(x.get("id") or "") for x in merged_rows}
+            for h in t.get("top_hits", []):
+                hid = str(h.get("id") or "")
+                if hid and hid not in seen_ids:
+                    merged_rows.append(h)
+                    seen_ids.add(hid)
+            for p in merged_rows:
+                pid = str(p.get("id") or "")
+                if not pid or pid in pk_done:
+                    continue
+                phase_val = p.get("phase") or p.get("clinical_phase") or ""
+                if not _is_clinical_phase(phase_val):
+                    continue
+                if p.get("audit_verdict") == "REJECTED_CLINICAL_SAFETY":
+                    continue
+                mdv = str(p.get("md_verdict") or "")
+                sc_raw = p.get("consensus_kcal") if p.get("consensus_kcal") is not None else p.get("score_kcal")
+                sc = float(sc_raw if sc_raw is not None else 0.0)
+                pk_pool.append(
+                    (
+                        _clinical_tier_rank(phase_val),
+                        0 if mdv in ("STABLE_EXPLICIT", "STABLE_BINDER") else 1,
+                        sc,
+                        {
+                            "task_key": f"pk_cmax_audit:{pid}",
+                            "task_type": "pk_cmax_audit",
+                            "candidate_id": pid,
+                            "target_id": tid,
+                            "target_name": t["name"],
+                            "mol_id": p.get("mol_id") or pid,
+                            "name": p.get("name") or pid,
+                            "smiles": p.get("smiles") or "",
+                            "phase": phase_val,
+                            "consensus_kcal": sc_raw,
+                            "md_verdict": mdv or None,
+                            "deliverables": [
+                                "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
+                                "Extract human peak plasma Cmax (total & unbound nM/uM) and BBB penetration from FDA/EMA labels or PubMed PK papers.",
+                                "Compare unbound human Cmax vs predicted target IC50/potency and check ClinicalTrials.gov aging/age-related trials.",
+                                "Conclude verdict: PK_REACHABLE_CHRONIC | PK_PULSE_ONLY | PK_LOW_EXPOSURE | PK_SAFETY_BLOCK.",
+                            ],
+                        },
+                    )
+                )
+        pk_pool.sort(key=lambda x: (x[0], x[1], x[2]))
+        tasks_out.extend(x[3] for x in pk_pool[:n_pk])
+
+    # Tier 11: otc_expansion (perpetual multi-wave sourcing of edible OTC supplements & phytobioactives)
+    n_otc = int(quotas.get("otc_expansion") or 0)
+    if n_otc > 0:
+        otc_tasks: list[dict[str, Any]] = []
+        wave = 1
+        while len(otc_tasks) < n_otc and wave <= 50:
+            wave_has_uncompleted = False
+            for theme_id, theme_desc in OTC_EXPANSION_THEMES:
+                tkey = f"otc_expansion:{theme_id}:w{wave}"
+                if tkey in otc_done:
+                    continue
+                wave_has_uncompleted = True
+                otc_tasks.append(
+                    {
+                        "task_key": tkey,
+                        "task_type": "otc_expansion",
+                        "target_id": "otc_atlas",
+                        "wave": wave,
+                        "theme_id": theme_id,
+                        "theme_description": theme_desc,
+                        "constraints": {
+                            "must_be_edible_or_otc": True,
+                            "forbid_industrial_dyes_packaging_metals": True,
+                            "mw_range": [180, 560],
+                            "max_rotb": 9,
+                            "pains_count": 0,
+                            "min_verified_molecules": 10,
+                            "require_pubchem_cid_and_canonical_smiles": True,
+                        },
+                        "deliverables": [
+                            "10-15 curated edible OTC supplements / phytobioactives / safe endogenous metabolites matching the theme.",
+                            "For each: exact Name, PubChem CID, verified isomeric SMILES, dietary/OTC source, and oral absorption note.",
+                            "Exclude any industrial dyes (C.I./FD&C/D&C), plasticizers, or heavy-metal complexes.",
+                        ],
+                    }
+                )
+                if len(otc_tasks) >= n_otc:
+                    break
+            if not wave_has_uncompleted and wave > 1:
+                wave += 1
+                continue
+            wave += 1
+        tasks_out.extend(otc_tasks[:n_otc])
 
     return tasks_out
