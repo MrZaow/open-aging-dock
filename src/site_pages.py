@@ -269,8 +269,8 @@ _COMMON_CSS = r"""    :root {
     .mission-goal { font-family:var(--serif); font-size:21px; font-weight:500; color:var(--text); line-height:1.25; }
     .mission-sub { font-size:13.5px; color:var(--text-2); margin-top:4px; }
     .mission-pill { font-family:var(--mono); font-size:12px; font-weight:600; padding:5px 11px; border-radius:999px; background:var(--accent-soft); border:1px solid var(--accent-border); color:var(--accent-dark); white-space:nowrap; }
-    .pipe-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:12px; }
-    .pipe-step { position:relative; background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:15px 16px; display:flex; flex-direction:column; gap:5px; }
+    .pipe-grid { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:10px; }
+    .pipe-step { position:relative; background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:14px 14px; display:flex; flex-direction:column; gap:5px; }
     .pipe-step.final { background:var(--accent-soft); border-color:var(--accent-border); }
     .pipe-k { font-family:var(--mono); font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); }
     .pipe-step.final .pipe-k { color:var(--accent-dark); }
@@ -1154,17 +1154,21 @@ function renderSummaryStats() {
   const step3Main = mdStableClin > 0 ? mdStableClin : gpuTotal;
   const readyCount = 1 + ((b2.promoted_finalists || []).length);
   const watchCount = (b2.watchlist || []).length;
+  const boltzPassedCount = readyCount + watchCount;
   const valTargets = Number(s.targets_validated || 0);
 
   const goalTitle = fr
     ? "Objectif : trouver des médicaments prêts pour le labo"
     : "Goal: find existing drugs ready for lab testing";
   const goalSub = fr
-    ? `Chaque molécule passe 4 filtres successifs sur ${valTargets} protéines du vieillissement.`
-    : `Every compound passes 4 filters across ${valTargets} aging proteins.`;
-  const extraHtml = watchCount > 0
-    ? `<span class="pipe-extra">${fr ? `+${watchCount} en finale` : `+${watchCount} in final check`}</span>`
-    : "";
+    ? `En 5 étapes, du catalogue complet jusqu'aux candidats prêts pour le labo (${valTargets} cibles du vieillissement).`
+    : `5 steps from existing medicines to lab-ready candidates across ${valTargets} aging proteins.`;
+  const readyLbl = fr
+    ? `${readyCount > 1 ? "Prêts" : "Prêt"} pour le labo`
+    : "Ready for lab testing";
+  const readyLinkTxt = fr
+    ? (readyCount > 1 ? "Voir les dossiers →" : "Voir le dossier →")
+    : (readyCount > 1 ? "View dossiers →" : "View dossier →");
 
   el.innerHTML = `
     <div class="mission-head">
@@ -1178,25 +1182,31 @@ function renderSummaryStats() {
         <div class="pipe-k">${fr ? "1 · Catalogue" : "1 · Library"}</div>
         <div class="pipe-num">${libSize.toLocaleString()}</div>
         <div class="pipe-lbl">${fr ? "Compléments & médicaments" : "OTC & human medicines"}</div>
-        <div class="pipe-sub">${fr ? `dont ${otcCount.toLocaleString()} en libre-service` : `incl. ${otcCount.toLocaleString()} OTC supplements`}</div>
+        <div class="pipe-sub">${fr ? `dont ${otcCount.toLocaleString()} libre-service` : `incl. ${otcCount.toLocaleString()} OTC`}</div>
       </div>
       <div class="pipe-step">
         <div class="pipe-k">${fr ? "2 · Tri 3D" : "2 · 3D screen"}</div>
         <div class="pipe-num">${clinHits.toLocaleString()}</div>
         <div class="pipe-lbl">${fr ? "Bloquent une cible" : "Hit an aging target"}</div>
-        <div class="pipe-sub">${fr ? `sur ${dockedDisplay.toLocaleString()} tests 3D` : `from ${dockedDisplay.toLocaleString()} 3D runs`}</div>
+        <div class="pipe-sub">${fr ? `sur ${dockedDisplay.toLocaleString()} tests 3D` : `from ${dockedDisplay.toLocaleString()} runs`}</div>
       </div>
       <div class="pipe-step">
         <div class="pipe-k">${fr ? "3 · Stabilité 37 °C" : "3 · 37 °C stability"}</div>
         <div class="pipe-num">${step3Main.toLocaleString()}</div>
-        <div class="pipe-lbl">${fr ? "Stables à température du corps" : "Stable at body temperature"}</div>
-        <div class="pipe-sub">${fr ? "validés GPU + sécurité IA" : "GPU + AI safety verified"}</div>
+        <div class="pipe-lbl">${fr ? "Stables à 37 °C en eau" : "Stable in water at 37 °C"}</div>
+        <div class="pipe-sub">${fr ? "validés GPU" : "GPU verified"}</div>
+      </div>
+      <div class="pipe-step">
+        <div class="pipe-k">${fr ? "4 · Validation IA" : "4 · AI structure"}</div>
+        <div class="pipe-num">${boltzPassedCount.toLocaleString()}</div>
+        <div class="pipe-lbl">${fr ? "Confirmés par Boltz-2" : "Confirmed by Boltz-2"}</div>
+        <div class="pipe-sub">${fr ? "en vérification finale" : "in final review"}</div>
       </div>
       <div class="pipe-step final">
-        <div class="pipe-k">${fr ? "4 · Prêts labo" : "4 · Lab ready"}</div>
-        <div class="pipe-num">${readyCount}${extraHtml}</div>
-        <div class="pipe-lbl">${fr ? "Prêt à tester en laboratoire" : "Ready for lab testing"}</div>
-        <div class="pipe-sub"><a href="results.html#lab-ready">${fr ? "Voir les dossiers →" : "View dossiers →"}</a></div>
+        <div class="pipe-k">${fr ? "5 · Prêts labo" : "5 · Lab ready"}</div>
+        <div class="pipe-num">${readyCount}</div>
+        <div class="pipe-lbl">${escHtml(readyLbl)}</div>
+        <div class="pipe-sub"><a href="results.html#lab-ready">${escHtml(readyLinkTxt)}</a></div>
       </div>
     </div>
   `;
