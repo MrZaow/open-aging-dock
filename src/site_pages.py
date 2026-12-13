@@ -277,9 +277,10 @@ _COMMON_CSS = r"""    :root {
     .pipe-num { font-family:var(--serif); font-size:32px; font-weight:500; color:var(--text); font-variant-numeric:tabular-nums; line-height:1.08; letter-spacing:-0.02em; }
     .pipe-extra { font-family:var(--sans); font-size:13px; font-weight:600; color:var(--accent-dark); margin-left:6px; vertical-align:middle; }
     .pipe-lbl { font-size:14px; font-weight:600; color:var(--text); line-height:1.3; }
-    .pipe-sub { font-size:12.5px; color:var(--text-2); line-height:1.4; margin-top:auto; }
-    .pipe-sub a { color:var(--accent-dark); font-weight:600; text-decoration:none; }
-    .pipe-sub a:hover { text-decoration:underline; }
+    .pipe-sub { font-size:12.5px; color:var(--text-2); line-height:1.45; margin-top:4px; }
+    .pipe-cta { margin-top:auto; padding-top:6px; font-size:12.5px; }
+    .pipe-cta a { color:var(--accent-dark); font-weight:600; text-decoration:none; }
+    .pipe-cta a:hover { text-decoration:underline; }
 
     .target-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:14px; }
     .tprog-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px 18px; display:flex; flex-direction:column; gap:11px; transition:border-color .15s, box-shadow .15s; }
@@ -929,10 +930,11 @@ def _build_index_html() -> str:
     <div class="mission-card" id="summaryStats"></div>
 
     <section class="sec-block">
-      <div class="sec-head">
+      <div class="sec-head" style="margin-bottom:6px">
         <h2 class="sec-title" data-i18n="secTargets">Progress across our aging targets</h2>
         <a class="sec-link" href="results.html#benchmarks" data-i18n="allBenchLink">All targets &amp; reliability →</a>
       </div>
+      <p style="margin:0 0 16px;font-size:14.5px;color:var(--text-2)" data-i18n="secTargetsSub">The 8 aging-related biological proteins currently targeted by our simulations.</p>
       <div class="target-grid" id="targetsProgressGrid"></div>
     </section>
 
@@ -998,6 +1000,7 @@ const I18N = mergeI18n({
     hero3dBtn: "Inspect in 3D",
     linkJoinSimple: "Lend an idle PC or AI agent →",
     secTargets: "Progress across our aging targets",
+    secTargetsSub: "The 8 aging-related biological proteins currently targeted by our simulations.",
     allBenchLink: "All targets & reliability →",
     viewLeadPack: "View candidate & files →",
     secBench: "Top candidates right now",
@@ -1030,6 +1033,7 @@ const I18N = mergeI18n({
     hero3dBtn: "Explorer en 3D",
     linkJoinSimple: "Prêter un PC ou un agent IA →",
     secTargets: "Progression sur nos cibles du vieillissement",
+    secTargetsSub: "Les 8 protéines impliquées dans le vieillissement actuellement ciblées par nos simulations.",
     allBenchLink: "Toutes les cibles & fiabilité →",
     viewLeadPack: "Voir candidat & dossier →",
     secBench: "Meilleurs candidats du moment",
@@ -1158,14 +1162,13 @@ function renderSummaryStats() {
   const readyCount = 1 + ((b2.promoted_finalists || []).length);
   const watchCount = (b2.watchlist || []).length;
   const boltzPassedCount = readyCount + watchCount;
-  const valTargets = Number(s.targets_validated || 0);
 
   const goalTitle = fr
     ? "Objectif : trouver des médicaments prêts pour le labo"
     : "Goal: find existing drugs ready for lab testing";
   const goalSub = fr
-    ? `En 5 étapes, du catalogue complet jusqu'aux candidats prêts pour le labo (${valTargets} cibles du vieillissement).`
-    : `5 steps from existing medicines to lab-ready candidates across ${valTargets} aging proteins.`;
+    ? "En 5 étapes, du catalogue existant jusqu'aux candidats prêts à être testés en laboratoire."
+    : "5 steps from existing medicines to candidates ready for experimental lab testing.";
   const readyLbl = fr
     ? `${readyCount > 1 ? "Prêts" : "Prêt"} pour le labo`
     : "Ready for lab testing";
@@ -1185,31 +1188,32 @@ function renderSummaryStats() {
         <div class="pipe-k">${fr ? "1 · Catalogue" : "1 · Library"}</div>
         <div class="pipe-num">${libSize.toLocaleString()}</div>
         <div class="pipe-lbl">${fr ? "Compléments & médicaments" : "OTC & human medicines"}</div>
-        <div class="pipe-sub">${fr ? `dont ${otcCount.toLocaleString()} libre-service` : `incl. ${otcCount.toLocaleString()} OTC`}</div>
+        <div class="pipe-sub">${fr ? `Uniquement des molécules déjà testées chez l'humain (dont ${otcCount.toLocaleString()} en libre-service) pour éviter 10 ans de développement.` : `Only compounds already tested in humans (incl. ${otcCount.toLocaleString()} OTC) to skip a decade of early drug development.`}</div>
       </div>
       <div class="pipe-step">
         <div class="pipe-k">${fr ? "2 · Tri 3D" : "2 · 3D screen"}</div>
         <div class="pipe-num">${clinHits.toLocaleString()}</div>
         <div class="pipe-lbl">${fr ? "Bloquent une cible" : "Hit an aging target"}</div>
-        <div class="pipe-sub">${fr ? `sur ${dockedDisplay.toLocaleString()} tests 3D` : `from ${dockedDisplay.toLocaleString()} runs`}</div>
+        <div class="pipe-sub">${fr ? `Nos PC vérifient en 3D si la molécule s'emboîte dans la protéine visée (${dockedDisplay.toLocaleString()} tests déjà effectués).` : `Volunteer PCs test in 3D whether each molecule fits the target protein pocket (${dockedDisplay.toLocaleString()} runs so far).`}</div>
       </div>
       <div class="pipe-step">
         <div class="pipe-k">${fr ? "3 · Stabilité 37 °C" : "3 · 37 °C stability"}</div>
         <div class="pipe-num">${step3Main.toLocaleString()}</div>
         <div class="pipe-lbl">${fr ? "Stables à 37 °C en eau" : "Stable in water at 37 °C"}</div>
-        <div class="pipe-sub">${fr ? "validés GPU" : "GPU verified"}</div>
+        <div class="pipe-sub">${fr ? "Des simulations physiques sur GPU vérifient qu'elle reste bien accrochée dans l'eau à température du corps." : "GPU physics simulations check that it stays tightly bound in water at body temperature."}</div>
       </div>
       <div class="pipe-step">
         <div class="pipe-k">${fr ? "4 · Validation IA" : "4 · AI structure"}</div>
         <div class="pipe-num">${boltzPassedCount.toLocaleString()}</div>
         <div class="pipe-lbl">${fr ? "Confirmés par Boltz-2" : "Confirmed by Boltz-2"}</div>
-        <div class="pipe-sub">${fr ? "en vérification finale" : "in final review"}</div>
+        <div class="pipe-sub">${fr ? "Une IA structurelle indépendante recalcule le complexe en 3D pour écarter les faux positifs." : "An independent structural AI refolds the 3D complex from scratch to filter out false positives."}</div>
       </div>
       <div class="pipe-step final">
         <div class="pipe-k">${fr ? "5 · Prêts labo" : "5 · Lab ready"}</div>
         <div class="pipe-num">${readyCount}</div>
         <div class="pipe-lbl">${escHtml(readyLbl)}</div>
-        <div class="pipe-sub"><a href="results.html#lab-ready">${escHtml(readyLinkTxt)}</a></div>
+        <div class="pipe-sub">${fr ? "Après audit de sécurité et de dose, le dossier complet est ouvert aux laboratoires." : "After safety and dosing audits, the complete open dossier is ready for lab testing."}</div>
+        <div class="pipe-cta"><a href="results.html#lab-ready">${escHtml(readyLinkTxt)}</a></div>
       </div>
     </div>
   `;
