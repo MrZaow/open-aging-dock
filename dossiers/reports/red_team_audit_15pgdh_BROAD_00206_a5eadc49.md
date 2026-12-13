@@ -1,0 +1,5 @@
+<!-- task_key=red_team_audit:15pgdh_BROAD_00206 | type=red_team_audit | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Red-Team Clinical Audit: `15pgdh_BROAD_00206` (**adavivint / lorecivivint**)
+- **PK Restriction & Multi-Kinase Liability (`CHEMBL4739717`, `CHEMBL5247649`)**: Despite `STABLE_BINDER 1.521 A` (`-10.448 kcal/mol`), adavivint (`MW 505.56`, `ALogP 6.35`, `QED 0.24`, `2` Ro5) was deliberately formulated as a **single intra-articular suspension (`oral: False`)** to prevent systemic toxicity — plasma `Cmax` stays negligible/sub-nM! Systemically, it potently inhibits **`DYRK1A (EC50 = 5.0 nM)`**, **`CLK1 (Kd = 5.89 nM)`**, and **`CLK2 (6.0-7.8 nM)`**.
+- **Red-Team Verdict (`DOWNGRADE_RISK`)**: Unviable for oral systemic `15-PGDH` aging therapy (`ALogP 6.35`, `5 nM` Wnt/DYRK/CLK inhibition); relevant only for local intra-articular joint chondroprotection.

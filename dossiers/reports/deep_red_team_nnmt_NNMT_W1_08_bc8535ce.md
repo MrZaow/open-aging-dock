@@ -1,0 +1,6 @@
+<!-- task_key=deep_red_team:nnmt_NNMT_W1_08 | type=deep_red_team | verdict=CONFIRMED | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Deep Red-Team Audit: `nnmt_NNMT_W1_08`
+- **Novelty, Patent FTO & Selectivity**: `NC(=O)c1c(C(F)(F)F)[nH]c2cc(Cl)ccc12` (`6-chloro-2-(trifluoromethyl)-1H-indole-3-carboxamide`) has **`CID = 0` in PubChem and zero ChEMBL neighbors at >=70% Tanimoto**, providing wide FTO beyond 1-methylquinolinium / 6-methoxynicotinamide NNMT scaffolds. Docks at `-9.644 kcal/mol` forming canonical nicotinamide-pocket interactions (`ASP167_A`, `ASP197_A`, `SER201_A`, `SER213_A`, `TYR203_A`, `TYR204_A`).
+- **DMPK & Chemistry Watchout**: Electron-withdrawing `2-CF3` suppresses indole C2/C3 CYP bioactivation (protecting from epoxide/quinone-imine reactivity) and keeps neutral polarity (`cLogP ~2.8`), though `2-CF3` steric twist may tilt the `-CONH2` out of plane — verify coplanarity & residence stability in OpenMM GPU MD (`md = null`).
+- **Conclusion (`CONFIRMED`)**: Cleanest `W1` novel nicotinamide-mimetic NNMT design; prioritize MD + `MTase-Glo IC50`.

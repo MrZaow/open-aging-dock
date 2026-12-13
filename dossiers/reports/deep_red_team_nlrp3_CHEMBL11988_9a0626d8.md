@@ -1,0 +1,6 @@
+<!-- task_key=deep_red_team:nlrp3_CHEMBL11988 | type=deep_red_team | verdict=CONFIRMED | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Deep Red-Team Audit: `nlrp3_CHEMBL11988` (`CID 10994144`)
+- **Close-Analog & Off-Target Profile (`CHEMBL1135733`)**: `1-cyclohexyl-3-[2,2-dimethyl-4-(2-oxo-1-pyridinyl)chromen-6-yl]sulfonylurea` locks tightly into NLRP3 (`RMSD = 1.407 A`, `-41.41 kcal/mol`, `ARG578_A`/`ASP662_A`/`ALA227_A`), with balanced properties (`MW 457.55`, `ALogP 3.23`, `QED 0.73`, `0` Ro5). Only recorded activity is weak K_ATP **`ABCC9 / SUR2 pKD = 5.25` (`~5.6 uM`)** (`CHEMBL12139` phenylurea shows `1.4-10 uM` rat tone).
+- **Clinical Safety Check**: Because it contains an arylsulfonylurea (`-SO2NHCONHCy`), counter-screen **`SUR1/Kir6.2` (`pancreatic beta-cell` hypoglycemia risk)** alongside sulfonylurea-free `76.6%` analog **`CHEMBL268972` (`QED 0.86`, cyclopentylsulfonamide)**.
+- **Conclusion (`CONFIRMED`)**: Strongest `1.407 A` chromene-pyridone NLRP3 lead; verify `SUR1/SUR2` margin vs `CHEMBL268972`.

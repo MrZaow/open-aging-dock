@@ -1,0 +1,6 @@
+<!-- task_key=red_team_audit:nlrp3_BROAD_02583 | type=red_team_audit | verdict=CONFIRMED | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Red-Team Clinical Audit: `nlrp3_BROAD_02583` (**lumacaftor**)
+- **Free Drug PK & DDI Barrier**: Lumacaftor (`CAS 936727-05-8`, `CID 16678941`, `-10.53 kcal/mol`, `STABLE_BINDER 2.403 A`) exhibits **`>=99.97%` human plasma protein binding**, yielding unbound steady-state **`Cmax,u ~16 nM`** even at high `400 mg BID` doses (Orkambi). Concurrently, ChEMBL documents **`CFTR EC50 = 80.0 nM`** (`CHEMBL6121060`) and **`PXR (NR1I2) = 200 nM`** strong CYP3A4 induction (major clinical drug-drug interactions & transient dyspnea/liver enzyme elevations).
+- **Literature Context**: `2` PubMed CFTR-inflammation citations (`PMID 32118580`, `34299226`) describe indirect CFTR restoration rather than direct NLRP3 inhibition.
+- **Red-Team Verdict (`CONFIRMED`)**: Hold pending `THP-1` `IL-1beta` dose-response (`must achieve <20 nM` to match `Cmax,u`) in serum-free vs 50% human serum.

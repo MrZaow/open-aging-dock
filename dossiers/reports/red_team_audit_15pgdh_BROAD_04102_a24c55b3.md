@@ -1,0 +1,5 @@
+<!-- task_key=red_team_audit:15pgdh_BROAD_04102 | type=red_team_audit | verdict=NEEDS_COUNTER_SCREEN | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Red-Team Clinical Audit: `15pgdh_BROAD_04102` (**SR-2640**)
+- **PK & Off-Target Gaps (`CHEMBL1129361`, `CHEMBL1201862`)**: While `SR-2640` (`CID 128355`, `CAS 105350-26-3`) achieves `STABLE_BINDER` (`RMSD 1.778 A`, `-10.609 kcal/mol`), `oral: False` and discontinued asthma development leave **no published human oral `%F` or unbound `Cmax`**, compounded by high lipophilicity (`ALogP 5.26`, `1` Ro5, `QED 0.48`). Meanwhile ChEMBL records **`CysLT1 IC50 = 23.0 nM`** and **`Thioredoxin reductase 1 (TXNRD1) potency = 67.0 nM`**.
+- **Red-Team Verdict (`NEEDS_COUNTER_SCREEN`)**: Require human `15-PGDH IC50`, purified **`TXNRD1`** selenoprotein redox counter-screen (`DTNB` assay), and kinetic solubility / Caco-2 permeability before considering intermittent dosing.

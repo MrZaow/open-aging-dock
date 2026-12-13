@@ -1,0 +1,6 @@
+<!-- task_key=deep_red_team:15pgdh_CHEMBL4543468 | type=deep_red_team | verdict=CONFIRMED | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Deep Red-Team Audit: `15pgdh_CHEMBL4543468` (`CID 155510636`)
+- **Close-Analog & Off-Target Cleanliness (`CHEMBL4354811`)**: `N-[2-(2-chlorophenyl)ethyl]-2-phenyl-1,3-thiazole-4-carboxamide` (`STABLE_BINDER 1.505 A`, `-37.74 kcal/mol`, contacting `NAD302_A`, `GLN148_A`, `PHE185_A`, `ILE190_A`) is an uncharged, PAINS-free lead showing only borderline single-point `HIF-1alpha 54.1%` inhibition and **zero nanomolar off-targets** across itself and close ChEMBL neighbors `CHEMBL4532937` (`86.7%`, `4-pyridyl`, `ALogP 3.83`, `QED 0.77`), `CHEMBL4470756` (`79.6%`, `3-pyridyl`), and `CHEMBL4530370` (`72.3%`, `2-Me`, `ALogP 3.08`, `QED 0.94`).
+- **DMPK Watchout**: Watch `ALogP 4.44` solubility & 2-phenylthiazole CYP epoxidation — directly solved by testing the matched pyridyl pair `CHEMBL4532937` (`ALogP 3.83`).
+- **Conclusion (`CONFIRMED`)**: Clean non-ionizable neutral `STABLE_BINDER`; advance with `CHEMBL4532937` for `15-PGDH IC50`.

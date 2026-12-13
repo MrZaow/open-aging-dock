@@ -1,0 +1,6 @@
+<!-- task_key=red_team_audit:hsd11b1_BROAD_03559 | type=red_team_audit | verdict=CONFIRMED | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Red-Team Clinical Audit: `hsd11b1_BROAD_03559` (**pregnenolone**)
+- **PK & Bioavailability Reality**: Although cheap OTC generic (`CAS 145-13-1`, `CID 8955`) and `STABLE_BINDER` (`RMSD 1.579 A`, `-11.279 kcal/mol`), `oral: False` / oral pregnenolone suffers **<10% oral `%F`** from extensive gut/hepatic **C3 sulfation (`SULT2A1`)** and rapid `3beta-HSD` conversion into progesterone, DHEA, allopregnanolone, and downstream cortisol — leaving unconjugated parent `Cmax,u` far below micromolar enzyme inhibition while risking endocrine steroid feedback.
+- **Selectivity & Novelty**: ChEMBL `CHEMBL1142400` logs **`SHBG Kd = 70.79 nM`**; `10` PubMed steroid-axis hits exist (`PMID 33024080`, `27383170`) with zero direct human `11b-HSD1 IC50`.
+- **Red-Team Verdict (`CONFIRMED`)**: Prior `UNCERTAIN_NEEDS_DATA` hold is sound; direct `11b-HSD1` enzymatic `IC50` and C3-sulfation-blocked/sublingual delivery validation are prerequisites before advancing.

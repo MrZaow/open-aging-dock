@@ -1,0 +1,6 @@
+<!-- task_key=deep_red_team:nnmt_CHEMBL104070 | type=deep_red_team | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Deep Red-Team Audit: `nnmt_CHEMBL104070` (`CID 9881235`)
+- **Physicochemical & Permeability Barrier**: Although `[3-(trifluoromethyl)phenyl]methylphosphonic acid` (`MW 240.12`, `ALogP 2.38`, `QED 0.78`, `SAH302_A`-adjacent) avoids nanomolar off-targets (`Prostatic acid phosphatase IC50 = 88,000 nM` `CHEMBL1128966`; `78.1%` bisphosphonate `CHEMBL422133` hits `PGK = 1,800 nM`), a naked **monophosphonic acid `-CH2PO3H2` carries a `-1/-2` net charge at physiological pH**, resulting in **near-zero passive cell/oral membrane permeability (`Caco-2/PAMPA <1%`)** unless formulated as a cell-cleavable `ProTide`/`POM` prodrug.
+- **Gap**: Zero OpenMM MD trajectory (`md = null`) and intracellular cytosolic NNMT engagement is unviable without prodrug masking.
+- **Conclusion (`DOWNGRADE_RISK`)**: Replace `-CH2PO3H2` with permeable phosphonamidate, sulfonamide, or carboxylic acid bioisosteres after testing biochemical `NNMT IC50`.

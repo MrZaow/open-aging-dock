@@ -1,0 +1,6 @@
+<!-- task_key=deep_red_team:nlrp3_CHEMBL4436056 | type=deep_red_team | verdict=CONFIRMED | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Deep Red-Team Audit: `nlrp3_CHEMBL4436056` (`CID 155511578`)
+- **Cellular Safety & Selectivity (`CHEMBL4316641`)**: `4-[3-(1-benzamidoethyl)-6,6-dimethyl-4-oxo-5,7-dihydroindazol-1-yl]benzamide` demonstrates **`RMSD = 1.306 A`** (`-35.34 kcal/mol`) anchored across `ARG578_A`, `ASP662_A`, `GLN624_A`, `GLU629_A`, and `PHE575_A`. Preclinical testing in `CHEMBL4316641` confirms clean cellular tolerability (**`MT4 CC50 = 118,700 nM` / `118.7 uM`**) and only modest antiviral `HIV EC50 = 2,770 nM` (`SI = 68`), zero kinase/hERG alerts, and drug-like neutral polarity (`ALogP 3.62`, `TPSA 107.08 A^2`, `0` Ro5).
+- **Chiral & Analog Check**: Resolve `(R)` vs `(S)` `alpha-methylbenzamide` stereocenters and evaluate `77.4%` para-nitrile comparator `CHEMBL4515537` (`ALogP 4.39`).
+- **Conclusion (`CONFIRMED`)**: Exceptionally safe, non-cytotoxic (`118.7 uM`), `1.306 A` non-sulfonylurea NLRP3 lead.

@@ -1,0 +1,6 @@
+<!-- task_key=red_team_audit:hsd11b1_BROAD_01547 | type=red_team_audit | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Red-Team Clinical Audit: `hsd11b1_BROAD_01547` (**dydrogesterone**)
+- **Clinical Exposure vs Off-Target Margin**: Oral dydrogesterone (`10-20 mg/day`, `CAS 152-62-5`) has ~`28%` bioavailability and undergoes rapid hepatic first-pass reduction (`AKR1C`) to `20alpha-dihydrodydrogesterone (DHD)`, capping parent free **`Cmax,u ~1 nM` (`>90%` PPB)**. Meanwhile ChEMBL `CHEMBL5291721` establishes **`Progesterone receptor AC50 = 9.6 nM`** and **`Androgen receptor = 120.0 nM`**.
+- **Regimen & Safety Conflict**: Chronic daily geroprotective systemic dosing is blocked by potent progestogenic endocrine stimulation, amenorrhea/uterine bleeding, VTE, and EMA class progestogen meningioma vigilance.
+- **Red-Team Verdict (`DOWNGRADE_RISK`)**: Insufficient unbound clinical PK margin (`~1 nM` parent `Cmax,u`) and dominant `9.6 nM` PR agonism; deprioritize vs non-hormonal candidates.

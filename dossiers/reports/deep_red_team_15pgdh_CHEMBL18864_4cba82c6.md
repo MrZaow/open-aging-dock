@@ -1,0 +1,5 @@
+<!-- task_key=deep_red_team:15pgdh_CHEMBL18864 | type=deep_red_team | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Deep Red-Team Audit: `15pgdh_CHEMBL18864` (`CID 9948371`)
+- **Close-Analog & Off-Target Liability (`CHEMBL1124743`, `CHEMBL1124744`)**: `2-[[3-(2H-tetrazol-5-yl)phenoxy]methyl]quinoline` matches `CHEMBL19136`'s `2-quinolyl` leukotriene chemotype and acts directly as a **`Cysteinyl leukotriene receptor 1 (CysLT1)` antagonist (`Ki = 115.0 nM`, functional `IC50 = 200.0 nM`, in vivo `ED50 = 145 mg/kg`)**. Its 82-90% neighbors are single-digit/low-nM `CysLT1` ligands: `CHEMBL18833` (`89.6%`, `Ki = 5.3 nM`), `CHEMBL18381` (`82.4%`, `Ki = 8.5 nM`), `CHEMBL18564` (`85.7%`, `Ki = 16.0 nM`), `CHEMBL279770` (`Ki = 17.0 nM`).
+- **Conclusion (`DOWNGRADE_RISK`)**: Although `1.23 A` OpenMM binding at `SER138_A`/`NAD301_A` is strong, dominant `115 nM CysLT1` pharmacology requires direct `15-PGDH IC50` profiling vs `3-quinolyl` `CysLT`-dead scaffolds (`CHEMBL17809`).
