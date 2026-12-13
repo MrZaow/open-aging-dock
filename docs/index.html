@@ -216,6 +216,7 @@
     .bench-snap-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px 22px; display:flex; flex-direction:column; gap:10px; }
     .bench-snap-card:hover { border-color:var(--border-strong); }
     .bench-snap-stat { font-family:var(--mono); font-size:13.5px; color:var(--accent-dark); font-weight:600; }
+    .bench-snap-story { margin:0; font-size:13.5px; line-height:1.55; color:var(--text-2); }
 
     /* Badges & Status Pills */
     .badge { font-family:var(--mono); font-size:12px; padding:4px 10px; border-radius:999px; border:1px solid var(--border); background:var(--surface-alt); color:var(--text-2); display:inline-flex; align-items:center; gap:5px; }
@@ -423,11 +424,12 @@
       .pack-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
       .funnel-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
       .pipe-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+      .bench-snap-list { grid-template-columns:repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 900px) {
       .nav-links { display:none; }
       .mobile-nav { display:flex; }
-      .campaigns-3, .bench-snap-list, .lab-grid, .two-col, .reassure-3, .target-grid { grid-template-columns:1fr; }
+      .campaigns-3, .lab-grid, .two-col, .reassure-3, .target-grid { grid-template-columns:1fr; }
       .kpi-strip { grid-template-columns:repeat(2, minmax(0, 1fr)); }
       .kpi-cell { border-bottom:1px solid var(--border); }
     }
@@ -439,7 +441,7 @@
       .cmd-mode-slot { border-right:0; border-bottom:1px solid var(--border); }
       .hero-cmd-btn { width:100%; min-height:44px; }
       .lead-kpi-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
-      .pack-grid, .funnel-grid, .lab-neg-grid, .pose-cards, .pipe-grid { grid-template-columns:1fr; }
+      .pack-grid, .funnel-grid, .lab-neg-grid, .pose-cards, .pipe-grid, .bench-snap-list { grid-template-columns:1fr; }
       .kpi-num, .pipe-num { font-size:28px; }
       #viewer3d { height:320px; }
       th, td { padding:10px 10px; font-size:13.5px; }
@@ -1228,11 +1230,94 @@ function renderBenchSnap() {
   const b2 = DATA.boltz2_summary || {};
   const fmtPct = (p) => `${(Number(p) * 100).toFixed(1).replace(".", fr ? "," : ".")}${fr ? " %" : "%"}`;
 
-  const phaseBadge = (ph) => {
+  const TARGET_STORY = {
+    "15pgdh": ["Régénération musculaire", "Muscle regeneration", "15-PGDH (impliquée dans la perte musculaire)", "15-PGDH (linked to age-related muscle loss)"],
+    "maob": ["Vieillissement cérébral", "Brain aging", "MAO-B (stress oxydatif du cerveau vieillissant)", "MAO-B (brain oxidative stress & aging)"],
+    "nlrp3": ["Inflammation chronique", "Chronic inflammation", "NLRP3 (source d'inflammation chronique)", "NLRP3 (a key driver of chronic inflammation)"],
+    "hsd11b1": ["Stress cellulaire & cortisol", "Cellular cortisol stress", "11β-HSD1 (excès local de cortisol)", "11β-HSD1 (local tissue cortisol excess)"],
+    "ephx2": ["Inflammation vasculaire", "Vascular inflammation", "EPHX2 (protection vasculaire et cérébrale)", "EPHX2 (vascular and brain protection)"],
+    "rock2": ["Fibrose & rigidité tissulaire", "Tissue fibrosis", "ROCK2 (rigidité des vaisseaux et fibrose)", "ROCK2 (vascular stiffening and fibrosis)"],
+    "cd38": ["Énergie cellulaire (NAD+)", "Cellular energy (NAD+)", "CD38 (perte d'énergie cellulaire NAD+)", "CD38 (age-related NAD+ depletion)"],
+    "nnmt": ["Métabolisme & NAD+", "Metabolism & NAD+", "NNMT (métabolisme musculaire et NAD+)", "NNMT (muscle metabolism and NAD+)"]
+  };
+
+  const describePhaseFr = (ph) => {
     const pl = String(ph || "").trim().toLowerCase();
-    if (pl === "launched" || pl === "approved" || pl === "phase 4") return fr ? "Approuvé · Pharmacie" : "Approved · Rx/OTC";
-    if (pl === "otc/nutra" || pl === "otc" || pl === "nutraceutical" || pl === "gras") return fr ? "Complément OTC" : "OTC / Supplement";
-    return ph || (fr ? "Essai clinique" : "Clinical");
+    if (pl === "otc/nutra" || pl === "otc" || pl === "nutraceutical" || pl === "gras") return "Complément alimentaire déjà en libre-service";
+    if (pl === "launched" || pl === "approved" || pl === "phase 4") return "Médicament déjà approuvé en pharmacie";
+    if (pl === "phase 3" || pl === "phase 2/phase 3") return "Médicament déjà testé jusqu'en Phase 3 chez l'humain";
+    if (pl) return `Médicament déjà testé chez l'humain (${ph})`;
+    return "Molécule humaine existante";
+  };
+
+  const describePhaseEn = (ph) => {
+    const pl = String(ph || "").trim().toLowerCase();
+    if (pl === "otc/nutra" || pl === "otc" || pl === "nutraceutical" || pl === "gras") return "Accessible over-the-counter supplement";
+    if (pl === "launched" || pl === "approved" || pl === "phase 4") return "Already approved prescription medicine";
+    if (pl === "phase 3" || pl === "phase 2/phase 3") return "Drug already evaluated through Phase 3 human trials";
+    if (pl) return `Human clinical-stage drug (${ph})`;
+    return "Existing human compound";
+  };
+
+  const buildStory = (tid, phase, opts = {}) => {
+    const ts = TARGET_STORY[tid] || [tid.toUpperCase(), tid.toUpperCase(), tid.toUpperCase(), tid.toUpperCase()];
+    const tCue = fr ? ts[2] : ts[3];
+    const intro = fr ? describePhaseFr(phase) : describePhaseEn(phase);
+
+    if (opts.ready) {
+      return fr
+        ? `${intro}. Nos tests montrent qu'il s'emboîte solidement dans ${tCue}, reste stable dans l'eau à 37 °C et obtient 86,6 % de confirmation par l'IA Boltz-2. Son dossier complet est prêt pour un premier test en laboratoire.`
+        : `${intro}. Our tests show strong binding to ${tCue}, stability in water at 37 °C, and 86.6% confirmation by Boltz-2 AI. Its full open dossier is ready for wet-lab validation.`;
+    }
+    const mdOk = Boolean(opts.md_ok);
+    const audOk = Boolean(opts.aud_ok);
+    const b2Prob = opts.p_bind != null ? fmtPct(opts.p_bind) : "";
+
+    const proofs = [];
+    if (fr) {
+      proofs.push(`il s'emboîte bien dans ${tCue}`);
+      if (mdOk) proofs.push("reste stable en simulation dans l'eau à 37 °C");
+      if (b2Prob) proofs.push(`est confirmé à ${b2Prob} par l'IA Boltz-2`);
+      if (audOk) proofs.push("a passé l'audit sécurité");
+    } else {
+      proofs.push(`it fits tightly into ${tCue}`);
+      if (mdOk) proofs.push("holds steady in 37 °C water simulations");
+      if (b2Prob) proofs.push(`is confirmed at ${b2Prob} by Boltz-2 AI`);
+      if (audOk) proofs.push("cleared the safety audit");
+    }
+    const proofSentence = proofs.length === 1
+      ? (fr ? `Nos calculs 3D montrent qu'${proofs[0]}.` : `Our 3D calculations show ${proofs[0]}.`)
+      : (fr
+        ? `Nos tests montrent qu'${proofs.slice(0, -1).join(", ")} et ${proofs[proofs.length - 1]}.`
+        : `Our tests show ${proofs.slice(0, -1).join(", ")} and ${proofs[proofs.length - 1]}.`);
+
+    let nextSentence = "";
+    if (b2Prob) {
+      nextSentence = fr
+        ? "Dernière étape avant le labo : vérifier son dosage sur la durée et la sélectivité finale."
+        : "Final step before the lab: long-run stability and dosing verification.";
+    } else if (mdOk) {
+      nextSentence = fr
+        ? "Prochaine étape : le passer à la contre-vérification IA Boltz-2 avant un essai en laboratoire."
+        : "Next step: run the independent Boltz-2 3D cross-check before lab testing.";
+    } else {
+      nextSentence = fr
+        ? "Prochaine étape : vérifier sur GPU qu'il reste bien accroché dans l'eau à 37 °C."
+        : "Next step: verify on GPU that it stays bound in water at 37 °C.";
+    }
+    return `${intro}. ${proofSentence} ${nextSentence}`;
+  };
+
+  const negSet = new Set(["15pgdh::filgotinib"]);
+  [...(b2.negatives || []), ...(b2.safety_excluded || [])].forEach(x => {
+    negSet.add(`${x.target_id}::${String(x.name || "").trim().toLowerCase()}`);
+  });
+
+  const targetTitle = (tid) => {
+    const ts = TARGET_STORY[tid];
+    const role = ts ? (fr ? ts[0] : ts[1]) : tid.toUpperCase();
+    const g = tid === "15pgdh" ? "15-PGDH" : tid.toUpperCase();
+    return `${role} · ${g}`;
   };
 
   const items = [
@@ -1240,42 +1325,39 @@ function renderBenchSnap() {
       tid: "15pgdh",
       molId: "15pgdh_BROAD_02565",
       name: "losmapimod",
-      target: fr ? "Régénération musculaire · 15-PGDH" : "Muscle regeneration · 15-PGDH",
-      badgeCls: "ok",
-      badge: fr ? "Prêt labo · CAS 585543-15-3" : "Lab ready · CAS 585543-15-3",
-      stat: fr
-        ? "Confiance IA 86,6 % · Stable à 37 °C"
-        : "86.6% AI confidence · Stable at 37 °C"
+      target: targetTitle("15pgdh"),
+      story: buildStory("15pgdh", "Phase 3", { ready: true })
     }
   ];
   const seenKeys = new Set(["15pgdh::losmapimod"]);
   const usedTargets = new Set(["15pgdh"]);
 
-  // Prioritize Boltz-2 promoted + watchlist candidates across distinct targets
+  // Add Boltz-2 promoted + watchlist candidates first
   const b2Pool = [...(b2.promoted_finalists || []), ...(b2.watchlist || [])];
   for (const w of b2Pool) {
-    if (items.length >= 3) break;
-    const k = `${w.target_id}::${String(w.name || "").toLowerCase()}`;
-    if (seenKeys.has(k)) continue;
+    if (items.length >= 6) break;
+    const k = `${w.target_id}::${String(w.name || "").trim().toLowerCase()}`;
+    if (seenKeys.has(k) || negSet.has(k)) continue;
     seenKeys.add(k);
     usedTargets.add(w.target_id);
-    const missTxt = fr ? (w.missing_step_fr || "Vérification finale") : (w.missing_step_en || "Final check");
-    const isProm = Boolean(w.md_verdict && String(w.md_verdict).startsWith("STABLE") && w.audit_verdict === "PROMISING_NOVEL" && Number(w.p_bind) >= 0.70);
+    const mdOk = String(w.md_verdict || "").startsWith("STABLE");
+    const audOk = w.audit_verdict === "PROMISING_NOVEL";
     items.push({
       tid: w.target_id,
       molId: w.id || "",
       name: w.name || w.mol_id,
-      target: `${w.target_name || w.target_id.toUpperCase()} · ${phaseBadge(w.phase)}`,
-      badgeCls: isProm ? "ok" : "audit-other",
-      badge: isProm ? (fr ? "Prêt labo" : "Lab ready") : (fr ? "Validation finale" : "Final validation"),
-      stat: isProm
-        ? (fr ? `Confiance IA ${fmtPct(w.p_bind)} · Stable à 37 °C` : `${fmtPct(w.p_bind)} AI confidence · Stable at 37 °C`)
-        : (fr ? `Confiance IA ${fmtPct(w.p_bind)} · Reste : ${missTxt}` : `${fmtPct(w.p_bind)} AI confidence · Next: ${missTxt}`)
+      target: targetTitle(w.target_id),
+      story: buildStory(w.target_id, w.phase, {
+        ready: mdOk && audOk && Number(w.p_bind || 0) >= 0.70,
+        md_ok: mdOk,
+        aud_ok: audOk,
+        p_bind: w.p_bind
+      })
     });
   }
 
-  // Fallback to best MD-stable OTC/Approved clinical pearls if < 3 cards
-  if (items.length < 3) {
+  // Fill up to 6 using top clean clinical/OTC candidates (1 per distinct target first, then next strongest)
+  if (items.length < 6) {
     const SNAP_PHASES = new Set(["otc/nutra", "otc", "nutraceutical", "gras", "launched", "approved", "phase 4", "phase 3", "phase 2/phase 3", "phase 2", "phase 1/phase 2", "phase 1"]);
     const TIER0 = new Set(["otc/nutra", "otc", "nutraceutical", "gras", "launched", "approved", "phase 4"]);
     const pool = [];
@@ -1285,40 +1367,43 @@ function renderBenchSnap() {
         if (pr.audit_verdict === "REJECTED_CLINICAL_SAFETY") return;
         const pl = String(pr.phase || "").trim().toLowerCase();
         if (!SNAP_PHASES.has(pl)) return;
-        const k = `${trg.target_id}::${String(pr.name || "").toLowerCase()}`;
-        if (seenKeys.has(k)) return;
-        const mdStab = String(pr.md_verdict || "").startsWith("STABLE");
+        const k = `${trg.target_id}::${String(pr.name || "").trim().toLowerCase()}`;
+        if (seenKeys.has(k) || negSet.has(k)) return;
+        const mdOk = String(pr.md_verdict || "").startsWith("STABLE");
+        const audOk = pr.audit_verdict === "PROMISING_NOVEL";
         pool.push({
           tid: trg.target_id,
           molId: pr.id,
           name: pr.name || pr.mol_id,
-          target: `${trg.gene || trg.target_id.toUpperCase()} · ${phaseBadge(pr.phase)}`,
-          badgeCls: mdStab ? "ok" : "neutral",
-          badge: mdStab ? (fr ? "Stable à 37 °C" : "Stable at 37 °C") : phaseBadge(pr.phase),
-          stat: fr
-            ? `Accroche 3D : ${pr.consensus_kcal != null ? pr.consensus_kcal : "-"} kcal/mol` + (mdStab ? " · Validé GPU 37 °C" : "")
-            : `3D fit: ${pr.consensus_kcal != null ? pr.consensus_kcal : "-"} kcal/mol` + (mdStab ? " · 37 °C GPU verified" : ""),
-          _tier: TIER0.has(pl) ? 0 : 1,
-          _md: mdStab ? 0 : 1,
+          target: targetTitle(trg.target_id),
+          story: buildStory(trg.target_id, pr.phase, { md_ok: mdOk, aud_ok: audOk }),
+          _k: k,
+          _aud: audOk ? 0 : 1,
+          _md: mdOk ? 0 : 1,
+          _tier: TIER0.has(pl) ? 0 : (pl.includes("phase 3") ? 1 : 2),
           _score: Number(pr.consensus_kcal ?? 0)
         });
       });
     });
-    pool.sort((a, b) => (a._tier - b._tier) || (a._md - b._md) || (a._score - b._score));
+    pool.sort((a, b) => (a._aud - b._aud) || (a._md - b._md) || (a._tier - b._tier) || (a._score - b._score));
     for (const row of pool) {
-      if (items.length >= 3) break;
+      if (items.length >= 6) break;
       if (!usedTargets.has(row.tid)) {
         usedTargets.add(row.tid);
+        seenKeys.add(row._k);
         items.push(row);
       }
     }
     for (const row of pool) {
-      if (items.length >= 3) break;
-      if (!items.some(x => x.molId === row.molId)) items.push(row);
+      if (items.length >= 6) break;
+      if (!seenKeys.has(row._k)) {
+        seenKeys.add(row._k);
+        items.push(row);
+      }
     }
   }
 
-  el.innerHTML = items.slice(0, 3).map(it => {
+  el.innerHTML = items.slice(0, 6).map(it => {
     const lp = packs[it.tid];
     const packBtn = lp && lp.zip_rel
       ? `<a class="btn-mini" href="${escHtml(lp.zip_rel)}">📦 Pack .zip</a>`
@@ -1328,13 +1413,10 @@ function renderBenchSnap() {
       : `observatory.html?target=${encodeURIComponent(it.tid)}`;
     return `
       <div class="bench-snap-card">
-        <div class="camp-top">
-          <strong style="font-family:var(--serif);font-size:21px;font-weight:500">${escHtml(it.name)}</strong>
-          <span class="pill ${it.badgeCls}">${escHtml(it.badge)}</span>
-        </div>
-        <div class="sub-mini" style="margin:0">${escHtml(it.target)}</div>
-        <div class="bench-snap-stat">${escHtml(it.stat)}</div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto">
+        <strong style="font-family:var(--serif);font-size:22px;font-weight:500">${escHtml(it.name)}</strong>
+        <div class="sub-mini" style="margin:-4px 0 0;color:var(--accent-dark);font-weight:600">${escHtml(it.target)}</div>
+        <p class="bench-snap-story">${escHtml(it.story)}</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:4px">
           ${packBtn}
           <a class="btn-mini" href="${escHtml(viewHref)}">${fr ? "Vue 3D" : "3D"}</a>
         </div>

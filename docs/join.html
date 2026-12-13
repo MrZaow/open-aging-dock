@@ -215,6 +215,7 @@
     .bench-snap-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px 22px; display:flex; flex-direction:column; gap:10px; }
     .bench-snap-card:hover { border-color:var(--border-strong); }
     .bench-snap-stat { font-family:var(--mono); font-size:13.5px; color:var(--accent-dark); font-weight:600; }
+    .bench-snap-story { margin:0; font-size:13.5px; line-height:1.55; color:var(--text-2); }
 
     /* Badges & Status Pills */
     .badge { font-family:var(--mono); font-size:12px; padding:4px 10px; border-radius:999px; border:1px solid var(--border); background:var(--surface-alt); color:var(--text-2); display:inline-flex; align-items:center; gap:5px; }
@@ -422,11 +423,12 @@
       .pack-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
       .funnel-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
       .pipe-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+      .bench-snap-list { grid-template-columns:repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 900px) {
       .nav-links { display:none; }
       .mobile-nav { display:flex; }
-      .campaigns-3, .bench-snap-list, .lab-grid, .two-col, .reassure-3, .target-grid { grid-template-columns:1fr; }
+      .campaigns-3, .lab-grid, .two-col, .reassure-3, .target-grid { grid-template-columns:1fr; }
       .kpi-strip { grid-template-columns:repeat(2, minmax(0, 1fr)); }
       .kpi-cell { border-bottom:1px solid var(--border); }
     }
@@ -438,7 +440,7 @@
       .cmd-mode-slot { border-right:0; border-bottom:1px solid var(--border); }
       .hero-cmd-btn { width:100%; min-height:44px; }
       .lead-kpi-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
-      .pack-grid, .funnel-grid, .lab-neg-grid, .pose-cards, .pipe-grid { grid-template-columns:1fr; }
+      .pack-grid, .funnel-grid, .lab-neg-grid, .pose-cards, .pipe-grid, .bench-snap-list { grid-template-columns:1fr; }
       .kpi-num, .pipe-num { font-size:28px; }
       #viewer3d { height:320px; }
       th, td { padding:10px 10px; font-size:13.5px; }
