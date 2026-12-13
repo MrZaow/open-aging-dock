@@ -756,10 +756,12 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
             }
 
         if ready_list:
-            m_stage = 4
+            m_stage = 5
         elif watch_list:
-            m_stage = 3
+            m_stage = 4
         elif md_stable:
+            m_stage = 3
+        elif int(t.get("docked_count") or 0) > 0 or clin_pearls:
             m_stage = 2
         else:
             m_stage = 1

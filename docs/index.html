@@ -14,7 +14,7 @@
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://openaginglab.org/og-image.jpg" />
-  <script>if(/[?&](target|mol)=/.test(location.search))location.replace("observatory.html"+location.search);</script>
+  <script>if(/[?&](target|mol)=/.test(location.search))location.replace("targets.html"+location.search);</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
@@ -201,7 +201,7 @@
     .tprog-card:hover { border-color:var(--accent-border); box-shadow:0 4px 16px rgba(5,150,105,.05); }
     .tprog-title { margin:0; font-family:var(--serif); font-weight:500; font-size:21px; color:var(--text); line-height:1.2; display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; }
     .tprog-gene { font-family:var(--mono); font-size:12px; font-weight:600; color:var(--muted); }
-    .mseg-bar { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:5px; height:6px; }
+    .mseg-bar { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:5px; height:6px; }
     .mseg { border-radius:999px; background:var(--surface-alt); border:1px solid var(--border); }
     .mseg.done { background:var(--accent); border-color:var(--accent); }
     .mseg.active { background:#93C5FD; border-color:#60A5FA; }
@@ -210,6 +210,10 @@
     .tprog-foot { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; padding-top:8px; border-top:1px solid var(--border); margin-top:auto; font-size:13.5px; }
     .tprog-lead { color:var(--text-2); overflow-wrap:anywhere; }
     .tprog-lead strong { color:var(--text); font-weight:600; }
+    .tstatus-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px; }
+    .tstatus-box { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:10px 12px; font-size:13px; line-height:1.45; color:var(--text-2); }
+    .tstatus-box.ok { background:var(--accent-soft); border-color:var(--accent-border); }
+    .tstatus-k { font-family:var(--mono); font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); margin-bottom:3px; }
 
     /* Home Bench Snapshot */
     .bench-snap-list { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; }
@@ -441,7 +445,7 @@
       .cmd-mode-slot { border-right:0; border-bottom:1px solid var(--border); }
       .hero-cmd-btn { width:100%; min-height:44px; }
       .lead-kpi-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
-      .pack-grid, .funnel-grid, .lab-neg-grid, .pose-cards, .pipe-grid, .bench-snap-list { grid-template-columns:1fr; }
+      .pack-grid, .funnel-grid, .lab-neg-grid, .pose-cards, .pipe-grid, .bench-snap-list, .tstatus-grid { grid-template-columns:1fr; }
       .kpi-num, .pipe-num { font-size:28px; }
       #viewer3d { height:320px; }
       th, td { padding:10px 10px; font-size:13.5px; }
@@ -461,8 +465,8 @@
         <span>OpenAgingLab</span>
       </a>
       <div class="nav-links">
-        <a href="results.html" data-i18n="navResults">Candidates &amp; Labs</a>
-        <a href="observatory.html" data-i18n="navObservatory">3D Explorer</a>
+        <a href="targets.html" data-i18n="navTargets">Targets</a>
+        <a href="results.html" data-i18n="navResults">Candidates</a>
         <a href="method.html" data-i18n="navMethod">Method</a>
       </div>
       <div class="header-right">
@@ -475,8 +479,8 @@
     </div>
     <div class="mobile-nav">
       <a href="./" class="active" data-i18n="navHome">Home</a>
-      <a href="results.html" data-i18n="navResults">Candidates &amp; Labs</a>
-      <a href="observatory.html" data-i18n="navObservatory">3D Explorer</a>
+      <a href="targets.html" data-i18n="navTargets">Targets</a>
+      <a href="results.html" data-i18n="navResults">Candidates</a>
       <a href="method.html" data-i18n="navMethod">Method</a>
       <a href="join.html" data-i18n="navContribute">Contribute</a>
     </div>
@@ -514,7 +518,7 @@
 
       <div class="hero-cta-row">
         <a class="btn-primary" href="results.html" data-i18n="heroLabsBtn">Explore candidates &amp; dossiers →</a>
-        <a class="btn-secondary" href="observatory.html" data-i18n="hero3dBtn">Inspect in 3D</a>
+        <a class="btn-secondary" href="targets.html" data-i18n="heroTargetsBtn">Explore the 8 targets</a>
       </div>
 
       <div class="hero-quick-links" style="margin-top:14px">
@@ -527,7 +531,7 @@
     <section class="sec-block">
       <div class="sec-head" style="margin-bottom:6px">
         <h2 class="sec-title" data-i18n="secTargets">Progress across our aging targets</h2>
-        <a class="sec-link" href="results.html#benchmarks" data-i18n="allBenchLink">All targets &amp; reliability →</a>
+        <a class="sec-link" href="targets.html#matrix" data-i18n="allBenchLink">All targets &amp; reliability →</a>
       </div>
       <p style="margin:0 0 16px;font-size:14.5px;color:var(--text-2)" data-i18n="secTargetsSub">The 8 aging-related biological proteins currently targeted by our simulations.</p>
       <div class="target-grid" id="targetsProgressGrid"></div>
@@ -575,11 +579,11 @@
       </div>
       <div class="footer-links">
         <a href="./" data-i18n="navHome">Home</a>
-        <a href="results.html" data-i18n="navResults">Candidates &amp; Labs</a>
-        <a href="observatory.html" data-i18n="navObservatory">3D Explorer</a>
+        <a href="targets.html" data-i18n="navTargets">Targets</a>
+        <a href="results.html" data-i18n="navResults">Candidates</a>
         <a href="method.html" data-i18n="navMethod">Method</a>
         <a href="join.html" data-i18n="navContribute">Contribute</a>
-        <a href="results.html#about" data-i18n="navAbout">About</a>
+        <a href="method.html#about" data-i18n="navAbout">About</a>
         <a href="mailto:contact@openaginglab.org">contact@openaginglab.org</a>
         <a href="https://github.com/MrZaow/open-aging-dock" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="join.txt" target="_blank">join.txt</a>
@@ -602,8 +606,8 @@ let activeLang = (() => {
 const COMMON_I18N = {
   en: {
     navHome: "Home",
-    navResults: "Candidates & Labs",
-    navObservatory: "3D Explorer",
+    navTargets: "Targets",
+    navResults: "Candidates",
     navMethod: "Method",
     navContribute: "Contribute",
     navAbout: "About",
@@ -616,8 +620,8 @@ const COMMON_I18N = {
   },
   fr: {
     navHome: "Accueil",
-    navResults: "Candidats & Labos",
-    navObservatory: "Explorateur 3D",
+    navTargets: "Cibles",
+    navResults: "Candidats",
     navMethod: "Méthode",
     navContribute: "Contribuer",
     navAbout: "À propos",
@@ -917,7 +921,7 @@ const I18N = mergeI18n({
     heroTitleHtml: "Open drug repurposing for <em>healthy aging.</em>",
     heroSub: "We filter thousands of existing supplements and human medicines down to candidates ready for lab testing against aging.",
     heroLabsBtn: "Explore candidates & dossiers →",
-    hero3dBtn: "Inspect in 3D",
+    heroTargetsBtn: "Explore the 8 targets",
     linkJoinSimple: "Lend an idle PC or AI agent →",
     secTargets: "Progress across our aging targets",
     secTargetsSub: "The 8 aging-related biological proteins currently targeted by our simulations.",
@@ -950,7 +954,7 @@ const I18N = mergeI18n({
     heroTitleHtml: "Repositionnement ouvert contre le <em>vieillissement.</em>",
     heroSub: "Nous trions des milliers de compléments et médicaments existants pour isoler ceux prêts pour des tests en laboratoire contre le vieillissement.",
     heroLabsBtn: "Voir les candidats & dossiers →",
-    hero3dBtn: "Explorer en 3D",
+    heroTargetsBtn: "Voir les 8 cibles",
     linkJoinSimple: "Prêter un PC ou un agent IA →",
     secTargets: "Progression sur nos cibles du vieillissement",
     secTargetsSub: "Les 8 protéines impliquées dans le vieillissement actuellement ciblées par nos simulations.",
@@ -1167,10 +1171,11 @@ function renderCampaignLines() {
   );
 
   const stageLabel = (st) => {
-    if (st >= 4) return fr ? ["Prêt labo", "Étape 4/4", "ok"] : ["Lab ready", "Step 4/4", "ok"];
-    if (st === 3) return fr ? ["Validation finale", "Étape 3/4", "audit-other"] : ["Final check", "Step 3/4", "audit-other"];
-    if (st === 2) return fr ? ["Tests 37 °C", "Étape 2/4", "hit"] : ["37 °C checks", "Step 2/4", "hit"];
-    return fr ? ["Criblage 3D", "Étape 1/4", "neutral"] : ["3D screening", "Step 1/4", "neutral"];
+    if (st >= 5) return fr ? ["Prêt labo", "Étape 5/5", "ok"] : ["Lab ready", "Step 5/5", "ok"];
+    if (st === 4) return fr ? ["Validation IA", "Étape 4/5", "audit-other"] : ["AI validation", "Step 4/5", "audit-other"];
+    if (st === 3) return fr ? ["Tests 37 °C", "Étape 3/5", "hit"] : ["37 °C checks", "Step 3/5", "hit"];
+    if (st === 2) return fr ? ["Tri 3D", "Étape 2/5", "neutral"] : ["3D screen", "Step 2/5", "neutral"];
+    return fr ? ["Catalogue", "Étape 1/5", "neutral"] : ["Library", "Step 1/5", "neutral"];
   };
 
   grid.innerHTML = targets.map(trg => {
@@ -1178,12 +1183,12 @@ function renderCampaignLines() {
     const rolePair = ROLE_LABELS[tid];
     const roleTitle = rolePair ? (fr ? rolePair[0] : rolePair[1]) : (trg.pillar || trg.name || tid);
     const geneTag = tid === "15pgdh" ? "15-PGDH" : (trg.gene || tid.toUpperCase());
-    const stage = Math.max(1, Math.min(4, Number(trg.milestone_stage || 1)));
+    const stage = Math.max(1, Math.min(5, Number(trg.milestone_stage || 1)));
     const [badgeTxt, stepLabel, badgeCls] = stageLabel(stage);
 
-    const segsHtml = [1, 2, 3, 4].map(idx => {
+    const segsHtml = [1, 2, 3, 4, 5].map(idx => {
       let cls = "mseg";
-      if (idx < stage || (idx === stage && stage === 4)) cls = "mseg done";
+      if (idx < stage || (idx === stage && stage === 5)) cls = "mseg done";
       else if (idx === stage) cls = "mseg active";
       return `<div class="${cls}"></div>`;
     }).join("");
@@ -1191,8 +1196,8 @@ function renderCampaignLines() {
     const clinN = Number(trg.clinical_hits_count || 0);
     const mdN = Number(trg.clinical_md_stable_count || 0);
     const top = trg.top_clinical;
-    let leadHtml = fr ? "Criblage 3D en cours" : "3D screening in progress";
-    let href = `observatory.html?target=${encodeURIComponent(tid)}`;
+    let leadHtml = fr ? "Tri 3D en cours" : "3D screening in progress";
+    let href = `targets.html?target=${encodeURIComponent(tid)}`;
     if (top && top.name) {
       if (top.boltz2_prob != null) {
         leadHtml = `${fr ? "Piste #1" : "Top lead"} : <strong>${escHtml(top.name)}</strong> · ${fmtPct(top.boltz2_prob)}`;
@@ -1201,8 +1206,8 @@ function renderCampaignLines() {
       } else if (clinN > 0) {
         leadHtml = `${fr ? "Piste #1" : "Top lead"} : <strong>${escHtml(top.name)}</strong> · ${fr ? `${clinN} candidat${clinN > 1 ? "s" : ""}` : `${clinN} clinical hit${clinN > 1 ? "s" : ""}`}`;
       }
-      if (stage >= 4) href = "results.html#lab-ready";
-      else if (top.id) href = `observatory.html?target=${encodeURIComponent(tid)}&mol=${encodeURIComponent(top.id)}`;
+      if (stage >= 5) href = "results.html#lab-ready";
+      else if (top.id) href = `targets.html?target=${encodeURIComponent(tid)}&mol=${encodeURIComponent(top.id)}`;
     }
 
     return `
@@ -1214,7 +1219,7 @@ function renderCampaignLines() {
         <div class="mseg-bar" aria-label="${escHtml(stepLabel)}">${segsHtml}</div>
         <div class="tprog-foot">
           <span class="tprog-lead">${leadHtml}</span>
-          <a class="camp-link" href="${escHtml(href)}">${stage >= 4 ? (fr ? "Dossier →" : "Dossier →") : (fr ? "Voir →" : "View →")}</a>
+          <a class="camp-link" href="${escHtml(href)}">${stage >= 5 ? (fr ? "Dossier →" : "Dossier →") : (fr ? "Voir →" : "View →")}</a>
         </div>
       </div>
     `;
@@ -1316,7 +1321,8 @@ function renderBenchSnap() {
   const targetTitle = (tid) => {
     const ts = TARGET_STORY[tid];
     const role = ts ? (fr ? ts[0] : ts[1]) : tid.toUpperCase();
-    const g = tid === "15pgdh" ? "15-PGDH" : tid.toUpperCase();
+    const gMap = { "15pgdh": "15-PGDH", "maob": "MAO-B", "hsd11b1": "11β-HSD1" };
+    const g = gMap[tid] || tid.toUpperCase();
     return `${role} · ${g}`;
   };
 
@@ -1325,6 +1331,7 @@ function renderBenchSnap() {
       tid: "15pgdh",
       molId: "15pgdh_BROAD_02565",
       name: "losmapimod",
+      isReady: true,
       target: targetTitle("15pgdh"),
       story: buildStory("15pgdh", "Phase 3", { ready: true })
     }
@@ -1346,6 +1353,7 @@ function renderBenchSnap() {
       tid: w.target_id,
       molId: w.id || "",
       name: w.name || w.mol_id,
+      isReady: mdOk && audOk && Number(w.p_bind || 0) >= 0.70,
       target: targetTitle(w.target_id),
       story: buildStory(w.target_id, w.phase, {
         ready: mdOk && audOk && Number(w.p_bind || 0) >= 0.70,
@@ -1404,21 +1412,21 @@ function renderBenchSnap() {
   }
 
   el.innerHTML = items.slice(0, 6).map(it => {
-    const lp = packs[it.tid];
-    const packBtn = lp && lp.zip_rel
-      ? `<a class="btn-mini" href="${escHtml(lp.zip_rel)}">📦 Pack .zip</a>`
-      : "";
-    const viewHref = it.molId
-      ? `observatory.html?target=${encodeURIComponent(it.tid)}&mol=${encodeURIComponent(it.molId)}`
-      : `observatory.html?target=${encodeURIComponent(it.tid)}`;
+    const detailHref = it.isReady
+      ? "results.html#lab-ready"
+      : (it.molId
+        ? `targets.html?target=${encodeURIComponent(it.tid)}&mol=${encodeURIComponent(it.molId)}`
+        : `targets.html?target=${encodeURIComponent(it.tid)}`);
+    const detailLbl = it.isReady
+      ? (fr ? "Voir le dossier →" : "View dossier →")
+      : (fr ? "Voir la fiche →" : "View details →");
     return `
       <div class="bench-snap-card">
         <strong style="font-family:var(--serif);font-size:22px;font-weight:500">${escHtml(it.name)}</strong>
         <div class="sub-mini" style="margin:-4px 0 0;color:var(--accent-dark);font-weight:600">${escHtml(it.target)}</div>
         <p class="bench-snap-story">${escHtml(it.story)}</p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:4px">
-          ${packBtn}
-          <a class="btn-mini" href="${escHtml(viewHref)}">${fr ? "Vue 3D" : "3D"}</a>
+        <div style="margin-top:auto;padding-top:6px">
+          <a class="camp-link" href="${escHtml(detailHref)}">${escHtml(detailLbl)}</a>
         </div>
       </div>`;
   }).join("");

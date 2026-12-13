@@ -200,7 +200,7 @@
     .tprog-card:hover { border-color:var(--accent-border); box-shadow:0 4px 16px rgba(5,150,105,.05); }
     .tprog-title { margin:0; font-family:var(--serif); font-weight:500; font-size:21px; color:var(--text); line-height:1.2; display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; }
     .tprog-gene { font-family:var(--mono); font-size:12px; font-weight:600; color:var(--muted); }
-    .mseg-bar { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:5px; height:6px; }
+    .mseg-bar { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:5px; height:6px; }
     .mseg { border-radius:999px; background:var(--surface-alt); border:1px solid var(--border); }
     .mseg.done { background:var(--accent); border-color:var(--accent); }
     .mseg.active { background:#93C5FD; border-color:#60A5FA; }
@@ -209,6 +209,10 @@
     .tprog-foot { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; padding-top:8px; border-top:1px solid var(--border); margin-top:auto; font-size:13.5px; }
     .tprog-lead { color:var(--text-2); overflow-wrap:anywhere; }
     .tprog-lead strong { color:var(--text); font-weight:600; }
+    .tstatus-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px; }
+    .tstatus-box { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:10px 12px; font-size:13px; line-height:1.45; color:var(--text-2); }
+    .tstatus-box.ok { background:var(--accent-soft); border-color:var(--accent-border); }
+    .tstatus-k { font-family:var(--mono); font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); margin-bottom:3px; }
 
     /* Home Bench Snapshot */
     .bench-snap-list { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; }
@@ -440,7 +444,7 @@
       .cmd-mode-slot { border-right:0; border-bottom:1px solid var(--border); }
       .hero-cmd-btn { width:100%; min-height:44px; }
       .lead-kpi-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
-      .pack-grid, .funnel-grid, .lab-neg-grid, .pose-cards, .pipe-grid, .bench-snap-list { grid-template-columns:1fr; }
+      .pack-grid, .funnel-grid, .lab-neg-grid, .pose-cards, .pipe-grid, .bench-snap-list, .tstatus-grid { grid-template-columns:1fr; }
       .kpi-num, .pipe-num { font-size:28px; }
       #viewer3d { height:320px; }
       th, td { padding:10px 10px; font-size:13.5px; }
@@ -460,8 +464,8 @@
         <span>OpenAgingLab</span>
       </a>
       <div class="nav-links">
-        <a href="results.html" data-i18n="navResults">Candidates &amp; Labs</a>
-        <a href="observatory.html" data-i18n="navObservatory">3D Explorer</a>
+        <a href="targets.html" data-i18n="navTargets">Targets</a>
+        <a href="results.html" data-i18n="navResults">Candidates</a>
         <a href="method.html" data-i18n="navMethod">Method</a>
       </div>
       <div class="header-right">
@@ -474,8 +478,8 @@
     </div>
     <div class="mobile-nav">
       <a href="./" data-i18n="navHome">Home</a>
-      <a href="results.html" data-i18n="navResults">Candidates &amp; Labs</a>
-      <a href="observatory.html" data-i18n="navObservatory">3D Explorer</a>
+      <a href="targets.html" data-i18n="navTargets">Targets</a>
+      <a href="results.html" data-i18n="navResults">Candidates</a>
       <a href="method.html" data-i18n="navMethod">Method</a>
       <a href="join.html" class="active" data-i18n="navContribute">Contribute</a>
     </div>
@@ -596,11 +600,11 @@
       </div>
       <div class="footer-links">
         <a href="./" data-i18n="navHome">Home</a>
-        <a href="results.html" data-i18n="navResults">Candidates &amp; Labs</a>
-        <a href="observatory.html" data-i18n="navObservatory">3D Explorer</a>
+        <a href="targets.html" data-i18n="navTargets">Targets</a>
+        <a href="results.html" data-i18n="navResults">Candidates</a>
         <a href="method.html" data-i18n="navMethod">Method</a>
         <a href="join.html" data-i18n="navContribute">Contribute</a>
-        <a href="results.html#about" data-i18n="navAbout">About</a>
+        <a href="method.html#about" data-i18n="navAbout">About</a>
         <a href="mailto:contact@openaginglab.org">contact@openaginglab.org</a>
         <a href="https://github.com/MrZaow/open-aging-dock" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="join.txt" target="_blank">join.txt</a>
@@ -623,8 +627,8 @@ let activeLang = (() => {
 const COMMON_I18N = {
   en: {
     navHome: "Home",
-    navResults: "Candidates & Labs",
-    navObservatory: "3D Explorer",
+    navTargets: "Targets",
+    navResults: "Candidates",
     navMethod: "Method",
     navContribute: "Contribute",
     navAbout: "About",
@@ -637,8 +641,8 @@ const COMMON_I18N = {
   },
   fr: {
     navHome: "Accueil",
-    navResults: "Candidats & Labos",
-    navObservatory: "Explorateur 3D",
+    navTargets: "Cibles",
+    navResults: "Candidats",
     navMethod: "Méthode",
     navContribute: "Contribuer",
     navAbout: "À propos",

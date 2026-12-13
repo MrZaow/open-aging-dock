@@ -52,8 +52,8 @@ def _render_nav(active_page: str) -> str:
         <span>OpenAgingLab</span>
       </a>
       <div class="nav-links">
-        <a href="results.html"{cls("results")} data-i18n="navResults">Candidates &amp; Labs</a>
-        <a href="observatory.html"{cls("observatory")} data-i18n="navObservatory">3D Explorer</a>
+        <a href="targets.html"{cls("targets")} data-i18n="navTargets">Targets</a>
+        <a href="results.html"{cls("results")} data-i18n="navResults">Candidates</a>
         <a href="method.html"{cls("method")} data-i18n="navMethod">Method</a>
       </div>
       <div class="header-right">
@@ -66,8 +66,8 @@ def _render_nav(active_page: str) -> str:
     </div>
     <div class="mobile-nav">
       <a href="./"{cls_mob("home")} data-i18n="navHome">Home</a>
-      <a href="results.html"{cls_mob("results")} data-i18n="navResults">Candidates &amp; Labs</a>
-      <a href="observatory.html"{cls_mob("observatory")} data-i18n="navObservatory">3D Explorer</a>
+      <a href="targets.html"{cls_mob("targets")} data-i18n="navTargets">Targets</a>
+      <a href="results.html"{cls_mob("results")} data-i18n="navResults">Candidates</a>
       <a href="method.html"{cls_mob("method")} data-i18n="navMethod">Method</a>
       <a href="join.html"{cls_mob("join")} data-i18n="navContribute">Contribute</a>
     </div>
@@ -82,11 +82,11 @@ def _render_footer() -> str:
       </div>
       <div class="footer-links">
         <a href="./" data-i18n="navHome">Home</a>
-        <a href="results.html" data-i18n="navResults">Candidates &amp; Labs</a>
-        <a href="observatory.html" data-i18n="navObservatory">3D Explorer</a>
+        <a href="targets.html" data-i18n="navTargets">Targets</a>
+        <a href="results.html" data-i18n="navResults">Candidates</a>
         <a href="method.html" data-i18n="navMethod">Method</a>
         <a href="join.html" data-i18n="navContribute">Contribute</a>
-        <a href="results.html#about" data-i18n="navAbout">About</a>
+        <a href="method.html#about" data-i18n="navAbout">About</a>
         <a href="mailto:contact@openaginglab.org">contact@openaginglab.org</a>
         <a href="https://github.com/MrZaow/open-aging-dock" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="join.txt" target="_blank">join.txt</a>
@@ -287,7 +287,7 @@ _COMMON_CSS = r"""    :root {
     .tprog-card:hover { border-color:var(--accent-border); box-shadow:0 4px 16px rgba(5,150,105,.05); }
     .tprog-title { margin:0; font-family:var(--serif); font-weight:500; font-size:21px; color:var(--text); line-height:1.2; display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; }
     .tprog-gene { font-family:var(--mono); font-size:12px; font-weight:600; color:var(--muted); }
-    .mseg-bar { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:5px; height:6px; }
+    .mseg-bar { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:5px; height:6px; }
     .mseg { border-radius:999px; background:var(--surface-alt); border:1px solid var(--border); }
     .mseg.done { background:var(--accent); border-color:var(--accent); }
     .mseg.active { background:#93C5FD; border-color:#60A5FA; }
@@ -296,6 +296,10 @@ _COMMON_CSS = r"""    :root {
     .tprog-foot { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; padding-top:8px; border-top:1px solid var(--border); margin-top:auto; font-size:13.5px; }
     .tprog-lead { color:var(--text-2); overflow-wrap:anywhere; }
     .tprog-lead strong { color:var(--text); font-weight:600; }
+    .tstatus-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px; }
+    .tstatus-box { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:10px 12px; font-size:13px; line-height:1.45; color:var(--text-2); }
+    .tstatus-box.ok { background:var(--accent-soft); border-color:var(--accent-border); }
+    .tstatus-k { font-family:var(--mono); font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); margin-bottom:3px; }
 
     /* Home Bench Snapshot */
     .bench-snap-list { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; }
@@ -527,7 +531,7 @@ _COMMON_CSS = r"""    :root {
       .cmd-mode-slot { border-right:0; border-bottom:1px solid var(--border); }
       .hero-cmd-btn { width:100%; min-height:44px; }
       .lead-kpi-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
-      .pack-grid, .funnel-grid, .lab-neg-grid, .pose-cards, .pipe-grid, .bench-snap-list { grid-template-columns:1fr; }
+      .pack-grid, .funnel-grid, .lab-neg-grid, .pose-cards, .pipe-grid, .bench-snap-list, .tstatus-grid { grid-template-columns:1fr; }
       .kpi-num, .pipe-num { font-size:28px; }
       #viewer3d { height:320px; }
       th, td { padding:10px 10px; font-size:13.5px; }
@@ -548,8 +552,8 @@ let activeLang = (() => {
 const COMMON_I18N = {
   en: {
     navHome: "Home",
-    navResults: "Candidates & Labs",
-    navObservatory: "3D Explorer",
+    navTargets: "Targets",
+    navResults: "Candidates",
     navMethod: "Method",
     navContribute: "Contribute",
     navAbout: "About",
@@ -562,8 +566,8 @@ const COMMON_I18N = {
   },
   fr: {
     navHome: "Accueil",
-    navResults: "Candidats & Labos",
-    navObservatory: "Explorateur 3D",
+    navTargets: "Cibles",
+    navResults: "Candidats",
     navMethod: "Méthode",
     navContribute: "Contribuer",
     navAbout: "À propos",
@@ -848,7 +852,7 @@ window.addEventListener("keydown", e => { if (e.key === "Escape") closeDossier()
 
 def _render_head(title: str, desc: str, canonical: str, og_type: str = "website", need_3dmol: bool = True, redirect_query: bool = False) -> str:
     redir = (
-        '\n  <script>if(/[?&](target|mol)=/.test(location.search))location.replace("observatory.html"+location.search);</script>'
+        '\n  <script>if(/[?&](target|mol)=/.test(location.search))location.replace("targets.html"+location.search);</script>'
         if redirect_query else ""
     )
     tdmol = '\n  <script src="https://3Dmol.org/build/3Dmol-min.js"></script>' if need_3dmol else ""
@@ -921,7 +925,7 @@ def _build_index_html() -> str:
 
       <div class="hero-cta-row">
         <a class="btn-primary" href="results.html" data-i18n="heroLabsBtn">Explore candidates &amp; dossiers →</a>
-        <a class="btn-secondary" href="observatory.html" data-i18n="hero3dBtn">Inspect in 3D</a>
+        <a class="btn-secondary" href="targets.html" data-i18n="heroTargetsBtn">Explore the 8 targets</a>
       </div>
 
       <div class="hero-quick-links" style="margin-top:14px">
@@ -934,7 +938,7 @@ def _build_index_html() -> str:
     <section class="sec-block">
       <div class="sec-head" style="margin-bottom:6px">
         <h2 class="sec-title" data-i18n="secTargets">Progress across our aging targets</h2>
-        <a class="sec-link" href="results.html#benchmarks" data-i18n="allBenchLink">All targets &amp; reliability →</a>
+        <a class="sec-link" href="targets.html#matrix" data-i18n="allBenchLink">All targets &amp; reliability →</a>
       </div>
       <p style="margin:0 0 16px;font-size:14.5px;color:var(--text-2)" data-i18n="secTargetsSub">The 8 aging-related biological proteins currently targeted by our simulations.</p>
       <div class="target-grid" id="targetsProgressGrid"></div>
@@ -999,7 +1003,7 @@ const I18N = mergeI18n({
     heroTitleHtml: "Open drug repurposing for <em>healthy aging.</em>",
     heroSub: "We filter thousands of existing supplements and human medicines down to candidates ready for lab testing against aging.",
     heroLabsBtn: "Explore candidates & dossiers →",
-    hero3dBtn: "Inspect in 3D",
+    heroTargetsBtn: "Explore the 8 targets",
     linkJoinSimple: "Lend an idle PC or AI agent →",
     secTargets: "Progress across our aging targets",
     secTargetsSub: "The 8 aging-related biological proteins currently targeted by our simulations.",
@@ -1032,7 +1036,7 @@ const I18N = mergeI18n({
     heroTitleHtml: "Repositionnement ouvert contre le <em>vieillissement.</em>",
     heroSub: "Nous trions des milliers de compléments et médicaments existants pour isoler ceux prêts pour des tests en laboratoire contre le vieillissement.",
     heroLabsBtn: "Voir les candidats & dossiers →",
-    hero3dBtn: "Explorer en 3D",
+    heroTargetsBtn: "Voir les 8 cibles",
     linkJoinSimple: "Prêter un PC ou un agent IA →",
     secTargets: "Progression sur nos cibles du vieillissement",
     secTargetsSub: "Les 8 protéines impliquées dans le vieillissement actuellement ciblées par nos simulations.",
@@ -1249,10 +1253,11 @@ function renderCampaignLines() {
   );
 
   const stageLabel = (st) => {
-    if (st >= 4) return fr ? ["Prêt labo", "Étape 4/4", "ok"] : ["Lab ready", "Step 4/4", "ok"];
-    if (st === 3) return fr ? ["Validation finale", "Étape 3/4", "audit-other"] : ["Final check", "Step 3/4", "audit-other"];
-    if (st === 2) return fr ? ["Tests 37 °C", "Étape 2/4", "hit"] : ["37 °C checks", "Step 2/4", "hit"];
-    return fr ? ["Criblage 3D", "Étape 1/4", "neutral"] : ["3D screening", "Step 1/4", "neutral"];
+    if (st >= 5) return fr ? ["Prêt labo", "Étape 5/5", "ok"] : ["Lab ready", "Step 5/5", "ok"];
+    if (st === 4) return fr ? ["Validation IA", "Étape 4/5", "audit-other"] : ["AI validation", "Step 4/5", "audit-other"];
+    if (st === 3) return fr ? ["Tests 37 °C", "Étape 3/5", "hit"] : ["37 °C checks", "Step 3/5", "hit"];
+    if (st === 2) return fr ? ["Tri 3D", "Étape 2/5", "neutral"] : ["3D screen", "Step 2/5", "neutral"];
+    return fr ? ["Catalogue", "Étape 1/5", "neutral"] : ["Library", "Step 1/5", "neutral"];
   };
 
   grid.innerHTML = targets.map(trg => {
@@ -1260,12 +1265,12 @@ function renderCampaignLines() {
     const rolePair = ROLE_LABELS[tid];
     const roleTitle = rolePair ? (fr ? rolePair[0] : rolePair[1]) : (trg.pillar || trg.name || tid);
     const geneTag = tid === "15pgdh" ? "15-PGDH" : (trg.gene || tid.toUpperCase());
-    const stage = Math.max(1, Math.min(4, Number(trg.milestone_stage || 1)));
+    const stage = Math.max(1, Math.min(5, Number(trg.milestone_stage || 1)));
     const [badgeTxt, stepLabel, badgeCls] = stageLabel(stage);
 
-    const segsHtml = [1, 2, 3, 4].map(idx => {
+    const segsHtml = [1, 2, 3, 4, 5].map(idx => {
       let cls = "mseg";
-      if (idx < stage || (idx === stage && stage === 4)) cls = "mseg done";
+      if (idx < stage || (idx === stage && stage === 5)) cls = "mseg done";
       else if (idx === stage) cls = "mseg active";
       return `<div class="${cls}"></div>`;
     }).join("");
@@ -1273,8 +1278,8 @@ function renderCampaignLines() {
     const clinN = Number(trg.clinical_hits_count || 0);
     const mdN = Number(trg.clinical_md_stable_count || 0);
     const top = trg.top_clinical;
-    let leadHtml = fr ? "Criblage 3D en cours" : "3D screening in progress";
-    let href = `observatory.html?target=${encodeURIComponent(tid)}`;
+    let leadHtml = fr ? "Tri 3D en cours" : "3D screening in progress";
+    let href = `targets.html?target=${encodeURIComponent(tid)}`;
     if (top && top.name) {
       if (top.boltz2_prob != null) {
         leadHtml = `${fr ? "Piste #1" : "Top lead"} : <strong>${escHtml(top.name)}</strong> · ${fmtPct(top.boltz2_prob)}`;
@@ -1283,8 +1288,8 @@ function renderCampaignLines() {
       } else if (clinN > 0) {
         leadHtml = `${fr ? "Piste #1" : "Top lead"} : <strong>${escHtml(top.name)}</strong> · ${fr ? `${clinN} candidat${clinN > 1 ? "s" : ""}` : `${clinN} clinical hit${clinN > 1 ? "s" : ""}`}`;
       }
-      if (stage >= 4) href = "results.html#lab-ready";
-      else if (top.id) href = `observatory.html?target=${encodeURIComponent(tid)}&mol=${encodeURIComponent(top.id)}`;
+      if (stage >= 5) href = "results.html#lab-ready";
+      else if (top.id) href = `targets.html?target=${encodeURIComponent(tid)}&mol=${encodeURIComponent(top.id)}`;
     }
 
     return `
@@ -1296,7 +1301,7 @@ function renderCampaignLines() {
         <div class="mseg-bar" aria-label="${escHtml(stepLabel)}">${segsHtml}</div>
         <div class="tprog-foot">
           <span class="tprog-lead">${leadHtml}</span>
-          <a class="camp-link" href="${escHtml(href)}">${stage >= 4 ? (fr ? "Dossier →" : "Dossier →") : (fr ? "Voir →" : "View →")}</a>
+          <a class="camp-link" href="${escHtml(href)}">${stage >= 5 ? (fr ? "Dossier →" : "Dossier →") : (fr ? "Voir →" : "View →")}</a>
         </div>
       </div>
     `;
@@ -1398,7 +1403,8 @@ function renderBenchSnap() {
   const targetTitle = (tid) => {
     const ts = TARGET_STORY[tid];
     const role = ts ? (fr ? ts[0] : ts[1]) : tid.toUpperCase();
-    const g = tid === "15pgdh" ? "15-PGDH" : tid.toUpperCase();
+    const gMap = { "15pgdh": "15-PGDH", "maob": "MAO-B", "hsd11b1": "11β-HSD1" };
+    const g = gMap[tid] || tid.toUpperCase();
     return `${role} · ${g}`;
   };
 
@@ -1407,6 +1413,7 @@ function renderBenchSnap() {
       tid: "15pgdh",
       molId: "15pgdh_BROAD_02565",
       name: "losmapimod",
+      isReady: true,
       target: targetTitle("15pgdh"),
       story: buildStory("15pgdh", "Phase 3", { ready: true })
     }
@@ -1428,6 +1435,7 @@ function renderBenchSnap() {
       tid: w.target_id,
       molId: w.id || "",
       name: w.name || w.mol_id,
+      isReady: mdOk && audOk && Number(w.p_bind || 0) >= 0.70,
       target: targetTitle(w.target_id),
       story: buildStory(w.target_id, w.phase, {
         ready: mdOk && audOk && Number(w.p_bind || 0) >= 0.70,
@@ -1486,21 +1494,21 @@ function renderBenchSnap() {
   }
 
   el.innerHTML = items.slice(0, 6).map(it => {
-    const lp = packs[it.tid];
-    const packBtn = lp && lp.zip_rel
-      ? `<a class="btn-mini" href="${escHtml(lp.zip_rel)}">📦 Pack .zip</a>`
-      : "";
-    const viewHref = it.molId
-      ? `observatory.html?target=${encodeURIComponent(it.tid)}&mol=${encodeURIComponent(it.molId)}`
-      : `observatory.html?target=${encodeURIComponent(it.tid)}`;
+    const detailHref = it.isReady
+      ? "results.html#lab-ready"
+      : (it.molId
+        ? `targets.html?target=${encodeURIComponent(it.tid)}&mol=${encodeURIComponent(it.molId)}`
+        : `targets.html?target=${encodeURIComponent(it.tid)}`);
+    const detailLbl = it.isReady
+      ? (fr ? "Voir le dossier →" : "View dossier →")
+      : (fr ? "Voir la fiche →" : "View details →");
     return `
       <div class="bench-snap-card">
         <strong style="font-family:var(--serif);font-size:22px;font-weight:500">${escHtml(it.name)}</strong>
         <div class="sub-mini" style="margin:-4px 0 0;color:var(--accent-dark);font-weight:600">${escHtml(it.target)}</div>
         <p class="bench-snap-story">${escHtml(it.story)}</p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:4px">
-          ${packBtn}
-          <a class="btn-mini" href="${escHtml(viewHref)}">${fr ? "Vue 3D" : "3D"}</a>
+        <div style="margin-top:auto;padding-top:6px">
+          <a class="camp-link" href="${escHtml(detailHref)}">${escHtml(detailLbl)}</a>
         </div>
       </div>`;
   }).join("");
@@ -1580,8 +1588,8 @@ window.addEventListener("DOMContentLoaded", init);
 
 def _build_results_html() -> str:
     head = _render_head(
-        "Candidates &amp; Labs — OpenAgingLab",
-        "Pre-wet-lab in silico aging-target candidates, catalog CAS compounds with Vina/Vinardo/LE scoring, 1-click PyMOL/SDF Lab Packs, open Wet-Lab Ledger, and 11-target benchmarks.",
+        "Candidates — OpenAgingLab",
+        "Pre-wet-lab in silico aging-target candidates, catalog CAS compounds with Vina/Vinardo/LE scoring, 1-click PyMOL/SDF Lab Packs, and open Wet-Lab Ledger.",
         "https://openaginglab.org/results.html",
         og_type="article",
         need_3dmol=False,
@@ -1591,7 +1599,7 @@ def _build_results_html() -> str:
   <main class="wrap">
     <section class="page-head">
       <div>
-        <h1 data-i18n-html="resPageTitle"><em>In silico</em> candidates &amp; Lab Packs.</h1>
+        <h1 data-i18n-html="resPageTitle">Candidates &amp; <em>Lab Packs.</em></h1>
         <p class="page-lead" data-i18n="resPageLead">Pre-wet-lab candidates verified in 3D physics &amp; 37 °C water simulations — awaiting bench IC50 confirmation, with catalog CAS sourcing and downloadable PyMOL packs.</p>
       </div>
       <div class="sub-mini" id="updatedAt"></div>
@@ -1602,9 +1610,6 @@ def _build_results_html() -> str:
       <a class="jump-pill" href="#buy-tomorrow" data-i18n="jStock">Catalog CAS</a>
       <a class="jump-pill" href="#lab-packs" data-i18n="jPacks">Lab Packs (.zip)</a>
       <a class="jump-pill" href="#wetlab" data-i18n="jLedger">Wet-Lab Ledger</a>
-      <a class="jump-pill" href="#benchmarks" data-i18n="jBench">11-Target Matrix</a>
-      <a class="jump-pill" href="#cite" data-i18n="jCite">Cite &amp; Propose</a>
-      <a class="jump-pill" href="#about" data-i18n="jAbout">About &amp; License</a>
     </div>
 
     <section class="sec-block" id="lab-ready">
@@ -1641,73 +1646,13 @@ def _build_results_html() -> str:
       <div class="pack-grid" id="labPacksGrid"></div>
     </section>
 
-    <section class="sec-block" id="wetlab">
+    <section class="sec-block" id="wetlab" style="margin-bottom:16px">
       <div class="sec-head" id="wetlab-ledger">
         <h2 class="sec-title" data-i18n="ledgerTitle">Open Wet-Lab Validation Ledger</h2>
         <a class="btn-mini" href="mailto:contact@openaginglab.org?subject=OpenAgingLab%20Wet-Lab%20Readout" data-i18n="submitReadoutBtn">Submit IC50 / Readout (Email) →</a>
       </div>
       <p class="sub" style="margin:0 0 14px" data-i18n="ledgerSub">Active and inactive bench results are published transparently for shared co-authorship preprints.</p>
       <div class="tbl-card h-scroll" id="ledgerTableWrap"></div>
-    </section>
-
-    <section class="sec-block" id="benchmarks">
-      <div class="sec-head">
-        <h2 class="sec-title" data-i18n="benchTitle">11-Target Validation Matrix</h2>
-        <a class="sec-link" href="method.html" data-i18n="benchMethodLink">Method &amp; ≥ 0.70 gate →</a>
-      </div>
-      <p class="sub" style="margin:0 0 14px" data-i18n="benchExplain">Before screening millions of molecules, each target must score AUROC ≥ 0.70 — proving our simulator reliably separates known drugs from decoys.</p>
-      <div class="tbl-card h-scroll" id="benchmarksWrap"></div>
-    </section>
-
-    <section class="sec-block" id="cite" style="margin-bottom:16px">
-      <div class="two-col">
-        <div class="panel" style="margin-bottom:0">
-          <div class="sec-head" style="margin-bottom:8px">
-            <h2 class="sec-title" style="font-size:23px" data-i18n="citeTitle">Cite OpenAgingLab</h2>
-            <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <a class="btn-mini" href="https://doi.org/10.5281/zenodo.25068724" target="_blank" rel="noopener noreferrer">DOI 10.5281/zenodo.25068724 ↗</a>
-              <a class="btn-mini" href="https://github.com/MrZaow/open-aging-dock/blob/main/CITATION.cff" target="_blank" rel="noopener noreferrer">CITATION.cff ↗</a>
-            </div>
-          </div>
-          <pre class="bib-pre" id="bibBlock">@software{OpenAgingLab_2026,
-  title     = {OpenAgingLab: Distributed Physics &amp; AI Aging Drug Discovery},
-  author    = {Robin Lespagnard and OpenAgingLab Contributors},
-  year      = {2026},
-  version   = {v1.0.0},
-  publisher = {Zenodo},
-  doi       = {10.5281/zenodo.25068724},
-  url       = {https://doi.org/10.5281/zenodo.25068724},
-  license   = {MIT (code) / CC0-1.0 (data)}
-}</pre>
-          <button type="button" class="btn-secondary" id="copyBibBtn" onclick="copyBibtex()" data-i18n="copyBib">Copy BibTeX</button>
-        </div>
-
-        <div class="panel" style="margin-bottom:0;display:flex;flex-direction:column;justify-content:space-between;gap:14px">
-          <div>
-            <h2 class="sec-title" style="font-size:23px;margin-bottom:8px" data-i18n="proposeTitle">Have an assay for an aging target?</h2>
-            <p class="sub" style="margin:0 0 12px" data-i18n="proposeDesc">Send us a UniProt/PDB ID and 1–2 reference inhibitors. We run blind AUROC calibration and distributed virtual screening for free — academic labs keep full experimental leadership and open co-authorship.</p>
-            <p class="sub-mini" style="margin:0" data-i18n="charterMini">Code MIT · Data &amp; structures CC0 1.0 · Zero patent claims · Open co-authorship.</p>
-          </div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap">
-            <a class="btn-primary" href="mailto:contact@openaginglab.org?subject=OpenAgingLab%20Target%20Proposal" data-i18n="proposeBtn">Propose a target (Email) →</a>
-            <a class="btn-secondary" href="join.html" data-i18n="contribBtn">Contribute compute</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec-block" id="about" style="margin-bottom:16px">
-      <div class="panel" style="margin-bottom:0">
-        <h2 class="sec-title" style="font-size:23px;margin-bottom:10px" data-i18n="aboutTitle">About this initiative &amp; open licensing</h2>
-        <p class="sub" style="margin:0 0 14px;line-height:1.65" data-i18n-html="aboutBodyHtml">OpenAgingLab is an independent citizen open-science initiative founded in <strong>Liège, Belgium</strong> by <strong>Robin Lespagnard</strong> (<a href="https://x.com/RobinLespagnard" target="_blank" rel="noopener noreferrer" style="color:var(--accent-dark);font-weight:600;text-decoration:none">@RobinLespagnard</a>), with zero commercial backing or patent claims. Software is licensed under <strong>MIT</strong>, and all molecular structures, 3D poses, Lab Packs, and negative benchmark data are released into the public domain under <strong>CC0 1.0</strong> — freely usable for university MSc/PhD projects, wet-lab assays, and co-authored publications without IP friction. Earlier experimental <em>de novo</em> chemistry waves remain archived in release <strong>v1.0.0</strong>.</p>
-        <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <a class="btn-mini" href="mailto:contact@openaginglab.org">contact@openaginglab.org</a>
-          <a class="btn-mini" href="https://x.com/RobinLespagnard" target="_blank" rel="noopener noreferrer">X (@RobinLespagnard) ↗</a>
-          <a class="btn-mini" href="https://doi.org/10.5281/zenodo.25068724" target="_blank" rel="noopener noreferrer">Zenodo DOI 10.5281/zenodo.25068724 ↗</a>
-          <a class="btn-mini" href="https://github.com/MrZaow/open-aging-dock" target="_blank" rel="noopener noreferrer">GitHub (@MrZaow/open-aging-dock) ↗</a>
-          <a class="btn-mini" href="https://github.com/MrZaow/open-aging-dock/blob/main/CITATION.cff" target="_blank" rel="noopener noreferrer">CITATION.cff ↗</a>
-        </div>
-      </div>
     </section>
 
 """ + _render_footer() + r"""
@@ -1719,68 +1664,38 @@ def _build_results_html() -> str:
 """ + _COMMON_JS + r"""
 const I18N = mergeI18n({
   en: {
-    resPageTitle: "<em>In silico</em> candidates &amp; Lab Packs.",
+    resPageTitle: "Candidates &amp; <em>Lab Packs.</em>",
     resPageLead: "Pre-wet-lab candidates verified in 3D physics &amp; 37 °C water simulations — awaiting bench IC50 confirmation, with catalog CAS sourcing and downloadable PyMOL packs.",
     jLeads: "Priority Candidates",
     jStock: "Catalog CAS",
     jPacks: "Lab Packs (.zip)",
     jLedger: "Wet-Lab Ledger",
-    jBench: "11-Target Matrix",
-    jCite: "Cite & Propose",
-    jAbout: "About & License",
     labReadyTitle: "Priority computational candidates",
-    negSummary: "Rejected repurposing benchmarks (filgotinib, CD38 / NLRP3 0/8 waves)",
+    negSummary: "Rejected repurposing benchmarks (filgotinib, pregnenolone, CD38 / NLRP3 waves)",
     stockTitle: "Commercially available compounds (by CAS)",
     stockSub: "PubChem Vendors CAS check · Vina + Vinardo + LE/LLE",
     packsTitle: "1-click Lab Packs (.zip)",
     packsSub: "3D .sdf · CSV · Receptor .pdb · PyMOL .pml · SAR & Assay protocol",
     ledgerTitle: "Open Wet-Lab Validation Ledger",
     submitReadoutBtn: "Submit IC50 / Readout (Email) →",
-    ledgerSub: "Active and inactive bench results are published transparently for shared co-authorship preprints.",
-    benchTitle: "11-Target Validation Matrix",
-    benchMethodLink: "Method & ≥ 0.70 gate →",
-    benchExplain: "Before screening millions of molecules, each target must score AUROC ≥ 0.70 — proving our simulator reliably separates known drugs from decoys.",
-    citeTitle: "Cite OpenAgingLab",
-    copyBib: "Copy BibTeX",
-    proposeTitle: "Have an assay for an aging target?",
-    proposeDesc: "Send us a UniProt/PDB ID and 1–2 reference inhibitors. We run blind AUROC calibration and distributed virtual screening for free — academic labs keep full experimental leadership and open co-authorship.",
-    charterMini: "Code MIT · Data & structures CC0 1.0 · Zero patent claims · Open co-authorship.",
-    proposeBtn: "Propose a target (Email) →",
-    contribBtn: "Contribute compute",
-    aboutTitle: "About this initiative & open licensing",
-    aboutBodyHtml: "OpenAgingLab is an independent citizen open-science initiative founded in <strong>Liège, Belgium</strong> by <strong>Robin Lespagnard</strong> (<a href='https://x.com/RobinLespagnard' target='_blank' rel='noopener noreferrer' style='color:var(--accent-dark);font-weight:600;text-decoration:none'>@RobinLespagnard</a>), with zero commercial backing or patent claims. Software is licensed under <strong>MIT</strong>, and all molecular structures, 3D poses, Lab Packs, and negative benchmark data are released into the public domain under <strong>CC0 1.0</strong> — freely usable for university MSc/PhD projects, wet-lab assays, and co-authored publications without IP friction. Earlier experimental <em>de novo</em> chemistry waves remain archived in release <strong>v1.0.0</strong>."
+    ledgerSub: "Active and inactive bench results are published transparently for shared co-authorship preprints."
   },
   fr: {
-    resPageTitle: "Candidats <em>in silico</em> &amp; Packs Labo.",
+    resPageTitle: "Candidats &amp; <em>Packs Labo.</em>",
     resPageLead: "Candidats pré-paillasse vérifiés en simulation 3D à 37 °C — en attente de confirmation expérimentale (IC50), avec références CAS et archives PyMOL prêtes à ouvrir.",
     jLeads: "Candidats prioritaires",
     jStock: "Catalogue CAS",
     jPacks: "Packs Labo (.zip)",
     jLedger: "Registre paillasse",
-    jBench: "Matrice 11 cibles",
-    jCite: "Citer & Proposer",
-    jAbout: "À propos & Licence",
     labReadyTitle: "Candidats computationnels prioritaires",
-    negSummary: "Rejets & contrôles négatifs documentés (filgotinib, vagues CD38 / NLRP3 0/8)",
+    negSummary: "Rejets & contrôles négatifs documentés (filgotinib, pregnenolone, vagues CD38 / NLRP3)",
     stockTitle: "Molécules déjà commercialisées (catalogue CAS)",
     stockSub: "Vérification PubChem Vendors · Double score Vina + Vinardo + LE/LLE",
     packsTitle: "Packs Labo en 1 clic (.zip)",
     packsSub: ".sdf 3D · CSV · Récepteur .pdb · PyMOL .pml · SAR & protocole",
     ledgerTitle: "Registre ouvert de validation paillasse",
     submitReadoutBtn: "Soumettre une IC50 (Email) →",
-    ledgerSub: "Les résultats actifs comme négatifs sont publiés ouvertement pour des prépublications en co-autorat.",
-    benchTitle: "Matrice de validation des 11 cibles",
-    benchMethodLink: "Méthode & seuil ≥ 0,70 →",
-    benchExplain: "Avant de lancer un criblage, chaque cible doit atteindre un score AUROC ≥ 0,70 : le simulateur doit prouver qu'il sait reconnaître les vrais médicaments connus.",
-    citeTitle: "Citer OpenAgingLab",
-    copyBib: "Copier BibTeX",
-    proposeTitle: "Vous avez un essai sur une protéine du vieillissement ?",
-    proposeDesc: "Envoyez-nous un ID UniProt/PDB et 1–2 inhibiteurs étalons. Nous lançons gratuitement la calibration AUROC et le criblage — le labo partenaire garde le leadership expérimental et le co-autorat.",
-    charterMini: "Code MIT · Données & structures CC0 1.0 · Zéro brevet · Co-autorat ouvert.",
-    proposeBtn: "Proposer une cible (Email) →",
-    contribBtn: "Contribuer au calcul",
-    aboutTitle: "À propos de l'initiative & licences ouvertes",
-    aboutBodyHtml: "OpenAgingLab est une initiative citoyenne et indépendante de science ouverte fondée à <strong>Liège (Belgique)</strong> par <strong>Robin Lespagnard</strong> (<a href='https://x.com/RobinLespagnard' target='_blank' rel='noopener noreferrer' style='color:var(--accent-dark);font-weight:600;text-decoration:none'>@RobinLespagnard</a>), sans financement commercial ni conflit d'intérêt. Le code est publié sous licence <strong>MIT</strong>, et toutes les structures moléculaires, poses 3D, Packs Labo et résultats négatifs sont versés dans le domaine public (<strong>CC0 1.0</strong>) — librement utilisables par les universités (mémoires, thèses, essais paillasse, co-publications) sans aucun blocage de propriété intellectuelle. Les premières pistes expérimentales de chimie <em>de novo</em> restent archivées dans la release <strong>v1.0.0</strong>."
+    ledgerSub: "Les résultats actifs comme négatifs sont publiés ouvertement pour des prépublications en co-autorat."
   }
 });
 
@@ -1823,7 +1738,7 @@ function renderLabReady() {
         : "Recombinant 15-PGDH (PGE2 + NAD⁺ → NADH) vs <strong>SW033291</strong> (IC50 1.5 nM).",
       chem: "InChIKey: KKYABQBFGDZVNQ-UHFFFAOYSA-N",
       actions: [
-        { label: fr ? "Vue 3D" : "3D View", href: "observatory.html?target=15pgdh&mol=15pgdh_BROAD_02565", ext: false },
+        { label: fr ? "Fiche & 3D" : "Details & 3D", href: "targets.html?target=15pgdh&mol=15pgdh_BROAD_02565", ext: false },
         { label: fr ? "Fournisseurs ↗" : "Vendors ↗", href: "https://pubchem.ncbi.nlm.nih.gov/compound/11552706#section=Chemical-Vendors", ext: true }
       ]
     }
@@ -1841,7 +1756,7 @@ function renderLabReady() {
       : "";
     const acts = [];
     if (it.id) {
-      acts.push({ label: fr ? "Vue 3D" : "3D View", href: `observatory.html?target=${encodeURIComponent(it.target_id)}&mol=${encodeURIComponent(it.id)}`, ext: false });
+      acts.push({ label: fr ? "Fiche & 3D" : "Details & 3D", href: `targets.html?target=${encodeURIComponent(it.target_id)}&mol=${encodeURIComponent(it.id)}`, ext: false });
     }
     if (it.vendors_url) {
       acts.push({ label: fr ? "Fournisseurs ↗" : "Vendors ↗", href: it.vendors_url, ext: true });
@@ -2019,7 +1934,7 @@ function renderLabReady() {
         : `<span class="pill neutral">${fr ? "MD en attente" : "MD pending"}</span>`;
       const missTxt = fr ? (w.missing_step_fr || "") : (w.missing_step_en || "");
       const viewLink = w.id
-        ? `<a class="btn-mini" style="padding:4px 10px;font-size:12px" href="observatory.html?target=${encodeURIComponent(w.target_id)}&mol=${encodeURIComponent(w.id)}">${fr ? "Vue 3D" : "3D"} →</a>`
+        ? `<a class="btn-mini" style="padding:4px 10px;font-size:12px" href="targets.html?target=${encodeURIComponent(w.target_id)}&mol=${encodeURIComponent(w.id)}">${fr ? "Fiche" : "View"} →</a>`
         : "";
       return `
         <div style="padding:12px 14px;border:1px solid var(--border);border-radius:10px;background:var(--bg);display:flex;flex-direction:column;gap:8px">
@@ -2057,7 +1972,7 @@ function renderLabReady() {
         </div>
         <div class="lead-actions" style="margin-top:16px">
           <a class="btn-mini" href="#buy-tomorrow">${fr ? "Voir tout le catalogue clinique ↓" : "See full clinical catalog ↓"}</a>
-          <a class="btn-mini" href="observatory.html">${fr ? "Explorateur 3D →" : "3D Explorer →"}</a>
+          <a class="btn-mini" href="targets.html">${fr ? "Explorer les cibles →" : "Explore targets →"}</a>
         </div>
       </div>`;
   }
@@ -2098,7 +2013,7 @@ function renderLabReady() {
           ? `Boltz-2 ${pPct} % (vrai liant stéroïdien), mais volontairement écartée : prohormone précurseur du cortisol et de la progestérone/alloprégnanolone (risque TDPM et rétrocontrôle hormonal). Priorité aux bloqueurs non-hormonaux.`
           : `Boltz-2 ${pPct}% (true steroidal fit), intentionally excluded: endogenous prohormone converting to cortisol and progesterone/allopregnanolone (PMDD & HPA feedback risk). Prioritizing non-steroidal blockers.`)
         : (sx.audit_reason || `Boltz-2 ${pPct}% — ${fr ? "écartée par audit sécurité clinique." : "excluded by clinical safety audit."}`),
-      href: sx.id ? `observatory.html?target=${encodeURIComponent(sx.target_id)}&mol=${encodeURIComponent(sx.id)}` : "https://github.com/MrZaow/open-aging-dock/blob/main/results/boltz2_repurposing_wave1_results.json"
+      href: sx.id ? `targets.html?target=${encodeURIComponent(sx.target_id)}&mol=${encodeURIComponent(sx.id)}` : "https://github.com/MrZaow/open-aging-dock/blob/main/results/boltz2_repurposing_wave1_results.json"
     });
   });
   if (b2Negs.length) {
@@ -2221,8 +2136,8 @@ function renderPurchasableAndPacks() {
               ${mtList.map(d => {
                 const tgs = d.targets || [];
                 const firstTid = tgs[0] || "";
-                const href = `observatory.html?target=${encodeURIComponent(firstTid)}&mol=${encodeURIComponent(firstTid + "_" + (d.mol_id || ""))}`;
-                const tgBadges = tgs.map(tg => `<a class="pill ok" style="text-decoration:none;margin-right:4px" href="observatory.html?target=${encodeURIComponent(tg)}&mol=${encodeURIComponent(tg + "_" + (d.mol_id || ""))}">${escHtml(tg.toUpperCase())}</a>`).join("");
+                const href = `targets.html?target=${encodeURIComponent(firstTid)}&mol=${encodeURIComponent(firstTid + "_" + (d.mol_id || ""))}`;
+                const tgBadges = tgs.map(tg => `<a class="pill ok" style="text-decoration:none;margin-right:4px" href="targets.html?target=${encodeURIComponent(tg)}&mol=${encodeURIComponent(tg + "_" + (d.mol_id || ""))}">${escHtml(tg.toUpperCase())}</a>`).join("");
                 const ph = (fr && String(d.phase || "").toLowerCase() === "launched") ? "Approuvé" : (d.phase || "-");
                 return `
                   <tr>
@@ -2257,7 +2172,7 @@ function renderPurchasableAndPacks() {
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
           <a class="btn-primary" style="padding:8px 14px;font-size:13.5px" href="${escHtml(lp.zip_rel)}">📦 ${fr ? "Télécharger .zip" : "Download .zip"} (${lp.size_kb} ${fr ? "Ko" : "KB"})</a>
-          <a class="btn-mini" href="observatory.html?target=${escHtml(lp.target_id)}">${fr ? "Vue 3D" : "3D View"} →</a>
+          <a class="btn-mini" href="targets.html?target=${escHtml(lp.target_id)}">${fr ? "Voir la cible" : "View target"} →</a>
         </div>
       </div>`).join("");
   }
@@ -2293,79 +2208,11 @@ function renderPurchasableAndPacks() {
 
 function esc(v) { return escHtml(v); }
 
-function renderBenchmarks() {
-  const wrap = document.getElementById("benchmarksWrap");
-  if (!wrap || !DATA) return;
-  const fr = (activeLang === "fr");
-  const rows = [
-    { tid: "15pgdh", target: "15-PGDH", pillar: fr ? "Régénération musculaire" : "Muscle regeneration", setup: "<code>9PFL / 9PFM</code> + <code>NAD+</code>", aurocVal: 0.7679, auroc: "<span class='badge ok'>0.7679 · PASS</span>", boltz: "SW033291: 93.6% · ipTM 0.989", outcome: "<strong>losmapimod</strong> (Phase 3 · CAS 585543-15-3)" },
-    { tid: "nlrp3", target: "NLRP3", pillar: "Inflammaging (IL-1β)", setup: "<code>7ALV / 7PZC</code> + <code>ADP</code>", aurocVal: 0.7192, auroc: "<span class='badge ok'>0.7192 · PASS</span>", boltz: "MCC950 (+ADP): 69.0% · 2.44 Å", outcome: fr ? "Criblage OTC &amp; clinique actif" : "Active OTC &amp; clinical sweep" },
-    { tid: "cd38", target: "CD38", pillar: "NAD+ & Metabolism", setup: "<code>4XJT+NA7 / 4XJS+HSX</code>", aurocVal: 0.7128, auroc: "<span class='badge ok'>0.7128 · PASS</span>", boltz: "78c: 87.8% (MD 2.63 Å)", outcome: fr ? "Criblage OTC &amp; clinique actif" : "Active OTC &amp; clinical sweep" },
-    { tid: "nnmt", target: "NNMT", pillar: "NAD+ & Metabolism", setup: "<code>9GVW / 9GVM</code> + <code>SAH</code>", aurocVal: 0.8320, auroc: "<span class='badge ok'>0.8320 · PASS</span>", boltz: fr ? "En cours" : "Pending", outcome: fr ? "<strong>4e validée</strong> · 20k dockées, 17 perles" : "<strong>4th validated</strong> · 20k docked, 17 hits" },
-    { tid: "hsd11b1", target: "11β-HSD1", pillar: fr ? "Métabolisme" : "Metabolism", setup: "<code>3TFQ / 2RBE</code> + <code>NADPH</code>", aurocVal: 0.8500, auroc: "<span class='badge ok'>0.8500 · PASS</span>", boltz: fr ? "En cours" : "Pending", outcome: fr ? "<strong>5e validée</strong> · criblage actif" : "<strong>5th validated</strong> · active screening" },
-    { tid: "ephx2", target: "sEH (EPHX2)", pillar: "Neuroprotection", setup: "<code>8QZD / 8S77</code>", aurocVal: 0.7658, auroc: "<span class='badge ok'>0.7658 · PASS</span>", boltz: fr ? "En cours" : "Pending", outcome: fr ? "<strong>6e validée</strong> · criblage actif" : "<strong>6th validated</strong> · active screening" },
-    { tid: "maob", target: "MAO-B", pillar: "Neuroprotection", setup: "<code>2V5Z + FAD / 9FJT</code>", aurocVal: 0.8550, auroc: "<span class='badge ok'>0.8550 · PASS</span>", boltz: fr ? "En réserve" : "Reserve", outcome: fr ? "<strong>7e validée</strong> · record AUROC" : "<strong>7th validated</strong> · top AUROC" },
-    { tid: "rock2", target: "ROCK2", pillar: fr ? "Fibrose" : "Fibrosis", setup: "<code>8X92 / 7JNT</code>", aurocVal: 0.7605, auroc: "<span class='badge ok'>0.7605 · PASS</span>", boltz: fr ? "En réserve" : "Reserve", outcome: fr ? "<strong>8e validée</strong> · file réserve" : "<strong>8th validated</strong> · reserve queue" },
-    { tid: "sirt2", target: "SIRT2", pillar: "Neuroprotection", setup: "<code>4RMG / 5DY4</code> + <code>NAD+</code>", aurocVal: 0.6921, auroc: "<span class='badge bad'>0.6921 · BLOCKED</span>", boltz: "—", outcome: fr ? "Suspendue (&lt; 0,70)" : "Halted (&lt; 0.70)" },
-    { tid: "cgas", target: "cGAS", pillar: "Inflammaging", setup: "<code>9ELX / 9MDC</code> + <code>Mn²⁺</code>", aurocVal: 0.6437, auroc: "<span class='badge bad'>0.6437 · BLOCKED</span>", boltz: "—", outcome: fr ? "Suspendue (poche ouverte)" : "Halted (open pocket)" },
-    { tid: "usp7", target: "USP7", pillar: fr ? "Sénolytique" : "Senolytic", setup: "<code>5N9T / 6F5H</code>", aurocVal: 0.5464, auroc: "<span class='badge bad'>0.5464 · BLOCKED</span>", boltz: "—", outcome: fr ? "Suspendue (séparation faible)" : "Halted (weak separation)" }
-  ];
-  const packMapB = {};
-  (DATA.lab_packs || []).forEach(lp => { packMapB[lp.target_id] = lp; });
-
-  wrap.innerHTML = `
-    <table style="min-width:720px">
-      <thead>
-        <tr>
-          <th>${fr ? "Cible" : "Target"}</th>
-          <th>${fr ? "Structure &amp; Cofacteur" : "Structure &amp; Cofactor"}</th>
-          <th>${fr ? "Benchmark Vina (0,70)" : "Vina AUROC (0.70 gate)"}</th>
-          <th>${fr ? "Étalon Boltz-2" : "Boltz-2 Control"}</th>
-          <th>${fr ? "Verdict &amp; Pack" : "Outcome &amp; Pack"}</th>
-        </tr>
-      </thead>
-      <tbody>
-        ${rows.map(r => {
-          const pct = Math.max(4, Math.min(100, ((Number(r.aurocVal || 0.5) - 0.5) / 0.5) * 100));
-          const badCls = Number(r.aurocVal || 0) < 0.70 ? "bad" : "";
-          const lp = packMapB[r.tid];
-          const lpBtn = lp ? ` <a class="btn-mini" style="margin-top:6px" href="${escHtml(lp.zip_rel)}">📦 .zip (${lp.size_kb} ${fr ? "Ko" : "KB"})</a>` : "";
-          return `
-          <tr>
-            <td><strong>${escHtml(r.target)}</strong><div class="sub-mini">${r.pillar}</div></td>
-            <td>${r.setup}</td>
-            <td>
-              <div class="auroc-cell">
-                <div>${r.auroc}</div>
-                <div class="auroc-bar" title="Scale 0.50 -> 1.00 | Gate 0.70"><div class="auroc-fill ${badCls}" style="width:${pct.toFixed(1)}%"></div><span class="auroc-tick"></span></div>
-              </div>
-            </td>
-            <td>${escHtml(r.boltz)}</td>
-            <td><div>${r.outcome}</div>${lpBtn}</td>
-          </tr>`;
-        }).join("")}
-      </tbody>
-    </table>`;
-}
-
-function copyBibtex() {
-  const txt = document.getElementById("bibBlock")?.textContent || "";
-  const btn = document.getElementById("copyBibBtn");
-  if (!txt || !navigator.clipboard?.writeText) return;
-  navigator.clipboard.writeText(txt).then(() => {
-    if (btn) {
-      btn.textContent = t("copied");
-      setTimeout(() => { btn.textContent = t("copyBib"); }, 1600);
-    }
-  }).catch(() => {});
-}
-
 function onLangChanged() {
   if (!DATA) return;
   document.getElementById("updatedAt").textContent = t("updatedPrefix") + (DATA.generated_at_utc || "").replace("T"," ").slice(0,19) + " UTC";
   renderLabReady();
   renderPurchasableAndPacks();
-  renderBenchmarks();
 }
 
 function init() {
@@ -2374,7 +2221,6 @@ function init() {
   document.getElementById("updatedAt").textContent = t("updatedPrefix") + (DATA.generated_at_utc || "").replace("T"," ").slice(0,19) + " UTC";
   renderLabReady();
   renderPurchasableAndPacks();
-  renderBenchmarks();
   refreshTargetTotals();
 }
 
@@ -2384,21 +2230,21 @@ window.addEventListener("DOMContentLoaded", init);
 </html>"""
 
 
-def _build_observatory_html() -> str:
+def _build_targets_html() -> str:
     head = _render_head(
-        "3D Explorer — OpenAgingLab",
-        "Inspect validated aging targets, 3D binding poses, 3x2 ns explicit-water MD runs, and AI audit dossiers.",
-        "https://openaginglab.org/observatory.html",
+        "Aging Targets — OpenAgingLab",
+        "Our 8 validated biological aging proteins: mechanism, current top candidate, excluded leads, integrated 3D pocket view, and 11-target matrix.",
+        "https://openaginglab.org/targets.html",
         og_type="website",
         need_3dmol=True,
         redirect_query=False,
     )
-    return head + "\n<body>\n" + _render_nav("observatory") + r"""
+    return head + "\n<body>\n" + _render_nav("targets") + r"""
   <main class="wrap-wide">
     <section class="page-head" style="padding:4px 0 16px;margin-bottom:16px">
       <div>
-        <h1 style="margin:0 0 6px;font-size:clamp(28px,3.2vw,38px)" data-i18n-html="obsPageTitle">Inspect <em>molecules in 3D.</em></h1>
-        <p class="page-lead" style="font-size:15px" data-i18n-html="obsPageLead">Pick a protein target and click any molecule to see how it fits inside the 3D pocket, holds at 37 °C, and scores in AI safety checks.</p>
+        <h1 style="margin:0 0 6px;font-size:clamp(28px,3.2vw,38px)" data-i18n-html="obsPageTitle">Aging <em>targets.</em></h1>
+        <p class="page-lead" style="font-size:15px" data-i18n-html="obsPageLead">Our 8 validated biological proteins: aging role, current top candidate, excluded leads, and integrated molecular inspection.</p>
       </div>
       <div class="sub-mini" id="updatedAt"></div>
     </section>
@@ -2410,6 +2256,7 @@ def _build_observatory_html() -> str:
         <h2 id="targetTitle" style="font-family:var(--serif);font-size:23px;font-weight:500;margin:0 0 8px"></h2>
         <div class="rationale" id="targetRationale"></div>
         <div class="badges" id="targetBadges"></div>
+        <div class="tstatus-grid" id="targetStatusStrip"></div>
         <div class="filter-bar">
           <div class="filter-chips" id="filterChips">
             <button type="button" class="f-chip active" data-filter="all" onclick="setFilter('all')"><span data-i18n="fAll">All</span> <span class="f-count" id="fc-all"></span></button>
@@ -2442,6 +2289,15 @@ def _build_observatory_html() -> str:
       </div>
     </div>
 
+    <section class="sec-block" id="matrix" style="margin-top:34px;margin-bottom:16px">
+      <div class="sec-head">
+        <h2 class="sec-title" data-i18n="benchTitle">Full 11-Target Validation Matrix</h2>
+        <a class="sec-link" href="method.html" data-i18n="benchMethodLink">Method &amp; ≥ 0.70 gate →</a>
+      </div>
+      <p class="sub" style="margin:0 0 14px" data-i18n="benchExplain">Before screening thousands of molecules, each target must score AUROC ≥ 0.70 — proving our simulator reliably separates known drugs from decoys.</p>
+      <div class="tbl-card h-scroll" id="benchmarksWrap"></div>
+    </section>
+
 """ + _render_footer() + r"""
   </main>
 
@@ -2468,8 +2324,11 @@ const LAB_READY_OBS = {
 
 const I18N = mergeI18n({
   en: {
-    obsPageTitle: "Inspect <em>molecules in 3D.</em>",
-    obsPageLead: "Pick a protein target and click any molecule to see how it fits inside the 3D pocket, holds at 37 °C, and scores in AI safety checks.",
+    obsPageTitle: "Aging <em>targets.</em>",
+    obsPageLead: "Our 8 validated biological proteins: aging role, current top candidate, excluded leads, and integrated molecular inspection.",
+    benchTitle: "Full 11-Target Validation Matrix",
+    benchMethodLink: "Method & ≥ 0.70 gate →",
+    benchExplain: "Before screening thousands of molecules, each target must score AUROC ≥ 0.70 — proving our simulator reliably separates known drugs from decoys.",
     fAll: "All",
     fAccessible: "OTC & Approved",
     fValidated: "Validated",
@@ -2492,8 +2351,11 @@ const I18N = mergeI18n({
     noPoseTarget: "No 3D pose available for this target yet."
   },
   fr: {
-    obsPageTitle: "Inspecter les <em>molécules en 3D.</em>",
-    obsPageLead: "Choisissez une cible biologique et cliquez sur une molécule pour voir comment elle s'ajuste en 3D, tient à 37 °C et passe nos vérifications.",
+    obsPageTitle: "Les cibles du <em>vieillissement.</em>",
+    obsPageLead: "Nos 8 protéines actives : rôle contre le vieillissement, meilleur candidat actuel, pistes déjà écartées et inspection moléculaire intégrée.",
+    benchTitle: "Matrice complète des 11 cibles",
+    benchMethodLink: "Méthode & seuil ≥ 0,70 →",
+    benchExplain: "Avant de lancer un criblage, chaque cible doit atteindre un score AUROC ≥ 0,70 : le simulateur doit prouver qu'il sait reconnaître les vrais médicaments connus.",
     fAll: "Tous",
     fAccessible: "Libre-service & Approuvés",
     fValidated: "Validés",
@@ -2530,7 +2392,7 @@ function renderTabs() {
     return `<button class="tab ${i===activeTargetIdx?'active':''}" onclick="selectTarget(${i})">${escHtml(trg.gene)} · ${(trg.docked_count || 0).toLocaleString()}</button>`;
   }).join("");
   const blockedLink = blockedCount > 0
-    ? `<a class="tab" href="results.html#benchmarks" style="opacity:.7;text-decoration:none">${blockedCount} ${escHtml(t("blockedTabsLink"))}</a>`
+    ? `<a class="tab" href="#matrix" style="opacity:.7;text-decoration:none">${blockedCount} ${escHtml(t("blockedTabsLink"))}</a>`
     : "";
   el.innerHTML = buttons + blockedLink;
 }
@@ -2846,6 +2708,74 @@ function updateTargetHeader(trg) {
     ${benchBadge}
     <span class="badge">${escHtml(t("cutoffBadge"))} ${trg.pearl_cutoff} kcal/mol</span>
     ${lpBadge}`;
+
+  const stripEl = document.getElementById("targetStatusStrip");
+  if (stripEl) {
+    const tid = trg.target_id;
+    const top = trg.top_clinical;
+    const b2 = DATA.boltz2_summary || {};
+    const fmtPct = (p) => `${(Number(p) * 100).toFixed(1).replace(".", fr ? "," : ".")}${fr ? " %" : "%"}`;
+
+    let topHtml = "";
+    if (top && top.name) {
+      const phTxt = top.phase ? ` · ${formatPhaseLabel(top.phase, fr)}` : "";
+      const b2Txt = top.boltz2_prob != null ? ` · Boltz-2 ${fmtPct(top.boltz2_prob)}` : "";
+      const mdOk = String(top.md_verdict || "").startsWith("STABLE");
+      const mdTxt = (!top.boltz2_prob && mdOk) ? (fr ? " · Stable 37 °C" : " · Stable 37 °C") : "";
+      const canFocus = Boolean(top.id && DATA.poses && DATA.poses[top.id]);
+      const nameNode = canFocus
+        ? `<a href="#viewerPanel" onclick="showPose('${escHtml(tid)}','${escHtml(top.id)}',true);return false;" style="color:var(--accent-dark);font-weight:700;text-decoration:none">${escHtml(top.name)}</a>`
+        : `<strong>${escHtml(top.name)}</strong>`;
+      topHtml = `<div class="tstatus-box ok">
+        <div class="tstatus-k">${fr ? "Top candidat actuel" : "Current top candidate"}</div>
+        <div>${nameNode}${escHtml(phTxt + b2Txt + mdTxt)}</div>
+      </div>`;
+    } else {
+      topHtml = `<div class="tstatus-box">
+        <div class="tstatus-k">${fr ? "Top candidat actuel" : "Current top candidate"}</div>
+        <div>${fr ? "Tri 3D des compléments & médicaments en cours" : "3D sweep of OTC & clinical drugs in progress"}</div>
+      </div>`;
+    }
+
+    const negNames = [];
+    const seenNeg = new Set();
+    const pushNeg = (label) => {
+      const clean = String(label || "").trim();
+      const key = clean.toLowerCase();
+      if (!clean || seenNeg.has(key)) return;
+      seenNeg.add(key);
+      negNames.push(clean);
+    };
+    (b2.safety_excluded || []).forEach(x => {
+      if (x.target_id === tid) pushNeg(`${x.name} (${fmtPct(x.p_bind)}, ${fr ? "écartée" : "excluded"})`);
+    });
+    (b2.negatives || []).forEach(x => {
+      if (x.target_id === tid) pushNeg(`${x.name} (${fmtPct(x.p_bind)})`);
+    });
+    if (tid === "15pgdh") pushNeg("filgotinib (31,1 %)");
+    const clinRej = (trg.pearls || []).filter(p => isRowClinical(p) && p.audit_verdict === "REJECTED_CLINICAL_SAFETY");
+    clinRej.forEach(p => pushNeg(p.name));
+
+    const extraNotes = [];
+    if (tid === "cd38") extraNotes.push(fr ? "vague BroadHub 0/8" : "BroadHub wave 0/8");
+    if (tid === "nlrp3") extraNotes.push(fr ? "vague 2 0/8" : "Wave 2 0/8");
+
+    let minedTxt = fr ? "Aucune piste écartée pour l'instant" : "No excluded clinical leads yet";
+    if (negNames.length > 0) {
+      const shown = negNames.slice(0, 3).map(escHtml).join(", ");
+      const rest = negNames.length - 3;
+      const moreTxt = rest > 0 ? (fr ? ` (+${rest} autres écartées)` : ` (+${rest} more excluded)`) : "";
+      const noteTxt = extraNotes.length ? ` · ${extraNotes.map(escHtml).join(", ")}` : "";
+      minedTxt = `${shown}${escHtml(moreTxt)}${noteTxt}`;
+    } else if (extraNotes.length) {
+      minedTxt = extraNotes.map(escHtml).join(", ");
+    }
+
+    stripEl.innerHTML = topHtml + `<div class="tstatus-box">
+      <div class="tstatus-k">${fr ? "Pistes déjà écartées / minées" : "Excluded & mined leads"}</div>
+      <div>${minedTxt}</div>
+    </div>`;
+  }
 }
 
 function selectTarget(idx, requestedMol = "") {
@@ -3146,10 +3076,10 @@ function showPose(tid, poseId, fromUser = false) {
 }
 
 function sharePoseLink(tid, poseId) {
-  const url = `${getSiteBase()}/observatory.html?target=${encodeURIComponent(tid)}&mol=${encodeURIComponent(poseId)}`;
+  const url = `${getSiteBase()}/targets.html?target=${encodeURIComponent(tid)}&mol=${encodeURIComponent(poseId)}`;
   try {
     if (window.location.protocol === "http:" || window.location.protocol === "https:") {
-      window.history.replaceState(null, "", `observatory.html?target=${encodeURIComponent(tid)}&mol=${encodeURIComponent(poseId)}`);
+      window.history.replaceState(null, "", `targets.html?target=${encodeURIComponent(tid)}&mol=${encodeURIComponent(poseId)}`);
     }
   } catch (_e) {}
   const btn = document.getElementById("sharePoseBtn");
@@ -3158,6 +3088,72 @@ function sharePoseLink(tid, poseId) {
       if (btn) { btn.textContent = t("copied"); setTimeout(() => { btn.textContent = t("btnSharePose"); }, 1800); }
     });
   }
+}
+
+function renderBenchmarks() {
+  const wrap = document.getElementById("benchmarksWrap");
+  if (!wrap || !DATA) return;
+  const fr = (activeLang === "fr");
+  const byTid = new Map((DATA.targets || []).map(x => [x.target_id, x]));
+  const liveOutcome = (tid, fallbackFr, fallbackEn) => {
+    const trg = byTid.get(tid);
+    if (!trg) return fr ? fallbackFr : fallbackEn;
+    const dN = Number(trg.docked_count || 0).toLocaleString();
+    const top = trg.top_clinical;
+    if (top && top.name) {
+      return `<strong>${escHtml(top.name)}</strong> · ${dN} ${fr ? "testées" : "tested"}`;
+    }
+    return `${dN} ${fr ? "testées" : "tested"}`;
+  };
+  const rows = [
+    { tid: "15pgdh", target: "15-PGDH", pillar: fr ? "Régénération musculaire" : "Muscle regeneration", setup: "<code>9PFL / 9PFM</code> + <code>NAD+</code>", aurocVal: 0.7679, auroc: "<span class='badge ok'>0.7679 · PASS</span>", boltz: "SW033291: 93.6% · losmapimod: 86.6%", outcome: "<strong>losmapimod</strong> (Phase 3 · CAS 585543-15-3)" },
+    { tid: "nlrp3", target: "NLRP3", pillar: fr ? "Inflammation chronique" : "Chronic inflammation", setup: "<code>7ALV / 7PZC</code> + <code>ADP</code>", aurocVal: 0.7192, auroc: "<span class='badge ok'>0.7192 · PASS</span>", boltz: "MCC950 (+ADP): 69.0%", outcome: liveOutcome("nlrp3", "Criblage actif", "Active sweep") },
+    { tid: "cd38", target: "CD38", pillar: fr ? "Énergie cellulaire (NAD+)" : "Cellular energy (NAD+)", setup: "<code>4XJT+NA7 / 4XJS+HSX</code>", aurocVal: 0.7128, auroc: "<span class='badge ok'>0.7128 · PASS</span>", boltz: "78c: 87.8%", outcome: liveOutcome("cd38", "Criblage actif", "Active sweep") },
+    { tid: "nnmt", target: "NNMT", pillar: fr ? "Métabolisme & NAD+" : "Metabolism & NAD+", setup: "<code>9GVW / 9GVM</code> + <code>SAH</code>", aurocVal: 0.8320, auroc: "<span class='badge ok'>0.8320 · PASS</span>", boltz: fr ? "En cours" : "Pending", outcome: liveOutcome("nnmt", "Criblage actif", "Active sweep") },
+    { tid: "hsd11b1", target: "11β-HSD1", pillar: fr ? "Cortisol & stress" : "Cortisol & stress", setup: "<code>3TFQ / 2RBE</code> + <code>NADPH</code>", aurocVal: 0.8500, auroc: "<span class='badge ok'>0.8500 · PASS</span>", boltz: "CTRL 78.0%", outcome: liveOutcome("hsd11b1", "Criblage actif", "Active sweep") },
+    { tid: "ephx2", target: "sEH (EPHX2)", pillar: fr ? "Inflammation vasculaire" : "Vascular inflammation", setup: "<code>8QZD / 8S77</code>", aurocVal: 0.7658, auroc: "<span class='badge ok'>0.7658 · PASS</span>", boltz: "Sorafenib: 83.3%", outcome: liveOutcome("ephx2", "Criblage actif", "Active sweep") },
+    { tid: "maob", target: "MAO-B", pillar: fr ? "Vieillissement cérébral" : "Brain aging", setup: "<code>2V5Z + FAD / 9FJT</code>", aurocVal: 0.8550, auroc: "<span class='badge ok'>0.8550 · PASS</span>", boltz: "Safinamide: 87.9% · xaliproden: 62.7%", outcome: liveOutcome("maob", "Criblage actif", "Active sweep") },
+    { tid: "rock2", target: "ROCK2", pillar: fr ? "Fibrose & vaisseaux" : "Fibrosis & vessels", setup: "<code>8X92 / 7JNT</code>", aurocVal: 0.7605, auroc: "<span class='badge ok'>0.7605 · PASS</span>", boltz: "KD025: 42.8%", outcome: liveOutcome("rock2", "Criblage actif", "Active sweep") },
+    { tid: "sirt2", target: "SIRT2", pillar: fr ? "Neuroprotection" : "Neuroprotection", setup: "<code>4RMG / 5DY4</code> + <code>NAD+</code>", aurocVal: 0.6921, auroc: "<span class='badge bad'>0.6921 · BLOCKED</span>", boltz: "—", outcome: fr ? "Suspendue (&lt; 0,70)" : "Halted (&lt; 0.70)" },
+    { tid: "cgas", target: "cGAS", pillar: fr ? "Inflammation sénescente" : "Inflammaging", setup: "<code>9ELX / 9MDC</code> + <code>Mn²⁺</code>", aurocVal: 0.6437, auroc: "<span class='badge bad'>0.6437 · BLOCKED</span>", boltz: "—", outcome: fr ? "Suspendue (poche ouverte)" : "Halted (open pocket)" },
+    { tid: "usp7", target: "USP7", pillar: fr ? "Sénolytique" : "Senolytic", setup: "<code>5N9T / 6F5H</code>", aurocVal: 0.5464, auroc: "<span class='badge bad'>0.5464 · BLOCKED</span>", boltz: "—", outcome: fr ? "Suspendue (séparation faible)" : "Halted (weak separation)" }
+  ];
+  const packMapB = {};
+  (DATA.lab_packs || []).forEach(lp => { packMapB[lp.target_id] = lp; });
+
+  wrap.innerHTML = `
+    <table style="min-width:720px">
+      <thead>
+        <tr>
+          <th>${fr ? "Cible" : "Target"}</th>
+          <th>${fr ? "Structure &amp; Cofacteur" : "Structure &amp; Cofactor"}</th>
+          <th>${fr ? "Benchmark Vina (0,70)" : "Vina AUROC (0.70 gate)"}</th>
+          <th>${fr ? "Étalon Boltz-2" : "Boltz-2 Control"}</th>
+          <th>${fr ? "Piste actuelle &amp; Pack" : "Current Status &amp; Pack"}</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${rows.map(r => {
+          const pct = Math.max(4, Math.min(100, ((Number(r.aurocVal || 0.5) - 0.5) / 0.5) * 100));
+          const badCls = Number(r.aurocVal || 0) < 0.70 ? "bad" : "";
+          const lp = packMapB[r.tid];
+          const lpBtn = lp ? ` <a class="btn-mini" style="margin-top:6px" href="${escHtml(lp.zip_rel)}">📦 .zip (${lp.size_kb} ${fr ? "Ko" : "KB"})</a>` : "";
+          return `
+          <tr>
+            <td><strong>${escHtml(r.target)}</strong><div class="sub-mini">${r.pillar}</div></td>
+            <td>${r.setup}</td>
+            <td>
+              <div class="auroc-cell">
+                <div>${r.auroc}</div>
+                <div class="auroc-bar" title="Scale 0.50 -> 1.00 | Gate 0.70"><div class="auroc-fill ${badCls}" style="width:${pct.toFixed(1)}%"></div><span class="auroc-tick"></span></div>
+              </div>
+            </td>
+            <td>${escHtml(r.boltz)}</td>
+            <td><div>${r.outcome}</div>${lpBtn}</td>
+          </tr>`;
+        }).join("")}
+      </tbody>
+    </table>`;
 }
 
 function onLangChanged() {
@@ -3171,6 +3167,7 @@ function onLangChanged() {
     renderTable();
     if (selectedPoseId && DATA.poses[selectedPoseId]) showPose(curTarget.target_id, selectedPoseId, false);
   }
+  renderBenchmarks();
 }
 
 function init() {
@@ -3188,6 +3185,7 @@ function init() {
   renderAutobalanceBar();
   renderTabs();
   selectTarget(startIdx, reqMol || "");
+  renderBenchmarks();
   refreshTargetTotals();
 }
 
@@ -3298,7 +3296,7 @@ def _build_method_html() -> str:
       <div class="panel" style="margin-bottom:0">
         <h2 class="sec-title" style="font-size:23px;margin-bottom:8px" id="discTitle" data-i18n="discTitle">Why 3 out of 11 targets stay blocked</h2>
         <p class="sub" style="margin:0 0 12px" data-i18n="discDesc">Targets only unlock volunteer CPU screening when AutoDock Vina achieves blind AUROC ≥ 0.70 (p &lt; 0.01) separating known ChEMBL actives from matched decoys.</p>
-        <a class="sec-link" href="results.html#benchmarks" data-i18n="discLink">View full 11-target matrix →</a>
+        <a class="sec-link" href="targets.html#matrix" data-i18n="discLink">View full 11-target matrix →</a>
       </div>
       <div class="panel" style="margin-bottom:0">
         <h2 class="sec-title" style="font-size:23px;margin-bottom:8px" data-i18n="limTitle">What computers cannot prove alone</h2>
@@ -3346,6 +3344,57 @@ def _build_method_html() -> str:
       </div>
     </div>
 
+    <section class="sec-block" id="cite" style="margin-top:32px;margin-bottom:16px">
+      <div class="two-col">
+        <div class="panel" style="margin-bottom:0">
+          <div class="sec-head" style="margin-bottom:8px">
+            <h2 class="sec-title" style="font-size:23px" data-i18n="citeTitle">Cite OpenAgingLab</h2>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <a class="btn-mini" href="https://doi.org/10.5281/zenodo.25068724" target="_blank" rel="noopener noreferrer">DOI 10.5281/zenodo.25068724 ↗</a>
+              <a class="btn-mini" href="https://github.com/MrZaow/open-aging-dock/blob/main/CITATION.cff" target="_blank" rel="noopener noreferrer">CITATION.cff ↗</a>
+            </div>
+          </div>
+          <pre class="bib-pre" id="bibBlock">@software{OpenAgingLab_2026,
+  title     = {OpenAgingLab: Distributed Physics &amp; AI Aging Drug Discovery},
+  author    = {Robin Lespagnard and OpenAgingLab Contributors},
+  year      = {2026},
+  version   = {v1.0.0},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25068724},
+  url       = {https://doi.org/10.5281/zenodo.25068724},
+  license   = {MIT (code) / CC0-1.0 (data)}
+}</pre>
+          <button type="button" class="btn-secondary" id="copyBibBtn" onclick="copyBibtex()" data-i18n="copyBib">Copy BibTeX</button>
+        </div>
+
+        <div class="panel" style="margin-bottom:0;display:flex;flex-direction:column;justify-content:space-between;gap:14px">
+          <div>
+            <h2 class="sec-title" style="font-size:23px;margin-bottom:8px" data-i18n="proposeTitle">Have an assay for an aging target?</h2>
+            <p class="sub" style="margin:0 0 12px" data-i18n="proposeDesc">Send us a UniProt/PDB ID and 1–2 reference inhibitors. We run blind AUROC calibration and distributed virtual screening for free — academic labs keep full experimental leadership and open co-authorship.</p>
+            <p class="sub-mini" style="margin:0" data-i18n="charterMini">Code MIT · Data &amp; structures CC0 1.0 · Zero patent claims · Open co-authorship.</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn-primary" href="mailto:contact@openaginglab.org?subject=OpenAgingLab%20Target%20Proposal" data-i18n="proposeBtn">Propose a target (Email) →</a>
+            <a class="btn-secondary" href="join.html" data-i18n="contribBtn">Contribute compute</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec-block" id="about" style="margin-bottom:16px">
+      <div class="panel" style="margin-bottom:0">
+        <h2 class="sec-title" style="font-size:23px;margin-bottom:10px" data-i18n="aboutTitle">About this initiative &amp; open licensing</h2>
+        <p class="sub" style="margin:0 0 14px;line-height:1.65" data-i18n-html="aboutBodyHtml">OpenAgingLab is an independent citizen open-science initiative founded in <strong>Liège, Belgium</strong> by <strong>Robin Lespagnard</strong> (<a href="https://x.com/RobinLespagnard" target="_blank" rel="noopener noreferrer" style="color:var(--accent-dark);font-weight:600;text-decoration:none">@RobinLespagnard</a>), with zero commercial backing or patent claims. Software is licensed under <strong>MIT</strong>, and all molecular structures, 3D poses, Lab Packs, and negative benchmark data are released into the public domain under <strong>CC0 1.0</strong> — freely usable for university MSc/PhD projects, wet-lab assays, and co-authored publications without IP friction. Earlier experimental <em>de novo</em> chemistry waves remain archived in release <strong>v1.0.0</strong>.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn-mini" href="mailto:contact@openaginglab.org">contact@openaginglab.org</a>
+          <a class="btn-mini" href="https://x.com/RobinLespagnard" target="_blank" rel="noopener noreferrer">X (@RobinLespagnard) ↗</a>
+          <a class="btn-mini" href="https://doi.org/10.5281/zenodo.25068724" target="_blank" rel="noopener noreferrer">Zenodo DOI 10.5281/zenodo.25068724 ↗</a>
+          <a class="btn-mini" href="https://github.com/MrZaow/open-aging-dock" target="_blank" rel="noopener noreferrer">GitHub (@MrZaow/open-aging-dock) ↗</a>
+          <a class="btn-mini" href="https://github.com/MrZaow/open-aging-dock/blob/main/CITATION.cff" target="_blank" rel="noopener noreferrer">CITATION.cff ↗</a>
+        </div>
+      </div>
+    </section>
+
 """ + _render_footer() + r"""
   </main>
 
@@ -3358,7 +3407,7 @@ const I18N = mergeI18n({
     f1Title: "0.70 Reliability Gate (AUROC)",
     f1Desc: "Proves the 3D simulator spots real drugs before volunteer PCs start.",
     f2Title: "3D Fit & Efficiency (Vina + LE)",
-    f2Desc: "Volunteer PCs screen 9,120 OTC supplements & human drugs; every hit is re-run in CI.",
+    f2Desc: "Volunteer PCs screen 9,500+ OTC supplements & human drugs; every hit is re-run in CI.",
     f3Title: "Clinical Feasibility & Safety (AI + PK)",
     f3Desc: "PubMed novelty, human Cmax/dose fit, chronic vs intermittent safety & CAS vendor access.",
     f4Title: "37 °C Water Test (3×2 ns MD)",
@@ -3388,15 +3437,24 @@ const I18N = mergeI18n({
     limLink: "Open Wet-Lab Ledger →",
     deepTitle: "Technical details",
     acc1Title: "01 · What actually runs on contributor CPUs & GPUs (CI re-verified)",
-    acc1Body: "<strong>CPU (AutoDock Vina 1.2.7 + Vinardo):</strong> Multi-conformation docking of 9,120 accessible compounds — Priority #1 OTC supplements &amp; FDA GRAS bioactives (772), then Approved (2,281) &amp; Phase 1–3 human drugs (6,067), leaving 2 cores free. Hits must clear the Q25 active affinity cutoff with ≥ 6 pocket contacts and ≥ 1 polar H-bond, and every hit is re-docked independently from scratch in GitHub Actions CI.<br><br><strong>GPU (OpenMM 310 K):</strong> Runs on NVIDIA, AMD, or Apple Silicon GPUs, prioritizing OTC &amp; approved repurposing hits first and escalating from 50 ps triage to 3×2 ns explicit TIP3P water + 150 mM NaCl replicates with OBC2 MM-GBSA interaction energy and H-bond occupancy.",
-    acc2Title: "02 · Self-balancing 9-tier AI grid & 3-gate target discovery",
+    acc1Body: "<strong>CPU (AutoDock Vina 1.2.7 + Vinardo):</strong> Multi-conformation docking of 9,500+ accessible compounds — Priority #1 OTC supplements &amp; FDA GRAS bioactives (1,189), then Approved (2,281) &amp; Phase 1–3 human drugs (6,067), leaving 2 cores free. Hits must clear the Q25 active affinity cutoff with ≥ 6 pocket contacts and ≥ 1 polar H-bond, and every hit is re-docked independently from scratch in GitHub Actions CI.<br><br><strong>GPU (OpenMM 310 K):</strong> Runs on NVIDIA, AMD, or Apple Silicon GPUs, prioritizing OTC &amp; approved repurposing hits first and escalating from 50 ps triage to 3×2 ns explicit TIP3P water + 150 mM NaCl replicates with OBC2 MM-GBSA interaction energy and H-bond occupancy.",
+    acc2Title: "02 · Self-balancing 11-tier AI grid & 3-gate target discovery",
     acc2Body: "AI agents work via pure HTTP (<code>next_tasks.json</code> &amp; <code>join.txt</code>). Clinical &amp; OTC hits are audited first for PubMed novelty, human oral bioavailability (%F / gut-liver first-pass vs phytosome or derivative delivery), human unbound <code>Cmax</code>/dose realism, chronic daily vs intermittent pulse safety (hERG/DILI/black-box), and CAS vendor availability.<br><br>Every new target must pass 2 independent peer reviews (catching cytotoxic traps like NAMPT or covalent traps like SARM1) plus a blind CI AUROC ≥ 0.70 benchmark before opening to CPU workers.",
     acc3Title: "03 · Validated (8), Blocked (3) & Blacklisted (5) targets",
     acc3Body: "<strong>Validated (8):</strong> <code>15-PGDH</code> (0.7679), <code>NLRP3</code> (0.7192), <code>CD38</code> (0.7128), <code>NNMT</code> (0.8320), <code>11β-HSD1</code> (0.8500), <code>sEH / EPHX2</code> (0.7658), <code>MAO-B</code> (0.8550), <code>ROCK2</code> (0.7605).<br><strong>Blocked (3):</strong> <code>SIRT2</code> (0.6921), <code>cGAS</code> (0.6437), <code>USP7</code> (0.5464).<br><strong>Blacklisted traps (5):</strong> <code>NAMPT</code> (cytotoxic), <code>SARM1</code> (0.0510), <code>IDO1</code> (0.6316), <code>GSK3B</code> (0.4715), <code>TYK2</code> (0.6947).",
     ctaTitle: "Ready to help test the next targets?",
     ctaSub: "Point your AI agent or computer at the grid in 10 seconds, or download a Lab Pack.",
     ctaJoin: "Contribute (CPU · GPU · AI) →",
-    ctaLabs: "Candidates & Lab Packs"
+    ctaLabs: "Candidates & Lab Packs",
+    citeTitle: "Cite OpenAgingLab",
+    copyBib: "Copy BibTeX",
+    proposeTitle: "Have an assay for an aging target?",
+    proposeDesc: "Send us a UniProt/PDB ID and 1–2 reference inhibitors. We run blind AUROC calibration and distributed virtual screening for free — academic labs keep full experimental leadership and open co-authorship.",
+    charterMini: "Code MIT · Data & structures CC0 1.0 · Zero patent claims · Open co-authorship.",
+    proposeBtn: "Propose a target (Email) →",
+    contribBtn: "Contribute compute",
+    aboutTitle: "About this initiative & open licensing",
+    aboutBodyHtml: "OpenAgingLab is an independent citizen open-science initiative founded in <strong>Liège, Belgium</strong> by <strong>Robin Lespagnard</strong> (<a href='https://x.com/RobinLespagnard' target='_blank' rel='noopener noreferrer' style='color:var(--accent-dark);font-weight:600;text-decoration:none'>@RobinLespagnard</a>), with zero commercial backing or patent claims. Software is licensed under <strong>MIT</strong>, and all molecular structures, 3D poses, Lab Packs, and negative benchmark data are released into the public domain under <strong>CC0 1.0</strong> — freely usable for university MSc/PhD projects, wet-lab assays, and co-authored publications without IP friction. Earlier experimental <em>de novo</em> chemistry waves remain archived in release <strong>v1.0.0</strong>."
   },
   fr: {
     mTitle: "Physique d'abord. <em>Contre-vérification IA ensuite.</em>",
@@ -3404,7 +3462,7 @@ const I18N = mergeI18n({
     f1Title: "Fiabilité prouvée (AUROC ≥ 0,70)",
     f1Desc: "2 revues IA + test en aveugle sur médicaments connus avant d'ouvrir le criblage.",
     f2Title: "Ajustement 3D (Vina + Vinardo)",
-    f2Desc: "Les PC volontaires criblent 9 120 compléments libre-service & médicaments humains, re-vérifiés en CI.",
+    f2Desc: "Les PC volontaires criblent 9 500+ compléments libre-service & médicaments humains, re-vérifiés en CI.",
     f3Title: "Faisabilité clinique & sécurité (IA + PK)",
     f3Desc: "Nouveauté PubMed, biodisponibilité orale, dose/Cmax, usage chronique vs cure courte & CAS.",
     f4Title: "Stabilité à 37 °C (MD 3×2 ns)",
@@ -3434,17 +3492,38 @@ const I18N = mergeI18n({
     limLink: "Ouvrir le Registre paillasse →",
     deepTitle: "Détails techniques",
     acc1Title: "01 · Ce qui tourne sur les CPU & GPU contributeurs (re-vérifié en CI)",
-    acc1Body: "<strong>CPU (AutoDock Vina 1.2.7 + Vinardo) :</strong> Docking multi-conformations de 9 120 molécules accessibles — Priorité n°1 compléments &amp; bioactifs GRAS libre-service (772), puis médicaments approuvés (2 281) &amp; Phase 1–3 (6 067), en laissant 2 cœurs libres. Chaque perle dépasse le seuil Q25 et est re-dockée de zéro en CI.<br><br><strong>GPU (OpenMM 310 K) :</strong> Sur NVIDIA, AMD ou Apple Silicon, priorité aux compléments &amp; médicaments approuvés avec escalade de 50 ps vers 3×2 ns en eau explicite TIP3P + NaCl 150 mM et MM-GBSA (OBC2).",
-    acc2Title: "02 · Grille IA auto-équilibrée en 9 tiers & découverte en 3 portes",
+    acc1Body: "<strong>CPU (AutoDock Vina 1.2.7 + Vinardo) :</strong> Docking multi-conformations de 9 500+ molécules accessibles — Priorité n°1 compléments &amp; bioactifs GRAS libre-service (1 189), puis médicaments approuvés (2 281) &amp; Phase 1–3 (6 067), en laissant 2 cœurs libres. Chaque perle dépasse le seuil Q25 et est re-dockée de zéro en CI.<br><br><strong>GPU (OpenMM 310 K) :</strong> Sur NVIDIA, AMD ou Apple Silicon, priorité aux compléments &amp; médicaments approuvés avec escalade de 50 ps vers 3×2 ns en eau explicite TIP3P + NaCl 150 mM et MM-GBSA (OBC2).",
+    acc2Title: "02 · Grille IA auto-équilibrée en 11 tiers & découverte en 3 portes",
     acc2Body: "Les agents travaillent en pur HTTP (<code>next_tasks.json</code> &amp; <code>join.txt</code>). Chaque piste clinique ou complément est auditée en priorité sur la nouveauté PubMed, la biodisponibilité orale réelle (%F, premier passage hépatique vs phytosome/dérivé), le <code>Cmax</code>/dose humaine, l'usage chronique vs cure courte (hERG/DILI) et l'accès CAS.<br><br>Toute nouvelle cible exige 2 peer-reviews indépendants puis un benchmark aveugle CI AUROC ≥ 0,70 avant d'être ouverte au criblage.",
     acc3Title: "03 · Cibles validées (8), bloquées (3) & blacklistées (5)",
     acc3Body: "<strong>Validées (8) :</strong> <code>15-PGDH</code> (0,7679), <code>NLRP3</code> (0,7192), <code>CD38</code> (0,7128), <code>NNMT</code> (0,8320), <code>11β-HSD1</code> (0,8500), <code>sEH / EPHX2</code> (0,7658), <code>MAO-B</code> (0,8550), <code>ROCK2</code> (0,7605).<br><strong>Bloquées (3) :</strong> <code>SIRT2</code> (0,6921), <code>cGAS</code> (0,6437), <code>USP7</code> (0,5464).<br><strong>Blacklistées (5) :</strong> <code>NAMPT</code> (cytotoxique), <code>SARM1</code> (0,0510), <code>IDO1</code> (0,6316), <code>GSK3B</code> (0,4715), <code>TYK2</code> (0,6947).",
     ctaTitle: "Envie d'aider sur les prochaines cibles ?",
     ctaSub: "Branchez votre agent IA ou votre ordinateur en 10 secondes, ou téléchargez un Pack Labo.",
     ctaJoin: "Contribuer (CPU · GPU · IA) →",
-    ctaLabs: "Candidats & Packs Labo"
+    ctaLabs: "Candidats & Packs Labo",
+    citeTitle: "Citer OpenAgingLab",
+    copyBib: "Copier BibTeX",
+    proposeTitle: "Vous avez un essai sur une protéine du vieillissement ?",
+    proposeDesc: "Envoyez-nous un ID UniProt/PDB et 1–2 inhibiteurs étalons. Nous lançons gratuitement la calibration AUROC et le criblage — le labo partenaire garde le leadership expérimental et le co-autorat.",
+    charterMini: "Code MIT · Données & structures CC0 1.0 · Zéro brevet · Co-autorat ouvert.",
+    proposeBtn: "Proposer une cible (Email) →",
+    contribBtn: "Contribuer au calcul",
+    aboutTitle: "À propos de l'initiative & licences ouvertes",
+    aboutBodyHtml: "OpenAgingLab est une initiative citoyenne et indépendante de science ouverte fondée à <strong>Liège (Belgique)</strong> par <strong>Robin Lespagnard</strong> (<a href='https://x.com/RobinLespagnard' target='_blank' rel='noopener noreferrer' style='color:var(--accent-dark);font-weight:600;text-decoration:none'>@RobinLespagnard</a>), sans financement commercial ni conflit d'intérêt. Le code est publié sous licence <strong>MIT</strong>, et toutes les structures moléculaires, poses 3D, Packs Labo et résultats négatifs sont versés dans le domaine public (<strong>CC0 1.0</strong>) — librement utilisables par les universités (mémoires, thèses, essais paillasse, co-publications) sans aucun blocage de propriété intellectuelle. Les premières pistes expérimentales de chimie <em>de novo</em> restent archivées dans la release <strong>v1.0.0</strong>."
   }
 });
+
+function copyBibtex() {
+  const txt = document.getElementById("bibBlock")?.textContent || "";
+  const btn = document.getElementById("copyBibBtn");
+  if (!txt || !navigator.clipboard?.writeText) return;
+  navigator.clipboard.writeText(txt).then(() => {
+    if (btn) {
+      btn.textContent = t("copied");
+      setTimeout(() => { btn.textContent = t("copyBib"); }, 1600);
+    }
+  }).catch(() => {});
+}
 
 function onLangChanged() {
   if (DATA && DATA.summary) {
@@ -3943,6 +4022,23 @@ window.addEventListener("DOMContentLoaded", init);
 </html>"""
 
 
+def _build_observatory_redirect_html() -> str:
+    return """<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aging Targets — OpenAgingLab</title>
+  <link rel="canonical" href="https://openaginglab.org/targets.html" />
+  <meta http-equiv="refresh" content="0; url=targets.html" />
+  <script>location.replace("targets.html" + (location.search || "") + (location.hash || ""));</script>
+</head>
+<body style="font-family:system-ui,sans-serif;padding:40px;color:#111827">
+  <p>Redirecting to <a href="targets.html" style="color:#047857;font-weight:600">Aging Targets</a>…</p>
+</body>
+</html>"""
+
+
 def _build_wetlab_redirect_html() -> str:
     return """<!DOCTYPE html>
 <html lang="en">
@@ -3961,13 +4057,14 @@ def _build_wetlab_redirect_html() -> str:
 
 
 def write_all_pages(docs_dir: Path, desk_url: str, desk_key: str) -> None:
-    """Render all 5 OpenAgingLab pages plus wetlab.html compatibility redirect."""
+    """Render all 5 OpenAgingLab pages plus observatory.html & wetlab.html compatibility redirects."""
     docs_dir.mkdir(parents=True, exist_ok=True)
     _write_finalist_2d_svgs(docs_dir)
     pages = {
         "index.html": _build_index_html(),
+        "targets.html": _build_targets_html(),
         "results.html": _build_results_html(),
-        "observatory.html": _build_observatory_html(),
+        "observatory.html": _build_observatory_redirect_html(),
         "method.html": _build_method_html(),
         "join.html": _build_join_html(),
         "wetlab.html": _build_wetlab_redirect_html(),
