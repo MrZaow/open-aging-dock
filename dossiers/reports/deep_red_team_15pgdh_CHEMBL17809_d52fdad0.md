@@ -1,0 +1,6 @@
+<!-- task_key=deep_red_team:15pgdh_CHEMBL17809 | type=deep_red_team | verdict=CONFIRMED | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Deep Red-Team Audit: `15pgdh_CHEMBL17809` (`CID 14548131`)
+- **Close-Analog & Off-Target Advantage (`CHEMBL1124479`)**: Unlike the `2-quinolyl` `275 nM CysLT1` series (`CHEMBL19136`), switching to the **`3-quinolyl` meta-triflamide `1,1,1-trifluoro-N-[3-(quinolin-3-ylmethoxy)phenyl]methanesulfonamide` completely abolishes `Cysteinyl leukotriene receptor` inhibition (`-3.0%`!)** with zero known nanomolar off-targets across parent and neighbors (`CHEMBL17774` quinoxaline 73.1%, `ALogP 3.47`; `CHEMBL277748` naphthalene 74.0%).
+- **Physicochemical & Mechanistic Watchout**: Acidic lipophilic `-NHSO2CF3` triflamide (`pKa ~4-5`, `ALogP 4.08`, `QED 0.72`) serves as a non-hydrolyzable carboxylic acid isostere contacting `GLN148_A`, though lipophilic protonophores warrant an early **mitochondrial uncoupling (Seahorse / HepG2 Gal/Glu)** screen alongside backup `CHEMBL17774` (`ALogP 3.47`).
+- **Conclusion (`CONFIRMED`)**: Cleanest quinoline-ether 15-PGDH lead (`CysLT`-free); profile `15-PGDH IC50` + `CHEMBL17774`.

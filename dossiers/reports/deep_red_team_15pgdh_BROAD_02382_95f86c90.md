@@ -1,0 +1,6 @@
+<!-- task_key=deep_red_team:15pgdh_BROAD_02382 | type=deep_red_team | verdict=PATENT_BLOCK | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Deep Red-Team Audit: `15pgdh_BROAD_02382` (**KD025 / Belumosudil**)
+- **Patent & Regulatory Status (`PATENT_BLOCK`)**: `BROAD_02382` (`CID 11950170`, `CAS 911417-87-3`) matches **Belumosudil** (`CHEMBL2005186` / `CHEMBL4802130` mesylate), an FDA-approved (`Phase 4`, Rezurock) selective `ROCK2` inhibitor commercialized by Kadmon/Sanofi with active Orange Book composition-of-matter and method-of-use patent protection.
+- **Pharmacology & Physicochemical Risks**: Potent systemic `ROCK2` kinase inhibition (vasodilation/hypotension, cytopenias, hepatotoxicity monitoring) overshadows unverified `15-PGDH` binding (`ALK >1,259 nM`, `SYK/JAK2 >1,585 nM`, `CHEMBL1201862`). Low drug-likeness (`QED = 0.33`, `ALogP = 4.82`) and missing OpenMM MD (`md = null`).
+- **Conclusion (`PATENT_BLOCK`)**: Use only as a non-exclusive clinical benchmark or scaffold-hop the indazole-quinazoline hinge binder to abolish `ROCK2` kinase inhibition and establish independent FTO.

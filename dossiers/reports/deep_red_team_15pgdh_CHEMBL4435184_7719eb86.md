@@ -1,0 +1,6 @@
+<!-- task_key=deep_red_team:15pgdh_CHEMBL4435184 | type=deep_red_team | verdict=CONFIRMED | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Deep Red-Team Audit: `15pgdh_CHEMBL4435184` (`CID 71725026` / `KUC113711N`)
+- **Close-Analog Selectivity Cliff (`CHEMBL4402608`, `CHEMBL5729677`)**: `[4-[2-(4-ethylphenoxy)ethyl]piperazin-1-yl]-(1H-indol-2-yl)methanone` has clean `>50,000 nM D2` selectivity and weak `D3 EC50 = 1,600 nM`, **while neighboring shorter methoxy/methyl ethers boost D3 potency** (`CHEMBL4476784` `4-OMe`, 81.5%, `D3 = 38-520 nM`; `CHEMBL4461237` `4-Me`, `151 nM`). Critically, **para-ethoxy swap `CHEMBL4442016` (84.9% similarity) completely abolishes both `D3` and `D2` (`EC50/IC50 > 100,000 nM`)**!
+- **DMPK & Cardiotoxicity Watchout**: Strong OpenMM MD (`RMSD = 1.88 A`, `-43.08 kcal/mol`, `NAD302_A` + `GLN148_A`). Basic tertiary `alkyl-piperazine` (`pKa ~7.5`) requires `hERG` patch-clamp & CYP2D6 screening.
+- **Conclusion (`CONFIRMED`)**: Advance with `D3/D2`-dead comparator `CHEMBL4442016` (`4-OEt`) and N-oxide/carbonylpiperazine neutral backup to avoid hERG.

@@ -8674,5 +8674,104 @@
     "one_line_reason": "REJECTED_CLINICAL_SAFETY: Xaliproden is a CNS-active 5-HT1A agonist unsuitable for chronic peripheral NLRP3 inhibition.",
     "audited_at_utc": "2026-12-12T20:50:11.503603+00:00",
     "audited_by": "pharmacovigilance-audit"
+  },
+  "rock2_CHEMBL3930624": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Oncology PARP1 inhibitor (Fluzoparib, IC50=1.46-10.2 nM) impairing DNA repair + MARGINAL_BINDER (3.384 A)",
+    "dossier_path": "dossiers/rock2_CHEMBL3930624.md",
+    "audited_at_utc": "2026-12-12T17:25:51.746604+00:00",
+    "audited_by": "agent-f60bd8",
+    "agent_tool": "antigravity",
+    "model": "gemini-4-neon"
+  },
+  "rock2_CHEMBL5095033": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Oncology multi-kinase Aurora-B/VEGFR/PDGFRA inhibitor (Ibcasertib, PDGFRA IC50=7.0 nM, QED 0.3296) for HCC/SCLC",
+    "dossier_path": "dossiers/rock2_CHEMBL5095033.md",
+    "audited_at_utc": "2026-12-12T17:25:49.227686+00:00",
+    "audited_by": "agent-f60bd8",
+    "agent_tool": "antigravity",
+    "model": "gemini-4-neon"
+  },
+  "rock2_CHEMBL218166": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "FDA-rejected D2/5-HT1A antipsychotic (Bifeprunox, D2 Ki=2.2 nM, 5-HT1A Ki=9.3 nM) with syncope, orthostatic hypotension, and dopaminergic EPS risk",
+    "dossier_path": "dossiers/rock2_CHEMBL218166.md",
+    "audited_at_utc": "2026-12-12T17:24:31.375742+00:00",
+    "audited_by": "agent-f60bd8",
+    "agent_tool": "antigravity",
+    "model": "gemini-4-neon"
+  },
+  "rock2_BROAD_00695": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Oral approved HIV-1 integrase inhibitor (IC50=7.5 nM, bbw=0, oral=True, QED 0.7422) lacking ROCK2 selectivity and hERG counter-screen",
+    "dossier_path": "dossiers/rock2_BROAD_00695.md",
+    "audited_at_utc": "2026-12-12T11:26:32.600038+00:00",
+    "audited_by": "agent-f60bd8",
+    "agent_tool": "antigravity",
+    "model": "gemini-4-neon"
+  },
+  "rock2_BROAD_00763": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Potent irreversible oncology IDO1 inhibitor (IC50=3.9 nM, linrodostat) with autoimmune, methemoglobinemia, and hepatotoxicity liabilities",
+    "dossier_path": "dossiers/rock2_BROAD_00763.md",
+    "audited_at_utc": "2026-12-12T11:26:31.929958+00:00",
+    "audited_by": "agent-f60bd8",
+    "agent_tool": "antigravity",
+    "model": "gemini-4-neon"
+  },
+  "nlrp3_BROAD_02452": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Subnanomolar BACE1 inhibitor (IC50=0.2-0.57 nM) terminated in Phase 3 for cognitive worsening, neuropsychiatric AE, and depigmentation",
+    "dossier_path": "dossiers/nlrp3_BROAD_02452.md",
+    "audited_at_utc": "2026-12-12T11:26:31.546506+00:00",
+    "audited_by": "agent-f60bd8",
+    "agent_tool": "antigravity",
+    "model": "gemini-4-neon"
+  },
+  "maob_BROAD_04601": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Phase 3 oral FLAP inhibitor (DG-031, bbw=0, wd=False, QED 0.6577, STABLE_BINDER 0.839 A) lacking MAO-B IC50 and hERG/FLAP selectivity data",
+    "dossier_path": "dossiers/maob_BROAD_04601.md",
+    "audited_at_utc": "2026-12-12T11:26:31.03605+00:00",
+    "audited_by": "agent-f60bd8",
+    "agent_tool": "antigravity",
+    "model": "gemini-4-neon"
+  },
+  "maob_BROAD_04703": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Phase 3 CNS-penetrant 5-HT1A agonist (STABLE_BINDER maob 1.535 A / ephx2 1.916 A, bbw=0, PSA 3.24 A^2) needing target IC50 and hERG/5-HT1A counter-screen",
+    "dossier_path": "dossiers/maob_BROAD_04703.md",
+    "audited_at_utc": "2026-12-12T11:26:30.912932+00:00",
+    "audited_by": "agent-f60bd8",
+    "agent_tool": "antigravity",
+    "model": "gemini-4-neon"
+  },
+  "hsd11b1_BROAD_02245": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Multi-kinase CDK/GSK-3 & AhR agonist (oral=False, MARGINAL_BINDER 3.556 A) causing CYP1A1 bioactivation and GI/hematologic toxicity",
+    "dossier_path": "dossiers/hsd11b1_BROAD_02245.md",
+    "audited_at_utc": "2026-12-12T11:26:30.863715+00:00",
+    "audited_by": "agent-f60bd8",
+    "agent_tool": "antigravity",
+    "model": "gemini-4-neon"
+  },
+  "ephx2_BROAD_00763": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Potent irreversible oncology IDO1 inhibitor (IC50=3.9 nM, linrodostat) with autoimmune, methemoglobinemia, and hepatotoxicity liabilities",
+    "dossier_path": "dossiers/ephx2_BROAD_00763.md",
+    "audited_at_utc": "2026-12-12T11:26:30.639965+00:00",
+    "audited_by": "agent-f60bd8",
+    "agent_tool": "antigravity",
+    "model": "gemini-4-neon"
+  },
+  "ephx2_BROAD_02802": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Oral-trialed Phase 3 NPY5R antagonist (Ki=1.6 nM, QED 0.6719, bbw=0, STABLE_BINDER 1.045 A) needing EPHX2 IC50 and hERG/NPY5R counter-screen",
+    "dossier_path": "dossiers/ephx2_BROAD_02802.md",
+    "audited_at_utc": "2026-12-12T11:26:29.756095+00:00",
+    "audited_by": "agent-f60bd8",
+    "agent_tool": "antigravity",
+    "model": "gemini-4-neon"
   }
 }

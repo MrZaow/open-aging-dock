@@ -1,0 +1,6 @@
+<!-- task_key=deep_red_team:nnmt_CHEMBL36962 | type=deep_red_team | verdict=CONFIRMED | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Deep Red-Team Audit: `nnmt_CHEMBL36962` (`CID 44284966`)
+- **Novelty, Selectivity & FTO Profile**: `2-(8-chloro-1,2,3,4-tetrahydroquinolin-6-yl)acetic acid` is a compact `Ro3 = Y` (`MW 225.67`, `ALogP 2.33`, `QED 0.81`, `0` Ro5, `PAINS = []`) lead directly contacting **`SAH301_A`** plus `ASP167_A`, `ASP197_A`, `SER201_A`, `SER213_A`, and `TYR204_A`. It shows zero nanomolar human ChEMBL off-targets (only weak 1-55% in vivo baseline in `CHEMBL1130455`, far from commercial NNMT bisubstrate IP) and only 1 neighbor at ~70% (`CHEMBL37601`, `ALogP 1.37`).
+- **Chemical Stability Watchout**: Electron-rich `tetrahydroquinoline` (`Ar-NH-`) can undergo metabolic C-N oxidation or quinone-imine formation — benchmark `N-methyl` or `3-methyl` nicotinamide-mimetic substitutions and run 3x100 ps GPU MD (`md = null`).
+- **Conclusion (`CONFIRMED`)**: Clean fragment-growing starting point directly engaging `SAH301_A`.

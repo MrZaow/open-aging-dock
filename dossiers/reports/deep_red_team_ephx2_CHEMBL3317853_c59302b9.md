@@ -1,0 +1,6 @@
+<!-- task_key=deep_red_team:ephx2_CHEMBL3317853 | type=deep_red_team | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Deep Red-Team Audit: `ephx2_CHEMBL3317853` (`CID 49852187` / `KUC108593N`)
+- **Close-Analog Ion-Channel Cliff (`CHEMBL3351482`, `CHEMBL1201862`)**: Parent `3-methyl-N-[3-[[4-(trifluoromethyl)benzoyl]amino]phenyl]benzamide` itself spares `KCNK3` (`TASK-1 IC50 > 3,000 nM`, `20.2%`) and `KCNK9` (`IC50 > 30,000 nM`). However, moving `CF3` one position from *para* to *meta* (**`CHEMBL3183773`, 84.6% similarity**) creates a **`KCNK3` (`TASK-1`) potassium channel blocker with `IC50 = 9.0-10.0 nM`** (`KCNK9 = 3.06-5.5 uM`), while `4-tBu` `CHEMBL3181946` (`77.5%`) hits `KCNK3 184-190 nM` (`hERG 32.8 uM`)!
+- **Physicochemical & MD Gaps**: Violates Lipinski `ALogP` (`5.52 > 5.0`), modest `QED` (`0.61`), poor bis-anilide aqueous solubility, and no GPU MD yet (`md = null`).
+- **Conclusion (`DOWNGRADE_RISK`)**: Steep `9 nM KCNK3` respiratory/cardiac ion-channel cliff plus `ALogP 5.52` requires GPU MD, `EPHX2 PHOME IC50`, and pyridine polarity swaps to lower `ALogP <4.0`.

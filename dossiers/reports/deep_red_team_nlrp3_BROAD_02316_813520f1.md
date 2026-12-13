@@ -1,0 +1,6 @@
+<!-- task_key=deep_red_team:nlrp3_BROAD_02316 | type=deep_red_team | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Deep Red-Team Audit: `nlrp3_BROAD_02316` (**ITI-214 / Lenrispodun**)
+- **Close-Analog & Primary Pharmacology Liability (`CHEMBL3769405`, `CHEMBL5608165`)**: `BROAD_02316` (`CID 42639643`, `CAS 1160521-50-5`) is **Lenrispodun** (`CHEMBL3769414`, Phase 2; phosphate prodrug `CHEMBL3770459`), a picomolar **`PDE1` inhibitor (`Ki = 0.058-0.15 nM`)** carrying potent **`PDE4A` cross-reactivity (`Ki = 62.0 nM` free base / `160 nM` phosphate)**, `PDE3B` (`3,100 nM`), and `PDE5/9` (`18,000 nM`). Active Intra-Cellular Therapies patent coverage restricts commercial FTO.
+- **DMPK & Structural Gaps**: High lipophilicity (`ALogP = 5.06`, `QED = 0.38`) and zero OpenMM MD trajectory (`md = null`). Even stereoisomer `CHEMBL3770759` hits `5.4 nM` (`PDE4A 8,400 nM`) and pyridyl analog `CHEMBL3770947` hits `31 nM` (`PDE4A 370 nM`).
+- **Conclusion (`DOWNGRADE_RISK`)**: Extreme `0.058 nM PDE1` hypotension + `62 nM PDE4A` CNS emesis liabilities dominate clinical exposures; run GPU MD & `THP-1` `IL-1beta IC50` before advancing.

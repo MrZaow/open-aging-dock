@@ -1,0 +1,6 @@
+<!-- task_key=deep_red_team:cd38_BROAD_04267 | type=deep_red_team | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Deep Red-Team Audit: `cd38_BROAD_04267` (**TC-O-9311** / `CHEMBL3633893`)
+- **Close-Analog & Off-Target Liability (`CHEMBL3632607`, `CHEMBL5442687`)**: Exact ChEMBL match `CHEMBL3633893` (`CID 3376937`, `CAS 444932-31-4`) is a **potent `GPR139` orphan GPCR agonist (`EC50 = 43.0 nM`)** with weak `FFAR4` (`3,000 nM`, `Apelin >10 uM`).
+- **Structural Alert & Rescue (`CHEMBL1730500`, 78.6% Tanimoto)**: Despite stable `1.405 A` OpenMM binding to CD38 `GLU146_A`/`TRP125_A`/`NA7402_A`, `TC-O-9311` contains an **acylhydrazine-carbohydrazide (`-C(=O)-NH-NH-C(=O)-NH-`)** prone to metabolic N-N cleavage / hepatotoxic hydrazine release. Truncated amide `CHEMBL1730500` (`COc1cc(OC)cc(C(=O)Nc2cccc3ccccc23)c1`, `QED 0.79`) removes the hydrazide while avoiding `43 nM GPR139` (only `3.98-23 uM` qHTS flags).
+- **Conclusion (`DOWNGRADE_RISK`)**: Must test non-hydrazide analog `CHEMBL1730500` alongside parent `TC-O-9311` in `CD38 e-NAD+` vs `GPR139` FLIPR.

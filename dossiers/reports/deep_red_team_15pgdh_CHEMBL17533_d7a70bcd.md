@@ -1,0 +1,5 @@
+<!-- task_key=deep_red_team:15pgdh_CHEMBL17533 | type=deep_red_team | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Deep Red-Team Audit: `15pgdh_CHEMBL17533` (`CID 14548135`)
+- **Selectivity, MD & ADME Comparison vs `CHEMBL17809`**: `1,1,1-trifluoro-N-[3-(quinolin-2-ylmethylsulfanyl)phenyl]methanesulfonamide` (`ALogP 4.79`, `QED 0.63`) shows **strong `CysLT` inhibition (`85%` receptor / `97%` guinea pig in `CHEMBL1124479`)**, unlike its clean `3-quinolyl` ether isomer `CHEMBL17809` (`-3% CysLT`). Moreover, its OpenMM RMSD (`2.990 A`) sits right at the `3.0 A` stability boundary (`vs 2.593 A` for `17809`), while combining an oxidizable benzylic `-SCH2-` thioether with an acidic triflamide (`pKa ~4.5`).
+- **Conclusion (`DOWNGRADE_RISK`)**: Strictly inferior to `3-quinolyl` ether `CHEMBL17809` & quinoxaline `CHEMBL17774`; prioritize `17809`/`17774` over `17533`.

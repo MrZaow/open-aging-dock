@@ -1,0 +1,6 @@
+<!-- task_key=deep_red_team:ephx2_CHEMBL117669 | type=deep_red_team | verdict=CONFIRMED | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Deep Red-Team Audit: `ephx2_CHEMBL117669`
+- **Novelty, Selectivity & FTO Profile**: `CC(/C=C/c1ccc(OCc2cccc(C(F)(F)F)c2)cc1)n1oc(=O)[nH]c1=O` docks deep at `-11.181 kcal/mol` engaging EPHX2 catalytic triad/oxyanion pocket (`ASP335_A`, `TRP336_A`, `TRP525_A`, `GLN384_A`) with **zero ChEMBL neighbors >=70% Tanimoto**. Only reported activity (`CHEMBL1147467`) is weak `Tissue-type plasminogen activator IC50 = 5,800 nM`. Avoids classic GSK2256294/EC5026 diarylurea IP space.
+- **Structural & Safety Watchouts**: Evaluate metabolic stability of the allylic benzylic `(E)-propenyl` linker and hydrolytic opening of the acidic `1,2,4-oxadiazolidine-3,5-dione` (`pKa ~5-6`, potential acyl-enzyme hydrolysis or glucuronidation); lacks OpenMM MD (`md = null`).
+- **Conclusion (`CONFIRMED`)**: High-priority non-urea sEH scaffold; run 3x100 ps RTX 3060 MD + recombinant `EPHX2` PHOME `IC50` & plasma/HLM stability.

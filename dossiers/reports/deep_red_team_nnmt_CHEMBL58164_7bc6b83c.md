@@ -1,0 +1,6 @@
+<!-- task_key=deep_red_team:nnmt_CHEMBL58164 | type=deep_red_team | verdict=CONFIRMED | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Deep Red-Team Audit: `nnmt_CHEMBL58164` (`CID 15168452`)
+- **Close-Analog & Off-Target Profile (`CHEMBL1126052`)**: `5-chloro-4-oxo-2,3-dihydro-1H-quinoline-2-carboxylic acid` contacts `SAH301_A`, `ASP167_A`, `ASP197_A`, `TYR20_A`, and `TYR204_A` at `-8.671 kcal/mol`. Shows **zero ChEMBL neighbors >=70% Tanimoto** and only weak **`Glutamate NMDA receptor IC50 = 6,960 nM`** (`~7 uM`), well within peripheral safety margins given high polarity (`ALogP 1.79`, `TPSA 66.4 A^2`) restricting CNS penetration.
+- **Stability & Gaps**: Monitor oxidative aromatization of the `2,3-dihydroquinolin-4-one` core to the corresponding `4-quinolone-2-carboxylic acid` (`kynurenic acid` analog) and resolve chiral `C2` enantiomers. Lacks OpenMM MD (`md = null`).
+- **Conclusion (`CONFIRMED`)**: High-QED fragment (`MW 225.63`) touching `SAH301_A`; prioritize GPU MD + `NNMT MTase-Glo IC50`.

@@ -1,0 +1,6 @@
+<!-- task_key=deep_red_team:maob_CHEMBL116820 | type=deep_red_team | verdict=CONFIRMED | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Deep Red-Team Audit: `maob_CHEMBL116820` (`CID 10595449`)
+- **Close-Analog Selectivity vs GPCR Liability (`CHEMBL1129629`)**: `N-[4-(2,3-dihydro-1,4-benzoxazine-4-carbonyl)phenyl]-2-methylbenzamide` exhibits weak Vasopressin `V2 IC50 = 4,100 nM` and `V1a IC50 = 7,700 nM`. Remarkably, expanding the `2,3-dihydro-1,4-benzoxazine` to 7-membered homobenzoxazine **`CHEMBL332060` (88.0% Tanimoto) boosts V2 affinity 37-fold (`V2 = 110 nM`, `V1a = 1,200 nM`)**, and regioisomer `CHEMBL333135` hits `V2 = 300 nM / V1a = 630 nM`.
+- **Drug-Likeness & Mechanistic Edge**: Reversible non-propargylamine scaffold (`QED 0.75`, `ALogP 4.29`, `0` Ro5) avoiding suicide MAO inactivation while contacting `TYR398_A`/`TYR435_A` aromatic cage; lacks OpenMM MD (`md = null`).
+- **Conclusion (`CONFIRMED`)**: Cleanest benzamide-benzoxazine MAO-B lead (`4.1 uM` V2 sparing); prioritize for GPU MD and `MAO-B/MAO-A` selectivity.

@@ -1,0 +1,6 @@
+<!-- task_key=deep_red_team:nnmt_CHEMBL107280 | type=deep_red_team | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Deep Red-Team Audit: `nnmt_CHEMBL107280`
+- **Toxicology, Reactivity & Close-Analog Profile (`CHEMBL1123065`, `CHEMBL1201862`)**: `(E)-N-ethyl-3-[3-(trifluoromethyl)phenyl]prop-2-enamide` (cinromide N-dealkylated analog) features an **alpha,beta-unsaturated cinnamamide Michael acceptor** and records rodent `LD50 = 333.3 mg/kg` (rat) and CNS anticonvulsant `ED50 = 90.0 mg/kg` (`CHEMBL1123065`). Its 72.5% N-methyl neighbor `CHEMBL107915` shows qHTS `DNA polymerase iota = 707.9 nM` and `GNAS = 891.3 nM` (`CHEMBL1201862`), while N-propyl `CHEMBL4463227` (`80.5%`) reads `9,600 nM` (`CHEMBL4359862`).
+- **Target & MD Gaps**: Lacks OpenMM MD (`md = null`) and has zero NNMT biochemical `IC50` or `SAH302` cofactor contact.
+- **Conclusion (`DOWNGRADE_RISK`)**: Reactive cinnamamide motif + narrow CNS toxicity window (`90 vs 333 mg/kg`) warrants testing saturated dihydrocinnamamide or cyclopropyl amide isosteres.

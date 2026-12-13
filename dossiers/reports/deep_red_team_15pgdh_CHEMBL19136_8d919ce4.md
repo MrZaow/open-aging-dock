@@ -1,0 +1,6 @@
+<!-- task_key=deep_red_team:15pgdh_CHEMBL19136 | type=deep_red_team | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Deep Red-Team Audit: `15pgdh_CHEMBL19136` (`CID 9948863`)
+- **Off-Target Pharmacophore Overlap (`CHEMBL1124743`, `CHEMBL1124744`)**: `2-[[4-(2H-tetrazol-5-ylmethyl)phenoxy]methyl]quinoline` is an active **`Cysteinyl leukotriene receptor 1 (CysLT1)` antagonist (`Ki = 275.0 nM`, `IC50 = 1,000 nM`)** inside the canonical ICI/Zeneca `CysLT1` pharmacophore cluster! Almost every close 77-95% neighbor reaches single-digit nM `CysLT1` potency: `CHEMBL18405` (`81.6%`, **`Ki = 7.3 nM`**), `CHEMBL18597` (`81.6%`, **`Ki = 8.0 nM`**), `CHEMBL18816` (`95.5%`, **`Ki = 8.5 nM`**), `CHEMBL97541` (`77.6%`, **`Ki = 18.0 nM`**).
+- **FTO & Repurposing Risk**: High density of historical Zeneca `CysLT1` leukotriene patents and unavoidable primary `275 nM CysLT1` engagement relative to unmeasured `15-PGDH IC50`.
+- **Conclusion (`DOWNGRADE_RISK`)**: Must measure `15-PGDH IC50` vs `CysLT1` (`[3H]-LTD4` binding); look at `3-quinolyl` triflamide `CHEMBL17809` which eliminated `CysLT` binding (`-3%`).

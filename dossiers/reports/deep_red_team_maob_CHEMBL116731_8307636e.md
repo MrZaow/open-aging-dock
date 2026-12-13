@@ -1,0 +1,6 @@
+<!-- task_key=deep_red_team:maob_CHEMBL116731 | type=deep_red_team | verdict=CONFIRMED | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Deep Red-Team Audit: `maob_CHEMBL116731` (`CID 633102`)
+- **Close-Analog & Off-Target Check (`CHEMBL1126276`)**: `7-fluoro-3-[4-(trifluoromethyl)phenyl]-2,3,4,10-tetrahydroacridine-1,9-dione` docks deeply against cofactor **`FAD600_A`** (`-12.748 kcal/mol`, `CYS172_A`, `TYR326_A`). Neither `CHEMBL116731` (legacy murine antimalarial `P. berghei` `CHEMBL1126276`) nor any of its 5 close 75-86% ChEMBL neighbors (`CHEMBL114618`, `CHEMBL116789`, `CHEMBL113664`, `CHEMBL333153`, `CHEMBL115112`) show any nanomolar human kinase, GPCR, or hERG off-target activity.
+- **DMPK & Safety Watchouts**: High planarity + lipophilicity (`ALogP 5.01`, `1` Ro5 violation, `TPSA 50.19`) risks low solubility (`<5 uM`) and mitochondrial complex III (`bc1` / `DHODH`) inhibition (floxacrine chemotype). Lacks OpenMM MD (`md = null`).
+- **Conclusion (`CONFIRMED`)**: Highest-affinity MAO-B core; benchmark against `7-OMe` `CHEMBL115112` (`ALogP 4.88`, `QED 0.68`) with GPU MD + `Amplex Red MAO-B/MAO-A IC50` and Seahorse OCR toxicity.

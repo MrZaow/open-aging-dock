@@ -1,0 +1,6 @@
+<!-- task_key=deep_red_team:15pgdh_CHEMBL4435844 | type=deep_red_team | verdict=CONFIRMED | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Deep Red-Team Audit: `15pgdh_CHEMBL4435844` (`CID 155511477`)
+- **Off-Target & FTO Profile (`CHEMBL4325869`)**: `7-[2-(3,4-dihydro-1H-isoquinolin-2-yl)ethoxy]-3,4-dimethylchromen-2-one` shows clean `MRP1 > 100,000 nM` and weak `ABCB1/P-gp IC50 = 15,000 nM` (designed as MDR reversal scaffold), leaving clean drug-like properties (`ALogP 3.85`, `TPSA 42.68`, `QED 0.67`, `0` Ro5). Notice `3,4-dimethyl` substitution sterically shields the classic coumarin `C3=C4` alkene from CYP 3,4-epoxidation (unlike unsubstituted coumarin!).
+- **3D & Safety Watchout**: Strong OpenMM MD (`RMSD = 1.692 A`, `-37.23 kcal/mol`, `NAD302_A`/`GLN148_A`). Tertiary basic `1,2,3,4-tetrahydroisoquinoline` linked by a 2-carbon `-OCH2CH2-` spacer to a flat aromatic bicycle requires early **`hERG` patch-clamp** counter-screening.
+- **Conclusion (`CONFIRMED`)**: Sterically blocked coumarin-THIQ `STABLE_BINDER`; advance with `15-PGDH IC50` and `hERG`.

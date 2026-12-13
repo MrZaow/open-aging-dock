@@ -1,0 +1,6 @@
+<!-- task_key=deep_red_team:15pgdh_CHEMBL28364 | type=deep_red_team | verdict=CONFIRMED | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Deep Red-Team Audit: `15pgdh_CHEMBL28364` (`CID 13079670`)
+- **Close-Analog Selectivity Comparison**: `4-[(4-phenylphenyl)methylamino]benzoic acid` (`ALogP 4.66`, `QED 0.72`, `STABLE_BINDER 1.581 A`, `SER138_A`/`NAD302_A`) records zero nanomolar off-targets (`Sterol O-acyltransferase 1 = 7%`, in vivo diet readouts `CHEMBL1122501`), while phenylacetic homolog `CHEMBL233223` (`71.4%`) shows only weak `FFAR1 EC50 = 12,303 nM` (`CHEMBL1146379`). Watch that the truncated des-phenyl analog **`CHEMBL32051` (`80.6%`) inhibits `Carbonic Anhydrase I/II` (`Ki = 56.7 / 123.2 nM`, `CHEMBL3259683`)** — counter-screen `CA-II` to confirm the extra phenyl ring sterically excludes Zn2+ channel binding.
+- **ADME & Safety Watchout**: Electron-rich `4-(benzylamino)benzoate` (`-NH-CH2-Ar`) can form iminium/aldehyde metabolites in CYP reactions (`ALogP 4.66`); evaluate N-methylated or reversed-amide backup.
+- **Conclusion (`CONFIRMED`)**: Advance to `15-PGDH IC50` + `CA-II` counter-screen & hepatocyte stability.
