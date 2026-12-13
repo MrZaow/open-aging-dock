@@ -1,0 +1,6 @@
+<!-- task_key=red_team_audit:nlrp3_NLRP3_W3_12 | type=red_team_audit | verdict=CONFIRMED | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `NLRP3_W3_12` (`nlrp3_NLRP3_W3_12`)
+- **Scaffold Novelty & Drug-Likeness**: Live ChEMBL `>=70%` Tanimoto query returns **`0` hits** (`max_tanimoto = 0.218`, `tanMCC950 = 0.149`), replacing the classical sulfonylurea/hexahydro-s-indacene liability of `MCC950` with a high-QED (`0.749`) furo-tetrazole chromane-amide chemotype.
+- **3D & Explicit MD Stability**: `STABLE_EXPLICIT` with ultra-tight **`1.479 A` mean RMSD** and **`100.0%` binding-site persistence** across explicit-solvent MD (`-9.16 kcal/mol`, `ALA227_A`, `ALA228_A`, `ARG578_A`, `TYR443_A`, `TYR632_A`, `ASP662_A`), complementing prior `Boltz-2 (+ADP)` `53.7%` / `ipTM 0.927` validation.
+- **Verdict (`CONFIRMED`)**: Ready for synthesis & wet-lab verification (cell-free `NLRP3` NACHT ATPase + THP-1 `IL-1beta` IC50 vs `MCC950`, checking tetrazole acidic pKa, PPB, and `hERG`).

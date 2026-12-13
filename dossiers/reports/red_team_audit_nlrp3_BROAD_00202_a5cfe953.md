@@ -1,0 +1,7 @@
+<!-- task_key=red_team_audit:nlrp3_BROAD_00202 | type=red_team_audit | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — Adapalene (`nlrp3_BROAD_00202`)
+- **Physicochemical & Route Reality**: `CHEMBL1265` (`max_phase 4.0`, **`oral: False`**, `MW 412.53`, **`ALogP 6.68`** `1` Ro5 violation, `QED 0.52`; alerts `Glaxo:N2 Polyenes`, `MLSMR:polyene`, `MLSMR:vinyl michael acceptor1`; `hERG AC50 = 30,000 nM` `CHEMBL5291721`).
+- **Off-Target Dominance**: Picomolar/low-nanomolar retinoid nuclear receptor agonist (**`RAR-beta EC50 = 2.0 nM`**, **`RAR-gamma EC50 = 3.1 nM`**, **`RAR-alpha EC50 = 22.0 nM`** `CHEMBL4190387`). Chronic systemic retinoid exposure carries mucocutaneous toxicity, dyslipidemia, hepatotoxicity, and severe teratogenicity (`250` dermatology/pregnancy citations `PMID 37843943`, `18046911`).
+- **Literature Check**: Single co-hit (`PMID 30333233`) investigates HO-1 airway NLRP3 suppression rather than direct adapalene–NLRP3 engagement (`0` direct NLRP3 IC50 assays).
+- **Verdict (`DOWNGRADE_RISK`)**: Non-oral topical-only drug (`oral=False`, `ALogP 6.68`) with 2–3 nM RAR potency; unsuitable for systemic inflammasome repurposing.

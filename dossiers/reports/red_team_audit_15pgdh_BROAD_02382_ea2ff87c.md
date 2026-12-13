@@ -1,0 +1,6 @@
+<!-- task_key=red_team_audit:15pgdh_BROAD_02382 | type=red_team_audit | verdict=NEEDS_COUNTER_SCREEN | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — Belumosudil / KD025 (`15pgdh_BROAD_02382`)
+- **Evidence Audit**: `CHEMBL2005186` (`max_phase 4.0`, `oral: True`, `bbw=0`, `MW 452.52`, `ALogP 4.82`, `TPSA 104.82 A^2`, `QED 0.33`, `0` Ro5, `0` PAINS/hERG). OpenMM `STABLE_BINDER` (`-10.977 kcal/mol`), **`0` PubMed `15-PGDH` hits** (`12` clinical cGVHD papers `PMID 33877856`, `40318736`).
+- **PK Exposure & Selectivity Hurdle**: ChEMBL (`CHEMBL1201862`) documents co-equal **`ROCK2 Ki = 100 nM` AND `Casein kinase II subunit alpha (CK2alpha) Ki = 100 nM`**, plus `BLK Ki = 1,000 nM` and `ALK/NTRK3/RET Ki = 1,259 nM`. High plasma protein binding (`fu <= 0.002`) yields unbound **`Cmax,u ~ 5–11 nM`** at `200 mg QD`, alongside clinical **ALT/AST/GGT hepatotoxicity & cytopenia** monitoring.
+- **Verdict (`NEEDS_COUNTER_SCREEN`)**: Must measure cell-free human recombinant `15-PGDH` `IC50` (threshold `<20 nM` to match `Cmax,u`) and counter-screen against `ROCK2`/`CK2alpha` before progression.

@@ -1,0 +1,6 @@
+<!-- task_key=deep_red_team:15pgdh_BROAD_02382:r2 | type=deep_red_team | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Round 2 Deep Red-Team Audit — Belumosudil / KD025 (`15pgdh_BROAD_02382`)
+- **Patent / FTO Landscape**: FDA-approved in July 2021 (**REZUROCK**, Kadmon/Sanofi) with active composition-of-matter, mesylate salt (`CHEMBL4802130`), and fibrosis/cGVHD method-of-use patents extending into the 2030s, creating major commercial repurposing barriers without originator licensing.
+- **ChEMBL >=70% Tanimoto Selectivity**: Live similarity query (`>=70%`) yields only `2` entries (`CHEMBL2005186` free base & `CHEMBL4802130` belumosudil mesylate at `75.7%`), reflecting a proprietary scaffold whose public ChEMBL profiling (`CHEMBL1201862`) shows dual **`ROCK2 Ki = 100 nM` / `CK2alpha Ki = 100 nM`** inhibition (`BLK 1,000 nM`; `ALK/NTRK3/RET 1,259 nM`) and zero `15-PGDH` assay validation.
+- **Toxicity & PK Verdict (`DOWNGRADE_RISK`)**: Active originator IP, `fu <= 0.002` (`Cmax,u ~ 5–11 nM` well below 100 nM Ki), and REZUROCK clinical hepatotoxicity (grade 3–4 LFT elevations) justify downgrading until potent `<20 nM` `15-PGDH` SAR separates activity from `ROCK2`/`CK2alpha`.

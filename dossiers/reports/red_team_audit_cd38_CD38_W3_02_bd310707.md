@@ -1,0 +1,6 @@
+<!-- task_key=red_team_audit:cd38_CD38_W3_02 | type=red_team_audit | verdict=CONFIRMED | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `CD38_W3_02` (`cd38_CD38_W3_02`)
+- **Structural Novelty & Physicochemical Improvement**: Live ChEMBL similarity search (`>=70%` Tanimoto) returns **`0` matches** (`max_tanimoto = 0.662` vs `78c`), confirming scaffold-hop novelty on a phthalazin-1(2H)-one core with improved lipophilicity (`cLogP 3.74` vs `4.35` for `78c`, `QED 0.573`, `-9.698 kcal/mol` docking).
+- **Explicit-Solvent MD & Energetic Audit**: `6,000 ps` (`6 ns`) explicit-water MD confirms `STABLE_EXPLICIT` (`100%` persistence; replicate RMSDs `[2.35, 2.083, 1.816] A`, mean `2.083 A`), favorable **`MM-GBSA = -28.12 ± 3.98 kcal/mol`**, and **`70.3%` H-bond occupancy** anchored by `THR221_A (47.3%)`, `LYS190_A (20.7%)`, and `TRP189_A (12.0%)` inside the NAD+ catalytic cleft (`GLU226`/`GLU146`).
+- **Verdict (`CONFIRMED`)**: Advance to synthesis & wet-lab testing: benchmark recombinant human `CD38` NADase IC50 vs `78c`, plus `PARP1`/`SIRT1` NAD+-pocket counter-screen.

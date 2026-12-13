@@ -1,0 +1,5 @@
+<!-- task_key=deep_red_team:15pgdh_CHEMBL113750 | type=deep_red_team | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Deep Red-Team Audit: `15pgdh_CHEMBL113750` (`CID 10640029`)
+- **Close-Analog CNS Excitotoxicity & hERG Risk (`CHEMBL1133639`, `CHEMBL5360654`)**: Although `5-[3-(4-benzylpiperidin-1-yl)prop-1-ynyl]-1H-indole` (`ALogP 4.47`, **`TPSA = 19.03 A^2`**) records weaker `NMDA1 IC50 = 15,000 nM` (`>100 uM` sub-screens), adding just one CH2 (`CHEMBL114514`, `80.8%`) creates a **`630 nM NMDA 2C`** blocker, and swapping indole->indazole (`CHEMBL114644`, `70.9%`) triggers **`380 nM GRIN1/GRIN2B NMDA`** antagonism! Furthermore, a lipophilic basic `4-benzylpiperidine` (`TPSA 19 A^2`) readily penetrates the BBB and presents acute **`hERG` K+ channel blockade** + `propargylamine` reactive metabolite risk (analogous to irreversible MAO-B inactivators).
+- **Conclusion (`DOWNGRADE_RISK`)**: Must measure **`hERG` patch-clamp**, `MAO-A/MAO-B`, and human `NMDA` alongside `15-PGDH IC50`; prefer neutral amide or non-basic backups.

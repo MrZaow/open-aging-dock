@@ -1,0 +1,6 @@
+<!-- task_key=red_team_audit:rock2_BROAD_03542 | type=red_team_audit | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — Pranlukast (`rock2_BROAD_03542`)
+- **Selectivity & Physicochemical Audit**: Although clinically tolerated (`Phase 4`, `bbw=0`, `0 hERG`), `CHEMBL21333` suffers low **`QED = 0.294`**, high **`TPSA = 123.0 A^2`**, and chromone-tetrazole alerts (`MLSMR:vinyl michael acceptor1`, `BMS:azo_filter2`). Live `>=70%` ChEMBL similarity returns `8` close analogs led by `CHEMBL171689` (`95.2%`, `CysLT1 IC50 = 0.96 nM`).
+- **Exposure Asymmetry**: On-target **`CysLT1 IC50 = 0.044 nM`** means human clinical plasma levels fully saturate leukotriene receptors `>10^4x` below typical micromolar unverified off-target kinase docking (`-9.928 kcal/mol`), with `0` `ROCK2` kinase data.
+- **Verdict (`DOWNGRADE_RISK`)**: Extreme `0.044 nM` `CysLT1` on-target dominance and poor `TPSA`/`QED` kinetics unless potent `ROCK2` biochemical `IC50` is demonstrated.

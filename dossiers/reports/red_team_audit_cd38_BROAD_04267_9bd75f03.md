@@ -1,0 +1,6 @@
+<!-- task_key=red_team_audit:cd38_BROAD_04267 | type=red_team_audit | verdict=NEEDS_COUNTER_SCREEN | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `TC-O-9311` (`cd38_BROAD_04267`)
+- **MD & Analog Selectivity Check**: `CHEMBL3633893` (`CAS 444932-31-4`, `QED 0.619`, `-10.491 kcal/mol`) achieves **`1.405 A` RMSD** (`100%` persistence, `STABLE_BINDER`) in `CD38` MD contacting catalytic residues (`ASP155_A`, `GLU146_A`, `TRP125_A`, `TRP189_A`, `THR221_A`). Live `>=70%` ChEMBL similarity returns `1` close neighbor (`CHEMBL1730500`, `78.6%`), which shows only weak micromolar HTS readouts (`3.98–23.1 uM` at `TARDBP`/`ATAD5`/`TDP1`), indicating low promiscuity.
+- **Off-Target & Liability Hurdle**: Primary annotated potency is **`GPR139` agonism (`EC50 = 43.0 nM`, `Emax = 125%`)**, and the acylsemicarbazide motif requires plasma/microsomal hydrolytic stability validation.
+- **Verdict (`NEEDS_COUNTER_SCREEN`)**: Requires recombinant human `CD38` IC50 (`<100 nM` target) vs `GPR139` selectivity counter-screen plus `S9`/plasma stability test before SAR expansion.

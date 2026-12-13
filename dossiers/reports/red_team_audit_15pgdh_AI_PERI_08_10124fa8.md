@@ -1,0 +1,6 @@
+<!-- task_key=red_team_audit:15pgdh_AI_PERI_08 | type=red_team_audit | verdict=NEEDS_COUNTER_SCREEN | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `AI_PERI_08` (`15pgdh_AI_PERI_08`)
+- **Structural Alert & Analog Audit**: Live ChEMBL `>=70%` Tanimoto search identified **`CHEMBL124873` (`84.3%` similarity)**, which is a **`16.0 nM` `NMDA 2B (GRIN2B)` receptor blocker (`IC50 = 16.0–18.0 nM` `CHEMBL1142862`; `39.0 nM` `GRIN1/GRIN2B` `CHEMBL1136340`)**. Although `AI_PERI_08` acylates the piperidine nitrogen and appends a peripheral `para-COOH` (`TPSA 93.63 A^2`), shared scaffold topology warrants CNS/NMDA verification.
+- **MD & Metabolic Profile**: OpenMM `STABLE_BINDER` (`RMSD 2.31 A`, `100%` persistence, `-10.974 kcal/mol` contacting `NAD302_A`/`GLN148_A`), **however** the 4-hydroxyindole phenol introduces potential first-pass UGT glucuronidation clearance (`para-CONH2` analog `AI_PERI_07` eliminates both phenol & acid).
+- **Verdict (`NEEDS_COUNTER_SCREEN`)**: Prioritize **`GRIN2B/NMDA` (>10 uM)** counter-screen, brain `Kp,uu < 0.05` confirmation, hepatocyte `t1/2` (UGT/CYP), and recombinant `15-PGDH` `IC50`.

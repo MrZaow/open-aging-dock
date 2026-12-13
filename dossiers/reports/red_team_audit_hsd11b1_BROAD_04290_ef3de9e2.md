@@ -1,0 +1,6 @@
+<!-- task_key=red_team_audit:hsd11b1_BROAD_04290 | type=red_team_audit | verdict=NEEDS_COUNTER_SCREEN | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — Tecovirimat (`hsd11b1_BROAD_04290`)
+- **Host Safety & Analog Cleanliness**: `CHEMBL1257073` (`max_phase 4.0`, `oral: True`, `bbw=0`, `QED 0.637`, `ALogP 2.40`) is a viral-envelope-targeted therapeutic (`Vaccinia EC50 = 50–100 nM`, human host **`HFF CC50 = 100,000 nM` (`100 uM`)**, `Ratio = 2,000x`). Live `>=70%` ChEMBL search yields `8` series entries (`CHEMBL5315121` monohydrate, `CHEMBL375768`) without toxic mammalian kinase/GPCR clusters.
+- **Evidence Gap**: Docks cleanly at **`-10.94 kcal/mol`** (`NDP501_A`, `SER170_A`, `MET233_A`, `LEU217_A`), but currently lacks an OpenMM MD trajectory and any biochemical `11beta-HSD1` inhibition measurement (`0` PubMed/ChEMBL HSD11B1 hits).
+- **Verdict (`NEEDS_COUNTER_SCREEN`)**: Queue OpenMM MD stability check and run human `11beta-HSD1` (`vs HSD11B2`) cortisone-to-cortisol IC50 assay.

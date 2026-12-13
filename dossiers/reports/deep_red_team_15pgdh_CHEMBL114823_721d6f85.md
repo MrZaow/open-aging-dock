@@ -1,0 +1,5 @@
+<!-- task_key=deep_red_team:15pgdh_CHEMBL114823 | type=deep_red_team | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Deep Red-Team Audit: `15pgdh_CHEMBL114823` (`CID 10498624`)
+- **Primary CNS & hERG Liability (`CHEMBL1133639`)**: Despite `1.574 A` OpenMM binding to `NAD302_A`/`GLN148_A`, `5-[4-(4-benzylpiperidin-1-yl)but-1-ynyl]-1,3-dihydroindol-2-one` directly inhibits **`Glutamate NMDA receptor (NR2B/GluN1, IC50 = 320.0 nM)`**, flanked by `CHEMBL116224` (`81.8%`, `IC50 = 110.0 nM`), `CHEMBL324940` (`1,100 nM`), and `CHEMBL113936` (`1,800 nM`). Low polarity (`TPSA 32.34 A^2`, `ALogP 3.88`) and basic `4-benzylpiperidine` promote high BBB penetration and `hERG` blockade.
+- **Conclusion (`DOWNGRADE_RISK`)**: Dominant `320 nM NMDA` CNS activity precludes chronic peripheral `15-PGDH` use without anionic polarity gating (`see AI_PERI_08`).

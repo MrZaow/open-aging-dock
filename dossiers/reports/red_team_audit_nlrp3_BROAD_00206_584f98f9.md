@@ -1,0 +1,6 @@
+<!-- task_key=red_team_audit:nlrp3_BROAD_00206 | type=red_team_audit | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — Adavivint (`nlrp3_BROAD_00206`)
+- **PK & Formulation Barrier**: `CHEMBL4297639` (`max_phase 3.0`, **`oral: False`**, **`MW 505.56`**, **`ALogP 6.35`**, `TPSA 112.24 A^2`, **`QED 0.24`**, **`2` Ro5 violations**; `Glaxo:N2 Polyenes`, `MLSMR:polyene`). Developed strictly for local **intra-articular injection** in knee OA (`PMID 38381849`, `39601111`) with minimal systemic exposure by design.
+- **Off-Target Kinome Burden**: Single-digit nanomolar Wnt/splicing kinase inhibitor (**`DYRK1A EC50 = 5.0 nM`**, **`CLK2 EC50 = 6.0 nM`**, **`IC50 = 7.8 nM`** `CHEMBL4739717`/`CHEMBL5104139`, **`CLK1 Kd = 5.89 nM`** `CHEMBL5247649`; `27` sub-100 nM hits; `0` NLRP3 biochemical/literature hits).
+- **Verdict (`DOWNGRADE_RISK`)**: Despite OpenMM `STABLE_BINDER` (`-10.611 kcal/mol`), `RO5=2`/`QED 0.24`/non-oral PK and 5–8 nM DYRK1A/CLK2 systemic Wnt toxicity preclude oral systemic NLRP3 repurposing.

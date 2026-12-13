@@ -1,0 +1,6 @@
+<!-- task_key=deep_red_team:nlrp3_NLRP3_W3_12 | type=deep_red_team | verdict=CONFIRMED | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Deep Red-Team Audit: `nlrp3_NLRP3_W3_12`
+- **Explicit MD & FTO Tier-1 Validation**: `Cc1oc(-c2nn[nH]n2)cc1C(=O)Nc1ccc2c(c1)CCC(C)(C)O2` demonstrates exceptional **explicit-solvent OpenMM MD stability (`STABLE_EXPLICIT`, `RMSD = 1.479 A`)** across 13 NLRP3 NACHT contacts (`ALA227_A`, `ARG578_A`, `ASP662_A`, `TYR443_A`, `TYR632_A`) with **`CID = 0` and zero ChEMBL neighbors >=70% Tanimoto** (clean FTO outside sulfonylurea MCC950 IP).
+- **Metabolic Reactive-Metabolite Watchout**: **`2-methylfuran`** heterocycles can undergo `CYP`-mediated ring epoxidation to reactive ene-dials (`1,4-dicarbonyl` protein adducts); evaluate glutathione (`GSH`) trapping in human hepatocytes and keep **pyrazole / oxazole (`O->NH/N`) bioisosteres** as immediate backups alongside `THP-1 IL-1beta IC50`.
+- **Conclusion (`CONFIRMED`)**: Premier Tier-1 explicit-MD NLRP3 lead; add hepatocyte `GSH` adduct check.

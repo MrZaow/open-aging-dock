@@ -1,0 +1,6 @@
+<!-- task_key=deep_red_team:nlrp3_CHEMBL23620 | type=deep_red_team | verdict=CONFIRMED | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Deep Red-Team Audit: `nlrp3_CHEMBL23620` (`CID 11090400`)
+- **Close-Analog & Off-Target Profile (`CHEMBL1135887`)**: `4-(morpholine-4-carbonyl)-8,16-diazapentacyclo...hexaen-9-one` shows high polarity (`ALogP 2.50`, `TPSA 63.57 A^2`, `STABLE_BINDER 1.518 A`, `-37.99 kcal/mol` on `ARG578_A`/`ASP662_A`/`GLU629_A`). ChEMBL records only weak **muscarinic M1-M4 allosteric affinity (`Log 1/M = 4.5-5.2` -> `6-30 uM`)** (`CHEMBL287863` is the carboxylate precursor).
+- **Critical Safety Gate**: Because the rigid indoline-lactam pentacycle originates from the *Strychnos* alkaloid scaffold, you **MUST counter-screen human Glycine receptor (`GLRA1` / `strychnine` site `IC50 > 50 uM`!)**, plus `hERG` & `CYP2D6` for the basic secondary piperidine NH, and note chiral multi-step synthesis complexity vs `nlrp3_CHEMBL21841`.
+- **Conclusion (`CONFIRMED`)**: Clean polar 3D shape; run `THP-1 IL-1beta IC50` + `GLRA1` glycine receptor safety screen.

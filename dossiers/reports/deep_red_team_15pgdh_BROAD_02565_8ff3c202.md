@@ -1,0 +1,6 @@
+<!-- task_key=deep_red_team:15pgdh_BROAD_02565 | type=deep_red_team | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Deep Red-Team Audit: `15pgdh_BROAD_02565` (**losmapimod** / `CHEMBL1088752`)
+- **Primary Kinase Liability (`CHEMBL1156258`, `CHEMBL1781916`)**: Although `losmapimod` (`CAS 585543-15-3`, `QED 0.82`) achieves `STABLE_BINDER 1.378 A` on `15-PGDH`, it is a potent clinical **`p38alpha (MAPK14, Ki = 7.943 nM)`** and **`p38beta (MAPK11, Ki = 25.12 nM)`** inhibitor (` Blood TNF IC50 = 25.12 nM`), flanked by identically potent 76-78% analogs `CHEMBL1784172` & `CHEMBL1784173` (`Ki = 7.943 nM`).
+- **Clinical & FTO Barriers**: Chronic systemic `p38 MAPK` inhibition suffers well-documented class escape, transaminitis/hepatotoxicity, cutaneous rash, and failed Phase 3 CV efficacy (`LATITUDE-TIMI 60`), alongside active Fulcrum Therapeutics (`FSHD` clinical development) patent protection.
+- **Conclusion (`DOWNGRADE_RISK`)**: Unavoidable `7.9 nM` p38 MAPK systemic signaling overshadows unmeasured `15-PGDH` potency.

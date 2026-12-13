@@ -1,0 +1,6 @@
+<!-- task_key=deep_red_team:15pgdh_BROAD_01797 | type=deep_red_team | verdict=PATENT_BLOCK | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Deep Red-Team Audit: `15pgdh_BROAD_01797` (**filgotinib** / `CHEMBL3301607`)
+- **Patent & Regulatory Block (`PATENT_BLOCK`)**: `BROAD_01797` (`CID 49831257`, `CAS 1206161-97-8`) is **filgotinib** (`CHEMBL3301607` / maleate `CHEMBL4298167`), an approved **`Phase 4` (`Jyseleca`, EMA/PMDA) selective `JAK1` inhibitor** under active Gilead/Galapagos/Alfasigma composition-of-matter and commercial exclusivity.
+- **Safety & Close-Analog Profile**: Despite `1.305 A` OpenMM MD stability (`ALogP 1.98`), daily JAK1 immunosuppression carries EMA PRAC / FDA JAK-class serious warnings (opportunistic infections, herpes zoster, MACE, VTE, malignancy, testicular spermatogenesis signal), plus `CHEMBL5758609` (`82.1%` lacking sulfone) shifts to `JAK2 IC50 = 300 nM` (`CHEMBL5726512`).
+- **Conclusion (`PATENT_BLOCK`)**: Commercially encumbered Phase 4 JAK1 immunosuppressant ineligible for unencumbered chronic aging repurposing.

@@ -1,0 +1,6 @@
+<!-- task_key=deep_red_team:15pgdh_AI_PERI_08 | type=deep_red_team | verdict=CONFIRMED | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Deep Red-Team Audit: `15pgdh_AI_PERI_08`
+- **Close-Analog Off-Target Discovery (`CHEMBL124873`, 84.3% Tanimoto)**: `AI_PERI_08` (`O=C(O)c1ccc(CC2CCN(C(=O)c3cc4c(O)cccc4[nH]3)CC2)cc1`, `CID = 0`, clean composition-of-matter IP) is the **`para-carboxylic acid`** derivative of **`CHEMBL124873`**, which potently blocks **`NMDA 2B (GRIN1/GRIN2B, IC50 = 16.0-18.0 nM` `CHEMBL1142862`, `39.0 nM` `CHEMBL1136340`)**! Non-basic N-acylpiperidine + anionic `-COOH` is intentionally designed to block CNS entry & NR2B binding while keeping `STABLE_BINDER 2.31 A` at `NAD302_A`.
+- **Critical Verification Gate**: You **MUST run human `GluN1/GluN2B` NMDA IC50** (and verify `>100x` attenuation vs `16 nM CHEMBL124873`), plus monitor `4-hydroxyindole` UGT glucuronidation (`4-F` backup if needed).
+- **Conclusion (`CONFIRMED`)**: Valid peripheral carboxylate strategy with clear FTO; require `NR2B` & `15-PGDH IC50` counter-screen.

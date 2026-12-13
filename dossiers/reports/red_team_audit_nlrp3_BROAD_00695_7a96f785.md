@@ -1,0 +1,6 @@
+<!-- task_key=red_team_audit:nlrp3_BROAD_00695 | type=red_team_audit | verdict=NEEDS_COUNTER_SCREEN | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — Bictegravir (`nlrp3_BROAD_00695`)
+- **Clinical & Physicochemical Fit**: `CHEMBL3989866` (`max_phase 4.0`, `oral: True`, `bbw=0`, `MW 449.39`, `ALogP 1.63`, `TPSA 100.87 A^2`, `QED 0.74`, `0` Ro5, `0` PAINS/hERG alerts). Docks at **`-10.111 kcal/mol`** on `NLRP3` (no OpenMM MD run yet).
+- **Literature & Mechanistic Caveat**: `1` PubMed hit (`PMID 41429380`) describes exogenous localized inflammasome inhibition to mitigate foreign-body response to SC bictegravir implants—**zero evidence of direct NLRP3 NACHT ATPase inhibition**. Diketo-pyridotriazine core triggers `Dundee:Michael acceptor`/`MLSMR:Ketone` chelating motif (HIV-1 integrase `EC50 = 1.0–5.0 nM`; `OCT2/SLC22A2 IC50 = 487 nM` `CHEMBL5726266`).
+- **Verdict (`NEEDS_COUNTER_SCREEN`)**: Clean chronic oral tolerability warrants THP-1/BMDM `IL-1beta` + cell-free NLRP3 ATPase counter-screen (with divalent Mg2+ control) vs clinical unbound `Cmax,u` (~34–137 nM) and OpenMM MD validation.

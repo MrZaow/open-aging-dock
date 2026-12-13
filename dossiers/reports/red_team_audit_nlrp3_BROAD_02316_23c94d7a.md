@@ -1,0 +1,6 @@
+<!-- task_key=red_team_audit:nlrp3_BROAD_02316 | type=red_team_audit | verdict=NEEDS_COUNTER_SCREEN | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — ITI-214 / Lenrispodun (`nlrp3_BROAD_02316`)
+- **Evidence Audit**: `CHEMBL3769414` (`max_phase 2.0`, `MW 507.57`, `ALogP 5.06`, `TPSA 78.65 A^2`, `QED 0.38`, `2` Ro5 violations; alerts `Glaxo:N2 Polyenes`, `MLSMR:polyene`; `0` hERG hits, `0` direct PubMed `NLRP3` hits; OpenMM `STABLE_BINDER` at `-10.89 kcal/mol`).
+- **Mechanistic Confounder Warning**: ChEMBL (`CHEMBL3769405`) documents **`Ki = 0.15 nM` (PDE1)** and **`PDE4A Ki = 62.0 nM`**, while `PMID 31770590` demonstrates that **`PDE1` inhibition suppresses macrophage inflammatory signaling via cAMP/cGMP-PKA**. Because cAMP/PKA directly phosphorylates and inhibits `NLRP3` in cells, cellular `IL-1beta` assays alone cannot distinguish direct `NLRP3` binding from `0.15 nM` PDE1-driven cAMP elevation.
+- **Verdict (`NEEDS_COUNTER_SCREEN`)**: Mandate cell-free recombinant `NLRP3` NACHT ATPase/SPR (and a structurally orthogonal PDE1 inhibitor + PKA inhibitor H-89 control) alongside unbound PK check (`RO5=2`).

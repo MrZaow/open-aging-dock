@@ -1,0 +1,6 @@
+<!-- task_key=deep_red_team:cd38_AI_DES_a1b5f4dd | type=deep_red_team | verdict=CONFIRMED | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Deep Red-Team Audit: `cd38_AI_DES_a1b5f4dd`
+- **Novelty, FTO & 3D Stability**: `O=C1c2ccc(O)cc2[C@@]23CCCC[C@H]2[C@@H]1N(C(=O)c1ccc2[nH]c(=O)ccc2c1)CC3` has **`CID = 0` and zero ChEMBL neighbors >=70% Tanimoto**. Achieves tight implicit OpenMM binding (`STABLE_BINDER`, `RMSD = 1.718 A`, `-11.399 kcal/mol`) touching `GLU146_A`, `ASP155_A`, `TRP125_A`, `TRP189_A`, and `NA7402_A`.
+- **Medicinal Chemistry Risks**: Two hurdles require early prioritization: (1) bridged hexahydro-cyclopenta/phenanthridinone spiro core holds **3 contiguous stereocenters** elevating synthetic step count (>6 steps) vs `cd38_CD38_W3_02`; (2) free phenolic `-OH` risks rapid Phase II glucuronidation/sulfation (`check 4-F / 4-OMe analog`) and verify explicit-water MD retention (`-20.95 kcal/mol`).
+- **Conclusion (`CONFIRMED`)**: Promising 3D stereodefined scaffold; confirm explicit-water MD and synthetic accessibility vs `CD38_W3_02`.

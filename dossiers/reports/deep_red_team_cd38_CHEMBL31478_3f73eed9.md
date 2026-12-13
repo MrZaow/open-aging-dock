@@ -1,0 +1,6 @@
+<!-- task_key=deep_red_team:cd38_CHEMBL31478 | type=deep_red_team | verdict=CONFIRMED | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Deep Red-Team Audit: `cd38_CHEMBL31478` (`CID 44279363`)
+- **Close-Analog & Off-Target Cleanliness (`CHEMBL1134079`, `CHEMBL1201862`)**: `2,5-di(piperidin-1-yl)-5H-chromeno[4,3-d]pyrimidine` achieves strong CD38 MD binding (`STABLE_BINDER 1.772 A`, `-30.69 kcal/mol`, `GLU146_A`, `THR221_A`, `NA7402_A`) and clean `QED = 0.82` (`ALogP 4.01`, `0` Ro5). Close 87-100% analogs confirm low off-target risk: `CHEMBL30742` (`5-morpholino`, 87.2%, `ALogP 2.86`, guinea pig `25-60 uM`), `CHEMBL30675` (`90 uM`), `CHEMBL288323` (`80-200 uM`, `SN12C GI50 45.2 uM`).
+- **Chemical Stability Critical Check**: The `C5` carbon bears **both a chromene ether oxygen and a piperidine nitrogen (`O-CH(NR2)-Ar` cyclic hemiaminal ether / N,O-acetal)** — monitor hydrolytic ring-opening at gastric `pH 1.2` / `2.0` vs **carba/C5-piperidinyl-methylene (`5H-chromeno` -> `sp3 C5` or lactam)** analogs and test `(R)/(S)` enantiomers.
+- **Conclusion (`CONFIRMED`)**: Clean CD38 binder once gastric pH 1.2 stability and `e-NAD+ IC50` are verified alongside morpholino backup `CHEMBL30742`.

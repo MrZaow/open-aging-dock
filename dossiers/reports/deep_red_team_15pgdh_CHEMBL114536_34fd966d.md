@@ -1,0 +1,6 @@
+<!-- task_key=deep_red_team:15pgdh_CHEMBL114536 | type=deep_red_team | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Deep Red-Team Audit: `15pgdh_CHEMBL114536` (`CID 10736249`)
+- **Primary CNS Ion-Channel Liability (`CHEMBL1133639`)**: Although `5-[4-(4-benzylpiperidin-1-yl)but-1-ynyl]-2H-benzotriazole` docks at `-11.491 kcal/mol` (`RMSD = 2.922 A` borderline to 3.0 A), ChEMBL `CHEMBL1133639` establishes potent **`Glutamate NMDA 1 / NR2B receptor inhibition (IC50 = 220.0 nM)`**! Every close 70-81% analog in the series shares potent NMDA activity: `CHEMBL117940` (`89 nM`), `CHEMBL115883` (`180 nM`), `CHEMBL115761` (`420 nM`).
+- **Additional Risks**: Low `TPSA` (`44.81 A^2`) + basic tertiary `4-benzylpiperidine` amine gives high BBB penetration + **`hERG` K+ channel blockade liability**, alongside `propargyl` linker oxidation.
+- **Conclusion (`DOWNGRADE_RISK`)**: Dominant `220 nM NMDA` CNS toxicity and borderline `2.922 A` RMSD; deprioritize below non-basic neutral `15pgdh` leads (`CHEMBL17818`, `CHEMBL4543468`, `CHEMBL14698`).

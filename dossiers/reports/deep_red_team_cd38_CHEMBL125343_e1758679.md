@@ -1,0 +1,6 @@
+<!-- task_key=deep_red_team:cd38_CHEMBL125343 | type=deep_red_team | verdict=CONFIRMED | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Deep Red-Team Audit: `cd38_CHEMBL125343` (`CID 44351048`)
+- **Close-Analog & Off-Target Profile (`CHEMBL1125325`)**: `(1S)-7,7-dimethyl-1-[(3-phenylspiro[indene-1,4'-piperidine]-1'-yl)sulfonylmethyl]bicyclo[2.2.1]heptan-2-one` hits `-11.672 kcal/mol` (`STABLE_BINDER 2.584 A`) touching `GLU146_A`, `TRP125_A`, `TRP189_A`, and `NA7402_A` while remaining inactive against **`Oxytocin (>10,000 nM)`** and **`Vasopressin (>100,000 nM)`**, matched by des-phenyl fluorene neighbor `CHEMBL341119` (`ALogP 4.77`, `QED 0.68`, identical `>10/100 uM` selectivity).
+- **Physicochemical & Binding Watchouts**: Lipophilicity **`ALogP = 5.19`** (`1` Ro5 violation, `MW 475.65`, `QED 0.61`) risks low aqueous solubility (`<5 uM`) and modest MD interaction enthalpy (`-19.05 kcal/mol` dominated by hydrophobic camphor/spiroindene packing). Require `hERG` & HLM stability.
+- **Conclusion (`CONFIRMED`)**: Clean non-nucleoside CD38 lead; test alongside `CHEMBL341119` and `cd38_CHEMBL59397` (`QED 0.89`, `ALogP 2.37`).

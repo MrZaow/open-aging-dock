@@ -1,0 +1,6 @@
+<!-- task_key=deep_red_team:nlrp3_BROAD_02316:r2 | type=deep_red_team | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Round 2 Deep Red-Team Audit — ITI-214 / Lenrispodun (`nlrp3_BROAD_02316`)
+- **Patent / FTO**: Phase 2 clinical asset (**lenrispodun / ITI-214**, Intra-Cellular Therapies, `CHEMBL3769414` + monophosphate prodrug `CHEMBL3770459`) protected by active composition-of-matter and CNS/CV method-of-use patents covering PDE1 inhibition.
+- **ChEMBL >=70% Analog Selectivity & PK**: Live `>=70%` Tanimoto search returned **`15` series analogs**: parent `ITI-214` has **`Ki = 0.15 nM` (`PDE1`)** vs **`PDE4A Ki = 62.0 nM`**; stereoisomer `CHEMBL3770759` (`100%` 2D Tanimoto) shows **`Ki = 5.4 nM` vs `PDE4A 8,400 nM` (`1,556x` selectivity)** with moderate-high liver microsome clearance (**`CL = 51.0 mL/min/kg`**); `CHEMBL3770645` (`83.6%`) `4.9 vs 4,000 nM` (`816x`); `CHEMBL3770947` (`88.9%`) `31 vs 370 nM` (`12x`). Scaffold shows strong `PDE1`/`PDE4A` series drive alongside **`RO5=2` (`MW 507.57, ALogP 5.06`, `QED 0.38`)**.
+- **Toxicity & Mechanistic Verdict (`DOWNGRADE_RISK`)**: Indirect `0.15 nM` PDE1->cAMP/PKA suppression of macrophage inflammation (`PMID 31770590`), active Phase 2 IP, and `RO5=2` lipophilicity require downgrading pending cell-free direct `NLRP3` ATPase confirmation.

@@ -1,0 +1,5 @@
+<!-- task_key=deep_red_team:15pgdh_CHEMBL119639 | type=deep_red_team | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Deep Red-Team Audit: `15pgdh_CHEMBL119639` (`CID 136056105`)
+- **Close-Analog & Cardiotoxicity Risk (`CHEMBL1159134`)**: `(3aS,7aS)-N-(3,3-diphenylpropyl)-1,3,3a,4,5,6,7,7a-octahydrobenzimidazol-2-imine` combines a strongly basic cyclic guanidine (`pKa ~10-11`, `TPSA 36.42 A^2`) with a `3,3-diphenylpropyl` tail (`ALogP 4.07`) — a canonical **`hERG` / `Cav` / imidazoline I2 / alpha2-adrenergic pharmacophore** recording **`Kd = 131.83 nM`** (`Cav1.2 > 1,000 nM`) alongside matched neighbor `CHEMBL117345` (`78.0%`, `Kd = 141.25 nM`).
+- **Conclusion (`DOWNGRADE_RISK`)**: Strongly basic diphenylpropyl-guanidine presents cardiovascular/CNS imidazoline liabilities requiring `hERG` & alpha2 counter-screening before advancing vs neutral `15pgdh` leads.
