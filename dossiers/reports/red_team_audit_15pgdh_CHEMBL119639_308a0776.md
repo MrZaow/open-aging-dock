@@ -1,0 +1,5 @@
+<!-- task_key=red_team_audit:15pgdh_CHEMBL119639 | type=red_team_audit | verdict=NEEDS_COUNTER_SCREEN | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `CHEMBL119639` (`15pgdh_CHEMBL119639`)
+- **Cardiovascular Ion-Channel Alert**: Although escaping the NMDA series (`STABLE_BINDER 1.573 A`, `QED 0.865`, `-11.29 kcal/mol`, `1` analog `CHEMBL117345` `78%`), live ChEMBL activity audit reveals **`Unchecked Kd = 131.83 nM`** AND **`Voltage-dependent L-type calcium channel subunit alpha-1C` (`CACNA1C`) `IC50 = 1,000 nM`** (`1 uM`), typical of basic diphenylpropyl guanidine-imine motifs.
+- **Verdict (`NEEDS_COUNTER_SCREEN`)**: Must measure recombinant `15-PGDH` `IC50` alongside **`CACNA1C` (Cav1.2) + `hERG`** cardiac ion-channel patch-clamp counter-screens to verify safety margin.

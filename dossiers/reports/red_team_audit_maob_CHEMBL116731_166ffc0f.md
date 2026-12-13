@@ -1,0 +1,5 @@
+<!-- task_key=red_team_audit:maob_CHEMBL116731 | type=red_team_audit | verdict=NEEDS_COUNTER_SCREEN | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `CHEMBL116731` (`maob_CHEMBL116731`)
+- **Mutagenicity & Solubility Alert**: Scores `-12.748 kcal/mol` on `MAO-B` (`QED 0.609`) and shows antimalarial `P. berghei` activity across `4` tricyclic dihydroacridinedione analogs (`CHEMBL114618` `85.7%`, `CHEMBL116789`/`113664`/`333153` `79.2%`). **Critical safety/PK concern**: Planar tricyclic acridinediones / 9-hydroxyacridin-1-ones are prone to **DNA intercalation / Ames mutagenicity** and extreme crystal-packing poor aqueous solubility (`md_verdict = None`).
+- **Verdict (`NEEDS_COUNTER_SCREEN`)**: Mandate **`Ames` (TA98/TA100 +/- S9)** mutagenicity, thermodynamic solubility, OpenMM MD stability, and recombinant `MAO-B` vs `MAO-A` `IC50` before progression.

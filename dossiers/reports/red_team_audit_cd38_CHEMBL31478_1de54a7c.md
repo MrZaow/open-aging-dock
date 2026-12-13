@@ -1,0 +1,5 @@
+<!-- task_key=red_team_audit:cd38_CHEMBL31478 | type=red_team_audit | verdict=NEEDS_COUNTER_SCREEN | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `CHEMBL31478` (`cd38_CHEMBL31478`)
+- **Chemical Stability Catch**: Despite high `QED = 0.818`, `0` Ro5 violations, clean `STABLE_BINDER` MD (`1.772 A`, `-10.761 kcal/mol`), and `4` close analogs (`CHEMBL31709`/`CHEMBL30675` enantiomers/tautomers `100%`, `CHEMBL288323` `97.6%`), the core contains a **cyclic `O-CH(N-piperidine)-Ar` aminal ether** susceptible to acid-catalyzed hydrolysis in gastric fluid (`pH 1–2`) alongside a chiral stereocenter.
+- **Verdict (`NEEDS_COUNTER_SCREEN`)**: Verify solution stability at `pH 1.2` / `pH 7.4` (`SGF` `t1/2`), separate stereoisomers (`CHEMBL31709`/`30675`), and measure `CD38` NADase `IC50`.

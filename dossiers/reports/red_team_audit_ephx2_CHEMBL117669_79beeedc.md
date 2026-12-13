@@ -1,0 +1,5 @@
+<!-- task_key=red_team_audit:ephx2_CHEMBL117669 | type=red_team_audit | verdict=NEEDS_COUNTER_SCREEN | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `CHEMBL117669` (`ephx2_CHEMBL117669`)
+- **Scaffold & Liability Audit**: Unique chemotype (`0` other ChEMBL `>=70%` hits, weak `tPA IC50 = 5,800 nM`, `QED 0.671`, `-11.181 kcal/mol` at `ASP335`/`GLN384`/`SER412`). **Two red-team hurdles**: (1) **`md_verdict = None`** (unconfirmed dynamic residence in `EPHX2`), and (2) the **`1,2,4-oxadiazolidine-3,5-dione`** N-O heterocycle conjugated near a `trans`-styryl alkene requires chemical/plasma stability against ring opening (`N-O` cleavage) and `E/Z` photoisomerization.
+- **Verdict (`NEEDS_COUNTER_SCREEN`)**: Run OpenMM MD first, then profile human plasma stability (`t1/2`), GSH reactivity, and recombinant `sEH (EPHX2)` `IC50`.

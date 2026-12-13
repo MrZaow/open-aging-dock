@@ -1,0 +1,5 @@
+<!-- task_key=red_team_audit:15pgdh_CHEMBL4543468 | type=red_team_audit | verdict=CONFIRMED | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `CHEMBL4543468` (`15pgdh_CHEMBL4543468`)
+- **Scaffold & Selectivity Advantage**: Completely neutral, cell-permeable `2-phenylthiazole-4-carboxamide` (`QED 0.745`, `0` PAINS/alerts, `1.505 A` OpenMM MD RMSD, `100%` persistence, `-10.035 kcal/mol` on `NAD302_A`), avoiding basic amines, alkynes, acidic `4-OH` pyrones, and NMDA/DRD3 clusters across `3` close analogs (`CHEMBL4532937` `86.7%`, `4470756` `79.6%`, `4530370` `72.3%`).
+- **Single Watchout & Verdict (`CONFIRMED`)**: Live ChEMBL records only single-point `HIF-1alpha` `54.1%` inhibition; procure/test directly in recombinant & cellular `15-PGDH` `IC50` alongside a `HIF-1alpha` dose-response & microsome `t1/2` check.

@@ -1,0 +1,5 @@
+<!-- task_key=red_team_audit:nlrp3_CHEMBL1163524 | type=red_team_audit | verdict=NEEDS_COUNTER_SCREEN | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `CHEMBL1163524` (`nlrp3_CHEMBL1163524`)
+- **PK & Structural Alerts**: Clean polarity (`ALogP 2.21`, `QED 0.810`), tight MD stability (`1.598 A`, `100%` persistence, `-9.251 kcal/mol`), `11beta-HSD1 IC50 = 30 uM`, and `3` close analogs (`CHEMBL1163720` `79.6%`, `CHEMBL1164371` `76.6%`). **However**, live ChEMBL records **`Liver microsomes CL = 13.0 mL/min/g`**, while SMILES embeds both an unsubstituted **primary aryl sulfonamide (`-SO2NH2`)** (classic **`Carbonic Anhydrase CA-II/IX`** nanomolar off-target class) and a **`4-fluorobenzoylpiperidine`** butyrophenone core (`hERG`/`D2` risk).
+- **Verdict (`NEEDS_COUNTER_SCREEN`)**: Test cell-free `NLRP3` ATPase `IC50` together with **`CA-II`, `hERG`, and `D2`** counter-screens.

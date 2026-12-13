@@ -1,0 +1,5 @@
+<!-- task_key=red_team_audit:15pgdh_CHEMBL4435844 | type=red_team_audit | verdict=NEEDS_COUNTER_SCREEN | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `CHEMBL4435844` (`15pgdh_CHEMBL4435844`)
+- **Analog & Safety Audit**: Tight `STABLE_BINDER` (`RMSD 1.692 A`, `100%` persistence, `-10.518 kcal/mol`, `QED 0.671`) in a coumarin-amine series (`CHEMBL4574355`/`4522235` `90.2%`, `CHEMBL4562275`/`4474386` `88.5%`), with `ABCB1` P-gp `IC50 = 15,000 nM` (`MRP1 100 uM`). However, the **basic tertiary tetrahydroisoquinoline amine** tethered by an ethoxy linker to lipophilic coumarin carries unprofiled **`hERG` cardiac channel & CYP inhibition risks** compared to neutral AI `AI_PERI_07`.
+- **Verdict (`NEEDS_COUNTER_SCREEN`)**: Run human `15-PGDH` `IC50` alongside `hERG` patch-clamp & MDCK-MDR1 efflux verification.

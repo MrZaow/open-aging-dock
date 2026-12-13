@@ -1,0 +1,5 @@
+<!-- task_key=red_team_audit:nnmt_CHEMBL107280 | type=red_team_audit | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `CHEMBL107280` (`nnmt_CHEMBL107280`)
+- **In Vivo Neurotoxicity & Electrophile Alert**: Live ChEMBL documents **`Mus musculus ND50/RD50 = 75.0 mg/kg`** (CNS neurotoxicity/rotorod impairment), **`ED50 = 90.0 mg/kg`**, and **`Rat LD50 = 333.3 mg/kg`** (`4` anticonvulsant cinnamamide analogs `CHEMBL4463227` `80.5%`, `321856` `75%`, `420853`, `107915`), paired with an **alpha,beta-unsaturated cinnamamide Michael acceptor**, **`md_verdict = None`**, and weak `-8.641 kcal/mol` fragment affinity.
+- **Verdict (`DOWNGRADE_RISK`)**: Unacceptable in vivo neurotoxicity/LD50 and electrophilic instability for a `-8.64 kcal/mol` NNMT fragment.

@@ -1,0 +1,6 @@
+<!-- task_key=red_team_audit:cd38_AI_DES_a1b5f4dd | type=red_team_audit | verdict=NEEDS_COUNTER_SCREEN | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `CD38-MORPH-QONE-03` (`cd38_AI_DES_a1b5f4dd`)
+- **Novelty & MD Profile**: Live ChEMBL `>=70%` similarity yields **`0` hits** (`max_tanimoto = 0.177`, `QED = 0.617`), **`-11.399 kcal/mol`** docking at `CD38` `GLU146_A`/`ASP155_A`/`TRP189_A`, and OpenMM `STABLE_BINDER` (**`1.718 A` RMSD**, `100%` persistence).
+- **Red-Team Pharmacology Hurdles**: Despite N-acylating the tertiary amine of parent `CHEMBL47488` to remove classical opioid agonism, morphinan-one phenolic core still requires experimental proof of zero **`MOR/KOR/DOR` (`>10 uM`)** residual binding (`PMID 14695830`) AND carries a 3-phenol glucuronidation (`UGT2B7`) & stereochemical synthesis complexity hurdle.
+- **Verdict (`NEEDS_COUNTER_SCREEN`)**: Test enantiopure sample in `CD38` NADase IC50 alongside **`OPRM1/OPRK1/OPRD1`** radioligand panel & human `S9` glucuronidation stability.

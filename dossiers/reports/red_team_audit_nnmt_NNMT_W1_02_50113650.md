@@ -1,0 +1,6 @@
+<!-- task_key=red_team_audit:nnmt_NNMT_W1_02 | type=red_team_audit | verdict=NEEDS_COUNTER_SCREEN | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `NNMT_W1_02` (`nnmt_NNMT_W1_02`)
+- **Novelty & Metabolic Soft Spot**: Live ChEMBL `>=70%` similarity returns **`0` hits** (`max_tanimoto = 0.216`, `QED = 0.721`). However, replacing `2-CF3` with a primary `2-hydroxymethyl` (`-CH2OH`) creates an **enzymatic ADH/ALDH oxidation liability** back to the reactive aldehyde or `2-COOH` acid metabolite (undermining `2-COOH` avoidance!), plus primary-alcohol `UGT` conjugation.
+- **Dynamic Gap**: **`md_verdict = None`** and sub-250 Da fragment scale (`-9.397 kcal/mol` on `ASP167_A`/`SER201_A`/`TYR204_A`) may lack sufficient binding energy without SAM/SAH pocket extension.
+- **Verdict (`NEEDS_COUNTER_SCREEN`)**: Run OpenMM MD (`+SAH`), hepatocyte metabolite ID (`-CH2OH -> -COOH` check), and recombinant `NNMT` IC50 (prefer `NNMT_W1_08` unless `2-CH2OH` shows superior affinity).

@@ -1,0 +1,5 @@
+<!-- task_key=red_team_audit:nlrp3_CHEMBL13638 | type=red_team_audit | verdict=NEEDS_COUNTER_SCREEN | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `CHEMBL13638` (`nlrp3_CHEMBL13638`)
+- **Physicochemical & Conformational Red Flags**: `0` ChEMBL `>=70%` neighbors and inactive on `PPIA` (`22%`), **however** the symmetrical **bis-arylurea (`Ar-NHCONH-Cy-NHCONH-Ar`)** framework typically suffers extreme crystalline lattice energy (`brick-dust` aqueous insolubility / colloidal aggregation in cellular `IL-1beta` assays), indeterminate `cis/trans` `1,3`-cyclohexane stereochemistry, and wider MD `RMSD = 2.654 A`.
+- **Verdict (`NEEDS_COUNTER_SCREEN`)**: Determine thermodynamic solubility (`pH 7.4`), DLS aggregation control (`+/- 0.01%` Tween-20), chiral/cis-trans purity, and cell-free `NLRP3` ATPase `IC50`.

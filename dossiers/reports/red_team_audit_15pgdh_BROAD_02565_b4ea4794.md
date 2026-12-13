@@ -1,0 +1,5 @@
+<!-- task_key=red_team_audit:15pgdh_BROAD_02565 | type=red_team_audit | verdict=NEEDS_COUNTER_SCREEN | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — Losmapimod (`15pgdh_BROAD_02565`)
+- **Validation & Exposure Bottleneck**: `CHEMBL1088752` (`max_phase 3.0`, `QED 0.824`, `1.378 A` `STABLE_BINDER` at `-9.922 kcal/mol`; `4` selective MAPK analogs `CHEMBL1784172` `77.6%`, `1784173` `76.3%`). **Two red-team hurdles**: (1) Potent on-target **`p38alpha (MAPK14) Ki = 6.3–12.6 nM` / `p38beta Ki = 25.1 nM`** saturates MAPK signaling at clinical dosing (`15 mg BID`, unbound `Cmax,u ~ 20–45 nM`), and (2) `0` direct `15-PGDH` biochemical IC50 values exist.
+- **Verdict (`NEEDS_COUNTER_SCREEN`)**: Prioritize recombinant human `15-PGDH` `IC50` (threshold `<=40 nM` for unbound exposure feasibility vs `p38` modulation).

@@ -1,0 +1,5 @@
+<!-- task_key=red_team_audit:nlrp3_CHEMBL21401 | type=red_team_audit | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `CHEMBL21401` (`nlrp3_CHEMBL21401`)
+- **Confounder & Selectivity Comparison**: Live ChEMBL confirms **`5-lipoxygenase` (`ALOX5`) `IC50 = 100.0 nM`** across `4` `ZD-2138` analogs (`CHEMBL20749` `81.0%`, `CHEMBL21908` `76.7%`, `CHEMBL20448` `75.8%`, `CHEMBL316091` `74.2%`). Compared to `CHEMBL21841` (`1,100 nM` `ALOX5`, `1.213 A` MD), `CHEMBL21401` is **11x more potent on `ALOX5`**, guaranteeing leukotriene-mediated indirect inflammasome suppression at sub-micromolar doses, plus adds a bioreducible methyl-ketone.
+- **Verdict (`DOWNGRADE_RISK`)**: Rank below `CHEMBL21841`; do not test in cells without a matched cell-free `NLRP3` NACHT ATPase `IC50` proving `<50 nM` direct target engagement.

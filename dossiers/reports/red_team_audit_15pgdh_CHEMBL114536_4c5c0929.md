@@ -1,0 +1,6 @@
+<!-- task_key=red_team_audit:15pgdh_CHEMBL114536 | type=red_team_audit | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `CHEMBL114536` (`15pgdh_CHEMBL114536`)
+- **Structural & Off-Target Red Flags**: Live ChEMBL confirms **`NMDA 1 (GRIN1) IC50 = 220 nM`**, embedded inside a classic CNS NMDA antagonist cluster (`CHEMBL115761` `81.5%`, `CHEMBL117940` `70%`, `CHEMBL115883` `70%`). Furthermore, the terminal aryl alkyne (`-C#C-`) poses CYP covalent inactivation/reactive-metabolite liability alongside the basic tertiary piperidine (`CNS` excitotoxicity/psychotomimetic window) and relatively loose MD `RMSD = 2.922 A`.
+- **Strategic Portfolio Position**: Alkyne-free, N-acylated neutral AI de novo leads (`AI_PERI_07` `1.98 A` RMSD and `PIP-AMIDE-ACID` `QED 0.92`) cleanly solve both the alkyne and `220 nM` NMDA alerts.
+- **Verdict (`DOWNGRADE_RISK`)**: Retain solely as a historical docking reference; deprioritize synthesis in favor of neutral AI de novo scaffolds.
