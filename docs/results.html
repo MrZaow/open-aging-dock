@@ -1473,7 +1473,9 @@ function renderPurchasableAndPacks() {
   const lpGrid = document.getElementById("labPacksGrid");
   const packs = DATA.lab_packs || [];
   if (lpGrid) {
-    lpGrid.innerHTML = packs.map(lp => `
+    lpGrid.innerHTML = !packs.length
+      ? `<div style="padding:18px;color:var(--muted)">${fr ? "Dossiers .zip en cours de génération." : "Lab packs (.zip) currently updating."}</div>`
+      : packs.map(lp => `
       <div class="pack-card">
         <div>
           <div class="pack-head">
@@ -1496,6 +1498,12 @@ function renderPurchasableAndPacks() {
 
   const lWrap = document.getElementById("ledgerTableWrap");
   const entries = (DATA.wetlab_ledger && DATA.wetlab_ledger.entries) ? DATA.wetlab_ledger.entries : [];
+  const STATUS_I18N = {
+    AWAITING_BENCH_ASSAY: fr ? "En attente de test labo" : "Awaiting bench test",
+    ACTIVE: fr ? "Actif confirmé" : "Active",
+    INACTIVE: fr ? "Inactif" : "Inactive",
+    IN_PROGRESS: fr ? "Test en cours" : "In progress"
+  };
   if (lWrap) {
     lWrap.innerHTML = !entries.length
       ? `<div style="padding:18px;color:var(--muted)">${fr ? "Aucune entrée pour l'instant." : "No ledger entries yet."}</div>`
@@ -1505,17 +1513,22 @@ function renderPurchasableAndPacks() {
               <th>${fr ? "Cible" : "Target"}</th>
               <th>${fr ? "Composé" : "Compound"}</th>
               <th>${fr ? "Statut paillasse" : "Bench Status"}</th>
-              <th>${fr ? "Essai & Sourcing" : "Assay & Sourcing"}</th>
+              <th>${fr ? "Essai & Disponibilité" : "Assay & Sourcing"}</th>
             </tr>
           </thead>
           <tbody>
             ${entries.map(e => {
               const cls = e.status === "ACTIVE" ? "ok" : (e.status === "INACTIVE" ? "warn" : "neutral");
+              const stTxt = STATUS_I18N[e.status] || String(e.status || "");
+              const tLabel = fr ? (e.target_name_fr || e.target_name || e.target_id) : (e.target_name || e.target_id);
+              const icTxt = fr ? (e.measured_ic50_fr || e.measured_ic50 || "") : (e.measured_ic50 || "");
+              const asTxt = fr ? (e.assay_fr || e.assay || "") : (e.assay || "");
+              const srTxt = fr ? (e.sourcing_fr || e.sourcing || "") : (e.sourcing || "");
               return `<tr>
-                <td><strong>${escHtml(e.target_name || e.target_id)}</strong></td>
+                <td><strong>${escHtml(tLabel)}</strong></td>
                 <td><strong>${escHtml(e.compound_name || e.compound_id)}</strong><div class="sub-mini"><code>${escHtml(e.compound_id)}</code></div></td>
-                <td><span class="pill ${cls}">${escHtml(e.status)}</span><div class="sub-mini">${escHtml(e.measured_ic50 || "")}</div></td>
-                <td><div>${escHtml(e.assay || "")}</div><div class="sub-mini">${escHtml(e.sourcing || "")}</div></td>
+                <td><span class="pill ${cls}">${escHtml(stTxt)}</span><div class="sub-mini">${escHtml(icTxt)}</div></td>
+                <td><div>${escHtml(asTxt)}</div><div class="sub-mini">${escHtml(srTxt)}</div></td>
               </tr>`;
             }).join("")}
           </tbody>

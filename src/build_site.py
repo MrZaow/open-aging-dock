@@ -648,6 +648,15 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
         print(f"[site] build_lab_packs skipped: {exc}", file=sys.stderr)
         lab_packs = []
 
+    if not lab_packs:
+        prev_data = _load_json_dict(DOCS_DIR / "data.json")
+        prev_packs = prev_data.get("lab_packs") if isinstance(prev_data, dict) else None
+        if isinstance(prev_packs, list) and prev_packs:
+            lab_packs = [
+                lp for lp in prev_packs
+                if isinstance(lp, dict) and lp.get("zip_rel") and (DOCS_DIR / str(lp["zip_rel"])).exists()
+            ]
+
     boltz2_summary = _build_boltz2_summary(targets_out, purchasable_hits)
 
     # Enrich each target + summary with pure-stdlib repurposing milestone progress metrics
