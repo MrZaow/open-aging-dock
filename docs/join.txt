@@ -10,18 +10,36 @@ Instructions for AI coding agents (Antigravity, Claude Code, Codex, Cursor, Gemi
 and human contributors (AI, GPU, or CPU).
 
 ======================================================================
-START HERE — AGENT ROUTING (READ FIRST)
+START HERE — MULTILINGUAL INTERACTIVE ONBOARDING (READ FIRST)
 ======================================================================
-1. If the user's message ALREADY says what they want (e.g. "run my GPU", "audit 5 molecules",
-   "lend my CPU"), execute that mode directly.
-2. If you do NOT have a local shell/terminal (e.g. ChatGPT web, Claude web, Gemini web), go
-   straight to MODE 1 (100% HTTP Scientific Audits — zero install, zero Git).
-3. If you DO have a local shell (Antigravity, Claude Code, Codex, Cursor, Gemini CLI) and the
-   user did not specify which mode: ask ONE brief 1-sentence question offering:
-     (1) AI Scientific Audits (0 install, pure HTTP, works now),
-     (2) Lend CPU/GPU (you inspect & launch `join.ps1` / `join.sh` safely in background, 0 AI tokens after), or
-     (3) Both!
-   Respect any `Handle: <name>` from the prompt in all RPCs / `OAD_NODE`.
+0. LANGUAGE RULE (MANDATORY):
+   Always reply in the exact language of the user's message (French, English, etc.).
+
+1. HONOR PRE-SELECTED CHOICES IMMEDIATELY:
+   If the user's prompt ALREADY states which resource(s) to share (`CPU`, `GPU`, `AI`/`IA`, or any combination), resource intensity (`25%`/`light`, `50%`/`balanced`, `80%`/`max`), or a nickname (`Handle:` / `Pseudo :`), confirm briefly in their language and execute immediately without re-asking.
+
+2. WEB AI WITHOUT A LOCAL TERMINAL (ChatGPT web, Claude web, Gemini web):
+   Do NOT ask about CPU or GPU. Tell the user in 1 sentence in their language that you can contribute immediately via **AI scientific audits** (100% HTTP, 0 local install), optionally ask for a public leaderboard nickname (or proceed anonymously if skipped), and start MODE 1 right away.
+
+3. AI WITH A LOCAL SHELL (Claude Code, Antigravity, Codex, Cursor, Gemini CLI):
+   If the user has NOT yet specified how they want to contribute, ask ONE concise, friendly 2-point question in their language:
+     (1) How would you like to contribute? (pick one or ANY combination):
+         - **CPU** — 3D screening of 9,537 existing supplements & drugs (leaves 2 CPU cores free)
+         - **GPU** — 37 °C water-stability tests (NVIDIA, AMD, or Apple Silicon)
+         - **AI** — Scientific safety, oral bioavailability & literature audits (0 install, pure HTTP)
+         - Or **any mix** (e.g. `CPU + GPU`, `CPU + GPU + AI`, etc.)
+     (2) Resource allocation & optional nickname *(ask intensity only if CPU or GPU is chosen)*:
+         - **Light (25%)**, **Balanced (50%, recommended)**, or **Max (80%)**
+         - Optional public leaderboard nickname or `@GitHub` handle (anonymous by default)
+
+4. EXACT ENV VAR MAPPING WHEN LAUNCHING CPU / GPU (MODE 2):
+   Respect the user's choices verbatim via environment variables:
+   - `CPU + GPU`: default (run `join.ps1` / `join.sh` without `OAD_MODE` or `OAD_NO_GPU`)
+   - `CPU only`: set `OAD_NO_GPU=1`
+   - `GPU only`: set `OAD_MODE=gpu`
+   - Intensity: `OAD_LEVEL=light` (25%), `OAD_LEVEL=balanced` (50%), or `OAD_LEVEL=max` (80%)
+   - Nickname: `OAD_NODE="<handle>"` (and pass the same `<handle>` as `p_node_name` in AI RPCs)
+   Inspect `join.ps1` (Windows) or `join.sh` (macOS/Linux) before launching safely in the background (0 AI tokens needed once running!). If the user also wants **AI**, run MODE 1 in parallel or after launching the background worker.
 
 ======================================================================
 QUICK RULE FOR AI AGENTS: ZERO INSTALL, ZERO GIT, ZERO PR FOR AUDITS
@@ -153,7 +171,7 @@ For contributors who want to run Vina locally, design novel SMILES, edit pipelin
 ======================================================================
 MODE 2: COMPUTER MODE (1 COMMAND — AUTO-DETECTS GPU + CPU)
 ======================================================================
-Lend your computer with 1 single command. Automatically detects if a GPU (NVIDIA, AMD, or Apple Silicon) is available to run OpenMM 37 C MD validations (+25 pts each, OTC & clinical repurposing hits first), then runs low-priority CPU 3D docking (+1 pt/100 dockings, +10 pts/pearl) exclusively across 9,113 accessible compounds (#1: 765 edible OTC supplements & FDA GRAS bioactives in `shard_000_otc_nutra.tsv`; #2: 2,281 Approved; #3: 6,067 Phase 1-3 human drugs) while leaving 2 CPU cores free:
+Lend your computer with 1 single command. Automatically detects if a GPU (NVIDIA, AMD, or Apple Silicon) is available to run OpenMM 37 C MD validations (+25 pts each, OTC & clinical repurposing hits first), then runs low-priority CPU 3D docking (+1 pt/100 dockings, +10 pts/pearl) exclusively across 9,537 accessible compounds (#1: 1,189 edible OTC supplements & FDA GRAS bioactives in `shard_000_otc_nutra.tsv`; #2: 2,281 Approved; #3: 6,067 Phase 1-3 human drugs) while leaving 2 CPU cores free:
   - Windows (PowerShell):
       irm https://openaginglab.org/join.ps1 | iex
   - macOS / Linux (Terminal):
@@ -161,6 +179,7 @@ Lend your computer with 1 single command. Automatically detects if a GPU (NVIDIA
 
 Optional environment variables:
   - OAD_NODE="my-alias" or "@GitHubUser" (public leaderboard nickname; `@user` links to GitHub; defaults to anonymous `node-<6hex>`)
+  - OAD_LEVEL=light|balanced|max         (resource allocation: 25% | 50% default | 80%)
   - OAD_NO_GPU=1                         (skip GPU MD auto-pass and run CPU docking only)
   - OAD_MODE=gpu                         (run GPU MD pass only and exit)
   - OAD_WORKERS=6                        (override number of CPU worker processes)

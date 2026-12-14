@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Contribute — OpenAgingLab</title>
-  <meta name="description" content="Lend idle PC compute or AI Agents to open-science aging drug discovery — zero sign-up, safe defaults, automatic updates." />
+  <meta name="description" content="Contribute CPU, GPU, or AI research in one paste — your AI assistant adapts to your language and asks what you want to share." />
   <link rel="canonical" href="https://openaginglab.org/join.html" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <meta property="og:url" content="https://openaginglab.org/join.html" />
   <meta property="og:title" content="Contribute — OpenAgingLab" />
-  <meta property="og:description" content="Lend idle PC compute or AI Agents to open-science aging drug discovery — zero sign-up, safe defaults, automatic updates." />
+  <meta property="og:description" content="Contribute CPU, GPU, or AI research in one paste — your AI assistant adapts to your language and asks what you want to share." />
   <meta property="og:image" content="https://openaginglab.org/og-image.jpg" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -394,6 +394,12 @@
     .callout-emerald strong { color:var(--accent-hover); }
 
     .join-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:26px 28px; margin-bottom:24px; box-shadow:0 4px 20px rgba(17,24,39,.035); }
+    .join-intro { font-size:14.5px; color:var(--text-2); margin:0 0 12px; line-height:1.5; }
+    .join-preset-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; margin-top:14px; padding-top:14px; border-top:1px solid var(--border); }
+    .join-preset-label { font-size:13px; font-weight:600; color:var(--muted); margin-right:2px; }
+    .res-chip { background:var(--surface); border:1px solid var(--border-strong); color:var(--text-2); border-radius:999px; padding:6px 13px; font-size:13px; font-weight:600; cursor:pointer; transition:all .12s; white-space:nowrap; }
+    .res-chip:hover { border-color:var(--accent); color:var(--accent-dark); }
+    .res-chip.active { background:var(--accent-soft); border-color:var(--accent-dark); color:var(--accent-hover); }
     .join-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:12px; }
     .adv-toggle { background:transparent; border:0; color:var(--muted); font-size:13.5px; font-weight:600; cursor:pointer; padding:5px 10px; border-radius:8px; }
     .adv-toggle:hover { color:var(--text); background:var(--surface-alt); }
@@ -403,7 +409,8 @@
     .handle-input:focus { outline:none; border-color:var(--accent); background:var(--card); }
     .opt-select { background:var(--surface); border:1px solid var(--border-strong); color:var(--text); border-radius:8px; padding:7px 11px; font-size:13.5px; font-weight:600; cursor:pointer; }
     .os-switch { background:none; border:0; color:var(--accent-dark); cursor:pointer; font-size:13.5px; font-weight:600; padding:0; text-decoration:underline; }
-    .reassure-3 { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; margin-bottom:32px; }
+    .reassure-3 { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; margin-bottom:24px; }
+    .trust-strip { font-size:13.5px; color:var(--muted); background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:12px 16px; margin:0 0 32px; line-height:1.55; }
     .reassure-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:18px 20px; }
     .reassure-card h3 { margin:0 0 6px; font-size:16px; font-weight:700; color:var(--text); }
     .reassure-card p { margin:0; font-size:14.5px; color:var(--text-2); line-height:1.55; }
@@ -498,8 +505,8 @@
   <main class="wrap">
     <section class="page-head">
       <div>
-        <h1 data-i18n-html="jTitle">Lend your computer or AI agent to <em>longevity research.</em></h1>
-        <p class="page-lead" data-i18n="jLead">No sign-up needed. Your PC screens 9,120 OTC supplements &amp; human drugs (#1 OTC, #2 Approved) and your AI audits oral bioavailability.</p>
+        <h1 data-i18n-html="jTitle">Lend compute or AI research to <em>longevity science.</em></h1>
+        <p class="page-lead" data-i18n="jLead">No account needed. Copy one sentence into your AI assistant: it guides you in your language to share your CPU, your GPU, your AI, or any mix.</p>
       </div>
       <button type="button" class="live-pill" id="livePill" onclick="toggleLivePanel()">
         <span class="live-dot idle" id="liveDot"></span>
@@ -530,56 +537,57 @@
     </div>
 
     <section class="join-card">
+      <p class="join-intro" data-i18n-html="joinIntroHtml">Paste this into <strong>Claude Code</strong>, <strong>Codex</strong>, <strong>Antigravity</strong>, <strong>Cursor</strong>, <strong>ChatGPT</strong>, or <strong>Gemini</strong>. It will ask whether you want to lend your <strong>CPU</strong>, your <strong>GPU</strong>, your <strong>AI</strong>, or a mix.</p>
       <div class="hero-cmd-bar">
-        <div class="cmd-mode-slot">
-          <div class="seg-track" role="group" aria-label="Contribution mode">
-            <button type="button" class="seg-btn active" data-mode="agent" onclick="setJoinMode('agent')" data-i18n="tabAgent">AI Agent</button>
-            <button type="button" class="seg-btn" data-mode="pc" onclick="setJoinMode('pc')" data-i18n="tabPc">My PC</button>
+        <div class="hero-cmd-text" id="joinCmd"></div>
+        <button type="button" class="hero-cmd-btn" id="copyBtn" onclick="copyJoinCmd()" data-i18n="copyBtn">Copy</button>
+      </div>
+
+      <div class="join-preset-row">
+        <span class="join-preset-label" data-i18n="presetLabel">Pre-select (optional):</span>
+        <button type="button" class="res-chip" data-res="cpu" onclick="toggleJoinRes('cpu')">CPU</button>
+        <button type="button" class="res-chip" data-res="gpu" onclick="toggleJoinRes('gpu')">GPU</button>
+        <button type="button" class="res-chip" data-res="ai" onclick="toggleJoinRes('ai')" data-i18n="chipAi">AI</button>
+        <select class="opt-select" id="joinLevelSelect" onchange="renderJoinBox()" aria-label="Intensity" style="display:none">
+          <option value="light" data-i18n="optLvlLight">Light (25%)</option>
+          <option value="balanced" selected data-i18n="optLvlBalanced">Balanced (50%)</option>
+          <option value="max" data-i18n="optLvlMax">Max (80%)</option>
+        </select>
+        <input type="text" class="handle-input" id="joinHandle" maxlength="32" data-i18n-placeholder="handlePlaceholder" placeholder="Nickname or @GitHub (optional)" oninput="renderJoinBox()" />
+        <a class="sec-link" href="join.txt" target="_blank" style="margin-left:auto;font-size:13.5px" data-i18n="guideLink">Full guide (join.txt) ↗</a>
+      </div>
+
+      <details class="ed-accordion" style="margin-top:14px" id="manualCliDetails">
+        <summary data-i18n="manualCliTitle">No AI assistant? Run manually from a terminal</summary>
+        <div class="ed-acc-body">
+          <div class="hero-cmd-bar">
+            <div class="hero-cmd-text" id="manualCliCmd"></div>
+            <button type="button" class="hero-cmd-btn" id="copyCliBtn" onclick="copyManualCli()" data-i18n="copyBtn">Copy</button>
+          </div>
+          <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+            <span class="sub-mini" id="osSwitchWrap"></span>
+            <span class="sub-mini" data-i18n="manualCliHint">Leaves 2 CPU cores free · Ctrl+C anytime to stop.</span>
           </div>
         </div>
-        <div class="hero-cmd-text" id="joinCmd"></div>
-        <button type="button" class="hero-cmd-btn" id="copyBtn" onclick="copyJoinCmd()">Copy</button>
-      </div>
-
-      <div class="join-foot">
-        <div class="sub" id="joinNote"></div>
-        <button type="button" class="adv-toggle" id="advToggleBtn" onclick="toggleJoinOptions()" data-i18n="optToggle">Options ▾</button>
-      </div>
-
-      <div class="join-options" id="joinOptions">
-        <input type="text" class="handle-input" id="joinHandle" maxlength="32" data-i18n-placeholder="handlePlaceholder" placeholder="Handle or @GitHub (optional)" oninput="renderJoinBox()" />
-        <span id="joinPcOpts" style="display:none;gap:10px;align-items:center;flex-wrap:wrap">
-          <select class="opt-select" id="joinHwSelect" onchange="renderJoinBox()" aria-label="Hardware">
-            <option value="auto" selected data-i18n="optHwAuto">CPU + GPU (auto)</option>
-            <option value="gpu" data-i18n="optHwGpu">GPU only</option>
-          </select>
-          <select class="opt-select" id="joinLevelSelect" onchange="renderJoinBox()" aria-label="Intensity">
-            <option value="light" data-i18n="optLvlLight">Light (25%)</option>
-            <option value="balanced" selected data-i18n="optLvlBalanced">Balanced (50%)</option>
-            <option value="max" data-i18n="optLvlMax">Max (80%)</option>
-          </select>
-          <span class="sub-mini" id="osSwitchWrap"></span>
-        </span>
-        <a class="sec-link" href="join.txt" target="_blank" style="margin-left:auto" data-i18n="guideLink">Agent protocol (join.txt) ↗</a>
-      </div>
+      </details>
     </section>
-
-    <div class="autobal-bar" id="queueNeedBar" style="margin-bottom:28px"></div>
 
     <section class="reassure-3">
       <div class="reassure-card">
-        <h3 data-i18n="r1Title">Safe by default</h3>
-        <p data-i18n="r1Desc">Leaves 2 CPU cores free, runs at low OS priority, never touches personal files, and exits cleanly on Ctrl+C.</p>
+        <h3 data-i18n="r1Title">CPU — 3D Screening</h3>
+        <p data-i18n="r1Desc">Tests how 9,537 existing supplements &amp; drugs fit our aging targets with AutoDock Vina. Leaves 2 cores free at low OS priority.</p>
       </div>
       <div class="reassure-card">
-        <h3 data-i18n="r2Title">Zero maintenance</h3>
-        <p data-i18n="r2Desc">New targets, heavier GPU checks, and software updates load automatically with no restarts needed.</p>
+        <h3 data-i18n="r2Title">GPU — 37 °C Water Stability</h3>
+        <p data-i18n="r2Desc">Checks whether top hits stay bound at body temperature in OpenMM water simulations (NVIDIA, AMD, or Apple Silicon).</p>
       </div>
       <div class="reassure-card">
-        <h3 data-i18n="r3Title">Independently verified</h3>
-        <p data-i18n="r3Desc">Every promising molecule is re-checked from scratch on independent cloud servers before publication.</p>
+        <h3 data-i18n="r3Title">AI — Safety &amp; Literature</h3>
+        <p data-i18n="r3Desc">Audits PubMed novelty, oral bioavailability, clinical safety &amp; CAS availability — 100% web, zero local install.</p>
       </div>
     </section>
+
+    <div class="trust-strip" data-i18n-html="trustStripHtml"><strong>Safe by default:</strong> zero sign-up, never touches personal files, stops anytime cleanly on <code>Ctrl+C</code>, and every promising hit is independently re-verified from scratch on our cloud servers before publication.</div>
 
     <section class="sec-block" style="margin-bottom:16px">
       <div class="sec-head">
@@ -934,15 +942,37 @@ function closeDossier() {
   if (el) el.classList.remove("open");
 }
 window.addEventListener("keydown", e => { if (e.key === "Escape") closeDossier(); });
-let activeJoinMode = "agent";
+const selectedRes = { cpu: false, gpu: false, ai: false };
 let detectedOs = /Windows/i.test(navigator.userAgent || "") ? "win" : "unix";
 let lastLeaderboard = null;
 let lastLiveStatus = null;
 
 const I18N = mergeI18n({
   en: {
-    jTitle: "Lend your computer or AI agent to <em>longevity research.</em>",
-    jLead: "No sign-up needed. Your PC screens 9,120 OTC supplements & human drugs (#1 OTC, #2 Approved) and your AI audits oral bioavailability.",
+    jTitle: "Lend compute or AI research to <em>longevity science.</em>",
+    jLead: "No account needed. Copy one sentence into your AI assistant: it guides you in your language to share your CPU, your GPU, your AI, or any mix.",
+    joinIntroHtml: "Paste this into <strong>Claude Code</strong>, <strong>Codex</strong>, <strong>Antigravity</strong>, <strong>Cursor</strong>, <strong>ChatGPT</strong>, or <strong>Gemini</strong>. It will ask whether you want to lend your <strong>CPU</strong>, your <strong>GPU</strong>, your <strong>AI</strong>, or a mix.",
+    copyBtn: "Copy",
+    presetLabel: "Pre-select (optional):",
+    chipAi: "AI",
+    optLvlLight: "Light (25%)",
+    optLvlBalanced: "Balanced (50%)",
+    optLvlMax: "Max (80%)",
+    handlePlaceholder: "Nickname or @GitHub (optional)",
+    guideLink: "Full guide (join.txt) ↗",
+    manualCliTitle: "No AI assistant? Run manually from a terminal",
+    manualCliHint: "Leaves 2 CPU cores free · Ctrl+C anytime to stop.",
+    detectedWin: "Windows",
+    switchToUnix: "Switch to Mac/Linux",
+    detectedUnix: "Mac / Linux",
+    switchToWin: "Switch to Windows",
+    r1Title: "CPU — 3D Screening",
+    r1Desc: "Tests how 9,537 existing supplements & drugs fit our aging targets with AutoDock Vina. Leaves 2 cores free at low OS priority.",
+    r2Title: "GPU — 37 °C Water Stability",
+    r2Desc: "Checks whether top hits stay bound at body temperature in OpenMM water simulations (NVIDIA, AMD, or Apple Silicon).",
+    r3Title: "AI — Safety & Literature",
+    r3Desc: "Audits PubMed novelty, oral bioavailability, clinical safety & CAS availability — 100% web, zero local install.",
+    trustStripHtml: "<strong>Safe by default:</strong> zero sign-up, never touches personal files, stops anytime cleanly on <code>Ctrl+C</code>, and every promising hit is independently re-verified from scratch on our cloud servers before publication.",
     liveHead: "Active contributors (last 20 min)",
     colContrib: "Contributor",
     colMode: "Mode",
@@ -953,33 +983,6 @@ const I18N = mergeI18n({
     colCores: "Machine / Cores",
     colContribs: "Contributions (CPU · GPU · AI)",
     colPoints: "Points",
-    tabAgent: "AI Agent",
-    tabPc: "My PC",
-    optToggle: "Options ▾",
-    optToggleOpen: "Options ▴",
-    optHwAuto: "CPU + GPU (auto)",
-    optHwGpu: "GPU only",
-    optLvlLight: "Light (25%)",
-    optLvlBalanced: "Balanced (50%)",
-    optLvlMax: "Max (80%)",
-    handlePlaceholder: "Handle or @GitHub (optional)",
-    guideLink: "Agent protocol (join.txt) ↗",
-    btnAgent: "Copy",
-    btnWin: "Copy",
-    btnUnix: "Copy",
-    noteAgent: "Paste into Claude Code, Antigravity, Codex, Cursor, ChatGPT, or Gemini — works directly via web instructions, nothing to install.",
-    notePc: "Auto-detects CPU & GPU · Runs gently in the background (50%) · Press Ctrl+C anytime to stop.",
-    noteGpu: "Runs 37 °C water-stability tests on NVIDIA, AMD, or Apple Silicon GPUs.",
-    detectedWin: "Windows",
-    switchToUnix: "Switch to Mac/Linux",
-    detectedUnix: "Mac / Linux",
-    switchToWin: "Switch to Windows",
-    r1Title: "Safe by default",
-    r1Desc: "Leaves 2 CPU cores free, runs at low OS priority, never touches personal files, and exits cleanly on Ctrl+C.",
-    r2Title: "Zero maintenance",
-    r2Desc: "New targets, heavier GPU checks, and software updates load automatically with no restarts needed.",
-    r3Title: "Independently verified",
-    r3Desc: "Every promising molecule is re-checked from scratch on independent cloud servers before publication.",
     lbTitle: "Contributor Leaderboard",
     lbEmptyRow: "No contributors recorded yet.",
     onlineLabel: "Online",
@@ -987,11 +990,33 @@ const I18N = mergeI18n({
     deskUnavail: "Live status unavailable",
     zeroActivePill: "Open network · Ready for your PC or AI agent",
     zeroActiveSub: "No contributor seen in the last 20 minutes",
-    zeroActiveRow: "No active PC or AI agent right now. Copy the command above to join."
+    zeroActiveRow: "No active PC or AI agent right now. Copy the prompt above to join."
   },
   fr: {
-    jTitle: "Prêtez votre ordinateur ou agent IA à la <em>recherche longévité.</em>",
-    jLead: "Aucun compte requis. Votre PC teste en priorité 9 120 compléments libre-service & médicaments humains (N°1 OTC, N°2 Approuvés) et votre IA vérifie la biodisponibilité orale.",
+    jTitle: "Prêtez votre puissance de calcul ou votre IA à la <em>recherche longévité.</em>",
+    jLead: "Aucun compte requis. Collez une phrase dans votre assistant IA : il vous guide dans votre langue pour prêter votre CPU, votre GPU, votre IA, ou une combinaison.",
+    joinIntroHtml: "Collez cette phrase dans <strong>Claude Code</strong>, <strong>Codex</strong>, <strong>Antigravity</strong>, <strong>Cursor</strong>, <strong>ChatGPT</strong> ou <strong>Gemini</strong>. Il vous demandera ce que vous souhaitez prêter : <strong>CPU</strong>, <strong>GPU</strong>, <strong>IA</strong>, ou un mix.",
+    copyBtn: "Copier",
+    presetLabel: "Pré-choisir (optionnel) :",
+    chipAi: "IA",
+    optLvlLight: "Doux (25 %)",
+    optLvlBalanced: "Équilibré (50 %)",
+    optLvlMax: "Max (80 %)",
+    handlePlaceholder: "Pseudo ou @GitHub (optionnel)",
+    guideLink: "Guide complet (join.txt) ↗",
+    manualCliTitle: "Pas d'assistant IA ? Lancer manuellement en terminal",
+    manualCliHint: "Laisse 2 cœurs CPU libres · Ctrl+C pour arrêter à tout moment.",
+    detectedWin: "Windows",
+    switchToUnix: "Passer sur Mac/Linux",
+    detectedUnix: "Mac / Linux",
+    switchToWin: "Passer sur Windows",
+    r1Title: "CPU — Tri 3D",
+    r1Desc: "Teste comment 9 537 compléments et médicaments existants s'emboîtent dans nos cibles avec AutoDock Vina. Laisse 2 cœurs libres.",
+    r2Title: "GPU — Stabilité à 37 °C",
+    r2Desc: "Vérifie dans l'eau à température du corps (OpenMM) si les meilleurs candidats restent bien accrochés (NVIDIA, AMD, Apple Silicon).",
+    r3Title: "IA — Sécurité & littérature",
+    r3Desc: "Vérifie les études PubMed, l'absorption orale, la sécurité humaine et l'accès fournisseur CAS — 100 % web, zéro installation.",
+    trustStripHtml: "<strong>Sûr par défaut :</strong> aucun compte requis, ne touche jamais à vos fichiers, arrêt propre avec <code>Ctrl+C</code>, et chaque piste prometteuse est re-vérifiée de zéro sur nos serveurs avant publication.",
     liveHead: "Contributeurs actifs (20 dernières min)",
     colContrib: "Contributeur",
     colMode: "Mode",
@@ -1002,33 +1027,6 @@ const I18N = mergeI18n({
     colCores: "Machine / Cœurs",
     colContribs: "Contributions (CPU · GPU · IA)",
     colPoints: "Points",
-    tabAgent: "Agent IA",
-    tabPc: "Mon PC",
-    optToggle: "Options ▾",
-    optToggleOpen: "Options ▴",
-    optHwAuto: "CPU + GPU (auto)",
-    optHwGpu: "GPU seul",
-    optLvlLight: "Doux (25 %)",
-    optLvlBalanced: "Équilibré (50 %)",
-    optLvlMax: "Max (80 %)",
-    handlePlaceholder: "Pseudo ou @GitHub (optionnel)",
-    guideLink: "Protocole agent (join.txt) ↗",
-    btnAgent: "Copier",
-    btnWin: "Copier",
-    btnUnix: "Copier",
-    noteAgent: "À coller dans Claude Code, Antigravity, Codex, Cursor, ChatGPT ou Gemini — zéro installation locale.",
-    notePc: "Détecte auto CPU & GPU · Tourne discrètement à 50 % · Ctrl+C pour arrêter à tout moment.",
-    noteGpu: "Teste la stabilité des candidats à 37 °C sur GPU NVIDIA, AMD ou Apple Silicon.",
-    detectedWin: "Windows",
-    switchToUnix: "Passer sur Mac/Linux",
-    detectedUnix: "Mac / Linux",
-    switchToWin: "Passer sur Windows",
-    r1Title: "Sûr par défaut",
-    r1Desc: "Laisse 2 cœurs CPU libres, tourne en basse priorité OS, ne touche jamais à vos fichiers et s'arrête avec Ctrl+C.",
-    r2Title: "Zéro maintenance",
-    r2Desc: "Nouvelles cibles, vérifications GPU et mises à jour arrivent automatiquement sans aucune manipulation.",
-    r3Title: "Vérifié de zéro",
-    r3Desc: "Chaque molécule prometteuse est recalculée de zéro sur nos serveurs avant toute publication.",
     lbTitle: "Classement des contributeurs",
     lbEmptyRow: "Aucun contributeur enregistré pour l'instant.",
     onlineLabel: "En ligne",
@@ -1036,7 +1034,7 @@ const I18N = mergeI18n({
     deskUnavail: "Statut en direct indisponible",
     zeroActivePill: "Réseau ouvert · Prêt pour votre PC ou agent IA",
     zeroActiveSub: "Aucun contributeur détecté ces 20 dernières minutes",
-    zeroActiveRow: "Aucun PC ou agent actif en ce moment. Ouvrez Contribuer pour participer."
+    zeroActiveRow: "Aucun PC ou agent actif en ce moment. Copiez la phrase ci-dessus pour participer."
   }
 });
 
@@ -1045,97 +1043,103 @@ function toggleJoinOs() {
   renderJoinBox();
 }
 
-function toggleJoinOptions() {
-  const box = document.getElementById("joinOptions");
-  const btn = document.getElementById("advToggleBtn");
-  if (!box) return;
-  const isOpen = box.classList.toggle("open");
-  if (btn) btn.textContent = t(isOpen ? "optToggleOpen" : "optToggle");
+function toggleJoinRes(key) {
+  if (key in selectedRes) {
+    selectedRes[key] = !selectedRes[key];
+    renderJoinBox();
+  }
 }
 
 function toggleLivePanel() {
   document.getElementById("liveNodesPanel")?.classList.toggle("open");
 }
 
-function setJoinMode(mode) {
-  activeJoinMode = (mode === "pc") ? "pc" : "agent";
-  renderJoinBox();
-}
-
 function renderJoinBox() {
   const base = getSiteBase();
+  const fr = (activeLang === "fr");
   const handle = sanitizeHandle(document.getElementById("joinHandle")?.value || "");
-  const osWrap = document.getElementById("osSwitchWrap");
-  const pcOpts = document.getElementById("joinPcOpts");
-  const lvl = document.getElementById("joinLevelSelect")?.value || "balanced";
-  const isAi = (activeJoinMode === "agent");
-  if (pcOpts) pcOpts.style.display = isAi ? "none" : "inline-flex";
+  const lvlSel = document.getElementById("joinLevelSelect");
+  const lvl = lvlSel ? lvlSel.value : "balanced";
+  const hasHardware = Boolean(selectedRes.cpu || selectedRes.gpu);
+  if (lvlSel) lvlSel.style.display = hasHardware ? "inline-block" : "none";
 
-  let cmd = "", btn = "", note = "";
-  if (isAi) {
-    cmd = handle ? `Read ${base}/join.txt and follow it. Handle: ${handle}` : `Read ${base}/join.txt and follow it.`;
-    btn = t("btnAgent");
-    note = t("noteAgent");
-    if (osWrap) osWrap.innerHTML = "";
-  } else {
-    const isGpu = (document.getElementById("joinHwSelect")?.value === "gpu");
-    if (detectedOs === "win") {
-      const psVars = [];
-      if (lvl !== "balanced") psVars.push(`$env:OAD_LEVEL="${lvl}"`);
-      if (isGpu) psVars.push(`$env:OAD_MODE="gpu"`);
-      if (handle) psVars.push(`$env:OAD_NODE="${handle}"`);
-      cmd = psVars.length ? `${psVars.join("; ")}; irm ${base}/join.ps1 | iex` : `irm ${base}/join.ps1 | iex`;
-      btn = t("btnWin");
-      if (osWrap) osWrap.innerHTML = `${escHtml(t("detectedWin"))} · <button type="button" class="os-switch" onclick="toggleJoinOs()">${escHtml(t("switchToUnix"))}</button>`;
-    } else {
-      const shVars = [];
-      if (lvl !== "balanced") shVars.push(`OAD_LEVEL=${lvl}`);
-      if (isGpu) shVars.push(`OAD_MODE=gpu`);
-      if (handle) shVars.push(`OAD_NODE="${handle}"`);
-      cmd = shVars.length ? `curl -sSL ${base}/join.sh | ${shVars.join(" ")} bash` : `curl -sSL ${base}/join.sh | bash`;
-      btn = t("btnUnix");
-      if (osWrap) osWrap.innerHTML = `${escHtml(t("detectedUnix"))} · <button type="button" class="os-switch" onclick="toggleJoinOs()">${escHtml(t("switchToWin"))}</button>`;
-    }
-    note = isGpu ? t("noteGpu") : t("notePc");
-  }
-  document.getElementById("joinCmd").textContent = cmd;
-  document.getElementById("copyBtn").textContent = btn;
-  document.getElementById("joinNote").textContent = note;
-  document.querySelectorAll(".seg-btn[data-mode]").forEach(el => {
-    el.classList.toggle("active", el.getAttribute("data-mode") === activeJoinMode);
+  document.querySelectorAll(".res-chip[data-res]").forEach(el => {
+    const k = el.getAttribute("data-res");
+    el.classList.toggle("active", Boolean(selectedRes[k]));
   });
+
+  const resNames = [];
+  if (selectedRes.cpu) resNames.push("CPU");
+  if (selectedRes.gpu) resNames.push("GPU");
+  if (selectedRes.ai) resNames.push(fr ? "IA" : "AI");
+
+  const details = [];
+  if (resNames.length) {
+    if (selectedRes.ai && !selectedRes.cpu && !selectedRes.gpu) {
+      details.push(fr ? "IA seule" : "AI only");
+    } else {
+      details.push(resNames.join(" + "));
+    }
+  }
+  if (hasHardware) {
+    const lvlMapFr = { light: "Doux 25 %", balanced: "Équilibré 50 %", max: "Max 80 %" };
+    const lvlMapEn = { light: "Light 25%", balanced: "Balanced 50%", max: "Max 80%" };
+    details.push((fr ? lvlMapFr : lvlMapEn)[lvl] || (fr ? "Équilibré 50 %" : "Balanced 50%"));
+  }
+  if (handle) details.push(fr ? `Pseudo : ${handle}` : `Handle: ${handle}`);
+
+  const aiPrompt = fr
+    ? (details.length
+        ? `Lis ${base}/join.txt et guide-moi en français pour contribuer (${details.join(" · ")}).`
+        : `Lis ${base}/join.txt et guide-moi en français pour contribuer à OpenAgingLab.`)
+    : (details.length
+        ? `Read ${base}/join.txt and guide me in English to contribute (${details.join(" · ")}).`
+        : `Read ${base}/join.txt and guide me in English to contribute to OpenAgingLab.`);
+
+  const joinCmdEl = document.getElementById("joinCmd");
+  if (joinCmdEl) joinCmdEl.textContent = aiPrompt;
+
+  const cpuOnly = selectedRes.cpu && !selectedRes.gpu;
+  const gpuOnly = selectedRes.gpu && !selectedRes.cpu;
+  let cliCmd = "";
+  const osWrap = document.getElementById("osSwitchWrap");
+  if (detectedOs === "win") {
+    const psVars = [];
+    if (lvl !== "balanced") psVars.push(`$env:OAD_LEVEL="${lvl}"`);
+    if (cpuOnly) psVars.push(`$env:OAD_NO_GPU="1"`);
+    else if (gpuOnly) psVars.push(`$env:OAD_MODE="gpu"`);
+    if (handle) psVars.push(`$env:OAD_NODE="${handle}"`);
+    cliCmd = psVars.length ? `${psVars.join("; ")}; irm ${base}/join.ps1 | iex` : `irm ${base}/join.ps1 | iex`;
+    if (osWrap) osWrap.innerHTML = `${escHtml(t("detectedWin"))} · <button type="button" class="os-switch" onclick="toggleJoinOs()">${escHtml(t("switchToUnix"))}</button>`;
+  } else {
+    const shVars = [];
+    if (lvl !== "balanced") shVars.push(`OAD_LEVEL=${lvl}`);
+    if (cpuOnly) shVars.push(`OAD_NO_GPU=1`);
+    else if (gpuOnly) shVars.push(`OAD_MODE=gpu`);
+    if (handle) shVars.push(`OAD_NODE="${handle}"`);
+    cliCmd = shVars.length ? `curl -sSL ${base}/join.sh | ${shVars.join(" ")} bash` : `curl -sSL ${base}/join.sh | bash`;
+    if (osWrap) osWrap.innerHTML = `${escHtml(t("detectedUnix"))} · <button type="button" class="os-switch" onclick="toggleJoinOs()">${escHtml(t("switchToWin"))}</button>`;
+  }
+  const manualEl = document.getElementById("manualCliCmd");
+  if (manualEl) manualEl.textContent = cliCmd;
 }
 
 function copyJoinCmd() {
   const txt = document.getElementById("joinCmd")?.textContent || "";
   const btn = document.getElementById("copyBtn");
   if (!txt || !navigator.clipboard?.writeText) return;
-  const prev = btn ? btn.textContent : "";
   navigator.clipboard.writeText(txt).then(() => {
-    if (btn) { btn.textContent = t("copied"); setTimeout(() => { btn.textContent = prev; }, 1800); }
+    if (btn) { btn.textContent = t("copied"); setTimeout(() => { btn.textContent = t("copyBtn"); }, 1800); }
   }).catch(() => {});
 }
 
-function renderQueueNeedBar() {
-  const bar = document.getElementById("queueNeedBar");
-  if (!bar || !DATA || !DATA.autobalance) return;
-  const ab = DATA.autobalance;
-  const fr = (activeLang === "fr");
-  const res = ab.reserve || {};
-  const bp = ab.backpressure || {};
-  const regMap = {
-    ai_surplus: fr ? "Beaucoup d'agents IA · priorité sécurité & fournisseurs" : "High AI activity · prioritizing safety & sourcing checks",
-    cpu_surplus: fr ? "Forte capacité PC · ouverture cibles prêtes" : "High PC capacity · opening new validated targets",
-    gpu_surplus: fr ? "Forte capacité GPU · tests à 37 °C prioritaires" : "High GPU capacity · prioritizing 37 °C water tests",
-    balanced: fr ? "Répartition équilibrée" : "Balanced workload"
-  };
-  bar.innerHTML = `
-    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-      <span class="autobal-pill">⚡ ${escHtml(regMap[ab.regime] || ab.regime || "balanced")}</span>
-      <span>${fr ? "Cibles en réserve" : "Reserve targets"}: <strong>${res.count ?? 0}/${res.desired ?? 3}</strong></span>
-      <span>· ${fr ? "Tâches IA en attente" : "Queued AI tasks"}: <strong>${bp.pending_designs_total ?? 0}/${bp.max_pending_designs_total ?? 45}</strong></span>
-    </div>
-    <a class="sec-link" style="font-size:13px" href="next_tasks.json" target="_blank">${fr ? "Voir la file (JSON) ↗" : "Work queue (JSON) ↗"}</a>`;
+function copyManualCli() {
+  const txt = document.getElementById("manualCliCmd")?.textContent || "";
+  const btn = document.getElementById("copyCliBtn");
+  if (!txt || !navigator.clipboard?.writeText) return;
+  navigator.clipboard.writeText(txt).then(() => {
+    if (btn) { btn.textContent = t("copied"); setTimeout(() => { btn.textContent = t("copyBtn"); }, 1800); }
+  }).catch(() => {});
 }
 
 function renderLivePanel(st) {
@@ -1260,18 +1264,13 @@ async function refreshLiveStatus() {
 
 function onLangChanged() {
   renderJoinBox();
-  const box = document.getElementById("joinOptions");
-  const advBtn = document.getElementById("advToggleBtn");
-  if (advBtn) advBtn.textContent = t(box && box.classList.contains("open") ? "optToggleOpen" : "optToggle");
-  renderQueueNeedBar();
   renderLeaderboard();
   if (lastLiveStatus) renderLivePanel(lastLiveStatus);
 }
 
 function init() {
   applyStaticI18n();
-  setJoinMode("agent");
-  renderQueueNeedBar();
+  renderJoinBox();
   renderLeaderboard();
   refreshLiveStatus();
   setInterval(refreshLiveStatus, 30000);
