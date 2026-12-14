@@ -396,8 +396,12 @@ _COMMON_CSS = r"""    :root {
 
     .pack-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; }
     .pack-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px 22px; display:flex; flex-direction:column; justify-content:space-between; gap:12px; }
+    .pack-card.lab-ready { border-color:var(--accent-border); }
     .pack-head { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
     .pack-head strong { font-family:var(--serif); font-size:21px; font-weight:500; color:var(--text); }
+    .pack-sub { font-size:13px; color:var(--muted); margin-top:2px; line-height:1.35; }
+    .pack-badges { display:flex; flex-direction:column; align-items:flex-end; gap:4px; flex-shrink:0; }
+    .pack-rel { font-family:var(--mono); font-size:11.5px; color:var(--muted); white-space:nowrap; }
     .pack-meta { font-size:14px; color:var(--text-2); line-height:1.5; }
     .pack-proto { font-size:13.5px; color:var(--muted); background:var(--surface); border:1px solid var(--border); border-radius:9px; padding:9px 12px; }
 
@@ -1648,6 +1652,12 @@ def _build_results_html() -> str:
         <span class="sub-mini" data-i18n="packsSub">3D structures, assay protocols, and raw files ready for PyMOL</span>
       </div>
       <div class="pack-grid" id="labPacksGrid"></div>
+      <details class="ed-accordion" style="margin-top:14px;display:none" id="labPacksSparseDetails">
+        <summary id="labPacksSparseSummary"></summary>
+        <div class="ed-acc-body">
+          <div class="pack-grid" id="labPacksSparseGrid"></div>
+        </div>
+      </details>
     </section>
 
     <section class="sec-block" id="wetlab" style="margin-bottom:16px">
@@ -2251,29 +2261,103 @@ function renderPurchasableAndPacks() {
   }
 
   const lpGrid = document.getElementById("labPacksGrid");
+  const lpSparseDetails = document.getElementById("labPacksSparseDetails");
+  const lpSparseSummary = document.getElementById("labPacksSparseSummary");
+  const lpSparseGrid = document.getElementById("labPacksSparseGrid");
   const packs = DATA.lab_packs || [];
   if (lpGrid) {
-    lpGrid.innerHTML = !packs.length
-      ? `<div style="padding:18px;color:var(--muted)">${fr ? "Dossiers .zip en cours de génération." : "Lab packs (.zip) currently updating."}</div>`
-      : packs.map(lp => `
-      <div class="pack-card">
+    const PACK_TARGET_META = {
+      "15pgdh": { code: "15-PGDH", fr: "Régénération musculaire", en: "Muscle regeneration" },
+      "ephx2": { code: "EPHX2 (sEH)", fr: "Inflammation vasculaire & cerveau", en: "Vascular & brain inflammation" },
+      "hsd11b1": { code: "11β-HSD1", fr: "Stress cellulaire & cortisol", en: "Cellular stress & cortisol" },
+      "maob": { code: "MAO-B", fr: "Vieillissement cérébral", en: "Brain aging" },
+      "nlrp3": { code: "NLRP3", fr: "Inflammation chronique", en: "Chronic inflammation" },
+      "rock2": { code: "ROCK2", fr: "Fibrose & rigidité tissulaire", en: "Tissue fibrosis & stiffness" },
+      "cd38": { code: "CD38", fr: "Énergie cellulaire (NAD+)", en: "Cellular energy (NAD+)" },
+      "nnmt": { code: "NNMT", fr: "Métabolisme & NAD+", en: "Metabolism & NAD+" }
+    };
+    const stageByTarget = {};
+    (DATA.targets || []).forEach(t => {
+      const tid = String(t.target_id || t.id || "").toLowerCase();
+      if (tid) stageByTarget[tid] = Number(t.milestone_stage || 0);
+    });
+    const sortedPacks = packs.slice().sort((a, b) => {
+      const ta = String(a.target_id || "").toLowerCase();
+      const tb = String(b.target_id || "").toLowerCase();
+      const sa = stageByTarget[ta] || 0;
+      const sb = stageByTarget[tb] || 0;
+      const ra = sa >= 5 ? 1 : 0;
+      const rb = sb >= 5 ? 1 : 0;
+      if (ra !== rb) return rb - ra;
+      if (sa !== sb) return sb - sa;
+      return Number(b.n_candidates || 0) - Number(a.n_candidates || 0);
+    });
+    const maturePacks = sortedPacks.filter(lp => Number(lp.n_candidates || 0) >= 3);
+    const sparsePacks = maturePacks.length ? sortedPacks.filter(lp => Number(lp.n_candidates || 0) < 3) : [];
+    const mainPacks = maturePacks.length ? maturePacks : sortedPacks;
+
+    function getPackMeta(lp) {
+      const tid = String(lp.target_id || "").toLowerCase();
+      return PACK_TARGET_META[tid] || { code: lp.name || tid.toUpperCase(), fr: "", en: "" };
+    }
+
+    function renderPackCard(lp) {
+      const tid = String(lp.target_id || "").toLowerCase();
+      const stage = stageByTarget[tid] || 0;
+      const isReady = stage >= 5;
+      const meta = getPackMeta(lp);
+      const subTxt = fr ? meta.fr : meta.en;
+      const relPct = lp.auroc != null ? Math.round(Number(lp.auroc) * 100) : null;
+      const relLabel = relPct != null ? (fr ? `Fiabilité ${relPct} %` : `Reliability ${relPct}%`) : "";
+      const badgeHtml = isReady
+        ? `<div class="pack-badges"><span class="pill ok">${fr ? "Prêt labo" : "Lab-ready"}</span>${relLabel ? `<span class="pack-rel">${escHtml(relLabel)}</span>` : ""}</div>`
+        : (relLabel ? `<div class="pack-badges"><span class="pill neutral">${escHtml(relLabel)}</span></div>` : "");
+      const nCand = Number(lp.n_candidates || 0);
+      const nStock = Number(lp.n_in_stock || 0);
+      const nPoses = Number(lp.n_poses || 0);
+      const metaSentence = fr
+        ? `Inclut <strong>${nCand} ${nCand > 1 ? "candidats" : "candidat"}</strong>${nStock > 0 ? ` (dont ${nStock} ${nStock > 1 ? "achetables" : "achetable"})` : ""}${nPoses > 0 ? `, ${nPoses} ${nPoses > 1 ? "structures 3D" : "structure 3D"} pour PyMOL` : ""} et le protocole de test.`
+        : `Includes <strong>${nCand} ${nCand === 1 ? "candidate" : "candidates"}</strong>${nStock > 0 ? ` (${nStock} purchasable)` : ""}${nPoses > 0 ? `, ${nPoses} ${nPoses === 1 ? "3D structure" : "3D structures"} for PyMOL` : ""}, and the assay protocol.`;
+      return `
+      <div class="pack-card${isReady ? " lab-ready" : ""}">
         <div>
           <div class="pack-head">
-            <strong>${escHtml(lp.name)}</strong>
-            <span class="pill ok">AUROC ${escHtml(lp.auroc)}</span>
+            <div>
+              <strong>${escHtml(meta.code)}</strong>
+              ${subTxt ? `<div class="pack-sub">${escHtml(subTxt)}</div>` : ""}
+            </div>
+            ${badgeHtml}
           </div>
-          <div class="pack-meta" style="margin-top:8px">
-            ${lp.n_candidates} ${fr ? "candidats" : "candidates"} (${lp.n_in_stock} ${fr ? "catalogue" : "catalog"}) · ${lp.n_poses} ${fr ? "poses 3D" : "3D poses"}${lp.n_sar_rows ? ` · ${lp.n_sar_rows} SAR` : ""}
+          <div class="pack-meta" style="margin-top:10px">
+            ${metaSentence}
           </div>
           <div class="pack-proto" style="margin-top:10px">
-            <strong>${fr ? "Contrôle +" : "Positive ctrl"} :</strong> ${escHtml(lp.positive_control)}
+            <strong>${fr ? "Témoin de référence" : "Reference control"} :</strong> ${escHtml(lp.positive_control)}
           </div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
           <a class="btn-primary" style="padding:8px 14px;font-size:13.5px" href="${escHtml(lp.zip_rel)}">📦 ${fr ? "Télécharger .zip" : "Download .zip"} (${lp.size_kb} ${fr ? "Ko" : "KB"})</a>
           <a class="btn-mini" href="targets.html?target=${escHtml(lp.target_id)}">${fr ? "Voir la cible" : "View target"} →</a>
         </div>
-      </div>`).join("");
+      </div>`;
+    }
+
+    lpGrid.innerHTML = !mainPacks.length
+      ? `<div style="padding:18px;color:var(--muted)">${fr ? "Dossiers .zip en cours de génération." : "Lab packs (.zip) currently updating."}</div>`
+      : mainPacks.map(renderPackCard).join("");
+
+    if (lpSparseDetails && lpSparseSummary && lpSparseGrid) {
+      if (sparsePacks.length > 0) {
+        const codes = sparsePacks.map(lp => getPackMeta(lp).code).join(", ");
+        lpSparseSummary.textContent = fr
+          ? `Autres cibles en début de criblage (${sparsePacks.length}) — ${codes}`
+          : `Early-stage targets (${sparsePacks.length}) — ${codes}`;
+        lpSparseGrid.innerHTML = sparsePacks.map(renderPackCard).join("");
+        lpSparseDetails.style.display = "";
+      } else {
+        lpSparseDetails.style.display = "none";
+      }
+    }
   }
 
   const lWrap = document.getElementById("ledgerTableWrap");
