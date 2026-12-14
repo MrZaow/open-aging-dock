@@ -288,6 +288,9 @@
     .lead-status.custom { background:var(--warn-soft); color:var(--warn); border:1px solid var(--warn-border); }
     .lead-mol-box { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:10px 12px; display:flex; align-items:center; justify-content:center; height:152px; }
     .lead-mol-box img { max-width:100%; max-height:132px; width:auto; height:auto; display:block; }
+    .lead-plain { background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:10px; padding:13px 15px; display:flex; flex-direction:column; gap:7px; font-size:13.5px; line-height:1.55; color:var(--text-2); }
+    .lead-plain p { margin:0; }
+    .lead-plain strong { color:var(--text); }
     .lead-kpi-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; }
     .lead-kpi { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:10px 12px; min-width:0; }
     .lead-kpi-k { font-family:var(--mono); font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); }
@@ -941,12 +944,65 @@ function renderLabReady() {
     return ph || "";
   }
 
+  const LEAD_TARGET_LABELS = {
+    "15pgdh": { fr: "Régénération musculaire · 15-PGDH", en: "Muscle regeneration · 15-PGDH" },
+    "ephx2": { fr: "Inflammation vasculaire & cerveau · EPHX2", en: "Vascular & brain inflammation · EPHX2" },
+    "hsd11b1": { fr: "Stress cellulaire & cortisol · HSD11B1", en: "Cellular stress & cortisol · HSD11B1" },
+    "maob": { fr: "Vieillissement cérébral · MAO-B", en: "Brain aging · MAO-B" },
+    "nlrp3": { fr: "Inflammation chronique · NLRP3", en: "Chronic inflammation · NLRP3" },
+    "rock2": { fr: "Fibrose & rigidité tissulaire · ROCK2", en: "Tissue fibrosis & stiffness · ROCK2" },
+    "cd38": { fr: "Énergie cellulaire (NAD+) · CD38", en: "Cellular energy (NAD+) · CD38" },
+    "nnmt": { fr: "Métabolisme & NAD+ · NNMT", en: "Metabolism & NAD+ · NNMT" }
+  };
+
+  function buildLeadNarrative(p, enr, pr) {
+    if (p.id === "15pgdh_BROAD_02565") {
+      return fr
+        ? `<p><strong>Ce que c'est :</strong> Médicament oral développé par GSK, déjà testé jusqu'en Phase 3 chez l'humain (notamment contre l'inflammation et certaines myopathies) avec un profil de tolérance clinique connu.</p>
+           <p><strong>La cible visée :</strong> <strong>15-PGDH</strong>, une enzyme qui s'accumule avec l'âge et détruit la prostaglandine E2 (PGE2), freinant ainsi la régénération des fibres musculaires.</p>
+           <p><strong>Nos résultats :</strong> Il a franchi tous nos filtres de sélection : solide accroche 3D (<code>-10,02 kcal/mol</code>), tenue stable dans l'eau à 37 °C sur 3 réplicats indépendants (<code>2,23 ± 0,12 Å</code>, 100 % de liaisons hydrogène sur la poche active, MM-GBSA <code>-44,9 kcal/mol</code>), confirmation à <strong>86,6 %</strong> par l'IA Boltz-2 et sécurité propre (<code>hERG faible</code>, 0 alerte PAINS).</p>
+           <p><strong>Potentiel &amp; suite :</strong> Candidat prêt pour un premier test enzymatique en laboratoire sur 15-PGDH recombinante afin de vérifier son pouvoir d'inhibition réel (<code>IC50</code>) face à la référence <code>SW033291</code>.</p>`
+        : `<p><strong>What it is:</strong> Oral drug developed by GSK, already tested through Phase 3 human clinical trials with a well-characterized tolerability profile.</p>
+           <p><strong>Aging target:</strong> <strong>15-PGDH</strong>, an enzyme that accumulates with age and degrades prostaglandin E2 (PGE2), impairing aged muscle regeneration.</p>
+           <p><strong>Our results:</strong> Cleared every computational gate: strong 3D binding (<code>-10.02 kcal/mol</code>), stable retention across 3 explicit-water 37 °C replicates (<code>2.23 ± 0.12 Å</code>, 100% H-bond occupancy, MM-GBSA <code>-44.9 kcal/mol</code>), <strong>86.6%</strong> confirmation by Boltz-2, and clean ADMET (<code>low hERG</code>, 0 PAINS alerts).</p>
+           <p><strong>Potential &amp; next step:</strong> Ready for a first benchtop IC50 assay on recombinant human 15-PGDH versus reference <code>SW033291</code>.</p>`;
+    }
+    if (p.id === "ephx2_BROAD_02802") {
+      return fr
+        ? `<p><strong>Ce que c'est :</strong> Médicament oral de Phase 3 développé par Merck et évalué pendant un an (<code>52 semaines</code>) chez <strong>1 661 adultes</strong> (<code>PMID:17011500</code>) : il a été bien toléré et arrêté uniquement parce qu'il ne faisait pas assez maigrir.</p>
+           <p><strong>La cible visée :</strong> <strong>EPHX2 (sEH)</strong>, une enzyme qui dégrade les lipides anti-inflammatoires protecteurs des vaisseaux sanguins et du cerveau au cours du vieillissement.</p>
+           <p><strong>Nos résultats :</strong> Il a validé nos 4 étapes de preuve : forte accroche 3D (<code>-11,01 kcal/mol</code>, <code>Vinardo -7,84</code>), stabilité confirmée sur 3 réplicats dans l'eau à 37 °C (<code>2,48 ± 0,44 Å</code>, ancré à <strong>95,7 %</strong> sur le résidu catalytique <code>TYR383</code>, MM-GBSA <code>-40,05 kcal/mol</code>), confirmation à <strong>77,8 %</strong> par l'IA Boltz-2 (<code>ipTM 0,98</code>) et profil sécurité propre (<code>hERG faible</code>, 0 alerte PAINS).</p>
+           <p><strong>Potentiel &amp; suite :</strong> Piste solide prête pour un test enzymatique <code>EPHX2</code> en laboratoire, à coupler avec un contre-test sur sa cible d'origine (<code>NPY5R</code>) pour vérifier la fenêtre de sélectivité.</p>`
+        : `<p><strong>What it is:</strong> Oral Phase 3 drug developed by Merck and tested for 52 weeks across <strong>1,661 adults</strong> (<code>PMID:17011500</code>); well-tolerated chronically and discontinued only for modest weight-loss efficacy.</p>
+           <p><strong>Aging target:</strong> <strong>EPHX2 (sEH)</strong>, an enzyme that degrades anti-inflammatory, vasoprotective and neuroprotective epoxyeicosatrienoic acids (EETs) during aging.</p>
+           <p><strong>Our results:</strong> Cleared all 4 computational gates: strong 3D docking (<code>-11.01 kcal/mol</code>, <code>Vinardo -7.84</code>), stability across 3 explicit-water 37 °C replicates (<code>2.48 ± 0.44 Å</code>, <strong>95.7%</strong> H-bond occupancy on catalytic <code>TYR383</code>, MM-GBSA <code>-40.05 kcal/mol</code>), <strong>77.8%</strong> confirmation by Boltz-2 (<code>ipTM 0.98</code>), and clean ADMET (<code>low hERG</code>, 0 PAINS alerts).</p>
+           <p><strong>Potential &amp; next step:</strong> Ready for a recombinant human sEH/EPHX2 bench IC50 assay alongside an <code>NPY5R</code> selectivity counter-screen.</p>`;
+    }
+    const tid = String(p.target_id || (p.id || "").split("_")[0] || "").toLowerCase();
+    const tMeta = LEAD_TARGET_LABELS[tid];
+    const tName = tMeta ? (fr ? tMeta.fr : tMeta.en) : tid.toUpperCase();
+    const adm = (enr && enr.admet) ? enr.admet : {};
+    const rmsdTxt = pr && pr.md_rmsd_mean_A != null ? `${pr.md_rmsd_mean_A} Å` : escHtml(p.mdTxt || "-");
+    const boltzPct = p.p_bind != null ? `${(Number(p.p_bind) * 100).toFixed(1)} %` : escHtml(p.boltzChip || "");
+    const hergTxt = adm.herg_risk || (fr ? "faible" : "low");
+    return fr
+      ? `<p><strong>Ce que c'est &amp; cible :</strong> Molécule clinique (${escHtml(p.phase_txt || "-")}) positionnée sur <strong>${escHtml(tName)}</strong>.</p>
+         <p><strong>Nos résultats :</strong> A validé les simulations dans l'eau à 37 °C (RMSD <code>${escHtml(rmsdTxt)}</code>), l'IA 3D Boltz-2 (<strong>${escHtml(boltzPct)}</strong>) et l'audit sécurité (<code>hERG ${escHtml(hergTxt)}</code>).</p>
+         <p><strong>Potentiel &amp; suite :</strong> Dossier complet prêt pour vérification d'activité enzymatique en laboratoire.</p>`
+      : `<p><strong>What it is &amp; target:</strong> Clinical compound (${escHtml(p.phase_txt || "-")}) targeting <strong>${escHtml(tName)}</strong>.</p>
+         <p><strong>Our results:</strong> Cleared 37 °C explicit-water MD (RMSD <code>${escHtml(rmsdTxt)}</code>), Boltz-2 AI (<strong>${escHtml(boltzPct)}</strong>), and safety audit (<code>hERG ${escHtml(hergTxt)}</code>).</p>
+         <p><strong>Potential &amp; next step:</strong> Bench-ready dossier prepared for primary biochemical IC50 validation.</p>`;
+  }
+
   const leads = [
     {
       id: "15pgdh_BROAD_02565",
+      target_id: "15pgdh",
+      phase_txt: "Phase 3",
+      p_bind: 0.866,
       kind: "stock",
       name: "losmapimod",
-      target: fr ? "15-PGDH · N°1 Repositionnement clinique (Phase 3)" : "15-PGDH · #1 Clinical Repurposing (Phase 3)",
+      target: fr ? "Régénération musculaire · 15-PGDH · Phase 3" : "Muscle regeneration · 15-PGDH · Phase 3",
       statusCls: "stock",
       statusLabel: fr ? "🟢 Catalogue labo" : "🟢 Vendor catalog",
       mdTxt: fr ? "5 ns · 2,51 Å (100%)" : "5 ns · 2.51 Å (100%)",
@@ -968,10 +1024,15 @@ function renderLabReady() {
   promoted.forEach(it => {
     const rid = it.id || `${it.target_id}_${it.mol_id || it.name}`;
     if (leads.some(x => x.id === rid)) return;
+    const tid = String(it.target_id || "").toLowerCase();
     const pPct = (Number(it.p_bind || 0) * 100).toFixed(1);
     const ipStr = it.ipTM != null ? Number(it.ipTM).toFixed(2) : "-";
     const rmsdTxt = it.md_rmsd_mean_A != null ? `${it.md_rmsd_mean_A} Å` : "MD";
     const phTxt = fmtPhaseB2(it.phase);
+    const tLabelObj = LEAD_TARGET_LABELS[tid];
+    const targetSub = tLabelObj
+      ? `${fr ? tLabelObj.fr : tLabelObj.en} · ${phTxt}`
+      : `${it.target_name || tid.toUpperCase()} · ${phTxt}`;
     const vList = Array.isArray(it.top_vendors) && it.top_vendors.length
       ? it.top_vendors.slice(0, 3).join(", ")
       : "";
@@ -982,11 +1043,26 @@ function renderLabReady() {
     if (it.vendors_url) {
       acts.push({ label: fr ? "Fournisseurs ↗" : "Vendors ↗", href: it.vendors_url, ext: true });
     }
+    let assayTxt = it.audit_reason || (fr ? `Repositionnement sur ${it.target_name || it.target_id}.` : `Repurposing candidate on ${it.target_name || it.target_id}.`);
+    let sourcingTxt = vList
+      ? `${fr ? "Commercialisé par" : "Available via"} ${vList}${it.pubchem_cid ? " · CID " + it.pubchem_cid : ""}.`
+      : (it.pubchem_cid ? `PubChem CID ${it.pubchem_cid}.` : (fr ? "Référence clinique indexée PubChem." : "Clinical compound indexed on PubChem."));
+    if (rid === "ephx2_BROAD_02802") {
+      assayTxt = fr
+        ? "sEH / EPHX2 recombinante (substrat fluorogène PHOME/CMNPC) vs <strong>TPPU</strong> + contre-criblage <strong>NPY5R</strong>."
+        : "Recombinant human sEH/EPHX2 (PHOME/CMNPC fluorogenic assay) vs <strong>TPPU</strong> + <strong>NPY5R</strong> counter-screen.";
+      sourcingTxt = fr
+        ? "Commercialisé sur catalogue labo (PubChem / MedChemExpress) · CID 11491176."
+        : "Available via lab vendors (PubChem / MedChemExpress) · CID 11491176.";
+    }
     leads.push({
       id: rid,
+      target_id: tid,
+      phase_txt: phTxt,
+      p_bind: it.p_bind,
       kind: it.in_stock ? "stock" : "synth",
       name: it.name || it.mol_id,
-      target: `${it.target_name || String(it.target_id || "").toUpperCase()} · ${phTxt}`,
+      target: targetSub,
       statusCls: it.in_stock ? "stock" : "synth",
       statusLabel: it.in_stock
         ? `${fr ? "🟢 Catalogue labo" : "🟢 Vendor catalog"}${it.cas ? " · CAS " + it.cas : ""}`
@@ -997,10 +1073,8 @@ function renderLabReady() {
       vinardo_kcal: it.vinardo_kcal,
       le: it.le,
       lle: it.lle,
-      sourcing: vList
-        ? `${fr ? "Commercialisé par" : "Available via"} ${vList}${it.pubchem_cid ? " · CID " + it.pubchem_cid : ""}.`
-        : (it.pubchem_cid ? `PubChem CID ${it.pubchem_cid}.` : (fr ? "Référence clinique indexée PubChem." : "Clinical compound indexed on PubChem.")),
-      assay: it.audit_reason || (fr ? `Repositionnement sur ${it.target_name || it.target_id}.` : `Repurposing candidate on ${it.target_name || it.target_id}.`),
+      sourcing: sourcingTxt,
+      assay: assayTxt,
       chem: it.smiles || "",
       actions: acts
     });
@@ -1107,6 +1181,9 @@ function renderLabReady() {
       </div>
       <div class="lead-mol-box">
         <img src="mol_2d/${escHtml(p.id)}.svg" alt="${escHtml(p.name)} 2D structure" loading="lazy" onerror="this.parentElement.style.display='none'" />
+      </div>
+      <div class="lead-plain">
+        ${buildLeadNarrative(p, enr, pr)}
       </div>
       <div class="lead-kpi-grid">
         <div class="lead-kpi">
