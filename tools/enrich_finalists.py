@@ -100,6 +100,14 @@ CORE_FINALISTS: list[dict[str, str]] = [
         "name": "NLRP3_W3_12",
         "smiles": "Cc1oc(-c2nn[nH]n2)cc1C(=O)Nc1ccc2c(c1)CCC(C)(C)O2",
     },
+    {
+        "id": "ephx2_BROAD_02802",
+        "target_id": "ephx2",
+        "mol_id": "BROAD_02802",
+        "name": "MK-0557",
+        "phase": "Phase 3",
+        "smiles": "O=C1O[C@]2(CC[C@@H](C(=O)Nc3ccn(-c4ccccc4F)n3)CC2)c2cnccc21",
+    },
 ]
 
 OFFTARGET_SPECS: list[dict[str, str]] = [

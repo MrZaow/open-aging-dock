@@ -16004,26 +16004,56 @@
   },
   "ephx2_BROAD_02802": {
     "id": "ephx2_BROAD_02802",
-    "name": "MK-0557",
-    "mol_id": "BROAD_02802",
-    "temp_k": 310,
-    "verdict": "STABLE_BINDER",
-    "platform": "OpenCL (Apple M1)",
-    "elapsed_s": 294.68,
-    "node_name": "MacBook-Air-de-Robin",
     "target_id": "ephx2",
-    "replicates": 1,
-    "rmsd_max_A": 1.475,
-    "rmsd_std_A": 0,
-    "duration_ps": 50,
-    "rmsd_mean_A": 1.045,
+    "mol_id": "BROAD_02802",
+    "name": "MK-0557",
     "conformation": "8S77",
-    "rmsd_final_A": 1.027,
-    "contacts_mean": 17.9,
-    "extra_metrics": {},
-    "interaction_kcal": -41.69,
-    "validated_at_utc": "2026-12-12T03:30:40.929543+00:00",
-    "contact_persistence_pct": 100
+    "verdict": "MARGINAL_EXPLICIT",
+    "platform": "OpenCL (TIP3P 5ns+MMGBSA)",
+    "duration_ps": 5000,
+    "replicates": 1,
+    "rmsd_mean_A": 3.005,
+    "rmsd_std_A": 0.522,
+    "rmsd_max_A": 3.999,
+    "rmsd_final_A": 3.469,
+    "contact_persistence_pct": 100.0,
+    "contacts_mean": 48.2,
+    "interaction_kcal": -36.03,
+    "temp_k": 310,
+    "node_name": "Colab-Tesla-T4",
+    "validated_at_utc": "2026-12-14T08:39:24.953043+00:00",
+    "extra_metrics": {
+      "total_ps": 5000.0,
+      "rmsd_last1ns_mean_A": 3.117,
+      "mmgbsa_kcal_mean": -36.03,
+      "mmgbsa_kcal_std": 3.71,
+      "hbond_occupancy_pct": 100.0,
+      "top_hbonds": [
+        {
+          "residue": "TYR383_A",
+          "occupancy_pct": 100.0
+        },
+        {
+          "residue": "GLN384_A",
+          "occupancy_pct": 40.0
+        },
+        {
+          "residue": "HIS524_A",
+          "occupancy_pct": 37.0
+        },
+        {
+          "residue": "MET419_A",
+          "occupancy_pct": 18.0
+        },
+        {
+          "residue": "TYR466_A",
+          "occupancy_pct": 12.0
+        }
+      ],
+      "replicate_rmsd_means_A": [
+        3.005
+      ]
+    }
   },
   "ephx2_BROAD_04294": {
     "id": "ephx2_BROAD_04294",

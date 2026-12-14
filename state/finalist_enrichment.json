@@ -970,5 +970,264 @@
         "rationale": "N-methylation removes amide/amine NH hydrogen-bond donor in pocket"
       }
     }
+  },
+  "ephx2_BROAD_02802": {
+    "id": "ephx2_BROAD_02802",
+    "target_id": "ephx2",
+    "mol_id": "BROAD_02802",
+    "name": "MK-0557",
+    "smiles": "O=C1O[C@]2(CC[C@@H](C(=O)Nc3ccn(-c4ccccc4F)n3)CC2)c2cnccc21",
+    "schema_version": 2,
+    "enriched_at_utc": "2026-12-14T07:43:53.041732+00:00",
+    "admet": {
+      "ph74_smiles": "O=C1O[C@]2(CC[C@@H](C(=O)Nc3ccn(-c4ccccc4F)n3)CC2)c2cnccc21",
+      "formal_charge": 0,
+      "ionization_note": "neutre",
+      "mw": 406.42,
+      "wlogp": 3.6,
+      "tpsa": 86.11,
+      "hbd": 1,
+      "hba": 5,
+      "rotb": 3,
+      "fsp3": 0.273,
+      "qed": 0.6719,
+      "sa_score": 3.21,
+      "lipinski_violations": 0,
+      "veber_ok": true,
+      "pfizer_3_75_flag": false,
+      "esol_logs": -4.85,
+      "solubility_class": "Mod\u00e9r\u00e9ment soluble",
+      "gi_absorption_ok": true,
+      "bbb_penetrant": false,
+      "bbb_note": "NON (p\u00e9riph\u00e9rique)",
+      "herg_risk": "FAIBLE",
+      "cyp_risk": "\u00c9LEV\u00c9",
+      "pains": [],
+      "brenk": [],
+      "nih": [],
+      "chembl_radar": {
+        "ok": true,
+        "n_found": 7,
+        "cousins": [
+          {
+            "chembl_id": "CHEMBL4591460",
+            "name": "CHEMBL4591460",
+            "similarity": 100.0,
+            "offtargets_lt_100nm": []
+          },
+          {
+            "chembl_id": "CHEMBL595573",
+            "name": "MK-0557",
+            "similarity": 100.0,
+            "offtargets_lt_100nm": [
+              "Neuropeptide Y receptor type 5 (IC50=1.3 nM)"
+            ]
+          },
+          {
+            "chembl_id": "CHEMBL2016734",
+            "name": "CHEMBL2016734",
+            "similarity": 80.3,
+            "offtargets_lt_100nm": []
+          },
+          {
+            "chembl_id": "CHEMBL595560",
+            "name": "CHEMBL595560",
+            "similarity": 77.8,
+            "offtargets_lt_100nm": [
+              "Neuropeptide Y receptor type 5 (IC50=2.2 nM)"
+            ]
+          },
+          {
+            "chembl_id": "CHEMBL595790",
+            "name": "CHEMBL595790",
+            "similarity": 76.9,
+            "offtargets_lt_100nm": [
+              "Neuropeptide Y receptor type 5 (IC50=0.9 nM)"
+            ]
+          }
+        ]
+      }
+    },
+    "selectivity": {
+      "on_target_id": "ephx2",
+      "on_target_kcal": null,
+      "best_offtarget_id": "sirt2",
+      "best_offtarget_label": "SIRT2",
+      "best_offtarget_kcal": -11.718,
+      "selectivity_delta_kcal": null,
+      "scores": {
+        "parp1": {
+          "kind": "offtarget",
+          "label": "PARP-1 (NAD+)",
+          "affinity_kcal": -10.123
+        },
+        "bst1": {
+          "kind": "offtarget",
+          "label": "BST-1 / CD157 (paralog CD38)",
+          "affinity_kcal": -11.157
+        },
+        "p38a": {
+          "kind": "offtarget",
+          "label": "p38\u03b1 MAPK (MAPK14)",
+          "affinity_kcal": -9.534
+        },
+        "sirt1": {
+          "kind": "offtarget",
+          "label": "SIRT1 (NAD+)",
+          "affinity_kcal": -11.583
+        },
+        "nlrp3": {
+          "kind": "aging",
+          "label": "NLRP3",
+          "affinity_kcal": -10.197
+        },
+        "cd38": {
+          "kind": "aging",
+          "label": "CD38",
+          "affinity_kcal": -10.751
+        },
+        "15pgdh": {
+          "kind": "aging",
+          "label": "15-PGDH",
+          "affinity_kcal": -8.741
+        },
+        "nnmt": {
+          "kind": "aging",
+          "label": "NNMT",
+          "affinity_kcal": 20.039
+        },
+        "sirt2": {
+          "kind": "aging",
+          "label": "SIRT2",
+          "affinity_kcal": -11.718
+        }
+      }
+    },
+    "retrosynthesis": {
+      "status": "in_stock_whole_molecule",
+      "n_steps": 0,
+      "route_fr": "Disponible tel quel sur catalogue commercial (aucune synth\u00e8se requise)",
+      "route_en": "Available as whole catalog compound (no custom synthesis required)",
+      "pubchem_cid": 11491176,
+      "cas": "328232-95-7",
+      "has_vendors": true,
+      "top_vendors": [
+        "PubChem"
+      ],
+      "vendors_url": "https://pubchem.ncbi.nlm.nih.gov/compound/11491176#section=Chemical-Vendors",
+      "building_blocks": [
+        {
+          "smiles": "O=C1O[C@]2(CC[C@@H](C(=O)Nc3ccn(-c4ccccc4F)n3)CC2)c2cnccc21",
+          "pubchem_cid": 11491176,
+          "cas": "328232-95-7",
+          "inchikey": "RMYZIRFUCOMQRH-UHFFFAOYSA-N",
+          "iupac_name": "N-[1-(2-fluorophenyl)pyrazol-3-yl]-1'-oxospiro[cyclohexane-4,3'-furo[3,4-c]pyridine]-1-carboxamide",
+          "has_vendors": true,
+          "vendor_count": 1,
+          "top_vendors": [
+            "PubChem"
+          ],
+          "vendors_url": "https://pubchem.ncbi.nlm.nih.gov/compound/11491176#section=Chemical-Vendors"
+        }
+      ]
+    },
+    "sourcing": {
+      "in_stock": true,
+      "pubchem_cid": 11491176,
+      "cas": "328232-95-7",
+      "top_vendors": [
+        "PubChem"
+      ],
+      "vendors_url": "https://pubchem.ncbi.nlm.nih.gov/compound/11491176#section=Chemical-Vendors"
+    },
+    "scoring": {
+      "vina_kcal": -11.005,
+      "vinardo_kcal": -7.841,
+      "dual_consensus_kcal": -9.42,
+      "n_heavy_atoms": 30,
+      "le": 0.367,
+      "lle": 4.47
+    },
+    "sar_panel": {
+      "analogs": [
+        {
+          "id": "SAR_aryl_F_1",
+          "pubchem_cid": 0,
+          "smiles": "O=C1O[C@]2(CC[C@@H](C(=O)Nc3nn(-c4ccccc4F)cc3F)CC2)c2cnccc21",
+          "inchi_key": "UHSMIXTZTGGZND-NHPVSCMHSA-N",
+          "tanimoto_to_lead": 0.773,
+          "origin": "RDKit-aryl_F",
+          "role": "sar_analog",
+          "vina_kcal": -11.821,
+          "vinardo_kcal": -8.305,
+          "le": 0.381,
+          "cas": "",
+          "has_vendors": false,
+          "top_vendors": [],
+          "vendors_url": ""
+        },
+        {
+          "id": "SAR_aryl_F_4",
+          "pubchem_cid": 0,
+          "smiles": "O=C1O[C@]2(CC[C@@H](C(=O)Nc3ccn(-c4cc(F)ccc4F)n3)CC2)c2cnccc21",
+          "inchi_key": "WACMMKOALBQSMX-NHPVSCMHSA-N",
+          "tanimoto_to_lead": 0.831,
+          "origin": "RDKit-aryl_F",
+          "role": "sar_analog",
+          "vina_kcal": -11.679,
+          "vinardo_kcal": -8.375,
+          "le": 0.377,
+          "cas": "",
+          "has_vendors": false,
+          "top_vendors": [],
+          "vendors_url": ""
+        },
+        {
+          "id": "SAR_aryl_F_3",
+          "pubchem_cid": 0,
+          "smiles": "O=C1O[C@]2(CC[C@@H](C(=O)Nc3ccn(-c4c(F)cccc4F)n3)CC2)c2cnccc21",
+          "inchi_key": "MPLZPOPZADYQCS-NHPVSCMHSA-N",
+          "tanimoto_to_lead": 0.825,
+          "origin": "RDKit-aryl_F",
+          "role": "sar_analog",
+          "vina_kcal": -11.638,
+          "vinardo_kcal": -8.428,
+          "le": 0.375,
+          "cas": "",
+          "has_vendors": false,
+          "top_vendors": [],
+          "vendors_url": ""
+        },
+        {
+          "id": "SAR_aryl_F_2",
+          "pubchem_cid": 0,
+          "smiles": "O=C1O[C@]2(CC[C@@H](C(=O)Nc3cc(F)n(-c4ccccc4F)n3)CC2)c2cnccc21",
+          "inchi_key": "QERHYRYAJVYHIR-NHPVSCMHSA-N",
+          "tanimoto_to_lead": 0.746,
+          "origin": "RDKit-aryl_F",
+          "role": "sar_analog",
+          "vina_kcal": -11.321,
+          "vinardo_kcal": -8.775,
+          "le": 0.365,
+          "cas": "",
+          "has_vendors": false,
+          "top_vendors": [],
+          "vendors_url": ""
+        }
+      ],
+      "negative_control": {
+        "id": "NEG_N_methyl_amide_blocker",
+        "role": "negative_control",
+        "smiles": "CN(c1ccn(-c2ccccc2F)n1)C(=O)[C@H]1CC[C@]2(CC1)OC(=O)c1ccncc12",
+        "vina_kcal": -9.848,
+        "delta_vina_kcal": 1.16,
+        "le": 0.318,
+        "pubchem_cid": 0,
+        "cas": "",
+        "has_vendors": false,
+        "origin": "RDKit-N_methyl_amide_blocker",
+        "rationale": "N-methylation removes amide/amine NH hydrogen-bond donor in pocket"
+      }
+    }
   }
 }
