@@ -497,7 +497,6 @@
       <div class="sub-mini" id="updatedAt"></div>
     </section>
 
-    <div class="autobal-bar" id="autobalBar" style="display:none"></div>
     <div class="tabs" id="targetTabs"></div>
     <div class="grid">
       <div class="panel">
@@ -1178,30 +1177,6 @@ function renderTable() {
   }
 }
 
-function renderAutobalanceBar() {
-  const bar = document.getElementById("autobalBar");
-  if (!bar || !DATA || !DATA.autobalance) return;
-  const ab = DATA.autobalance;
-  const fr = (activeLang === "fr");
-  const res = ab.reserve || {};
-  const bp = ab.backpressure || {};
-  const regMap = {
-    ai_surplus: fr ? "Surplus IA · priorité sécurité & fournisseurs" : "AI surplus · prioritizing safety audits",
-    cpu_surplus: fr ? "Forte capacité PC · ouverture réserve" : "PC surplus · opening reserve targets",
-    gpu_surplus: fr ? "Forte capacité GPU · tests 37 °C prioritaires" : "GPU surplus · 37 °C runs promoted",
-    balanced: fr ? "Réseau équilibré" : "Balanced grid"
-  };
-  const regTxt = regMap[ab.regime] || String(ab.regime || "balanced");
-  bar.style.display = "flex";
-  bar.innerHTML = `
-    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-      <span class="autobal-pill">⚡ ${escHtml(regTxt)}</span>
-      <span>${fr ? "Cibles en réserve" : "Validated reserve"}: <strong>${res.count ?? 0}/${res.desired ?? 3}</strong></span>
-      <span>· ${fr ? "Tâches IA en attente" : "Queued AI tasks"}: <strong>${bp.pending_designs_total ?? 0}/${bp.max_pending_designs_total ?? 45}</strong></span>
-    </div>
-    <a class="sec-link" style="font-size:13px" href="next_tasks.json" target="_blank">${fr ? "File de travail IA ↗" : "AI queue JSON ↗"}</a>`;
-}
-
 const TARGET_FR_META = {
   "15pgdh": {
     name: "15-Hydroxyprostaglandine déshydrogénase [NAD+] (15-PGDH)",
@@ -1740,7 +1715,6 @@ function renderBenchmarks() {
 function onLangChanged() {
   if (!DATA) return;
   document.getElementById("updatedAt").textContent = t("updatedPrefix") + (DATA.generated_at_utc || "").replace("T"," ").slice(0,19) + " UTC";
-  renderAutobalanceBar();
   renderTabs();
   const curTarget = DATA.targets[activeTargetIdx];
   if (curTarget) {
@@ -1763,7 +1737,6 @@ function init() {
     const foundIdx = DATA.targets.findIndex(trg => trg.target_id === reqTarget);
     if (foundIdx >= 0) startIdx = foundIdx;
   }
-  renderAutobalanceBar();
   renderTabs();
   selectTarget(startIdx, reqMol || "");
   renderBenchmarks();

@@ -490,26 +490,26 @@
   <main class="wrap">
     <section class="page-head">
       <div>
-        <h1 data-i18n-html="resPageTitle">Candidates &amp; <em>Lab Packs.</em></h1>
-        <p class="page-lead" data-i18n="resPageLead">Pre-wet-lab candidates verified in 3D physics &amp; 37 °C water simulations — awaiting bench IC50 confirmation, with catalog CAS sourcing and downloadable PyMOL packs.</p>
+        <h1 data-i18n-html="resPageTitle">Top <em>candidates.</em></h1>
+        <p class="page-lead" data-i18n="resPageLead">Existing drugs and compounds that cleared our computational filters — ready for bench testing, with open dossiers and lab files.</p>
       </div>
       <div class="sub-mini" id="updatedAt"></div>
     </section>
 
     <div class="jump-bar">
-      <a class="jump-pill" href="#lab-ready" data-i18n="jLeads">Priority Candidates</a>
-      <a class="jump-pill" href="#buy-tomorrow" data-i18n="jStock">Catalog CAS</a>
-      <a class="jump-pill" href="#lab-packs" data-i18n="jPacks">Lab Packs (.zip)</a>
-      <a class="jump-pill" href="#wetlab" data-i18n="jLedger">Wet-Lab Ledger</a>
+      <a class="jump-pill" href="#lab-ready" data-i18n="jLeads">Lab-ready</a>
+      <a class="jump-pill" href="#buy-tomorrow" data-i18n="jStock">All shortlisted leads</a>
+      <a class="jump-pill" href="#lab-packs" data-i18n="jPacks">Lab packs (.zip)</a>
+      <a class="jump-pill" href="#wetlab" data-i18n="jLedger">Lab results</a>
     </div>
 
     <section class="sec-block" id="lab-ready">
       <div class="sec-head">
-        <h2 class="sec-title" data-i18n="labReadyTitle">Priority computational candidates</h2>
+        <h2 class="sec-title" data-i18n="labReadyTitle">Candidates ready for lab testing</h2>
       </div>
       <div class="lab-grid" id="labReadyGrid"></div>
       <details class="ed-accordion" style="margin-top:18px" id="labNegDetails">
-        <summary data-i18n="negSummary">Rejected repurposing benchmarks (filgotinib, CD38 / NLRP3 0/8 waves)</summary>
+        <summary data-i18n="negSummary">Rejected leads &amp; documented negative controls</summary>
         <div class="ed-acc-body">
           <div class="lab-neg-grid" id="labNegGrid"></div>
         </div>
@@ -518,8 +518,8 @@
 
     <section class="sec-block" id="buy-tomorrow">
       <div class="sec-head">
-        <h2 class="sec-title" data-i18n="stockTitle">Commercially available compounds (by CAS)</h2>
-        <span class="sub-mini" data-i18n="stockSub">PubChem Vendors CAS check · Vina + Vinardo + LE/LLE</span>
+        <h2 class="sec-title" data-i18n="stockTitle">All shortlisted candidates (by target)</h2>
+        <span class="sub-mini" data-i18n="stockSub">Existing supplements and drugs passing 3D screening · searchable &amp; filterable</span>
       </div>
       <div id="repurposingMiniStrip" class="sub" style="margin:0 0 12px;font-size:13px"></div>
       <div class="tbl-card h-scroll" id="purchasableTableWrap"></div>
@@ -531,18 +531,18 @@
 
     <section class="sec-block" id="lab-packs">
       <div class="sec-head">
-        <h2 class="sec-title" data-i18n="packsTitle">1-click Lab Packs (.zip)</h2>
-        <span class="sub-mini" data-i18n="packsSub">3D .sdf · CSV · Receptor .pdb · PyMOL .pml · SAR &amp; Assay protocol</span>
+        <h2 class="sec-title" data-i18n="packsTitle">Downloadable Lab Packs (.zip)</h2>
+        <span class="sub-mini" data-i18n="packsSub">3D structures, assay protocols, and raw files ready for PyMOL</span>
       </div>
       <div class="pack-grid" id="labPacksGrid"></div>
     </section>
 
     <section class="sec-block" id="wetlab" style="margin-bottom:16px">
       <div class="sec-head" id="wetlab-ledger">
-        <h2 class="sec-title" data-i18n="ledgerTitle">Open Wet-Lab Validation Ledger</h2>
-        <a class="btn-mini" href="mailto:contact@openaginglab.org?subject=OpenAgingLab%20Wet-Lab%20Readout" data-i18n="submitReadoutBtn">Submit IC50 / Readout (Email) →</a>
+        <h2 class="sec-title" data-i18n="ledgerTitle">Real-world lab test tracker</h2>
+        <a class="btn-mini" href="mailto:contact@openaginglab.org?subject=OpenAgingLab%20Wet-Lab%20Readout" data-i18n="submitReadoutBtn">Share a lab result →</a>
       </div>
-      <p class="sub" style="margin:0 0 14px" data-i18n="ledgerSub">Active and inactive bench results are published transparently for shared co-authorship preprints.</p>
+      <p class="sub" style="margin:0 0 14px" data-i18n="ledgerSub">Every bench test (active or inactive) is published here transparently for open co-authorship.</p>
       <div class="tbl-card h-scroll" id="ledgerTableWrap"></div>
     </section>
 
@@ -888,38 +888,38 @@ function closeDossier() {
 window.addEventListener("keydown", e => { if (e.key === "Escape") closeDossier(); });
 const I18N = mergeI18n({
   en: {
-    resPageTitle: "Candidates &amp; <em>Lab Packs.</em>",
-    resPageLead: "Pre-wet-lab candidates verified in 3D physics &amp; 37 °C water simulations — awaiting bench IC50 confirmation, with catalog CAS sourcing and downloadable PyMOL packs.",
-    jLeads: "Priority Candidates",
-    jStock: "Catalog CAS",
-    jPacks: "Lab Packs (.zip)",
-    jLedger: "Wet-Lab Ledger",
-    labReadyTitle: "Priority computational candidates",
-    negSummary: "Rejected repurposing benchmarks (filgotinib, pregnenolone, CD38 / NLRP3 waves)",
-    stockTitle: "Commercially available compounds (by CAS)",
-    stockSub: "PubChem Vendors CAS check · Vina + Vinardo + LE/LLE",
-    packsTitle: "1-click Lab Packs (.zip)",
-    packsSub: "3D .sdf · CSV · Receptor .pdb · PyMOL .pml · SAR & Assay protocol",
-    ledgerTitle: "Open Wet-Lab Validation Ledger",
-    submitReadoutBtn: "Submit IC50 / Readout (Email) →",
-    ledgerSub: "Active and inactive bench results are published transparently for shared co-authorship preprints."
+    resPageTitle: "Top <em>candidates.</em>",
+    resPageLead: "Existing drugs and compounds that cleared our computational filters — ready for bench testing, with open dossiers and lab files.",
+    jLeads: "Lab-ready",
+    jStock: "All shortlisted leads",
+    jPacks: "Lab packs (.zip)",
+    jLedger: "Lab results",
+    labReadyTitle: "Candidates ready for lab testing",
+    negSummary: "Rejected leads & documented negative controls",
+    stockTitle: "All shortlisted candidates (by target)",
+    stockSub: "Existing supplements and drugs passing 3D screening · searchable & filterable",
+    packsTitle: "Downloadable Lab Packs (.zip)",
+    packsSub: "3D structures, assay protocols, and raw files ready for PyMOL",
+    ledgerTitle: "Real-world lab test tracker",
+    submitReadoutBtn: "Share a lab result →",
+    ledgerSub: "Every bench test (active or inactive) is published here transparently for open co-authorship."
   },
   fr: {
-    resPageTitle: "Candidats &amp; <em>Packs Labo.</em>",
-    resPageLead: "Candidats pré-paillasse vérifiés en simulation 3D à 37 °C — en attente de confirmation expérimentale (IC50), avec références CAS et archives PyMOL prêtes à ouvrir.",
-    jLeads: "Candidats prioritaires",
-    jStock: "Catalogue CAS",
-    jPacks: "Packs Labo (.zip)",
-    jLedger: "Registre paillasse",
-    labReadyTitle: "Candidats computationnels prioritaires",
-    negSummary: "Rejets & contrôles négatifs documentés (filgotinib, pregnenolone, vagues CD38 / NLRP3)",
-    stockTitle: "Molécules déjà commercialisées (catalogue CAS)",
-    stockSub: "Vérification PubChem Vendors · Double score Vina + Vinardo + LE/LLE",
-    packsTitle: "Packs Labo en 1 clic (.zip)",
-    packsSub: ".sdf 3D · CSV · Récepteur .pdb · PyMOL .pml · SAR & protocole",
-    ledgerTitle: "Registre ouvert de validation paillasse",
-    submitReadoutBtn: "Soumettre une IC50 (Email) →",
-    ledgerSub: "Les résultats actifs comme négatifs sont publiés ouvertement pour des prépublications en co-autorat."
+    resPageTitle: "Nos meilleurs <em>candidats.</em>",
+    resPageLead: "Les médicaments et molécules existantes qui ont franchi nos filtres informatiques — prêts pour un premier test en laboratoire, avec leurs dossiers complets en libre accès.",
+    jLeads: "Prêts pour le labo",
+    jStock: "Toutes les pistes retenues",
+    jPacks: "Dossiers labo (.zip)",
+    jLedger: "Résultats en labo",
+    labReadyTitle: "Candidats prêts pour un test en laboratoire",
+    negSummary: "Pistes écartées & contrôles négatifs documentés",
+    stockTitle: "Toutes nos pistes prometteuses (par cible)",
+    stockSub: "Compléments et médicaments existants retenus après criblage 3D · filtrables et triables",
+    packsTitle: "Dossiers à télécharger pour les laboratoires (.zip)",
+    packsSub: "Structures 3D, protocoles de test et données brutes prêtes à ouvrir dans PyMOL",
+    ledgerTitle: "Suivi des vrais tests en laboratoire",
+    submitReadoutBtn: "Partager un résultat labo →",
+    ledgerSub: "Chaque test réalisé en laboratoire (positif comme négatif) est publié ici en toute transparence."
   }
 });
 
@@ -961,22 +961,26 @@ function renderLabReady() {
         ? `<p><strong>Ce que c'est :</strong> Médicament oral développé par GSK, déjà testé jusqu'en Phase 3 chez l'humain (notamment contre l'inflammation et certaines myopathies) avec un profil de tolérance clinique connu.</p>
            <p><strong>La cible visée :</strong> <strong>15-PGDH</strong>, une enzyme qui s'accumule avec l'âge et détruit la prostaglandine E2 (PGE2), freinant ainsi la régénération des fibres musculaires.</p>
            <p><strong>Nos résultats :</strong> Il a franchi tous nos filtres de sélection : solide accroche 3D (<code>-10,02 kcal/mol</code>), tenue stable dans l'eau à 37 °C sur 3 réplicats indépendants (<code>2,23 ± 0,12 Å</code>, 100 % de liaisons hydrogène sur la poche active, MM-GBSA <code>-44,9 kcal/mol</code>), confirmation à <strong>86,6 %</strong> par l'IA Boltz-2 et sécurité propre (<code>hERG faible</code>, 0 alerte PAINS).</p>
-           <p><strong>Potentiel &amp; suite :</strong> Candidat prêt pour un premier test enzymatique en laboratoire sur 15-PGDH recombinante afin de vérifier son pouvoir d'inhibition réel (<code>IC50</code>) face à la référence <code>SW033291</code>.</p>`
+           <p><strong>Si ça se confirmait chez l'humain :</strong> Bloquer <code>15-PGDH</code> a permis de restaurer la force et la masse musculaire chez des souris âgées (<em>Science</em>, 2021). Si cet effet était validé en labo puis en clinique, une petite molécule orale déjà testée en Phase 3 comme le losmapimod ouvrirait la piste d'un <strong>comprimé peu coûteux pour freiner la fonte musculaire liée à l'âge (sarcopénie)</strong> et préserver l'autonomie <em>(hypothèse pré-paillasse, non prouvée chez l'humain)</em>.</p>
+           <p><strong>Prochaine étape labo :</strong> Vérifier son pouvoir d'inhibition réel (<code>IC50</code>) sur 15-PGDH recombinante face à la référence <code>SW033291</code>.</p>`
         : `<p><strong>What it is:</strong> Oral drug developed by GSK, already tested through Phase 3 human clinical trials with a well-characterized tolerability profile.</p>
            <p><strong>Aging target:</strong> <strong>15-PGDH</strong>, an enzyme that accumulates with age and degrades prostaglandin E2 (PGE2), impairing aged muscle regeneration.</p>
            <p><strong>Our results:</strong> Cleared every computational gate: strong 3D binding (<code>-10.02 kcal/mol</code>), stable retention across 3 explicit-water 37 °C replicates (<code>2.23 ± 0.12 Å</code>, 100% H-bond occupancy, MM-GBSA <code>-44.9 kcal/mol</code>), <strong>86.6%</strong> confirmation by Boltz-2, and clean ADMET (<code>low hERG</code>, 0 PAINS alerts).</p>
-           <p><strong>Potential &amp; next step:</strong> Ready for a first benchtop IC50 assay on recombinant human 15-PGDH versus reference <code>SW033291</code>.</p>`;
+           <p><strong>If confirmed in humans:</strong> Blocking <code>15-PGDH</code> restored muscle mass and strength in aged mice (<em>Science</em>, 2021). If validated in the lab and clinical trials, a Phase 3-tested oral small molecule like losmapimod could point toward a <strong>low-cost pill to slow age-related muscle loss (sarcopenia)</strong> and preserve physical autonomy <em>(pre-bench hypothesis, not proven in humans)</em>.</p>
+           <p><strong>Next lab step:</strong> Run a primary benchtop IC50 assay on recombinant human 15-PGDH versus reference <code>SW033291</code>.</p>`;
     }
     if (p.id === "ephx2_BROAD_02802") {
       return fr
         ? `<p><strong>Ce que c'est :</strong> Médicament oral de Phase 3 développé par Merck et évalué pendant un an (<code>52 semaines</code>) chez <strong>1 661 adultes</strong> (<code>PMID:17011500</code>) : il a été bien toléré et arrêté uniquement parce qu'il ne faisait pas assez maigrir.</p>
            <p><strong>La cible visée :</strong> <strong>EPHX2 (sEH)</strong>, une enzyme qui dégrade les lipides anti-inflammatoires protecteurs des vaisseaux sanguins et du cerveau au cours du vieillissement.</p>
            <p><strong>Nos résultats :</strong> Il a validé nos 4 étapes de preuve : forte accroche 3D (<code>-11,01 kcal/mol</code>, <code>Vinardo -7,84</code>), stabilité confirmée sur 3 réplicats dans l'eau à 37 °C (<code>2,48 ± 0,44 Å</code>, ancré à <strong>95,7 %</strong> sur le résidu catalytique <code>TYR383</code>, MM-GBSA <code>-40,05 kcal/mol</code>), confirmation à <strong>77,8 %</strong> par l'IA Boltz-2 (<code>ipTM 0,98</code>) et profil sécurité propre (<code>hERG faible</code>, 0 alerte PAINS).</p>
-           <p><strong>Potentiel &amp; suite :</strong> Piste solide prête pour un test enzymatique <code>EPHX2</code> en laboratoire, à coupler avec un contre-test sur sa cible d'origine (<code>NPY5R</code>) pour vérifier la fenêtre de sélectivité.</p>`
+           <p><strong>Si ça se confirmait chez l'humain :</strong> Bloquer <code>EPHX2</code> réduit la neuro-inflammation et protège les vaisseaux sanguins chez l'animal âgé (<em>PNAS</em>, 2020). Comme <code>MK-0557</code> est une petite molécule orale déjà tolérée pendant 1 an chez 1 661 adultes, une confirmation en laboratoire et en clinique ouvrirait la piste d'un <strong>traitement oral peu coûteux pour préserver la santé vasculaire et cognitive</strong> en vieillissant <em>(hypothèse pré-paillasse, non prouvée chez l'humain)</em>.</p>
+           <p><strong>Prochaine étape labo :</strong> Mesurer l'inhibition sur enzyme recombinante <code>EPHX2</code>, à coupler avec un contre-test sur sa cible d'origine (<code>NPY5R</code>) pour vérifier la fenêtre de sélectivité.</p>`
         : `<p><strong>What it is:</strong> Oral Phase 3 drug developed by Merck and tested for 52 weeks across <strong>1,661 adults</strong> (<code>PMID:17011500</code>); well-tolerated chronically and discontinued only for modest weight-loss efficacy.</p>
            <p><strong>Aging target:</strong> <strong>EPHX2 (sEH)</strong>, an enzyme that degrades anti-inflammatory, vasoprotective and neuroprotective epoxyeicosatrienoic acids (EETs) during aging.</p>
            <p><strong>Our results:</strong> Cleared all 4 computational gates: strong 3D docking (<code>-11.01 kcal/mol</code>, <code>Vinardo -7.84</code>), stability across 3 explicit-water 37 °C replicates (<code>2.48 ± 0.44 Å</code>, <strong>95.7%</strong> H-bond occupancy on catalytic <code>TYR383</code>, MM-GBSA <code>-40.05 kcal/mol</code>), <strong>77.8%</strong> confirmation by Boltz-2 (<code>ipTM 0.98</code>), and clean ADMET (<code>low hERG</code>, 0 PAINS alerts).</p>
-           <p><strong>Potential &amp; next step:</strong> Ready for a recombinant human sEH/EPHX2 bench IC50 assay alongside an <code>NPY5R</code> selectivity counter-screen.</p>`;
+           <p><strong>If confirmed in humans:</strong> Inhibiting <code>EPHX2</code> reduces neuroinflammation and protects blood vessels in aged animal models (<em>PNAS</em>, 2020). Because <code>MK-0557</code> is an oral small molecule already tolerated for 1 year across 1,661 adults, lab and clinical validation could point toward a <strong>low-cost oral therapy to preserve vascular and cognitive health</strong> with age <em>(pre-bench hypothesis, not proven in humans)</em>.</p>
+           <p><strong>Next lab step:</strong> Run a recombinant human sEH/EPHX2 bench IC50 assay alongside an <code>NPY5R</code> selectivity counter-screen.</p>`;
     }
     const tid = String(p.target_id || (p.id || "").split("_")[0] || "").toLowerCase();
     const tMeta = LEAD_TARGET_LABELS[tid];
@@ -985,13 +989,28 @@ function renderLabReady() {
     const rmsdTxt = pr && pr.md_rmsd_mean_A != null ? `${pr.md_rmsd_mean_A} Å` : escHtml(p.mdTxt || "-");
     const boltzPct = p.p_bind != null ? `${(Number(p.p_bind) * 100).toFixed(1)} %` : escHtml(p.boltzChip || "");
     const hergTxt = adm.herg_risk || (fr ? "faible" : "low");
+    const phLower = String(p.phase_txt || "").toLowerCase();
+    const costNoteFr = phLower.includes("libre-service") || phLower.includes("otc")
+      ? "un complément déjà accessible à bas coût en libre-service"
+      : (phLower.includes("approuv") || phLower.includes("launched")
+        ? "un médicament générique déjà commercialisé à faible coût"
+        : "une petite molécule orale potentiellement fabricable à faible coût");
+    const costNoteEn = phLower.includes("otc")
+      ? "an already affordable over-the-counter supplement"
+      : (phLower.includes("launched") || phLower.includes("approved")
+        ? "an already approved low-cost generic drug"
+        : "a potentially low-cost oral small molecule");
     return fr
-      ? `<p><strong>Ce que c'est &amp; cible :</strong> Molécule clinique (${escHtml(p.phase_txt || "-")}) positionnée sur <strong>${escHtml(tName)}</strong>.</p>
+      ? `<p><strong>Ce que c'est :</strong> Molécule existante (${escHtml(p.phase_txt || "-")}) issue du catalogue de repositionnement.</p>
+         <p><strong>La cible visée :</strong> <strong>${escHtml(tName)}</strong>, un levier biologique documenté du vieillissement tissulaire.</p>
          <p><strong>Nos résultats :</strong> A validé les simulations dans l'eau à 37 °C (RMSD <code>${escHtml(rmsdTxt)}</code>), l'IA 3D Boltz-2 (<strong>${escHtml(boltzPct)}</strong>) et l'audit sécurité (<code>hERG ${escHtml(hergTxt)}</code>).</p>
-         <p><strong>Potentiel &amp; suite :</strong> Dossier complet prêt pour vérification d'activité enzymatique en laboratoire.</p>`
-      : `<p><strong>What it is &amp; target:</strong> Clinical compound (${escHtml(p.phase_txt || "-")}) targeting <strong>${escHtml(tName)}</strong>.</p>
+         <p><strong>Si ça se confirmait chez l'humain :</strong> Si les tests sur enzyme puis chez l'humain confirmaient cet effet, cette piste offrirait ${costNoteFr} pour soutenir la santé fonctionnelle avec l'âge <em>(hypothèse pré-paillasse, non prouvée chez l'humain)</em>.</p>
+         <p><strong>Prochaine étape labo :</strong> Dossier complet prêt pour mesure directe d'inhibition enzymatique (<code>IC50</code>).</p>`
+      : `<p><strong>What it is:</strong> Existing compound (${escHtml(p.phase_txt || "-")}) from the repurposing catalog.</p>
+         <p><strong>Aging target:</strong> <strong>${escHtml(tName)}</strong>, a documented biological driver of tissue aging.</p>
          <p><strong>Our results:</strong> Cleared 37 °C explicit-water MD (RMSD <code>${escHtml(rmsdTxt)}</code>), Boltz-2 AI (<strong>${escHtml(boltzPct)}</strong>), and safety audit (<code>hERG ${escHtml(hergTxt)}</code>).</p>
-         <p><strong>Potential &amp; next step:</strong> Bench-ready dossier prepared for primary biochemical IC50 validation.</p>`;
+         <p><strong>If confirmed in humans:</strong> If bench and clinical trials confirmed this activity, it could provide ${costNoteEn} to support healthy aging <em>(pre-bench hypothesis, not proven in humans)</em>.</p>
+         <p><strong>Next lab step:</strong> Bench-ready dossier prepared for primary biochemical IC50 validation.</p>`;
   }
 
   const leads = [
