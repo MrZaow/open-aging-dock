@@ -3737,7 +3737,7 @@ def _build_join_html() -> str:
     <section class="page-head">
       <div>
         <h1 data-i18n-html="jTitle">Lend compute or AI research to <em>longevity science.</em></h1>
-        <p class="page-lead" data-i18n="jLead">No account needed. Copy one sentence into your AI assistant: it guides you in your language to share your CPU, your GPU, your AI, or any mix.</p>
+        <p class="page-lead" data-i18n="jLead">No account needed. Copy one sentence into your AI assistant: it guides you to share your CPU, your GPU, your AI, or any mix.</p>
       </div>
       <button type="button" class="live-pill" id="livePill" onclick="toggleLivePanel()">
         <span class="live-dot idle" id="liveDot"></span>
@@ -3856,7 +3856,7 @@ let lastLiveStatus = null;
 const I18N = mergeI18n({
   en: {
     jTitle: "Lend compute or AI research to <em>longevity science.</em>",
-    jLead: "No account needed. Copy one sentence into your AI assistant: it guides you in your language to share your CPU, your GPU, your AI, or any mix.",
+    jLead: "No account needed. Copy one sentence into your AI assistant: it guides you to share your CPU, your GPU, your AI, or any mix.",
     joinIntroHtml: "Paste this into <strong>Claude Code</strong>, <strong>Codex</strong>, <strong>Antigravity</strong>, <strong>Cursor</strong>, <strong>ChatGPT</strong>, or <strong>Gemini</strong>. It will ask whether you want to lend your <strong>CPU</strong>, your <strong>GPU</strong>, your <strong>AI</strong>, or a mix.",
     copyBtn: "Copy",
     presetLabel: "Pre-select (optional):",
@@ -3900,7 +3900,7 @@ const I18N = mergeI18n({
   },
   fr: {
     jTitle: "Prêtez votre puissance de calcul ou votre IA à la <em>recherche longévité.</em>",
-    jLead: "Aucun compte requis. Collez une phrase dans votre assistant IA : il vous guide dans votre langue pour prêter votre CPU, votre GPU, votre IA, ou une combinaison.",
+    jLead: "Aucun compte requis. Collez une phrase dans votre assistant IA : il vous guide pour prêter votre CPU, votre GPU, votre IA, ou une combinaison.",
     joinIntroHtml: "Collez cette phrase dans <strong>Claude Code</strong>, <strong>Codex</strong>, <strong>Antigravity</strong>, <strong>Cursor</strong>, <strong>ChatGPT</strong> ou <strong>Gemini</strong>. Il vous demandera ce que vous souhaitez prêter : <strong>CPU</strong>, <strong>GPU</strong>, <strong>IA</strong>, ou un mix.",
     copyBtn: "Copier",
     presetLabel: "Pré-choisir (optionnel) :",
