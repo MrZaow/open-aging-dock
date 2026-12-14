@@ -483,6 +483,22 @@ def compute_selectivity_panel(
             continue
         tasks.append(("aging", tid, tlabel, c0["receptor_pdbqt"], c0["box"], lig_pdbqt, exhaustiveness))
 
+    if on_target_id and not any(t[1] == on_target_id for t in tasks):
+        t_json = TARGETS_DIR / on_target_id / "target.json"
+        if t_json.exists():
+            meta = json.loads(t_json.read_text(encoding="utf-8"))
+            c0 = (meta.get("conformations") or [None])[0]
+            if c0:
+                tasks.append((
+                    "aging",
+                    on_target_id,
+                    str(meta.get("gene") or on_target_id.upper()),
+                    c0["receptor_pdbqt"],
+                    c0["box"],
+                    lig_pdbqt,
+                    exhaustiveness,
+                ))
+
     results: list[dict[str, Any]] = []
     if workers > 1 and len(tasks) > 1:
         with ProcessPoolExecutor(max_workers=min(workers, len(tasks))) as pool:

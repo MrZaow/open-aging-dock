@@ -1,4 +1,4 @@
-"""Level-3C 5 ns explicit-water (TIP3P + PME + 150 mM NaCl + 310 K NPT) GPU MD runner for MK-0557 on EPHX2."""
+"""Level-3C explicit-water (TIP3P + PME + 150 mM NaCl + 310 K NPT) GPU MD runner for MK-0557 on EPHX2."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ TARGET_ID = "ephx2"
 MOL_ID = "BROAD_02802"
 NAME = "MK-0557"
 SMILES = "O=C1O[C@]2(CC[C@@H](C(=O)Nc3ccn(-c4ccccc4F)n3)CC2)c2cnccc21"
-OUT_JSON = Path("/content/md_explicit_5ns_ephx2_BROAD_02802.json")
+DEFAULT_OUT = "/content/md_explicit_3x2ns_ephx2_BROAD_02802.json"
 MD_PYTHON = Path("/content/md_venv/bin/python")
 
 
@@ -37,7 +37,7 @@ def _run(cmd: list[str], cwd: Path | None = None) -> None:
         raise subprocess.CalledProcessError(rc, cmd)
 
 
-def _dry_run() -> None:
+def _dry_run(ns: float, replicates: int) -> None:
     import numpy as np
 
     sys.path.insert(0, str(ROOT_DIR / "src"))
@@ -74,11 +74,12 @@ def _dry_run() -> None:
     )
     print(
         f"Dry-run OK: {TARGET_ID}_{MOL_ID} ({NAME}) | heavy_atoms={heavy_n} | total_atoms={mol_h.GetNumAtoms()} "
-        f"| best_conf={best_conf.get('pdb_id')} | kept_cofactors={best_conf.get('kept_cofactors')}"
+        f"| best_conf={best_conf.get('pdb_id')} | kept_cofactors={best_conf.get('kept_cofactors')} "
+        f"| budget={replicates}x{ns}ns"
     )
 
 
-def _run_worker() -> None:
+def _run_worker(ns: float, replicates: int, out_json: Path) -> None:
     sys.path.insert(0, str(ROOT_DIR / "src"))
     sys.path.insert(0, str(ROOT_DIR / "tools"))
     import openmm
@@ -94,21 +95,24 @@ def _run_worker() -> None:
         mol_id=MOL_ID,
         smiles=SMILES,
         name=NAME,
-        ns=5.0,
-        replicates=1,
+        ns=ns,
+        replicates=replicates,
+        seed_base=101,
         platform_pref="auto",
         compute_mmgbsa=True,
     )
-    OUT_JSON.write_text(json.dumps(res, indent=2), encoding="utf-8")
-    (RESULTS_DIR / f"md_explicit_5ns_{TARGET_ID}_{MOL_ID}.json").write_text(json.dumps(res, indent=2), encoding="utf-8")
+    out_json.parent.mkdir(parents=True, exist_ok=True)
+    out_json.write_text(json.dumps(res, indent=2), encoding="utf-8")
+    (RESULTS_DIR / out_json.name).write_text(json.dumps(res, indent=2), encoding="utf-8")
 
     compact = {k: v for k, v in res.items() if k != "rmsd_series"}
-    print("\n=== MK-0557 (EPHX2) 5 ns Explicit-Water MD Summary ===", flush=True)
+    print(f"\n=== MK-0557 (EPHX2) {replicates}x{ns} ns Explicit-Water MD Summary ===", flush=True)
     print(
         f"verdict={res.get('verdict')} | rmsd={res.get('rmsd_mean_A')}±{res.get('rmsd_std_A')} A "
-        f"| last1ns={res.get('rmsd_last1ns_mean_A')} A | max={res.get('rmsd_max_A')} A "
-        f"| contacts={res.get('contact_persistence_pct')}% | mmgbsa={res.get('mmgbsa_kcal_mean')} kcal/mol "
-        f"| hbond={res.get('hbond_occupancy_pct')}% | speed={res.get('ns_per_day')} ns/day",
+        f"| reps={res.get('replicate_rmsd_means_A')} | last1ns={res.get('rmsd_last1ns_mean_A')} A "
+        f"| max={res.get('rmsd_max_A')} A | contacts={res.get('contact_persistence_pct')}% "
+        f"| mmgbsa={res.get('mmgbsa_kcal_mean')} kcal/mol | hbond={res.get('hbond_occupancy_pct')}% "
+        f"| speed={res.get('ns_per_day')} ns/day",
         flush=True,
     )
     print("=== JSON_START ===", flush=True)
@@ -117,20 +121,35 @@ def _run_worker() -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run 5 ns explicit-water MD for MK-0557 on EPHX2.")
+    parser = argparse.ArgumentParser(description="Run explicit-water MD for MK-0557 on EPHX2.")
+    parser.add_argument("--ns", type=float, default=2.0, help="Production ns per replicate (default: 2.0).")
+    parser.add_argument("--replicates", type=int, default=3, help="Number of independent replicates (default: 3).")
+    parser.add_argument("--out", default=DEFAULT_OUT, help="Output JSON file path.")
     parser.add_argument("--dry-run", action="store_true", help="Validate receptor, pose, and coordinates locally.")
     parser.add_argument("--worker", action="store_true", help="Internal worker entrypoint inside md_venv.")
     args = parser.parse_args()
 
+    out_json = Path(args.out)
     if args.dry_run:
-        _dry_run()
+        _dry_run(ns=args.ns, replicates=args.replicates)
         return
 
     if args.worker:
-        _run_worker()
+        _run_worker(ns=args.ns, replicates=args.replicates, out_json=out_json)
         return
 
     _run(["nvidia-smi"])
+    worker_args = [
+        "-u",
+        str(Path(__file__).resolve()),
+        "--worker",
+        "--ns",
+        str(args.ns),
+        "--replicates",
+        str(args.replicates),
+        "--out",
+        str(out_json),
+    ]
     if not MD_PYTHON.exists():
         uv_bin = shutil.which("uv")
         py312 = shutil.which("python3.12")
@@ -169,10 +188,10 @@ def main() -> None:
                 "gemmi",
                 "requests",
             ])
-            _run([sys.executable, "-u", str(Path(__file__).resolve()), "--worker"], cwd=ROOT_DIR)
+            _run([sys.executable, *worker_args], cwd=ROOT_DIR)
             return
 
-    _run([str(MD_PYTHON), "-u", str(Path(__file__).resolve()), "--worker"], cwd=ROOT_DIR)
+    _run([str(MD_PYTHON), *worker_args], cwd=ROOT_DIR)
 
 
 if __name__ == "__main__":
