@@ -940,7 +940,7 @@ def _build_index_html() -> str:
         <span id="livePillText">Connecting…</span>
       </button>
       <h1 data-i18n-html="heroTitleHtml">Open drug repurposing for <em>healthy aging.</em></h1>
-      <p class="hero-sub" data-i18n="heroSub">We filter thousands of existing supplements and human medicines down to candidates ready for lab testing against aging.</p>
+      <p class="hero-sub" data-i18n="heroSub">We screen 9,500 existing drugs and supplements to find the best anti-aging candidates to test in the lab.</p>
 
       <div class="hero-cta-row">
         <a class="btn-primary" href="results.html" data-i18n="heroLabsBtn">Explore candidates &amp; dossiers →</a>
@@ -1016,7 +1016,7 @@ const I18N = mergeI18n({
     colContribs: "Contributions (CPU · GPU · AI)",
     colPoints: "Points",
     heroTitleHtml: "Open drug repurposing for <em>healthy aging.</em>",
-    heroSub: "We filter thousands of existing supplements and human medicines down to candidates ready for lab testing against aging.",
+    heroSub: "We screen 9,500 existing drugs and supplements to find the best anti-aging candidates to test in the lab.",
     heroLabsBtn: "Explore candidates & dossiers →",
     heroJoinBtn: "Lend a PC or AI agent",
     secTargets: "Progress across our aging targets",
@@ -1048,7 +1048,7 @@ const I18N = mergeI18n({
     colContribs: "Contributions (CPU · GPU · IA)",
     colPoints: "Points",
     heroTitleHtml: "Repositionnement ouvert contre le <em>vieillissement.</em>",
-    heroSub: "Nous trions des milliers de compléments et médicaments existants pour isoler ceux prêts pour des tests en laboratoire contre le vieillissement.",
+    heroSub: "On passe au crible 9 500 médicaments et compléments existants pour trouver les meilleurs candidats anti-âge à tester en labo.",
     heroLabsBtn: "Voir les candidats & dossiers →",
     heroJoinBtn: "Prêter un PC ou un agent IA",
     secTargets: "Progression sur nos cibles du vieillissement",
