@@ -978,7 +978,7 @@
     "name": "MK-0557",
     "smiles": "O=C1O[C@]2(CC[C@@H](C(=O)Nc3ccn(-c4ccccc4F)n3)CC2)c2cnccc21",
     "schema_version": 2,
-    "enriched_at_utc": "2026-12-14T07:43:53.041732+00:00",
+    "enriched_at_utc": "2026-12-14T09:15:56.936187+00:00",
     "admet": {
       "ph74_smiles": "O=C1O[C@]2(CC[C@@H](C(=O)Nc3ccn(-c4ccccc4F)n3)CC2)c2cnccc21",
       "formal_charge": 0,
@@ -1050,11 +1050,11 @@
     },
     "selectivity": {
       "on_target_id": "ephx2",
-      "on_target_kcal": null,
+      "on_target_kcal": -11.005,
       "best_offtarget_id": "sirt2",
       "best_offtarget_label": "SIRT2",
       "best_offtarget_kcal": -11.718,
-      "selectivity_delta_kcal": null,
+      "selectivity_delta_kcal": 0.71,
       "scores": {
         "parp1": {
           "kind": "offtarget",
@@ -1095,6 +1095,11 @@
           "kind": "aging",
           "label": "NNMT",
           "affinity_kcal": 20.039
+        },
+        "ephx2": {
+          "kind": "aging",
+          "label": "EPHX2",
+          "affinity_kcal": -11.005
         },
         "sirt2": {
           "kind": "aging",

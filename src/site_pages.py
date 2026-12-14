@@ -7,6 +7,7 @@ from pathlib import Path
 
 _FINALIST_2D_SMILES = {
     "15pgdh_BROAD_02565": "Cc1c(F)cc(C(=O)NC2CC2)cc1-c1ccc(C(=O)NCC(C)(C)C)cn1",
+    "ephx2_BROAD_02802": "O=C1O[C@]2(CC[C@@H](C(=O)Nc3ccn(-c4ccccc4F)n3)CC2)c2cnccc21",
 }
 
 

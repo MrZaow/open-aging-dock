@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-12-14T08:42:23.358183+00:00",
-  "total_tasks": 96,
+  "generated_at_utc": "2026-12-14T10:36:46.824803+00:00",
+  "total_tasks": 99,
   "autobalance": {
     "regime": "ai_surplus",
     "repurposing_only": true,
@@ -17,20 +17,19 @@
     },
     "reserve": {
       "targets": [
-        "nlrp3",
         "15pgdh",
         "ephx2",
         "maob",
         "rock2"
       ],
-      "count": 5,
+      "count": 4,
       "desired": 3,
       "inflight_proposals": 2,
       "deficit": 0,
       "blacklisted_count": 5
     },
     "backpressure": {
-      "pending_submissions": 1667,
+      "pending_submissions": 1668,
       "pending_designs_total": 38,
       "max_pending_designs_total": 45,
       "max_pending_designs_per_target": 30,
@@ -64,9 +63,9 @@
     "target_proposal": 2,
     "red_team_audit": 25,
     "de_novo_design": 0,
-    "deep_red_team": 0,
-    "synthesis_dossier": 0,
-    "sar_panel": 4,
+    "deep_red_team": 1,
+    "synthesis_dossier": 1,
+    "sar_panel": 5,
     "target_unblock": 3
   },
   "desk_url": "https://rvqgaonrtfehgjzodpzc.supabase.co",
@@ -1329,6 +1328,29 @@
       ]
     },
     {
+      "task_key": "red_team_audit:ephx2_BROAD_02802",
+      "task_type": "red_team_audit",
+      "candidate_id": "ephx2_BROAD_02802",
+      "target_id": "ephx2",
+      "target_name": "Soluble epoxide hydrolase (sEH / EPHX2)",
+      "mol_id": "BROAD_02802",
+      "name": "MK-0557",
+      "smiles": "O=C1O[C@]2(CC[C@@H](C(=O)Nc3ccn(-c4ccccc4F)n3)CC2)c2cnccc21",
+      "phase": "Phase 3",
+      "prior_verdict": "PROMISING_NOVEL",
+      "prior_reason": "Phase 3 oral NPY5R antagonist (52-wk human safety OK, n=1,661, PMID:17011500), Boltz-2 77.8% (ipTM 0.9805), 3x2 ns explicit-water MD STABLE_EXPLICIT (2.477\u00b10.443 A across [2.633, 2.924, 1.874] A, 100% contacts, TYR383 95.7% / TYR466 60.7% / ASP335 37.3%, MM-GBSA -40.05 kcal/mol), hERG FAIBLE, in-stock CAS 328232-95-7; ready for recombinant human sEH/EPHX2 IC50 + NPY5R counter-screen.",
+      "consensus_kcal": -11.51,
+      "md_verdict": "STABLE_EXPLICIT",
+      "md_rmsd_mean_A": 2.477,
+      "clinical_audit_checklist": [
+        "PubMed novelty: verify whether this drug/supplement is already published as an inhibitor/modulator of this exact aging target.",
+        "Oral bioavailability & delivery check: verify human oral absorption (%F), first-pass gut/liver metabolism (glucuronidation/sulfation), and unbound plasma Cmax at realistic doses \u2014 flag poor oral absorption and note whether phytosome/liposomal, sublingual, or derivative delivery is needed.",
+        "Clinical PK/dose realism: compare known human clinical Cmax (unbound) at realistic/OTC doses against predicted affinity.",
+        "Regimen & safety fit: classify as CHRONIC_DAILY_CANDIDATE vs INTERMITTENT_PULSE_ONLY vs REJECTED_CLINICAL_SAFETY (cytotoxic, hERG, DILI, black-box toxicity).",
+        "Lab & OTC access: confirm CAS number, commercial vendor availability, and whether available OTC / as a cheap generic."
+      ]
+    },
+    {
       "task_key": "red_team_audit:15pgdh_BROAD_02565",
       "task_type": "red_team_audit",
       "candidate_id": "15pgdh_BROAD_02565",
@@ -1412,29 +1434,6 @@
       "consensus_kcal": -11.863,
       "md_verdict": "STABLE_BINDER",
       "md_rmsd_mean_A": 0.839,
-      "clinical_audit_checklist": [
-        "PubMed novelty: verify whether this drug/supplement is already published as an inhibitor/modulator of this exact aging target.",
-        "Oral bioavailability & delivery check: verify human oral absorption (%F), first-pass gut/liver metabolism (glucuronidation/sulfation), and unbound plasma Cmax at realistic doses \u2014 flag poor oral absorption and note whether phytosome/liposomal, sublingual, or derivative delivery is needed.",
-        "Clinical PK/dose realism: compare known human clinical Cmax (unbound) at realistic/OTC doses against predicted affinity.",
-        "Regimen & safety fit: classify as CHRONIC_DAILY_CANDIDATE vs INTERMITTENT_PULSE_ONLY vs REJECTED_CLINICAL_SAFETY (cytotoxic, hERG, DILI, black-box toxicity).",
-        "Lab & OTC access: confirm CAS number, commercial vendor availability, and whether available OTC / as a cheap generic."
-      ]
-    },
-    {
-      "task_key": "red_team_audit:ephx2_BROAD_02802",
-      "task_type": "red_team_audit",
-      "candidate_id": "ephx2_BROAD_02802",
-      "target_id": "ephx2",
-      "target_name": "Soluble epoxide hydrolase (sEH / EPHX2)",
-      "mol_id": "BROAD_02802",
-      "name": "MK-0557",
-      "smiles": "O=C1O[C@]2(CC[C@@H](C(=O)Nc3ccn(-c4ccccc4F)n3)CC2)c2cnccc21",
-      "phase": "Phase 3",
-      "prior_verdict": "UNCERTAIN_NEEDS_DATA",
-      "prior_reason": "Boltz-2 77.8% (ipTM 0.9805) & Phase 3 52-wk human safety OK (PMID:17011500), 100% catalytic TYR383 H-bond & MM-GBSA -36.03 kcal/mol in 5 ns water, but 5 ns RMSD landed on 3.005 A (MARGINAL_EXPLICIT vs <=3.0 A gate) + NPY5R primary activity (Ki=1.6 nM) needs EPHX2 IC50 & counter-screen.",
-      "consensus_kcal": -11.51,
-      "md_verdict": "MARGINAL_EXPLICIT",
-      "md_rmsd_mean_A": 3.005,
       "clinical_audit_checklist": [
         "PubMed novelty: verify whether this drug/supplement is already published as an inhibitor/modulator of this exact aging target.",
         "Oral bioavailability & delivery check: verify human oral absorption (%F), first-pass gut/liver metabolism (glucuronidation/sulfation), and unbound plasma Cmax at realistic doses \u2014 flag poor oral absorption and note whether phytosome/liposomal, sublingual, or derivative delivery is needed.",
@@ -1671,6 +1670,72 @@
         "Clinical PK/dose realism: compare known human clinical Cmax (unbound) at realistic/OTC doses against predicted affinity.",
         "Regimen & safety fit: classify as CHRONIC_DAILY_CANDIDATE vs INTERMITTENT_PULSE_ONLY vs REJECTED_CLINICAL_SAFETY (cytotoxic, hERG, DILI, black-box toxicity).",
         "Lab & OTC access: confirm CAS number, commercial vendor availability, and whether available OTC / as a cheap generic."
+      ]
+    },
+    {
+      "task_key": "deep_red_team:ephx2_BROAD_02802:r3",
+      "task_type": "deep_red_team",
+      "candidate_id": "ephx2_BROAD_02802",
+      "target_id": "ephx2",
+      "target_name": "Soluble epoxide hydrolase (sEH / EPHX2)",
+      "target_chembl_id": "CHEMBL2409",
+      "mol_id": "BROAD_02802",
+      "name": "MK-0557",
+      "smiles": "O=C1O[C@]2(CC[C@@H](C(=O)Nc3ccn(-c4ccccc4F)n3)CC2)c2cnccc21",
+      "phase": "Phase 3",
+      "review_round": 3,
+      "prior_reports_count": 2,
+      "consensus_kcal": -11.51,
+      "md_verdict": "STABLE_EXPLICIT",
+      "focus": [
+        "Patent / freedom-to-operate & prior-art search",
+        "ChEMBL close-analog selectivity (>= 0.70 Tanimoto)",
+        "AMES/hERG/DILI/hERG toxicity & PK liability flags"
+      ],
+      "clinical_audit_checklist": [
+        "PubMed novelty: verify whether this drug/supplement is already published as an inhibitor/modulator of this exact aging target.",
+        "Oral bioavailability & delivery check: verify human oral absorption (%F), first-pass gut/liver metabolism (glucuronidation/sulfation), and unbound plasma Cmax at realistic doses \u2014 flag poor oral absorption and note whether phytosome/liposomal, sublingual, or derivative delivery is needed.",
+        "Clinical PK/dose realism: compare known human clinical Cmax (unbound) at realistic/OTC doses against predicted affinity.",
+        "Regimen & safety fit: classify as CHRONIC_DAILY_CANDIDATE vs INTERMITTENT_PULSE_ONLY vs REJECTED_CLINICAL_SAFETY (cytotoxic, hERG, DILI, black-box toxicity).",
+        "Lab & OTC access: confirm CAS number, commercial vendor availability, and whether available OTC / as a cheap generic."
+      ]
+    },
+    {
+      "task_key": "synthesis_dossier:ephx2_BROAD_02802",
+      "task_type": "synthesis_dossier",
+      "candidate_id": "ephx2_BROAD_02802",
+      "target_id": "ephx2",
+      "target_name": "Soluble epoxide hydrolase (sEH / EPHX2)",
+      "mol_id": "BROAD_02802",
+      "name": "MK-0557",
+      "smiles": "O=C1O[C@]2(CC[C@@H](C(=O)Nc3ccn(-c4ccccc4F)n3)CC2)c2cnccc21",
+      "phase": "Phase 3",
+      "consensus_kcal": -11.51,
+      "md_verdict": "STABLE_EXPLICIT",
+      "md_rmsd_mean_A": 2.477,
+      "deliverables": [
+        "Verified CAS / PubChem vendor catalog sourcing (<= 1 week delivery)",
+        "Clinical PK/dose & unbound Cmax vs IC50 feasibility check (chronic vs pulse regimen)",
+        "Biochemical IC50/Ki assay protocol & wet-lab test pitch vs reference inhibitor"
+      ]
+    },
+    {
+      "task_key": "sar_panel:ephx2_BROAD_02802",
+      "task_type": "sar_panel",
+      "candidate_id": "ephx2_BROAD_02802",
+      "target_id": "ephx2",
+      "target_name": "Soluble epoxide hydrolase (sEH / EPHX2)",
+      "mol_id": "BROAD_02802",
+      "name": "MK-0557",
+      "smiles": "O=C1O[C@]2(CC[C@@H](C(=O)Nc3ccn(-c4ccccc4F)n3)CC2)c2cnccc21",
+      "phase": "Phase 3",
+      "residues": "ASP335_A, GLN384_A, LEU408_A, LEU499_A, MET339_A, MET419_A, PHE267_A, PHE381_A, PRO361_A, THR360_A",
+      "consensus_kcal": -11.51,
+      "md_verdict": "STABLE_EXPLICIT",
+      "deliverables": [
+        "4-5 matched commercially purchasable close analogs (CAS / PubChem CIDs)",
+        "1 matched negative-control analog (blocks key polar contact or clashes in pocket)",
+        "Testable SAR hypothesis explaining predicted potency cliff"
       ]
     },
     {
