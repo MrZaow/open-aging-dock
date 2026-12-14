@@ -1,0 +1,5 @@
+<!-- task_key=red_team_audit:15pgdh_BROAD_02159 | type=red_team_audit | verdict=NEEDS_COUNTER_SCREEN | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `I-BRD9` (`15pgdh_BROAD_02159`)
+- **Pathway Opposing Conflict**: Live ChEMBL (`CHEMBL3769507`, `4` close analogs `CHEMBL4642341` `87.1%`, `3770949` `85.1%`) highlights `70x` selectivity for `BRD9` (`Kd = 1.995 nM`) plus SERT/NET/PXR activity flags (`QED 0.416`). Critically, `PMID 42349121` links **`BRD9` inhibition to transcriptional suppression of `PTGES` (`PGE2` biosynthesis)**—directly counteracting `15-PGDH` inhibition in intact tissue.
+- **Verdict (`NEEDS_COUNTER_SCREEN`)**: Must measure cell-free `15-PGDH` `IC50` AND net intact-cell `PGE2` levels (`ELISA`) to test whether `1.995 nM` `BRD9` ablation negates `15-PGDH` protection.

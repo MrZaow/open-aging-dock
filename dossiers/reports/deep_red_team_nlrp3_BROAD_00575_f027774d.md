@@ -1,0 +1,6 @@
+<!-- task_key=deep_red_team:nlrp3_BROAD_00575 | type=deep_red_team | verdict=PATENT_BLOCK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Deep Red-Team Audit — Baloxavir (`nlrp3_BROAD_00575`)
+- **Patent / FTO**: FDA-approved in **Oct 2018** (**`XOFLUZA`**, baloxavir marboxil prodrug -> active `CHEMBL4297215`) by Shionogi & Roche with **active NCE composition-of-matter & formulation patents** extending well into the 2030s, blocking commercial generic repurposing (`4` structural analogs at `72.6–75.0%` in ChEMBL).
+- **Selectivity & Mechanism Audit**: Clean mammalian cytotoxicity (`NIH3T3 CC50 = 800,000 nM`, `MDCK CC50 = 20,000 nM`, `QED 0.574`, `ALogP 2.98`, `0.992 A` MD), **however** designed specifically as a **divalent `Mg2+/Mn2+`-chelating** influenza PA endonuclease inhibitor (`~1 nM`), risking assay chelation artifacts against `NLRP3` `Mg-ATPase` without direct `SPR`/thermal-shift proof.
+- **Verdict (`PATENT_BLOCK`)**: Active 2018 NCE patent exclusivity (`XOFLUZA`) plus `Mg2+`-chelation confounder.

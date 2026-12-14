@@ -1,0 +1,5 @@
+<!-- task_key=red_team_audit:15pgdh_BROAD_01797 | type=red_team_audit | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — Filgotinib (`15pgdh_BROAD_01797`)
+- **Clinical Safety & Target Conflict**: Despite tight `1.305 A` `STABLE_BINDER` MD stability (`-9.898 kcal/mol`, `QED 0.671`; `4` analogs `CHEMBL5758609` `82.1%`, `3360354` `81.0%`), filgotinib (`CHEMBL3301607` / `GLPG0634`) is a **clinically active `JAK1` immunosuppressant** carrying regulatory **JAK-inhibitor class safety restrictions** (serious opportunistic infections, VTE/DVT, MACE, malignancy, and FDA non-approval for male testicular toxicity concerns at `200 mg`).
+- **Verdict (`DOWNGRADE_RISK`)**: Unacceptable chronic preventive safety ratio unless sub-nanomolar `15-PGDH` potency completely decouples from `JAK1` (`IC50` ratio `>50x`).

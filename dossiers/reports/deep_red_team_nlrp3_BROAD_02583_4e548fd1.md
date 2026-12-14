@@ -1,0 +1,6 @@
+<!-- task_key=deep_red_team:nlrp3_BROAD_02583 | type=deep_red_team | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Deep Red-Team Audit — Lumacaftor (`nlrp3_BROAD_02583`)
+- **Patent / FTO & Selectivity**: Marketed Vertex `ORKAMBI` component (`max_phase 4.0`, `CHEMBL2103870`, `0` close ChEMBL analogs `>=70%`) carrying active Vertex composition-of-matter & CFTR-modulator patent protection into the 2030s, with `CFTR EC50 = 2,570–2,600 nM` (`CHEMBL4145449`/`3745695`) and `CYP2C8 IC50 = 12,000 nM`.
+- **PK & DDI Disqualification**: Extreme **`>=99.97%` plasma protein binding** restricts free unbound human exposure (`Cmax,u ~ 16 nM`) orders of magnitude below micromolar binding expectations, while potent **`PXR` activation (~200 nM)** causes severe **`CYP3A4` auto-induction & clinical drug-drug interactions** (`2` indirect CFTR-inflammasome PubMed hits e.g. `PMID 32118580`).
+- **Verdict (`DOWNGRADE_RISK`)**: Active originator IP, `16 nM` `Cmax,u` ceiling, and strong `PXR`/`CYP3A4` induction.

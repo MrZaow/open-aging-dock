@@ -1,0 +1,6 @@
+<!-- task_key=deep_red_team:15pgdh_BROAD_02340 | type=deep_red_team | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Deep Red-Team Audit — `JNJ-38877618` (`15pgdh_BROAD_02340`)
+- **ChEMBL >=70% Analog Catch & FTO**: Although `CHEMBL5095255` (`QED 0.479`, `ALogP 3.87`, `0.949 A` MD) has `0` direct numeric ChEMBL records and Janssen Phase 1 CoM patents, live `>=70%` Tanimoto search links it to `CHEMBL3668154` (`86.0%`), `CHEMBL5275126` (`72.4%`), and clinical analog **`JNJ-38877605` (`CHEMBL2133806`, `72.4%`)**.
+- **Clinical Toxicity & Confounder**: The `JNJ-38877605` triazolopyridazine-quinoline series was terminated in oncology trials due to **species-specific human aldehyde oxidase (`AOX1`) oxidation producing insoluble 2-quinolinone metabolites that caused acute crystal nephropathy / renal toxicity**, alongside sub-nanomolar `c-MET` inhibition (`0` `15-PGDH` data).
+- **Verdict (`DOWNGRADE_RISK`)**: High class risk of `AOX1` renal crystal toxicity and unverified `c-MET` kinase potency despite `0.949 A` MD.
