@@ -66,11 +66,9 @@ def _render_nav(active_page: str) -> str:
       </div>
     </div>
     <div class="mobile-nav">
-      <a href="./"{cls_mob("home")} data-i18n="navHome">Home</a>
       <a href="targets.html"{cls_mob("targets")} data-i18n="navTargets">Targets</a>
       <a href="results.html"{cls_mob("results")} data-i18n="navResults">Candidates</a>
       <a href="method.html"{cls_mob("method")} data-i18n="navMethod">Method</a>
-      <a href="join.html"{cls_mob("join")} data-i18n="navContribute">Contribute</a>
     </div>
   </nav>"""
 
@@ -166,7 +164,7 @@ _COMMON_CSS = r"""    :root {
     .nav-links a:hover, .nav-links a.active { color:var(--accent-dark); font-weight:600; }
     .header-right { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
     .nav-btn { padding:7px 15px !important; font-size:13.5px !important; border-radius:9px !important; }
-    .mobile-nav { display:none; border-top:1px solid var(--border); padding:8px 14px; gap:16px; overflow-x:auto; background:rgba(255,255,255,.98); }
+    .mobile-nav { display:none; border-top:1px solid var(--border); padding:9px 14px; gap:24px; justify-content:center; overflow-x:auto; background:rgba(255,255,255,.98); }
     .mobile-nav a { color:var(--text-2); text-decoration:none; font-size:13.5px; font-weight:500; white-space:nowrap; }
     .mobile-nav a.active { color:var(--accent-dark); font-weight:700; }
 
@@ -327,14 +325,15 @@ _COMMON_CSS = r"""    :root {
 
     /* Tables */
     table { width:100%; border-collapse:collapse; font-size:14.5px; }
-    th, td { text-align:left; padding:12px 14px; border-bottom:1px solid var(--border); vertical-align:middle; overflow-wrap:anywhere; }
-    th { color:var(--muted); font-family:var(--mono); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:0.04em; background:var(--surface); }
+    th, td { text-align:left; padding:12px 14px; border-bottom:1px solid var(--border); vertical-align:middle; }
+    th { color:var(--muted); font-family:var(--mono); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:0.04em; background:var(--surface); white-space:nowrap; }
     tbody tr:last-child td { border-bottom:0; }
     .num, .num-col { font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap; }
     tr.clickable { cursor:pointer; }
     tr.clickable:hover { background:var(--surface); }
     tr.selected { background:var(--accent-soft); }
     .tbl-card { background:var(--card); border:1px solid var(--border); border-radius:14px; overflow:hidden; }
+    .tbl-card.h-scroll { overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch; }
     .tbl-foot { padding:12px 16px; border-top:1px solid var(--border); background:var(--surface); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; font-size:13.5px; color:var(--muted); }
 
     .mode-badge { display:inline-block; padding:3px 9px; border-radius:6px; font-size:11.5px; font-weight:700; text-transform:uppercase; font-family:var(--mono); }
@@ -543,6 +542,11 @@ _COMMON_CSS = r"""    :root {
       .kpi-num, .pipe-num { font-size:28px; }
       #viewer3d { height:320px; }
       th, td { padding:10px 10px; font-size:13.5px; }
+      .h-scroll table { min-width:640px; }
+      #purchasableTableWrap td:first-child { white-space:nowrap; }
+      #purchasableTableWrap td:nth-child(2) { min-width:170px; }
+      #purchasableTableWrap td:nth-child(3) { min-width:190px; }
+      #ledgerTableWrap td:first-child, #ledgerTableWrap td:nth-child(2) { min-width:120px; }
     }"""
 
 
@@ -933,11 +937,7 @@ def _build_index_html() -> str:
 
       <div class="hero-cta-row">
         <a class="btn-primary" href="results.html" data-i18n="heroLabsBtn">Explore candidates &amp; dossiers →</a>
-        <a class="btn-secondary" href="targets.html" data-i18n="heroTargetsBtn">Explore the 8 targets</a>
-      </div>
-
-      <div class="hero-quick-links" style="margin-top:14px">
-        <a href="join.html" data-i18n="linkJoinSimple">Lend an idle PC or AI agent →</a>
+        <a class="btn-secondary" href="join.html" data-i18n="heroJoinBtn">Lend a PC or AI agent</a>
       </div>
     </section>
 
@@ -1011,8 +1011,7 @@ const I18N = mergeI18n({
     heroTitleHtml: "Open drug repurposing for <em>healthy aging.</em>",
     heroSub: "We filter thousands of existing supplements and human medicines down to candidates ready for lab testing against aging.",
     heroLabsBtn: "Explore candidates & dossiers →",
-    heroTargetsBtn: "Explore the 8 targets",
-    linkJoinSimple: "Lend an idle PC or AI agent →",
+    heroJoinBtn: "Lend a PC or AI agent",
     secTargets: "Progress across our aging targets",
     secTargetsSub: "The 8 aging-related biological proteins currently targeted by our simulations.",
     allBenchLink: "All targets & reliability →",
@@ -1044,8 +1043,7 @@ const I18N = mergeI18n({
     heroTitleHtml: "Repositionnement ouvert contre le <em>vieillissement.</em>",
     heroSub: "Nous trions des milliers de compléments et médicaments existants pour isoler ceux prêts pour des tests en laboratoire contre le vieillissement.",
     heroLabsBtn: "Voir les candidats & dossiers →",
-    heroTargetsBtn: "Voir les 8 cibles",
-    linkJoinSimple: "Prêter un PC ou un agent IA →",
+    heroJoinBtn: "Prêter un PC ou un agent IA",
     secTargets: "Progression sur nos cibles du vieillissement",
     secTargetsSub: "Les 8 protéines impliquées dans le vieillissement actuellement ciblées par nos simulations.",
     allBenchLink: "Toutes les cibles & fiabilité →",
