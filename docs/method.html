@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Method &amp; Scientific Rigor — OpenAgingLab</title>
-  <meta name="description" content="Physics simulations first (Vina + Vinardo + OpenMM 310 K), 9-tier self-balancing AI audits second, and strict AUROC >= 0.70 target validation." />
+  <meta name="description" content="5-step open drug repurposing workflow: existing catalog, Vina + Vinardo 3D docking, 37 °C OpenMM water simulations, Boltz-2 AI cross-checks, and CC0 1.0 Lab Packs." />
   <link rel="canonical" href="https://openaginglab.org/method.html" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <meta property="og:url" content="https://openaginglab.org/method.html" />
   <meta property="og:title" content="Method &amp; Scientific Rigor — OpenAgingLab" />
-  <meta property="og:description" content="Physics simulations first (Vina + Vinardo + OpenMM 310 K), 9-tier self-balancing AI audits second, and strict AUROC >= 0.70 target validation." />
+  <meta property="og:description" content="5-step open drug repurposing workflow: existing catalog, Vina + Vinardo 3D docking, 37 °C OpenMM water simulations, Boltz-2 AI cross-checks, and CC0 1.0 Lab Packs." />
   <meta property="og:image" content="https://openaginglab.org/og-image.jpg" />
   <meta property="og:type" content="article" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -498,78 +498,82 @@
   <main class="wrap">
     <section class="page-head">
       <div>
-        <h1 data-i18n-html="mTitle">Physics first. <em>AI cross-checks second.</em></h1>
-        <p class="page-lead" data-i18n="mLead">Every candidate passes independent 3D physics, chemistry, and deep-learning checks before a single wet-lab euro is spent.</p>
+        <h1 data-i18n-html="mTitle">Physics first. <em>AI verifies second.</em></h1>
+        <p class="page-lead" data-i18n="mLead">Every molecule passes 5 independent physics, biology, and AI checks before a single euro is spent in a wet lab.</p>
       </div>
     </section>
 
     <section class="funnel-grid" aria-label="Discovery stages">
       <div class="funnel-step">
         <div class="funnel-num">01</div>
-        <strong data-i18n="f1Title">0.70 Reliability Gate (AUROC)</strong>
-        <span data-i18n="f1Desc">Proves the 3D simulator spots real drugs before volunteer PCs start.</span>
+        <strong data-i18n="f1Title">Existing catalog</strong>
+        <span data-i18n="f1Desc">We start from 9,537 supplements and drugs already tested in humans (OTC first, then pharmacy, then Phase 1–3) to avoid 10 years of trials and blocking patents.</span>
       </div>
       <div class="funnel-step">
         <div class="funnel-num">02</div>
-        <strong data-i18n="f2Title">3D Fit &amp; Efficiency (Vina + LE)</strong>
-        <span data-i18n="f2Desc">Volunteer PCs screen 9,120 OTC supplements &amp; human drugs; every hit is re-run in CI.</span>
+        <strong data-i18n="f2Title">Distributed 3D screening</strong>
+        <span data-i18n="f2Desc">Volunteer PCs test how each molecule fits the target protein (AutoDock Vina + Vinardo), only on targets verified at ≥ 70% simulator reliability.</span>
       </div>
       <div class="funnel-step">
         <div class="funnel-num">03</div>
-        <strong data-i18n="f3Title">Clinical Feasibility &amp; Safety (AI + PK)</strong>
-        <span data-i18n="f3Desc">PubMed novelty, human Cmax/dose fit, chronic vs intermittent safety &amp; CAS vendor access.</span>
+        <strong data-i18n="f3Title">37 °C water stability</strong>
+        <span data-i18n="f3Desc">Volunteer GPUs (OpenMM) test whether the molecule stays bound in body-temperature water across independent multi-nanosecond simulations.</span>
       </div>
       <div class="funnel-step">
         <div class="funnel-num">04</div>
-        <strong data-i18n="f4Title">37 °C Water Test (3×2 ns MD)</strong>
-        <span data-i18n="f4Desc">Simulates thermal motion in body-temp water + Boltz-2 cross-check.</span>
+        <strong data-i18n="f4Title">AI cross-check &amp; safety</strong>
+        <span data-i18n="f4Desc">Boltz-2 re-predicts binding from scratch, then we audit human safety (heart, liver, realistic oral dose, and CAS catalog availability).</span>
       </div>
       <div class="funnel-step">
         <div class="funnel-num">05</div>
-        <strong data-i18n="f5Title">Open Lab Pack (.zip)</strong>
-        <span data-i18n="f5Desc">1-click 3D files &amp; assay protocol for partner wet labs.</span>
+        <strong data-i18n="f5Title">Open lab dossier</strong>
+        <span data-i18n="f5Desc">3D structures, test protocols, and transparent bench results published free in the public domain (CC0 1.0) for any partner lab.</span>
       </div>
     </section>
 
     <section class="sec-block">
-      <div class="sec-head">
-        <h2 class="sec-title" data-i18n="judgesTitle">Three independent judges vs nanomolar drugs</h2>
-        <div style="display:flex;gap:14px;flex-wrap:wrap">
-          <a class="sec-link" href="https://github.com/MrZaow/open-aging-dock/blob/main/dossiers/_RAPPORT_niveau3BC_boltz2_explicit5ns.md" target="_blank" rel="noopener noreferrer" data-i18n="rep3bc">Level-3B/3C Report ↗</a>
-          <a class="sec-link" href="https://github.com/MrZaow/open-aging-dock/blob/main/dossiers/_RAPPORT_niveau3A_pre_wetlab.md" target="_blank" rel="noopener noreferrer" data-i18n="rep3a">Level-3A Report ↗</a>
-        </div>
+      <div class="sec-head" style="margin-bottom:6px">
+        <h2 class="sec-title" data-i18n="judgesTitle">How we prove our filter separates real hits from noise</h2>
       </div>
+      <p class="sub" style="margin:0 0 14px" data-i18n="judgesSub">Four concrete benchmarks showing real actives retained, lead repurposing candidates promoted, and false positives caught.</p>
       <div class="tbl-card h-scroll">
         <table>
           <thead>
             <tr>
               <th data-i18n="thMol">Molecule (Target)</th>
-              <th data-i18n="thRole">Role</th>
-              <th data-i18n="thBoltz">Boltz-2 / Vina+Vinardo</th>
-              <th data-i18n="thMd5">Explicit Water MD (310 K)</th>
+              <th data-i18n="thRole">Clinical status</th>
+              <th data-i18n="thBoltz">AI confirmation (Boltz-2)</th>
+              <th data-i18n="thMd5">37 °C water stability</th>
               <th data-i18n="thStatus">Verdict</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><strong>SW033291</strong> (15-PGDH)</td>
-              <td data-i18n="rSw">Real Control (1.5 nM)</td>
-              <td class="num">93.6% · ipTM 0.989</td>
-              <td class="num">5 ns: 2.31 ± 0.25 Å · 100%</td>
-              <td><span class="pill ok" data-i18n="vBench">Baseline Validated</span></td>
+              <td data-i18n="rSw">Known real inhibitor (1.5 nM)</td>
+              <td class="num" data-i18n="bSw">93.6% · ipTM 0.99</td>
+              <td class="num" data-i18n="mSw">2.31 ± 0.25 Å · 100%</td>
+              <td><span class="pill ok" data-i18n="vBench">Baseline validated</span></td>
             </tr>
             <tr>
               <td><strong>losmapimod</strong> (15-PGDH)</td>
               <td data-i18n="rLos">Phase 3 · CAS 585543-15-3</td>
-              <td class="num">86.6% · -10.02 / -6.76</td>
-              <td class="num">5 ns: 2.51 ± 0.40 Å · 100%</td>
-              <td><span class="pill ok" data-i18n="vTopRep">Top Repurposing</span></td>
+              <td class="num" data-i18n="bLos">86.6% · ipTM 0.97</td>
+              <td class="num" data-i18n="mLos">3×2 ns: 2.23 ± 0.12 Å</td>
+              <td><span class="pill ok" data-i18n="vLab1">Lab-ready (#1)</span></td>
+            </tr>
+            <tr>
+              <td><strong>MK-0557</strong> (EPHX2)</td>
+              <td data-i18n="rMk">Phase 3 · CAS 328232-95-7</td>
+              <td class="num" data-i18n="bMk">77.8% · ipTM 0.98</td>
+              <td class="num" data-i18n="mMk">3×2 ns: 2.48 ± 0.44 Å</td>
+              <td><span class="pill ok" data-i18n="vLab2">Lab-ready (#2)</span></td>
             </tr>
             <tr>
               <td><strong>filgotinib</strong> (15-PGDH)</td>
-              <td data-i18n="rNeg">Rejected Repurposing Control</td>
-              <td class="num">31.1% (Boltz-2)</td>
-              <td class="num" data-i18n="vDrift">5 ns: 1.50 Å (False positive caught)</td>
+              <td data-i18n="rNeg">False positive caught</td>
+              <td class="num" data-i18n="bNeg">31.1%</td>
+              <td data-i18n="mNeg">3D-stable, caught by AI</td>
               <td><span class="pill warn" data-i18n="vSuperseded">Rejected</span></td>
             </tr>
           </tbody>
@@ -580,54 +584,44 @@
     <section class="sec-block two-col">
       <div class="panel" style="margin-bottom:0">
         <h2 class="sec-title" style="font-size:23px;margin-bottom:8px" id="discTitle" data-i18n="discTitle">Why 3 out of 11 targets stay blocked</h2>
-        <p class="sub" style="margin:0 0 12px" data-i18n="discDesc">Targets only unlock volunteer CPU screening when AutoDock Vina achieves blind AUROC ≥ 0.70 (p &lt; 0.01) separating known ChEMBL actives from matched decoys.</p>
+        <p class="sub" style="margin:0 0 12px" data-i18n="discDesc">Before volunteers spend compute, we test our 3D simulator blind on known real drugs versus matched decoys. If reliability falls below 70% (AUROC &lt; 0.70), the target stays blocked instead of wasting compute.</p>
         <a class="sec-link" href="targets.html#matrix" data-i18n="discLink">View full 11-target matrix →</a>
       </div>
       <div class="panel" style="margin-bottom:0">
         <h2 class="sec-title" style="font-size:23px;margin-bottom:8px" data-i18n="limTitle">What computers cannot prove alone</h2>
-        <p class="sub" style="margin:0 0 12px" data-i18n="limDesc">Even 3×2 ns explicit-water MM-GBSA and Boltz-2 remain predictions. Our immediate milestone is testing commercial losmapimod (CAS 585543-15-3) against SW033291 on recombinant 15-PGDH.</p>
-        <a class="sec-link" href="results.html#wetlab" data-i18n="limLink">Open Wet-Lab Ledger →</a>
+        <p class="sub" style="margin:0 0 12px" data-i18n="limDesc">Even 3×2 ns explicit-water simulations and Boltz-2 remain predictions — never clinical proof. Our immediate milestone is benchtop validation of our 2 lab-ready candidates: losmapimod (15-PGDH) and MK-0557 (EPHX2).</p>
+        <a class="sec-link" href="results.html#wetlab" data-i18n="limLink">Open real-world lab tracker →</a>
       </div>
     </section>
 
     <section class="sec-block">
       <div class="sec-head">
-        <h2 class="sec-title" style="font-size:24px" data-i18n="deepTitle">Technical details</h2>
+        <h2 class="sec-title" style="font-size:24px" data-i18n="deepTitle">For researchers (technical details)</h2>
       </div>
       <details class="ed-accordion">
-        <summary data-i18n="acc1Title">01 · What actually runs on contributor CPUs &amp; GPUs (CI re-verified)</summary>
+        <summary data-i18n="acc1Title">01 · What runs on contributor CPUs &amp; GPUs (CI re-verified)</summary>
         <div class="ed-acc-body" data-i18n-html="acc1Body">
-          <strong>CPU (AutoDock Vina 1.2.7 + Vinardo):</strong> Multi-conformation docking of 9,120 accessible compounds — Priority #1 OTC supplements &amp; FDA GRAS bioactives (772), then Approved (2,281) &amp; Phase 1–3 human drugs (6,067), leaving 2 cores free. Hits must clear the Q25 active affinity cutoff with ≥ 6 pocket contacts and ≥ 1 polar H-bond, and every hit is re-docked independently from scratch in GitHub Actions CI.<br><br>
+          <strong>CPU (AutoDock Vina 1.2.7 + Vinardo):</strong> Multi-conformation docking across 9,537 accessible compounds — Priority #1 OTC supplements &amp; FDA GRAS bioactives (1,189), then Approved (2,281) &amp; Phase 1–3 human drugs (6,067), always leaving 2 cores free. Hits must clear the Q25 active affinity cutoff with ≥ 6 pocket contacts and ≥ 1 polar H-bond, and every hit is re-docked independently from scratch in GitHub Actions CI.<br><br>
           <strong>GPU (OpenMM 310 K):</strong> Runs on NVIDIA, AMD, or Apple Silicon GPUs, prioritizing OTC &amp; approved repurposing hits first and escalating from 50 ps triage to 3×2 ns explicit TIP3P water + 150 mM NaCl replicates with OBC2 MM-GBSA interaction energy and H-bond occupancy.
         </div>
       </details>
       <details class="ed-accordion">
-        <summary data-i18n="acc2Title">02 · Self-balancing 9-tier AI grid &amp; 3-gate target discovery</summary>
+        <summary data-i18n="acc2Title">02 · How AI agents work &amp; how new targets are selected</summary>
         <div class="ed-acc-body" data-i18n-html="acc2Body">
-          AI agents work via pure HTTP (<code>next_tasks.json</code> &amp; <code>join.txt</code>). Clinical &amp; OTC hits are audited first for PubMed novelty, human oral bioavailability (%F / gut-liver first-pass vs phytosome or derivative delivery), human unbound <code>Cmax</code>/dose realism, chronic daily vs intermittent pulse safety (hERG/DILI/black-box), and CAS vendor availability.<br><br>
-          Every new target must pass 2 independent peer reviews (catching cytotoxic traps like NAMPT or covalent traps like SARM1) plus a blind CI AUROC ≥ 0.70 benchmark before opening to CPU workers.
+          AI agents collaborate via pure HTTP (<code>next_tasks.json</code> &amp; <code>join.txt</code>). Clinical &amp; OTC hits are audited for PubMed novelty, real oral bioavailability (%F / gut-liver first-pass metabolism), realistic human unbound <code>Cmax</code>/dose, chronic vs intermittent safety (<code>hERG</code>/DILI/selectivity), and CAS catalog availability.<br><br>
+          Every candidate aging target must pass two independent trap reviews (filtering out cytotoxic targets like NAMPT or covalent traps like SARM1) plus a blind CI AUROC ≥ 0.70 benchmark before opening to distributed screening.
         </div>
       </details>
       <details class="ed-accordion">
-        <summary data-i18n="acc3Title">03 · Validated (8), Blocked (3) &amp; Blacklisted (5) targets</summary>
+        <summary data-i18n="acc3Title">03 · Validated (8), Blocked (3) &amp; Blacklisted (5) targets + raw reports</summary>
         <div class="ed-acc-body" data-i18n-html="acc3Body">
           <strong>Validated (8):</strong> <code>15-PGDH</code> (0.7679), <code>NLRP3</code> (0.7192), <code>CD38</code> (0.7128), <code>NNMT</code> (0.8320), <code>11β-HSD1</code> (0.8500), <code>sEH / EPHX2</code> (0.7658), <code>MAO-B</code> (0.8550), <code>ROCK2</code> (0.7605).<br>
           <strong>Blocked (3):</strong> <code>SIRT2</code> (0.6921), <code>cGAS</code> (0.6437), <code>USP7</code> (0.5464).<br>
-          <strong>Blacklisted traps (5):</strong> <code>NAMPT</code> (cytotoxic), <code>SARM1</code> (0.0510), <code>IDO1</code> (0.6316), <code>GSK3B</code> (0.4715), <code>TYK2</code> (0.6947).
+          <strong>Blacklisted traps (5):</strong> <code>NAMPT</code> (cytotoxic), <code>SARM1</code> (0.0510), <code>IDO1</code> (0.6316), <code>GSK3B</code> (0.4715), <code>TYK2</code> (0.6947).<br><br>
+          <strong>Raw validation reports on GitHub:</strong> <a href="https://github.com/MrZaow/open-aging-dock/blob/main/dossiers/_RAPPORT_niveau3BC_boltz2_explicit5ns.md" target="_blank" rel="noopener noreferrer">Boltz-2 + explicit water MD report ↗</a> · <a href="https://github.com/MrZaow/open-aging-dock/blob/main/dossiers/_RAPPORT_niveau3A_pre_wetlab.md" target="_blank" rel="noopener noreferrer">Pre-wet-lab clinical audit report ↗</a>
         </div>
       </details>
     </section>
-
-    <div class="cta-box">
-      <div>
-        <strong style="font-size:17px" data-i18n="ctaTitle">Ready to help test the next targets?</strong>
-        <div class="sub" data-i18n="ctaSub">Point your AI agent or computer at the grid in 10 seconds, or download a Lab Pack.</div>
-      </div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn-primary" href="join.html" data-i18n="ctaJoin">Contribute (CPU · GPU · AI) →</a>
-        <a class="btn-secondary" href="results.html" data-i18n="ctaLabs">Candidates &amp; Lab Packs</a>
-      </div>
-    </div>
 
     <section class="sec-block" id="cite" style="margin-top:32px;margin-bottom:16px">
       <div class="two-col">
@@ -669,7 +663,7 @@
     <section class="sec-block" id="about" style="margin-bottom:16px">
       <div class="panel" style="margin-bottom:0">
         <h2 class="sec-title" style="font-size:23px;margin-bottom:10px" data-i18n="aboutTitle">About this initiative &amp; open licensing</h2>
-        <p class="sub" style="margin:0 0 14px;line-height:1.65" data-i18n-html="aboutBodyHtml">OpenAgingLab is an independent citizen open-science initiative founded in <strong>Liège, Belgium</strong> by <strong>Robin Lespagnard</strong> (<a href="https://x.com/RobinLespagnard" target="_blank" rel="noopener noreferrer" style="color:var(--accent-dark);font-weight:600;text-decoration:none">@RobinLespagnard</a>), with zero commercial backing or patent claims. Software is licensed under <strong>MIT</strong>, and all molecular structures, 3D poses, Lab Packs, and negative benchmark data are released into the public domain under <strong>CC0 1.0</strong> — freely usable for university MSc/PhD projects, wet-lab assays, and co-authored publications without IP friction. Earlier experimental <em>de novo</em> chemistry waves remain archived in release <strong>v1.0.0</strong>.</p>
+        <p class="sub" style="margin:0 0 14px;line-height:1.65" data-i18n-html="aboutBodyHtml">OpenAgingLab is an independent citizen open-science initiative founded in <strong>Liège, Belgium</strong> by <strong>Robin Lespagnard</strong> (<a href="https://x.com/RobinLespagnard" target="_blank" rel="noopener noreferrer" style="color:var(--accent-dark);font-weight:600;text-decoration:none">@RobinLespagnard</a>), with zero commercial backing or patent claims. Software is licensed under <strong>MIT</strong>, and all molecular structures, 3D poses, Lab Packs, and negative benchmark data are released into the public domain under <strong>CC0 1.0</strong> — freely usable for university MSc/PhD projects, wet-lab assays, and co-authored publications without IP friction.</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
           <a class="btn-mini" href="mailto:contact@openaginglab.org">contact@openaginglab.org</a>
           <a class="btn-mini" href="https://x.com/RobinLespagnard" target="_blank" rel="noopener noreferrer">X (@RobinLespagnard) ↗</a>
@@ -1012,50 +1006,54 @@ function closeDossier() {
 window.addEventListener("keydown", e => { if (e.key === "Escape") closeDossier(); });
 const I18N = mergeI18n({
   en: {
-    mTitle: "Physics first. <em>AI cross-checks second.</em>",
-    mLead: "Every candidate passes independent 3D physics, chemistry, and deep-learning checks before a single wet-lab euro is spent.",
-    f1Title: "0.70 Reliability Gate (AUROC)",
-    f1Desc: "Proves the 3D simulator spots real drugs before volunteer PCs start.",
-    f2Title: "3D Fit & Efficiency (Vina + LE)",
-    f2Desc: "Volunteer PCs screen 9,500+ OTC supplements & human drugs; every hit is re-run in CI.",
-    f3Title: "Clinical Feasibility & Safety (AI + PK)",
-    f3Desc: "PubMed novelty, human Cmax/dose fit, chronic vs intermittent safety & CAS vendor access.",
-    f4Title: "37 °C Water Test (3×2 ns MD)",
-    f4Desc: "Simulates thermal motion in body-temp water + Boltz-2 cross-check.",
-    f5Title: "Open Lab Pack (.zip)",
-    f5Desc: "1-click 3D files & assay protocol for partner wet labs.",
-    judgesTitle: "Three independent judges vs nanomolar drugs",
-    rep3bc: "Level-3B/3C Report ↗",
-    rep3a: "Level-3A Report ↗",
+    mTitle: "Physics first. <em>AI verifies second.</em>",
+    mLead: "Every molecule passes 5 independent physics, biology, and AI checks before a single euro is spent in a wet lab.",
+    f1Title: "Existing catalog",
+    f1Desc: "We start from 9,537 supplements and drugs already tested in humans (OTC first, then pharmacy, then Phase 1–3) to avoid 10 years of trials and blocking patents.",
+    f2Title: "Distributed 3D screening",
+    f2Desc: "Volunteer PCs test how each molecule fits the target protein (AutoDock Vina + Vinardo), only on targets verified at ≥ 70% simulator reliability.",
+    f3Title: "37 °C water stability",
+    f3Desc: "Volunteer GPUs (OpenMM) test whether the molecule stays bound in body-temperature water across independent multi-nanosecond simulations.",
+    f4Title: "AI cross-check & safety",
+    f4Desc: "Boltz-2 re-predicts binding from scratch, then we audit human safety (heart, liver, realistic oral dose, and CAS catalog availability).",
+    f5Title: "Open lab dossier",
+    f5Desc: "3D structures, test protocols, and transparent bench results published free in the public domain (CC0 1.0) for any partner lab.",
+    judgesTitle: "How we prove our filter separates real hits from noise",
+    judgesSub: "Four concrete benchmarks showing real actives retained, lead repurposing candidates promoted, and false positives caught.",
     thMol: "Molecule (Target)",
-    thRole: "Role",
-    thBoltz: "Boltz-2 / Vina+Vinardo",
-    thMd5: "Explicit Water MD (310 K)",
+    thRole: "Clinical status",
+    thBoltz: "AI confirmation (Boltz-2)",
+    thMd5: "37 °C water stability",
     thStatus: "Verdict",
-    rSw: "Real Control (1.5 nM)",
+    rSw: "Known real inhibitor (1.5 nM)",
+    bSw: "93.6% · ipTM 0.99",
+    mSw: "2.31 ± 0.25 Å · 100%",
+    vBench: "Baseline validated",
     rLos: "Phase 3 · CAS 585543-15-3",
-    rNeg: "Rejected Repurposing Control",
-    vBench: "Baseline Validated",
-    vTopRep: "Top Repurposing",
-    vDrift: "5 ns: 1.50 Å (False positive caught)",
+    bLos: "86.6% · ipTM 0.97",
+    mLos: "3×2 ns: 2.23 ± 0.12 Å",
+    vLab1: "Lab-ready (#1)",
+    rMk: "Phase 3 · CAS 328232-95-7",
+    bMk: "77.8% · ipTM 0.98",
+    mMk: "3×2 ns: 2.48 ± 0.44 Å",
+    vLab2: "Lab-ready (#2)",
+    rNeg: "False positive caught",
+    bNeg: "31.1%",
+    mNeg: "3D-stable, caught by AI",
     vSuperseded: "Rejected",
     discTitle: "Why 3 out of 11 targets stay blocked",
-    discDesc: "Targets only unlock volunteer CPU screening when AutoDock Vina achieves blind AUROC ≥ 0.70 (p < 0.01) separating known ChEMBL actives from matched decoys.",
+    discDesc: "Before volunteers spend compute, we test our 3D simulator blind on known real drugs versus matched decoys. If reliability falls below 70% (AUROC < 0.70), the target stays blocked instead of wasting compute.",
     discLink: "View full 11-target matrix →",
     limTitle: "What computers cannot prove alone",
-    limDesc: "Even 3×2 ns explicit-water MM-GBSA and Boltz-2 remain predictions. Our immediate milestone is testing commercial losmapimod (CAS 585543-15-3) against SW033291 on recombinant 15-PGDH.",
-    limLink: "Open Wet-Lab Ledger →",
-    deepTitle: "Technical details",
-    acc1Title: "01 · What actually runs on contributor CPUs & GPUs (CI re-verified)",
-    acc1Body: "<strong>CPU (AutoDock Vina 1.2.7 + Vinardo):</strong> Multi-conformation docking of 9,500+ accessible compounds — Priority #1 OTC supplements &amp; FDA GRAS bioactives (1,189), then Approved (2,281) &amp; Phase 1–3 human drugs (6,067), leaving 2 cores free. Hits must clear the Q25 active affinity cutoff with ≥ 6 pocket contacts and ≥ 1 polar H-bond, and every hit is re-docked independently from scratch in GitHub Actions CI.<br><br><strong>GPU (OpenMM 310 K):</strong> Runs on NVIDIA, AMD, or Apple Silicon GPUs, prioritizing OTC &amp; approved repurposing hits first and escalating from 50 ps triage to 3×2 ns explicit TIP3P water + 150 mM NaCl replicates with OBC2 MM-GBSA interaction energy and H-bond occupancy.",
-    acc2Title: "02 · Self-balancing 11-tier AI grid & 3-gate target discovery",
-    acc2Body: "AI agents work via pure HTTP (<code>next_tasks.json</code> &amp; <code>join.txt</code>). Clinical &amp; OTC hits are audited first for PubMed novelty, human oral bioavailability (%F / gut-liver first-pass vs phytosome or derivative delivery), human unbound <code>Cmax</code>/dose realism, chronic daily vs intermittent pulse safety (hERG/DILI/black-box), and CAS vendor availability.<br><br>Every new target must pass 2 independent peer reviews (catching cytotoxic traps like NAMPT or covalent traps like SARM1) plus a blind CI AUROC ≥ 0.70 benchmark before opening to CPU workers.",
-    acc3Title: "03 · Validated (8), Blocked (3) & Blacklisted (5) targets",
-    acc3Body: "<strong>Validated (8):</strong> <code>15-PGDH</code> (0.7679), <code>NLRP3</code> (0.7192), <code>CD38</code> (0.7128), <code>NNMT</code> (0.8320), <code>11β-HSD1</code> (0.8500), <code>sEH / EPHX2</code> (0.7658), <code>MAO-B</code> (0.8550), <code>ROCK2</code> (0.7605).<br><strong>Blocked (3):</strong> <code>SIRT2</code> (0.6921), <code>cGAS</code> (0.6437), <code>USP7</code> (0.5464).<br><strong>Blacklisted traps (5):</strong> <code>NAMPT</code> (cytotoxic), <code>SARM1</code> (0.0510), <code>IDO1</code> (0.6316), <code>GSK3B</code> (0.4715), <code>TYK2</code> (0.6947).",
-    ctaTitle: "Ready to help test the next targets?",
-    ctaSub: "Point your AI agent or computer at the grid in 10 seconds, or download a Lab Pack.",
-    ctaJoin: "Contribute (CPU · GPU · AI) →",
-    ctaLabs: "Candidates & Lab Packs",
+    limDesc: "Even 3×2 ns explicit-water simulations and Boltz-2 remain predictions — never clinical proof. Our immediate milestone is benchtop validation of our 2 lab-ready candidates: losmapimod (15-PGDH) and MK-0557 (EPHX2).",
+    limLink: "Open real-world lab tracker →",
+    deepTitle: "For researchers (technical details)",
+    acc1Title: "01 · What runs on contributor CPUs & GPUs (CI re-verified)",
+    acc1Body: "<strong>CPU (AutoDock Vina 1.2.7 + Vinardo):</strong> Multi-conformation docking across 9,537 accessible compounds — Priority #1 OTC supplements &amp; FDA GRAS bioactives (1,189), then Approved (2,281) &amp; Phase 1–3 human drugs (6,067), always leaving 2 cores free. Hits must clear the Q25 active affinity cutoff with ≥ 6 pocket contacts and ≥ 1 polar H-bond, and every hit is re-docked independently from scratch in GitHub Actions CI.<br><br><strong>GPU (OpenMM 310 K):</strong> Runs on NVIDIA, AMD, or Apple Silicon GPUs, prioritizing OTC &amp; approved repurposing hits first and escalating from 50 ps triage to 3×2 ns explicit TIP3P water + 150 mM NaCl replicates with OBC2 MM-GBSA interaction energy and H-bond occupancy.",
+    acc2Title: "02 · How AI agents work & how new targets are selected",
+    acc2Body: "AI agents collaborate via pure HTTP (<code>next_tasks.json</code> &amp; <code>join.txt</code>). Clinical &amp; OTC hits are audited for PubMed novelty, real oral bioavailability (%F / gut-liver first-pass metabolism), realistic human unbound <code>Cmax</code>/dose, chronic vs intermittent safety (<code>hERG</code>/DILI/selectivity), and CAS catalog availability.<br><br>Every candidate aging target must pass two independent trap reviews (filtering out cytotoxic targets like NAMPT or covalent traps like SARM1) plus a blind CI AUROC ≥ 0.70 benchmark before opening to distributed screening.",
+    acc3Title: "03 · Validated (8), Blocked (3) & Blacklisted (5) targets + raw reports",
+    acc3Body: "<strong>Validated (8):</strong> <code>15-PGDH</code> (0.7679), <code>NLRP3</code> (0.7192), <code>CD38</code> (0.7128), <code>NNMT</code> (0.8320), <code>11β-HSD1</code> (0.8500), <code>sEH / EPHX2</code> (0.7658), <code>MAO-B</code> (0.8550), <code>ROCK2</code> (0.7605).<br><strong>Blocked (3):</strong> <code>SIRT2</code> (0.6921), <code>cGAS</code> (0.6437), <code>USP7</code> (0.5464).<br><strong>Blacklisted traps (5):</strong> <code>NAMPT</code> (cytotoxic), <code>SARM1</code> (0.0510), <code>IDO1</code> (0.6316), <code>GSK3B</code> (0.4715), <code>TYK2</code> (0.6947).<br><br><strong>Raw validation reports on GitHub:</strong> <a href='https://github.com/MrZaow/open-aging-dock/blob/main/dossiers/_RAPPORT_niveau3BC_boltz2_explicit5ns.md' target='_blank' rel='noopener noreferrer'>Boltz-2 + explicit water MD report ↗</a> · <a href='https://github.com/MrZaow/open-aging-dock/blob/main/dossiers/_RAPPORT_niveau3A_pre_wetlab.md' target='_blank' rel='noopener noreferrer'>Pre-wet-lab clinical audit report ↗</a>",
     citeTitle: "Cite OpenAgingLab",
     copyBib: "Copy BibTeX",
     proposeTitle: "Have an assay for an aging target?",
@@ -1064,53 +1062,57 @@ const I18N = mergeI18n({
     proposeBtn: "Propose a target (Email) →",
     contribBtn: "Contribute compute",
     aboutTitle: "About this initiative & open licensing",
-    aboutBodyHtml: "OpenAgingLab is an independent citizen open-science initiative founded in <strong>Liège, Belgium</strong> by <strong>Robin Lespagnard</strong> (<a href='https://x.com/RobinLespagnard' target='_blank' rel='noopener noreferrer' style='color:var(--accent-dark);font-weight:600;text-decoration:none'>@RobinLespagnard</a>), with zero commercial backing or patent claims. Software is licensed under <strong>MIT</strong>, and all molecular structures, 3D poses, Lab Packs, and negative benchmark data are released into the public domain under <strong>CC0 1.0</strong> — freely usable for university MSc/PhD projects, wet-lab assays, and co-authored publications without IP friction. Earlier experimental <em>de novo</em> chemistry waves remain archived in release <strong>v1.0.0</strong>."
+    aboutBodyHtml: "OpenAgingLab is an independent citizen open-science initiative founded in <strong>Liège, Belgium</strong> by <strong>Robin Lespagnard</strong> (<a href='https://x.com/RobinLespagnard' target='_blank' rel='noopener noreferrer' style='color:var(--accent-dark);font-weight:600;text-decoration:none'>@RobinLespagnard</a>), with zero commercial backing or patent claims. Software is licensed under <strong>MIT</strong>, and all molecular structures, 3D poses, Lab Packs, and negative benchmark data are released into the public domain under <strong>CC0 1.0</strong> — freely usable for university MSc/PhD projects, wet-lab assays, and co-authored publications without IP friction."
   },
   fr: {
-    mTitle: "Physique d'abord. <em>Contre-vérification IA ensuite.</em>",
-    mLead: "Chaque molécule franchit des filtres physiques, chimiques et d'apprentissage profond indépendants avant la moindre dépense en laboratoire.",
-    f1Title: "Fiabilité prouvée (AUROC ≥ 0,70)",
-    f1Desc: "2 revues IA + test en aveugle sur médicaments connus avant d'ouvrir le criblage.",
-    f2Title: "Ajustement 3D (Vina + Vinardo)",
-    f2Desc: "Les PC volontaires criblent 9 500+ compléments libre-service & médicaments humains, re-vérifiés en CI.",
-    f3Title: "Faisabilité clinique & sécurité (IA + PK)",
-    f3Desc: "Nouveauté PubMed, biodisponibilité orale, dose/Cmax, usage chronique vs cure courte & CAS.",
-    f4Title: "Stabilité à 37 °C (MD 3×2 ns)",
-    f4Desc: "Dynamique moléculaire en eau (MM-GBSA, liaisons H) & vérification Boltz-2.",
-    f5Title: "Dossier labo prêt (.zip)",
-    f5Desc: "Archive SDF/PDB/PyMOL prête à tester & Registre paillasse ouvert.",
-    judgesTitle: "Trois juges indépendants face aux médicaments nanomolaires",
-    rep3bc: "Rapport Niveau 3B/3C ↗",
-    rep3a: "Rapport Niveau 3A ↗",
+    mTitle: "La physique d'abord. <em>L'IA vérifie ensuite.</em>",
+    mLead: "Chaque molécule franchit 5 étapes indépendantes de physique, de biologie et d'IA avant la moindre dépense en laboratoire.",
+    f1Title: "Catalogue existant",
+    f1Desc: "On part de 9 537 compléments et médicaments déjà testés chez l'humain (libre-service d'abord, puis pharmacie, puis Phase 1–3) pour éviter 10 ans d'essais et les brevets bloquants.",
+    f2Title: "Tri 3D distribué",
+    f2Desc: "Les PC volontaires testent comment chaque molécule s'emboîte dans la protéine cible (AutoDock Vina + Vinardo), uniquement sur des cibles fiables à ≥ 70 %.",
+    f3Title: "Stabilité dans l'eau à 37 °C",
+    f3Desc: "Les cartes graphiques (OpenMM) vérifient que la molécule reste accrochée dans les conditions réelles du corps humain, sur plusieurs simulations indépendantes.",
+    f4Title: "Contre-vérification IA & sécurité",
+    f4Desc: "L'IA Boltz-2 recalcule la liaison de zéro, puis on vérifie la sécurité humaine (cœur, foie, dose orale réaliste et disponibilité fournisseur CAS).",
+    f5Title: "Dossier ouvert pour le labo",
+    f5Desc: "Tout est publié gratuitement dans le domaine public (CC0 1.0) : structures 3D, protocole d'essai et suivi transparent des tests réels.",
+    judgesTitle: "Comment on prouve que notre filtre trie juste",
+    judgesSub: "Quatre cas concrets montrant les vrais inhibiteurs reconnus, nos deux pistes prêtes pour la paillasse et les faux positifs écartés.",
     thMol: "Molécule (Cible)",
-    thRole: "Rôle",
-    thBoltz: "Boltz-2 / Vina+Vinardo",
-    thMd5: "MD Eau Explicite (310 K)",
+    thRole: "Statut clinique",
+    thBoltz: "Confirmation IA (Boltz-2)",
+    thMd5: "Stabilité à 37 °C (eau)",
     thStatus: "Verdict",
-    rSw: "Témoin réel (1,5 nM)",
+    rSw: "Vrai inhibiteur connu (1,5 nM)",
+    bSw: "93,6 % · ipTM 0,99",
+    mSw: "2,31 ± 0,25 Å · 100 %",
+    vBench: "Référence validée",
     rLos: "Phase 3 · CAS 585543-15-3",
-    rNeg: "Contrôle négatif repositionnement",
-    vBench: "Étalon validé",
-    vTopRep: "N°1 Repositionnement",
-    vDrift: "5 ns : 1,50 Å (Faux positif recalé)",
+    bLos: "86,6 % · ipTM 0,97",
+    mLos: "3×2 ns : 2,23 ± 0,12 Å",
+    vLab1: "Prêt labo (#1)",
+    rMk: "Phase 3 · CAS 328232-95-7",
+    bMk: "77,8 % · ipTM 0,98",
+    mMk: "3×2 ns : 2,48 ± 0,44 Å",
+    vLab2: "Prêt labo (#2)",
+    rNeg: "Faux positif démasqué",
+    bNeg: "31,1 %",
+    mNeg: "Stable en 3D, recalé par l'IA",
     vSuperseded: "Rejeté",
     discTitle: "Pourquoi 3 cibles sur 11 restent bloquées",
-    discDesc: "Une cible n'ouvre au criblage CPU distribué que si AutoDock Vina atteint AUROC ≥ 0,70 (p < 0,01) entre vrais actifs ChEMBL et leurres appariés.",
+    discDesc: "Avant de lancer les PC volontaires, on teste notre simulateur 3D à l'aveugle sur de vrais médicaments connus face à des leurres. S'il n'atteint pas 70 % de fiabilité, on bloque la cible au lieu de gaspiller du calcul.",
     discLink: "Voir la matrice des 11 cibles →",
     limTitle: "Ce que l'ordinateur seul ne prouve pas",
-    limDesc: "Même 3×2 ns en eau explicite + MM-GBSA et Boltz-2 restent des prédictions. Notre étape immédiate est le test paillasse de losmapimod (CAS 585543-15-3) face à SW033291.",
-    limLink: "Ouvrir le Registre paillasse →",
-    deepTitle: "Détails techniques",
+    limDesc: "Même des simulations dans l'eau sur 3×2 ns et Boltz-2 restent des prédictions, jamais une preuve clinique. Notre prochaine étape est le test réel en laboratoire de nos 2 candidats prêts : losmapimod (15-PGDH) et MK-0557 (EPHX2).",
+    limLink: "Ouvrir le suivi des tests labo →",
+    deepTitle: "Pour les chercheurs (détails techniques)",
     acc1Title: "01 · Ce qui tourne sur les CPU & GPU contributeurs (re-vérifié en CI)",
-    acc1Body: "<strong>CPU (AutoDock Vina 1.2.7 + Vinardo) :</strong> Docking multi-conformations de 9 500+ molécules accessibles — Priorité n°1 compléments &amp; bioactifs GRAS libre-service (1 189), puis médicaments approuvés (2 281) &amp; Phase 1–3 (6 067), en laissant 2 cœurs libres. Chaque perle dépasse le seuil Q25 et est re-dockée de zéro en CI.<br><br><strong>GPU (OpenMM 310 K) :</strong> Sur NVIDIA, AMD ou Apple Silicon, priorité aux compléments &amp; médicaments approuvés avec escalade de 50 ps vers 3×2 ns en eau explicite TIP3P + NaCl 150 mM et MM-GBSA (OBC2).",
-    acc2Title: "02 · Grille IA auto-équilibrée en 11 tiers & découverte en 3 portes",
-    acc2Body: "Les agents travaillent en pur HTTP (<code>next_tasks.json</code> &amp; <code>join.txt</code>). Chaque piste clinique ou complément est auditée en priorité sur la nouveauté PubMed, la biodisponibilité orale réelle (%F, premier passage hépatique vs phytosome/dérivé), le <code>Cmax</code>/dose humaine, l'usage chronique vs cure courte (hERG/DILI) et l'accès CAS.<br><br>Toute nouvelle cible exige 2 peer-reviews indépendants puis un benchmark aveugle CI AUROC ≥ 0,70 avant d'être ouverte au criblage.",
-    acc3Title: "03 · Cibles validées (8), bloquées (3) & blacklistées (5)",
-    acc3Body: "<strong>Validées (8) :</strong> <code>15-PGDH</code> (0,7679), <code>NLRP3</code> (0,7192), <code>CD38</code> (0,7128), <code>NNMT</code> (0,8320), <code>11β-HSD1</code> (0,8500), <code>sEH / EPHX2</code> (0,7658), <code>MAO-B</code> (0,8550), <code>ROCK2</code> (0,7605).<br><strong>Bloquées (3) :</strong> <code>SIRT2</code> (0,6921), <code>cGAS</code> (0,6437), <code>USP7</code> (0,5464).<br><strong>Blacklistées (5) :</strong> <code>NAMPT</code> (cytotoxique), <code>SARM1</code> (0,0510), <code>IDO1</code> (0,6316), <code>GSK3B</code> (0,4715), <code>TYK2</code> (0,6947).",
-    ctaTitle: "Envie d'aider sur les prochaines cibles ?",
-    ctaSub: "Branchez votre agent IA ou votre ordinateur en 10 secondes, ou téléchargez un Pack Labo.",
-    ctaJoin: "Contribuer (CPU · GPU · IA) →",
-    ctaLabs: "Candidats & Packs Labo",
+    acc1Body: "<strong>CPU (AutoDock Vina 1.2.7 + Vinardo) :</strong> Docking multi-conformations des 9 537 molécules accessibles — Priorité n°1 compléments &amp; bioactifs GRAS libre-service (1 189), puis médicaments approuvés (2 281) &amp; Phase 1–3 (6 067), en laissant toujours 2 cœurs libres. Chaque piste doit dépasser le seuil Q25 et est re-dockée de zéro en CI.<br><br><strong>GPU (OpenMM 310 K) :</strong> Sur NVIDIA, AMD ou Apple Silicon, priorité aux compléments &amp; médicaments approuvés avec escalade de 50 ps vers 3×2 ns en eau explicite TIP3P + NaCl 150 mM et MM-GBSA (OBC2).",
+    acc2Title: "02 · Comment travaillent les agents IA & comment on choisit une cible",
+    acc2Body: "Les agents collaborent en pur HTTP (<code>next_tasks.json</code> &amp; <code>join.txt</code>). Chaque piste clinique ou complément est auditée sur la nouveauté PubMed, la biodisponibilité orale réelle (%F, premier passage hépatique), le réalisme dose / <code>Cmax</code> humain, la tolérance en usage chronique vs cure courte (<code>hERG</code>/DILI/sélectivité) et l'accès fournisseur CAS.<br><br>Toute nouvelle protéine cible exige deux revues indépendantes (écartant les pièges cytotoxiques comme NAMPT ou covalents comme SARM1) puis un test en aveugle AUROC ≥ 0,70 avant d'être ouverte au criblage.",
+    acc3Title: "03 · Liste des cibles validées (8), bloquées (3) & écartées (5) + rapports",
+    acc3Body: "<strong>Validées (8) :</strong> <code>15-PGDH</code> (0,7679), <code>NLRP3</code> (0,7192), <code>CD38</code> (0,7128), <code>NNMT</code> (0,8320), <code>11β-HSD1</code> (0,8500), <code>sEH / EPHX2</code> (0,7658), <code>MAO-B</code> (0,8550), <code>ROCK2</code> (0,7605).<br><strong>Bloquées (3) :</strong> <code>SIRT2</code> (0,6921), <code>cGAS</code> (0,6437), <code>USP7</code> (0,5464).<br><strong>Écartées (5) :</strong> <code>NAMPT</code> (cytotoxique), <code>SARM1</code> (0,0510), <code>IDO1</code> (0,6316), <code>GSK3B</code> (0,4715), <code>TYK2</code> (0,6947).<br><br><strong>Rapports bruts sur GitHub :</strong> <a href='https://github.com/MrZaow/open-aging-dock/blob/main/dossiers/_RAPPORT_niveau3BC_boltz2_explicit5ns.md' target='_blank' rel='noopener noreferrer'>Rapport Boltz-2 + dynamique eau explicite ↗</a> · <a href='https://github.com/MrZaow/open-aging-dock/blob/main/dossiers/_RAPPORT_niveau3A_pre_wetlab.md' target='_blank' rel='noopener noreferrer'>Rapport d'audit clinique pré-labo ↗</a>",
     citeTitle: "Citer OpenAgingLab",
     copyBib: "Copier BibTeX",
     proposeTitle: "Vous avez un essai sur une protéine du vieillissement ?",
@@ -1119,7 +1121,7 @@ const I18N = mergeI18n({
     proposeBtn: "Proposer une cible (Email) →",
     contribBtn: "Contribuer au calcul",
     aboutTitle: "À propos de l'initiative & licences ouvertes",
-    aboutBodyHtml: "OpenAgingLab est une initiative citoyenne et indépendante de science ouverte fondée à <strong>Liège (Belgique)</strong> par <strong>Robin Lespagnard</strong> (<a href='https://x.com/RobinLespagnard' target='_blank' rel='noopener noreferrer' style='color:var(--accent-dark);font-weight:600;text-decoration:none'>@RobinLespagnard</a>), sans financement commercial ni conflit d'intérêt. Le code est publié sous licence <strong>MIT</strong>, et toutes les structures moléculaires, poses 3D, Packs Labo et résultats négatifs sont versés dans le domaine public (<strong>CC0 1.0</strong>) — librement utilisables par les universités (mémoires, thèses, essais paillasse, co-publications) sans aucun blocage de propriété intellectuelle. Les premières pistes expérimentales de chimie <em>de novo</em> restent archivées dans la release <strong>v1.0.0</strong>."
+    aboutBodyHtml: "OpenAgingLab est une initiative citoyenne et indépendante de science ouverte fondée à <strong>Liège (Belgique)</strong> par <strong>Robin Lespagnard</strong> (<a href='https://x.com/RobinLespagnard' target='_blank' rel='noopener noreferrer' style='color:var(--accent-dark);font-weight:600;text-decoration:none'>@RobinLespagnard</a>), sans financement commercial ni conflit d'intérêt. Le code est publié sous licence <strong>MIT</strong>, et toutes les structures moléculaires, poses 3D, Packs Labo et résultats négatifs sont versés dans le domaine public (<strong>CC0 1.0</strong>) — librement utilisables par les universités (mémoires, thèses, essais paillasse, co-publications) sans aucun blocage de propriété intellectuelle."
   }
 });
 
