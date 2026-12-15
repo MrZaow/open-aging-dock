@@ -1,0 +1,5 @@
+<!-- task_key=red_team_audit:nlrp3_CHEMBL25345 | type=red_team_audit | verdict=NEEDS_COUNTER_SCREEN | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `nlrp3_CHEMBL25345`
+- **Phenotypic Potency & Viability Margin**: Tight `1.159 A` MD (`ALogP 3.41`, `TPSA 99.80 A^2`, `QED 0.641`, `0` PAINS). Live ChEMBL documents **`Peritoneal macrophage IC50 = 600 nM`** and **`Mus musculus IC50 = 600 nM`** (`CHEMBL1142540`; `3` analogs `CHEMBL517902` `90.3%`, `457436` `87.3%`, `455950` `83.3%`), **however** `PBMC IC50 = 1,900 nM` leaves a narrow `3.2x` cell-viability ratio, and the piperonyl ring (`methylenedioxy`) warns of `CYP2D6` mechanism-based inactivation.
+- **Verdict (`NEEDS_COUNTER_SCREEN`)**: Mandate cell-free `NLRP3` ATPase `IC50`, THP-1 `IL-1beta` vs `CellTiter-Glo` toxicity, & `CYP2D6` TDI.
