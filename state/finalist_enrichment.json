@@ -1493,5 +1493,246 @@
         "rationale": "N-methylation removes amide/amine NH hydrogen-bond donor in pocket"
       }
     }
+  },
+  "15pgdh_OTCC_5315472": {
+    "id": "15pgdh_OTCC_5315472",
+    "target_id": "15pgdh",
+    "mol_id": "OTCC_5315472",
+    "name": "Bisdemethoxycurcumin",
+    "smiles": "O=C(/C=C/c1ccc(O)cc1)CC(=O)/C=C/c1ccc(O)cc1",
+    "schema_version": 2,
+    "enriched_at_utc": "2026-12-16T14:20:06.552988+00:00",
+    "admet": {
+      "ph74_smiles": "O=C(/C=C/c1ccc(O)cc1)CC(=O)/C=C/c1ccc(O)cc1",
+      "formal_charge": 0,
+      "ionization_note": "neutre",
+      "mw": 308.33,
+      "wlogp": 3.35,
+      "tpsa": 74.6,
+      "hbd": 2,
+      "hba": 4,
+      "rotb": 6,
+      "fsp3": 0.053,
+      "qed": 0.6337,
+      "sa_score": 2.3,
+      "lipinski_violations": 0,
+      "veber_ok": true,
+      "pfizer_3_75_flag": true,
+      "esol_logs": -3.85,
+      "solubility_class": "Soluble",
+      "gi_absorption_ok": true,
+      "bbb_penetrant": true,
+      "bbb_note": "OUI (cerveau possible)",
+      "herg_risk": "FAIBLE",
+      "cyp_risk": "FAIBLE",
+      "pains": [],
+      "brenk": [
+        "beta-keto/anhydride",
+        "Michael_acceptor_1"
+      ],
+      "nih": [],
+      "chembl_radar": {
+        "ok": true,
+        "n_found": 7,
+        "cousins": [
+          {
+            "chembl_id": "CHEMBL105350",
+            "name": "BISDEMETHOXYCURCUMIN",
+            "similarity": 100.0,
+            "offtargets_lt_100nm": [
+              "Orphan methyltransferase M.SssI (IC50=30.0 nM)",
+              "Aldo-keto reductase family 1 member B10 (IC50=60.0 nM)"
+            ]
+          },
+          {
+            "chembl_id": "CHEMBL3402165",
+            "name": "CHEMBL3402165",
+            "similarity": 81.5,
+            "offtargets_lt_100nm": []
+          },
+          {
+            "chembl_id": "CHEMBL1083516",
+            "name": "CHEMBL1083516",
+            "similarity": 75.9,
+            "offtargets_lt_100nm": []
+          },
+          {
+            "chembl_id": "CHEMBL3677222",
+            "name": "CHEMBL3677222",
+            "similarity": 73.3,
+            "offtargets_lt_100nm": []
+          },
+          {
+            "chembl_id": "CHEMBL1088197",
+            "name": "CHEMBL1088197",
+            "similarity": 73.3,
+            "offtargets_lt_100nm": []
+          }
+        ]
+      }
+    },
+    "selectivity": {
+      "on_target_id": "15pgdh",
+      "on_target_kcal": -10.506,
+      "best_offtarget_id": "sirt2",
+      "best_offtarget_label": "SIRT2",
+      "best_offtarget_kcal": -10.095,
+      "selectivity_delta_kcal": -0.41,
+      "scores": {
+        "bst1": {
+          "kind": "offtarget",
+          "label": "BST-1 / CD157 (paralog CD38)",
+          "affinity_kcal": -8.631
+        },
+        "sirt1": {
+          "kind": "offtarget",
+          "label": "SIRT1 (NAD+)",
+          "affinity_kcal": -9.12
+        },
+        "p38a": {
+          "kind": "offtarget",
+          "label": "p38\u03b1 MAPK (MAPK14)",
+          "affinity_kcal": -7.003
+        },
+        "parp1": {
+          "kind": "offtarget",
+          "label": "PARP-1 (NAD+)",
+          "affinity_kcal": -8.973
+        },
+        "15pgdh": {
+          "kind": "aging",
+          "label": "15-PGDH",
+          "affinity_kcal": -10.506
+        },
+        "nlrp3": {
+          "kind": "aging",
+          "label": "NLRP3",
+          "affinity_kcal": -7.738
+        },
+        "cd38": {
+          "kind": "aging",
+          "label": "CD38",
+          "affinity_kcal": -9.439
+        },
+        "nnmt": {
+          "kind": "aging",
+          "label": "NNMT",
+          "affinity_kcal": 2.631
+        },
+        "sirt2": {
+          "kind": "aging",
+          "label": "SIRT2",
+          "affinity_kcal": -10.095
+        }
+      }
+    },
+    "retrosynthesis": {
+      "status": "no_simple_disconnection",
+      "n_steps": 3,
+      "route_fr": "Synth\u00e8se multi-\u00e9tapes (pas de coupure amide / SNAr / Suzuki directe)",
+      "route_en": "Multi-step synthesis (no direct amide / SNAr / Suzuki disconnection)",
+      "pubchem_cid": 0,
+      "cas": "",
+      "has_vendors": false,
+      "top_vendors": [],
+      "vendors_url": "",
+      "building_blocks": []
+    },
+    "sourcing": {
+      "in_stock": false,
+      "pubchem_cid": 0,
+      "cas": "",
+      "top_vendors": [],
+      "vendors_url": ""
+    },
+    "scoring": {
+      "vina_kcal": -10.506,
+      "vinardo_kcal": -8.515,
+      "dual_consensus_kcal": -9.51,
+      "n_heavy_atoms": 23,
+      "le": 0.457,
+      "lle": 4.35
+    },
+    "sar_panel": {
+      "analogs": [
+        {
+          "id": "SAR_aryl_Me_3",
+          "pubchem_cid": 0,
+          "smiles": "Cc1cc(O)ccc1/C=C/C(=O)CC(=O)/C=C/c1ccc(O)cc1",
+          "inchi_key": "UEPXRXAHXSQMGV-WOARVNPXSA-N",
+          "tanimoto_to_lead": 0.667,
+          "origin": "RDKit-aryl_Me",
+          "role": "sar_analog",
+          "vina_kcal": -10.856,
+          "vinardo_kcal": -8.68,
+          "le": 0.452,
+          "cas": "",
+          "has_vendors": false,
+          "top_vendors": [],
+          "vendors_url": ""
+        },
+        {
+          "id": "SAR_aryl_Me_4",
+          "pubchem_cid": 0,
+          "smiles": "Cc1cc(/C=C/C(=O)CC(=O)/C=C/c2ccc(O)cc2)ccc1O",
+          "inchi_key": "CBGHRQDIELUAQN-LUZURFALSA-N",
+          "tanimoto_to_lead": 0.688,
+          "origin": "RDKit-aryl_Me",
+          "role": "sar_analog",
+          "vina_kcal": -10.742,
+          "vinardo_kcal": -9.169,
+          "le": 0.448,
+          "cas": "",
+          "has_vendors": false,
+          "top_vendors": [],
+          "vendors_url": ""
+        },
+        {
+          "id": "SAR_aryl_Cl_6",
+          "pubchem_cid": 0,
+          "smiles": "O=C(/C=C/c1ccc(O)cc1)CC(=O)/C=C/c1ccc(O)c(Cl)c1",
+          "inchi_key": "SKADJJSJNRYPGV-BQYBEJQRSA-N",
+          "tanimoto_to_lead": 0.688,
+          "origin": "RDKit-aryl_Cl",
+          "role": "sar_analog",
+          "vina_kcal": -10.678,
+          "vinardo_kcal": -9.002,
+          "le": 0.445,
+          "cas": "",
+          "has_vendors": false,
+          "top_vendors": [],
+          "vendors_url": ""
+        },
+        {
+          "id": "SAR_aryl_F_2",
+          "pubchem_cid": 0,
+          "smiles": "O=C(/C=C/c1ccc(O)cc1)CC(=O)/C=C/c1ccc(O)c(F)c1",
+          "inchi_key": "YUKACHGHTNYWPC-BQYBEJQRSA-N",
+          "tanimoto_to_lead": 0.688,
+          "origin": "RDKit-aryl_F",
+          "role": "sar_analog",
+          "vina_kcal": -10.672,
+          "vinardo_kcal": -8.879,
+          "le": 0.445,
+          "cas": "",
+          "has_vendors": false,
+          "top_vendors": [],
+          "vendors_url": ""
+        }
+      ],
+      "negative_control": {
+        "id": "NEG_O_methyl_phenol_blocker",
+        "role": "negative_control",
+        "smiles": "COc1ccc(/C=C/C(=O)CC(=O)/C=C/c2ccc(O)cc2)cc1",
+        "vina_kcal": -10.244,
+        "delta_vina_kcal": 0.26,
+        "le": 0.427,
+        "pubchem_cid": 0,
+        "cas": "",
+        "has_vendors": false,
+        "origin": "RDKit-O_methyl_phenol_blocker",
+        "rationale": "O-methylation caps phenolic OH hydrogen-bond donor"
+      }
+    }
   }
 }
