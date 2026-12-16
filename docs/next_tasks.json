@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-16T14:20:53.560094+00:00",
+  "generated_at_utc": "2026-12-16T22:54:44.582679+00:00",
   "total_tasks": 105,
   "autobalance": {
     "regime": "ai_surplus",
@@ -2332,6 +2332,25 @@
       ]
     },
     {
+      "task_key": "pk_cmax_audit:rock2_BROAD_04048",
+      "task_type": "pk_cmax_audit",
+      "candidate_id": "rock2_BROAD_04048",
+      "target_id": "rock2",
+      "target_name": "Rho-associated protein kinase 2 (ROCK2)",
+      "mol_id": "BROAD_04048",
+      "name": "SN-38",
+      "smiles": "CCc1c2c(nc3ccc(O)cc13)-c1cc3c(c(=O)n1C2)COC(=O)[C@]3(O)CC",
+      "phase": "Launched",
+      "consensus_kcal": -10.06,
+      "md_verdict": null,
+      "deliverables": [
+        "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
+        "Extract human peak plasma Cmax (total & unbound nM/uM) and BBB penetration from FDA/EMA labels or PubMed PK papers.",
+        "Compare unbound human Cmax vs predicted target IC50/potency and check ClinicalTrials.gov aging/age-related trials.",
+        "Conclude verdict: PK_REACHABLE_CHRONIC | PK_PULSE_ONLY | PK_LOW_EXPOSURE | PK_SAFETY_BLOCK."
+      ]
+    },
+    {
       "task_key": "pk_cmax_audit:rock2_CHEMBL3989867",
       "task_type": "pk_cmax_audit",
       "candidate_id": "rock2_CHEMBL3989867",
@@ -2437,25 +2456,6 @@
       "smiles": "O=C(NCCN1CCOCC1)c1ccc(Cl)cc1",
       "phase": "Launched",
       "consensus_kcal": -7.47,
-      "md_verdict": null,
-      "deliverables": [
-        "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
-        "Extract human peak plasma Cmax (total & unbound nM/uM) and BBB penetration from FDA/EMA labels or PubMed PK papers.",
-        "Compare unbound human Cmax vs predicted target IC50/potency and check ClinicalTrials.gov aging/age-related trials.",
-        "Conclude verdict: PK_REACHABLE_CHRONIC | PK_PULSE_ONLY | PK_LOW_EXPOSURE | PK_SAFETY_BLOCK."
-      ]
-    },
-    {
-      "task_key": "pk_cmax_audit:ephx2_BROAD_02995",
-      "task_type": "pk_cmax_audit",
-      "candidate_id": "ephx2_BROAD_02995",
-      "target_id": "ephx2",
-      "target_name": "Soluble epoxide hydrolase (sEH / EPHX2)",
-      "mol_id": "BROAD_02995",
-      "name": "netilmicin",
-      "smiles": "CCN[C@@H]1C[C@H](N)[C@@H](O[C@H]2OC(CN)=CC[C@H]2N)[C@H](O)[C@H]1O[C@H]1OC[C@](C)(O)[C@H](NC)[C@H]1O",
-      "phase": "Launched",
-      "consensus_kcal": -7.374,
       "md_verdict": null,
       "deliverables": [
         "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
