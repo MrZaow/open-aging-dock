@@ -1,4 +1,4 @@
-"""Level-3B Boltz-2 Repurposing Wave 3 runner (4 OTC/Natural + 6 clean clinical + 1 NNMT control) on Google Colab T4."""
+"""Level-3B Boltz-2 Repurposing Wave 3 runner (3 OTC/Natural + 4 Launched + 5 Phase 3 + 1 NNMT control) on Google Colab T4."""
 
 from __future__ import annotations
 
@@ -50,6 +50,7 @@ TARGET_CONFIGS: dict[str, dict[str, Any]] = {
     "nlrp3": {"pdb_id": "7ALV", "cofactor": "ADP"},
     "maob": {"pdb_id": "2V5Z", "cofactor": "FAD"},
     "rock2": {"pdb_id": "8X92", "cofactor": None},
+    "ephx2": {"pdb_id": "8QZD", "cofactor": None},
 }
 
 # (key, target_id, label, phase, is_control, smiles)
@@ -57,12 +58,14 @@ CANDIDATES: list[tuple[str, str, str, str, bool, str]] = [
     ("CTRL_nnmt_CHEMBL5194905", "nnmt", "CHEMBL5194905 (1.1nM)", "Control", True, "Cc1ccc2c(c1)cc([C@H]1C[C@H](n3nc(C)cc3CN)CN1C(=O)c1cnc3[nH]c(C)cc3c1)n2Cc1ccc(Cl)cc1"),
     ("nlrp3_withanolide_a", "nlrp3", "withanolide a", "OTC/Nutra", False, "CC1=C(C)C(=O)O[C@@H]([C@](C)(O)[C@H]2CC[C@H]3[C@@H]4[C@@H]5O[C@@H]5[C@@]5(O)CC=CC(=O)[C@]5(C)[C@H]4CC[C@]23C)C1"),
     ("nnmt_3-BUTYLIDENEPHTHALIDE", "nnmt", "3-BUTYLIDENEPHTHALIDE", "OTC/Nutra", False, "CCC/C=C1/OC(=O)c2ccccc21"),
-    ("15pgdh_TERPINYL_CINNAMATE", "15pgdh", "TERPINYL CINNAMATE", "OTC/Nutra", False, "CC1=CC[C@@H](C(C)(C)OC(=O)/C=C/c2ccccc2)CC1"),
-    ("15pgdh_BETA-NAPHTHYL_ANTHRANILATE", "15pgdh", "BETA-NAPHTHYL ANTHRANILATE", "OTC/Nutra", False, "Nc1ccccc1C(=O)Oc1ccc2ccccc2c1"),
+    ("15pgdh_Bisdemethoxycurcumin", "15pgdh", "Bisdemethoxycurcumin", "OTC/Nutra", False, "O=C(/C=C/c1ccc(O)cc1)CC(=O)/C=C/c1ccc(O)cc1"),
+    ("ephx2_VIBEGRON", "ephx2", "VIBEGRON", "Launched", False, "O=C(Nc1ccc(C[C@@H]2CC[C@H]([C@H](O)c3ccccc3)N2)cc1)[C@@H]1CCc2nccc(=O)n21"),
+    ("ephx2_UBROGEPANT", "ephx2", "UBROGEPANT", "Launched", False, "C[C@@H]1[C@H](c2ccccc2)C[C@H](NC(=O)c2cnc3c(c2)C[C@@]2(C3)C(=O)Nc3ncccc32)C(=O)N1CC(F)(F)F"),
+    ("ephx2_BICTEGRAVIR", "ephx2", "bictegravir", "Launched", False, "O=C(NCc1c(F)cc(F)cc1F)c1cn2c(c(O)c1=O)C(=O)N1[C@H]3CC[C@H](C3)O[C@@H]1C2"),
     ("15pgdh_KD025", "15pgdh", "KD025", "Launched", False, "CC(C)NC(=O)COc1cccc(-c2nc(Nc3ccc4n[nH]cc4c3)c3ccccc3n2)c1"),
-    ("15pgdh_SR-2640", "15pgdh", "SR-2640", "Phase 2", False, "O=C(O)c1ccccc1Nc1cccc(OCc2ccc3ccccc3n2)c1"),
-    ("maob_SR-2640", "maob", "SR-2640", "Phase 2", False, "O=C(O)c1ccccc1Nc1cccc(OCc2ccc3ccccc3n2)c1"),
-    ("nlrp3_PYM50028", "nlrp3", "PYM50028", "Phase 2", False, "C[C@H]1CC[C@@]2(OC1)O[C@H]1C[C@H]3[C@@H]4CC[C@@H]5C[C@@H](O)CC[C@]5(C)[C@H]4CC[C@]3(C)[C@H]1[C@@H]2C"),
+    ("ephx2_ELENBECESTAT", "ephx2", "ELENBECESTAT", "Phase 3", False, "C[C@H]1OC[C@]2(c3cc(NC(=O)c4cnc(C(F)F)cn4)ccc3F)N=C(N)SC[C@H]12"),
+    ("rock2_ENSITRELVIR", "rock2", "ENSITRELVIR", "Phase 3", False, "Cn1cnc(Cn2c(=O)[nH]/c(=N\\c3cc4cn(C)nc4cc3Cl)n(Cc3cc(F)c(F)cc3F)c2=O)n1"),
+    ("rock2_OCEDURENONE", "rock2", "OCEDURENONE", "Phase 3", False, "N#Cc1ccc(N2N=C3c4ccc(C(=O)N5CCC(O)CC5)nc4CC[C@@H]3[C@@H]2C2CCCC2)cc1Cl"),
     ("rock2_TINLAREBANT", "rock2", "TINLAREBANT", "Phase 3", False, "CC(=O)N1CCc2c(C(=O)N3CCC(c4ccc(F)c(F)c4C(F)(F)F)CC3)n[nH]c2C1"),
     ("rock2_MK-0557", "rock2", "MK-0557", "Phase 3", False, "O=C1O[C@]2(CC[C@H](C(=O)Nc3ccn(-c4ccccc4F)n3)CC2)c2cnccc21"),
 ]
