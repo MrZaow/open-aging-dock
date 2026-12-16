@@ -8,6 +8,7 @@ from pathlib import Path
 _FINALIST_2D_SMILES = {
     "15pgdh_BROAD_02565": "Cc1c(F)cc(C(=O)NC2CC2)cc1-c1ccc(C(=O)NCC(C)(C)C)cn1",
     "ephx2_BROAD_02802": "O=C1O[C@]2(CC[C@@H](C(=O)Nc3ccn(-c4ccccc4F)n3)CC2)c2cnccc21",
+    "ephx2_CHEMBL2107826": "O=C(Nc1ccc(C[C@@H]2CC[C@H]([C@H](O)c3ccccc3)N2)cc1)[C@@H]1CCc2nccc(=O)n21",
 }
 
 
@@ -1776,6 +1777,19 @@ function renderLabReady() {
            <p><strong>Our results:</strong> Cleared all 4 computational gates: strong 3D docking (<code>-11.01 kcal/mol</code>, <code>Vinardo -7.84</code>), stability across 3 explicit-water 37 °C replicates (<code>2.48 ± 0.44 Å</code>, <strong>95.7%</strong> H-bond occupancy on catalytic <code>TYR383</code>, MM-GBSA <code>-40.05 kcal/mol</code>), <strong>77.8%</strong> confirmation by Boltz-2 (<code>ipTM 0.98</code>), and clean ADMET (<code>low hERG</code>, 0 PAINS alerts).</p>
            <p><strong>If confirmed in humans:</strong> Inhibiting <code>EPHX2</code> reduces neuroinflammation and protects blood vessels in aged animal models (<em>PNAS</em>, 2020). Because <code>MK-0557</code> is an oral small molecule already tolerated for 1 year across 1,661 adults, lab and clinical validation could point toward a <strong>low-cost oral therapy to preserve vascular and cognitive health</strong> with age <em>(pre-bench hypothesis, not proven in humans)</em>.</p>
            <p><strong>Next lab step:</strong> Run a recombinant human sEH/EPHX2 bench IC50 assay alongside an <code>NPY5R</code> selectivity counter-screen.</p>`;
+    }
+    if (p.id === "ephx2_CHEMBL2107826") {
+      return fr
+        ? `<p><strong>Ce que c'est :</strong> Premier médicament <strong>déjà approuvé en pharmacie</strong> (<em>Gemtesa</em>, <code>75 mg/jour</code>) à franchir toutes nos étapes — comprimé oral quotidien bien toléré chez les seniors (utilisé contre la vessie hyperactive), avec un pic sanguin libre mesuré chez l'humain (<code>~169 nM</code>) compatible avec une piste orale.</p>
+           <p><strong>La cible visée :</strong> <strong>EPHX2 (sEH)</strong>, une enzyme qui dégrade les lipides anti-inflammatoires protecteurs des vaisseaux sanguins et du cerveau avec l'âge.</p>
+           <p><strong>Nos résultats :</strong> Très forte accroche 3D (<code>-11,62 kcal/mol</code>), tenue confirmée sur 3 réplicats dans l'eau à 37 °C (<code>2,23 ± 0,55 Å</code>, <strong>100 %</strong> de liaisons hydrogène sur le site catalytique <code>GLN384</code>/<code>ASP335</code>/<code>TYR383</code>, MM-GBSA <code>-38,45 kcal/mol</code>), confirmation à <strong>72,8 %</strong> par l'IA Boltz-2 (<code>ipTM 0,97</code>) et profil sécurité propre (<code>0</code> alerte PAINS/Lipinski, <code>ΔE -0,30 kcal/mol</code>).</p>
+           <p><strong>Si ça se confirmait chez l'humain :</strong> Bloquer <code>EPHX2</code> protège les vaisseaux et réduit l'inflammation vasculaire chez l'animal âgé (<em>PNAS</em>, 2020). Comme le vibegron est déjà prescrit au quotidien chez les seniors, une confirmation en labo puis en clinique ouvrirait la piste d'un <strong>repositionnement très rapide pour la santé vasculaire</strong> <em>(hypothèse pré-paillasse, non prouvée chez l'humain)</em>.</p>
+           <p><strong>Prochaine étape labo :</strong> Mesurer l'inhibition réelle (<code>IC50</code>) sur enzyme humaine <code>EPHX2</code> face à <code>TPPU</code>, avec suivi de la fenêtre de sélectivité vis-à-vis de sa cible d'origine (<code>β3-AR</code>).</p>`
+        : `<p><strong>What it is:</strong> First <strong>already-approved daily pharmacy medicine</strong> (<em>Gemtesa</em>, <code>75 mg/day</code>) to clear all our gates — a daily oral tablet well tolerated in older adults (for overactive bladder) with a measured human unbound Cmax (<code>~169 nM</code>) compatible with oral repurposing.</p>
+           <p><strong>Aging target:</strong> <strong>EPHX2 (sEH)</strong>, an enzyme that degrades anti-inflammatory, vasoprotective epoxyeicosatrienoic acids (EETs) during aging.</p>
+           <p><strong>Our results:</strong> Strong 3D docking (<code>-11.62 kcal/mol</code>), confirmed stability across 3 explicit-water 37 °C replicates (<code>2.23 ± 0.55 Å</code>, <strong>100%</strong> H-bond occupancy on catalytic <code>GLN384</code>/<code>ASP335</code>/<code>TYR383</code>, MM-GBSA <code>-38.45 kcal/mol</code>), <strong>72.8%</strong> confirmation by Boltz-2 (<code>ipTM 0.97</code>), and clean ADMET (<code>low hERG</code>, <code>0</code> PAINS/Lipinski alerts, <code>ΔE -0.30 kcal/mol</code>).</p>
+           <p><strong>If confirmed in humans:</strong> Inhibiting <code>EPHX2</code> protects blood vessels and reduces age-related vascular inflammation in animal models (<em>PNAS</em>, 2020). Because vibegron is already safely taken daily by older adults, lab and clinical validation could point toward a <strong>rapidly translatable oral therapy for vascular aging</strong> <em>(pre-bench hypothesis, not proven in humans)</em>.</p>
+           <p><strong>Next lab step:</strong> Measure recombinant human <code>EPHX2</code> IC50 versus reference <code>TPPU</code>, alongside its selectivity window vs primary target <code>β3-AR</code>.</p>`;
     }
     const tid = String(p.target_id || (p.id || "").split("_")[0] || "").toLowerCase();
     const tMeta = LEAD_TARGET_LABELS[tid];

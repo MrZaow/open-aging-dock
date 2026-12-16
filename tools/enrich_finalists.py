@@ -108,6 +108,14 @@ CORE_FINALISTS: list[dict[str, str]] = [
         "phase": "Phase 3",
         "smiles": "O=C1O[C@]2(CC[C@@H](C(=O)Nc3ccn(-c4ccccc4F)n3)CC2)c2cnccc21",
     },
+    {
+        "id": "ephx2_CHEMBL2107826",
+        "target_id": "ephx2",
+        "mol_id": "CHEMBL2107826",
+        "name": "VIBEGRON",
+        "phase": "Launched",
+        "smiles": "O=C(Nc1ccc(C[C@@H]2CC[C@H]([C@H](O)c3ccccc3)N2)cc1)[C@@H]1CCc2nccc(=O)n21",
+    },
 ]
 
 OFFTARGET_SPECS: list[dict[str, str]] = [

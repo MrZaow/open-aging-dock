@@ -1234,5 +1234,264 @@
         "rationale": "N-methylation removes amide/amine NH hydrogen-bond donor in pocket"
       }
     }
+  },
+  "ephx2_CHEMBL2107826": {
+    "id": "ephx2_CHEMBL2107826",
+    "target_id": "ephx2",
+    "mol_id": "CHEMBL2107826",
+    "name": "VIBEGRON",
+    "smiles": "O=C(Nc1ccc(C[C@@H]2CC[C@H]([C@H](O)c3ccccc3)N2)cc1)[C@@H]1CCc2nccc(=O)n21",
+    "schema_version": 2,
+    "enriched_at_utc": "2026-12-16T12:39:30.808834+00:00",
+    "admet": {
+      "ph74_smiles": "O=C(Nc1ccc(C[C@@H]2CC[C@H]([C@H](O)c3ccccc3)N2)cc1)[C@@H]1CCc2nccc(=O)n21",
+      "formal_charge": 0,
+      "ionization_note": "neutre",
+      "mw": 444.54,
+      "wlogp": 2.77,
+      "tpsa": 96.25,
+      "hbd": 3,
+      "hba": 5,
+      "rotb": 6,
+      "fsp3": 0.346,
+      "qed": 0.5434,
+      "sa_score": 3.84,
+      "lipinski_violations": 0,
+      "veber_ok": true,
+      "pfizer_3_75_flag": false,
+      "esol_logs": -4.35,
+      "solubility_class": "Mod\u00e9r\u00e9ment soluble",
+      "gi_absorption_ok": true,
+      "bbb_penetrant": false,
+      "bbb_note": "NON (TPSA=96.2>90)",
+      "herg_risk": "FAIBLE",
+      "cyp_risk": "FAIBLE",
+      "pains": [],
+      "brenk": [],
+      "nih": [],
+      "chembl_radar": {
+        "ok": true,
+        "n_found": 2,
+        "cousins": [
+          {
+            "chembl_id": "CHEMBL2107826",
+            "name": "VIBEGRON",
+            "similarity": 100.0,
+            "offtargets_lt_100nm": [
+              "Beta-3 adrenergic receptor (EC50=0.6 nM)"
+            ]
+          },
+          {
+            "chembl_id": "CHEMBL3763934",
+            "name": "CHEMBL3763934",
+            "similarity": 75.0,
+            "offtargets_lt_100nm": [
+              "Beta-3 adrenergic receptor (EC50=0.6 nM)"
+            ]
+          }
+        ]
+      }
+    },
+    "selectivity": {
+      "on_target_id": "ephx2",
+      "on_target_kcal": -11.451,
+      "best_offtarget_id": "sirt2",
+      "best_offtarget_label": "SIRT2",
+      "best_offtarget_kcal": -11.15,
+      "selectivity_delta_kcal": -0.3,
+      "scores": {
+        "parp1": {
+          "kind": "offtarget",
+          "label": "PARP-1 (NAD+)",
+          "affinity_kcal": -9.4
+        },
+        "bst1": {
+          "kind": "offtarget",
+          "label": "BST-1 / CD157 (paralog CD38)",
+          "affinity_kcal": -9.505
+        },
+        "p38a": {
+          "kind": "offtarget",
+          "label": "p38\u03b1 MAPK (MAPK14)",
+          "affinity_kcal": -8.823
+        },
+        "sirt1": {
+          "kind": "offtarget",
+          "label": "SIRT1 (NAD+)",
+          "affinity_kcal": -10.381
+        },
+        "15pgdh": {
+          "kind": "aging",
+          "label": "15-PGDH",
+          "affinity_kcal": -10.528
+        },
+        "cd38": {
+          "kind": "aging",
+          "label": "CD38",
+          "affinity_kcal": -11.054
+        },
+        "nlrp3": {
+          "kind": "aging",
+          "label": "NLRP3",
+          "affinity_kcal": -8.98
+        },
+        "nnmt": {
+          "kind": "aging",
+          "label": "NNMT",
+          "affinity_kcal": 14.166
+        },
+        "ephx2": {
+          "kind": "aging",
+          "label": "EPHX2",
+          "affinity_kcal": -11.451
+        },
+        "sirt2": {
+          "kind": "aging",
+          "label": "SIRT2",
+          "affinity_kcal": -11.15
+        }
+      }
+    },
+    "retrosynthesis": {
+      "status": "retrosynthesis_1_2_steps",
+      "rule": "amide",
+      "n_steps": 1,
+      "route_fr": "Couplage amide (HATU/DIPEA, 1 \u00e9tape)",
+      "route_en": "Amide coupling (HATU/DIPEA, 1 step)",
+      "pubchem_cid": 44472635,
+      "cas": "1190389-15-1",
+      "has_vendors": true,
+      "top_vendors": [
+        "PubChem"
+      ],
+      "vendors_url": "https://pubchem.ncbi.nlm.nih.gov/compound/44472635#section=Chemical-Vendors",
+      "n_blocks_found_pubchem": 2,
+      "building_blocks": [
+        {
+          "smiles": "O=C(O)[C@@H]1CCc2nccc(=O)n21",
+          "pubchem_cid": 57907501,
+          "cas": "1190392-22-3",
+          "inchikey": "VBGNTNJINOCQNQ-YFKPBYRVSA-N",
+          "iupac_name": "(6S)-4-oxo-7,8-dihydro-6H-pyrrolo[1,2-a]pyrimidine-6-carboxylic acid",
+          "has_vendors": true,
+          "vendor_count": 1,
+          "top_vendors": [
+            "PubChem"
+          ],
+          "vendors_url": "https://pubchem.ncbi.nlm.nih.gov/compound/57907501#section=Chemical-Vendors"
+        },
+        {
+          "smiles": "Nc1ccc(C[C@@H]2CC[C@H]([C@H](O)c3ccccc3)N2)cc1",
+          "pubchem_cid": 53319640,
+          "cas": "1295539-30-8",
+          "inchikey": "CBVGYKIYIAYXTO-RCCFBDPRSA-N",
+          "iupac_name": "(R)-[(2R,5S)-5-[(4-aminophenyl)methyl]pyrrolidin-2-yl]-phenylmethanol",
+          "has_vendors": true,
+          "vendor_count": 1,
+          "top_vendors": [
+            "PubChem"
+          ],
+          "vendors_url": "https://pubchem.ncbi.nlm.nih.gov/compound/53319640#section=Chemical-Vendors"
+        }
+      ]
+    },
+    "sourcing": {
+      "in_stock": true,
+      "pubchem_cid": 44472635,
+      "cas": "1190389-15-1",
+      "top_vendors": [
+        "PubChem"
+      ],
+      "vendors_url": "https://pubchem.ncbi.nlm.nih.gov/compound/44472635#section=Chemical-Vendors"
+    },
+    "scoring": {
+      "vina_kcal": -11.451,
+      "vinardo_kcal": -8.317,
+      "dual_consensus_kcal": -9.88,
+      "n_heavy_atoms": 33,
+      "le": 0.347,
+      "lle": 5.63
+    },
+    "sar_panel": {
+      "analogs": [
+        {
+          "id": "CID_44472633",
+          "pubchem_cid": 77201627,
+          "smiles": "O=C(Nc1ccc(CC2CCC(C(O)c3ccccc3)N2)cc1)C1CCc2cccc(=O)n21",
+          "inchi_key": "OZXUSBILVIKYQB-UHFFFAOYSA-N",
+          "tanimoto_to_lead": 0.75,
+          "origin": "PubChem-2D",
+          "role": "sar_analog",
+          "vina_kcal": -11.445,
+          "vinardo_kcal": -7.704,
+          "le": 0.347,
+          "cas": "",
+          "has_vendors": false,
+          "top_vendors": [],
+          "vendors_url": "https://pubchem.ncbi.nlm.nih.gov/compound/77201627#section=Chemical-Vendors"
+        },
+        {
+          "id": "CID_44472591",
+          "pubchem_cid": 44472591,
+          "smiles": "O=C(Cn1cnc2ccccc2c1=O)Nc1ccc(CC2CCC(C(O)c3ccccc3)N2)cc1",
+          "inchi_key": "RJTCPQUWULEEAK-UHFFFAOYSA-N",
+          "tanimoto_to_lead": 0.564,
+          "origin": "PubChem-2D",
+          "role": "sar_analog",
+          "vina_kcal": -11.37,
+          "vinardo_kcal": -8.271,
+          "le": 0.325,
+          "cas": "",
+          "has_vendors": false,
+          "top_vendors": [],
+          "vendors_url": ""
+        },
+        {
+          "id": "CID_44472613",
+          "pubchem_cid": 123614811,
+          "smiles": "O=C(Cn1ccccc1=O)Nc1ccc(CC2CCC(C(O)c3ccccc3)N2)cc1",
+          "inchi_key": "HSUZTUCBYOJAHK-UHFFFAOYSA-N",
+          "tanimoto_to_lead": 0.597,
+          "origin": "PubChem-2D",
+          "role": "sar_analog",
+          "vina_kcal": -11.08,
+          "vinardo_kcal": -8.294,
+          "le": 0.357,
+          "cas": "",
+          "has_vendors": false,
+          "top_vendors": [],
+          "vendors_url": "https://pubchem.ncbi.nlm.nih.gov/compound/123614811#section=Chemical-Vendors"
+        },
+        {
+          "id": "CID_44472612",
+          "pubchem_cid": 44472612,
+          "smiles": "O=C(Cn1cccnc1=O)Nc1ccc(CC2CCC(C(O)c3ccccc3)N2)cc1",
+          "inchi_key": "NLXXAPYWQLPUAG-UHFFFAOYSA-N",
+          "tanimoto_to_lead": 0.608,
+          "origin": "PubChem-2D",
+          "role": "sar_analog",
+          "vina_kcal": -10.862,
+          "vinardo_kcal": -8.212,
+          "le": 0.35,
+          "cas": "",
+          "has_vendors": false,
+          "top_vendors": [],
+          "vendors_url": ""
+        }
+      ],
+      "negative_control": {
+        "id": "NEG_N_methyl_amide_blocker",
+        "role": "negative_control",
+        "smiles": "CN(C(=O)[C@@H]1CCc2nccc(=O)n21)c1ccc(C[C@@H]2CC[C@H]([C@H](O)c3ccccc3)N2)cc1",
+        "vina_kcal": -10.717,
+        "delta_vina_kcal": 0.73,
+        "le": 0.315,
+        "pubchem_cid": 0,
+        "cas": "",
+        "has_vendors": false,
+        "origin": "RDKit-N_methyl_amide_blocker",
+        "rationale": "N-methylation removes amide/amine NH hydrogen-bond donor in pocket"
+      }
+    }
   }
 }

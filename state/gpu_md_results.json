@@ -18796,26 +18796,58 @@
   },
   "15pgdh_OTCC_5315472": {
     "id": "15pgdh_OTCC_5315472",
-    "name": "Bisdemethoxycurcumin",
-    "mol_id": "OTCC_5315472",
-    "temp_k": 310,
-    "verdict": "MARGINAL_BINDER",
-    "platform": "CPU",
-    "elapsed_s": 3604.89,
-    "node_name": "MacBook-Air-de-Robin",
     "target_id": "15pgdh",
-    "replicates": 1,
-    "rmsd_max_A": 3.96,
-    "rmsd_std_A": 0,
-    "duration_ps": 50,
-    "rmsd_mean_A": 3.065,
+    "mol_id": "OTCC_5315472",
+    "name": "Bisdemethoxycurcumin",
     "conformation": "9PFL",
-    "rmsd_final_A": 3.843,
-    "contacts_mean": 14.5,
-    "extra_metrics": {},
-    "interaction_kcal": -26.07,
-    "validated_at_utc": "2026-12-15T05:57:50.151254+00:00",
-    "contact_persistence_pct": 100
+    "verdict": "STABLE_EXPLICIT",
+    "platform": "OpenCL (TIP3P 3x2ns+MMGBSA)",
+    "duration_ps": 2000,
+    "replicates": 3,
+    "rmsd_mean_A": 1.606,
+    "rmsd_std_A": 0.224,
+    "rmsd_max_A": 4.237,
+    "rmsd_final_A": 1.653,
+    "contact_persistence_pct": 100.0,
+    "contacts_mean": 55.5,
+    "interaction_kcal": -34.0,
+    "temp_k": 310,
+    "node_name": "Colab-Tesla-T4",
+    "validated_at_utc": "2026-12-16T12:13:20.861650+00:00",
+    "extra_metrics": {
+      "total_ps": 6000.0,
+      "replicate_rmsd_means_A": [
+        1.62,
+        1.325,
+        1.874
+      ],
+      "rmsd_last1ns_mean_A": 1.939,
+      "mmgbsa_kcal_mean": -34.0,
+      "mmgbsa_kcal_std": 3.37,
+      "hbond_occupancy_pct": 100.0,
+      "top_hbonds": [
+        {
+          "residue": "THR247_A",
+          "occupancy_pct": 93.3
+        },
+        {
+          "residue": "ALA140_A",
+          "occupancy_pct": 83.0
+        },
+        {
+          "residue": "ILE190_A",
+          "occupancy_pct": 35.3
+        },
+        {
+          "residue": "LEU139_A",
+          "occupancy_pct": 34.7
+        },
+        {
+          "residue": "SER193_A",
+          "occupancy_pct": 22.7
+        }
+      ]
+    }
   },
   "ephx2_CHEMBL2364638": {
     "id": "ephx2_CHEMBL2364638",
@@ -18842,26 +18874,58 @@
   },
   "ephx2_CHEMBL2107826": {
     "id": "ephx2_CHEMBL2107826",
-    "name": "VIBEGRON",
-    "mol_id": "CHEMBL2107826",
-    "temp_k": 310,
-    "verdict": "STABLE_BINDER",
-    "platform": "CPU",
-    "elapsed_s": 4846.06,
-    "node_name": "MacBook-Air-de-Robin",
     "target_id": "ephx2",
-    "replicates": 1,
-    "rmsd_max_A": 1.592,
-    "rmsd_std_A": 0,
-    "duration_ps": 50,
-    "rmsd_mean_A": 0.957,
+    "mol_id": "CHEMBL2107826",
+    "name": "VIBEGRON",
     "conformation": "8S77",
-    "rmsd_final_A": 0.983,
-    "contacts_mean": 20.3,
-    "extra_metrics": {},
-    "interaction_kcal": -40.53,
-    "validated_at_utc": "2026-12-15T03:32:18.859422+00:00",
-    "contact_persistence_pct": 100
+    "verdict": "STABLE_EXPLICIT",
+    "platform": "OpenCL (TIP3P 3x2ns+MMGBSA)",
+    "duration_ps": 2000,
+    "replicates": 3,
+    "rmsd_mean_A": 2.23,
+    "rmsd_std_A": 0.552,
+    "rmsd_max_A": 3.7,
+    "rmsd_final_A": 2.257,
+    "contact_persistence_pct": 100.0,
+    "contacts_mean": 48.3,
+    "interaction_kcal": -38.45,
+    "temp_k": 310,
+    "node_name": "Colab-Tesla-T4",
+    "validated_at_utc": "2026-12-16T10:51:47.687063+00:00",
+    "extra_metrics": {
+      "total_ps": 6000.0,
+      "replicate_rmsd_means_A": [
+        2.263,
+        2.888,
+        1.538
+      ],
+      "rmsd_last1ns_mean_A": 2.363,
+      "mmgbsa_kcal_mean": -38.45,
+      "mmgbsa_kcal_std": 3.18,
+      "hbond_occupancy_pct": 100.0,
+      "top_hbonds": [
+        {
+          "residue": "GLN384_A",
+          "occupancy_pct": 68.3
+        },
+        {
+          "residue": "ASP335_A",
+          "occupancy_pct": 62.3
+        },
+        {
+          "residue": "TYR383_A",
+          "occupancy_pct": 48.3
+        },
+        {
+          "residue": "TYR466_A",
+          "occupancy_pct": 41.0
+        },
+        {
+          "residue": "HIS524_A",
+          "occupancy_pct": 19.3
+        }
+      ]
+    }
   },
   "15pgdh_BROAD_04119": {
     "id": "15pgdh_BROAD_04119",
