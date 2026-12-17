@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import re
 import shutil
 import stat
@@ -40,11 +41,16 @@ COMPLEXES: list[tuple[str, str, str, str, str, str]] = [
 ]
 
 
-def _run_capture(cmd: list[str], cwd: Path | None = None) -> tuple[int, str]:
+def _run_capture(cmd: list[str], cwd: Path | None = None, extra_env: dict[str, str] | None = None) -> tuple[int, str]:
     print(f"+ {' '.join(cmd)}", flush=True)
+    env = os.environ.copy()
+    env["MPLBACKEND"] = "Agg"
+    if extra_env:
+        env.update(extra_env)
     proc = subprocess.Popen(
         cmd,
         cwd=str(cwd) if cwd else None,
+        env=env,
         stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT,
         text=True,
@@ -112,14 +118,60 @@ def _ensure_rdkit() -> None:
             raise RuntimeError("Failed to install rdkit")
 
 
-def _ensure_gnina() -> Path:
+def _collect_nvidia_lib_paths() -> list[str]:
+    dirs: list[str] = []
+    for root in (
+        Path("/content/gnina_cu12"),
+        Path("/content/chai_venv"),
+        Path("/usr/local"),
+        Path("/usr/lib/x86_64-linux-gnu"),
+    ):
+        if not root.exists():
+            continue
+        if root.name == "x86_64-linux-gnu":
+            dirs.append(str(root))
+            continue
+        for pat in ("**/nvidia/*/lib", "**/cuda*/lib64", "**/cuda*/targets/x86_64-linux/lib"):
+            for p in root.glob(pat):
+                if p.is_dir() and str(p) not in dirs:
+                    dirs.append(str(p))
+    return dirs
+
+
+def _ensure_gnina() -> tuple[Path, dict[str, str]]:
     if not GNINA_BIN.exists() or GNINA_BIN.stat().st_size < 10_000_000:
         rc, _ = _run_capture(["curl", "-fsSL", "-L", "-o", str(GNINA_BIN), GNINA_URL])
         if rc != 0:
             raise RuntimeError("Failed to download GNINA static binary")
     mode = GNINA_BIN.stat().st_mode
     GNINA_BIN.chmod(mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
-    return GNINA_BIN
+
+    cu12_dir = Path("/content/gnina_cu12")
+    if not any(cu12_dir.glob("**/libcudart.so.12*")):
+        uv_bin = shutil.which("uv")
+        pkgs = [
+            "nvidia-cuda-runtime-cu12",
+            "nvidia-cublas-cu12",
+            "nvidia-curand-cu12",
+            "nvidia-cudnn-cu12",
+            "nvidia-cusparse-cu12",
+            "nvidia-nvjitlink-cu12",
+        ]
+        if uv_bin:
+            _run_capture([uv_bin, "pip", "install", "-q", "--target", str(cu12_dir), "--python", sys.executable, *pkgs])
+        else:
+            _run_capture([sys.executable, "-m", "pip", "install", "-q", "--target", str(cu12_dir), *pkgs])
+
+    lib_dirs = _collect_nvidia_lib_paths()
+    existing_ld = os.environ.get("LD_LIBRARY_PATH", "")
+    ld_path = ":".join([*lib_dirs, *([existing_ld] if existing_ld else [])])
+    gnina_env = {"LD_LIBRARY_PATH": ld_path}
+
+    rc_help, help_txt = _run_capture([str(GNINA_BIN), "--version"], extra_env=gnina_env)
+    if rc_help != 0:
+        _run_capture(["bash", "-c", f"LD_LIBRARY_PATH='{ld_path}' ldd '{GNINA_BIN}' | grep 'not found' || true"])
+        print(f"[warn] gnina --version returned {rc_help}: {help_txt[-300:]}", flush=True)
+    return GNINA_BIN, gnina_env
 
 
 def _smiles_to_3d_sdf(smiles: str, sdf_path: Path) -> None:
@@ -194,7 +246,7 @@ def _parse_gnina_score_stdout(txt: str) -> dict[str, float]:
 
 
 def _run_gnina_stage(work_dir: Path) -> dict[str, Any]:
-    gnina = _ensure_gnina()
+    gnina, gnina_env = _ensure_gnina()
     gnina_dir = work_dir / "gnina"
     gnina_dir.mkdir(parents=True, exist_ok=True)
     out: dict[str, Any] = {}
@@ -222,7 +274,7 @@ def _run_gnina_stage(work_dir: Path) -> dict[str, Any]:
             "--cnn_scoring", "rescore",
             "--seed", "42",
         ]
-        rc, log = _run_capture(cmd)
+        rc, log = _run_capture(cmd, extra_env=gnina_env)
         if rc != 0 or not lig_out.exists():
             out[key] = {"error": f"gnina rc={rc}", "log_tail": log[-400:]}
             continue
@@ -237,7 +289,7 @@ def _run_gnina_stage(work_dir: Path) -> dict[str, Any]:
             vina_sdf = gnina_dir / f"{key}_vina_pose.sdf"
             try:
                 _pdbqt_to_sdf(smi, pose_pdbqt, vina_sdf)
-                rc_s, txt_s = _run_capture([str(gnina), "-r", str(rec_pdb), "-l", str(vina_sdf), "--score_only"])
+                rc_s, txt_s = _run_capture([str(gnina), "-r", str(rec_pdb), "-l", str(vina_sdf), "--score_only"], extra_env=gnina_env)
                 if rc_s == 0:
                     pose_score = _parse_gnina_score_stdout(txt_s)
             except Exception as exc:
@@ -276,6 +328,8 @@ def _run_chai_stage(work_dir: Path) -> dict[str, Any]:
         return {"status": "error", "error": str(exc)}
 
     runner_code = """
+import os
+os.environ["MPLBACKEND"] = "Agg"
 import json, sys, numpy as np
 from pathlib import Path
 from chai_lab.chai1 import run_inference
