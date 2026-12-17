@@ -42,7 +42,16 @@
 
 ---
 
-## 4. Protocole de validation enzymatique 48h ($IC_{50}$)
+## 4. Consensus Multi-IA & Génétique humaine (Open Targets)
+
+- **Boltz-2 (co-folding 3D)** : **`86,6 %`** (`ipTM 0,97`) | **MD `3 × 2 ns` eau explicite (`310 K`)** : **`STABLE_EXPLICIT`** (`2,23 ± 0,12 Å`, `100 %` liaisons H, MM-GBSA `-44,9 kcal/mol`)
+- **GNINA v1.3.3 (CNN 3D)** : **`CNNscore = 0,731`** *(devant le témoin nanomolaire `SW033291` à `0,685`)* · `IC50` CNN prédit = **`72,5 nM`** (vs `36,8 nM` pour `SW033291`) · Vina `-8,09 kcal/mol`
+- **Chai-1 (co-folding indépendant sans MSA, zéro clash)** : **`aggregate = 0,9414`** (`ipTM = 0,9354`, `pTM = 0,9654`) — pratiquement identique au vrai inhibiteur `1,5 nM` `SW033291` (`0,9463` / `ipTM 0,9403`)
+- **Open Targets (`HPGD`, `ENSG00000164120`)** : gène tolérant à une perte partielle (`LoF o/e = 0,97`), preuve génétique humaine directe du contrôle de `PGE2`
+
+---
+
+## 5. Protocole de validation enzymatique 48h ($IC_{50}$)
 
 - **Test recommandé** : dosage fluorométrique/spectrophotométrique sur **15-PGDH humaine recombinante** (suivi de la production de NADH à `340 nm` ou fluorescence `Ex 340 nm / Em 460 nm` à partir de `PGE2` + `NAD+`).
 - **Gamme de concentrations** : courbe dose-réponse à **8 points** de **`10 nM` à `100 µM`** en triplicat technique (`DMSO <= 0,5 %`).

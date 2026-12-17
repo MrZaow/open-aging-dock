@@ -22,6 +22,10 @@
     - `contact_persistence_pct = 100.0%` (`48.3` contacts/frame)
     - `hbond_occupancy_pct = 100.0%`: locked onto the EPHX2 catalytic triad & oxyanion pocket residues **`GLN384_A` (68.3%)**, **`ASP335_A` (62.3%)**, **`TYR383_A` (48.3%)**, **`TYR466_A` (41.0%)**, **`HIS524_A` (19.3%)**
     - **OBC2 MM-GBSA**: **`-38.45 ± 3.18 kcal/mol`**
+- **Multi-AI Consensus (`GNINA v1.3.3` CNN + `Chai-1`) & Open Targets Human Genetics**:
+  - **GNINA v1.3.3 CNN 3D**: **`CNNscore = 0.7193`** | predicted **`IC50 = 27.2 nM`** *(2.3× stronger predicted affinity than `TPPU` control `63.5 nM`)* | Vina `-9.95 kcal/mol`
+  - **Chai-1 (independent co-folding, 0 clashes)**: **`aggregate = 0.7833`**, `ipTM = 0.7397`, `pTM = 0.9579`
+  - **Open Targets (`EPHX2`, `ENSG00000120915`)**: LoF-tolerant (`LoF o/e = 0.94`), human associations with neurodegenerative disease (`0.338`) and Alzheimer disease (`0.322`, genetics `0.486`), alongside active human clinical aging trial **VENTURA (`NCT06987383`, Wake Forest University)**.
 
 ## Verified Pharmacology, ADMET & Human PK Realism
 - **Human Clinical Safety & PK (FDA *Gemtesa* Label)**: At the standard `75 mg` once-daily oral dose, steady-state human mean $C_{max}$ is **`150 ± 103 ng/mL`** (`~337 nM` total plasma; ~50% plasma protein binding → **`~169 nM` unbound $C_{max}$**), unaffected by food and cleared safely in chronic daily geriatric use.

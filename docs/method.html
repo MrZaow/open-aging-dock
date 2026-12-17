@@ -542,7 +542,7 @@
       <div class="sec-head" style="margin-bottom:6px">
         <h2 class="sec-title" data-i18n="judgesTitle">How we prove our filter separates real hits from noise</h2>
       </div>
-      <p class="sub" style="margin:0 0 14px" data-i18n="judgesSub">Four concrete benchmarks showing real actives retained, lead repurposing candidates promoted, and false positives caught.</p>
+      <p class="sub" style="margin:0 0 14px" data-i18n="judgesSub">Five concrete benchmarks showing real actives retained, lead repurposing candidates promoted, and false positives caught.</p>
       <div class="tbl-card h-scroll">
         <table>
           <thead>
@@ -577,6 +577,13 @@
               <td><span class="pill ok" data-i18n="vLab2">Lab-ready (#2)</span></td>
             </tr>
             <tr>
+              <td><strong>VIBEGRON</strong> (EPHX2)</td>
+              <td data-i18n="rVib">Approved · CAS 1190389-15-1</td>
+              <td class="num" data-i18n="bVib">72.8% · ipTM 0.97</td>
+              <td class="num" data-i18n="mVib">3×2 ns: 2.23 ± 0.55 Å</td>
+              <td><span class="pill ok" data-i18n="vLab3">Lab-ready (#3)</span></td>
+            </tr>
+            <tr>
               <td><strong>filgotinib</strong> (15-PGDH)</td>
               <td data-i18n="rNeg">False positive caught</td>
               <td class="num" data-i18n="bNeg">31.1%</td>
@@ -596,7 +603,7 @@
       </div>
       <div class="panel" style="margin-bottom:0">
         <h2 class="sec-title" style="font-size:23px;margin-bottom:8px" data-i18n="limTitle">What computers cannot prove alone</h2>
-        <p class="sub" style="margin:0 0 12px" data-i18n="limDesc">Even 3×2 ns explicit-water simulations and Boltz-2 remain predictions — never clinical proof. Our immediate milestone is benchtop validation of our 2 lab-ready candidates: losmapimod (15-PGDH) and MK-0557 (EPHX2).</p>
+        <p class="sub" style="margin:0 0 12px" data-i18n="limDesc">Even 3×2 ns explicit-water simulations and Boltz-2 remain predictions — never clinical proof. Our immediate milestone is benchtop validation of our 3 lab-ready candidates: losmapimod (15-PGDH), MK-0557 (EPHX2), and VIBEGRON (EPHX2).</p>
         <a class="sec-link" href="results.html#wetlab" data-i18n="limLink">Open real-world lab tracker →</a>
       </div>
     </section>
@@ -1026,7 +1033,7 @@ const I18N = mergeI18n({
     f5Title: "Open lab dossier",
     f5Desc: "3D structures, test protocols, and transparent bench results published free in the public domain (CC0 1.0) for any partner lab.",
     judgesTitle: "How we prove our filter separates real hits from noise",
-    judgesSub: "Four concrete benchmarks showing real actives retained, lead repurposing candidates promoted, and false positives caught.",
+    judgesSub: "Five concrete benchmarks showing real actives retained, lead repurposing candidates promoted, and false positives caught.",
     thMol: "Molecule (Target)",
     thRole: "Clinical status",
     thBoltz: "AI confirmation (Boltz-2)",
@@ -1044,6 +1051,10 @@ const I18N = mergeI18n({
     bMk: "77.8% · ipTM 0.98",
     mMk: "3×2 ns: 2.48 ± 0.44 Å",
     vLab2: "Lab-ready (#2)",
+    rVib: "Approved · CAS 1190389-15-1",
+    bVib: "72.8% · ipTM 0.97",
+    mVib: "3×2 ns: 2.23 ± 0.55 Å",
+    vLab3: "Lab-ready (#3)",
     rNeg: "False positive caught",
     bNeg: "31.1%",
     mNeg: "3D-stable, caught by AI",
@@ -1052,7 +1063,7 @@ const I18N = mergeI18n({
     discDesc: "Before volunteers spend compute, we test our 3D simulator blind on known real drugs versus matched decoys. If reliability falls below 70% (AUROC < 0.70), the target stays blocked instead of wasting compute.",
     discLink: "View full 11-target matrix →",
     limTitle: "What computers cannot prove alone",
-    limDesc: "Even 3×2 ns explicit-water simulations and Boltz-2 remain predictions — never clinical proof. Our immediate milestone is benchtop validation of our 2 lab-ready candidates: losmapimod (15-PGDH) and MK-0557 (EPHX2).",
+    limDesc: "Even 3×2 ns explicit-water simulations and Boltz-2 remain predictions — never clinical proof. Our immediate milestone is benchtop validation of our 3 lab-ready candidates: losmapimod (15-PGDH), MK-0557 (EPHX2), and VIBEGRON (EPHX2).",
     limLink: "Open real-world lab tracker →",
     deepTitle: "For researchers (technical details)",
     acc1Title: "01 · What runs on contributor CPUs & GPUs (CI re-verified)",
@@ -1085,7 +1096,7 @@ const I18N = mergeI18n({
     f5Title: "Dossier ouvert pour le labo",
     f5Desc: "Tout est publié gratuitement dans le domaine public (CC0 1.0) : structures 3D, protocole d'essai et suivi transparent des tests réels.",
     judgesTitle: "Comment on prouve que notre filtre trie juste",
-    judgesSub: "Quatre cas concrets montrant les vrais inhibiteurs reconnus, nos deux pistes prêtes pour la paillasse et les faux positifs écartés.",
+    judgesSub: "Cinq cas concrets montrant les vrais inhibiteurs reconnus, nos trois pistes prêtes pour la paillasse et les faux positifs écartés.",
     thMol: "Molécule (Cible)",
     thRole: "Statut clinique",
     thBoltz: "Confirmation IA (Boltz-2)",
@@ -1103,6 +1114,10 @@ const I18N = mergeI18n({
     bMk: "77,8 % · ipTM 0,98",
     mMk: "3×2 ns : 2,48 ± 0,44 Å",
     vLab2: "Prêt labo (#2)",
+    rVib: "Pharmacie · CAS 1190389-15-1",
+    bVib: "72,8 % · ipTM 0,97",
+    mVib: "3×2 ns : 2,23 ± 0,55 Å",
+    vLab3: "Prêt labo (#3)",
     rNeg: "Faux positif démasqué",
     bNeg: "31,1 %",
     mNeg: "Stable en 3D, recalé par l'IA",
@@ -1111,7 +1126,7 @@ const I18N = mergeI18n({
     discDesc: "Avant de lancer les PC volontaires, on teste notre simulateur 3D à l'aveugle sur de vrais médicaments connus face à des leurres. S'il n'atteint pas 70 % de fiabilité, on bloque la cible au lieu de gaspiller du calcul.",
     discLink: "Voir la matrice des 11 cibles →",
     limTitle: "Ce que l'ordinateur seul ne prouve pas",
-    limDesc: "Même des simulations dans l'eau sur 3×2 ns et Boltz-2 restent des prédictions, jamais une preuve clinique. Notre prochaine étape est le test réel en laboratoire de nos 2 candidats prêts : losmapimod (15-PGDH) et MK-0557 (EPHX2).",
+    limDesc: "Même des simulations dans l'eau sur 3×2 ns et Boltz-2 restent des prédictions, jamais une preuve clinique. Notre prochaine étape est le test réel en laboratoire de nos 3 candidats prêts : losmapimod (15-PGDH), MK-0557 (EPHX2) et VIBEGRON (EPHX2).",
     limLink: "Ouvrir le suivi des tests labo →",
     deepTitle: "Pour les chercheurs (détails techniques)",
     acc1Title: "01 · Ce qui tourne sur les CPU & GPU contributeurs (re-vérifié en CI)",
