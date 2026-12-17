@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-17T03:16:31.836570+00:00",
+  "generated_at_utc": "2026-12-17T10:46:55.564326+00:00",
   "total_tasks": 105,
   "autobalance": {
     "regime": "ai_surplus",
@@ -482,9 +482,9 @@
       "contacts": 11,
       "polar": 1,
       "residues": "ALA227_A, ALA228_A, ARG578_A, ASP662_A, ILE411_A, MET661_A, PHE410_A, PHE575_A, PHE579_A, PRO352_A",
-      "md_verdict": null,
-      "md_rmsd_mean_A": null,
-      "md_interaction_kcal": null,
+      "md_verdict": "STABLE_BINDER",
+      "md_rmsd_mean_A": 2.211,
+      "md_interaction_kcal": -36.75,
       "is_clinical_repurposing": true,
       "clinical_audit_checklist": [
         "PubMed novelty: verify whether this drug/supplement is already published as an inhibitor/modulator of this exact aging target.",
@@ -2123,6 +2123,25 @@
       ]
     },
     {
+      "task_key": "pk_cmax_audit:nlrp3_BROAD_03442",
+      "task_type": "pk_cmax_audit",
+      "candidate_id": "nlrp3_BROAD_03442",
+      "target_id": "nlrp3",
+      "target_name": "NACHT, LRR and PYD domains-containing protein 3 (NLRP3)",
+      "mol_id": "BROAD_03442",
+      "name": "piketoprofen",
+      "smiles": "Cc1ccnc(NC(=O)[C@H](C)c2cccc(C(=O)c3ccccc3)c2)c1",
+      "phase": "Launched",
+      "consensus_kcal": -9.778,
+      "md_verdict": "STABLE_BINDER",
+      "deliverables": [
+        "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
+        "Extract human peak plasma Cmax (total & unbound nM/uM) and BBB penetration from FDA/EMA labels or PubMed PK papers.",
+        "Compare unbound human Cmax vs predicted target IC50/potency and check ClinicalTrials.gov aging/age-related trials.",
+        "Conclude verdict: PK_REACHABLE_CHRONIC | PK_PULSE_ONLY | PK_LOW_EXPOSURE | PK_SAFETY_BLOCK."
+      ]
+    },
+    {
       "task_key": "pk_cmax_audit:nnmt_GRAS_5352899",
       "task_type": "pk_cmax_audit",
       "candidate_id": "nnmt_GRAS_5352899",
@@ -2351,6 +2370,44 @@
       ]
     },
     {
+      "task_key": "pk_cmax_audit:rock2_CHEMBL4650485",
+      "task_type": "pk_cmax_audit",
+      "candidate_id": "rock2_CHEMBL4650485",
+      "target_id": "rock2",
+      "target_name": "Rho-associated protein kinase 2 (ROCK2)",
+      "mol_id": "CHEMBL4650485",
+      "name": "PIRTOBRUTINIB",
+      "smiles": "COc1ccc(F)cc1C(=O)NCc1ccc(-c2nn([C@@H](C)C(F)(F)F)c(N)c2C(N)=O)cc1",
+      "phase": "Launched",
+      "consensus_kcal": -10.058,
+      "md_verdict": null,
+      "deliverables": [
+        "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
+        "Extract human peak plasma Cmax (total & unbound nM/uM) and BBB penetration from FDA/EMA labels or PubMed PK papers.",
+        "Compare unbound human Cmax vs predicted target IC50/potency and check ClinicalTrials.gov aging/age-related trials.",
+        "Conclude verdict: PK_REACHABLE_CHRONIC | PK_PULSE_ONLY | PK_LOW_EXPOSURE | PK_SAFETY_BLOCK."
+      ]
+    },
+    {
+      "task_key": "pk_cmax_audit:rock2_CHEMBL3137330",
+      "task_type": "pk_cmax_audit",
+      "candidate_id": "rock2_CHEMBL3137330",
+      "target_id": "rock2",
+      "target_name": "Rho-associated protein kinase 2 (ROCK2)",
+      "mol_id": "CHEMBL3137330",
+      "name": "CABOTEGRAVIR SODIUM",
+      "smiles": "C[C@H]1CO[C@@H]2Cn3cc(C(=O)NCc4ccc(F)cc4F)c(=O)c([O-])c3C(=O)N12",
+      "phase": "Launched",
+      "consensus_kcal": -10.018,
+      "md_verdict": null,
+      "deliverables": [
+        "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
+        "Extract human peak plasma Cmax (total & unbound nM/uM) and BBB penetration from FDA/EMA labels or PubMed PK papers.",
+        "Compare unbound human Cmax vs predicted target IC50/potency and check ClinicalTrials.gov aging/age-related trials.",
+        "Conclude verdict: PK_REACHABLE_CHRONIC | PK_PULSE_ONLY | PK_LOW_EXPOSURE | PK_SAFETY_BLOCK."
+      ]
+    },
+    {
       "task_key": "pk_cmax_audit:rock2_CHEMBL3989867",
       "task_type": "pk_cmax_audit",
       "candidate_id": "rock2_CHEMBL3989867",
@@ -2370,16 +2427,16 @@
       ]
     },
     {
-      "task_key": "pk_cmax_audit:nlrp3_BROAD_03442",
+      "task_key": "pk_cmax_audit:rock2_BROAD_04067",
       "task_type": "pk_cmax_audit",
-      "candidate_id": "nlrp3_BROAD_03442",
-      "target_id": "nlrp3",
-      "target_name": "NACHT, LRR and PYD domains-containing protein 3 (NLRP3)",
-      "mol_id": "BROAD_03442",
-      "name": "piketoprofen",
-      "smiles": "Cc1ccnc(NC(=O)[C@H](C)c2cccc(C(=O)c3ccccc3)c2)c1",
+      "candidate_id": "rock2_BROAD_04067",
+      "target_id": "rock2",
+      "target_name": "Rho-associated protein kinase 2 (ROCK2)",
+      "mol_id": "BROAD_04067",
+      "name": "sonidegib",
+      "smiles": "Cc1c(C(=O)Nc2ccc(N3C[C@@H](C)O[C@@H](C)C3)nc2)cccc1-c1ccc(OC(F)(F)F)cc1",
       "phase": "Launched",
-      "consensus_kcal": -9.778,
+      "consensus_kcal": -9.983,
       "md_verdict": null,
       "deliverables": [
         "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
@@ -2389,73 +2446,16 @@
       ]
     },
     {
-      "task_key": "pk_cmax_audit:ephx2_BROAD_01771",
+      "task_key": "pk_cmax_audit:rock2_BROAD_02974",
       "task_type": "pk_cmax_audit",
-      "candidate_id": "ephx2_BROAD_01771",
-      "target_id": "ephx2",
-      "target_name": "Soluble epoxide hydrolase (sEH / EPHX2)",
-      "mol_id": "BROAD_01771",
-      "name": "fenofibrate",
-      "smiles": "CC(C)OC(=O)C(C)(C)Oc1ccc(C(=O)c2ccc(Cl)cc2)cc1",
+      "candidate_id": "rock2_BROAD_02974",
+      "target_id": "rock2",
+      "target_name": "Rho-associated protein kinase 2 (ROCK2)",
+      "mol_id": "BROAD_02974",
+      "name": "nebivolol",
+      "smiles": "O[C@H](CNC[C@@H](O)[C@H]1CCc2cc(F)ccc2O1)[C@@H]1CCc2cc(F)ccc2O1",
       "phase": "Launched",
-      "consensus_kcal": -9.218,
-      "md_verdict": null,
-      "deliverables": [
-        "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
-        "Extract human peak plasma Cmax (total & unbound nM/uM) and BBB penetration from FDA/EMA labels or PubMed PK papers.",
-        "Compare unbound human Cmax vs predicted target IC50/potency and check ClinicalTrials.gov aging/age-related trials.",
-        "Conclude verdict: PK_REACHABLE_CHRONIC | PK_PULSE_ONLY | PK_LOW_EXPOSURE | PK_SAFETY_BLOCK."
-      ]
-    },
-    {
-      "task_key": "pk_cmax_audit:ephx2_BROAD_01404",
-      "task_type": "pk_cmax_audit",
-      "candidate_id": "ephx2_BROAD_01404",
-      "target_id": "ephx2",
-      "target_name": "Soluble epoxide hydrolase (sEH / EPHX2)",
-      "mol_id": "BROAD_01404",
-      "name": "dexamethasone-acetate",
-      "smiles": "CC(=O)OCC(=O)[C@@]1(O)[C@H](C)C[C@H]2[C@@H]3CCC4=CC(=O)C=C[C@]4(C)[C@@]3(F)[C@@H](O)C[C@@]21C",
-      "phase": "Launched",
-      "consensus_kcal": -9.105,
-      "md_verdict": null,
-      "deliverables": [
-        "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
-        "Extract human peak plasma Cmax (total & unbound nM/uM) and BBB penetration from FDA/EMA labels or PubMed PK papers.",
-        "Compare unbound human Cmax vs predicted target IC50/potency and check ClinicalTrials.gov aging/age-related trials.",
-        "Conclude verdict: PK_REACHABLE_CHRONIC | PK_PULSE_ONLY | PK_LOW_EXPOSURE | PK_SAFETY_BLOCK."
-      ]
-    },
-    {
-      "task_key": "pk_cmax_audit:ephx2_BROAD_04165",
-      "task_type": "pk_cmax_audit",
-      "candidate_id": "ephx2_BROAD_04165",
-      "target_id": "ephx2",
-      "target_name": "Soluble epoxide hydrolase (sEH / EPHX2)",
-      "mol_id": "BROAD_04165",
-      "name": "sulfaphenazole",
-      "smiles": "Nc1ccc(S(=O)(=O)Nc2ccnn2-c2ccccc2)cc1",
-      "phase": "Launched",
-      "consensus_kcal": -9.037,
-      "md_verdict": null,
-      "deliverables": [
-        "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
-        "Extract human peak plasma Cmax (total & unbound nM/uM) and BBB penetration from FDA/EMA labels or PubMed PK papers.",
-        "Compare unbound human Cmax vs predicted target IC50/potency and check ClinicalTrials.gov aging/age-related trials.",
-        "Conclude verdict: PK_REACHABLE_CHRONIC | PK_PULSE_ONLY | PK_LOW_EXPOSURE | PK_SAFETY_BLOCK."
-      ]
-    },
-    {
-      "task_key": "pk_cmax_audit:ephx2_BROAD_03466",
-      "task_type": "pk_cmax_audit",
-      "candidate_id": "ephx2_BROAD_03466",
-      "target_id": "ephx2",
-      "target_name": "Soluble epoxide hydrolase (sEH / EPHX2)",
-      "mol_id": "BROAD_03466",
-      "name": "piperidolate",
-      "smiles": "CCN1CCC[C@H](OC(=O)C(c2ccccc2)c2ccccc2)C1",
-      "phase": "Launched",
-      "consensus_kcal": -8.725,
+      "consensus_kcal": -9.975,
       "md_verdict": null,
       "deliverables": [
         "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
