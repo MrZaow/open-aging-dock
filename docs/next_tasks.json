@@ -1,26 +1,26 @@
 {
-  "generated_at_utc": "2026-12-17T17:12:08.331025+00:00",
+  "generated_at_utc": "2026-12-17T21:50:20.413610+00:00",
   "total_tasks": 106,
   "autobalance": {
     "regime": "ai_surplus",
     "repurposing_only": true,
     "active_nodes": {
-      "cpu": 2,
+      "cpu": 1,
       "gpu": 1,
       "agent": 0,
-      "cpu_cores": 16
+      "cpu_cores": 6
     },
     "ratios": {
       "ai_to_compute": 0.0,
-      "cpu_to_gpu": 2.0,
-      "gpu_to_cpu": 0.5
+      "cpu_to_gpu": 1.0,
+      "gpu_to_cpu": 1.0
     },
     "reserve": {
       "targets": [],
       "count": 0,
-      "desired": 4,
+      "desired": 3,
       "inflight_proposals": 2,
-      "deficit": 2,
+      "deficit": 1,
       "blacklisted_count": 5
     },
     "backpressure": {
@@ -1484,6 +1484,29 @@
       ]
     },
     {
+      "task_key": "red_team_audit:rock2_CHEMBL5095105",
+      "task_type": "red_team_audit",
+      "candidate_id": "rock2_CHEMBL5095105",
+      "target_id": "rock2",
+      "target_name": "Rho-associated protein kinase 2 (ROCK2)",
+      "mol_id": "CHEMBL5095105",
+      "name": "LORUNDROSTAT",
+      "smiles": "CC(=O)N[C@H]1CC[C@H](NC(=O)CN2CCN(c3nncc(-c4ccc(C)cc4)n3)CC2)CC1",
+      "phase": "Phase 3",
+      "prior_verdict": "UNCERTAIN_NEEDS_DATA",
+      "prior_reason": "Oral Phase 3 aldosterone synthase inhibitor (Lorundrostat, CYP11B2 IC50=9.0 nM, QED 0.6865, STABLE_BINDER 2.032 A) needing ROCK2 IC50, hERG & electrolyte check",
+      "consensus_kcal": -9.844,
+      "md_verdict": null,
+      "md_rmsd_mean_A": null,
+      "clinical_audit_checklist": [
+        "PubMed novelty: verify whether this drug/supplement is already published as an inhibitor/modulator of this exact aging target.",
+        "Oral bioavailability & delivery check: verify human oral absorption (%F), first-pass gut/liver metabolism (glucuronidation/sulfation), and unbound plasma Cmax at realistic doses \u2014 flag poor oral absorption and note whether phytosome/liposomal, sublingual, or derivative delivery is needed.",
+        "Clinical PK/dose realism: compare known human clinical Cmax (unbound) at realistic/OTC doses against predicted affinity.",
+        "Regimen & safety fit: classify as CHRONIC_DAILY_CANDIDATE vs INTERMITTENT_PULSE_ONLY vs REJECTED_CLINICAL_SAFETY (cytotoxic, hERG, DILI, black-box toxicity).",
+        "Lab & OTC access: confirm CAS number, commercial vendor availability, and whether available OTC / as a cheap generic."
+      ]
+    },
+    {
       "task_key": "red_team_audit:maob_BROAD_04703",
       "task_type": "red_team_audit",
       "candidate_id": "maob_BROAD_04703",
@@ -1622,43 +1645,20 @@
       ]
     },
     {
-      "task_key": "red_team_audit:nlrp3_BROAD_00575",
+      "task_key": "red_team_audit:rock2_CHEMBL4541964",
       "task_type": "red_team_audit",
-      "candidate_id": "nlrp3_BROAD_00575",
-      "target_id": "nlrp3",
-      "target_name": "NACHT, LRR and PYD domains-containing protein 3 (NLRP3)",
-      "mol_id": "BROAD_00575",
-      "name": "baloxavir",
-      "smiles": "O=C1c2c(O)c(=O)ccn2N([C@@H]2c3ccccc3SCc3c2ccc(F)c3F)[C@@H]2COCCN12",
+      "candidate_id": "rock2_CHEMBL4541964",
+      "target_id": "rock2",
+      "target_name": "Rho-associated protein kinase 2 (ROCK2)",
+      "mol_id": "CHEMBL4541964",
+      "name": "ZATOLMILAST",
+      "smiles": "O=C(O)Cc1ccc(Cc2cc(-c3cccc(Cl)c3)nc(C(F)(F)F)c2)cc1",
       "phase": "Phase 3",
       "prior_verdict": "UNCERTAIN_NEEDS_DATA",
-      "prior_reason": "Baloxavir : antiviral approuve, endonuclease PA de la grippe a 1 nM. Les cibles mesurees sont virales, pas humaines, donc aucune responsabilite clinique directe \u2014 mais son pharmacophore est un chelateur de Mg2+ concu pour les sites nucleotidiques, et la poche NLRP3 visee lie l'ADP. Confondant mecanistique a lever.",
-      "consensus_kcal": -9.941,
+      "prior_reason": "Phase 3 brain-penetrant PDE4D allosteric modulator (Zatolmilast, hERG IC50>10 uM, QED 0.5974, STABLE_BINDER 2.078 A) needing ROCK2 IC50 & emesis check",
+      "consensus_kcal": -9.963,
       "md_verdict": "STABLE_BINDER",
-      "md_rmsd_mean_A": 2.136,
-      "clinical_audit_checklist": [
-        "PubMed novelty: verify whether this drug/supplement is already published as an inhibitor/modulator of this exact aging target.",
-        "Oral bioavailability & delivery check: verify human oral absorption (%F), first-pass gut/liver metabolism (glucuronidation/sulfation), and unbound plasma Cmax at realistic doses \u2014 flag poor oral absorption and note whether phytosome/liposomal, sublingual, or derivative delivery is needed.",
-        "Clinical PK/dose realism: compare known human clinical Cmax (unbound) at realistic/OTC doses against predicted affinity.",
-        "Regimen & safety fit: classify as CHRONIC_DAILY_CANDIDATE vs INTERMITTENT_PULSE_ONLY vs REJECTED_CLINICAL_SAFETY (cytotoxic, hERG, DILI, black-box toxicity).",
-        "Lab & OTC access: confirm CAS number, commercial vendor availability, and whether available OTC / as a cheap generic."
-      ]
-    },
-    {
-      "task_key": "red_team_audit:15pgdh_BROAD_02382",
-      "task_type": "red_team_audit",
-      "candidate_id": "15pgdh_BROAD_02382",
-      "target_id": "15pgdh",
-      "target_name": "15-Hydroxyprostaglandin dehydrogenase [NAD(+)] (15-PGDH)",
-      "mol_id": "BROAD_02382",
-      "name": "KD025",
-      "smiles": "CC(C)NC(=O)COc1cccc(-c2nc(Nc3ccc4n[nH]cc4c3)c3ccccc3n2)c1",
-      "phase": "Phase 2",
-      "prior_verdict": "PROMISING_NOVEL",
-      "prior_reason": "FDA-approved ROCK2 inhibitor belumosudil (CHEMBL2005186, CAS 911417-87-3): 0 PubMed 15-PGDH hits, 0/278 PubChem promiscuity, strong -10.98 kcal/mol docking; requires <50 nM IC50 due to fu<=0.002 (Cmax,u ~5-11 nM) & monthly LFT risk (INTERMITTENT_PULSE_ONLY / biochemical test first).",
-      "consensus_kcal": -10.977,
-      "md_verdict": "STABLE_BINDER",
-      "md_rmsd_mean_A": 1.603,
+      "md_rmsd_mean_A": 2.078,
       "clinical_audit_checklist": [
         "PubMed novelty: verify whether this drug/supplement is already published as an inhibitor/modulator of this exact aging target.",
         "Oral bioavailability & delivery check: verify human oral absorption (%F), first-pass gut/liver metabolism (glucuronidation/sulfation), and unbound plasma Cmax at realistic doses \u2014 flag poor oral absorption and note whether phytosome/liposomal, sublingual, or derivative delivery is needed.",
