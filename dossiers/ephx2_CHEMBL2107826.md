@@ -36,6 +36,7 @@
 ## Recommended Bench Validation Protocol
 1. **Primary biochemical assay**: Recombinant human sEH (`EPHX2`) hydrolase inhibition IC50 curve (PHOME or CMNPC fluorogenic substrate, `1 nM – 30 µM`) vs reference inhibitors `TPPU` / `AUDA`.
 2. **Counter-screen**: Functional `β3-AR` activity comparison and cell-based EET/DHET ratio check at clinically relevant unbound concentrations (`50–300 nM`).
+3. **Translational biomarker check (VENTURA, NCT06987383)**: If recombinant sEH IC50 confirms sub-micromolar inhibition, measure the plasma EET/DHET oxylipin ratio (baseline vs week 12) on banked human plasma from the ongoing 75 mg/day Phase 3 aging trial.
 
 ## Verdict
 **PROMISING_NOVEL**: First **already-marketed daily pharmacy medicine (`Launched`, *Gemtesa* `75 mg/day`)** to clear every computational gate — Boltz-2 (`72.76%`, `ipTM 0.9654`), **`3 × 2 ns` explicit-water MD (`STABLE_EXPLICIT`, `2.23 ± 0.55 A` across `[2.263, 2.888, 1.538] A`, `100%` contacts, `GLN384 68.3%` / `ASP335 62.3%` / `TYR383 48.3%` H-bonds, MM-GBSA `-38.45 kcal/mol`)**, clean chronic human safety (`~169 nM` unbound $C_{max}$), `hERG FAIBLE`, `0` PAINS/Lipinski, `ΔE = -0.30 kcal/mol` selectivity over every counter-target tested, and in-stock commercial availability (`CAS 1190389-15-1`) — ready for benchtop `EPHX2` IC50 testing.
