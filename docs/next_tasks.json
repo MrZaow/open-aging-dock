@@ -1,26 +1,26 @@
 {
-  "generated_at_utc": "2026-12-17T14:25:49.672332+00:00",
-  "total_tasks": 105,
+  "generated_at_utc": "2026-12-17T17:12:08.331025+00:00",
+  "total_tasks": 106,
   "autobalance": {
     "regime": "ai_surplus",
     "repurposing_only": true,
     "active_nodes": {
-      "cpu": 1,
+      "cpu": 2,
       "gpu": 1,
       "agent": 0,
-      "cpu_cores": 6
+      "cpu_cores": 16
     },
     "ratios": {
       "ai_to_compute": 0.0,
-      "cpu_to_gpu": 1.0,
-      "gpu_to_cpu": 1.0
+      "cpu_to_gpu": 2.0,
+      "gpu_to_cpu": 0.5
     },
     "reserve": {
       "targets": [],
       "count": 0,
-      "desired": 3,
+      "desired": 4,
       "inflight_proposals": 2,
-      "deficit": 1,
+      "deficit": 2,
       "blacklisted_count": 5
     },
     "backpressure": {
@@ -58,7 +58,7 @@
     "target_proposal": 2,
     "red_team_audit": 25,
     "de_novo_design": 0,
-    "deep_red_team": 3,
+    "deep_red_team": 4,
     "synthesis_dossier": 3,
     "sar_panel": 7,
     "target_unblock": 3
@@ -1461,6 +1461,29 @@
       ]
     },
     {
+      "task_key": "red_team_audit:rock2_CHEMBL372205",
+      "task_type": "red_team_audit",
+      "candidate_id": "rock2_CHEMBL372205",
+      "target_id": "rock2",
+      "target_name": "Rho-associated protein kinase 2 (ROCK2)",
+      "mol_id": "CHEMBL372205",
+      "name": "LECOZOTAN",
+      "smiles": "C[C@H](CN(C(=O)c1ccc(C#N)cc1)c1ccccn1)N1CCN(c2cccc3c2OCCO3)CC1",
+      "phase": "Phase 3",
+      "prior_verdict": "UNCERTAIN_NEEDS_DATA",
+      "prior_reason": "Oral Phase 3 5-HT1A antagonist (Lecozotan, Ki=1.6 nM, STABLE_BINDER 1.126 A, bbw=0, PSA 81.93) requiring ROCK2 IC50, hERG & 5-HT1A selectivity assays",
+      "consensus_kcal": -9.875,
+      "md_verdict": null,
+      "md_rmsd_mean_A": null,
+      "clinical_audit_checklist": [
+        "PubMed novelty: verify whether this drug/supplement is already published as an inhibitor/modulator of this exact aging target.",
+        "Oral bioavailability & delivery check: verify human oral absorption (%F), first-pass gut/liver metabolism (glucuronidation/sulfation), and unbound plasma Cmax at realistic doses \u2014 flag poor oral absorption and note whether phytosome/liposomal, sublingual, or derivative delivery is needed.",
+        "Clinical PK/dose realism: compare known human clinical Cmax (unbound) at realistic/OTC doses against predicted affinity.",
+        "Regimen & safety fit: classify as CHRONIC_DAILY_CANDIDATE vs INTERMITTENT_PULSE_ONLY vs REJECTED_CLINICAL_SAFETY (cytotoxic, hERG, DILI, black-box toxicity).",
+        "Lab & OTC access: confirm CAS number, commercial vendor availability, and whether available OTC / as a cheap generic."
+      ]
+    },
+    {
       "task_key": "red_team_audit:maob_BROAD_04703",
       "task_type": "red_team_audit",
       "candidate_id": "maob_BROAD_04703",
@@ -1645,29 +1668,6 @@
       ]
     },
     {
-      "task_key": "red_team_audit:nlrp3_BROAD_02316",
-      "task_type": "red_team_audit",
-      "candidate_id": "nlrp3_BROAD_02316",
-      "target_id": "nlrp3",
-      "target_name": "NACHT, LRR and PYD domains-containing protein 3 (NLRP3)",
-      "mol_id": "BROAD_02316",
-      "name": "ITI214",
-      "smiles": "CN1C(=O)c2c(nn(Cc3ccc(-c4cccc(F)n4)cc3)c2Nc2ccccc2)N2C1=N[C@@H]1CCC[C@@H]12",
-      "phase": "Phase 1/Phase 2",
-      "prior_verdict": "PROMISING_NOVEL",
-      "prior_reason": "CHRONIC_DAILY_CANDIDATE (pending NLRP3 IC50): Oral Phase 2 PDE1 inhibitor ITI-214/lenrispodun (CHEMBL3769414, CAS 1160521-50-5) has 0 PubMed NLRP3 hits, 0/17 PubChem promiscuity, -10.89 kcal/mol docking, and clean Phase 1/2 safety up to 30-90 mg.",
-      "consensus_kcal": -10.89,
-      "md_verdict": "STABLE_BINDER",
-      "md_rmsd_mean_A": 0.876,
-      "clinical_audit_checklist": [
-        "PubMed novelty: verify whether this drug/supplement is already published as an inhibitor/modulator of this exact aging target.",
-        "Oral bioavailability & delivery check: verify human oral absorption (%F), first-pass gut/liver metabolism (glucuronidation/sulfation), and unbound plasma Cmax at realistic doses \u2014 flag poor oral absorption and note whether phytosome/liposomal, sublingual, or derivative delivery is needed.",
-        "Clinical PK/dose realism: compare known human clinical Cmax (unbound) at realistic/OTC doses against predicted affinity.",
-        "Regimen & safety fit: classify as CHRONIC_DAILY_CANDIDATE vs INTERMITTENT_PULSE_ONLY vs REJECTED_CLINICAL_SAFETY (cytotoxic, hERG, DILI, black-box toxicity).",
-        "Lab & OTC access: confirm CAS number, commercial vendor availability, and whether available OTC / as a cheap generic."
-      ]
-    },
-    {
       "task_key": "deep_red_team:ephx2_CHEMBL2107826:r1",
       "task_type": "deep_red_team",
       "candidate_id": "ephx2_CHEMBL2107826",
@@ -1738,6 +1738,34 @@
       "prior_reports_count": 2,
       "consensus_kcal": -10.389,
       "md_verdict": "STABLE_BINDER",
+      "focus": [
+        "Patent / freedom-to-operate & prior-art search",
+        "ChEMBL close-analog selectivity (>= 0.70 Tanimoto)",
+        "AMES/hERG/DILI/hERG toxicity & PK liability flags"
+      ],
+      "clinical_audit_checklist": [
+        "PubMed novelty: verify whether this drug/supplement is already published as an inhibitor/modulator of this exact aging target.",
+        "Oral bioavailability & delivery check: verify human oral absorption (%F), first-pass gut/liver metabolism (glucuronidation/sulfation), and unbound plasma Cmax at realistic doses \u2014 flag poor oral absorption and note whether phytosome/liposomal, sublingual, or derivative delivery is needed.",
+        "Clinical PK/dose realism: compare known human clinical Cmax (unbound) at realistic/OTC doses against predicted affinity.",
+        "Regimen & safety fit: classify as CHRONIC_DAILY_CANDIDATE vs INTERMITTENT_PULSE_ONLY vs REJECTED_CLINICAL_SAFETY (cytotoxic, hERG, DILI, black-box toxicity).",
+        "Lab & OTC access: confirm CAS number, commercial vendor availability, and whether available OTC / as a cheap generic."
+      ]
+    },
+    {
+      "task_key": "deep_red_team:rock2_CHEMBL6068426:r3",
+      "task_type": "deep_red_team",
+      "candidate_id": "rock2_CHEMBL6068426",
+      "target_id": "rock2",
+      "target_name": "Rho-associated protein kinase 2 (ROCK2)",
+      "target_chembl_id": "CHEMBL2973",
+      "mol_id": "CHEMBL6068426",
+      "name": "DELOCAMTEN",
+      "smiles": "Cc1ccc(F)c([C@@H]2Nc3[nH]c(=O)n(C4CCOCC4)c(=O)c3C[C@@H]2F)c1",
+      "phase": "Phase 2",
+      "review_round": 3,
+      "prior_reports_count": 2,
+      "consensus_kcal": -9.955,
+      "md_verdict": "MARGINAL_BINDER",
       "focus": [
         "Patent / freedom-to-operate & prior-art search",
         "ChEMBL close-analog selectivity (>= 0.70 Tanimoto)",
@@ -2427,6 +2455,25 @@
       ]
     },
     {
+      "task_key": "pk_cmax_audit:rock2_BROAD_02237",
+      "task_type": "pk_cmax_audit",
+      "candidate_id": "rock2_BROAD_02237",
+      "target_id": "rock2",
+      "target_name": "Rho-associated protein kinase 2 (ROCK2)",
+      "mol_id": "BROAD_02237",
+      "name": "indacaterol",
+      "smiles": "CCc1cc2c(cc1CC)CC(NC[C@H](O)c1ccc(O)c3[nH]c(=O)ccc13)C2",
+      "phase": "Launched",
+      "consensus_kcal": -10.006,
+      "md_verdict": null,
+      "deliverables": [
+        "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
+        "Extract human peak plasma Cmax (total & unbound nM/uM) and BBB penetration from FDA/EMA labels or PubMed PK papers.",
+        "Compare unbound human Cmax vs predicted target IC50/potency and check ClinicalTrials.gov aging/age-related trials.",
+        "Conclude verdict: PK_REACHABLE_CHRONIC | PK_PULSE_ONLY | PK_LOW_EXPOSURE | PK_SAFETY_BLOCK."
+      ]
+    },
+    {
       "task_key": "pk_cmax_audit:rock2_BROAD_04067",
       "task_type": "pk_cmax_audit",
       "candidate_id": "rock2_BROAD_04067",
@@ -2437,25 +2484,6 @@
       "smiles": "Cc1c(C(=O)Nc2ccc(N3C[C@@H](C)O[C@@H](C)C3)nc2)cccc1-c1ccc(OC(F)(F)F)cc1",
       "phase": "Launched",
       "consensus_kcal": -9.983,
-      "md_verdict": null,
-      "deliverables": [
-        "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
-        "Extract human peak plasma Cmax (total & unbound nM/uM) and BBB penetration from FDA/EMA labels or PubMed PK papers.",
-        "Compare unbound human Cmax vs predicted target IC50/potency and check ClinicalTrials.gov aging/age-related trials.",
-        "Conclude verdict: PK_REACHABLE_CHRONIC | PK_PULSE_ONLY | PK_LOW_EXPOSURE | PK_SAFETY_BLOCK."
-      ]
-    },
-    {
-      "task_key": "pk_cmax_audit:rock2_BROAD_02974",
-      "task_type": "pk_cmax_audit",
-      "candidate_id": "rock2_BROAD_02974",
-      "target_id": "rock2",
-      "target_name": "Rho-associated protein kinase 2 (ROCK2)",
-      "mol_id": "BROAD_02974",
-      "name": "nebivolol",
-      "smiles": "O[C@H](CNC[C@@H](O)[C@H]1CCc2cc(F)ccc2O1)[C@@H]1CCc2cc(F)ccc2O1",
-      "phase": "Launched",
-      "consensus_kcal": -9.975,
       "md_verdict": null,
       "deliverables": [
         "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
