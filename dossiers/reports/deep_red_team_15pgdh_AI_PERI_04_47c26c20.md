@@ -1,0 +1,6 @@
+<!-- task_key=deep_red_team:15pgdh_AI_PERI_04 | type=deep_red_team | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Deep Red-Team Audit — `AI_PERI_04` (`15pgdh_AI_PERI_04`)
+- **ChEMBL >=70% Analog Catch & FTO**: Although PubChem SMILES lookup returns **no CID (`CID=0`)**, live ChEMBL `>=70%` similarity detects **`CHEMBL114823` at `81.36%` Tanimoto similarity** (`MW 358.49`, `ALogP 3.88`, `PSA 32.34 A^2`, `Ro5 = 0`), establishing close structural overlap with legacy CNS oxindole-piperidine patent/SAR space.
+- **Off-Target & Structural Liabilities**: `CHEMBL114823` is a verified **`Glutamate receptor ionotropic, NMDA 1` (`CHEMBL2015`) antagonist at `IC50 = 320.0 nM` (`pChEMBL 6.50`)**. Adding the `para-COOH` (`QED = 0.7504`) does not remove the **basic tertiary piperidine nitrogen** or the **internal propargyl/alkyne linker** (Brenk reactive/metabolic-activation alert), leaving `NMDA`, `hERG` (`CHEMBL240`), and `CYP` inhibition liabilities unresolved despite tight `1.487 A` MD (`-9.957 kcal/mol`, `19` contacts / `5` polar, `9PFM`).
+- **Verdict (`DOWNGRADE_RISK`)**: Failed pharmacophore escape from `320 nM` NMDA scaffold; deprioritize behind alkyne-free neutral amides (`AI_PERI_07`/`AI_PERI_08`), or gate synthesis on mandatory `NMDA-1` + `hERG` counter-screens.

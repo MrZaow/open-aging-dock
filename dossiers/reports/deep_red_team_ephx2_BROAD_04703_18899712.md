@@ -1,0 +1,6 @@
+<!-- task_key=deep_red_team:ephx2_BROAD_04703 | type=deep_red_team | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Deep Red-Team Audit — Xaliproden on `EPHX2` (`ephx2_BROAD_04703`)
+- **Patent / Clinical Status**: Live ChEMBL maps to **`XALIPRODEN` (`SR-57746A`, `CHEMBL1512580`, `max_phase = 3.0`, `CID 128919`)** alongside `CHEMBL3183486` (`100%`) and Sanofi analogs `SSR-150106` (`CHEMBL4297498`, `78.6%`) and `PALIRODEN` (`CHEMBL2107767`, `78.4%`). Core Sanofi CoM (`US 5,266,573`) is expired and Phase 3 AD/ALS trials were discontinued in 2007.
+- **PK, Lipophilicity & Off-Target Barriers**: Ultra-lipophilic single-tertiary-amine scaffold (**`ALogP = 6.19`**, PubChem **`XLogP = 6.2`**, **`PSA = 3.24 A^2`**, `HBD = 0`, `HBA = 1`, `Ro5 = 1`, `QED = 0.5208`), driving promiscuous hydrophobic binding, **missing ChEMBL `hERG` (`CHEMBL240`)** on a classic aryl-tetrahydropyridine tertiary-amine `hERG`-risk motif, and weak `BSEP` (`117.1 uM`) / `HDAC6` (`44%`) hits. Dominant **`5-HT1A receptor agonist` (`CHEMBL214`)** CNS activity directly conflicts with peripheral `sEH/EPHX2` repurposing (`1.916 A` MD, only `2` polar contacts, `-29.16 kcal/mol` MM-int, `0` `EPHX2` IC50).
+- **Verdict (`DOWNGRADE_RISK`)**: `PSA 3.24 A^2` non-specific lipophilicity, dominant CNS `5-HT1A` agonism, and missing `hERG`/`EPHX2` data.

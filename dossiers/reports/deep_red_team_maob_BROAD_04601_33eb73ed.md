@@ -1,0 +1,6 @@
+<!-- task_key=deep_red_team:maob_BROAD_04601 | type=deep_red_team | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Deep Red-Team Audit — Veliflapon (`maob_BROAD_04601`)
+- **Patent / FTO**: Live ChEMBL confirms **`VELIFLAPON` (`DG-031` / `BAY-X1005`, `CHEMBL88712`, `max_phase = 3.0`, `bbw = 0`, `CID 123723`)**, `CHEMBL2135428` (`100%`), and `CHEMBL5275767` (`97.9%`, `5-LOX IC50 = 42 nM`). Bayer's core CoM patent (`US 4,970,215`) expired ~2010–2011 and Phase 3 ACS/MI development with deCODE was discontinued.
+- **CNS PK, PPB & Off-Target Barriers**: Despite sub-angstrom **`0.839 A` MD** (`9FJT`, `-11.863 kcal/mol`, `-41.08 kcal/mol` MM-int, `15` contacts / `5` polar, `QED 0.6577`), ChEMBL reveals critical barriers for central `MAO-B` therapy: (1) potent **`FLAP` (`CHEMBL4550`, `rat IC50 = 26 nM`, `human = 220 nM`) and `5-LOX` (`IC50 = 60 nM`)** inhibition; (2) **extreme `PPB = 99.85%` (`fu = 0.0015`), short `T1/2 = 4.0 hr`, `ALogP = 5.17` (`Ro5 = 1`)** paired with an **ionizable carboxylic acid (`PSA 59.42 A^2`)** that restricts passive **BBB penetration** required for brain `MAO-B`; (3) **zero `hERG` (`CHEMBL240`) or `MAO-B` (`CHEMBL2039`) data**.
+- **Verdict (`DOWNGRADE_RISK`)**: Peripheral acid PK (`99.85%` PPB, poor BBB) and `26–220 nM` leukotriene block undermine central `MAO-B` repurposing.

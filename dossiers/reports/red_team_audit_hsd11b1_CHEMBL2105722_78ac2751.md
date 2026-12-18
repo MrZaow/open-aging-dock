@@ -1,0 +1,5 @@
+<!-- task_key=red_team_audit:hsd11b1_CHEMBL2105722 | type=red_team_audit | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `hsd11b1_CHEMBL2105722` (`NOMEGESTROL`)
+- **Mechanistic & Regulatory Red Flags**: Despite `STABLE_BINDER` (`mean RMSD = 2.065 +/- 0.386 A`, `-10.84 kcal/mol`, `QED 0.7997`, `hERG AC50 > 30,000 nM`), ChEMBL (`CHEMBL1476022` / `CHEMBL2105722`, `CAS 58691-88-6`, `CID 68783`) confirms potent **`Progesterone receptor agonist` (`CHEMBL208`)**. EuropePMC identifies major clinical risk of **sphenoorbital/intracranial meningioma (`PMID 43104770`, `42323841`)** and direct literature showing **progesterone stimulates/modulates `HSD11B1`-mediated cortisol synthesis (`PMID 37344443`, `35780557`)**.
+- **Verdict (`DOWNGRADE_RISK`)**: Progestogenic meningioma risk and counter-productive progesterone/HSD11B1 endocrine feedback.

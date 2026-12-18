@@ -1,0 +1,6 @@
+<!-- task_key=deep_red_team:maob_BROAD_04703 | type=deep_red_team | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Deep Red-Team Audit — Xaliproden on `MAO-B` (`maob_BROAD_04703`)
+- **Patent / Clinical Status**: Same discontinued Sanofi Phase 3 molecule (`CHEMBL1512580`, `SR-57746A`, `CID 128919`, expired core `US 5,266,573`, discontinued 2007 after missing AD/ALS Phase 3 endpoints; `2` Phase 2 analogs `SSR-150106` and `PALIRODEN` at `78.4–78.6%`).
+- **MD Strength vs Severe Safety/PK Barriers**: Fills the hydrophobic `MAO-B` cavity (`-13.027 kcal/mol`, `1.535 A` MD on `9FJT`, `-51.04 kcal/mol` MM-int, `15` contacts), **but** relies almost exclusively on hydrophobic packing (**`1` polar contact**, **`PSA = 3.24 A^2`**, **`ALogP = 6.19`**, `Ro5 = 1`, `QED = 0.5208`). The protonatable aryl-tetrahydropyridine tertiary amine has **zero ChEMBL `hERG` (`CHEMBL240`)** coverage, dominant CNS **`5-HT1A` agonism (`CHEMBL214`)** confounding neurodegeneration readouts, and **zero `MAO-B` (`CHEMBL2039`) or `MAO-A` IC50 data**.
+- **Verdict (`DOWNGRADE_RISK`)**: Unverified `MAO-B` vs `MAO-A` selectivity, `ALogP 6.19`/`PSA 3.24` amine `hERG` risk, and `5-HT1A` confounder block confirmation without wet-lab counter-screens.

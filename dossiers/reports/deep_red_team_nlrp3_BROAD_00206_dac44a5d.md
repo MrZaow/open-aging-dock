@@ -1,0 +1,6 @@
+<!-- task_key=deep_red_team:nlrp3_BROAD_00206 | type=deep_red_team | verdict=PATENT_BLOCK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Deep Red-Team Audit — Adavivint / Lorecivivint (`nlrp3_BROAD_00206`)
+- **Patent / FTO**: Live ChEMBL confirms active originator Phase 3 clinical asset **`LORECIVIVINT` (`SM04690`, `CHEMBL4297639`, `CAS 1467093-03-3`, `CID 135565709`)** by Biosplice Therapeutics (`1` ChEMBL neighbor `CHEMBL4788446` at `76.25%`). Biosplice has submitted an **FDA NDA** and **EMA/MHRA MAAs** for knee osteoarthritis, backed by active composition-of-matter, analog, and intra-articular formulation patents extending into the **early-to-mid 2030s plus PTE** (PubChem Patents present).
+- **Selectivity & Systemic PK Barriers**: Live ChEMBL shows potent nanomolar pan-kinase inhibition: **`DYRK1A EC50 = 5.0 nM`**, **`CLK2 EC50 = 6.0 nM`**, **`CLK3 EC50 = 56.0 nM`**, and Wnt modulation (`3.4 nM`), with `0` `NLRP3` (`CHEMBL1741208`) IC50 data (`vina -10.611`, `vinardo -7.394`, `LLE 1.43`). Explicitly restricted to **intra-articular knee injection (`oral = False`)** to avoid systemic Wnt/splicing toxicity, compounded by **`Ro5 = 2` (`MW 505.56`, `ALogP 6.35`), `PSA 112.24 A^2`, `QED 0.24`**.
+- **Verdict (`PATENT_BLOCK`)**: Active originator NDA-stage IP estate, non-oral depot PK, and `5-6 nM` DYRK1A/CLK2 promiscuity block systemic `NLRP3` repurposing.

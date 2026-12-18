@@ -1,0 +1,6 @@
+<!-- task_key=deep_red_team:15pgdh_AI_PERI_06 | type=deep_red_team | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Deep Red-Team Audit — `AI_PERI_06` (`15pgdh_AI_PERI_06`)
+- **Patent / FTO & Novelty**: Live ChEMBL `>=70%` similarity returns **`0` matches** and PubChem SMILES lookup returns **no CID (`CID=0`, novel chemical matter)**, confirming clean composition-of-matter freedom to operate and successful removal of the legacy basic piperidine / alkyne NMDA pharmacophore.
+- **Selectivity, Binding & PK Fit**: Neutral benzotriazole-amide + `para-COOH` phenylpiperidine (`QED = 0.7415`) eliminates basic-amine `hERG` and `NMDA-1` (`CHEMBL2015`) risks while limiting BBB exposure. However, OpenMM MD (`9PFM`, `50 ps`) shows a borderline **`2.813 A` mean RMSD** (just under the `3.0 A` cutoff), a `0.454 kcal/mol` inter-conformation gap (`-9.894` / `-10.348 kcal/mol`, consensus `-10.121 kcal/mol`), and **zero `NAD301/302` catalytic cofactor contact** (`19` contacts / `5` polar on `ALA140_A`, `GLN148_A`, `ASN95_A`), trailing matched amide twin `AI_PERI_07` (`-10.641 kcal/mol`, `0.008` spread, `1.984 A` MD, direct `NAD` contact).
+- **Verdict (`DOWNGRADE_RISK`)**: Keep strictly as a lower-priority matched-pair control behind `AI_PERI_07`/`AI_PERI_08` rather than a primary synthesis lead.

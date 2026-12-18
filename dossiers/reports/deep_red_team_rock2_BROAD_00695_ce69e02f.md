@@ -1,0 +1,6 @@
+<!-- task_key=deep_red_team:rock2_BROAD_00695 | type=deep_red_team | verdict=PATENT_BLOCK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Deep Red-Team Audit — Bictegravir (`rock2_BROAD_00695`)
+- **Patent / FTO**: Live ChEMBL confirms FDA-approved HIV-1 drug **`BICTEGRAVIR` (`CHEMBL3989866` / `CHEMBL3989867`, `BIKTARVY`, approved `2018`, `oral = True`, `bbw = 0`, `CID 90311989`)** with `14` ChEMBL `>=70%` entries (`CHEMBL6000266`, `CHEMBL5962549`, `CHEMBL6066002` at `80.9%`). PubChem records active Gilead patents (`US9296769`, `US9708342`, `US9732092`, `US10385067`), with U.S. exclusivity and generic settlements extending until **2036**.
+- **Selectivity, PK & Validation Gaps**: Potent **`HIV-1 integrase` inhibitor (`IC50 = 7.5 nM`, `EC50 = 1.0 nM`)** with **`SLC22A2 (OCT2)` renal transporter inhibition (`IC50 = 137.0 nM`)** and high plasma binding (`Fu = 0.003`, `99.7%` PPB). Furthermore, **`md_verdict = None`** (no OpenMM MD stability validation), **zero ChEMBL `ROCK2` (`CHEMBL2973`) or `ROCK1` data**, and its divalent `Mg2+`-chelating diketo-pyridotriazine motif risks kinase/metalloenzyme docking artifacts (`ALogP 1.63`, `PSA 100.87 A^2`, `QED 0.7422`).
+- **Verdict (`PATENT_BLOCK`)**: Active Gilead `BIKTARVY` IP through 2036, `OCT2` liability, and unvalidated `md=None` docking block repurposing.
