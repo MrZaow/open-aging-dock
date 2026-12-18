@@ -1,0 +1,6 @@
+<!-- task_key=red_team_audit:rock2_CHEMBL3545165 | type=red_team_audit | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `rock2_CHEMBL3545165` (`AFACIFENACIN`)
+- **MD & Physicochemical Audit**: `STABLE_BINDER` (`mean RMSD = 1.236 A`, `-10.413 kcal/mol`, `MM-int = -33.67 kcal/mol`, `100%` persistence), **but** ChEMBL (`CHEMBL3545165`, `CID 10188853`, `oral=False`, `bbw=0`) flags **`Ro5 = 1`** (**`ALogP = 6.19`**, `MW = 481.52`, low **`PSA = 44.81 A^2`**, `QED = 0.4729`).
+- **ChEMBL >=70% Analogs & Off-Target Confounders**: Live search finds `10` close analogs (`CHEMBL201338` `78.7%`, `CHEMBL1196655`/`CHEMBL557778` `76.2%`, `0` alerts, `0` `hERG`/`ROCK2` assays). Annotated for overactive bladder as a **muscarinic acetylcholine receptor antagonist (`CHEMBL2094109`)** and **`SCN10A`/`SCN11A` (`Nav1.8`/`Nav1.9`, `CHEMBL5451`/`5167`) blocker**.
+- **Verdict (`DOWNGRADE_RISK`)**: Severe `ALogP 6.19` (`Ro5=1`) lipophilicity, `PSA 44.81 A^2` promiscuity, and anticholinergic/`NaV` primary pharmacology without `ROCK2` validation.

@@ -1,0 +1,6 @@
+<!-- task_key=red_team_audit:rock2_CHEMBL2105324 | type=red_team_audit | verdict=NEEDS_COUNTER_SCREEN | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `rock2_CHEMBL2105324` (`PANURAMINE`)
+- **MD & Clean MedChem Profile**: `STABLE_BINDER` (`3x100 ps`, `mean RMSD = 1.468 A`, `100%` persistence, `-10.771 kcal/mol`, `MM-int = -38.78 kcal/mol`), **`Ro5 = 0`** (`MW = 387.48`, `ALogP = 3.94`, `PSA = 61.44 A^2`, **`QED = 0.7127`**, `0` ChEMBL structural alerts, `bbw=0`, `0` direct ChEMBL assays, `0` `hERG`/`ROCK2` records).
+- **Analogs >=70% & Off-Target Confounders**: Live similarity finds `3` analogs: `CHEMBL215388` (`83.0%`, **`MCHR1 Ki = 347 nM`**, `IC50 = 948 nM`), `CHEMBL327310` (`76.6%`, **`D4 Ki = 34.0 nM`**, `D2 > 1,700 nM`, `D3 > 4,400 nM`), and `CHEMBL5281500` (`72.5%`), alongside experimental SSRI pharmacology.
+- **Verdict (`NEEDS_COUNTER_SCREEN`)**: Needs recombinant `ROCK2` `IC50`, `hERG` (`CHEMBL240`) patch-clamp, and `SERT`/`D4`/`MCHR1` selectivity profiling.

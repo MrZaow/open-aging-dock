@@ -1,0 +1,6 @@
+<!-- task_key=red_team_audit:rock2_CHEMBL5095028 | type=red_team_audit | verdict=NEEDS_COUNTER_SCREEN | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `rock2_CHEMBL5095028` (`GLPG-0259`)
+- **MD & Clean Clinical Safety**: `STABLE_BINDER` (`2.305 A`, `-10.339 kcal/mol`, `MM-int = -53.88 kcal/mol`), `Ro5 = 0` (`MW = 458.53`, `ALogP = 2.90`, `PSA = 117.82 A^2`, `QED = 0.4529`, `CAS 1195065-29-2`, `CID 44462738`), `0` ChEMBL alerts, `0` `>=70%` analogs, `0` `hERG`/`ROCK2` records. Phase 1/2 RA trials (`T1/2 ~26 h`) showed clean human safety (no SAEs; halted only for lack of RA efficacy).
+- **Kinase Confounder & Missing Data**: ChEMBL annotates **`MAP kinase-activated protein kinase 5` (`MAPKAPK5`/`MK5`, `CHEMBL3094`) inhibitor** (nanomolar ATP-competitive hinge binder) with zero quantitative `ROCK2` vs `MAPKAPK5` selectivity or `hERG` (`CHEMBL240`) measurements.
+- **Verdict (`NEEDS_COUNTER_SCREEN`)**: Needs recombinant `ROCK2` vs `ROCK1`/`MAPKAPK5` kinase `IC50` and `hERG` patch-clamp.

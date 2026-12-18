@@ -1,0 +1,6 @@
+<!-- task_key=red_team_audit:rock2_CHEMBL6067994 | type=red_team_audit | verdict=NEEDS_COUNTER_SCREEN | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `rock2_CHEMBL6067994` (`VORBIPIPRANT`)
+- **Updated MD & Clean MedChem Profile**: Updated MD confirms **`STABLE_BINDER`** (**`3x100 ps`, `mean RMSD = 1.766 A`**, consensus `-9.871 kcal/mol`), **`Ro5 = 0`** (`MW = 472.51`, `ALogP = 4.95`, `PSA = 69.64 A^2`, `QED = 0.6241`, `bbw=0`), **`0` ChEMBL structural alerts** (`CHEMBL6068482` sodium salt `100%` also `0` alerts), `0` `hERG`/`ROCK2` records.
+- **Analogs >=70% & Primary Confounder**: ChEMBL annotates **`Prostanoid EP4 receptor antagonist` (`CHEMBL1836`)** (`RA`, `Neoplasms`, `Autoimmune`), with `7` `>=70%` analogs (`CHEMBL3920982` `100%` `EP4 IC50 = 22.0 nM`, `4109410` `83.1%` `28.0 nM`, `3916857` `83.1%` `11.0 nM`).
+- **Verdict (`NEEDS_COUNTER_SCREEN`)**: Needs recombinant `ROCK2` `IC50` vs `11–28 nM` `EP4` selectivity margin and `hERG` (`CHEMBL240`) patch-clamp.

@@ -1,0 +1,6 @@
+<!-- task_key=red_team_audit:rock2_CHEMBL2204263 | type=red_team_audit | verdict=NEEDS_COUNTER_SCREEN | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `rock2_CHEMBL2204263` (`JNJ-41443532`)
+- **MD & Physicochemical Audit**: `STABLE_BINDER` at **`2.740 A`** (approaching `<3.0 A` instability threshold; `-9.991 kcal/mol`, `MM-int = -32.33 kcal/mol`, `QED = 0.5884`), `Ro5 = 0` (`MW = 482.53`, `ALogP = 2.52`, `PSA = 94.56 A^2`, `CAS 1228650-83-6`, `CID 46208367`), `MLSMR` `Long aliphatic chain`/`Dipeptide` flags.
+- **Live hERG Series & Confounder**: Parent shows **`hERG IC50 > 50,000 nM`** (`21%` block at `3 uM`), **but** `18` `>=70%` analogs (`CHEMBL2204258` `79.4%`, `2204269` `78.3%`, `1829603` `76.1%`) expose `hERG` liability (`CHEMBL2204267` `77% @ 3 uM`, `IC50 = 6,000 nM`; `CHEMBL1829628` `10,000 nM`). Primary **`CCR2` (`CHEMBL4015`) `IC50 = 30-37 nM`** (`0` `ROCK2` data).
+- **Verdict (`NEEDS_COUNTER_SCREEN`)**: Needs `ROCK2` `IC50` vs `30 nM` `CCR2`, `hERG` patch-clamp (`21% @ 3 uM` check), and replicate MD.

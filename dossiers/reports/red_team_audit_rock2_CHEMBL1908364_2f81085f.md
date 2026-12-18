@@ -1,0 +1,6 @@
+<!-- task_key=red_team_audit:rock2_CHEMBL1908364 | type=red_team_audit | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `rock2_CHEMBL1908364` (`DEXETIMIDE`)
+- **MD & Three Structural Alerts**: `STABLE_BINDER` (`1x50 ps`, `mean RMSD = 1.687 A`, `MM-int = -24.08 kcal/mol`), `Ro5 = 0` (`MW = 362.47`, `ALogP = 3.27`, `PSA = 49.41 A^2`, `QED = 0.8495`, `CAS 21888-98-2`, `CID 30843`), **but** ChEMBL flags **3 structural alerts** (`N5 Cycloheximide derivatives[Glaxo]`, `phthalimide[Dundee]`, `cycloheximide[MLSMR]`) and `0` `hERG`/`ROCK2` assays.
+- **Sub-5 nM Anticholinergic Confounder**: Direct ChEMBL confirms **`Muscarinic acetylcholine receptor` (`CHEMBL2097162`) `IC50 = 3.3 nM`** (`pChEMBL = 8.48`), while `15` close analogs (`CHEMBL10272` `BENZETIMIDE` `100%`) hit **`M1` and `M2` at `IC50 < 1.0 nM`**, causing severe central/peripheral anticholinergic toxicity.
+- **Verdict (`DOWNGRADE_RISK`)**: `3.3 nM` muscarinic blockade (`<1 nM` M1/M2 analogs) plus triple structural alerts.

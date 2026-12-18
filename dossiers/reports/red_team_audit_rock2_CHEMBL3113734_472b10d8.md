@@ -1,0 +1,6 @@
+<!-- task_key=red_team_audit:rock2_CHEMBL3113734 | type=red_team_audit | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `rock2_CHEMBL3113734` (`UK-500001`)
+- **MD & ADME/PK Red Flags**: `STABLE_BINDER` (`2.140 A`, `-10.562 kcal/mol`, `MM-int = -32.42 kcal/mol`, `QED = 0.4535`), `Ro5 = 0` (`MW = 499.49`, `ALogP = 4.78`, `PSA = 100.55 A^2`, `CAS 582332-31-8`, `CID 9876393`, `0` alerts, `0` analogs, `0` `hERG`/`ROCK2` data). Live ChEMBL reveals severe systemic PK barriers: **`Solubility < 1,000 nM`**, **`Fu = 0.0017`** (`99.83%` PPB), and rapid clearance (**`microsome CL = 116 mL/min/g`**, `rat CL = 97 mL/min/kg`).
+- **Primary Confounder**: Designed for inhaled COPD, it inhibits **`PDE4A`/`PDE4B`/`PDE4D` at `IC50 = 0.38-0.631 nM`** (`PBMC IC50 = 3.98 nM`), posing severe systemic emetogenic/GI liability.
+- **Verdict (`DOWNGRADE_RISK`)**: Sub-nanomolar pan-`PDE4` confounder plus `<1 uM` solubility, `0.17%` free fraction, and high metabolic clearance.

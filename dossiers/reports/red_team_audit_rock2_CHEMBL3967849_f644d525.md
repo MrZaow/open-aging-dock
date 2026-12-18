@@ -1,0 +1,6 @@
+<!-- task_key=red_team_audit:rock2_CHEMBL3967849 | type=red_team_audit | verdict=NEEDS_COUNTER_SCREEN | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `rock2_CHEMBL3967849` (`TINLAREBANT`)
+- **Drug-Likeness vs Primary Target & Patent Lock**: Achieves `STABLE_BINDER` MD (`1.514 A`, `-10.593 kcal/mol`, `QED 0.7022`, `ALogP 3.63`, `PSA 69.30 A^2`, `Ro5=0`, `bbw=0`). Live ChEMBL (`BPN-14967` / `LBS-008`) confirms nanomolar **`Retinol-binding protein 4 (RBP4)` antagonism (`IC50 = 2.82–40.59 nM`)**, with `14` ChEMBL `>=70%` analogs (`75.8–86.9%`, e.g., `CHEMBL3920137 <1.37 nM`, `CHEMBL3890586 3.45 nM`, `CHEMBL3892353 4.46 nM`) all locked on `RBP4`.
+- **Clinical & FTO Considerations**: Positive Phase 3 DRAGON Stargardt trial (`PMID 42810809`, `41545331`) and active FDA NDA review (Belite Bio) mean **active CoM patent exclusivity** blocks unpartnered IP. Mechanism-linked `RBP4` suppression (~80% serum reduction) causes ocular vitamin A depletion (delayed dark adaptation, xanthopsia), and both `hERG` (`CHEMBL240`) and `ROCK2` (`CHEMBL2973`) data are absent.
+- **Verdict (`NEEDS_COUNTER_SCREEN`)**: Requires `ROCK2` enzymatic `IC50`, `hERG` patch-clamp, `RBP4` selectivity margin, and Belite Bio CoM licensing/FTO assessment.

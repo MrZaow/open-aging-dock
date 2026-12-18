@@ -1,0 +1,6 @@
+<!-- task_key=red_team_audit:rock2_CHEMBL329012 | type=red_team_audit | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `rock2_CHEMBL329012` (`ICOPEZIL MALEATE`)
+- **MD & Salt-Form Check**: `STABLE_BINDER` (`1x50 ps`, `mean RMSD = 2.291 A`, `-9.949 kcal/mol`, `MM-int = -37.03 kcal/mol`), `Ro5 = 0` (`MW = 375.47`, `ALogP = 4.17`, `PSA = 58.37 A^2`, `QED = 0.7272`, `CAS 145508-78-7`, `CID 172972`, `0` `hERG`/`ROCK2` records); maleate salt triggers `Michael acceptor[Dundee]`/`vinyl michael acceptor1[MLSMR]` (`0` alerts on free-base parent `CHEMBL359570`).
+- **Severe Sub-Nanomolar AChE Confounder**: Direct ChEMBL confirms **`Acetylcholinesterase` (`CHEMBL220`) `IC50 = 0.33 nM`** (`pChEMBL = 9.48`), `rat ED50 = 0.4 mg/kg`, **`LD50 = 42.0 mg/kg`**, and `4` analogs (`CHEMBL359570` `88.7%` `IC50 = 0.33 nM`, `328468` `82.8%` `0.95 nM`, `329231` `76.1%` `0.57 nM`).
+- **Verdict (`DOWNGRADE_RISK`)**: Picomolar `0.33 nM` `AChE` inhibition and `42 mg/kg` lethality preclude systemic `ROCK2` repurposing.

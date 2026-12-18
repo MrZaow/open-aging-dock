@@ -1,0 +1,6 @@
+<!-- task_key=red_team_audit:rock2_CHEMBL4297326 | type=red_team_audit | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `rock2_CHEMBL4297326` (`SLX-4090`)
+- **MD & Extreme Lipophilicity**: `STABLE_BINDER` (`3x100 ps`, `mean RMSD = 1.871 A`, `100%` persistence, `-9.842 kcal/mol`, `MM-int = -28.50 kcal/mol`), **but** ChEMBL (`CHEMBL4297326`, `CAS 913541-47-6`, `CID 53497429`, `oral=False`) flags **`Ro5 = 2`** (**`MW = 546.55 > 500`**, **`ALogP = 7.19 > 5`**), `PSA = 67.87 A^2`, and poor **`QED = 0.2878`** (`0` alerts, `0` analogs, `0` `hERG`/`ROCK2` assays).
+- **PK & Primary Mechanism Barrier**: Annotated as a **`Microsomal triglyceride transfer protein` (`MTP`, `CHEMBL2364681`) inhibitor** for dyslipidemia/T2DM, engineered to be enterocyte-restricted to limit systemic `MTP`-driven hepatic steatosis.
+- **Verdict (`DOWNGRADE_RISK`)**: Dual `Ro5 = 2` (`MW 546.6`, extreme `ALogP 7.19`), `QED 0.288`, gut-restricted PK, and `MTP` steatosis liability.

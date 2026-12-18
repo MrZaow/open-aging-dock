@@ -1,0 +1,6 @@
+<!-- task_key=red_team_audit:rock2_CHEMBL4091762 | type=red_team_audit | verdict=NEEDS_COUNTER_SCREEN | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `rock2_CHEMBL4091762` (`CABAMIQUINE`)
+- **MD, Ro5 & Live hERG**: `STABLE_BINDER` (`1.323 A`, `-9.896 kcal/mol`, `MM-int = -64.48 kcal/mol`, `QED = 0.5804`), `Ro5 = 0` (`MW = 462.57`, `ALogP = 3.70`, `PSA = 57.70 A^2`, `0` alerts, `CAS 1469439-69-7`, `CID 71748268`). Live ChEMBL `CHEMBL240` records **`hERG IC50 = 16,000 nM` (`16 uM`, IonWorks)** alongside **`MRC5 EC50 = 24,000 nM`** and **`L6 IC50 = 28,470 nM`**.
+- **Analogs >=70% & Confounders**: `24` close analogs (`CHEMBL4765126` `96.7%`, `4754403` `94.9%`, `5177195` `88.3%`), potent antimalarial *P. falciparum* `eEF2` inhibition (`IC50 = 0.13-0.22 nM`, `EC50 = 0.3-0.4 nM`), and `0` `ROCK2` (`CHEMBL2973`) biochemical data.
+- **Verdict (`NEEDS_COUNTER_SCREEN`)**: Needs direct human `ROCK2` vs `ROCK1` `IC50` to confirm therapeutic margin below the `16 uM` `hERG` and `24-28.5 uM` mammalian cytotoxicity thresholds.

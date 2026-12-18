@@ -1,0 +1,6 @@
+<!-- task_key=red_team_audit:rock2_CHEMBL2104885 | type=red_team_audit | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `rock2_CHEMBL2104885` (`ROMERGOLINE`)
+- **MD & Structural Alert**: `STABLE_BINDER` (`1.448 A`, `-10.181 kcal/mol`, `MM-int = -32.89 kcal/mol`, `QED = 0.7931`), `Ro5 = 0` (`MW = 350.42`, `ALogP = 1.00`, `PSA = 68.44 A^2`, `CAS 107052-56-2`, `CID 65898`), `0` ChEMBL `>=70%` analogs, `0` `hERG`/`ROCK2` assays. ChEMBL flags **`phthalimide[Dundee]`** on its dioxopiperidine ring.
+- **Severe Monoaminergic Polypharmacology**: Synthetic ergoline (`FCE 23884`, discontinued in clinical PD/psychosis trials) exhibits nanomolar off-target affinities across **`5-HT1A` (`Ki = 4.0 nM`)**, **`alpha2-adrenergic` (`Ki = 4.0 nM`)**, **`D2` (`Ki = 6.5 nM`)**, **`5-HT2` (`Ki = 24 nM`)**, and **`D1` (`Ki = 55 nM`)**, plus ergoline class fibrotic/valvulopathy risk.
+- **Verdict (`DOWNGRADE_RISK`)**: Pan-monoaminergic CNS/autonomic polypharmacology and ergoline class liability.

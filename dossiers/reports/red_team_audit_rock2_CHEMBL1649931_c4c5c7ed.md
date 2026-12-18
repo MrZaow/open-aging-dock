@@ -1,0 +1,6 @@
+<!-- task_key=red_team_audit:rock2_CHEMBL1649931 | type=red_team_audit | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `rock2_CHEMBL1649931` (`PF-232798`)
+- **MD, Ro5 & PK Flags**: `STABLE_BINDER` (`1.784 A`, `-9.833 kcal/mol`, `MM-int = -34.47 kcal/mol`, `QED = 0.6041`), **`Ro5 = 1`** (`MW = 509.67`, `ALogP = 4.31`, `PSA = 70.47 A^2`, `CAS 849753-15-7`, `CID 53316710`, `Long aliphatic chain[MLSMR]`), rat `%F < 5%` (`CL = 201-526 mL/min/kg`).
+- **Live hERG & Primary Confounder**: ChEMBL `CHEMBL240` records **`hERG IC50 = 12,000 nM`** (`[3H]-dofetilide`) for `PF-232798`, while `>=70%` series analogs (`12` total: `CHEMBL5203084` `100%`, `1649911` `87.7%`, `1649930/1649910` `84.2%`, `1649933` `83.1%`) hit **`hERG IC50 = 2,000-6,000 nM`** (`1649928 = 10 nM`). Primary **`CCR5` (`CHEMBL274`) `IC50 < 0.1 nM`** (`HIV IC90 = 2 nM`).
+- **Verdict (`DOWNGRADE_RISK`)**: Sub-0.1 nM `CCR5` immunomodulation, `Ro5 = 1`, poor rat `%F`, and `2-12 uM` series `hERG` liability.

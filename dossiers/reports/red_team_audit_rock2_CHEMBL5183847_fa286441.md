@@ -1,0 +1,6 @@
+<!-- task_key=red_team_audit:rock2_CHEMBL5183847 | type=red_team_audit | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `rock2_CHEMBL5183847` (`ENSITRELVIR`)
+- **Physicochemical & Primary Target Confounders**: Despite `STABLE_BINDER` MD (`1.530 A`, `-10.205 kcal/mol`), fails drug-likeness (**`QED = 0.3464`**, `Ro5 = 1`, `MW = 531.89`, `HBA = 10`, `PSA = 120.68 A^2`). ChEMBL (`S-217622`, `6` analogs `70.1–74.0%`, e.g., `CHEMBL5565599`) confirms primary **`SARS-CoV-2 3CLpro` (`Replicase polyprotein 1ab`) `IC50 = 10–13 nM`** under active Shionogi CoM patents.
+- **Chronic Repurposing Safety Barriers**: Clinical DDI studies (`PMID 41915378`, `40599489`, `39844338`) establish **strong `CYP3A4` inhibition** causing contraindicated exposures with narrow-therapeutic-index `CYP3A` substrates; preclinical reproductive studies show **embryofetal teratogenicity** (pregnancy contraindication); ChEMBL `hERG` (`CHEMBL240`) value is missing/unquantified (`None`), and `ROCK2` activity is unmeasured.
+- **Verdict (`DOWNGRADE_RISK`)**: Low `QED 0.346`, `Ro5=1`, strong clinical `CYP3A4` DDI, teratogenicity, and active antiviral CoM patents preclude chronic systemic `ROCK2` repurposing.

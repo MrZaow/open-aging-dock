@@ -1,0 +1,6 @@
+<!-- task_key=red_team_audit:rock2_CHEMBL3621969 | type=red_team_audit | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `rock2_CHEMBL3621969` (`FIPAXALPARANT`)
+- **MD & Physicochemical Profile**: `STABLE_BINDER` (`1.849 A`, `-10.002 kcal/mol`, `MM-int = -51.12 kcal/mol`, `QED = 0.5480`), `Ro5 = 0` (`MW = 445.52`, `ALogP = 3.98`, `PSA = 84.86 A^2`, `CAS 1195941-38-8`, `CID 44481866`, `0` alerts, `0` `hERG`/`ROCK2` assays, `3` analogs `72.7-77.8%`).
+- **Severe Clinical Hepatobiliary Failure**: Live ChEMBL annotates **`LPAR1/LPAR3` (`CHEMBL3301393`) `IC50 < 100 nM`**. Crucially, the Phase 2 IPF trial (`BMS-986020`, `NCT01766817`) was **terminated early for drug-related cholecystitis (3 cases) and dose-dependent ALT/AST/ALP & bile-acid elevations**, mechanistically traced to potent **molecule-specific `BSEP`, `MDR3`, `MRP3`/`MRP4` inhibition and `>=10 uM` hepatocyte/cholangiocyte mitochondrial toxicity**.
+- **Verdict (`DOWNGRADE_RISK`)**: Disqualified by confirmed human clinical cholecystitis and cholestatic/mitochondrial DILI.

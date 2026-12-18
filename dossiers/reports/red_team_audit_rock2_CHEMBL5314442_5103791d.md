@@ -1,0 +1,6 @@
+<!-- task_key=red_team_audit:rock2_CHEMBL5314442 | type=red_team_audit | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `rock2_CHEMBL5314442` (`SITAGLIPTIN FENILALANIL`)
+- **Near-Cutoff MD & Ro5 Failure**: `STABLE_BINDER` at **`2.749 A`** on `1x50 ps` (approaching `<3.0 A` cutoff, `MM-int = -28.57 kcal/mol`), **but** **`Ro5 = 1`** (**`MW = 554.50 > 500`**, `ALogP = 2.74`, `PSA = 106.14 A^2`, `oral=False`), poor **`QED = 0.3293`**, and `2` ChEMBL alerts (`halogenated ring[Dundee]`, `Long aliphatic chain[MLSMR]`).
+- **Prodrug Instability & Missing Data**: `0` direct ChEMBL activities, `0` `hERG`/`ROCK2` records; `1` `>=70%` analog (`CHEMBL4537702` `72.5%`, `DPP-4 IC50 = 217 nM`), and as an N-phenylalanyl amide of sitagliptin it faces rapid systemic peptidase cleavage to active `DPP-4` inhibitor.
+- **Verdict (`DOWNGRADE_RISK`)**: `Ro5 = 1` (`MW 554.5`), `QED 0.329`, near-cutoff `2.75 A` `1x50 ps` MD, and prodrug cleavage/`DPP-4` confounder.

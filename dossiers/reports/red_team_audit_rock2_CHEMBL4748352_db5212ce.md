@@ -1,0 +1,6 @@
+<!-- task_key=red_team_audit:rock2_CHEMBL4748352 | type=red_team_audit | verdict=NEEDS_COUNTER_SCREEN | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `rock2_CHEMBL4748352` (`LXE-408`)
+- **MD, hERG & ADMET Audit**: `STABLE_BINDER` (`1.655 A`, `-9.984 kcal/mol`, `MM-int = -24.36 kcal/mol`), `Ro5 = 0` (`MW = 443.44`, `ALogP = 4.16`, `PSA = 111.10 A^2`, `0` ChEMBL alerts, low `QED = 0.4439` with `5` aromatic rings). Live ChEMBL confirms **`hERG IC50 > 30,000 nM`** (manual patch clamp), FaSSIF `73 uM` (`17 uM` pH 6.8), `BPR = 0.03`, human `ERH = 0.27`, Ames/micronucleus clean, `11` analogs (`CHEMBL4794811` `100%`, `4756265` `85.7%`, `4754815` `84.5%`).
+- **Off-Target Confounder**: While `40 nM` *L. donovani* proteasome inhibition spares human proteasomes, ChEMBL documents **`VMAT2` (`CHEMBL1893`) `61.0%` inhibition at `10 uM`** (`IC50` single-digit uM) alongside `0` `ROCK2` data.
+- **Verdict (`NEEDS_COUNTER_SCREEN`)**: Needs `ROCK2` `IC50` vs `VMAT2` dose-response (`10 uM` `61%` block risk) to establish window.

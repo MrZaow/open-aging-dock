@@ -1,0 +1,6 @@
+<!-- task_key=red_team_audit:rock2_CHEMBL333634 | type=red_team_audit | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `rock2_CHEMBL333634` (`FLOXACRINE`)
+- **MD & Structural Alerts**: `STABLE_BINDER` (`1.313 A`, `-10.091 kcal/mol`, `MM-int = -31.67 kcal/mol`, `QED = 0.588`), `MW = 407.77`, `ALogP = 4.82`, `PSA = 59.30 A^2`, `Ro5 = 0` (`CAS 53966-34-0`, `CID 68708`, `oral=False`). Live ChEMBL flags **`N-hydroxyl pyridine[Dundee]`** and **`Ketone[MLSMR]`** alerts on its N-hydroxyacridinedione core.
+- **Analogs >=70% & Safety**: `15` close analogs (`CHEMBL117674` `80.4%`, `CHEMBL114465`/`116302` `80.0%`), `0` `hERG`/`ROCK2` assays; ChEMBL records `P. falciparum EC50 = 270-478 nM`. Literature (`PMID` preclinical tox) documents narrow therapeutic window, rapid resistance, and **hemorrhagic syndrome** at `40 mg/kg/day` in primates.
+- **Verdict (`DOWNGRADE_RISK`)**: `N-hydroxyl pyridine` structural alert, high lipophilicity (`ALogP 4.82`), and documented preclinical hemorrhagic toxicity.

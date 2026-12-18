@@ -1,0 +1,6 @@
+<!-- task_key=red_team_audit:rock2_CHEMBL3746388 | type=red_team_audit | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `rock2_CHEMBL3746388` (`TERN-101`)
+- **MD & Physicochemical Liabilities**: `STABLE_BINDER` (`3x100 ps`, `mean RMSD = 1.851 A`, `100%` persistence, `-9.857 kcal/mol`, `MM-int = -39.06 kcal/mol`), **but** ChEMBL (`CHEMBL3746388`, `CAS 1103500-20-4`, `CID 25204767`, `oral=False`) flags **`Ro5 = 2`** (**`MW = 540.45 > 500`**, **`ALogP = 6.90 > 5`**), `PSA = 80.73 A^2`, and very poor **`QED = 0.2747`** (`0` alerts, `0` `hERG`/`ROCK2` assays).
+- **Analogs >=70% & Nuclear Receptor Confounder**: Live ChEMBL confirms **`Bile acid receptor` (`FXR`, `CHEMBL2047`) agonist `EC50 = 121–193 nM`** (`93%` efficacy; mouse `ED50 = 3.4 mg/kg`) across `10` `>=70%` analogs (`CHEMBL5564635` `84.4%`, `5555964` `82.9%`, `5556964` `81.8%` with `FXR EC50 = 1.7–13.5 nM`).
+- **Verdict (`DOWNGRADE_RISK`)**: Dual `Ro5 = 2` (`MW 540.5`, `ALogP 6.90`), `QED 0.275`, and nanomolar `FXR` nuclear-receptor agonism.

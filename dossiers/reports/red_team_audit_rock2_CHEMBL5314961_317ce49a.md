@@ -1,0 +1,6 @@
+<!-- task_key=red_team_audit:rock2_CHEMBL5314961 | type=red_team_audit | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `rock2_CHEMBL5314961` (`OCEDURENONE`)
+- **Clinical Failure & Physicochemical Penalty**: Although `STABLE_BINDER` MD holds (`1.633 A`, `-10.505 kcal/mol`, `QED 0.6629`, `PSA 92.82 A^2`), violates `Ro5 = 1` (**`MW = 504.03 > 500`**, `ALogP = 4.55`). Crucially, Novo Nordisk's **Phase 3 `CLARION-CKD` (`NCT04968184`) trial was terminated for futility in June 2024** at 12-week interim analysis (`PMID 42610396`), curtailing long-term Phase 3 **hyperkalemia** safety validation for this nonsteroidal mineralocorticoid receptor antagonist (`MRA`).
+- **Data & Patent Gaps**: Live ChEMBL (`KBP-5074`, `CAS 1359969-24-6`) contains **`0` non-self `>=70%` analogs**, **`0` bioactivity records**, and **`0` `hERG` (`CHEMBL240`) records**, while PubChem cites active CoM patent **`US9468635B2`** and zero `ROCK2` potency exists.
+- **Verdict (`DOWNGRADE_RISK`)**: Phase 3 futility termination with curtailed MRA hyperkalemia safety data, `MW > 500` (`Ro5=1`), `US9468635B2` CoM lock, and missing `hERG`/`ROCK2` validation.

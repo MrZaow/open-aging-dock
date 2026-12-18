@@ -1,0 +1,6 @@
+<!-- task_key=red_team_audit:rock2_CHEMBL5095105 | type=red_team_audit | verdict=NEEDS_COUNTER_SCREEN | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `rock2_CHEMBL5095105` (`LORUNDROSTAT`)
+- **Clean Drug-Likeness vs Potent Endocrine Target**: Maintains `STABLE_BINDER` MD (`2.032 A`, `-9.893 kcal/mol`, `QED 0.6865`, `ALogP 1.53`, `PSA 103.35 A^2`, `Ro5=0`, `bbw=0`). ChEMBL (`MLS-101` / `MT-4129`, `CAS 1820940-17-7`) confirms potent **`CYP11B2` aldosterone synthase inhibition (`IC50 = 9.0 nM`)**, mirrored across all `6` non-self `>=70%` analogs (`70.3–81.0%`, `CHEMBL5892038 IC50 = 6.3 nM` to `CHEMBL5835367 17.0 nM`).
+- **Clinical Safety & FTO**: Positive Phase 3 `Launch-HTN` efficacy/tolerability (`PMID 43093363`, `43091628`), **but** aldosterone suppression confers dose-dependent **hyperkalemia and hyponatremia** risks requiring electrolyte/eGFR monitoring, Mineralys Therapeutics holds active CoM patents, and ChEMBL lacks `hERG` (`CHEMBL240`) and `ROCK2` (`CHEMBL2973`) assays.
+- **Verdict (`NEEDS_COUNTER_SCREEN`)**: Requires `ROCK2` `IC50` (vs `ROCK1`), `hERG` patch-clamp, `CYP11B2` selectivity margin, and Mineralys FTO clearance.

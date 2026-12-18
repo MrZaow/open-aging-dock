@@ -1,0 +1,6 @@
+<!-- task_key=red_team_audit:rock2_CHEMBL372205 | type=red_team_audit | verdict=NEEDS_COUNTER_SCREEN | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `rock2_CHEMBL372205` (`LECOZOTAN`)
+- **Dynamic Stability vs Primary Pharmacology**: Holds tight `STABLE_BINDER` OpenMM MD (`1.126 A`, `100%` persistence, `-9.947 kcal/mol`, `QED 0.530`, `ALogP 3.58`, `PSA 81.93 A^2`, `Ro5=0`, `bbw=0`, `wd=False`). However, ChEMBL (`CAS 434283-16-6`, `CID 10116877`) establishes primary **`5-HT1A` receptor antagonism (`Ki = 1.6 nM`, `IC50 = 25–42 nM`)**, reinforced by `8` live ChEMBL `>=70%` analogs (`76.7–100%`, e.g., `CHEMBL193206 Ki = 1.0 nM`, `CHEMBL371149 Ki = 1.2 nM`, `CHEMBL435111 Ki = 1.9 nM`).
+- **Transporter & Data Gaps**: ChEMBL flags **`Bile salt export pump (BSEP) IC50 < 10,000 nM`** (cholestatic hepatotoxicity alert) alongside high plasma protein binding (`PPB = 82.1–99.1%`), discontinued Wyeth Phase 3 Alzheimer's development (`PMID 40698876`), and zero `hERG` (`CHEMBL240`) or `ROCK2` (`CHEMBL2973`) assay records.
+- **Verdict (`NEEDS_COUNTER_SCREEN`)**: Requires recombinant human `ROCK2` `IC50` (vs `ROCK1`), `hERG` patch-clamp, `BSEP` vesicular `IC50` titration, and `5-HT1A` CNS selectivity margin.

@@ -1,0 +1,6 @@
+<!-- task_key=red_team_audit:rock2_CHEMBL6068550 | type=red_team_audit | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `rock2_CHEMBL6068550` (`GRT-6010`)
+- **MD & Severe Physicochemical Liabilities**: `STABLE_BINDER` (`3x100 ps`, `mean RMSD = 1.453 A`, `100%` persistence, `-10.107 kcal/mol`, `MM-int = -44.97 kcal/mol`), **but** live ChEMBL (`CHEMBL6068550`, `oral=False`, `bbw=0`) flags **`Ro5 = 2`** (**`MW = 507.65 > 500`**, **`ALogP = 6.63 > 5`**), low **`PSA = 39.34 A^2`**, and poor **`QED = 0.3150`**.
+- **Structural Alerts & Missing Assays**: ChEMBL flags reactive **`Michael acceptor[Dundee]`** and **`vinyl michael acceptor1[MLSMR]`** alerts on its cinnamamide scaffold (`0` `>=70%` ChEMBL analogs, `0` direct bioactivities, `0` `hERG` [`CHEMBL240`], `0` `ROCK2` [`CHEMBL2973`] records; `Neuralgia` indication).
+- **Verdict (`DOWNGRADE_RISK`)**: Dual `Ro5 = 2` (`ALogP 6.63`, `MW 507.65`), low `QED 0.315`, covalent Michael-acceptor alerts, and unmeasured `hERG`/`ROCK2`.
