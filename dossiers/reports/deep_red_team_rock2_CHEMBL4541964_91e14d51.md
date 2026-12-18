@@ -1,0 +1,6 @@
+<!-- task_key=deep_red_team:rock2_CHEMBL4541964 | type=deep_red_team | verdict=PATENT_BLOCK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Deep Red-Team Audit — `ZATOLMILAST` (`rock2_CHEMBL4541964`)
+- **Patent / FTO & Clinical Status**: Active Shionogi / Tetra Discovery Partners clinical asset (`BPN14770`, `CAS 1606974-33-7`, 4-year OLE `EXPERIENCE-302` after `EXPERIENCE-204/301` missed primary cognitive endpoints, `PMID 41155624`) protected by active CoM and allosteric `PDE4D` patents.
+- **Analog Series & PK/Safety Audit**: Passes `STABLE_BINDER 2.078 A` MD (`-9.916 kcal/mol`, `QED 0.5974`), verified **`hERG IC50 > 10,000 nM`**, and clean CYP margins (`3A4 15 uM`, `2C19 43 uM`, `2C9 >51 uM`, `2D6 >100 uM`). However, violates **`Ro5 = 1`** (**`ALogP = 5.64`**, `PPB = 99.5%`), carries `3` ChEMBL `>=70%` analogs (`72.5–82.0%`, `CHEMBL5845675`, `5776627`, `5912453`) centered on **`PDE4D` (`IC50 = 7.4–7.8 nM`)**, and has zero `ROCK2` (`CHEMBL2973`) activity data.
+- **Verdict (`PATENT_BLOCK`)**: Active Shionogi/Tetra CoM patent exclusivity plus `ALogP 5.64` (`Ro5=1`, `PPB 99.5%`) and `7.4 nM PDE4D` confounding.

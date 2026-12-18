@@ -1,0 +1,6 @@
+<!-- task_key=red_team_audit:rock2_CHEMBL1742467 | type=red_team_audit | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `rock2_CHEMBL1742467` (`LIDANSERIN`)
+- **Potent Alpha-1/5-HT2 Cardiovascular Confounder**: Despite `STABLE_BINDER` MD (`1.010 A`, `-9.836 kcal/mol`, `ALogP 3.80`, `PSA 67.87 A^2`, `Ro5=0`), PubMed (`PMID 2902861`, `ZK 33.839`, `CAS 73725-85-6`) establishes nanomolar **`5-HT2` (`Ki = 2.0 nM`) and `alpha1-adrenergic` (`Ki = 5.2 nM`, rat aortic `pA2 = 9.16`) antagonism**, causing potent vasodilation and orthostatic hypotension.
+- **hERG Structural Alert & Data Gaps**: Features a classic `4-(4-fluorobenzoyl)-1-piperidinyl-propoxy` aryl-piperidine tertiary amine motif associated with `hERG` channel blockade, paired with **`0` ChEMBL `hERG` (`CHEMBL240`) data**, **`0` non-self `>=70%` analogs**, moderate-low **`QED = 0.4612`**, abandoned Phase 2 antihypertensive development, and zero `ROCK2` potency.
+- **Verdict (`DOWNGRADE_RISK`)**: `5.2 nM` `alpha1`-adrenergic hypotension liability, `2.0 nM 5-HT2` blockade, fluorobenzoylpiperidine `hERG` alert, and missing `hERG`/`ROCK2` validation.

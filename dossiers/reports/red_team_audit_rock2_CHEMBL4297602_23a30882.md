@@ -1,0 +1,6 @@
+<!-- task_key=red_team_audit:rock2_CHEMBL4297602 | type=red_team_audit | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `rock2_CHEMBL4297602` (`MIRICORILANT`)
+- **Clinical Hepatotoxicity Signal & Lipophilicity**: Despite `STABLE_BINDER` MD (`1.225 A`, `-10.796 kcal/mol`, `QED 0.6062`, `PSA 65.72 A^2`), violates `Ro5 = 1` (**`ALogP = 5.11`**, `xlogp = 5.2`). Crucially, Corcept's initial Phase 2 NASH trial (`600–900 mg/day`) was **suspended after 4 of 5 patients developed elevated `ALT`/`AST` liver transaminases**, forcing an intermittent `100 mg` twice-weekly redesign (`MONARCH` Phase 2b, `PMID 42929711`, `42976977`).
+- **Endocrine Off-Target & Assay Gaps**: `3` ChEMBL `>=70%` analogs (`71.7–72.9%`, `CHEMBL2204038/39/40`) show potent **`Glucocorticoid receptor (GR)` `Ki = 3–44 nM`** (plus `MR` modulation), Corcept holds active CoM patents (`CAS 1400902-13-7`), and ChEMBL lacks `hERG` (`CHEMBL240`) and `ROCK2` (`CHEMBL2973`) records.
+- **Verdict (`DOWNGRADE_RISK`)**: Phase 2 `ALT`/`AST` transaminase hepatotoxicity signal, `ALogP 5.11` (`Ro5=1`), `GR/MR` endocrine potency, and missing `hERG`/`ROCK2` validation.

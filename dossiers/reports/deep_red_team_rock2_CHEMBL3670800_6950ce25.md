@@ -1,0 +1,6 @@
+<!-- task_key=deep_red_team:rock2_CHEMBL3670800 | type=deep_red_team | verdict=PATENT_BLOCK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Deep Red-Team Audit — `LAZUCIRNON` (`rock2_CHEMBL3670800`)
+- **Patent / FTO & Clinical Asset**: **Active proprietary composition-of-matter protection** originating with **Boehringer Ingelheim** (`BI 144807`, `CAS 1251528-23-0`, `CID 59534386`) and exclusively licensed/acquired by **Alkahest / Grifols** (`AKST4290` / `ALK4290`) across Phase 2 trials (`PHTHALO NCT04331730` nAMD, `NCT04369430` Parkinson's, `CAPRI NCT05038020`, `NCT04499235`). ChEMBL flags `24` `>=70%` analogs (`CHEMBL4594296` `100%` HCl, `3670816` `89.9%`, `3670824` `87.5%`).
+- **PK & Confounder Profile**: Although `1.601 A` MD (`-9.933 kcal/mol`, `QED 0.6395`), violates **`Ro5 = 1`** (`MW = 512.05`), potently blocks **`CCR3` (`Ki = 3.2 nM`; analogs `1.7-17.8 nM`)**, and lacks `hERG`/`ROCK2` assays.
+- **Verdict (`PATENT_BLOCK`)**: Proprietary BI/Alkahest/Grifols clinical CoM estate plus `Ro5=1` and `3.2 nM` `CCR3` confounding.

@@ -1,0 +1,6 @@
+<!-- task_key=deep_red_team:rock2_CHEMBL3967849 | type=deep_red_team | verdict=PATENT_BLOCK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Deep Red-Team Audit — `TINLAREBANT` (`rock2_CHEMBL3967849`)
+- **Patent / FTO & Clinical Status**: Active Belite Bio late-stage clinical asset (`BPN-14967` / `LBS-008`, positive Phase 3 DRAGON Stargardt trial, FDA NDA priority review PDUFA Feb 2027, `PMID 42810809`, `41545331`), protected by active composition-of-matter and method-of-use patents blocking unpartnered IP.
+- **Analog Series & Off-Target/Safety Audit**: Live ChEMBL `>=70%` search returns **`14` tight analogs** (`75.8–86.9%`, e.g., `CHEMBL3920137 <1.37 nM`, `CHEMBL3890586 3.45 nM`, `CHEMBL3892353 4.46 nM`) all potently inhibiting **`Retinol-binding protein 4 (RBP4)` (`IC50 = 2.82–40.59 nM`)**. Despite `STABLE_BINDER 1.514 A` (`-10.593 kcal/mol`, `QED 0.7022`, `ALogP 3.63`, `PSA 69.30 A^2`, `Ro5=0`), `~80%` systemic `RBP4` depletion causes ocular vitamin A deficiency (delayed dark adaptation/xanthopsia), and ChEMBL lacks `hERG` (`CHEMBL240`) and `ROCK2` (`CHEMBL2973`) assays.
+- **Verdict (`PATENT_BLOCK`)**: Active Belite Bio NDA/CoM exclusivity plus nanomolar `RBP4` vitamin-A depletion liability and missing `hERG`/`ROCK2` validation.

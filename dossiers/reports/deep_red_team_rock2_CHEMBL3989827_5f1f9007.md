@@ -1,0 +1,7 @@
+<!-- task_key=deep_red_team:rock2_CHEMBL3989827 | type=deep_red_team | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Deep Red-Team Audit — `BEFIPERIDE` (`rock2_CHEMBL3989827`)
+- **Patent / FTO Landscape**: Dormant historical Duphar/Solvay investigational CNS `5-HT1` ligand (`CAS 100927-14-8` / `2518226-56-5`, `DU-29325`, `CID 182859`; `0` EuropePMC publications). Off-patent historical matter with clean FTO.
+- **>=70% ChEMBL Analog Selectivity**: `0` `>=70%` ChEMBL analogs, `0` direct ChEMBL bioactivities, `0` structural alerts, and `0` `ROCK2`/`hERG` measurements — complete experimental pharmacology blind spot despite known CNS piperazine `5-HT1` activity.
+- **PK / Oral Realism & MD**: `STABLE_BINDER` on **`1x50 ps` MD only** (`1.949 A`, `100%` persistence, `-10.175 kcal/mol`, `MM-int = -42.35 kcal/mol`), `Ro5 = 0` (`MW = 405.54`, `QED = 0.6074`), **but** lipophilic **`ALogP = 4.45`**, low **`PSA = 39.93 A^2` (`HBD = 0`)**, `oral=False` flag, basic benzofuran-piperazine tertiary amine (`hERG` & BBB liability), and **zero published human PK (`Cmax`, `t1/2`, `PPB`) or clinical safety data**.
+- **Required Counter-Screens & Verdict (`DOWNGRADE_RISK`)**: Requires `3x100 ps` MD replication, `ROCK2` vs `ROCK1` `IC50`, `hERG` (`CHEMBL240`) patch-clamp, `5-HT1`/`5-HT2`/`D2`/`alpha1` GPCR panel, and human hepatocyte intrinsic clearance.

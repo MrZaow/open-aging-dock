@@ -1,0 +1,6 @@
+<!-- task_key=red_team_audit:rock2_CHEMBL595573 | type=red_team_audit | verdict=NEEDS_COUNTER_SCREEN | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `rock2_CHEMBL595573` (`MK-0557`)
+- **Pharmacokinetics vs Potent NPY5R Confounder**: Holds `STABLE_BINDER` MD (`2.137 A`, `-10.448 kcal/mol`, `QED 0.6719`, `ALogP 3.60`, `PSA 86.11 A^2`, `Ro5=0`, `bbw=0`), moderate hepatocyte `CL = 9.0 mL/min/kg`, and CNS penetration (`rat brain 2.15 nmol/g`, `CSF 0.152 uM`). However, ChEMBL (`CAS 328232-95-7`) confirms primary **`NPY5R` antagonism (`IC50 = 1.26–2.1 nM`, `Ki = 1.6 nM`; `D3 Ki = 3,566 nM`)** across `5` active `>=70%` analogs (`73.5–80.3%`, `0.8–2.3 nM`).
+- **Clinical & Assay Gaps**: Merck discontinued Phase 2/3 obesity trials due to insufficient monotherapy weight-loss efficacy rather than acute toxicity, leaving clean tolerability precedent (`PMID 22445286`), **but** zero ChEMBL `hERG` (`CHEMBL240`) or `ROCK2` (`CHEMBL2973`) potency records.
+- **Verdict (`NEEDS_COUNTER_SCREEN`)**: Requires recombinant human `ROCK2` `IC50` (vs `ROCK1`), `hERG` patch-clamp, and `1.3 nM` `NPY5R` selectivity counter-screen.

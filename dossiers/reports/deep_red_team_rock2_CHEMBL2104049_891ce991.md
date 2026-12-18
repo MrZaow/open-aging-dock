@@ -1,0 +1,7 @@
+<!-- task_key=deep_red_team:rock2_CHEMBL2104049 | type=deep_red_team | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Deep Red-Team Audit — `CINPRAZOLE` (`rock2_CHEMBL2104049`)
+- **Patent / FTO Landscape**: Dormant historical molecule (`CAS 51493-19-7`, `NSC289751`, `CID 5945828`, INN `Cinprazole`; ChEMBL `-prazole` stem). Note that all `5` EuropePMC patent hits (2006–2007) for `'cinprazole'` are machine-translation errors for *cinepazide* (`(E)-1-{4-[(3',4',5'-trimethoxycinnamoyl)]-1-piperazinyl}acetylpyrrolidine`). Historical CoM FTO is open, with zero active pipeline.
+- **>=70% ChEMBL Analog Selectivity**: Only `1` close analog (`CHEMBL2107169` `FUPRAZOLE`, `77.05%` similarity, `CAS 60248-23-9`, `max_phase = 2.0`), likewise carrying **`0` ChEMBL bioactivities** and zero `ROCK2` (`CHEMBL2973`) or `hERG` (`CHEMBL240`) evidence.
+- **PK / Oral Realism & MedChem Liabilities**: `oral=False` flag, **`ALogP = 5.14` (`Ro5 = 1`)**, **`QED = 0.3218`**, `RTB = 9`, `PSA = 41.37 A^2` (`HBD = 0`), **zero published human PK (`Cmax`, `t1/2`, `PPB`)**, and **no OpenMM MD**. The **`Ketone` (`MLSMR`)** beta-aminoketone risks retro-Michael elimination to vinyl phenyl ketone, while the cinnamylpiperazine amine + `ALogP 5.14` flags `hERG` risk.
+- **Required Counter-Screens & Verdict (`DOWNGRADE_RISK`)**: Before any advancement, requires `3x100 ps` OpenMM MD, `ROCK2` vs `ROCK1` `IC50`, `hERG` patch-clamp, and `GSH` reactivity trapping; severe MedChem/PK gaps justify downgrading.

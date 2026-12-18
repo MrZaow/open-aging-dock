@@ -1,0 +1,6 @@
+<!-- task_key=deep_red_team:rock2_CHEMBL2107772 | type=deep_red_team | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Deep Red-Team Audit — `RIMACALIB` (`rock2_CHEMBL2107772`)
+- **Patent / Clinical Asset Status**: **Discontinued** **Dainippon Sumitomo Pharma** asset (`SMP-114`, `CID 40486337`, `0` ChEMBL `>=70%` analogs); halted after failing a 24-week Phase 2 rheumatoid arthritis efficacy trial and withdrawn from active commercial pipeline.
+- **Structural Alerts & Kinase Confounder**: Although `1.639 A` MD (`-10.087 kcal/mol`, `Ro5=0`, `MW 394.45`, `ALogP 4.31`, `QED 0.5095`), ChEMBL flags **`imine[Dundee]`** and **`Imine 3[MLSMR]`** alerts on its morpholino-guanidine (`NC(=N)`) core. Acts as an ATP-competitive **`CaMKII` inhibitor (`IC50 ~1 uM` CaMKIIalpha to `~30 uM` CaMKIIgamma)** with poor kinome selectivity characterization and `0` `hERG`/`ROCK2` data.
+- **Verdict (`DOWNGRADE_RISK`)**: Discontinued RA asset burdened by imine structural alerts, `CaMKII` confounder, and unvalidated `ROCK2`/`hERG`.

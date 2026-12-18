@@ -1,0 +1,6 @@
+<!-- task_key=red_team_audit:rock2_CHEMBL4541964 | type=red_team_audit | verdict=NEEDS_COUNTER_SCREEN | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `rock2_CHEMBL4541964` (`ZATOLMILAST`)
+- **Verified hERG/CYP Safety vs Lipophilicity & Primary Target**: Passes `STABLE_BINDER` MD (`2.078 A`, `-9.916 kcal/mol`, `QED 0.5974`, `PSA 50.19 A^2`) with verified **`hERG IC50 > 10,000 nM`**, clean CYP margins (`CYP3A4 15 uM`, `2C19 43 uM`, `2C9 >51 uM`, `2D6 >100 uM`), and `88%` HLM/RLM stability. However, violates **`Ro5 = 1`** via high lipophilicity (**`ALogP = 5.64`**, `PPB = 99.5%`) and potently inhibits **`PDE4D` (`IC50 = 7.4–7.8 nM`** vs `PDE4B 2,013 nM`; `3` analogs `72.5–82.0%`).
+- **Clinical & Patent Context**: Phase 3 Fragile X trials (`EXPERIENCE-204/301`) missed primary cognitive endpoints (though 4-year OLE `EXPERIENCE-302` continues), carrying active Tetra/Shionogi CoM patents, PDE4 GI/emesis monitoring requirements, and zero `ROCK2` biochemical data.
+- **Verdict (`NEEDS_COUNTER_SCREEN`)**: Requires `ROCK2` `IC50` vs `7.4 nM PDE4D`, kinetic solubility at `ALogP 5.64`, and Shionogi FTO clearance.

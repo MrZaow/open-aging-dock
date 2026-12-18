@@ -1,0 +1,6 @@
+<!-- task_key=red_team_audit:rock2_CHEMBL4101487 | type=red_team_audit | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `rock2_CHEMBL4101487` (`GALICAFTOR`)
+- **Primary Target Dominance & Analog Series**: ChEMBL (`CHEMBL4101487`, `ABBV-2222`/`GLPG2222`, `CAS 1918143-53-9`, `CID 121301049`) establishes potent **`CFTR` (`CHEMBL4051`) modulation (`EC50 = 5.0 nM`, `87%` activation)**, with all `4` active `>=70%` analogs (`CHEMBL4558190` `0.5 nM`, `4066196` `9.0 nM`, `4093771` `75.0 nM`, `4074654` `450.0 nM`) locked onto `CFTR` vs `0` `ROCK2` or `hERG` data.
+- **Severe Ro5=2 & PK/IP Barriers**: Violates two Lipinski thresholds (**`Ro5 = 2`**: **`MW = 559.47 > 500`**, **`ALogP = 5.72 > 5`**, **`PSA = 103.32 A^2`**, **`QED = 0.3571`**), carries ChEMBL `oral=False` flag, high microsomal/hepatocyte `CL = 50–116.7 mL/min/kg` (`CHEMBL4020819`), **zero OpenMM MD**, and active **AbbVie/Galapagos** composition-of-matter IP (`USAN 2019`, Phase 2 `FLAMINGO` `NCT03119649` / `ALBATROSS`).
+- **Verdict (`DOWNGRADE_RISK`)**: Dual `Ro5=2` (`MW 559.5`, `ALogP 5.72`), `QED 0.357`, `5.0 nM` `CFTR` off-target dominance, zero MD, and proprietary AbbVie/Galapagos IP.

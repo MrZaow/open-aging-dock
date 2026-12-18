@@ -1,0 +1,6 @@
+<!-- task_key=deep_red_team:rock2_CHEMBL4748352 | type=deep_red_team | verdict=PATENT_BLOCK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Deep Red-Team Audit — `LXE-408` (`rock2_CHEMBL4748352`)
+- **Patent / FTO & Active Clinical Asset**: **Active proprietary composition-of-matter patent estate** assigned to **Novartis** and co-developed with **DNDi** in ongoing 2024–2026 Phase 2 clinical trials for visceral leishmaniasis (**`NCT05957978`** Ethiopia, India) and chronic Chagas disease (**`NCT06632600`**). Live ChEMBL maps `11` `>=70%` series analogs (`CHEMBL4794811` `100%`, `4756265` `85.7%`, `4754815` `84.5%`).
+- **Pharmacology & Off-Target Audit**: While `1.655 A` MD (`Ro5=0`, `hERG > 30 uM`, `BPR = 0.03`, `ERH = 0.27`, Ames/MN negative), it exhibits low `QED = 0.4439` (`5` aromatic rings), **`VMAT2` (`CHEMBL1893`) `61.0%` inhibition @ `10 uM`**, and `0` `ROCK2` assays.
+- **Verdict (`PATENT_BLOCK`)**: Active Novartis/DNDi clinical CoM estate blocking commercial FTO, plus `VMAT2` off-target flag.

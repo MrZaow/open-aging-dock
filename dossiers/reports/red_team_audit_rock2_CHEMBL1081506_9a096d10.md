@@ -1,0 +1,6 @@
+<!-- task_key=red_team_audit:rock2_CHEMBL1081506 | type=red_team_audit | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `rock2_CHEMBL1081506` (`TALNIFLUMATE`)
+- **Prodrug Cleavage & NSAID Liability**: Despite `STABLE_BINDER` MD (`1.061 A`, `-10.171 kcal/mol`, `QED 0.6141`, `hERG AC50 > 30,000 nM`, `BSEP > 1,000 uM`, `MRP2/3 > 133 uM`), `Talniflumate` (`CAS 66898-62-2`, `Somalgen`) is a **phthalidyl ester prodrug of `niflumic acid`** (`ALogP 4.87`, `xlogp 5.3`). Systemic esterases rapidly cleave the phthalidyl group, meaning: (1) the docked intact ester is pharmacologically transient in plasma/liver, and (2) released `niflumic acid` drives **systemic `COX-1/COX-2` NSAID GI ulceration, bleeding, and nephrotoxicity** plus marked food/antacid `Cmax` spikes.
+- **Promiscuity & Target Gap**: Live ChEMBL shows `0` non-self `>=70%` analogs, micromolar qHTS hits (`PMP22 7.2 uM`, `USP1 15.8 uM`, `CBFb/RUNX1 39.8 uM`), and zero `ROCK2` (`CHEMBL2973`) activity.
+- **Verdict (`DOWNGRADE_RISK`)**: Labile phthalidyl ester prodrug yielding chronic `COX-1/2` NSAID `niflumic acid` toxicity rather than durable intact `ROCK2` engagement.

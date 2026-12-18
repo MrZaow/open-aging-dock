@@ -1,0 +1,5 @@
+<!-- task_key=deep_red_team:rock2_CHEMBL372205 | type=deep_red_team | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Deep Red-Team Audit — `LECOZOTAN` (`rock2_CHEMBL372205`)
+- **Analog Series & Primary Confounder**: Discontinued Wyeth/Pfizer Phase 3 Alzheimer's candidate (`SRA-333`, `CAS 434283-16-6`, `PMID 40698876`). Live ChEMBL `>=70%` search flags **`8` tight analogs** (`76.7–100%`, e.g., `CHEMBL193206 Ki = 1.0 nM`, `CHEMBL371149 1.2 nM`) all locked onto **`5-HT1A` receptor antagonism (`Ki = 1.6 nM`, `IC50 = 25–42 nM`)**.
+- **Transporter & Validation Verdict (`DOWNGRADE_RISK`)**: Despite `1.126 A` MD and `Ro5=0` (`QED 0.530`), ChEMBL documents **`BSEP IC50 < 10,000 nM`** (cholestatic liver injury flag) and `PPB = 82.1–99.1%`, while both `hERG` (`CHEMBL240`) and `ROCK2` (`CHEMBL2973`) remain unverified.

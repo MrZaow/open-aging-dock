@@ -1,0 +1,5 @@
+<!-- task_key=deep_red_team:rock2_CHEMBL595573 | type=deep_red_team | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Deep Red-Team Audit — `MK-0557` (`rock2_CHEMBL595573`)
+- **Analog Series & CNS Confounder**: Discontinued Merck Phase 2/3 obesity candidate (`CAS 328232-95-7`, failed monotherapy weight-loss efficacy, `PMID 22445286`). Live ChEMBL `>=70%` search yields **`5` active `NPY5R` analogs** (`73.5–80.3%`, `0.8–2.3 nM`, plus `100%` tautomer `CHEMBL4591460`), confirming dominant **`NPY5R` antagonism (`IC50 = 1.26–2.1 nM`, `Ki = 1.6 nM`, `D3 Ki = 3,566 nM`)** with brain/CSF exposure (`2.15 nmol/g` / `0.152 uM`).
+- **Assay Gap Verdict (`DOWNGRADE_RISK`)**: Despite `2.137 A` MD and `QED 0.6719` (`Ro5=0`, `bbw=0`), nanomolar CNS `NPY5R` blockade plus zero `hERG` (`CHEMBL240`) or `ROCK2` (`CHEMBL2973`) evidence precludes confirmation.

@@ -1,0 +1,6 @@
+<!-- task_key=deep_red_team:rock2_CHEMBL5083170 | type=deep_red_team | verdict=PATENT_BLOCK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Deep Red-Team Audit — `INAXAPLIN` (`rock2_CHEMBL5083170`)
+- **Patent / FTO & Clinical Status**: Pivotal Vertex Pharmaceuticals Phase 2/3 asset (`VX-147`, `AMPLITUDE` FSGS trial, FDA BTD / EMA PRIME, `PMID 42709370`, `40837248`) explicitly protected by Vertex composition-of-matter patents (**`WO2020/131807`**) blocking unpartnered development.
+- **Analog Series & Safety Audit**: Clean physicochemical properties (`ALogP 2.16`, `PSA 94.22 A^2`, `Ro5=0`, `QED 0.5126`, `1.072 A` MD), **but** all **`14` live ChEMBL `>=70%` analogs** (`83.1–100%`, e.g., `CHEMBL4754532`, `CHEMBL5070148`) show potent **`APOL1` channel inhibition (`IC50 <= 250 nM`)**, and ChEMBL contains zero `hERG` (`CHEMBL240`) or `ROCK2` (`CHEMBL2973`) potency records.
+- **Verdict (`PATENT_BLOCK`)**: Active Vertex `WO2020/131807` CoM exclusivity alongside `<250 nM APOL1` primary pharmacology and missing `hERG`/`ROCK2` assays.

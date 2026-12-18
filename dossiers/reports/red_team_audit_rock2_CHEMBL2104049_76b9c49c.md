@@ -1,0 +1,6 @@
+<!-- task_key=red_team_audit:rock2_CHEMBL2104049 | type=red_team_audit | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `rock2_CHEMBL2104049` (`CINPRAZOLE`)
+- **MedChem & Physicochemical Failure**: Docking-only hit (`-10.445 kcal/mol`, **`0` OpenMM MD runs**). ChEMBL (`CHEMBL2104049`, `CID 5945828`, `NSC289751`, `CAS 51493-19-7`, `oral=False`) flags **`Ro5 = 1` (`ALogP = 5.14 > 5`)**, very low **`QED = 0.3218`**, high flexibility (`RTB = 9`, `4` aromatic rings), and low **`PSA = 41.37 A^2` (`HBD = 0`)**.
+- **Structural Alert & hERG/Pharmacological Void**: Triggers **`Ketone` (`MLSMR`)** on a beta-aminoketone (`O=C(CCn1...)c1ccccc1` susceptible to retro-Michael elimination / electrophilic reactivity), while combining lipophilicity (`ALogP 5.14`) with a basic cinnamylpiperazine amine (classic `hERG` pharmacophore). `0` ChEMBL bioactivities (`0` `ROCK2`/`hERG`), `1` dormant analog (`FUPRAZOLE` `CHEMBL2107169`, `77.05%`, `0` acts), and `5` EuropePMC hits are mistranslations of *cinepazide*.
+- **Verdict (`DOWNGRADE_RISK`)**: Unvalidated docking-only hit with `ALogP 5.14` (`Ro5=1`), `QED 0.322`, `Ketone` alert, and zero preclinical/clinical PK or `ROCK2`/`hERG` data.

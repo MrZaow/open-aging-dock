@@ -1,0 +1,6 @@
+<!-- task_key=red_team_audit:rock2_CHEMBL5083170 | type=red_team_audit | verdict=NEEDS_COUNTER_SCREEN | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `rock2_CHEMBL5083170` (`INAXAPLIN`)
+- **Favorable PK/MD vs Primary APOL1 Target & CoM Lock**: Achieves `STABLE_BINDER` MD (`1.072 A`, `-10.448 kcal/mol`, `QED 0.5126`, `ALogP 2.16`, `PSA 94.22 A^2`, `Ro5=0`, `bbw=0`). ChEMBL (`VX-147`) confirms **`APOL1` channel inhibition (`IC50 < 250 nM`)**, mirrored across `14` live `>=70%` analogs (`83.1–100%`, e.g., `CHEMBL4754532`, `CHEMBL5070148`) all hitting `APOL1 <= 250 nM`.
+- **Clinical & Patent Context**: Positive Phase 2/3 IDMC safety review advanced `45 mg QD` into Phase 3 `AMPLITUDE` FSGS and pediatric cohorts (`PMID 42709370`, `40837248`). However, **active Vertex CoM patents (`WO2020/131807`)** restrict unpartnered FTO, and ChEMBL lacks `hERG` (`CHEMBL240`) and `ROCK2` (`CHEMBL2973`) assays.
+- **Verdict (`NEEDS_COUNTER_SCREEN`)**: Requires `ROCK2` `IC50` (vs `ROCK1`), `hERG` patch-clamp, `APOL1` selectivity margin, and Vertex licensing/FTO.

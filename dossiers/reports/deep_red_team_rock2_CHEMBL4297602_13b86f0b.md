@@ -1,0 +1,5 @@
+<!-- task_key=deep_red_team:rock2_CHEMBL4297602 | type=deep_red_team | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Deep Red-Team Audit — `MIRICORILANT` (`rock2_CHEMBL4297602`)
+- **Patent / FTO & Analog Series**: Active Corcept Therapeutics CoM-patented `GR/MR` modulator (`CORT118335`, `CAS 1400902-13-7`); **`3` ChEMBL `>=70%` analogs** (`71.7–72.9%`, `CHEMBL2204038/39/40`) confirm potent **`Glucocorticoid receptor (GR)` `Ki = 3–44 nM`**.
+- **Hepatotoxicity Verdict (`DOWNGRADE_RISK`)**: Violates **`Ro5 = 1`** (`ALogP = 5.11`, `xlogp = 5.2`), and daily Phase 2 NASH dosing (`600–900 mg`) was **suspended due to `ALT`/`AST` liver transaminase elevations in `4/5` patients**, requiring low-dose intermittent `MONARCH` redesign (`PMID 42929711`, `42976977`), with zero `hERG` (`CHEMBL240`) or `ROCK2` data.

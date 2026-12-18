@@ -1,0 +1,7 @@
+<!-- task_key=deep_red_team:rock2_CHEMBL2218904 | type=deep_red_team | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Deep Red-Team Audit — `LORPIPRAZOLE` (`rock2_CHEMBL2218904`)
+- **Patent / FTO Landscape**: Dormant off-patent historical SARI anxiolytic/antidepressant (`CAS 108785-69-9`, `CID 13748845`, Angelini/European trazodone-class series; anomalous ChEMBL `-prazole` stem tag). Zero active clinical trials or proprietary patent barriers.
+- **>=70% ChEMBL Analog Selectivity & Off-Target Risk**: `0` `>=70%` ChEMBL analogs and `0` direct ChEMBL bioactivities. However, EuropePMC `PMID 35881145` (2023) explicitly highlights **lorpiprazole** alongside trazodone as a **serotonin antagonist and reuptake inhibitor (SARI)** exhibiting *'daunting side effects'* (`5-HT2A/2C`, `alpha-1` adrenergic orthostasis, `H1` sedation, `SERT`), plus m-CF3-phenylpiperazine `CYP`/hepatotoxicity class risk.
+- **PK / Oral Realism & MD**: `STABLE_BINDER` on **`1x50 ps` MD only** (`1.871 A`, `100%` persistence, `-10.325 kcal/mol`, `MM-int = -39.92 kcal/mol`; un-replicated), `Ro5 = 0` (`MW = 405.47`, `ALogP = 3.56`, **`QED = 0.7797`**, `0` alerts), **but** `oral=False` flag, low **`PSA = 37.19 A^2` (`HBD = 0`)** driving CNS penetration, and **zero human clinical PK (`Cmax`, `t1/2`, `PPB`)**.
+- **Required Counter-Screens & Verdict (`DOWNGRADE_RISK`)**: Requires `3x100 ps` MD replication, `ROCK2` vs `ROCK1` `IC50`, `hERG` (`CHEMBL240`) patch-clamp, `5-HT2A`/`alpha1`/`H1`/`SERT` panel, and human hepatocyte `CYP3A4`/reactive-metabolite screen.

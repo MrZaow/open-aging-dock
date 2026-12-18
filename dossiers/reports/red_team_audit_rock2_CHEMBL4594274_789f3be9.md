@@ -1,0 +1,6 @@
+<!-- task_key=red_team_audit:rock2_CHEMBL4594274 | type=red_team_audit | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `rock2_CHEMBL4594274` (`POSENACAFTOR`)
+- **Severe Lipophilicity & Poor Drug-Likeness**: Despite achieving the tightest Wave A OpenMM MD (`0.812 A`, `-9.872 kcal/mol`, `PSA 81.79 A^2`, `bbw=0`), ChEMBL (`PTI-801`, `CAS 2095064-05-2`) reveals extreme lipophilicity (**`ALogP = 6.16`**, `xlogp = 5.5`, **`Ro5 = 1`**) and low **`QED = 0.3963` (`<0.40`)**, predicting poor aqueous kinetic solubility, high nonspecific plasma binding, and CYP metabolic liability.
+- **Total Target & Safety Data Void**: Live ChEMBL contains **`0` non-self `>=70%` analogs**, **`0` bioactivity records**, and **`0` `hERG` (`CHEMBL240`) records**. Proteostasis shelved `PTI-801` after Phase 2 CFTR combination trials (`PMID 38336013`), leaving zero `ROCK2` potency evidence.
+- **Verdict (`DOWNGRADE_RISK`)**: Extreme `ALogP 6.16` (`Ro5=1`), `QED 0.396`, shelved CFTR mechanism, and complete absence of `hERG`/`ROCK2` assay data.

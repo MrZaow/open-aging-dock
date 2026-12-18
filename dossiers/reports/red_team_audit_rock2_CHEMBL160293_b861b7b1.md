@@ -1,0 +1,6 @@
+<!-- task_key=red_team_audit:rock2_CHEMBL160293 | type=red_team_audit | verdict=NEEDS_COUNTER_SCREEN | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `rock2_CHEMBL160293` (`AMESERGIDE`)
+- **Sub-Nanomolar 5-HT2 Antagonism & Low PSA**: Holds `STABLE_BINDER` MD (`1.170 A`, `-10.677 kcal/mol`, `QED 0.8254`, `Ro5=0`, `bbw=0`), **but** ChEMBL (`LY-237733`) confirms sub-nanomolar **`5-HT2` antagonism (`-Log KB = 9.67`, `KB ~ 0.21 nM`)** shared across `14` live `>=70%` analogs (`74.2–98.2%`, e.g., `CHEMBL346821 -Log KB = 10.33`, `CHEMBL350004 9.8`). Combines **low `PSA = 37.27 A^2`** and **`ALogP = 4.63`**, predicting high CNS exposure.
+- **Ergoline Nuance & Data Gaps**: Unlike valvulopathic ergot `5-HT2B` *agonists*, amesergide is a `5-HT2A/2B/2C` *antagonist*, avoiding pro-fibrotic valve agonism (`PMID 15377745`, `9864262`). However, Eli Lilly discontinued Phase 2 trials and both `hERG` (`CHEMBL240`) and `ROCK2` (`CHEMBL2973`) assays are missing.
+- **Verdict (`NEEDS_COUNTER_SCREEN`)**: Requires `ROCK2` `IC50` (vs `ROCK1`), `hERG` patch-clamp, and `0.21 nM` `5-HT2` / monoamine panel selectivity.

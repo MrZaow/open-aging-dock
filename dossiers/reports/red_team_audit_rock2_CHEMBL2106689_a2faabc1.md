@@ -1,0 +1,6 @@
+<!-- task_key=red_team_audit:rock2_CHEMBL2106689 | type=red_team_audit | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `rock2_CHEMBL2106689` (`GLISINDAMIDE`)
+- **Severe Sulfonylurea Hypoglycemia Liability**: Although `STABLE_BINDER` MD passes (`1.157 A`, `-10.261 kcal/mol`, `QED 0.5815`, `ALogP 2.92`, `PSA 124.68 A^2`, `Ro5=0`), `Glisindamide` (`CAS 71010-45-2`) is an **arylsulfonylurea insulin secretagogue** acting via pancreatic beta-cell **`SUR1`/`KATP` channel closure**, causing glucose-independent insulin release and **severe prolonged hypoglycemia** in non-diabetic/elderly populations.
+- **Complete Literature & Assay Void**: Live PubMed/EuropePMC searches return **`0` citations** (`hitCount = 0`), and live ChEMBL contains **`0` non-self `>=70%` analogs**, **`0` bioactivity records**, and **`0` `hERG` (`CHEMBL240`) or `ROCK2` records**.
+- **Verdict (`DOWNGRADE_RISK`)**: Abandoned `SUR1` sulfonylurea carrying unacceptable hypoglycemia toxicity and zero published human safety/PK or `ROCK2` evidence.

@@ -1,0 +1,7 @@
+<!-- task_key=deep_red_team:rock2_CHEMBL2105913 | type=deep_red_team | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Deep Red-Team Audit — `BARMASTINE` (`rock2_CHEMBL2105913`)
+- **Patent / FTO Landscape**: Dormant 1991 Janssen investigational H1 antihistamine **`R-57959`** (`R 57959`, `CAS 99156-66-8`, `CID 71300`, `USAN 1991`, never commercialized). >35-year-old historical CoM; clean off-patent FTO.
+- **>=70% ChEMBL Analog Selectivity & Class Cardiotoxicity**: `0` `>=70%` ChEMBL analogs; ChEMBL lists only inactive `SARS-CoV-2 IC50 > 19.95–20 uM` (`PMID 41210757`/`42207497` are virtual docking mentions). Shares the **astemizole-class `4-aminopiperidine + imidazo[4,5-b]pyridine` H1 pharmacophore**, notorious for potent **`hERG` (`KCNH2`) blockade and QT/torsades de pointes liability**, plus furan-ring (`3-furfuryl`) CYP bioactivation risk.
+- **PK / Oral Realism & MD**: `STABLE_BINDER` on **`1x50 ps` MD only** (`1.983 A`, `100%` persistence, `-9.985 kcal/mol`, `MM-int = -40.25 kcal/mol`), `Ro5 = 0` (`MW = 483.58`, `ALogP = 3.51`, `PSA = 93.49 A^2`), **but** poor **`QED = 0.3786`** (`5` aromatic rings, `HBA = 9`, `RTB = 7`), `oral=False` flag, and **zero human clinical PK (`Cmax`, `t1/2`, `PPB`)**.
+- **Required Counter-Screens & Verdict (`DOWNGRADE_RISK`)**: Mandatory **`hERG` (`CHEMBL240`) patch-clamp**, `ROCK2` vs `ROCK1` `IC50`, `H1`/muscarinic panel, furan `GSH`-trapping assay, and `3x100 ps` MD replication.

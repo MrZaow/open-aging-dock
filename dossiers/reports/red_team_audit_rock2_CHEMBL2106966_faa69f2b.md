@@ -1,0 +1,6 @@
+<!-- task_key=red_team_audit:rock2_CHEMBL2106966 | type=red_team_audit | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `rock2_CHEMBL2106966` (`PIKETOPROFEN`)
+- **Topical Route Limitation & NSAID Liability**: Despite `STABLE_BINDER` MD (`1.085 A`, `-9.903 kcal/mol`, `QED 0.6996`, `ALogP 4.36`, `PSA 59.06 A^2`, `Ro5=0`), `Piketoprofen` (`Calmatel`, `CAS 60576-13-8`) is marketed exclusively as a **topical cream/gel NSAID** (ketoprofen picolinamide) specifically to limit systemic absorption. Oral systemic dosing lacks chronic human PK validation, risks amide cleavage to `ketoprofen` (**`COX-1/2` GI ulceration and renal injury**), and carries clinical **photocontact dermatitis** (`PMID 18186752`).
+- **Target & Safety Gaps**: Live ChEMBL records `0` non-self `>=70%` analogs, partial `HDAC6` enzymatic inhibition (`39.1%`), and zero `hERG` (`CHEMBL240`) or `ROCK2` (`CHEMBL2973`) potency.
+- **Verdict (`DOWNGRADE_RISK`)**: Topical-only ketoprofen amide NSAID unsuited to chronic oral systemic `ROCK2` therapy.

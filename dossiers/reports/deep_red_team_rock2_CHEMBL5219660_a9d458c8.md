@@ -1,0 +1,5 @@
+<!-- task_key=deep_red_team:rock2_CHEMBL5219660 | type=deep_red_team | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Deep Red-Team Audit — `JT-001` (`rock2_CHEMBL5219660`)
+- **FTO, Synonym Collision & Analog Series**: `Phase 3`/`SARS` metadata stems from unrelated nucleoside `VV116/JT001`. Live ChEMBL (`CAS 2238819-65-1`, `CHEMBL5214989`, `PMID 36279149`) confirms Jecure/Genentech's `hexahydro-s-indacen-4-yl` **sulfonylurea `NLRP3` inhibitor** (`IC50 = 63 nM` PBMC, `1,210 nM` whole blood; `96.1%` analog `CHEMBL5418177 THP-1 IC50 = 200 nM`) under Roche/Genentech CoM patents.
+- **Clinical DILI & PK Verdict (`DOWNGRADE_RISK`)**: Despite `1.802 A` MD and `hERG 4.1%/9.7%`, `PMID 36279149` flags series preclinical safety obstacles, clinical successor **`GDC-2394` was halted in Phase 1 by Grade 4 DILI** (`PMID 37350225`), monkey oral `F = 17%` (`T1/2 = 1.1–1.9 h`), and `ROCK2` potency is unverified.

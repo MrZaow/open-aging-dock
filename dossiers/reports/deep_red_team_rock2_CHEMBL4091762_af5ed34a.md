@@ -1,0 +1,6 @@
+<!-- task_key=deep_red_team:rock2_CHEMBL4091762 | type=deep_red_team | verdict=PATENT_BLOCK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Deep Red-Team Audit — `CABAMIQUINE` (`rock2_CHEMBL4091762`)
+- **Patent / FTO & Active Clinical Asset**: **Active proprietary composition-of-matter asset (`M5717` / `DDD107498`, `CAS 1469439-69-7`, `CID 71748268`)** discovered by Univ. of Dundee/MMV and actively developed by **Merck KGaA** (completed 2024 `CAPTURE-1 NCT05689047` & `CAPTURE-2 NCT05974267` Phase 2a trials advancing toward Phase 2b). Live ChEMBL finds `24` `>=70%` analogs (`CHEMBL4765126` `96.7%`, `4754403` `94.9%`, `5177195` `88.3%`).
+- **Selectivity & PK/Safety**: Despite `1.323 A` MD (`-9.896 kcal/mol`, `Ro5=0`, `QED 0.5804`), ChEMBL documents `0.13-0.22 nM` *P. falciparum* `eEF2` potency, **`hERG IC50 = 16,000 nM`**, **`MRC5 EC50 = 24,000 nM`**, **`L6 IC50 = 28,470 nM`**, and `0` `ROCK2` data.
+- **Verdict (`PATENT_BLOCK`)**: Active Merck KGaA clinical CoM estate plus `16 uM` `hERG` / `24 uM` cytotoxicity margin barrier.

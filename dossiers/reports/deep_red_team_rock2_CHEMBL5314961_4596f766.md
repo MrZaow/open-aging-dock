@@ -1,0 +1,5 @@
+<!-- task_key=deep_red_team:rock2_CHEMBL5314961 | type=deep_red_team | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Deep Red-Team Audit — `OCEDURENONE` (`rock2_CHEMBL5314961`)
+- **Patent / FTO & Analog Audit**: Nonsteroidal mineralocorticoid receptor antagonist (`KBP-5074`, `CAS 1359969-24-6`) covered by KBP/Novo Nordisk CoM patent **`US9468635B2`**. Live ChEMBL returns **`0` non-self `>=70%` analogs**, **`0` bioactivity records**, and **`0` `hERG` (`CHEMBL240`) records**.
+- **Clinical Failure & PK Verdict (`DOWNGRADE_RISK`)**: Violates **`Ro5 = 1`** (`MW = 504.03`, `ALogP = 4.55`), and Novo Nordisk terminated the pivotal **Phase 3 `CLARION-CKD` (`NCT04968184`) trial for futility in June 2024** (`PMID 42610396`), truncating long-term Phase 3 MRA **hyperkalemia** safety datasets alongside zero `ROCK2` (`CHEMBL2973`) potency.

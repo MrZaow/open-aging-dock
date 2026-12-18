@@ -1,0 +1,6 @@
+<!-- task_key=deep_red_team:rock2_CHEMBL5095105 | type=deep_red_team | verdict=PATENT_BLOCK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Deep Red-Team Audit — `LORUNDROSTAT` (`rock2_CHEMBL5095105`)
+- **Patent / FTO & Clinical Status**: Active Mineralys Therapeutics Phase 3 asset (`MLS-101` / `MT-4129`, `CAS 1820940-17-7`, `Launch-HTN`, `PMID 43093363`, `43091628`) protected by active composition-of-matter, dosing, and cardiovascular/renal method patents blocking unpartnered FTO.
+- **Analog Series & Endocrine Safety Audit**: Live ChEMBL `>=70%` search returns **`6` active analogs** (`70.3–81.0%`, `CHEMBL5892038 IC50 = 6.3 nM` to `CHEMBL5835367 17.0 nM`) all locked onto **`CYP11B2` aldosterone synthase (`IC50 = 9.0 nM`)**. Despite clean `QED 0.6865` (`ALogP 1.53`, `PSA 103.35 A^2`, `Ro5=0`, `2.032 A` MD), chronic aldosterone suppression increases **hyperkalemia and hyponatremia** risk requiring electrolyte/eGFR monitoring, and ChEMBL lacks `hERG` (`CHEMBL240`) and `ROCK2` (`CHEMBL2973`) assays.
+- **Verdict (`PATENT_BLOCK`)**: Active Mineralys CoM patent lock paired with `9.0 nM CYP11B2` electrolyte liability and missing `hERG`/`ROCK2` validation.

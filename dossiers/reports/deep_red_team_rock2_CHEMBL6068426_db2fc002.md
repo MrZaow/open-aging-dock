@@ -1,0 +1,6 @@
+<!-- task_key=deep_red_team:rock2_CHEMBL6068426 | type=deep_red_team | verdict=PATENT_BLOCK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Deep Red-Team Audit — `DELOCAMTEN` (`rock2_CHEMBL6068426`)
+- **Patent / FTO & Active Clinical Asset**: **Active proprietary composition-of-matter & method-of-use patent estate** discovered by **MyoKardia** and actively developed by **Bristol Myers Squibb** (`MYK-224` / `BMS-986435`, `CAS 2417411-02-8`, `CID 146586175`, `0` ChEMBL `>=70%` analogs). Currently active in **`AURORA-HFpEF` (`NCT06122779`)** and 2024–2025 BMS Phase 1 PK/bioavailability studies (`NCT06577259`, `NCT06476821`, `NCT07226817`, `NCT07248839`).
+- **Mechanism & Safety Liability**: Despite clean `1.530 A` MD (`Ro5=0`, `QED 0.8427`, `ALogP 2.38`), it is a potent **cardiac myosin (`MYH6`/`MYH7`) ATPase inhibitor** carrying class risk of **excessive LVEF reduction / systolic heart failure** without echo monitoring, with `0` `ROCK2`/`hERG` data.
+- **Verdict (`PATENT_BLOCK`)**: Active BMS/MyoKardia clinical CoM block plus cardiac myosin LVEF-suppression risk.

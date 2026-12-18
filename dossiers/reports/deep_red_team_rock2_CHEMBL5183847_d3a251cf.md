@@ -1,0 +1,5 @@
+<!-- task_key=deep_red_team:rock2_CHEMBL5183847 | type=deep_red_team | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Deep Red-Team Audit — `ENSITRELVIR` (`rock2_CHEMBL5183847`)
+- **Patent / FTO & Drug-Likeness**: Approved SARS-CoV-2 3CLpro inhibitor (`S-217622`, `IC50 = 10–13 nM`, `6` ChEMBL analogs `70.1–74.0%`, active Shionogi CoM patents). Despite `1.530 A` MD, fails lead-like cutoffs (**`QED = 0.3464`**, **`Ro5 = 1`**, `MW = 531.89`, `HBA = 10`, `PSA = 120.68 A^2`).
+- **Chronic Safety Verdict (`DOWNGRADE_RISK`)**: Clinical DDI trials (`PMID 41915378`, `40599489`, `39844338`) confirm **strong `CYP3A4` inhibition** causing contraindications with narrow-therapeutic-index `CYP3A` substrates; reproductive toxicology shows **embryofetal teratogenicity** (contraindicated in pregnancy); ChEMBL `hERG` (`CHEMBL240`) value is missing (`None`), and `ROCK2` activity is zero.
