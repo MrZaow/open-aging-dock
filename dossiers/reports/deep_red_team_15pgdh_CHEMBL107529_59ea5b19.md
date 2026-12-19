@@ -1,0 +1,8 @@
+<!-- task_key=deep_red_team:15pgdh_CHEMBL107529 | type=deep_red_team | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Deep Red-Team Audit — `15pgdh_CHEMBL107529` (`parent = CHEMBL107529`)
+- **Patent / FTO & Clinical Status**: `PubChem CID 9995378`, **`0` patent xrefs**; `pref_name = None`, `max_phase = None`, `mechanisms = 0`, `indications = 0` (unnamed catalog compound; EuropePMC not triggered). Direct `15-PGDH` bioactivity records: `0`; `hERG` (`CHEMBL240`) records: `0`.
+- **Physicochemical, MD & Structural Alerts**: `MW = 307.40`, `ALogP = 3.98`, `PSA = 34.20 A^2` (PubChem `TPSA = 34.2 A^2`, `XLogP = 2.7`), `HBD 0 / HBA 4`, `RTB 4`, `Ro5 = 0`, `QED = 0.73`. `0` ChEMBL structural alerts. Docking/MD: `-9.846 kcal/mol` docking with `STABLE_BINDER` OpenMM MD (`mean RMSD = 1.649 A`, contacts: `ALA140_A, GLN148_A, GLY184_A, ILE190_A, LEU139_A, LEU191_A, MET143_A, MET213_A, NAD302_A, PHE185_A`).
+- **ChEMBL Pharmacology (`5` total) & `>=70%` Analogs**: Direct hits: `D(4) dopamine receptor` (`Ki = 130.0 nM`); `D(2) dopamine receptor` (`Ki = 3200.0 nM`); `D(2) dopamine receptor` (`Ki = 3400.0 nM`); `D(3) dopamine receptor` (`Ki = 6800.0 nM`). **`0` non-self ChEMBL `>=70%` analogs**.
+- **Red-Team Assessment**: Potent human **`D(4) dopamine receptor` (`CHEMBL219`) primary pharmacology (`Ki = 130.0 nM`, `pChEMBL = 6.89`, `PMID 10560741`)** alongside **`D2S/D2L` (`Ki = 3,200–3,400 nM`)** and **`D3` (`Ki = 6,800 nM`)** binding. Its basic `N-benzylpiperidine` coupled with low **`PSA = 34.20 A^2`** and `ALogP = 3.98` drives CNS penetration and unscreened **`hERG` (`CHEMBL240`)** liability (`0` `15-PGDH` data).
+- **Verdict (`DOWNGRADE_RISK`)**: Deprioritize (`130 nM` human `D4` CNS confounder + basic `N-benzylpiperidine` `hERG` risk).

@@ -1,0 +1,8 @@
+<!-- task_key=deep_red_team:15pgdh_CHEMBL16202 | type=deep_red_team | verdict=CONFIRMED | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Deep Red-Team Audit — `15pgdh_CHEMBL16202` (`parent = CHEMBL16202`)
+- **Patent / FTO & Clinical Status**: `PubChem CID 13615451`, **`0` patent xrefs**; `pref_name = None`, `max_phase = None`, `mechanisms = 0`, `indications = 0` (unnamed/non-clinical compound; EuropePMC not triggered). Direct `15-PGDH` bioactivity records: `0`; `hERG` (`CHEMBL240`) records: `0`.
+- **Physicochemical, MD & Structural Alerts**: `MW = 236.27`, `ALogP = 3.38`, `PSA = 30.21 A^2`, `HBD 0 / HBA 2`, `RTB 2`, `Ro5 = 0`, `QED = 0.68`. `0` ChEMBL structural alerts. Docking/MD: `-10.185 kcal/mol` docking with `STABLE_BINDER` OpenMM MD (`mean RMSD = 2.248 A`, contacts: `ALA140_A, GLN148_A, GLY184_A, ILE190_A, ILE194_A, LEU139_A, LEU191_A, NAD302_A, PHE185_A, SER138_A`).
+- **ChEMBL Pharmacology (`2` total) & Analogs**: Direct hits: `Chymotrypsin-C` (`Ki = 267000.0 nM`); `Chymotrypsin-C` (`kinact qualitative`). **`0` non-self ChEMBL `>=70%` analogs**.
+- **Red-Team Assessment**: Fragment-like whitespace starter (`MW = 236.27`, `ALogP = 3.38`, `Ro5 = 0`, `QED = 0.68`, **`0` patents**, **`0` structural alerts**, **`0` ChEMBL `>=70%` analogs**). Recorded `Chymotrypsin-C` screen (`PMID 3806568`) is nearly inert (**`Ki = 267,000.0 nM`**). Because `2-pyrones` were explored for serine-protease acylation and `PSA = 30.21 A^2` is low, require `SER138` reversibility/MS, `hERG`, and polar-SAR expansion.
+- **Verdict (`CONFIRMED`)**: Advance fragment starter to `15-PGDH IC50` (+ intact-MS reversibility & `hERG`).

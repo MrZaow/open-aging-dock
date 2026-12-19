@@ -1,0 +1,8 @@
+<!-- task_key=deep_red_team:15pgdh_CHEMBL43052 | type=deep_red_team | verdict=CONFIRMED | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Deep Red-Team Audit — `15pgdh_CHEMBL43052` (`parent = CHEMBL43052`)
+- **Patent / FTO & Clinical Status**: `PubChem CID 10246060`, **`0` patent xrefs**; `pref_name = None`, `max_phase = None`, `mechanisms = 0`, `indications = 0` (unnamed/non-clinical compound; EuropePMC not triggered). Direct `15-PGDH` bioactivity records: `0`; `hERG` (`CHEMBL240`) records: `0`.
+- **Physicochemical, MD & Structural Alerts**: `MW = 330.38`, `ALogP = 4.97`, `PSA = 46.53 A^2`, `HBD 1 / HBA 2`, `RTB 5`, `Ro5 = 0`, `QED = 0.72`. `0` ChEMBL structural alerts. Docking/MD: `-10.459 kcal/mol` docking with `STABLE_BINDER` OpenMM MD (`mean RMSD = 2.361 A`, contacts: `GLN148_A, GLY184_A, ILE210_A, LEU139_A, MET213_A, NAD301_A, PHE185_A, SER138_A, SER248_A, THR246_A`).
+- **ChEMBL Pharmacology (`1` total) & Analogs**: Direct hits: `Homo sapiens` (`IC50 = 31000.0 nM`). **`4` non-self ChEMBL `>=70%` analog(s)**; top 2: `CHEMBL296217` (`89.7%`): `Homo sapiens` `IC50 = 13800.0 nM` | `CHEMBL43492` (`89.7%`): `Homo sapiens` `IC50 = 6600.0 nM`.
+- **Red-Team Assessment**: FTO-clean (`0` PubChem patents), **`0` structural alerts**, `Ro5 = 0` (`QED = 0.72`), and weak cellular bioactivity (**`Homo sapiens` neutrophil adhesion `IC50 = 31,000.0 nM`**, `pChEMBL = 4.51`, `PMID 7752189`; analogs `CHEMBL296217` `13,800 nM`, `CHEMBL43492` `6,600 nM`). Carboxylic acid mitigates `hERG`, though borderline `ALogP = 4.97` from the tricyclic fluorene warrants polar-core SAR (`15-PGDH` + `PPAR`/`COX`/`hERG`).
+- **Verdict (`CONFIRMED`)**: Advance to `15-PGDH IC50` (+ `COX`/`PPAR`/`hERG` & lower-LogP fluorene replacements).

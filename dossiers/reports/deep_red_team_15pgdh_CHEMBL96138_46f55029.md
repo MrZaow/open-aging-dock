@@ -1,0 +1,8 @@
+<!-- task_key=deep_red_team:15pgdh_CHEMBL96138 | type=deep_red_team | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Deep Red-Team Audit — `15pgdh_CHEMBL96138` (`parent = CHEMBL96138`)
+- **Patent / FTO & Clinical Status**: `PubChem CID 136110895`, **`0` patent xrefs**; `pref_name = None`, `max_phase = None`, `mechanisms = 0`, `indications = 0` (unnamed/non-clinical compound; EuropePMC not triggered). Direct `15-PGDH` bioactivity records: `0`; `hERG` (`CHEMBL240`) records: `0`.
+- **Physicochemical, MD & Structural Alerts**: `MW = 410.52`, `ALogP = 4.76`, `PSA = 65.85 A^2`, `HBD 2 / HBA 3`, `RTB 5`, `Ro5 = 0`, `QED = 0.64`. **`1` ChEMBL structural alert(s)**: `imine [Dundee]`. Docking/MD: `-10.027 kcal/mol` docking with `STABLE_BINDER` OpenMM MD (`mean RMSD = 2.622 A`, contacts: `GLN147_A, GLN148_A, GLY184_A, ILE190_A, LEU139_A, MET143_A, MET213_A, NAD301_A, PHE185_A, PRO144_A`).
+- **ChEMBL Pharmacology (`1` total) & Analogs**: Direct hits: `C3a anaphylatoxin chemotactic receptor` (`IC50 = 32000.0 nM`). **`0` non-self ChEMBL `>=70%` analogs**.
+- **Red-Team Assessment**: Flags **`imine [Dundee]`** alert on an exocyclic diiminoisoindoline (`PMID 11597407`, same chemotype as `CHEMBL97303`) prone to E/Z tautomerism, amidine hydrolysis, and basic-amine `hERG` risk at **`ALogP = 4.76`** (`MW = 410.52`), alongside `2.622 A` MD RMSD, **`C3aR IC50 = 32,000.0 nM`** (`pChEMBL = 4.50`), `0` `>=70%` analogs, and `0` `15-PGDH`/`hERG` data.
+- **Verdict (`DOWNGRADE_RISK`)**: Deprioritize (`imine [Dundee]` stability risk, `ALogP 4.76`, `C3aR` series, `2.622 A` MD).

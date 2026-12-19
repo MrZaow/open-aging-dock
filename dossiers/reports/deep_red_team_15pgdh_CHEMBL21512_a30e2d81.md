@@ -1,0 +1,8 @@
+<!-- task_key=deep_red_team:15pgdh_CHEMBL21512 | type=deep_red_team | verdict=CONFIRMED | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Deep Red-Team Audit — `15pgdh_CHEMBL21512` (`parent = CHEMBL21512`)
+- **Patent / FTO & Clinical Status**: `PubChem CID 44274607`, **`0` patent xrefs**; `pref_name = None`, `max_phase = None`, `mechanisms = 0`, `indications = 0` (unnamed/non-clinical compound; EuropePMC not triggered). Direct `15-PGDH` bioactivity records: `0`; `hERG` (`CHEMBL240`) records: `0`.
+- **Physicochemical, MD & Structural Alerts**: `MW = 322.43`, `ALogP = 4.47`, `PSA = 34.14 A^2`, `HBD 0 / HBA 2`, `RTB 5`, `Ro5 = 0`, `QED = 0.69`. `0` ChEMBL structural alerts. Docking/MD: `-9.925 kcal/mol` docking with `STABLE_BINDER` OpenMM MD (`mean RMSD = 1.93 A`, contacts: `ALA140_A, ASN95_A, GLN147_A, GLN148_A, GLY184_A, ILE190_A, ILE194_A, ILE210_A, LEU139_A, LEU191_A`).
+- **ChEMBL Pharmacology (`6` total) & Analogs**: Direct hits: `Trichophyton benhamiae` (`MIC > 100.0 ug.mL-1`); `Epidermophyton floccosum` (`MIC > 100.0 ug.mL-1`); `Microsporum canis` (`MIC > 100.0 ug.mL-1`); `Aspergillus fumigatus` (`MIC > 100.0 ug.mL-1`). **`0` non-self ChEMBL `>=70%` analogs**.
+- **Red-Team Assessment**: Full FTO whitespace (**`0` PubChem patents**, **`0` ChEMBL `>=70%` analogs**), **`0` structural alerts**, `Ro5 = 0` (`MW = 322.43`, `ALogP = 4.47`, `QED = 0.69`), and inactive across all `6` ChEMBL antifungal assays (`MIC > 100.0 ug/mL`, `PMID 3510297`). Monitor low `PSA = 34.14 A^2` (CYP/`hERG`/solubility) and allylic sulfone reactivity/metabolic stability alongside `15-PGDH` testing.
+- **Verdict (`CONFIRMED`)**: Advance whitespace scaffold to `15-PGDH IC50` (+ GSH stability & `hERG`).

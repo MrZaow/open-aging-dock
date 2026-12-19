@@ -1,0 +1,8 @@
+<!-- task_key=deep_red_team:15pgdh_CHEMBL31015 | type=deep_red_team | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Deep Red-Team Audit — `15pgdh_CHEMBL31015` (`parent = CHEMBL31015`)
+- **Patent / FTO & Clinical Status**: `PubChem CID 44280287`, **`0` patent xrefs**; `pref_name = None`, `max_phase = None`, `mechanisms = 0`, `indications = 0` (unnamed catalog compound; EuropePMC not triggered). Direct `15-PGDH` bioactivity records: `0`; `hERG` (`CHEMBL240`) records: `0`.
+- **Physicochemical, MD & Structural Alerts**: `MW = 413.48`, `ALogP = 3.50`, `PSA = 89.54 A^2` (PubChem `TPSA = 123 A^2`, `XLogP = 3.9`), `HBD 1 / HBA 6`, `RTB 5`, `Ro5 = 0`, `QED = 0.69`. **`1` ChEMBL structural alert(s)**: `thioester [Dundee]`. Docking/MD: `-9.789 kcal/mol` docking with `STABLE_BINDER` OpenMM MD (`mean RMSD = 1.881 A`, contacts: `GLN148_A, GLY184_A, LEU139_A, MET143_A, NAD302_A, PHE185_A, PRO183_A, SER138_A, THR246_A, TYR217_A`).
+- **ChEMBL Pharmacology (`1` total) & `>=70%` Analogs**: Direct hits: `Mus musculus` (`Decrease qualitative`). **`0` non-self ChEMBL `>=70%` analogs**.
+- **Red-Team Assessment**: Triggers **`thioester [Dundee]`** structural alert on an acidic/enolizable `5-(naphthalen-2-ylsulfonyl)-1,3-thiazolidine-2,4-dione` core prone to hydrolytic/redox instability and TZD promiscuity, paired with high **PubChem `TPSA = 123.0 A^2`** (ChEMBL `PSA = 89.54 A^2`). Only ChEMBL data is qualitative mouse blood-glucose lowering (`PMID 2329563`), indicating unscreened metabolic/PPAR off-target risk alongside `0` `15-PGDH`/`hERG` data.
+- **Verdict (`DOWNGRADE_RISK`)**: Deprioritize labile sulfonyl-TZD (`thioester` alert + `123 A^2` PubChem TPSA + metabolic confounder).
