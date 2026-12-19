@@ -1,0 +1,10 @@
+<!-- task_key=deep_red_team:cd38_CHEMBL4436464 | type=deep_red_team | verdict=CONFIRMED | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Deep Red-Team Audit — `CHEMBL4436464` (`cd38_CHEMBL4436464`)
+- **Identity, Patent / FTO & Structure**: Resolved to ChEMBL parent **`CHEMBL4436464`** (`mol_id = CHEMBL4436464`, `PubChem CID 20882182`, `phase = Catalog`, `max_phase = None`), with `0` PubChem patent xrefs and `0` other ChEMBL molecules at `>=70%` Tanimoto similarity.
+- **Physicochemical & Structural Alerts**: `MW = 405.45`, `ALogP = 3.40`, `PSA = 74.61 A^2`, `HBD 1 / HBA 6`, `RTB = 4`, `Ro5 = 0`, `QED = 0.72`; `0` structural alerts.
+- **Docking, MD & Pocket Contacts**: Consensus docking `-10.72 kcal/mol`, OpenMM MD `STABLE_BINDER` (`2.876 A` mean RMSD, `-10.72 kcal/mol`); contacts: `GLU146_A, LYS190_A, NA7402_A, SER186_A, THR221_A, TRP125_A, TRP189_A, VAL185_A, VAL225_A` (`ASP155=False`, `GLU146=True`, `NA7402=True`, `TRP125+189=True`).
+- **Verified ChEMBL Bioactivity & Analogs**: Direct records (`3` rows): `Unchecked` (`CHEMBL612545`): `Inhibition < 1.0 %` (`CHEMBL4396968`); `Unchecked` (`CHEMBL612545`): `Inhibition  None %` (`CHEMBL4396968`); `Unchecked` (`CHEMBL612545`): `Inhibition  None %` (`CHEMBL4396968`). Top `>=70%` analogs: none (`0` other ChEMBL molecules at `>=70%` Tanimoto).
+- **Patent / FTO & Novelty**: `PubChem CID 20882182` records **`0` patent xrefs** and **`0` ChEMBL `>=70%` analogs** (`2019` publication `CHEMBL4396968`, `PMID 31500943`).
+- **CD38 Pocket, Physchem & Safety**: `2.876 A` `STABLE_BINDER` (`-10.72 kcal/mol`) contacting `GLU146_A`, `LYS190_A`, `NA7402_A`, `SER186_A`, `THR221_A`, `TRP125_A`, `TRP189_A` (note: lacks `ASP155_A` H-bond). Clean drug-like profile (`MW = 405.45`, `ALogP = 3.40`, `PSA = 74.61 A^2`, `Ro5 = 0`, `QED = 0.72`, `0` structural alerts) with **`< 1.0%` inhibition** in bacterial `S. agalactiae` NSR screening and zero mammalian off-target hits.
+- **Verdict (`CONFIRMED`)**: Advance to chiral resolution (`NC(C)` stereocenter), human `CD38` `IC50` measurement, and longer-trajectory MD (`>=300 ps`) given `2.876 A` RMSD.

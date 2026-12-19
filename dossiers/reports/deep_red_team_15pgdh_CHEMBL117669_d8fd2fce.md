@@ -1,0 +1,8 @@
+<!-- task_key=deep_red_team:15pgdh_CHEMBL117669 | type=deep_red_team | verdict=CONFIRMED | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Deep Red-Team Audit — `15pgdh_CHEMBL117669` (`parent = CHEMBL117669`)
+- **Patent / FTO & Clinical Status**: `PubChem CID 44343631`, **`0` patent xrefs**; `pref_name = None`, `max_phase = None`, `mechanisms = 0`, `indications = 0` (unnamed catalog compound; EuropePMC not triggered). Direct `15-PGDH` bioactivity records: `0`; `hERG` (`CHEMBL240`) records: `0`.
+- **Physicochemical, MD & Structural Alerts**: `MW = 406.36`, `ALogP = 4.00`, `PSA = 77.23 A^2`, `HBD 1 / HBA 5`, `RTB 6`, `Ro5 = 0`, `QED = 0.67`. `0` ChEMBL structural alerts. Docking/MD: `-10.402 kcal/mol` docking with `STABLE_BINDER` OpenMM MD (`mean RMSD = 1.152 A`, contacts: `ALA140_A, GLN148_A, ILE190_A, ILE194_A, ILE210_A, LEU139_A, LEU191_A, MET143_A, NAD302_A, PHE185_A`).
+- **ChEMBL Pharmacology (`1` total) & `>=70%` Analogs**: Direct hits: `Tissue-type plasminogen activator` (`IC50 = 5800.0 nM`). **`0` non-self ChEMBL `>=70%` analogs**.
+- **Red-Team Assessment**: Exceptional novelty (**`0` PubChem patents**, **`0` ChEMBL `>=70%` analogs**), **`0` structural alerts**, and balanced `Ro5 = 0` (`ALogP = 4.00`, `PSA = 77.23 A^2`, `QED = 0.67`). Only ChEMBL record is weak **`Tissue-type plasminogen activator (tPA) IC50 = 5,800.0 nM`** (`pChEMBL 5.24`, `PMID 15177456`). Plan chiral resolution of the allylic stereocenter plus `PAI-1`/fibrinolysis & heterocycle stability checks.
+- **Verdict (`CONFIRMED`)**: Priority whitespace scaffold; advance to synthesis & `15-PGDH IC50` (+ `tPA`/`PAI-1`/`hERG`).

@@ -1,0 +1,16 @@
+<!-- task_key=pk_cmax_audit:hsd11b1_BROAD_04290 | type=pk_cmax_audit | verdict=PK_PULSE_ONLY | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Dose & Oral Bioavailability (%F)
+Tecovirimat (`CHEMBL1257073`, TPOXX, MW 376.33 g/mol, `max_phase = 4.0`, `oral = True`, `black_box_warning = 0`, `withdrawn_flag = False`) is an FDA-approved orthopoxvirus OPG057/F13 (p37) envelope phospholipase inhibitor (`EC50 = 50–100 nM` against Vaccinia/Variola in ChEMBL). Standard adult oral dosing (40 to <120 kg) is **600 mg every 12 hours for 14 days** taken within 30 min after a moderate/high-fat meal (~600 kcal, ~25 g fat), which increases AUC by **39%** vs fasting (openFDA TPOXX label). While absolute `%F` is not stated numerically on the FDA label, `[14C]` mass-balance showed **73%** urinary excretion (predominantly metabolites) and **23%** fecal excretion (predominantly unchanged drug), indicating substantial oral absorption when fed.
+
+### Plasma Cmax & Unbound Fraction vs Target Exposure
+Per the FDA label (openFDA), oral 600 mg q12h at steady state (Day 4–6, <120 kg) achieves mean **`Cmax = 2,159 ng/mL`** (`CV 32%`), `Ctau = 845 ng/mL`, `AUC0-24h = 29,816 h*ng/mL`, median `Tmax = 6 h`, and `t1/2 = 19 h` (subjects >=120 kg had lower `Cmax = 1,300 ng/mL`). At `MW = 376.33 g/mol`, total `Cmax` is **5.74 uM (5,737 nM)** and `Ctrough` is **2.25 uM**. Human plasma protein binding is **77–82%** (`fu = 0.18–0.23`), yielding an **unbound `Cmax` of 1.03–1.32 uM** and **unbound `Ctrough` of 0.40–0.52 uM**. This free exposure readily covers sub-micromolar peripheral 11beta-HSD1 inhibition (`-10.94 kcal/mol` docking, `STABLE_BINDER`, though no biochemical 11beta-HSD1 IC50 is verified in ChEMBL).
+
+### BBB Penetration & Tissue Distribution
+With `MW = 376.33 Da`, `ALogP = 2.40`, `PSA = 66.48 A^2`, and `fu = 18–23%`, tecovirimat has moderate physicochemical suitability for tissue/CNS distribution (`Vz/F = 1,030 L` oral; `383 L` IV). However, no quantitative human CSF PK concentration study was found in EuropePMC/PubMed; clinical CNS use in mpox encephalitis relies on case series (`PMID:39939881`, `PMID:36602053`), and a fatal advanced-HIV autopsy documented CNS MPXV persistence with tecovirimat resistance mutations (PMID:42052235).
+
+### ClinicalTrials.gov Aging/Safety Cross-Check
+ClinicalTrials.gov lists **17 trials** (**0 aging/geroscience trials**); major mpox RCTs showed no lesion-resolution benefit over placebo (PMID:41740032, PMID:42848952; `NCT06156566` and `NCT05534984` terminated). Approved duration is strictly **14 days** (max evaluated oral duration 28 days in `NCT04957485`), with no chronic multi-month safety data. Safety flags include **hypoglycemia with repaglinide** (10/30 healthy subjects, openFDA) and a 2026 case of **moderate drug-induced liver injury** (`AST 881 U/L, ALT 656 U/L`; PMID:41654382).
+
+### Final PK Verdict
+**`PK_PULSE_ONLY`**: Oral tecovirimat 600 mg q12h achieves **1.03–1.32 uM unbound `Cmax`** (`0.40–0.52 uM` free `Ctrough`), sufficient for sub-uM peripheral 11beta-HSD1 exposure, but lack of chronic (>14–28 day) human safety data, repaglinide hypoglycemia DDI, and emerging DILI reports restrict it to short/pulsed regimens pending 11beta-HSD1 validation.

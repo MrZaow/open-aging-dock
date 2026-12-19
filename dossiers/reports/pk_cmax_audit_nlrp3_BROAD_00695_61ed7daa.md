@@ -1,0 +1,16 @@
+<!-- task_key=pk_cmax_audit:nlrp3_BROAD_00695 | type=pk_cmax_audit | verdict=PK_LOW_EXPOSURE | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Dose & Oral Bioavailability (%F)
+Bictegravir (`CHEMBL3989866`, BIC; MW 449.39 g/mol, `max_phase = 4.0`, `oral = True`, `withdrawn_flag = False`) is an FDA-approved HIV-1 integrase strand-transfer inhibitor (`IC50 = 7.5 nM`, `EC50 = 1.0–3.1 nM` in ChEMBL) dosed orally at **50 mg once daily** (in BIKTARVY 50/200/25 mg BIC/FTC/TAF, with or without food; high-fat meal increases BIC AUC by 24% and `Cmax` by 13%; openFDA). Absolute human `%F` is not listed on the FDA label, though `[14C]` mass-balance recovered 35% in urine and 60.3% in feces (metabolized via CYP3A and UGT1A1), and oral exposure is reliable unless chelated by divalent-cation antacids/supplements (PMID:41313173, PMID:36701274).
+
+### Plasma Cmax & Unbound Fraction vs Target Exposure
+Per the FDA label (openFDA), steady-state 50 mg QD in HIV-infected adults yields mean **`Cmax = 6.15 ug/mL`** (`6,150 ng/mL`, `CV 22.9%`), `AUCtau = 102 ug*h/mL`, `Ctrough = 2.61 ug/mL`, `Tmax = 2.0–4.0 h`, and `t1/2 = 17.3 h`. At `MW = 449.39 g/mol`, total `Cmax` is **13.69 uM** (`Ctrough = 5.81 uM`). Crucially, however, bictegravir is **`>99%` plasma protein bound** (openFDA), with clinical equilibrium-dialysis/LC-MS/MS studies measuring median unbound fractions **`fu = 0.11%`** (IQR 0.10–0.13% postpartum; PMID:42090286) and **`fu = 0.33%`** (range 0.11–0.92%; PMID:34508640). Consequently, **unbound plasma `Cmax` is only 15–45 nM** (and **unbound `Ctrough` is 6.4–19 nM**). While sufficient for single-digit nM HIV integrase inhibition, `15–45 nM` free drug is **>20–200-fold below** typical micromolar off-target NLRP3 potencies (`-10.111 kcal/mol` docking, `STABLE_BINDER`, no NLRP3 IC50 in ChEMBL; notably, `PMID:41429380` had to co-formulate MCC950 to suppress implant-induced NLRP3 inflammation alongside BIC/TAF).
+
+### BBB Penetration & Tissue Distribution
+With `MW = 449.39 Da` and `PSA = 100.87 A^2`, bictegravir shows **low CSF penetration**: in 24 HIV+ patients (`PMID:34508640`), median **unbound CSF bictegravir was 4.4 ng/mL (`9.8 nM`, range `1.6–9.6 ng/mL` / `3.6–21.4 nM`)** (`fu,CSF = 34%`). Unlike dolutegravir, bictegravir did not disrupt BBB tight junctions or trigger ER stress in brain endothelial cells (PMID:39985305, PMID:38982638).
+
+### ClinicalTrials.gov Aging/Safety Cross-Check
+ClinicalTrials.gov lists **146 trials** (`2` under aging/metabolic query: `NCT07707778` epigenetic aging in HIV, `NCT05289986` terminated; `NCT05911360` switch in age >=50). Long-term 24–48 month cohorts show high tolerability with modest weight gain/metabolic BMI increases (PMID:42513467, PMID:42349058, PMID:42959026). Note that BIKTARVY's FDA boxed warning for HBV exacerbation is attributable to FTC/TAF, not bictegravir (openFDA).
+
+### Final PK Verdict
+**`PK_LOW_EXPOSURE`**: Despite a high total `Cmax` (`13.7 uM`), extreme plasma protein binding (`fu = 0.11–0.33%`) limits **unbound plasma `Cmax` to 15–45 nM** and **unbound CSF to 9.8 nM**, preventing micromolar off-target NLRP3 engagement.

@@ -1,0 +1,10 @@
+<!-- task_key=deep_red_team:cd38_CHEMBL60165 | type=deep_red_team | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Deep Red-Team Audit — `CHEMBL60165` (`cd38_CHEMBL60165`)
+- **Identity, Patent / FTO & Structure**: Resolved to ChEMBL parent **`CHEMBL60165`** (`mol_id = CHEMBL60165`, `PubChem CID 44304131`, `phase = Catalog`, `max_phase = None`), with `0` PubChem patent xrefs and `0` other ChEMBL molecules at `>=70%` Tanimoto similarity.
+- **Physicochemical & Structural Alerts**: `MW = 330.35`, `ALogP = 2.26`, `PSA = 74.13 A^2`, `HBD 1 / HBA 4`, `RTB = 1`, `Ro5 = 0`, `QED = 0.81`; `Dundee: beta-keto/anhydride`, `MLSMR: Dye 11`.
+- **Docking, MD & Pocket Contacts**: Consensus docking `-10.639 kcal/mol`, OpenMM MD `STABLE_BINDER` (`1.385 A` mean RMSD, `-10.639 kcal/mol`); contacts: `ASP155_A, GLU146_A, LYS129_A, NA7402_A, SER186_A, SER220_A, SER224_A, THR221_A, TRP125_A, TRP189_A` (`ASP155=True`, `GLU146=True`, `NA7402=True`, `TRP125+189=True`).
+- **Verified ChEMBL Bioactivity & Analogs**: Direct records (`2` rows): `Cyclooxygenase` (`CHEMBL2095157`): `IC50 = 6200.0 nM` (`CHEMBL1125134`); `Polyunsaturated fatty acid 5-lipoxygenase` (`CHEMBL312`): `IC50 = 20000.0 nM` (`CHEMBL1125134`). Top `>=70%` analogs: none (`0` other ChEMBL molecules at `>=70%` Tanimoto).
+- **Alerts & Off-Target Pharmacology**: Same 1990 `CHEMBL1125134` (`PMID 2113951`) series as `CHEMBL59756`, triggering **`Dundee: beta-keto/anhydride`** and **`MLSMR: Dye 11`** alerts on the `4H-pyrazol-3-yl` carboxamide. Confirmed **`Cyclooxygenase IC50 = 6,200.0 nM`** (`pChEMBL 5.21`) and **`5-LOX IC50 = 20,000.0 nM`** (`pChEMBL 4.70`), with `0` `CD38` data.
+- **MD & FTO Context**: `1.385 A` `STABLE_BINDER` MD (`-10.639 kcal/mol`, contacts `ASP155_A`, `GLU146_A`, `NA7402_A`), `0` patents, `0` `>=70%` analogs, `QED = 0.81`.
+- **Verdict (`DOWNGRADE_RISK`)**: `6.2 uM` COX / `20 uM` 5-LOX eicosanoid inhibition and `beta-keto/anhydride` + `Dye 11` alerts.

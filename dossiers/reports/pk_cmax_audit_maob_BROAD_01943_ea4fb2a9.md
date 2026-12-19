@@ -1,0 +1,16 @@
+<!-- task_key=pk_cmax_audit:maob_BROAD_01943 | type=pk_cmax_audit | verdict=PK_LOW_EXPOSURE | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Dose & Oral Bioavailability (%F)
+Gemigliptin (`CHEMBL3707235`, Zemiglo, MW 489.37 g/mol) is a selective, reversible competitive DPP-4 inhibitor (`Ki = 7.25 +/- 0.67 nM`, >23,000-fold selectivity over DPP-8/9/FAP-alpha; PMID:27298192) approved in South Korea and emerging markets at **50 mg orally once daily** as monotherapy or fixed-dose combinations with metformin, rosuvastatin, or enavogliflozin (PMID:33081425, PMID:41084226, PMID:30249366). Absolute human oral bioavailability (`%F`) was not explicitly tabulated in retrieved EuropePMC/PubMed abstracts or PMC OA text (`PMC12518504`), though clinical PK studies confirm consistent systemic exposure unaffected by food (PMID:32274380, PMID:41084226) and formation of an active metabolite (`LC15-0636`; PMID:33628012). ChEMBL records `max_phase = 3.0`, `withdrawn_flag = False`, `black_box_warning = 0` (openFDA has no US label).
+
+### Plasma Cmax & Unbound Fraction vs Target Exposure
+In healthy Korean adults receiving a single 50 mg oral dose (`n = 38`, PMID:41084226 / `PMC12518504`), mean plasma `Cmax` was **103.29 +/- 31.54 ng/mL** (separate tablets) and **103.78 +/- 33.98 ng/mL** (FDC), with `AUCinf = 1392.30 +/- 267.77 h*ng/mL`, median `Tmax = 2.00 h`, and `t1/2 = 18.04 +/- 1.75 h`. At `MW = 489.37 g/mol`, total plasma `Cmax` equals **211 nM (0.211 uM)**. Quantitative human plasma protein binding (`%` bound / `fu`) was not reported in the retrieved open-access sources; regardless, unbound `Cmax` is <=211 nM. No MAO-B bioactivity is recorded in ChEMBL, and reported off-target anti-fibrotic/EndMT cellular effects in vitro required **20 uM** gemigliptin (PMID:32615723) — ~95-fold above total human plasma `Cmax`. Against a `-11.364 kcal/mol` docking score (`STABLE_BINDER`) without verified sub-100 nM MAO-B IC50, systemic unbound exposure is insufficient.
+
+### BBB Penetration & Tissue Distribution
+Gemigliptin has `ALogP = 2.37` and a relatively high polar surface area (`PSA = 92.42 A^2`, `MW = 489.37 Da`), properties unfavorable for high passive blood-brain barrier (BBB) permeability. No quantitative human CSF or brain concentration data were identified in EuropePMC/PubMed. Published neuroprotection literature focuses on peripheral/vascular metabolic signaling and notes SGLT2 inhibitors outperformed DPP-4 inhibitors for dementia risk reduction (`HR 0.67`; PMID:41234238, PMID:43104536). Thus, free CNS concentration at MAO-B is expected to remain far below 211 nM.
+
+### ClinicalTrials.gov Aging/Safety Cross-Check
+ClinicalTrials.gov lists **51 trials** for gemigliptin (e.g., `NCT01602003` Phase 3, `NCT01601990` Phase 3, `NCT02004587` Phase 1 hepatic impairment, `NCT02500329` endothelial function) and **0 aging/longevity/neurodegeneration trials**. Chronic 52-week monotherapy and triple-therapy trials demonstrate good tolerability without new safety signals (PMID:33081425, PMID:37408283).
+
+### Final PK Verdict
+**`PK_LOW_EXPOSURE`**: Although gemigliptin 50 mg QD is well tolerated for chronic peripheral DPP-4 inhibition, its total plasma `Cmax` is only **211 nM** (`103.3 ng/mL`), `PSA = 92.42 A^2` restricts CNS penetration to brain MAO-B, and no verified sub-100 nM MAO-B potency supports target engagement at achievable free brain levels.

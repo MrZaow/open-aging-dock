@@ -1,0 +1,16 @@
+<!-- task_key=pk_cmax_audit:hsd11b1_CHEMBL2105722 | type=pk_cmax_audit | verdict=PK_SAFETY_BLOCK | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Dose & Oral Bioavailability (%F)
+Nomegestrol / nomegestrol acetate (`CHEMBL2105722`, NOMAC; MW 328.45 g/mol alcohol / 370.49 g/mol acetate; `max_phase = 4.0`, `withdrawn_flag = False`, no US FDA label) is a highly selective 19-norprogesterone progestin used orally at **2.5 mg once daily** (24/4-day cycle with 1.5 mg 17beta-estradiol as Zoely) or at higher doses (3.75–5 mg/day) for gynecologic indications (PMID:23836965, PMID:29386925). Absolute oral bioavailability is **`F_abs = 63.4%`** with rapid absorption (`Tmax = 1.5 h`) and hepatic CYP metabolism (PMID:29386925 / `PMC5683186`, PMID:22898360).
+
+### Plasma Cmax & Unbound Fraction vs Target Exposure
+In healthy women receiving 2.5 mg/day NOMAC (`n = 23`, PMID:22898360), steady state was reached by Day 5 with Day 24 mean **`Cmax = 12.3 +/- 3.5 ng/mL`** (`Cav = 4.4 +/- 1.4 ng/mL`, `t1/2 = 45.9 +/- 15.3 h`; single-dose `Cmax = 7.2 +/- 2.0 ng/mL`). At `MW = 370.49 g/mol`, total steady-state `Cmax` is **33.2 nM** (`Cav = 11.9 nM`). Nomegestrol is **97% bound to albumin** (does not bind SHBG or CBG; PMID:29386925 / `PMC5683186`), giving **`fu = 3%`** and an **unbound steady-state `Cmax` of ~1.0 nM** (`Cav ~ 0.36 nM`). While nanomolar free levels inhibit 3beta-HSD2 (`Ki = 29 +/- 7.1 nM`, PMID:27706226) and potently activate progesterone receptors, no 11beta-HSD1 inhibition is recorded in ChEMBL (`-10.84 kcal/mol` docking, `STABLE_BINDER`), and `~1.0 nM` free `Cmax` is far below micromolar off-target thresholds.
+
+### BBB Penetration & Tissue Distribution
+Lipophilic (`ALogP = 4.19`, `PSA = 60.44 A^2`), nomegestrol crosses the BBB to exert central hypothalamic-pituitary antigonadotropic activity (PMID:29386925) and directly drives progesterone-receptor-positive intracranial meningiomas (PMID:38800110, PMID:39828291). It also upregulates hepatic P-gp expression via membrane PR-alpha at 5–500 nM in vitro (PMID:29684377).
+
+### ClinicalTrials.gov Aging/Safety Cross-Check
+ClinicalTrials.gov lists **22 trials** (**0 aging trials**; `NCT00711607` PK, `NCT05264506` terminated, `NCT01723579` withdrawn). **Critical safety block**: A French SNDS nationwide cohort (`n = 1,060,779` women; PMID:38800110) proved a strong, dose-dependent excess risk of **intracranial meningioma** requiring surgery/radiotherapy (`age-adjusted RRa = 2.9 [95% CI 2.4–3.7]` overall; **`RRa = 12.0 [9.9–16.0]`** for cumulative dose >6 g, predominantly skull-base), corroborated by a 2026 national case-control study (`sphenoorbital meningioma OR = 10.6 [8.7–13.0]`; PMID:43104770) and regulatory restrictions/MRI screening mandates (PMID:42213985, PMID:42323841).
+
+### Final PK Verdict
+**`PK_SAFETY_BLOCK`**: Prolonged systemic nomegestrol exposure carries a severe, dose-dependent **intracranial meningioma tumor risk** (`RRa` up to `12.0`, PMID:38800110) alongside profound progestogenic/endocrine disruption, and achieves only **`~1.0 nM` unbound `Cmax`** at 2.5 mg/day.

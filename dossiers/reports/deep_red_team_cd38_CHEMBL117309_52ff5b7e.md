@@ -1,0 +1,10 @@
+<!-- task_key=deep_red_team:cd38_CHEMBL117309 | type=deep_red_team | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Deep Red-Team Audit — `CHEMBL117309` (`cd38_CHEMBL117309`)
+- **Identity, Patent / FTO & Structure**: Resolved to ChEMBL parent **`CHEMBL117309`** (`mol_id = CHEMBL117309`, `PubChem CID 10948261`, `phase = Catalog`, `max_phase = None`), with `0` PubChem patent xrefs and `5` other ChEMBL molecules at `>=70%` Tanimoto similarity.
+- **Physicochemical & Structural Alerts**: `MW = 356.33`, `ALogP = 3.13`, `PSA = 86.88 A^2`, `HBD 3 / HBA 4`, `RTB = 2`, `Ro5 = 0`, `QED = 0.62`; `Dundee: phthalimide`.
+- **Docking, MD & Pocket Contacts**: Consensus docking `-11.073 kcal/mol`, OpenMM MD `STABLE_BINDER` (`1.921 A` mean RMSD, `-11.073 kcal/mol`); contacts: `ASP155_A, GLU146_A, LYS129_A, LYS190_A, NA7402_A, SER186_A, SER224_A, THR221_A, TRP125_A, TRP189_A` (`ASP155=True`, `GLU146=True`, `NA7402=True`, `TRP125+189=True`).
+- **Verified ChEMBL Bioactivity & Analogs**: Direct records (`1` rows): `Tyrosine-protein kinase Lck` (`CHEMBL258`): `IC50 = 11000.0 nM` (`CHEMBL1135526`). Top `>=70%` analogs: `CHEMBL114963` (`78.0%`): Tyrosine-protein kinase Lck IC50 = 460.0 nM; Jurkat EC50 = 4600.0 nM; `CHEMBL330903` (`76.5%`): Tyrosine-protein kinase Lck IC50 = 460.0 nM; Jurkat EC50 = 9700.0 nM; `CHEMBL324506` (`75.0%`): Tyrosine-protein kinase Lck IC50 > 40000.0 nM.
+- **Structural Alert & Direct Kinase Off-Target**: Triggers **`Dundee: phthalimide`** and directly inhibits **`Tyrosine-protein kinase Lck` (`IC50 = 11,000.0 nM`, `pChEMBL 4.96`)** (`CHEMBL1135526`, `PMID 12139450`). Close analogs `CHEMBL114963` (`78.0%`) and `CHEMBL330903` (`76.5%`) reach **`Lck IC50 = 460.0 nM`** and **`Jurkat EC50 = 4,600-9,700 nM`**.
+- **MD & FTO Context**: `1.921 A` `STABLE_BINDER` (`-11.073 kcal/mol`, `ASP155_A`, `GLU146_A`, `NA7402_A`), `0` patents, `ALogP = 3.13`.
+- **Verdict (`DOWNGRADE_RISK`)**: Direct `11 uM` `Lck` inhibition, `460 nM` kinase analog series, and `Dundee: phthalimide` alert.

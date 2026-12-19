@@ -1,0 +1,16 @@
+<!-- task_key=pk_cmax_audit:hsd11b1_BROAD_00373 | type=pk_cmax_audit | verdict=PK_LOW_EXPOSURE | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Dose & Oral Bioavailability (%F)
+Anecortave acetate (`CHEMBL2106613`, Retaane, MW 386.49 g/mol, `max_phase = 3.0`, `oral = False`, `black_box_warning = 0`, `withdrawn_flag = False`) is an angiostatic delta-9,11 cortisene steroid developed for exudative age-related macular degeneration (AMD) and corticosteroid-induced ocular hypertension (PMID:17240260, PMID:22860637). It has **never been approved** (no FDA label) and has **no viable oral/systemic dosing regimen**: preclinical monkey and rabbit evaluations explicitly concluded that *"oral and other systemic routes were not acceptable due to rapid systemic metabolism"* (PMID:17240258). Clinical dosing used a **15 mg posterior juxtascleral depot (PJD)** every 6 months or **15 mg anterior juxtascleral depot (AJD)** (PMID:17240260, PMID:22860637).
+
+### Plasma Cmax & Unbound Fraction vs Target Exposure
+In humans receiving a 15 mg PJD ocular depot, anecortave acetate is rapidly hydrolyzed by tissue/blood esterases to pharmacologically active **anecortave desacetate** and reductively metabolized to products circulating as glucuronide conjugates; **only low levels of these metabolites were detectable in plasma for approximately 2 weeks** post-depot (PMID:17240257). No systemic human parent `Cmax` or `%` PPB supports peripheral or systemic target engagement, whereas local macular choroid/retina concentrations reach `>=0.1 uM` for up to 6 months only via PJD (PMID:17240258). ChEMBL records only an unchecked `EC50 = 212 nM` and `PMID:23498916` notes glucocorticoid/mineralocorticoid receptor binding/translocation; no 11beta-HSD1 IC50 is verified (`-10.91 kcal/mol` docking, `STABLE_BINDER`).
+
+### BBB Penetration & Tissue Distribution
+With `MW = 386.49 Da` and `PSA = 80.67 A^2`, local ocular depot delivery targets only the posterior sclera, choroid, and retina (`>=0.1 uM`; PMID:17240258). Negligible systemic parent plasma exposure precludes BBB penetration or systemic 11beta-HSD1 engagement in liver, adipose, or brain.
+
+### ClinicalTrials.gov Aging/Safety Cross-Check
+ClinicalTrials.gov lists **32 trials**, including **1** flagged by the broad inflammation search (`NCT00211471`, Phase 2 rubeosis iridis/chronic inflammation, terminated) alongside AMD/glaucoma trials (`NCT00058994` Phase 3 completed, `NCT00065728` Phase 3 terminated, `NCT00788541` Phase 2 terminated). Across 358 AMD patients treated q6mo for 2 years, PJD 15 mg was locally tolerated with 1 treatment-related retinal detachment (PMID:17240259), though systemic clinical efficacy and approval were not achieved.
+
+### Final PK Verdict
+**`PK_LOW_EXPOSURE`**: Anecortave acetate has **unacceptable oral bioavailability** due to rapid systemic esterase/reductive metabolism (`PMID:17240258`) and produces only transient, low plasma metabolite levels after ocular depot dosing (`PMID:17240257`), rendering systemic or CNS 11beta-HSD1 engagement unachievable.

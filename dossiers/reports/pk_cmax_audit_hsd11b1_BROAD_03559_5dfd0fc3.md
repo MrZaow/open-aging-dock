@@ -1,0 +1,16 @@
+<!-- task_key=pk_cmax_audit:hsd11b1_BROAD_03559 | type=pk_cmax_audit | verdict=PK_LOW_EXPOSURE | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Dose & Oral Bioavailability (%F)
+Pregnenolone (`CHEMBL253363`, MW 316.49 g/mol, `max_phase = 1.0`, `withdrawn_flag = False`, `black_box_warning = 0`) is an endogenous cholesterol-derived neurosteroid precursor sold OTC as a dietary supplement (openFDA only lists a homeopathic oral spray) and tested clinically in oral capsule trials at **300–500 mg/day** (twice daily) and up to **800 mg/day** (PMID:39598281, PMID:40570771, PMID:43155464, PMID:43055647). Oral bioavailability (`%F`) is limited and variable due to **rapid, extensive first-pass hepatic metabolism** into downstream steroids such as allopregnanolone, progesterone, and pregnenolone sulfate (PMID:40880175, PMID:40732235, PMID:43055647). In MPTP-lesioned macaques, 36 mg/kg oral pregnenolone had weaker antidyskinetic efficacy than 6–18 mg/kg subcutaneous dosing due to first-pass clearance (PMID:40880175).
+
+### Plasma Cmax & Unbound Fraction vs Target Exposure
+Endogenous human plasma pregnenolone baselines are roughly **1–3 ng/mL** (~3–9.5 nM; PMID:42355794). While chronic BID oral dosing at 300–500 mg/day significantly elevated plasma pregnenolone above placebo across 32.5 h (`p = 0.018` and `p = 0.035`; PMID:39598281 / `PMC11595496`), neither `PMC11595496` nor retrieved EuropePMC abstracts reported a validated absolute human `Cmax` (in ng/mL) or quantitative human `%` plasma protein binding (`fu`), and no difference was seen between 300 mg/d and 500 mg/d plasma levels (PMID:39598281). ChEMBL lists only weak micromolar/low-affinity interactions with CBG (`Ki = 5,888 nM`), G6PD (`IC50 = 81.4 uM`), and SHBG (`Kd = 70.8 nM`), with no 11beta-HSD1 assay data (`-11.279 kcal/mol` docking, `STABLE_BINDER`). Given high lipophilicity (`ALogP = 4.52`) and extensive steroid conversion, free parent plasma concentrations are unlikely to sustain micromolar 11beta-HSD1 inhibition.
+
+### BBB Penetration & Tissue Distribution
+With `MW = 316.49 Da` and `PSA = 37.30 A^2`, unconjugated pregnenolone crosses the BBB and is measured in human CSF (PMID:41138917, PMID:39334843, PMID:40565362). Oral 500 mg/day modulated amygdala-frontal resting-state connectivity in depressed women, whereas 800 mg/day lost effect (inverted-U dose-response; PMID:43055647). Notably, pregnenolone also binds cerebrovascular BK (`slo1`) channels at `KD = 3.5 uM` to induce cerebral artery constriction (PMID:42633875).
+
+### ClinicalTrials.gov Aging/Safety Cross-Check
+ClinicalTrials.gov lists **48 trials**, including **3 aging/cognitive/liver trials**: `NCT00912886` (Alzheimer's disease biomarker), `NCT05894954` (Phase 3 Early Dementia / Mild Cognitive Impairment, completed), and `NCT05178303` (Phase 4 Liver Cirrhosis/Cancer composition), plus Phase 2 low back pain (`NCT05935761`). Short-term 8-week trials at 300–500 mg/day showed adverse events comparable to placebo (PMID:43155464).
+
+### Final PK Verdict
+**`PK_LOW_EXPOSURE`**: Although oral pregnenolone (300–500 mg/day BID) enters the CNS and raises plasma/downstream neurosteroids, rapid first-pass conversion, high lipophilicity/protein binding, and the absence of verified micromolar unbound parent `Cmax` or nM 11beta-HSD1 potency preclude reliable systemic 11beta-HSD1 target engagement.

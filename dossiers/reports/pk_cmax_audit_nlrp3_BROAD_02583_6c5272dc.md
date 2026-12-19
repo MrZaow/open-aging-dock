@@ -1,0 +1,16 @@
+<!-- task_key=pk_cmax_audit:nlrp3_BROAD_02583 | type=pk_cmax_audit | verdict=PK_REACHABLE_CHRONIC | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Dose & Oral Bioavailability (%F)
+Lumacaftor (`CHEMBL2103870`, VX-809; MW 452.41 g/mol, `max_phase = 4.0`, `oral = True`, `black_box_warning = 0`, `withdrawn_flag = False`) is an FDA-approved CFTR corrector/stabilizer (`EC50 = 80–2,600 nM` in ChEMBL) dosed orally in adults (Orkambi) at **400 mg every 12 hours** (with ivacaftor 250 mg q12h and fat-containing food; openFDA). Absolute human `%F` has **not been determined** due to lack of an IV formulation (`PMC12460204` / PMID:40551045); 51% is excreted unchanged in feces and 8.6% radioactivity in urine (openFDA). Administration with fatty food increases exposure ~2-fold (`Fed/Fasted Cmax GMR = 244.9%`, `AUC0-72 GMR = 145.6%`; single 400 mg fed geometric mean `Cmax = 23.2 ug/mL`; PMID:40551045).
+
+### Plasma Cmax & Unbound Fraction vs Target Exposure
+Per the FDA label (openFDA), at 400 mg q12h steady state in CF patients, mean **`Cmax = 25.0 +/- 7.96 ug/mL`**, `AUC0-12h = 198 +/- 64.8 ug*h/mL`, `Tmax = 4.0 h`, and `t1/2 = 25.2–26 h`; notably, **healthy adult AUC exposure is ~2-fold higher than in CF patients**. At `MW = 452.41 g/mol`, total CF steady-state `Cmax` is **55.26 uM (55,260 nM)**. Lumacaftor is **~99% bound to plasma proteins** (primarily albumin; `fu ~ 1%`; openFDA, PMID:40551045), yielding an **unbound steady-state `Cmax` of ~553 nM (0.55 uM)** in CF patients and **~1.1 uM** in non-CF adults. This unbound concentration is within sub-to-low-micromolar range for peripheral NLRP3 modulation (`-10.53 kcal/mol` docking, `STABLE_BINDER`), though direct biochemical NLRP3 IC50 has not yet been measured in ChEMBL.
+
+### BBB Penetration & Tissue Distribution
+Although `PSA = 97.75 A^2` and an acidic carboxylate (`ALogP = 4.75`) limit passive CNS diffusion, preclinical studies demonstrate in vivo brain vascular/microglial engagement at 3 mg/kg (normalizing cerebral perfusion in heart failure/SAH and suppressing microglial TAB2/NF-kB in Parkinson's models; PMID:31909302, PMID:34905942, PMID:42606072), prompting clinical development of a bioequivalent **lumacaftor 400 mg monosubstance** tablet for brain perfusion and memory in heart failure (`NCT05968612`, PMID:40551045).
+
+### ClinicalTrials.gov Aging/Safety Cross-Check
+ClinicalTrials.gov lists **49 trials** (`46` returned under the broad query, primarily CF lung disease; plus `NCT05968612` healthy monosubstance BE). Multi-year daily use is well characterized without a boxed warning (PMID:42935985, PMID:43007512). Key cautions include **strong CYP3A induction**, chest tightness/dyspnea on initiation (FAERS `ROR 4.00`; PMID:41810245), and hepatotoxicity/dose reduction in moderate-to-severe liver disease (openFDA, PMID:42031572, PMID:42346180).
+
+### Final PK Verdict
+**`PK_REACHABLE_CHRONIC`**: Chronic oral lumacaftor 400 mg q12h achieves **~0.55 uM (CF) to ~1.1 uM (non-CF) unbound steady-state `Cmax`** with a 25–26 h half-life and established multi-year oral tolerability, supporting systemic target reachability pending direct NLRP3 IC50 verification.

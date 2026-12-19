@@ -1,0 +1,9 @@
+<!-- task_key=deep_red_team:cd38_CHEMBL116479 | type=deep_red_team | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Deep Red-Team Audit — `CHEMBL116479` (`cd38_CHEMBL116479`)
+- **Identity, Patent / FTO & Structure**: Resolved to ChEMBL parent **`CHEMBL116479`** (`mol_id = CHEMBL116479`, `PubChem CID 10472078`, `phase = Catalog`, `max_phase = None`), with `0` PubChem patent xrefs and `8` other ChEMBL molecules at `>=70%` Tanimoto similarity.
+- **Physicochemical & Structural Alerts**: `MW = 334.44`, `ALogP = 4.98`, `PSA = 41.99 A^2`, `HBD 1 / HBA 3`, `RTB = 2`, `Ro5 = 0`, `QED = 0.72`; `0` structural alerts.
+- **Docking, MD & Pocket Contacts**: Consensus docking `-10.863 kcal/mol`, OpenMM MD `STABLE_BINDER` (`2.439 A` mean RMSD, `-10.863 kcal/mol`); contacts: `ASP155_A, GLU146_A, LYS129_A, LYS190_A, NA7402_A, SER186_A, SER220_A, SER224_A, THR221_A, TRP125_A` (`ASP155=True`, `GLU146=True`, `NA7402=True`, `TRP125+189=False`).
+- **Verified ChEMBL Bioactivity & Analogs**: Direct records (`1` rows): `Homo sapiens` (`CHEMBL372`): `IC50  None nM` (`CHEMBL1128742`). Top `>=70%` analogs: `CHEMBL118320` (`73.5%`): Homo sapiens IC50 > 10000.0 nM; `CHEMBL1193418` (`72.5%`): no ChEMBL numeric activities; `CHEMBL544819` (`72.5%`): Homo sapiens IC50 = 1000.0 nM.
+- **Physchem & Innate-Immune Off-Target Risk**: Extreme lipophilicity near the Ro5 boundary (**`ALogP = 4.98`**, **`PSA = 41.99 A^2`**, `HBD = 1`) creates aqueous solubility and nonspecific binding risk. ChEMBL (`CHEMBL1128742`, `PMID 7830278`, 1995) tested `CHEMBL116479` for inhibition of human neutrophil superoxide production (`IC50` undetermined), while among **`8` `>=70%` analogs**, `CHEMBL544819` (`72.5%`) inhibits **human neutrophil superoxide production at `IC50 = 1,000.0 nM`**.
+- **Verdict (`DOWNGRADE_RISK`)**: `ALogP 4.98` / `PSA 41.99 A^2` solubility-promiscuity liability and `1 uM` neutrophil oxidative-burst analog series.

@@ -1,0 +1,10 @@
+<!-- task_key=deep_red_team:cd38_CHEMBL125516 | type=deep_red_team | verdict=CONFIRMED | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Deep Red-Team Audit — `CHEMBL125516` (`cd38_CHEMBL125516`)
+- **Identity, Patent / FTO & Structure**: Resolved to ChEMBL parent **`CHEMBL125516`** (`mol_id = CHEMBL125516`, `PubChem CID 11727420`, `phase = Catalog`, `max_phase = None`), with `0` PubChem patent xrefs and `0` other ChEMBL molecules at `>=70%` Tanimoto similarity.
+- **Physicochemical & Structural Alerts**: `MW = 336.30`, `ALogP = 3.04`, `PSA = 108.64 A^2`, `HBD 3 / HBA 4`, `RTB = 2`, `Ro5 = 0`, `QED = 0.67`; `0` structural alerts.
+- **Docking, MD & Pocket Contacts**: Consensus docking `-10.835 kcal/mol`, OpenMM MD `STABLE_BINDER` (`2.821 A` mean RMSD, `-10.835 kcal/mol`); contacts: `ASP155_A, ASP156_A, GLU146_A, LYS129_A, NA7402_A, SER186_A, THR221_A, TRP125_A, TRP189_A, VAL185_A` (`ASP155=True`, `GLU146=True`, `NA7402=True`, `TRP125+189=True`).
+- **Verified ChEMBL Bioactivity & Analogs**: Direct records (`2` rows): `U-937` (`CHEMBL612794`): `Cytotoxicity < 10.0 %` (`CHEMBL1145072`); `Aminopeptidase N` (`CHEMBL1907`): `Inhibition = 8.0 %` (`CHEMBL1145072`). Top `>=70%` analogs: none (`0` other ChEMBL molecules at `>=70%` Tanimoto).
+- **Patent / FTO & Novelty**: `PubChem CID 11727420` records **`0` patent xrefs** and **`0` ChEMBL `>=70%` analogs** (`2003` flavone-acetic acid derivative `CHEMBL1145072`, `PMID 12930151`).
+- **CD38 Pocket, Physchem & Safety**: `2.821 A` `STABLE_BINDER` (`-10.835 kcal/mol`) engaging `ASP155_A`, `ASP156_A`, `GLU146_A`, `TRP125_A`, `TRP189_A`, and `NA7402_A`. Carboxylic acid polarity (`ALogP = 3.04`, `PSA = 108.64 A^2`, `Ro5 = 0`, `QED = 0.67`, `0` alerts) limits CNS penetration, while live ChEMBL verifies clean inactivity on **`U-937` cytotoxicity (`< 10.0%`)** and **`Aminopeptidase N` (`8.0%` inhibition)**.
+- **Verdict (`CONFIRMED`)**: Advance to `CD38` `IC50` assay while monitoring `2.821 A` MD proximity to the `3.0 A` cutoff and planar tetracycle solubility.

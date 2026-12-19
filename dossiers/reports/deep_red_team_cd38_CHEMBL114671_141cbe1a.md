@@ -1,0 +1,10 @@
+<!-- task_key=deep_red_team:cd38_CHEMBL114671 | type=deep_red_team | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Deep Red-Team Audit — `CHEMBL114671` (`cd38_CHEMBL114671`)
+- **Identity, Patent / FTO & Structure**: Resolved to ChEMBL parent **`CHEMBL114671`** (`mol_id = CHEMBL114671`, `PubChem CID 11078754`, `phase = Catalog`, `max_phase = None`), with `0` PubChem patent xrefs and `6` other ChEMBL molecules at `>=70%` Tanimoto similarity.
+- **Physicochemical & Structural Alerts**: `MW = 354.80`, `ALogP = 3.51`, `PSA = 86.88 A^2`, `HBD 3 / HBA 4`, `RTB = 2`, `Ro5 = 0`, `QED = 0.61`; `Dundee: phthalimide`.
+- **Docking, MD & Pocket Contacts**: Consensus docking `-10.88 kcal/mol`, OpenMM MD `STABLE_BINDER` (`1.22 A` mean RMSD, `-10.88 kcal/mol`); contacts: `GLU146_A, LYS129_A, LYS190_A, NA7402_A, SER186_A, SER224_A, THR221_A, TRP125_A, TRP189_A, VAL225_A` (`ASP155=False`, `GLU146=True`, `NA7402=True`, `TRP125+189=True`).
+- **Verified ChEMBL Bioactivity & Analogs**: Direct records (`1` rows): `Tyrosine-protein kinase Lck` (`CHEMBL258`): `IC50 > 40000.0 nM` (`CHEMBL1135526`). Top `>=70%` analogs: `CHEMBL115562` (`80.4%`): Tyrosine-protein kinase Lck IC50 > 40000.0 nM; `CHEMBL330903` (`80.0%`): Tyrosine-protein kinase Lck IC50 = 460.0 nM; Jurkat EC50 = 9700.0 nM; `CHEMBL324056` (`74.5%`): Tyrosine-protein kinase Lck IC50 = 730.0 nM; Jurkat EC50 = 4300.0 nM.
+- **Structural Alert & Kinase Series Risk**: Triggers **`Dundee: phthalimide`** on the `6,6-dimethyl-imidazo[4,5-h]isoquinoline-7,9-dione` core (`CHEMBL1135526`, `PMID 12139450`, 2002). While `CHEMBL114671` itself shows `Lck IC50 > 40,000 nM`, **`6` close ChEMBL analogs `>=70%`** include potent **`Lck` tyrosine kinase inhibitors `CHEMBL330903` (`80.0%`, `Lck IC50 = 460.0 nM`, `Jurkat EC50 = 9,700 nM`)** and **`CHEMBL324056` (`74.5%`, `Lck IC50 = 730.0 nM`, `Jurkat EC50 = 4,300 nM`)**.
+- **MD & Pocket Context**: `1.22 A` `STABLE_BINDER` (`-10.88 kcal/mol`), `0` patents, `ALogP = 3.51`, `PSA = 86.88 A^2`, lacks `ASP155_A`.
+- **Verdict (`DOWNGRADE_RISK`)**: `Dundee: phthalimide` alert and `460-730 nM` `Lck` kinase / T-cell immunosuppressive scaffold.

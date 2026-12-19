@@ -1,0 +1,8 @@
+<!-- task_key=deep_red_team:15pgdh_CHEMBL120589 | type=deep_red_team | verdict=CONFIRMED | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Deep Red-Team Audit — `15pgdh_CHEMBL120589` (`parent = CHEMBL120589`)
+- **Patent / FTO & Clinical Status**: `PubChem CID 44346550`, **`0` patent xrefs**; `pref_name = None`, `max_phase = None`, `mechanisms = 0`, `indications = 0` (unnamed catalog compound; EuropePMC not triggered). Direct `15-PGDH` bioactivity records: `0`; `hERG` (`CHEMBL240`) records: `0`.
+- **Physicochemical, MD & Structural Alerts**: `MW = 319.45`, `ALogP = 4.54`, `PSA = 35.25 A^2`, `HBD 1 / HBA 2`, `RTB 6`, `Ro5 = 0`, `QED = 0.72`. `0` ChEMBL structural alerts. Docking/MD: `-10.366 kcal/mol` docking with `STABLE_BINDER` OpenMM MD (`mean RMSD = 1.248 A`, contacts: `ALA140_A, GLN148_A, GLY184_A, ILE190_A, ILE194_A, LEU139_A, LEU191_A, NAD302_A, PHE185_A, SER138_A`).
+- **ChEMBL Pharmacology (`1` total) & `>=70%` Analogs**: Direct hits: `Substance-P receptor` (`IC50 = 2344.23 nM`). **`2` non-self ChEMBL `>=70%` analog(s)**; top 2: `CHEMBL68670` (`100.0%`): `Substance-P receptor` `IC50 = 2333.0 nM` | `CHEMBL305274` (`72.5%`): `Substance-P receptor` `IC50 = 483.0 nM`.
+- **Red-Team Assessment**: Clean FTO (**`0` PubChem patents**, **`0` structural alerts**, `Ro5 = 0`, `QED = 0.72`) with modest **`Substance-P (NK1)` affinity (`IC50 = 2,344.23 nM`, `pChEMBL 5.63`, `PMID 9733486`; `100%` enantiomer `CHEMBL68670` `2,333 nM`; `72.5%` `CHEMBL305274` `483 nM`)**. Because the basic primary amine (`PSA = 35.25 A^2`, `ALogP = 4.54`) carries CNS/`hERG`/phospholipidosis risk, require `hERG` + `NK1` screens and polar SAR.
+- **Verdict (`CONFIRMED`)**: Advance conditionally to `15-PGDH IC50` + mandatory `hERG`, phospholipidosis, & `NK1` screens.

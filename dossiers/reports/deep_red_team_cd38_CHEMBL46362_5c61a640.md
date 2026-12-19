@@ -1,0 +1,9 @@
+<!-- task_key=deep_red_team:cd38_CHEMBL46362 | type=deep_red_team | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Deep Red-Team Audit — `CHEMBL46362` (`cd38_CHEMBL46362`)
+- **Identity, Patent / FTO & Structure**: Resolved to ChEMBL parent **`CHEMBL46362`** (`mol_id = CHEMBL46362`, `PubChem CID 44292283`, `phase = Catalog`, `max_phase = None`), with `0` PubChem patent xrefs and `3` other ChEMBL molecules at `>=70%` Tanimoto similarity.
+- **Physicochemical & Structural Alerts**: `MW = 347.33`, `ALogP = 3.62`, `PSA = 89.63 A^2`, `HBD 1 / HBA 5`, `RTB = 4`, `Ro5 = 0`, `QED = 0.61`; `0` structural alerts.
+- **Docking, MD & Pocket Contacts**: Consensus docking `-10.683 kcal/mol`, OpenMM MD `STABLE_BINDER` (`2.837 A` mean RMSD, `-10.683 kcal/mol`); contacts: `GLU146_A, LYS190_A, NA7402_A, SER186_A, SER224_A, THR221_A, TRP125_A, TRP189_A, VAL187_A` (`ASP155=False`, `GLU146=True`, `NA7402=True`, `TRP125+189=True`).
+- **Verified ChEMBL Bioactivity & Analogs**: Direct records (`1` rows): `Cysteinyl leukotriene receptor 1` (`CHEMBL5645`): `Ki = 7000.0 nM` (`CHEMBL1125699`). Top `>=70%` analogs: `CHEMBL4595405` (`72.7%`): no ChEMBL numeric activities; `CHEMBL4531256` (`72.7%`): Lysyl oxidase homolog 2 IC50 < 300.0 nM; `CHEMBL340696` (`71.9%`): Cysteinyl leukotriene receptor 1 Ki  None nM.
+- **Off-Target Profile & Borderline MD**: Live ChEMBL (`CHEMBL1125699`, `PMID 1851845`, 1991) records **`Cysteinyl leukotriene receptor 1 (CysLT1) Ki = 7,000.0 nM`** (`pChEMBL 5.16`), and among `3` `>=70%` analogs, **`CHEMBL4531256` (`72.7%`) inhibits `Lysyl oxidase homolog 2 (LOXL2)` at `IC50 < 300.0 nM`** (2018). OpenMM MD is borderline (`2.837 A`, `-10.683 kcal/mol`) and lacks `ASP155_A` contact.
+- **Verdict (`DOWNGRADE_RISK`)**: `CysLT1` (`7 uM`) + `<300 nM` `LOXL2` analog off-target liability and `2.837 A` MD without `ASP155_A`.

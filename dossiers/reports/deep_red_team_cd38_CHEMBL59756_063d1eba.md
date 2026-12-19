@@ -1,0 +1,10 @@
+<!-- task_key=deep_red_team:cd38_CHEMBL59756 | type=deep_red_team | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Deep Red-Team Audit — `CHEMBL59756` (`cd38_CHEMBL59756`)
+- **Identity, Patent / FTO & Structure**: Resolved to ChEMBL parent **`CHEMBL59756`** (`mol_id = CHEMBL59756`, `PubChem CID 14783942`, `phase = Catalog`, `max_phase = None`), with `0` PubChem patent xrefs and `0` other ChEMBL molecules at `>=70%` Tanimoto similarity.
+- **Physicochemical & Structural Alerts**: `MW = 394.43`, `ALogP = 3.36`, `PSA = 75.19 A^2`, `HBD 1 / HBA 5`, `RTB = 3`, `Ro5 = 0`, `QED = 0.69`; `Dundee: beta-keto/anhydride`, `MLSMR: Dye 11`.
+- **Docking, MD & Pocket Contacts**: Consensus docking `-10.852 kcal/mol`, OpenMM MD `STABLE_BINDER` (`1.011 A` mean RMSD, `-10.852 kcal/mol`); contacts: `GLU146_A, LYS190_A, NA7402_A, SER186_A, SER220_A, SER224_A, THR221_A, TRP125_A, TRP189_A, VAL187_A` (`ASP155=False`, `GLU146=True`, `NA7402=True`, `TRP125+189=True`).
+- **Verified ChEMBL Bioactivity & Analogs**: Direct records (`2` rows): `Cyclooxygenase` (`CHEMBL2095157`): `IC50 = 5000.0 nM` (`CHEMBL1125134`); `Polyunsaturated fatty acid 5-lipoxygenase` (`CHEMBL312`): `IC50 = 17000.0 nM` (`CHEMBL1125134`). Top `>=70%` analogs: none (`0` other ChEMBL molecules at `>=70%` Tanimoto).
+- **Alerts & Off-Target Pharmacology**: Triggers **`2` ChEMBL structural alerts** (`Dundee: beta-keto/anhydride` and `MLSMR: Dye 11` on the `3-phenyl-1,2,4-thiadiazol-5-yl` amide). Live ChEMBL (`CHEMBL1125134`, `PMID 2113951`, 1990) confirms dual eicosanoid off-targets: **`Cyclooxygenase IC50 = 5,000.0 nM`** (`pChEMBL 5.30`) and **`5-LOX IC50 = 17,000.0 nM`** (`pChEMBL 4.77`), with `0` `CD38` records.
+- **MD & FTO Context**: Holds `1.011 A` `STABLE_BINDER` MD (`-10.852 kcal/mol`), `0` patents, `0` `>=70%` analogs, `ALogP = 3.36`, `QED = 0.69`, but lacks `ASP155_A` contact.
+- **Verdict (`DOWNGRADE_RISK`)**: Dual `5 uM` COX / `17 uM` 5-LOX inhibition and `beta-ketoamide`/`Dye 11` alerts confound anti-inflammatory/CD38 readouts.
