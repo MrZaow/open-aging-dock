@@ -1,0 +1,8 @@
+<!-- task_key=deep_red_team:15pgdh_CHEMBL3310925 | type=deep_red_team | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Deep Red-Team Audit — `15pgdh_CHEMBL3310925` (`parent = CHEMBL3310925`)
+- **Patent / FTO & Clinical Status**: `PubChem CID 118706901`, **`0` patent xrefs**; `pref_name = None`, `max_phase = None`, `mechanisms = 0`, `indications = 0` (unnamed catalog compound; EuropePMC not triggered). Direct `15-PGDH` bioactivity records: `0`; `hERG` (`CHEMBL240`) records: `0`.
+- **Physicochemical, MD & Structural Alerts**: `MW = 373.42`, `ALogP = 3.77`, `PSA = 101.02 A^2`, `HBD 3 / HBA 4`, `RTB 3`, `Ro5 = 0`, `QED = 0.65`. `0` ChEMBL structural alerts. Docking/MD: `-10.287 kcal/mol` docking, `md_verdict = None` (0 OpenMM MD validation), contacts: `GLN148_A, GLY184_A, ILE190_A, ILE210_A, LEU139_A, MET143_A, MET213_A, NAD302_A, PHE185_A, THR246_A`.
+- **ChEMBL Pharmacology (`1` total) & `>=70%` Analogs**: Direct hits: `3-phosphoinositide-dependent protein kinase 1` (`Inhibition = 30.0 %`). **`1` non-self ChEMBL `>=70%` analog(s)**; top 2: `CHEMBL3310921` (`74.6%`): `3-phosphoinositide-dependent protein kinase 1` `Inhibition = 40.0 %`.
+- **Red-Team Assessment**: Exceeds the `90 A^2` polarity threshold (**`PSA = 101.02 A^2`**, `HBD = 3`, `QED = 0.65`) and lacks OpenMM MD validation (**`md_verdict = None`**, docking contacts omit catalytic `SER138_A`/`TYR151_A`). Built on a `3-anilinoquinolin-2(1H)-one` kinase-hinge scaffold (`PMID 24856302`, 2014) with `30.0%` `PDK1` inhibition at `10 uM` (`40.0%` on `74.6%` analog `CHEMBL3310921`), `0` kinome selectivity screens, and `0` `15-PGDH`/`hERG` data.
+- **Verdict (`DOWNGRADE_RISK`)**: Deprioritize pre-MD high-PSA (`101.02 A^2`) kinase-hinge scaffold lacking MD, kinome, and `15-PGDH` data.

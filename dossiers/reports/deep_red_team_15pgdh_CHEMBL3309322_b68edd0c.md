@@ -1,0 +1,8 @@
+<!-- task_key=deep_red_team:15pgdh_CHEMBL3309322 | type=deep_red_team | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Deep Red-Team Audit — `15pgdh_CHEMBL3309322` (`parent = CHEMBL3309322`)
+- **Patent / FTO & Clinical Status**: `PubChem CID 110793746`, **`0` patent xrefs**; `pref_name = None`, `max_phase = None`, `mechanisms = 0`, `indications = 0` (unnamed catalog compound; EuropePMC not triggered). Direct `15-PGDH` bioactivity records: `0`; `hERG` (`CHEMBL240`) records: `0`.
+- **Physicochemical, MD & Structural Alerts**: `MW = 304.35`, `ALogP = 3.80`, `PSA = 51.22 A^2`, `HBD 1 / HBA 3`, `RTB 5`, `Ro5 = 0`, `QED = 0.78`. `0` ChEMBL structural alerts. Docking/MD: `-10.025 kcal/mol` docking with **`MARGINAL_BINDER`** OpenMM MD (`mean RMSD = 4.016 A`, contacts: `ALA140_A, ASN95_A, GLN148_A, GLY184_A, ILE190_A, ILE194_A, LEU139_A, LEU191_A, NAD302_A, PHE185_A`).
+- **ChEMBL Pharmacology (`1` total) & `>=70%` Analogs**: Direct hits: `Botulinum neurotoxin type A` (`IC50 = 570000.0 nM`). **`0` non-self ChEMBL `>=70%` analogs**.
+- **Red-Team Assessment**: **Failed `<3.0 A` OpenMM MD stability gate (`MARGINAL_BINDER`, `mean RMSD = 4.016 A`)**, demonstrating `>4.0 A` binding-pose instability despite clean `Ro5 = 0` (`QED = 0.78`, `0` alerts, `0` patents) and virtual inertness (`Botulinum neurotoxin type A IC50 = 570,000.0 nM`, `PMID 24984937`). With **`0` ChEMBL `>=70%` analogs** and **`0` `15-PGDH`/`hERG` records**, there is no validated pocket stability or SAR support.
+- **Verdict (`DOWNGRADE_RISK`)**: Hold/deprioritize due to `4.016 A` `MARGINAL_BINDER` MD pocket drift and zero `15-PGDH` SAR.

@@ -1,0 +1,8 @@
+<!-- task_key=deep_red_team:15pgdh_CHEMBL32740 | type=deep_red_team | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Deep Red-Team Audit — `15pgdh_CHEMBL32740` (`parent = CHEMBL32740`)
+- **Patent / FTO & Clinical Status**: `PubChem CID 44279329`, **`0` patent xrefs**; `pref_name = None`, `max_phase = None`, `mechanisms = 0`, `indications = 0` (unnamed catalog compound; EuropePMC not triggered). Direct `15-PGDH` bioactivity records: `0`; `hERG` (`CHEMBL240`) records: `0`.
+- **Physicochemical, MD & Structural Alerts**: `MW = 389.45`, `ALogP = 4.24`, `PSA = 65.64 A^2`, `HBD 1 / HBA 3`, `RTB 2`, `Ro5 = 0`, `QED = 0.71`. `0` ChEMBL structural alerts. Docking/MD: `-10.291 kcal/mol` docking, `md_verdict = None` (0 OpenMM MD validation), contacts: `GLN148_A, GLY184_A, LEU139_A, MET143_A, NAD302_A, PHE185_A, SER138_A, THR246_A, THR247_A, TYR151_A`.
+- **ChEMBL Pharmacology (`1` total) & `>=70%` Analogs**: Direct hits: `Oxytocin receptor` (`Ki = 125.89 nM`). **`2` non-self ChEMBL `>=70%` analog(s)**; top 2: `CHEMBL31241` (`74.2%`): `Oxytocin receptor` `Ki = 199.53 nM` | `CHEMBL287067` (`70.8%`): `Oxytocin receptor` `Ki = 794.33 nM`.
+- **Red-Team Assessment**: Potent primary human GPCR off-target pharmacology: **`Oxytocin receptor` (`CHEMBL2049`) displacement `Ki = 125.89 nM` (`pChEMBL = 6.90`, `PMID 11992786`)**, corroborated by both `>=70%` analogs (**`CHEMBL31241` `Ki = 199.53 nM`**, `CHEMBL287067` `Ki = 794.33 nM`). Also lacks OpenMM MD validation (`md_verdict = None`), has elevated `ALogP = 4.24`, and has `0` `15-PGDH`/`hERG` measurements.
+- **Verdict (`DOWNGRADE_RISK`)**: Deprioritize due to `125.89 nM` human `Oxytocin receptor` primary pharmacology confounder and `0` MD data.

@@ -1,0 +1,8 @@
+<!-- task_key=deep_red_team:15pgdh_CHEMBL95563 | type=deep_red_team | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Deep Red-Team Audit — `15pgdh_CHEMBL95563` (`parent = CHEMBL95563`)
+- **Patent / FTO & Clinical Status**: `PubChem CID 11314463`, **`0` patent xrefs**; `pref_name = None`, `max_phase = None`, `mechanisms = 0`, `indications = 0` (unnamed catalog compound; EuropePMC not triggered). Direct `15-PGDH` bioactivity records: `0`; `hERG` (`CHEMBL240`) records: `0`.
+- **Physicochemical, MD & Structural Alerts**: `MW = 362.47`, `ALogP = 3.73`, `PSA = 41.57 A^2`, `HBD 1 / HBA 3`, `RTB 4`, `Ro5 = 0`, `QED = 0.90`. `0` ChEMBL structural alerts. Docking/MD: `-10.203 kcal/mol` docking, `md_verdict = None` (0 OpenMM MD validation), contacts: `GLN148_A, GLY184_A, ILE190_A, ILE194_A, LEU139_A, LEU191_A, MET143_A, MET213_A, NAD302_A, PHE185_A`.
+- **ChEMBL Pharmacology (`1` total) & `>=70%` Analogs**: Direct hits: `Potassium voltage-gated channel subfamily KQT member 2` (`Control = 101.0 %`). **`0` non-self ChEMBL `>=70%` analogs**.
+- **Red-Team Assessment**: Cleanest chemical starter in this pre-MD slice (**`0` patents**, **`0` structural alerts**, **`0` `>=70%` analogs**, `Ro5 = 0`, **`QED = 0.90`**) and **inactive at `KCNQ2` (`101.0%` control at `10 uM`, `PMID 15139767`)** because it replaces the cinnamamide Michael acceptor with a cyclic indene. However, it is **unvalidated by OpenMM MD (`md_verdict = None`)**, omits catalytic `SER138_A`/`TYR151_A` in docking contacts, has low **`PSA = 41.57 A^2`** (CNS partitioning risk), and lacks `15-PGDH`/`hERG` data.
+- **Verdict (`DOWNGRADE_RISK`)**: Hold as `DOWNGRADE_RISK` (pre-MD); top candidate in batch 5 to queue for OpenMM MD (`<3.0 A` gate) + `15-PGDH`/`hERG`.
