@@ -1,0 +1,9 @@
+<!-- task_key=deep_red_team:cd38_CHEMBL110733 | type=deep_red_team | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Deep Red-Team Audit — `CHEMBL110733` (`cd38_CHEMBL110733`)
+- **Identity, Patent / FTO & Structure**: Resolved to ChEMBL parent **`CHEMBL110733`** (`mol_id = CHEMBL110733`, `PubChem CID 44337934`, `phase = Catalog`, `max_phase = None`), with `0` PubChem patent xrefs and `0` other ChEMBL molecules at `>=70%` Tanimoto similarity.
+- **Physicochemical & Structural Alerts**: `MW = 333.43`, `ALogP = 4.04`, `PSA = 29.54 A^2`, `HBD 0 / HBA 3`, `RTB = 2`, `Ro5 = 0`, `QED = 0.66`; `MLSMR: Ester`.
+- **Docking, MD & Pocket Contacts**: Consensus docking `-10.645 kcal/mol`, OpenMM MD `MARGINAL_BINDER` (`3.734 A` mean RMSD, `-10.645 kcal/mol`); contacts: `GLU146_A, NA7402_A, SER186_A, THR221_A, TRP125_A, TRP189_A, VAL185_A` (`ASP155=False`, `GLU146=True`, `NA7402=True`, `TRP125+189=True`).
+- **Verified ChEMBL Bioactivity & Analogs**: Direct records (`1` rows): `Serotonin 3 (5-HT3) receptor` (`CHEMBL2094116`): `Inhibition = 51.0 %` (`CHEMBL1125286`). Top `>=70%` analogs: none (`0` other ChEMBL molecules at `>=70%` Tanimoto).
+- **Worst MD Failure, Ester Cleavage & Basic Amine Liability**: Worst OpenMM MD stability in the 23-compound cohort (**`MARGINAL_BINDER`, `3.734 A` mean RMSD**, `-10.645 kcal/mol`, misses `ASP155_A` and `LYS129_A`). Triggers **`MLSMR: Ester`** (plasma esterase-labile tropanyl ester) with ultra-low polarity (**`PSA = 29.54 A^2`**, `HBD = 0`, `ALogP = 4.04`) on a basic tertiary tropane amine (`hERG`/CNS toxicity liability) and **`51.0%` `5-HT3` receptor antagonism** (`CHEMBL1125286`, `PMID 1732548`).
+- **Verdict (`DOWNGRADE_RISK`)**: `3.734 A` `MARGINAL_BINDER` MD failure, `MLSMR: Ester` lability, and `PSA 29.54 A^2` tropane `hERG`/`5-HT3` risk.

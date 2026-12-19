@@ -1,0 +1,9 @@
+<!-- task_key=deep_red_team:cd38_CHEMBL32740 | type=deep_red_team | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Deep Red-Team Audit — `CHEMBL32740` (`cd38_CHEMBL32740`)
+- **Identity, Patent / FTO & Structure**: Resolved to ChEMBL parent **`CHEMBL32740`** (`mol_id = CHEMBL32740`, `PubChem CID 44279329`, `phase = Catalog`, `max_phase = None`), with `0` PubChem patent xrefs and `2` other ChEMBL molecules at `>=70%` Tanimoto similarity.
+- **Physicochemical & Structural Alerts**: `MW = 389.45`, `ALogP = 4.24`, `PSA = 65.64 A^2`, `HBD 1 / HBA 3`, `RTB = 2`, `Ro5 = 0`, `QED = 0.71`; `0` structural alerts.
+- **Docking, MD & Pocket Contacts**: Consensus docking `-10.797 kcal/mol`, OpenMM MD **Unvalidated by OpenMM MD** (`md_verdict = null`, `md_rmsd_mean_A = null`; docking `-10.797 kcal/mol`); contacts: `ASP155_A, ASP156_A, GLU146_A, LYS129_A, NA7402_A, THR221_A, TRP125_A, TRP189_A, VAL185_A` (`ASP155=True`, `GLU146=True`, `NA7402=True`, `TRP125+189=True`).
+- **Verified ChEMBL Bioactivity & Analogs**: Direct records (`1` rows): `Oxytocin receptor` (`CHEMBL2049`): `Ki = 125.89 nM` (`CHEMBL1135944`). Top `>=70%` analogs: `CHEMBL31241` (`74.2%`): Oxytocin receptor Ki = 199.53 nM; `CHEMBL287067` (`70.8%`): Oxytocin receptor Ki = 794.33 nM.
+- **Missing MD & Potent 126 nM Oxytocin Receptor Activity**: **No OpenMM MD validation** (`md_verdict = null`, `md_rmsd_mean_A = null`; docking `-10.797 kcal/mol`). Live ChEMBL (`CHEMBL1135944`, `PMID 11992786`, 2002) proves potent **`Oxytocin receptor Ki = 125.89 nM`** (`pChEMBL 6.90`), mirrored by analogs `CHEMBL31241` (`74.2%`, `OTR Ki = 199.53 nM`) and `CHEMBL287067` (`70.8%`, `OTR Ki = 794.33 nM`), with elevated `ALogP = 4.24`.
+- **Verdict (`DOWNGRADE_RISK`)**: `125.89 nM` human `OTR` off-target potency and missing MD stability validation.
