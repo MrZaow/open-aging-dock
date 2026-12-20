@@ -1,0 +1,16 @@
+<!-- task_key=pk_cmax_audit:cd38_BROAD_03842 | type=pk_cmax_audit | verdict=PK_SAFETY_BLOCK | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Dose & Oral Bioavailability (%F)
+Rubitecan (`CHEMBL77305`, Orathecin, `9-nitrocamptothecin` / `9-NC`; MW `393.36 g/mol`, `max_phase = 3.0`, `oral = False`, `black_box_warning = 0`, `withdrawn_flag = False`) is an unapproved oral camptothecin **DNA topoisomerase I (`CHEMBL1781`) inhibitor** evaluated in Phase 3 pancreatic cancer trials (`NCT00005870`; OpenFDA 404). The clinical oral MTD is **1.5 mg/m2/day** for **4–5 consecutive days per week** (`PMID:9491790`, `PMID:10200331`, `PMID:10378672`, `PMID:21191594`). Oral bioavailability is low and erratic (`22.7–23.4%` in rats, `PMID:16299828`; `2- to 13-fold` interpatient exposure variability in humans, `PMID:21191594`), restricted by poor solubility and intestinal `BCRP`/`P-gp` efflux (`PMID:15377400`).
+
+### Plasma Cmax & Unbound Fraction vs Target Exposure
+In a human Phase 1 PK trial at `1.5 mg/m2` PO (`PMID:21191594`), mean `9-NC` **`Cmax` was `115.56 +/- 63.27 ng/mL`** (`AUC0-36 = 961.33 ng*h/mL`) after a single dose and **`85.98 +/- 47.52 ng/mL`** (`Cmin = 18.91 ng/mL`, `Cav = 37.79 ng/mL`, `AUCss = 907.04 ng*h/mL`) on Day 5 (plus active metabolite `9-aminocamptothecin` `Cmax = 34.83 ng/mL`, which accumulated unlike parent `9-NC`). At `MW = 393.36 g/mol`, total parent `Cmax` is **219–294 nM**. Critically, under human physiological conditions, the active closed-lactone ring rapidly hydrolyzes to inactive carboxylate: **only `3%` of circulating AUC in humans is active closed lactone** (vs `55%` in mice; `PMID:8993511`), corresponding to **~7–9 nM active lactone `Cmax`**. Quantitative human `%` PPB (`fu`) was not reported in retrieved abstracts. ChEMBL records cytotoxic cancer-cell `IC50 = 112–479 nM`, `ABCC4 IC50 = 5.1 uM`, and **zero CD38 activity** (`-10.524 kcal/mol` docking, `STABLE_BINDER`).
+
+### BBB Penetration & Tissue Distribution
+High polar surface area (`PSA = 124.56 A^2`, `ALogP = 1.99`) and `BCRP (ABCG2)` / `P-gp` efflux (`PMID:15377400`, `PMID:22098950`) severely limit human BBB penetration, with no human CSF PK data.
+
+### ClinicalTrials.gov & Safety Cross-Check
+ClinicalTrials.gov lists **22 oncology trials** (**0 aging trials**; e.g., `NCT00005870`, `NCT00006082`, `NCT00005873`, `NCT00249990`), and US/EU regulatory approval was never granted (`PMID:15357630`). Clinical trials at `1.5 mg/m2/d` documented severe dose-limiting cytotoxic toxicities (`PMID:9491790`, `PMID:10378672`): **Grade 3–4 anemia (29–32%)**, **neutropenia (25–26%)**, **thrombocytopenia (10–18%)**, **neutropenic sepsis (19–21%)**, **chemical/hemorrhagic cystitis (19–25%)**, vomiting (`54–84%`), and diarrhea (`32–39%`).
+
+### Final PK Verdict
+**`PK_SAFETY_BLOCK`**: Rubitecan is an unapproved cytotoxic Topo I poison with severe **myelosuppression, neutropenic sepsis (`19–21%`), and hemorrhagic cystitis (`19–25%`)**, compounded by rapid human lactone inactivation (`3%` closed-lactone AUC -> `~7–9 nM` active drug) and zero CD38 potency.

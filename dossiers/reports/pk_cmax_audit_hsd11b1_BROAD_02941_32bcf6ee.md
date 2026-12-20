@@ -1,0 +1,16 @@
+<!-- task_key=pk_cmax_audit:hsd11b1_BROAD_02941 | type=pk_cmax_audit | verdict=PK_LOW_EXPOSURE | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Dose & Oral Bioavailability (%F)
+Nafamostat (`CHEMBL273264`, `FUT-175`; MW `347.38 g/mol`, `max_phase = 3.0`, `oral = False`, `black_box_warning = 0`, `withdrawn_flag = False`) is a synthetic guanidinobenzoate serine protease inhibitor licensed in Japan and South Korea for DIC, acute pancreatitis, and extracorporeal circuit anticoagulation, with **no US FDA label** (OpenFDA 404). Crucially, it is **available clinically only for continuous IV infusion** (`0.1–0.2 mg/kg/h` in DIC/COVID-19; `0.46–0.67 mg/kg/h` in ECMO; `PMID:36040613`/`PMC9425784`, `PMID:35531906`). Its ester bond undergoes rapid in vivo catabolic cleavage (`t1/2 = 8–10 min` in `PMID:35850387`, `t1/2,beta = 23.1 min` in `PMID:10832450`). An experimental oral solution (`10–200 mg TID` x5d) was tested in Phase 1b `NCT04406415`, but no human oral `%F` or oral `Cmax` is published.
+
+### Plasma Cmax & Unbound Fraction vs Target Exposure
+During continuous IV infusion at `0.1–0.2 mg/kg/h`, steady-state plasma nafamostat reaches **14–130 ng/mL** (`40–374 nM`, cited as `30–240 nM` in `PMID:36040613`/`PMC9425784`), and 90-min IV infusions of `10–40 mg` yielded `10–90 ng/mL` (`29–259 nM`) immediately post-infusion (`PMC9425784`). Quantitative human plasma protein binding (`%` / `fu`) was not reported in retrieved sources. Notably, the oral Phase 1b trial `NCT04406415` targeted only **`>=3.5 ng/mL` (`10 nM`)** for 4 h—far below micromolar levels required for an unvalidated **`MARGINAL_BINDER`** (`-10.298 kcal/mol`, `3.668 A` MD RMSD) on 11beta-HSD1 (0 ChEMBL records). Meanwhile, nafamostat potently inhibits **TMPRSS2 (`IC50 = 2.2 nM`; `PMC9425784`)**, **Serine protease 1 (`IC50 = 17–20 nM`, ChEMBL)**, **diamine oxidase (`Ki = 27–138 nM`; `PMID:35688477`)**, **C1s (`140 nM`)**, **plasminogen (`240 nM`)**, **thrombin (`290 nM`, ChEMBL)**, and **NMDA receptors (`IC50 = 200 nM`; `PMID:35122868`)**.
+
+### BBB Penetration & Tissue Distribution
+Very high polar surface area (`PSA = 138.07 A^2`, `HBD = 5`, `ALogP = 2.65`) and dicationic amidine/guanidino charges prevent passive BBB crossing; in vivo IV nafamostat (`3 mg/kg`) suppressed hepatic cytokines in mice without reducing brain cytokine production (`PMID:34991643`).
+
+### ClinicalTrials.gov & Safety Cross-Check
+ClinicalTrials.gov lists **26 trials** (**4** in sepsis/AKI/CRRT, e.g., `NCT06375616`, `NCT07518303`, plus `NCT04406415` oral PK). Major clinical safety barriers preclude chronic repurposing: JADER pharmacovigilance (`n = 2,051` AE reports; `PMID:42470012`) identified **anaphylactic shock (`n = 746`)** and shock (`n = 341`), linked mechanistically to DAO histamine-degradation inhibition (`PMID:35688477`), alongside **hyperkalemia in 15–18%** of patients (`PMID:35531906`, `PMID:35491224`) and anticoagulation/bleeding risks.
+
+### Final PK Verdict
+**`PK_LOW_EXPOSURE`**: Rapid ester hydrolysis (`t1/2 = 8–23 min`), IV-only clinical formulation (`oral = False`), unestablished oral `%F` (`NCT04406415` targeting only `10 nM`), and `PSA = 138.07 A^2` prevent chronic outpatient or CNS 11beta-HSD1 engagement, further compounded by anaphylaxis (`n = 746`) and hyperkalemia (`15–18%`).

@@ -1,0 +1,16 @@
+<!-- task_key=pk_cmax_audit:rock2_BROAD_02384 | type=pk_cmax_audit | verdict=PK_SAFETY_BLOCK | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Dose & Oral Bioavailability (%F)
+Ketanserin (`CHEMBL51`, Sufrexal; MW `395.43 g/mol`, `max_phase = 4.0` outside the US, `black_box_warning = 0`, `withdrawn_flag = False`) is a selective 5-HT2A and alpha1-adrenergic antagonist introduced in Europe for hypertension and vasospastic disorders, with **no US FDA approval** (OpenFDA 404; `PMID:7665716`). Standard chronic oral dosing is **20–40 mg twice daily** (`PMID:2036747`, `PMID:3161741`). Oral absorption is nearly complete (`>98%`), but ~50% hepatic first-pass extraction yields an **absolute oral bioavailability of `%F ~ 50%`** (`52.7%` for tablets in elderly subjects; `PMID:2036747`, `PMID:3161741`).
+
+### Plasma Cmax & Unbound Fraction vs Target Exposure
+Linear steady-state pharmacokinetics are achieved within 4 days (`t1/2 = 14.3 h` in `PMID:2036747`; `13.4–19.1 h` in `PMID:3325090`, `PMID:3161741`). At **40 mg BID**, steady-state plasma **`Cmax` reaches `100–140 ug/L`** (`Ctrough = 40 ug/L`; `PMID:2036747`) and **`155.1 ng/mL`** (`Tmax = 1.08 h`) in elderly patients (`PMID:3161741`; single 40 mg `Cmax = 103.8 ng/mL`). At `MW = 395.43 g/mol`, total steady-state `Cmax` is **253–392 nM**. Because ketanserin is **~95% bound to plasma proteins** (mainly albumin; **`fu ~ 5%`**; `PMID:2036747`), **unbound steady-state `Cmax` is only 12.6–19.6 nM**. In ChEMBL, ketanserin shows picomolar-to-nanomolar potency at **`5-HT2A` (`CHEMBL322`, `Kd = 0.28 nM`, `pChEMBL = 9.55`)**, **`H1` (`CHEMBL3943`, `Kd = 1.41 nM`)**, and **`alpha1-adrenergic` (`CHEMBL1907610`, `Kd = 8.13 nM`)**, with **zero ROCK2 kinase bioactivity** (`-10.119 kcal/mol` docking, `md_verdict = null`; `PMID:17556652` used ketanserin only as a 5-HT2A blocker upstream of RhoA/ROCK).
+
+### BBB Penetration & Tissue Distribution
+With `MW = 395.43 Da`, `ALogP = 2.42`, `PSA = 75.17 A^2`, and `Vd = 3–6 L/kg` (`PMID:2036747`), ketanserin crosses the BBB and blocks central human 5-HT2A receptors (`40 mg` PO reverses LSD and mescaline; `PMID:36342343`, `PMID:43055082`), though quantitative human CSF levels were not retrieved.
+
+### ClinicalTrials.gov & Safety Cross-Check
+ClinicalTrials.gov lists **12 trials** (**1** under sepsis/critical illness `NCT01329887`; psychedelic mechanistic trials `NCT04558294`, `NCT03321136`). **Hard cardiac safety block**: Ketanserin causes **concentration-dependent QTc prolongation** (`PMID:2036747`, `PMID:10821327`; QTc increased `302` to `334 ms` at 1 month in `PMID:3325090`, and `+17%` mean QTc in `PMID:2432486`) and clinically documented **torsades de pointes (TdP) ventricular tachycardia / Stokes-Adams syncope** (`PMID:2432486`), confirmed in blinded rabbit proarrhythmia validation (`PMID:12716112`) and worsened by potassium-wasting diuretics (`PMID:7665716`), alongside hypotension and CNS sedation.
+
+### Final PK Verdict
+**`PK_SAFETY_BLOCK`**: Clinical **QTc prolongation and torsades de pointes proarrhythmia** (`PMID:2432486`, `PMID:12716112`), `0.28–8.1 nM` 5-HT2A/H1/alpha1 blockade, and low `13–20 nM` unbound `Cmax` with zero ROCK2 validation disqualify repurposing.

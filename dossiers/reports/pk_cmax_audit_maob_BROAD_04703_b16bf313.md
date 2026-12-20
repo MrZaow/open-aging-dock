@@ -1,0 +1,16 @@
+<!-- task_key=pk_cmax_audit:maob_BROAD_04703 | type=pk_cmax_audit | verdict=PK_LOW_EXPOSURE | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Dose & Oral Bioavailability (%F)
+Xaliproden (`CHEMBL1512580`, `SR57746A`, Xaprila; MW `381.44 g/mol`, `max_phase = 3.0`, `oral = False` in ChEMBL, `black_box_warning = 0`, `withdrawn_flag = False`) is an investigational oral **5-HT1A receptor agonist** (`h5-HT1A pKi = 9.00` -> **`Ki = 1.0 nM`**; `r5-HT1A Ki = 1.45 nM`; `PMID:19508400` / `PMC2795245`) developed by Sanofi-Aventis for ALS, Alzheimer's disease (AD), and chemotherapy-induced neuropathy, with **no FDA label** (OpenFDA 404). Clinical Phase 2/3 oral regimens were **1 mg or 2 mg once daily** (`PMID:15204012`, `PMID:15204011`). Quantitative human oral `%F` is not disclosed in retrieved EuropePMC/PubMed records or ChEMBL.
+
+### Plasma Cmax & Unbound Fraction vs Target Exposure
+No quantitative human `Cmax` (`ng/mL`/`nM`), `t1/2`, or `%` PPB (`fu`) values are published in retrieved EuropePMC, PubMed, or ChEMBL data. However, a daily dose of only **1–2 mg** (`2.6–5.2 umol/day` at `MW = 381.44 g/mol`) paired with extreme lipophilicity (**`ALogP = 6.19`**, `1` Ro5 violation) dictates extensive plasma protein and tissue lipid binding (`fu << 1%`), limiting **unbound plasma/brain `Cmax` to low- or sub-nanomolar levels**. That nanomolar free exposure matches `1.0 nM` `5-HT1A` agonism (`PMID:19508400`) but cannot sustain micromolar off-target engagement; ChEMBL lists only weak `17.8–20 uM` USP1/APEX1 and `117.1 uM` BSEP `IC50` records, with **zero MAO-B bioactivity** (`-13.027 kcal/mol` docking, `STABLE_BINDER`, `1.535 A` RMSD).
+
+### BBB Penetration & Tissue Distribution
+With minimal polar surface area (`PSA = 3.24 A^2`, `HBD = 0`, `ALogP = 6.19`), xaliproden penetrates the BBB (`in vivo` mouse frontal cortex/hippocampus `[3H]WAY100635` displacement `ID50 = 3.3–3.5 mg/kg PO`; `PMID:19508400`) and exhibits central serotonergic/neurotrophic activity (`PMID:10369466`, `PMID:12021588`), though human CSF PK concentrations were never published.
+
+### ClinicalTrials.gov & Safety Cross-Check
+ClinicalTrials.gov lists **5 Phase 3 trials**: **2** completed 18-month AD trials (`NCT00104013` / `EFC2724 n = 1,455`; `NCT00103649` / `EFC2946 n = 1,306`) and 3 oxaliplatin CIPN trials (`NCT00272051`, `NCT00305188`, `NCT00603577` terminated). Xaliproden **failed primary clinical endpoints** in both Phase 3 ALS trials (`n = 867` and `n = 1,210`; `PMID:15204012`) and both Phase 3 AD trials (`ADAS-cog` and `CDR-SB`; `33–46%` 18-month discontinuation rates; `PMID:19300882` / `PMC12877523`), leading **Sanofi-Aventis to discontinue development** (`PMID:19814656`), with dose-dependent serotonergic AEs (`PMID:15204012`).
+
+### Final PK Verdict
+**`PK_LOW_EXPOSURE`**: Low clinical dosing (`1–2 mg/day`), extreme lipophilicity (`ALogP = 6.19` -> high nonspecific binding), unpublished human `Cmax`/`%F`/`fu`, potent `1.0 nM` 5-HT1A activity, zero MAO-B validation, and Phase 3 discontinuation preclude CNS MAO-B engagement.
