@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-20T01:39:17.681307+00:00",
+  "generated_at_utc": "2026-12-20T07:00:38.986443+00:00",
   "total_tasks": 106,
   "autobalance": {
     "regime": "ai_surplus",
@@ -290,9 +290,9 @@
       "contacts": 13,
       "polar": 3,
       "residues": "ALA140_A, ALA146_A, GLN147_A, GLY184_A, ILE210_A, LEU139_A, MET143_A, MET213_A, PHE185_A, PRO144_A",
-      "md_verdict": null,
-      "md_rmsd_mean_A": null,
-      "md_interaction_kcal": null,
+      "md_verdict": "STABLE_BINDER",
+      "md_rmsd_mean_A": 2.914,
+      "md_interaction_kcal": -30.15,
       "is_clinical_repurposing": true,
       "clinical_audit_checklist": [
         "PubMed novelty: verify whether this drug/supplement is already published as an inhibitor/modulator of this exact aging target.",
@@ -2132,6 +2132,25 @@
       ]
     },
     {
+      "task_key": "pk_cmax_audit:15pgdh_BROAD_03147",
+      "task_type": "pk_cmax_audit",
+      "candidate_id": "15pgdh_BROAD_03147",
+      "target_id": "15pgdh",
+      "target_name": "15-Hydroxyprostaglandin dehydrogenase [NAD(+)] (15-PGDH)",
+      "mol_id": "BROAD_03147",
+      "name": "olaparib",
+      "smiles": "O=C(c1cc(Cc2n[nH]c(=O)c3ccccc23)ccc1F)N1CCN(C(=O)C2CC2)CC1",
+      "phase": "Launched",
+      "consensus_kcal": -10.152,
+      "md_verdict": "STABLE_BINDER",
+      "deliverables": [
+        "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
+        "Extract human peak plasma Cmax (total & unbound nM/uM) and BBB penetration from FDA/EMA labels or PubMed PK papers.",
+        "Compare unbound human Cmax vs predicted target IC50/potency and check ClinicalTrials.gov aging/age-related trials.",
+        "Conclude verdict: PK_REACHABLE_CHRONIC | PK_PULSE_ONLY | PK_LOW_EXPOSURE | PK_SAFETY_BLOCK."
+      ]
+    },
+    {
       "task_key": "pk_cmax_audit:nlrp3_BROAD_03765",
       "task_type": "pk_cmax_audit",
       "candidate_id": "nlrp3_BROAD_03765",
@@ -2351,25 +2370,6 @@
       "smiles": "C[C@@H]1CCO[C@H]2Cn3cc(C(=O)NCc4ccc(F)cc4F)c(=O)c(O)c3C(=O)N12",
       "phase": "Launched",
       "consensus_kcal": -10.174,
-      "md_verdict": null,
-      "deliverables": [
-        "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
-        "Extract human peak plasma Cmax (total & unbound nM/uM) and BBB penetration from FDA/EMA labels or PubMed PK papers.",
-        "Compare unbound human Cmax vs predicted target IC50/potency and check ClinicalTrials.gov aging/age-related trials.",
-        "Conclude verdict: PK_REACHABLE_CHRONIC | PK_PULSE_ONLY | PK_LOW_EXPOSURE | PK_SAFETY_BLOCK."
-      ]
-    },
-    {
-      "task_key": "pk_cmax_audit:15pgdh_BROAD_03147",
-      "task_type": "pk_cmax_audit",
-      "candidate_id": "15pgdh_BROAD_03147",
-      "target_id": "15pgdh",
-      "target_name": "15-Hydroxyprostaglandin dehydrogenase [NAD(+)] (15-PGDH)",
-      "mol_id": "BROAD_03147",
-      "name": "olaparib",
-      "smiles": "O=C(c1cc(Cc2n[nH]c(=O)c3ccccc23)ccc1F)N1CCN(C(=O)C2CC2)CC1",
-      "phase": "Launched",
-      "consensus_kcal": -10.152,
       "md_verdict": null,
       "deliverables": [
         "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
