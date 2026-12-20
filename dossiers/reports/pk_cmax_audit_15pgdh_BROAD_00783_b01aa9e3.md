@@ -1,0 +1,16 @@
+<!-- task_key=pk_cmax_audit:15pgdh_BROAD_00783 | type=pk_cmax_audit | verdict=PK_SAFETY_BLOCK | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Dose & Oral Bioavailability (%F)
+Brequinar (`CHEMBL38434`, `DuP 785`, `NSC 368390`; MW `375.37 g/mol`, `max_phase = 2.0`, `oral = False`, `black_box_warning = 0`, `withdrawn_flag = False`) is an unapproved potent **DHODH inhibitor** (`IC50 = 0.48–8.0 nM`; `DHFR IC50 = 1.8 nM`) with **no US FDA label** (OpenFDA 404). In solid tumor trials, it was administered **IV** at `210–350 mg/m2/day x 5` q4w (`PMID:8499153`; `PMID:2743343` good-risk RP2D `250 mg/m2/d`, poor-risk `135 mg/m2/d`) or `15–2250 mg/m2` q3w (`PMID:2632251`, `PMID:2306795`). Oral clinical regimens include `350–500 mg/m2` QW/BIW in AML (`NCT03760666`) and short **5-day `100 mg QD`** courses in COVID-19 (`NCT04575038` n=115, `NCT04425252` n=25). Quantitative human oral `%F` is not published in retrieved EuropePMC, PubMed, or ChEMBL records.
+
+### Plasma Cmax & Unbound Fraction vs Target Exposure
+Human plasma `Cmax` (`ng/mL`/`uM`) was not reported numerically in retrieved Phase 1/2 abstracts. Systemically after IV dosing, brequinar shows multiphasic elimination with `t1/2 = 8.1 +/- 3.6 h` (`PMID:2743343`) to `12.5–25.0 h` (`PMID:2632251`), non-linear clearance above `1,500 mg/m2`, `Vdss = 9.0 +/- 2.9 L/m2`, `CL = 19.2 +/- 7.7 mL/min/m2`, and minor renal elimination (`0.4–8.3%`). Plasma protein binding exceeds **`98%`** in humans (`fu = 0.4–1.6%`; `PMID:7987984`), and plasma `AUC` correlates directly with platelet nadir (`P < 0.001`; `PMID:8499153`). Meanwhile, potent **`0.48–8.0 nM` DHODH** blockade depletes systemic pyrimidines well before any hypothetical micromolar **15-PGDH** engagement (`0` ChEMBL 15-PGDH hits; `-10.042 kcal/mol` docking, `STABLE_BINDER`).
+
+### BBB Penetration & Tissue Distribution
+Lipophilicity is high (`ALogP = 5.85`, `PSA = 50.19 A^2`, `HBD = 1`), and `PMID:3220087` indexed cerebrospinal fluid PK, but no quantitative human CSF concentrations are available in retrieved abstracts, and low `fu` (`0.4–1.6%`) restricts free CNS fraction.
+
+### ClinicalTrials.gov & Safety Cross-Check
+ClinicalTrials.gov lists **4 trials** (**0 aging trials**). Phase 1b/2 AML (`NCT03760666`) was **terminated** due to no demonstrable efficacy alongside deaths, neutropenia, stomatitis, and thrombocytopenia. Oncology Phase 1 trials (`PMID:8499153`, `PMID:2743343`) documented severe dose-limiting **thrombocytopenia (`<25 x 10^3/uL`), severe desquamative maculopapular dermatitis, moderate-to-severe mucositis/stomatitis, and reversible transaminase elevation**, while recent renal studies found proximal tubular mitochondrial toxicity upon repeated `0.3 uM` exposure (`PMID:39900124`). Outpatient `100 mg x 5d` COVID-19 (`NCT04575038`) had 1 SAE in 56 subjects vs 0 in 59 placebo, but chronic dosing remains unsafe.
+
+### Final PK Verdict
+**`PK_SAFETY_BLOCK`**: Narrow therapeutic margin with dose-limiting **thrombocytopenia, mucositis, severe dermatitis, and potent `0.48–8.0 nM` DHODH pyrimidine depletion**, alongside terminated AML efficacy (`NCT03760666`) and unpublished human oral `%F`/`Cmax`, blocks chronic 15-PGDH repurposing.

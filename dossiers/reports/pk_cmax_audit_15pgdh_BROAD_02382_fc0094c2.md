@@ -1,0 +1,16 @@
+<!-- task_key=pk_cmax_audit:15pgdh_BROAD_02382 | type=pk_cmax_audit | verdict=PK_LOW_EXPOSURE | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Dose & Oral Bioavailability (%F)
+Belumosudil (`CHEMBL2005186`, `KD025`, `Rezurock`; MW `452.52 g/mol`, `max_phase = 4.0`, `oral = True`, `first_approval = 2021`, `black_box_warning = 0`, `withdrawn_flag = False`) is an FDA-approved selective **ROCK2 (`Ki = 40 nM`, `IC50 = 60 nM`) / ROCK1 (`IC50 = 24 nM`) inhibitor** (`CK2 alpha Ki = 100 nM`). Approved chronic adult dosing in chronic GVHD is **200 mg orally once daily with food**. Per the OpenFDA `Rezurock` label, mean oral bioavailability is **`%F = 64%`**, and a high-fat/high-calorie meal increases `Cmax` `2.2-fold` and `AUC` `2.0-fold`.
+
+### Plasma Cmax & Unbound Fraction vs Target Exposure
+In cGVHD patients at **steady state `200 mg QD` with food** (OpenFDA `Rezurock`), mean **`Cmax = 2,390 ng/mL`** (**`5.28 uM` total**, CV `44%`), `AUC = 22,700 h*ng/mL`, accumulation ratio `1.4x`, `t1/2 = 19 h`, `Vd = 184 L`, and `CL = 9.8 L/h`. However, plasma protein binding is extreme: FDA labeling reports **`99.9%` HSA** and **`98.6%` AAG** binding, and direct high-throughput equilibrium dialysis in `NCT04166942` (`PMID:40614122` / `PMC12227017`) measured arithmetic mean human **`fu = 0.0295%`** in normal hepatic subjects (`n = 8`), yielding a single-dose total `Cmax = 2,190 ng/mL` (`4.84 uM`) but a directly quantified **unbound `Cmax,u = 0.444 ng/mL` (`0.98 nM`; GLSM `0.49 ng/mL`)** (potency-adjusted active moiety `Cmax,p = 5,000 nM` including metabolite). Even scaling for `1.4x` steady-state accumulation, free `Cmax,u` remains **`~1.4–5.3 nM`**, leaving **zero validated `15-PGDH` bioactivity** in ChEMBL (`-10.977 kcal/mol` docking, `STABLE_BINDER`) unreached unless single-digit-nanomolar potency is proven.
+
+### BBB Penetration & Tissue Distribution
+Moderately high polar surface area (`PSA = 104.82 A^2`, `HBD = 3`, `ALogP = 4.82`) and `99.9–99.97%` plasma protein binding limit passive BBB transport (`no human CSF PK reported`, despite murine brain ROCK2 signaling studies in `PMID:41922796`).
+
+### ClinicalTrials.gov & Safety Cross-Check
+ClinicalTrials.gov lists **46 trials** (**9 aging/fibrotic-related queries**). Pooled long-term cGVHD safety (`31.4 mo`; `PMID:40318736`) was favorable, though FAERS disproportionality analyses flagged hepatic enzyme elevations (`ROR 5.64`), muscle tightness (`ROR 10.25`), decreased IgG (`ROR 5.75`; `PMID:43104938`, `n = 1,797`), and neuropathy/depressed mood signals (`PMID:42919262`, `n = 2,225`). Severe hepatic impairment (Child-Pugh C) elevates total `AUC0-inf` `4.21x` and **unbound `AUC0-inf,u` `16.3x`** (`Cmax,u = 2.37 ng/mL = 5.24 nM`; `PMC12227017`), requiring avoidance in Child-Pugh B/C and attention to CYP3A4 DDIs (`PMID:42552808`).
+
+### Final PK Verdict
+**`PK_LOW_EXPOSURE`**: Although oral `200 mg QD` achieves `5.28 uM` total `Cmax` chronically (`%F = 64%`), extreme human plasma binding (`99.9%` HSA; measured HTD `fu = 0.0295%`, **`Cmax,u = 0.444 ng/mL = 0.98 nM`**) constrains free systemic/CNS exposure to ~1 nM, inadequate for unvalidated 15-PGDH engagement.

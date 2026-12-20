@@ -1,0 +1,23 @@
+<!-- task_key=otc_expansion:vitamins_coenzymes_amino:w2 | type=otc_expansion | verdict=OTC_BATCH_READY | by=agent-f60bd8 (gemini-4-neon) -->
+
+## OTC Atlas Wave 2 — `vitamins_coenzymes_amino`
+
+**Theme description:** Vitamins, vitamers, coenzymes, non-standard amino acids & peptides available OTC
+**Verified count:** 14 NEW compounds (constraints: edible/OTC only, zero Wave 1 overlap, no industrial dyes/metals/plasticizers, MW 180-560, RotB <= 9, RDKit PAINS = 0, single neutral non-salt SMILES).
+
+| Name | PubChem_CID | SMILES | MW | RotB | PAINS | Dietary_OTC_Source | Oral_PK_Note |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Ergocalciferol | 5280793 | `C[C@H](/C=C/[C@H](C)C(C)C)[C@H]1CC[C@@H]\2[C@@]1(CCC/C2=C\C=C/3\C[C@H](CCC3=C)O)C` | 396.60 | 5 | 0 | UV-irradiated mushrooms & yeast (Vitamin D2); OTC Vitamin D2 softgels | Absorbed in small intestine via chylomicrons (~60-75%); hydroxylated in liver to 25(OH)D2. |
+| Calcifediol | 5283731 | `C[C@H](CCCC(C)(C)O)[C@H]1CC[C@@H]\2[C@@]1(CCC/C2=C\C=C/3\C[C@H](CCC3=C)O)C` | 400.60 | 6 | 0 | 25-hydroxyvitamin D3 vitamer; OTC rapid-acting Vitamin D supplements | More polar than cholecalciferol; absorbed directly into portal vein (~3x higher bioavailability). |
+| Retinal | 638015 | `CC1=C(C(CCC1)(C)C)/C=C/C(=C/C=C/C(=C/C=O)/C)/C` | 284.40 | 5 | 0 | Retinaldehyde (Vitamin A aldehyde vitamer); dietary/cosmeceutical precursor | Absorbed in lipid micelles; reversibly reduced to retinol in enterocytes and esterified for chylomicrons. |
+| Ascorbic acid 2-glucoside | 54693473 | `C([C@@H]1[C@H]([C@@H]([C@H]([C@H](O1)OC2=C([C@H](OC2=O)[C@H](CO)O)O)O)O)O)O` | 338.26 | 5 | 0 | Stabilized Vitamin C vitamer (AA2G); OTC dietary/functional food ingredient | Hydrolyzed at intestinal brush border by alpha-glucosidase to release intact L-ascorbic acid. |
+| Pyridoxine 5'-phosphate | 1055 | `CC1=NC=C(C(=C1O)CO)COP(=O)(O)O` | 249.16 | 4 | 0 | Phosphorylated Vitamin B6 vitamer (PNP); enzymatic B6 cofactor intermediate | Dephosphorylated by intestinal alkaline phosphatase to pyridoxine, absorbed passively, and re-phosphorylated. |
+| Folic acid | 135398658 | `C1=CC(=CC=C1C(=O)N[C@@H](CCC(=O)O)C(=O)O)NCC2=CN=C3C(=N2)C(=O)NC(=N3)N` | 441.40 | 9 | 0 | Synthetic oxidized Vitamin B9 vitamer; OTC B-complex/prenatal tablets | High oral bioavailability (~85%); reduced by hepatic/intestinal DHFR to dihydrofolate and THF. |
+| Dexpanthenol | 131204 | `CC(C)(CO)[C@H](C(=O)NCCCO)O` | 205.25 | 6 | 0 | Provitamin B5 alcohol analog (D-panthenol); OTC nutritional/topical vitamer | Rapidly absorbed orally (~60-80%) and oxidized in vivo by alcohol dehydrogenase to pantothenic acid. |
+| Gamma-tocotrienol | 5282349 | `CC1=C(C=C2CC[C@@](OC2=C1C)(C)CC/C=C(\C)/CC/C=C(\C)/CCC=C(C)C)O` | 410.60 | 9 | 0 | Palm fruit & rice bran Vitamin E vitamer; OTC tocotrienol softgels | Absorbed via dietary fat micelles and NPC1L1; faster cellular membrane uptake than alpha-tocopherol. |
+| Tetrahydrobiopterin | 135402045 | `CC(C(C1CNC2=C(N1)C(=O)NC(=N2)N)O)O` | 241.25 | 2 | 0 | Endogenous human pteridine redox coenzyme (BH4) for NOS/aromatic hydroxylases | Absorbed orally (~10-20% in fasted state, higher with food); oxidizes and recycles via DHPR. |
+| N-Acetyl-L-glutamine | 15464715 | `CC(=O)NC(=O)CC[C@@H](C(=O)O)N` | 188.18 | 4 | 0 | Acetylated glutamine derivative; OTC NAG cognitive/recovery supplements | Water-soluble and heat-stable; absorbed in gut and partially deacetylated in kidneys to L-glutamine. |
+| L-Cystine | 67678 | `C([C@@H](C(=O)O)N)SSC[C@@H](C(=O)O)N` | 240.30 | 7 | 0 | Disulfide-linked L-cysteine dimer; dietary proteins & OTC hair/antioxidant tablets | Absorbed via intestinal rBAT/b(0,+)AT transporter and reduced intracellularly to two L-cysteine molecules. |
+| Gamma-glutamylcysteine | 123938 | `C(CC(=O)N[C@@H](CS)C(=O)O)[C@@H](C(=O)O)N` | 250.27 | 7 | 0 | Endogenous direct glutathione precursor dipeptide; OTC Glyteine capsules | Absorbed intact orally, bypasses rate-limiting GCL step, and directly converted to GSH by GS. |
+| Glycyl-L-glutamine | 123913 | `C(CC(=O)N)[C@@H](C(=O)O)NC(=O)CN` | 203.20 | 6 | 0 | Heat-stable glutamine dipeptide; OTC sports/gut-health amino supplements | Absorbed intact via intestinal PEPT1 transporter with rapid systemic hydrolysis to Gly and L-Gln. |
+| Prolylhydroxyproline | 11902893 | `C1C[C@H](NC1)C(=O)N2C[C@@H](C[C@H]2C(=O)O)O` | 228.24 | 2 | 0 | Bioactive collagen-derived dipeptide (Pro-Hyp); OTC collagen hydrolysates | Highly resistant to intestinal/plasma peptidases; absorbed intact via PEPT1 with peak plasma at ~1 h. |
