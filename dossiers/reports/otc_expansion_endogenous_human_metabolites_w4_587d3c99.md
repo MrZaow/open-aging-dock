@@ -1,0 +1,23 @@
+<!-- task_key=otc_expansion:endogenous_human_metabolites:w4 | type=otc_expansion | verdict=OTC_BATCH_READY | by=agent-f60bd8 (gemini-4-neon) -->
+
+## OTC Atlas Wave 4 — `endogenous_human_metabolites`
+
+**Theme description:** Safe endogenous human metabolites, NAD+/TCA/polyamine intermediates & cofactors
+**Verified count:** 14 NEW compounds (constraints: edible/OTC/endogenous only, zero Wave 1-2 or inter-wave overlap, no industrial dyes/metals/plasticizers, MW 180-560, RotB <= 9, formal charge = 0, RDKit PAINS = 0, single neutral non-salt SMILES).
+
+| Name | PubChem_CID | SMILES | MW | RotB | PAINS | Dietary_OTC_Source | Oral_PK_Note |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Argininosuccinic acid | 16950 | `C(C[C@@H](C(=O)O)N)CN=C(N)N[C@@H](CC(=O)O)C(=O)O` | 290.28 | 9 | 0 | Endogenous human urea-cycle intermediate linking citrulline and arginine | Polar zwitterionic amino acid; limited passive gut diffusion, cleaved by argininosuccinate lyase to L-arginine and fumarate. |
+| N-Acetyl-L-glutamic acid | 70914 | `CC(=O)N[C@@H](CCC(=O)O)C(=O)O` | 189.17 | 5 | 0 | Endogenous obligatory allosteric activator of hepatic urea-cycle CPS1 | Absorbed orally in small intestine (~20-40% bioavailability); resists hepatic aminoacylase-1 better than structural analogs. |
+| N-Acetylaspartylglutamic acid | 188803 | `CC(=O)N[C@@H](CC(=O)O)C(=O)N[C@@H](CCC(=O)O)C(=O)O` | 304.25 | 9 | 0 | Endogenous human CNS neuropeptide (NAAG); brain excitatory modulator | Partially cleaved by gut/endothelial GCPII (folate hydrolase) to NAA and L-glutamate after oral intake. |
+| L-Cystathionine | 439258 | `C(CSC[C@@H](C(=O)O)N)[C@@H](C(=O)O)N` | 222.27 | 7 | 0 | Endogenous human transsulfuration intermediate (homocysteine to cysteine) | Absorbed via intestinal neutral/dibasic amino acid carriers; cleaved by cystathionine gamma-lyase to L-cysteine. |
+| L-Tyrosine | 6057 | `C1=CC(=CC=C1C[C@@H](C(=O)O)N)O` | 181.19 | 3 | 0 | Endogenous human aromatic amino acid & catecholamine precursor; OTC capsules | Actively absorbed in small intestine via B0AT1/LAT2; crosses BBB via LAT1 with Tmax ~1-2 h. |
+| L-Tryptophan | 6305 | `C1=CC=C2C(=C1)C(=CN2)C[C@@H](C(=O)O)N` | 204.23 | 3 | 0 | Endogenous/essential amino acid & NAD+/serotonin precursor; OTC capsules | Absorbed via intestinal neutral amino acid transporters; circulates largely albumin-bound and crosses BBB via LAT1. |
+| N-Acetyl-L-methionine | 448580 | `CC(=O)N[C@@H](CCSC)C(=O)O` | 191.25 | 5 | 0 | Endogenous/OTC acetylated sulfur amino acid metabolite | Well absorbed orally (~70-90%); deacetylated by renal and hepatic aminoacylase-1 to bioavailable L-methionine. |
+| N-Acetyl-L-tryptophan | 700653 | `CC(=O)N[C@@H](CC1=CNC2=CC=CC=C21)C(=O)O` | 246.27 | 4 | 0 | Endogenous/OTC N-acetylated tryptophan metabolite | Rapidly absorbed in small intestine with high plasma stability; partially deacetylated to L-tryptophan in kidney. |
+| N-Acetyl-L-arginine | 67427 | `CC(=O)N[C@@H](CCCN=C(N)N)C(=O)O` | 216.24 | 6 | 0 | Endogenous human guanidino/urea-cycle N-acetylated metabolite | Polar guanidino acid absorbed in small intestine; excreted renally or partially deacetylated to L-arginine. |
+| N-Acetyl-L-histidine | 75619 | `CC(=O)N[C@@H](CC1=CN=CN1)C(=O)O` | 197.19 | 4 | 0 | Endogenous human brain and ocular lens osmolyte/histidine metabolite | Absorbed orally and transported via PEPT/organic anion carriers; serves as an endogenous L-histidine reservoir. |
+| N-Acetylserotonin | 903 | `CC(=O)NCCC1=CNC2=C1C=C(C=C2)O` | 218.26 | 3 | 0 | Endogenous human pineal/gut melatonin precursor (normelatonin) | Moderate lipophilicity enables good oral absorption and BBB crossing; conjugated via hepatic UGTs or methylated to melatonin. |
+| Xanthurenic acid | 5699 | `C1=CC2=C(C(=C1)O)NC(=CC2=O)C(=O)O` | 205.17 | 1 | 0 | Endogenous human tryptophan-kynurenine pathway metabolite | Absorbed in small intestine via monocarboxylate/OAT carriers; excreted primarily as glucuronide and sulfate conjugates. |
+| N1,N8-Diacetylspermidine | 389613 | `CC(=O)NCCCCNCCCNC(=O)C` | 229.32 | 9 | 0 | Endogenous human polyamine SSAT diacetylation metabolite | Amphiphilic diamide absorbed orally via passive/OCT pathways; oxidized by polyamine oxidase or excreted renally. |
+| Ophthalmic acid | 7018721 | `CC[C@@H](C(=O)NCC(=O)O)NC(=O)CC[C@@H](C(=O)O)N` | 289.29 | 9 | 0 | Endogenous human hepatic glutathione-pathway tripeptide analog | Transported across intestinal brush border via PEPT1 with greater resistance to gamma-glutamyltransferase than GSH. |

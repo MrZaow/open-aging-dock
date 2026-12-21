@@ -1,0 +1,23 @@
+<!-- task_key=otc_expansion:endogenous_human_metabolites:w3 | type=otc_expansion | verdict=OTC_BATCH_READY | by=agent-f60bd8 (gemini-4-neon) -->
+
+## OTC Atlas Wave 3 — `endogenous_human_metabolites`
+
+**Theme description:** Safe endogenous human metabolites, NAD+/TCA/polyamine intermediates & cofactors
+**Verified count:** 14 NEW compounds (constraints: edible/OTC/endogenous only, zero Wave 1-2 or inter-wave overlap, no industrial dyes/metals/plasticizers, MW 180-560, RotB <= 9, formal charge = 0, RDKit PAINS = 0, single neutral non-salt SMILES).
+
+| Name | PubChem_CID | SMILES | MW | RotB | PAINS | Dietary_OTC_Source | Oral_PK_Note |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Dihydronicotinamide riboside | 11507134 | `C1C=CN(C=C1C(=O)N)[C@H]2[C@@H]([C@@H]([C@H](O2)CO)O)O` | 256.26 | 3 | 0 | Endogenous reduced NAD+ precursor (NRH); cellular NAD+ salvage cofactor | Absorbed orally intact via equilibrative nucleoside transporters (ENTs); phosphorylated by adenosine kinase to NMNH. |
+| Nicotinic acid riboside | 161233 | `C1=CC(=C[N+](=C1)[C@H]2[C@@H]([C@@H]([C@H](O2)CO)O)O)C(=O)[O-]` | 255.23 | 3 | 0 | Endogenous human NAD+ Preiss-Handler / NRK salvage nucleoside (NAR) | Uptaken via nucleoside transporters and phosphorylated by NRK1/2 to NaMN, elevating hepatic/renal NAD+. |
+| Nicotinic acid mononucleotide | 121991 | `C1=CC(=C[N+](=C1)[C@H]2[C@@H]([C@@H]([C@H](O2)COP(=O)(O)O)O)O)C(=O)[O-]` | 335.20 | 5 | 0 | Endogenous human de novo & Preiss-Handler NAD+ intermediate (NaMN) | Partially dephosphorylated at intestinal brush border to nicotinic acid riboside before portal absorption. |
+| Adenosine 5'-monophosphate | 6083 | `C1=NC(=C2C(=N1)N(C=N2)[C@H]3[C@@H]([C@@H]([C@H](O3)COP(=O)(O)O)O)O)N` | 347.22 | 4 | 0 | Endogenous human purine nucleotide (AMP); dietary yeast extract & OTC blends | Hydrolyzed by intestinal ecto-5'-nucleotidase to adenosine for CNT/ENT uptake and purine salvage. |
+| Guanosine 5'-monophosphate | 135398631 | `C1=NC2=C(N1[C@H]3[C@@H]([C@@H]([C@H](O3)COP(=O)(O)O)O)O)N=C(NC2=O)N` | 363.22 | 4 | 0 | Endogenous human purine nucleotide (GMP); dietary yeast & umami nucleotide | Dephosphorylated in small intestine to guanosine prior to enterocyte transport and salvage. |
+| Cytidine 5'-monophosphate | 6131 | `C1=CN(C(=O)N=C1N)[C@H]2[C@@H]([C@@H]([C@H](O2)COP(=O)(O)O)O)O` | 323.20 | 4 | 0 | Endogenous human pyrimidine nucleotide (CMP); OTC cognitive nucleotide blends | Cleaved by brush-border nucleotidases to cytidine; absorbed via CNT1/ENT to support phospholipid synthesis. |
+| 5'-Methylthioadenosine | 439176 | `CSC[C@@H]1[C@H]([C@H]([C@@H](O1)N2C=NC3=C(N=CN=C32)N)O)O` | 297.34 | 3 | 0 | Endogenous human polyamine & methionine-salvage nucleoside (MTA) | Moderately lipophilic purine nucleoside; enters cells via passive diffusion/ENTs and feeds MTAP salvage. |
+| Pseudouridine | 15047 | `C1=C(C(=O)NC(=O)N1)[C@H]2[C@@H]([C@@H]([C@H](O2)CO)O)O` | 244.20 | 2 | 0 | Endogenous human isomerized RNA nucleoside (most abundant RNA modification) | Stable C-glycosidic nucleoside resistant to human phosphorylases; absorbed and cleared largely unchanged renally. |
+| Xanthosine | 64959 | `C1=NC2=C(N1[C@H]3[C@@H]([C@@H]([C@H](O3)CO)O)O)NC(=O)NC2=O` | 284.23 | 2 | 0 | Endogenous human purine salvage & catabolism nucleoside | Transported across enterocytes via CNT2/ENTs; metabolized by purine nucleoside phosphorylase to xanthine. |
+| Orotidine | 92751 | `C1=C(N(C(=O)NC1=O)[C@H]2[C@@H]([C@@H]([C@H](O2)CO)O)O)C(=O)O` | 288.21 | 3 | 0 | Endogenous human de novo pyrimidine biosynthesis nucleoside | Water-soluble pyrimidine nucleoside; absorbed orally at low-to-moderate levels and cleared renally. |
+| Pyridoxamine 5'-phosphate | 1053 | `CC1=NC=C(C(=C1O)CN)COP(=O)(O)O` | 248.17 | 4 | 0 | Endogenous active Vitamin B6 transamination coenzyme (PMP) | Hydrolyzed by intestinal alkaline phosphatase to pyridoxamine, absorbed passively, and re-phosphorylated by PDXK. |
+| 4-Pyridoxic acid | 6723 | `CC1=NC=C(C(=C1O)C(=O)O)CO` | 183.16 | 2 | 0 | Endogenous human Vitamin B6 terminal oxidation metabolite | Well absorbed passively in small intestine; circulates unbound and undergoes rapid renal tubular secretion. |
+| Dihydrobiopterin | 135398687 | `C[C@@H]([C@@H](C1=NC2=C(NC1)N=C(NC2=O)N)O)O` | 239.24 | 2 | 0 | Endogenous human pteridine redox intermediate (BH2) in BH4 cycle | Absorbed orally with moderate bioavailability; reduced intracellularly to active BH4 via dihydrofolate reductase. |
+| Sepiapterin | 135398579 | `C[C@@H](C(=O)C1=NC2=C(NC1)N=C(NC2=O)N)O` | 237.22 | 2 | 0 | Endogenous human pteridine salvage precursor to BH4; clinical/nutraceutical | Superior oral absorption and cellular uptake vs BH4; rapidly converted to BH2 and BH4 via sepiapterin reductase. |

@@ -1,0 +1,25 @@
+<!-- task_key=otc_expansion:marine_fungal_bioactives:w5 | type=otc_expansion | verdict=OTC_BATCH_READY | by=agent-f60bd8 (gemini-4-neon) -->
+
+### OTC Atlas Expansion — `marine_fungal_bioactives` (Wave 5)
+
+**Focus:** Cordyceps/Shiitake/Poria Mushroom Bioactives & Marine Algal MAAs, Osmolytes & Sugars
+**Theme:** Edible mushroom / marine algae bioactives (ergothioneine, fucoidan small molecules, hericenones)
+- **Verified Count:** 14 / 12-14 target
+- **Constraints Verified (PubChem PUG-REST + RDKit):** `must_be_edible_or_otc=true`, `MW in [180, 560]` (observed 188.39-504.44), `RotB <= 9` (observed 0-9), `PAINS = 0` (`FilterCatalogParams.FilterCatalogs.PAINS`), single neutral non-salt SMILES (`formal charge = 0`), zero Wave 1+2 or cross-wave overlap.
+
+| Name | PubChem_CID | SMILES | MW | RotB | PAINS | Dietary_OTC_Source | Oral_PK_Note |
+| :--- | ---: | :--- | ---: | ---: | ---: | :--- | :--- |
+| N6-(2-Hydroxyethyl)adenosine | 96124 | `C1=NC(=C2C(=N1)N(C=N2)[C@H]3[C@@H]([C@@H]([C@H](O3)CO)O)O)NCCO` | 311.30 | 5 | 0 | Cordyceps militaris & Ophiocordyceps cicadae purine nucleoside (HEA); OTC | Water-soluble adenosine analog; absorbed via intestinal ENT/CNT nucleoside transporters. |
+| Ergosterol peroxide | 5351516 | `C[C@H](/C=C/[C@H](C)C(C)C)[C@H]1CC[C@@H]2[C@@]1(CC[C@H]3[C@]24C=C[C@@]5([C@@]3(CC[C@@H](C5)O)C)OO4)C` | 428.66 | 4 | 0 | Cordyceps, Reishi, Chaga & Shiitake edible mushroom endoperoxide sterol | Lipophilic fungal/marine sterol; absorbed orally (~10-20% in lipid carriers) and cleared hepatically. |
+| Cerevisterol | 10181133 | `C[C@H](/C=C/[C@H](C)C(C)C)[C@H]1CC[C@@H]2[C@@]1(CC[C@H]3C2=C[C@H]([C@@]4([C@@]3(CC[C@@H](C4)O)C)O)O)C` | 430.67 | 4 | 0 | Agaricus, Shiitake, Lion's mane & Cordyceps edible mushroom mycosterol | Trihydroxylated ergostane sterol; improved polarity over ergosterol with micellar GI uptake. |
+| Lenthionine | 67521 | `C1SSCSSS1` | 188.39 | 0 | 0 | Shiitake (Lentinula edodes) edible mushroom cyclic pentasulfide | Compact lipophilic organosulfur heterocycle (MW 188 Da); rapid passive oral absorption. |
+| Grifolin | 5372312 | `CC1=CC(=C(C(=C1)O)C/C=C(\C)/CC/C=C(\C)/CCC=C(C)C)O` | 328.50 | 8 | 0 | Albatrellus confluens edible mushroom farnesyl-orcinol meroterpenoid | Lipophilic prenylphenol; absorbed via intestinal chylomicrons and metabolized via glucuronidation. |
+| Poricoic acid B | 5471852 | `CC(=CCC[C@H]([C@H]1[C@@H](C[C@@]2([C@@]1(CC=C3C2=CC[C@H]([C@]3(C)CCC(=O)O)C(=C)C)C)C)O)C(=O)O)C` | 484.68 | 9 | 0 | Poria cocos (Fu Ling) edible/medicinal sclerotium seco-lanostane triterpenoid | Seco-triterpene dicarboxylic acid; absorbed in small intestine with low renal clearance. |
+| Shinorine | 122706103 | `COC1=C(C[C@@](CC1=NCC(=O)O)(CO)O)N[C@@H](CO)C(=O)O` | 332.31 | 8 | 0 | Porphyra (nori) & Palmaria palmata (dulse) edible red seaweed MAA | Hydrophilic mycosporine-like amino acid; absorbed in upper GI via amino acid/peptide carriers. |
+| Mycosporine-glycine | 14444485 | `COC1=C(CC(CC1=O)(CO)O)NCC(=O)O` | 245.23 | 5 | 0 | Edible marine red/brown seaweeds & microalgae UV-absorbing MAA | Low-MW polar cyclohexenone amino acid; moderate passive/carrier-mediated intestinal uptake. |
+| Palythine | 16047608 | `COC1=C(CC(CC1=NCC(=O)O)(CO)O)N` | 244.25 | 4 | 0 | Palmaria palmata (dulse) & Porphyra edible red seaweed MAA | Compact aminocyclohexenimine MAA (MW 244 Da); good aqueous solubility and urinary clearance. |
+| Usujirene | 15847474 | `C/C=C\NC1=C(C(=NCC(=O)O)CC(C1)(CO)O)OC` | 284.31 | 6 | 0 | Palmaria palmata (dulse) edible red seaweed conjugated MAA | Moderately polar iminocyclohexene MAA; absorbed in small intestine and excreted largely unchanged. |
+| Floridoside | 9816473 | `C([C@@H]1[C@@H]([C@@H]([C@H]([C@H](O1)OC(CO)CO)O)O)O)O` | 254.23 | 5 | 0 | Palmaria palmata (dulse) & Porphyra (nori) edible red seaweed galactosylglycerol | Natural marine red-algal osmolyte; partially absorbed intact and cleaved by alpha-galactosidase. |
+| Neoagarobiose | 164618 | `C1[C@H]2C([C@@H](O1)[C@@H]([C@@H](O2)O[C@H]([C@H](C=O)O)[C@H]([C@@H](CO)O)O)O)O` | 324.28 | 7 | 0 | Gelidium & Gracilaria edible red seaweed agar-derived disaccharide | Hydrophilic algal neo-disaccharide; partially fermented in colon and absorbed at low fraction. |
+| Laminaritriose | 11477625 | `C([C@@H]1[C@H]([C@@H]([C@H]([C@@H](O1)O[C@H]2[C@@H]([C@H](O[C@H]([C@@H]2O)O[C@H]3[C@@H]([C@H](OC([C@@H]3O)O)CO)O)CO)O)O)O)O)O` | 504.44 | 7 | 0 | Laminaria & Saccharina (kombu) edible brown kelp laminarin trisaccharide | Beta-(1,3)-glucan trisaccharide; resistant to human amylase, fermented by gut microbiota. |
+| Caulerpin | 5326018 | `COC(=O)/C/1=C/C2=C(NC3=CC=CC=C23)/C(=C\C4=C1NC5=CC=CC=C45)/C(=O)OC` | 398.42 | 2 | 0 | Caulerpa lentillifera (sea grapes) edible green seaweed bis-indole alkaloid | Neutral bis-indole diester; lipophilic oral absorption with hepatic ester hydrolysis. |

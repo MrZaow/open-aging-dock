@@ -1,0 +1,23 @@
+<!-- task_key=otc_expansion:endogenous_human_metabolites:w5 | type=otc_expansion | verdict=OTC_BATCH_READY | by=agent-f60bd8 (gemini-4-neon) -->
+
+## OTC Atlas Wave 5 — `endogenous_human_metabolites`
+
+**Theme description:** Safe endogenous human metabolites, NAD+/TCA/polyamine intermediates & cofactors
+**Verified count:** 14 NEW compounds (constraints: edible/OTC/endogenous only, zero Wave 1-2 or inter-wave overlap, no industrial dyes/metals/plasticizers, MW 180-560, RotB <= 9, formal charge = 0, RDKit PAINS = 0, single neutral non-salt SMILES).
+
+| Name | PubChem_CID | SMILES | MW | RotB | PAINS | Dietary_OTC_Source | Oral_PK_Note |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| D-Gluconic acid | 10690 | `C([C@H]([C@H]([C@@H]([C@H](C(=O)O)O)O)O)O)O` | 196.16 | 5 | 0 | Endogenous human glucose oxidation acid; GRAS food & mineral carrier | Partially absorbed in small intestine (~20-30%); unabsorbed fraction is fermented by colonic microbiota to butyrate. |
+| D-Glucaric acid | 33037 | `[C@H]([C@@H]([C@@H](C(=O)O)O)O)([C@H](C(=O)O)O)O` | 210.14 | 5 | 0 | Endogenous human glucuronidation-pathway sugar acid; OTC D-glucarate | Absorbed orally and partially cyclized in stomach to D-glucaro-1,4-lactone, inhibiting beta-glucuronidase. |
+| D-Glucose 6-phosphate | 439958 | `C([C@H]([C@H]([C@@H]([C@H](C=O)O)O)O)O)OP(=O)(O)O` | 260.13 | 7 | 0 | Endogenous human central glycolysis & pentose phosphate hexose phosphate | Dephosphorylated by intestinal alkaline phosphatase prior to enterocyte SGLT1/GLUT2 uptake. |
+| D-Ribose 5-phosphate | 439167 | `C([C@@H]1[C@H]([C@H](C(O1)O)O)O)OP(=O)(O)O` | 230.11 | 3 | 0 | Endogenous human pentose phosphate & nucleotide biosynthetic precursor | Hydrolyzed at brush border to D-ribose; rapidly absorbed and re-phosphorylated via ribokinase into PRPP pools. |
+| D-myo-Inositol 1-phosphate | 107737 | `[C@H]1([C@H](C([C@@H]([C@@H](C1O)O)O)OP(=O)(O)O)O)O` | 260.13 | 2 | 0 | Endogenous human phosphatidylinositol & de novo inositol intermediate | Cleaved by intestinal phosphatases to myo-inositol for SMIT1/2 sodium-coupled absorption. |
+| Butyryl-L-carnitine | 213144 | `CCCC(=O)O[C@H](CC(=O)[O-])C[N+](C)(C)C` | 231.29 | 7 | 0 | Endogenous human mitochondrial short-chain acylcarnitine (C4) | Absorbed in small intestine via OCTN2 (SLC22A5) with good mucosal stability and rapid plasma distribution. |
+| Succinyl-L-carnitine | 131802075 | `C[N+](C)(C)C[C@@H](CC(=O)[O-])OC(=O)CCC(=O)O` | 261.27 | 8 | 0 | Endogenous human TCA/propionyl-CoA linked acylcarnitine | Transported via OCTN2 carnitine carrier; equilibrates with mitochondrial succinyl-CoA/carnitine pools. |
+| Homocitric acid | 28371 | `C(CC(CC(=O)O)(C(=O)O)O)C(=O)O` | 206.15 | 6 | 0 | Endogenous human tricarboxylic acid metabolite | Polar tricarboxylate absorbed via intestinal NaDC1 dicarboxylate/tricarboxylate transporters; cleared renally. |
+| 2-Methylcitric acid | 515 | `CC(C(=O)O)C(CC(=O)O)(C(=O)O)O` | 206.15 | 5 | 0 | Endogenous human mitochondrial propionyl-CoA/oxaloacetate metabolite | Absorbed via intestinal dicarboxylate transporters; circulates in plasma and undergoes renal excretion. |
+| CDP-ethanolamine | 123727 | `C1=CN(C(=O)N=C1N)[C@H]2[C@@H]([C@@H]([C@H](O2)COP(=O)(O)OP(=O)(O)OCCN)O)O` | 446.25 | 9 | 0 | Endogenous human Kennedy pathway phosphatidylethanolamine precursor | Hydrolyzed in gut to cytidine and phosphoethanolamine/ethanolamine before hepatic resynthesis into phospholipids. |
+| Glycerophosphoethanolamine | 123874 | `C(COP(=O)(O)OCC(CO)O)N` | 215.14 | 7 | 0 | Endogenous human membrane phospholipid turnover metabolite (GPE) | Water-soluble phosphodiester; absorbed in small intestine and cleaved by GDE1/ENPP6 to ethanolamine and glycerol-3-P. |
+| Glycolithocholic acid | 115245 | `C[C@H](CCC(=O)NCC(=O)O)[C@H]1CC[C@@H]2[C@@]1(CC[C@H]3[C@H]2CC[C@H]4[C@@]3(CC[C@H](C4)O)C)C` | 433.63 | 6 | 0 | Endogenous human secondary glycine-conjugated bile acid (GLCA) | Absorbed in terminal ileum via ASBT (SLC10A2) and recycled through enterohepatic circulation. |
+| 7-Dehydrocholesterol | 439423 | `C[C@H](CCCC(C)C)[C@H]1CC[C@@H]2[C@@]1(CC[C@H]3C2=CC=C4[C@@]3(CC[C@@H](C4)O)C)C` | 384.65 | 5 | 0 | Endogenous human cutaneous vitamin D3 precursor & sterol | Lipophilic sterol absorbed via dietary lipid micelles and NPC1L1 (~15-30%); substrate for DHCR7/UVB photolysis. |
+| Pantetheine | 439322 | `CC(C)(CO)[C@H](C(=O)NCCC(=O)NCCS)O` | 278.37 | 8 | 0 | Endogenous human cysteamine-pantothenate CoA precursor | Absorbed in small intestine; cleaved by pantetheinase (VNN1) to pantothenic acid and cysteamine or phosphorylated directly. |

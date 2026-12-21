@@ -1,0 +1,23 @@
+<!-- task_key=otc_expansion:adaptogens_herbal_alkaloids:w4 | type=otc_expansion | verdict=OTC_BATCH_READY | by=agent-f60bd8 (gemini-4-neon) -->
+
+## OTC Atlas Wave 4 — `adaptogens_herbal_alkaloids`
+
+**Theme description:** Edible adaptogen & longevity herbal alkaloids (ashwagandha, rhodiola, berberine-class, astragalus)
+**Verified count:** 14 NEW compounds (constraints: edible/OTC only, zero Wave 1+2 overlap, no industrial dyes/metals/plasticizers, MW 180-560, RotB <= 9, RDKit PAINS = 0, single neutral non-salt SMILES).
+
+| Name | PubChem_CID | SMILES | MW | RotB | PAINS | Dietary_OTC_Source | Oral_PK_Note |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Corydaline | 101301 | `C[C@@H]1[C@@H]2C3=CC(=C(C=C3CCN2CC4=C1C=CC(=C4OC)OC)OC)OC` | 369.46 | 4 | 0 | Corydalis yanhusuo tuber tetrahydroprotoberberine alkaloid; OTC Corydalis extracts | Neutral tertiary amine; high passive gut and BBB permeability with CYP O-demethylation clearance. |
+| Protopine | 4970 | `CN1CCC2=CC3=C(C=C2C(=O)CC4=C(C1)C5=C(C=C4)OCO5)OCO3` | 353.37 | 0 | 0 | Corydalis yanhusuo & Fumaria officinalis (fumitory) alkaloid; OTC herbal extracts | Rapidly absorbed orally (~30-50% bioavailability); crosses BBB and undergoes hepatic ring-cleavage/conjugation. |
+| Allocryptopine | 98570 | `CN1CCC2=CC3=C(C=C2C(=O)CC4=C(C1)C(=C(C=C4)OC)OC)OCO3` | 369.42 | 2 | 0 | Eschscholzia californica (California poppy) & Corydalis alkaloid; OTC calming extracts | Lipophilic protopine-class alkaloid; good intestinal absorption and hepatic CYP-mediated O-demethylation. |
+| Stepholidine | 6917970 | `COC1=C(C=C2[C@@H]3CC4=C(CN3CCC2=C1)C(=C(C=C4)O)OC)O` | 327.38 | 2 | 0 | Stephania intermedia root tetrahydroprotoberberine alkaloid; OTC herbal extracts | Phenolic tetrahydroprotoberberine; moderate oral absorption, penetrates CNS, cleared via glucuronidation. |
+| Dihydropalmatine | 1023495 | `COC1=C(C2=C(C=C1)C=C3C4=CC(=C(C=C4CCN3C2)OC)OC)OC` | 353.42 | 4 | 0 | Berberis / Phellodendron / Corydalis neutral reduced protoberberine; OTC extracts | Neutral dihydroprotoberberine with enhanced gut lipophilicity relative to quaternary palmatine. |
+| Oxypalmatine | 10926678 | `COC1=C(C2=C(C=C1)C=C3C4=CC(=C(C=C4CCN3C2=O)OC)OC)OC` | 367.40 | 4 | 0 | Phellodendron amurense & Coptis chinensis neutral oxoprotoberberine lactam; OTC | Uncharged lactam metabolite of palmatine; improved membrane permeability and sustained plasma exposure. |
+| Hydrastine | 197835 | `CN1CCC2=CC3=C(C=C2[C@@H]1[C@@H]4C5=C(C(=C(C=C5)OC)OC)C(=O)O4)OCO3` | 383.40 | 3 | 0 | Hydrastis canadensis (goldenseal) root phthalideisoquinoline alkaloid; OTC extracts | Well absorbed orally (Tmax ~1-2 h); undergoes hepatic CYP metabolism and modulates CYP2D6/3A4. |
+| Boldine | 10154 | `CN1CCC2=CC(=C(C3=C2[C@@H]1CC4=CC(=C(C=C43)OC)O)OC)O` | 327.38 | 2 | 0 | Peumus boldus (boldo) leaf aporphine alkaloid; OTC herbal tea & liver capsules | Rapid oral absorption (~20-40% bioavailability); short half-life with rapid hepatic glucuronidation/sulfation. |
+| Nuciferine | 10146 | `CN1CCC2=CC(=C(C3=C2[C@H]1CC4=CC=CC=C43)OC)OC` | 295.38 | 2 | 0 | Nelumbo nucifera (sacred lotus) leaf aporphine alkaloid; OTC lotus leaf extracts | Lipophilic aporphine; rapidly absorbed orally (Tmax ~1 h), distributes to brain/adipose, CYP-cleared. |
+| Mitraphylline | 94160 | `C[C@H]1[C@H]2CN3CC[C@]4([C@@H]3C[C@@H]2C(=CO1)C(=O)OC)C5=CC=CC=C5NC4=O` | 368.43 | 1 | 0 | Uncaria tomentosa (cat's claw) inner bark oxindole alkaloid; OTC standardized extracts | Good passive intestinal permeability; moderate oral bioavailability with hepatic hydroxylation. |
+| Matrine | 91466 | `C1C[C@@H]2[C@H]3CCCN4[C@H]3[C@@H](CCC4)CN2C(=O)C1` | 248.37 | 0 | 0 | Sophora flavescens (kushen) root quinolizidine alkaloid; OTC botanical extracts | Water-soluble tertiary amine; high oral bioavailability (~60-70%) with minimal CYP metabolism and renal excretion. |
+| Huperzine B | 5462442 | `CC1=C[C@H]2CC3=C(C=CC(=O)N3)[C@@]4(C1)[C@@H]2CCCN4` | 256.35 | 0 | 0 | Huperzia serrata (toothed clubmoss) lycopodium alkaloid; OTC cognitive extracts | High oral bioavailability and BBB penetration; longer systemic persistence with renal/hepatic clearance. |
+| Piperlongumine | 637858 | `COC1=CC(=CC(=C1OC)OC)/C=C/C(=O)N2CCC=CC2=O` | 317.34 | 5 | 0 | Piper longum (long pepper) fruit alkamide alkaloid; dietary spice & OTC longevity | Moderate oral absorption (~30-40% in lipid/micellar vehicles); hydrolyzed at amide/lactone and CYP-cleared. |
+| Vinpocetine | 443955 | `CC[C@@]12CCCN3[C@@H]1C4=C(CC3)C5=CC=CC=C5N4C(=C2)C(=O)OCC` | 350.46 | 3 | 0 | Vinca minor (lesser periwinkle) vincamine-derived alkaloid; OTC nootropic capsules | Bioavailability ~7% fasted increasing to ~60-100% with food; rapidly hydrolyzed to apovincaminic acid. |

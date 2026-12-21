@@ -1,0 +1,25 @@
+<!-- task_key=otc_expansion:marine_fungal_bioactives:w4 | type=otc_expansion | verdict=OTC_BATCH_READY | by=agent-f60bd8 (gemini-4-neon) -->
+
+### OTC Atlas Expansion — `marine_fungal_bioactives` (Wave 4)
+
+**Focus:** Reishi Lanostane Triterpenoids & Marine Algal Sterols, Terpenoids & Iodotyrosines
+**Theme:** Edible mushroom / marine algae bioactives (ergothioneine, fucoidan small molecules, hericenones)
+- **Verified Count:** 14 / 12-14 target
+- **Constraints Verified (PubChem PUG-REST + RDKit):** `must_be_edible_or_otc=true`, `MW in [180, 560]` (observed 288.47-532.67), `RotB <= 9` (observed 2-9), `PAINS = 0` (`FilterCatalogParams.FilterCatalogs.PAINS`), single neutral non-salt SMILES (`formal charge = 0`), zero Wave 1+2 or cross-wave overlap.
+
+| Name | PubChem_CID | SMILES | MW | RotB | PAINS | Dietary_OTC_Source | Oral_PK_Note |
+| :--- | ---: | :--- | ---: | ---: | ---: | :--- | :--- |
+| Ganoderic acid C1 | 471004 | `C[C@H](CC(=O)C[C@@H](C)C(=O)O)[C@H]1CC(=O)[C@@]2([C@@]1(CC(=O)C3=C2[C@H](C[C@@H]4[C@@]3(CCC(=O)C4(C)C)C)O)C)C` | 514.66 | 6 | 0 | Ganoderma lucidum (Reishi) fruiting body lanostane triterpenoid; OTC extracts | Orally bioavailable triterpene acid; Tmax ~1-2 h in plasma with biliary and renal excretion. |
+| Ganoderic acid D | 73657193 | `CC(CC(=O)CC(C)C(=O)O)C1CC(=O)C2(C1(C(C(=O)C3=C2C(CC4C3(CCC(C4(C)C)O)C)O)O)C)C` | 532.67 | 6 | 0 | Ganoderma lucidum (Reishi) fruiting body oxygenated lanostane triterpenoid | Moderately polar triterpene acid; absorbed in small intestine and cleared via hepatic conjugation. |
+| Ganoderic acid E | 23247894 | `C[C@H](CC(=O)C[C@@H](C)C(=O)O)[C@H]1CC(=O)[C@@]2([C@@]1(CC(=O)C3=C2C(=O)C[C@@H]4[C@@]3(CCC(=O)C4(C)C)C)C)C` | 512.64 | 6 | 0 | Ganoderma lucidum (Reishi) fruiting body trioxo-lanostane triterpenoid | Diketo/trioxo lanostane; passive transcellular gut uptake with moderate systemic exposure. |
+| Ganoderenic acid A | 14193987 | `CC(CC(=O)/C=C(\C)/[C@H]1C[C@@H]([C@@]2([C@@]1(CC(=O)C3=C2[C@H](C[C@@H]4[C@@]3(CCC(=O)C4(C)C)C)O)C)C)O)C(=O)O` | 514.66 | 5 | 0 | Ganoderma lucidum (Reishi) fruiting body unsaturated lanostane triterpenoid | Alpha,beta-unsaturated side-chain analog; oral absorption enhanced in standardized lipid extracts. |
+| Lucidenic acid B | 102410351 | `C[C@H](CCC(=O)O)[C@H]1CC(=O)[C@@]2([C@@]1([C@@H](C(=O)C3=C2[C@H](C[C@@H]4[C@@]3(CCC(=O)C4(C)C)C)O)O)C)C` | 474.59 | 4 | 0 | Ganoderma lucidum (Reishi) fruiting body C27 nor-lanostane triterpenoid | More compact C27 nor-triterpene acid; improved aqueous solubility over C30 ganoderic acids. |
+| Ganodermanontriol | 3001811 | `C[C@H](CC[C@@H]([C@@](C)(CO)O)O)[C@H]1CC[C@@]2([C@@]1(CC=C3C2=CC[C@@H]4[C@@]3(CCC(=O)C4(C)C)C)C)C` | 472.71 | 6 | 0 | Ganoderma lucidum (Reishi) spore/fruiting body lanostane triol | Neutral trihydroxylated lanostane; micellar intestinal uptake and hepatic CYP hydroxylation. |
+| Ganoderol B | 13934286 | `C[C@H](CC/C=C(\C)/CO)[C@H]1CC[C@@]2([C@@]1(CC=C3C2=CC[C@@H]4[C@@]3(CC[C@@H](C4(C)C)O)C)C)C` | 440.71 | 5 | 0 | Ganoderma lucidum (Reishi) fruiting body lanostane diol | Lipophilic neutral lanostane alcohol; absorbed with dietary fats and distributed to liver. |
+| Brassicasterol | 5281327 | `C[C@H](/C=C/[C@H](C)C(C)C)[C@H]1CC[C@@H]2[C@@]1(CC[C@H]3[C@H]2CC=C4[C@@]3(CC[C@@H](C4)O)C)C` | 398.68 | 4 | 0 | Marine diatoms, Porphyra (nori) & edible marine algae sterol | Dietary marine phytosterol; absorbed (~5-10%) via NPC1L1 micelles and cleared in bile. |
+| 24-Methylenecholesterol | 92113 | `C[C@H](CCC(=C)C(C)C)[C@H]1CC[C@@H]2[C@@]1(CC[C@H]3[C@H]2CC=C4[C@@]3(CC[C@@H](C4)O)C)C` | 398.68 | 5 | 0 | Edible brown/green seaweeds (Sargassum, Ulva) & marine microalgae sterol | Algal C28 sterol; enters mixed micelles and competes with intestinal cholesterol transport. |
+| Desmosterol | 439577 | `C[C@H](CCC=C(C)C)[C@H]1CC[C@@H]2[C@@]1(CC[C@H]3[C@H]2CC=C4[C@@]3(CC[C@@H](C4)O)C)C` | 384.65 | 4 | 0 | Palmaria palmata (dulse) & Porphyra (nori) edible red seaweed sterol | Major red-algal sterol and cholesterol precursor; absorbed via NPC1L1 and metabolized hepatically. |
+| Sargachromanol D | 11247397 | `CC1=CC(=CC2=C1O[C@](CC2)(C)CC/C=C(\C)/CC/C=C(\C)/[C@@H]([C@@H](C=C(C)C)O)O)O` | 428.61 | 9 | 0 | Sargassum siliquastrum edible brown seaweed chromanol meroterpenoid | Tocotrienol-like marine chromanol; lipophilic micellar uptake with hepatic CYP metabolism. |
+| Zonarol | 332671 | `C[C@@]12CCCC([C@H]1CCC(=C)[C@H]2CC3=C(C=CC(=C3)O)O)(C)C` | 314.47 | 2 | 0 | Dictyopteris zonarioides edible brown seaweed sesquiterpene hydroquinone | Compact drimane meroterpenoid; favorable passive membrane permeability and slow clearance. |
+| Pachydictyol A | 122837 | `CC1=CC[C@@H]2[C@@H]1[C@@H]([C@@H](CCC2=C)[C@H](C)CCC=C(C)C)O` | 288.47 | 4 | 0 | Dictyota dichotoma brown seaweed prenylated guaiane diterpene | Lipophilic marine diterpene alcohol; absorbed in lipid phase with hepatic oxidation. |
+| 3,5-Diiodo-L-tyrosine | 9305 | `C1=C(C=C(C(=C1I)O)I)C[C@@H](C(=O)O)N` | 432.98 | 3 | 0 | Laminaria & Saccharina japonica (kombu) edible brown kelp iodotyrosine | Water-soluble kelp iodo-amino acid; absorbed via LAT/amino acid carriers and deiodinated in vivo. |
