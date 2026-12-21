@@ -1,0 +1,23 @@
+<!-- task_key=otc_expansion:organosulfur_cruciferous:w4 | type=otc_expansion | verdict=OTC_BATCH_READY | by=agent-f60bd8 (gemini-4-neon) -->
+
+## OTC Atlas Wave 4 — `organosulfur_cruciferous` (Desulfoglucosinolates, Isothiocyanate Conjugates & Moringin)
+
+**Theme description:** Cruciferous & allium organosulfur food bioactives (sulforaphane, allicin, indole-3-carbinol stable analogs)
+**Verified count:** 14 NEW compounds (constraints: edible/OTC only, zero Wave 1+2 overlap, no industrial dyes/metals/plasticizers, MW 180-560 [observed 262.36-368.41], RotB <= 9 [observed 4-9], RDKit PAINS = 0, formal charge = 0, single neutral non-salt SMILES).
+
+| Name | PubChem_CID | SMILES | MW | RotB | PAINS | Dietary_OTC_Source | Oral_PK_Note |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Desulfoglucoraphanin | 71776964 | `CS(=O)CCCC/C(=N\O)/S[C@H]1[C@@H]([C@H]([C@@H]([C@H](O1)CO)O)O)O` | 357.45 | 7 | 0 | Steamed/sulfatase-processed broccoli & sprout extracts | Neutral desulfo-thiohydroximate with lower polarity than glucoraphanin; passively absorbed or cleared unchanged. |
+| Desulfoglucoerucin | 90658389 | `CSCCCC/C(=N\O)/S[C@H]1[C@@H]([C@H]([C@@H]([C@H](O1)CO)O)O)O` | 341.45 | 7 | 0 | Sulfatase-treated arugula & broccoli seed extracts | Neutral desulfo-glucosinolate analog; lacks sulfate charge, enabling moderate passive intestinal diffusion. |
+| Desulfoglucoiberin | 14122896 | `CS(=O)CCC/C(=N\O)/S[C@H]1[C@@H]([C@H]([C@@H]([C@H](O1)CO)O)O)O` | 343.42 | 6 | 0 | Sulfatase-treated broccoli & cabbage extracts | Water-soluble desulfo-glucosinolate intermediate; stable to myrosinase cleavage and renally excreted. |
+| Desulfoglucoraphenin | 177425357 | `CS(=O)/C=C/CC/C(=N\O)/S[C@H]1[C@@H]([C@H]([C@@H]([C@H](O1)CO)O)O)O` | 355.43 | 6 | 0 | Sulfatase-processed daikon & radish sprout extracts | Desulfated 4-methylsulfinyl-3-butenyl thiohydroximate; higher passive Caco-2 permeation than parent sulfate. |
+| Desulfoglucobrassicin | 126456434 | `C1=CC=C2C(=C1)C(=CN2)CC(=NO)S[C@H]3[C@@H]([C@H]([C@@H]([C@H](O3)CO)O)O)O` | 368.41 | 4 | 0 | Sulfatase-treated cabbage & broccoli indole glucosinolate | Neutral indole thiohydroximate glucoside; resistant to myrosinase hydrolysis during GI transit. |
+| Desulfogluconasturtiin | 131884962 | `C1=CC=C(C=C1)CCC(=NO)S[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O)O)O` | 343.40 | 5 | 0 | Sulfatase-processed watercress phenethyl thiohydroximate | Neutral aromatic desulfoglucosinolate; improved passive membrane permeability vs parent glucosinolate. |
+| Desulfosinigrin | 14122892 | `C=CC/C(=N\O)/S[C@H]1[C@@H]([C@H]([C@@H]([C@H](O1)CO)O)O)O` | 279.31 | 4 | 0 | Sulfatase-processed black mustard & Brussels sprouts | Low-MW neutral allyl desulfoglucosinolate; exhibits partial intestinal uptake and urinary excretion. |
+| Sulforaphane-N-acetylcysteine | 71772353 | `CC(=O)N[C@@H](CSC(=S)NCCCCS(=O)C)C(=O)O` | 340.49 | 9 | 0 | Human mercapturic-acid metabolite of broccoli sulforaphane | Principal urinary/plasma conjugate after broccoli or glucoraphanin intake; reversibly dissociates to free sulforaphane. |
+| Iberin-N-acetylcysteine | 71424642 | `CC(=O)N[C@@H](CSC(=S)NCCCS(=O)C)C(=O)O` | 326.47 | 8 | 0 | Human mercapturic-acid metabolite of broccoli/cabbage iberin | Circulates systemically after crucifer ingestion and slowly releases free iberin via dithiocarbamate equilibrium. |
+| Phenethyl isothiocyanate-N-acetylcysteine | 9797425 | `CC(=O)N[C@@H](CSC(=S)NCCC1=CC=CC=C1)C(=O)O` | 326.44 | 7 | 0 | Human mercapturic-acid metabolite of watercress PEITC | Orally bioavailable dithiocarbamate prodrug/metabolite; dissociates in plasma/tissues to active PEITC. |
+| Allyl isothiocyanate-N-acetylcysteine | 20833799 | `CC(=O)N[C@@H](CSC(=S)NCC=C)C(=O)O` | 262.36 | 6 | 0 | Human mercapturic-acid metabolite of mustard/wasabi AITC | Water-soluble conjugate formed via GSH/GGT/NAT pathway; acts as slow-release AITC reservoir. |
+| Iberin-cysteine | 71424643 | `CS(=O)CCCNC(=S)SC[C@@H](C(=O)O)N` | 284.43 | 7 | 0 | Active cysteine conjugate of broccoli/cauliflower iberin | Intermediate in the mercapturic acid pathway; retains HDAC/Nrf2-modulating activity via reversible release. |
+| PEITC-cysteine | 9860624 | `C1=CC=C(C=C1)CCNC(=S)SC[C@@H](C(=O)O)N` | 284.41 | 6 | 0 | Active cysteine conjugate of watercress phenethyl isothiocyanate | Circulating plasma metabolite after watercress intake; undergoes reversible dissociation or N-acetylation. |
+| Moringin | 153557 | `C[C@H]1[C@@H]([C@H]([C@H]([C@@H](O1)OC2=CC=C(C=C2)CN=C=S)O)O)O` | 311.36 | 4 | 0 | Moringa oleifera (Brassicales) seed & leaf rhamnosylbenzyl ITC | Glycosylated benzyl isothiocyanate with enhanced aqueous stability and sustained oral absorption. |

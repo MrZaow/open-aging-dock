@@ -1,0 +1,23 @@
+<!-- task_key=otc_expansion:organosulfur_cruciferous:w3 | type=otc_expansion | verdict=OTC_BATCH_READY | by=agent-f60bd8 (gemini-4-neon) -->
+
+## OTC Atlas Wave 3 — `organosulfur_cruciferous` (Cruciferous & Brassicales Glucosinolates)
+
+**Theme description:** Cruciferous & allium organosulfur food bioactives (sulforaphane, allicin, indole-3-carbinol stable analogs)
+**Verified count:** 14 NEW compounds (constraints: edible/OTC only, zero Wave 1+2 overlap, no industrial dyes/metals/plasticizers, MW 180-560 [observed 333.34-464.47], RotB <= 9 [observed 4-9], RDKit PAINS = 0, formal charge = 0, single neutral non-salt SMILES).
+
+| Name | PubChem_CID | SMILES | MW | RotB | PAINS | Dietary_OTC_Source | Oral_PK_Note |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Glucoraphenin | 656559 | `CS(=O)C=CCCC(=NOS(=O)(=O)O)S[C@H]1[C@@H]([C@H]([C@@H]([C@H](O1)CO)O)O)O` | 435.50 | 8 | 0 | Daikon & red radish seeds/sprouts (Raphanus sativus) | Hydrolyzed by plant myrosinase or gut microbiota to sulforaphene; minor intact portal absorption. |
+| Glucoraphasatin | 44184959 | `CS/C=C/CC/C(=N\OS(=O)(=O)O)/S[C@H]1[C@@H]([C@H]([C@@H]([C@H](O1)CO)O)O)O` | 419.50 | 8 | 0 | Black radish & daikon root (Raphanus sativus) | Converted by myrosinase/colonic bacteria to raphasatin (4-methylthio-3-butenyl ITC) and redox-interconverted. |
+| Glucocheirolin | 656531 | `CS(=O)(=O)CCCC(=NOS(=O)(=O)O)S[C@H]1[C@@H]([C@H]([C@@H]([C@H](O1)CO)O)O)O` | 439.49 | 8 | 0 | Cruciferous seeds & wallflower/Brassicales greens | Hydrolyzed in GI tract to cheirolin (3-methylsulfonylpropyl ITC), absorbed and conjugated with GSH. |
+| Glucoerysolin | 9548640 | `CS(=O)(=O)CCCC/C(=N\OS(=O)(=O)O)/S[C@H]1[C@@H]([C@H]([C@@H]([C@H](O1)CO)O)O)O` | 453.51 | 9 | 0 | Erysimum & cruciferous vegetable glucosinolate | Converted by gut myrosinase/microbiota to erysolin (4-methylsulfonylbutyl ITC) and excreted as mercapturic acid. |
+| Glucosativin | 177420024 | `C(CCS)C/C(=N\OS(=O)(=O)O)/S[C@H]1[C@@H]([C@H]([C@@H]([C@H](O1)CO)O)O)O` | 407.49 | 8 | 0 | Arugula / rocket leaf (Eruca sativa) 4-mercaptobutyl glucosinolate | Hydrolyzed by myrosinase to pungent 4-mercaptobutyl ITC / dimeric arugula thio-derivatives. |
+| Glucosinalbin | 9601115 | `C1=CC(=CC=C1C/C(=N\OS(=O)(=O)O)/S[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O)O)O)O` | 425.44 | 6 | 0 | White mustard seed & greens (Sinapis alba) | Hydrolyzed by myrosinase to 4-hydroxybenzyl ITC, which undergoes rapid aqueous conversion to 4-hydroxybenzyl alcohol. |
+| Glucobarbarin | 46173883 | `C1=CC=C(C=C1)C(CC(=NOS(=O)(=O)O)S[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O)O)O)O` | 439.46 | 7 | 0 | Winter cress (Barbarea vulgaris) & watercress | Cleaved by myrosinase/gut flora to 2-hydroxy-2-phenylethyl ITC, spontaneously cyclizing to barbarin. |
+| Glucoputranjivin | 441524 | `CC(C)C(=NOS(=O)(=O)O)S[C@H]1[C@@H]([C@H]([C@@H]([C@H](O1)CO)O)O)O` | 361.39 | 5 | 0 | Horseradish, garden cress & crucifer isopropyl glucosinolate | Hydrolyzed by myrosinase/microbiota to volatile isopropyl isothiocyanate; rapidly absorbed and GSH-conjugated. |
+| Glucocochlearin | 5281135 | `CC[C@H](C)C(=NOS(=O)(=O)O)S[C@H]1[C@@H]([C@H]([C@@H]([C@H](O1)CO)O)O)O` | 375.42 | 6 | 0 | Scurvygrass (Cochlearia), wasabi & horseradish sec-butyl glucosinolate | Converted in upper/lower GI by myrosinase/microbiota to sec-butyl isothiocyanate. |
+| Glucoconringiin | 9548624 | `CC(C)(C/C(=N\OS(=O)(=O)O)/S[C@H]1[C@@H]([C@H]([C@@H]([C@H](O1)CO)O)O)O)O` | 391.42 | 6 | 0 | Cruciferous 2-hydroxy-2-methylpropyl glucosinolate | Hydrolyzed by myrosinase/gut bacteria to 2-hydroxy-2-methylpropyl ITC and cyclized oxazolidine-2-thione. |
+| Gluconapoleiferin | 5281136 | `C=CC[C@@H](CC(=NOS(=O)(=O)O)S[C@H]1[C@@H]([C@H]([C@@H]([C@H](O1)CO)O)O)O)O` | 403.43 | 8 | 0 | Rapeseed, rutabaga & Brassica napus greens | Water-soluble alkenyl hydroxy-glucosinolate; cleaved by gut microbiota to 2-hydroxy-4-pentenyl derivatives. |
+| Glucocapparin | 21600408 | `C/C(=N/OS(=O)(=O)O)/S[C@H]1[C@@H]([C@H]([C@@H]([C@H](O1)CO)O)O)O` | 333.34 | 4 | 0 | Caper buds & berries (Capparis spinosa, Brassicales) | Hydrolyzed by plant/microbial myrosinase to volatile methyl isothiocyanate; cleared via NAC conjugation. |
+| Glucolepidiin | 656547 | `CCC(=NOS(=O)(=O)O)S[C@H]1[C@@H]([C@H]([C@@H]([C@H](O1)CO)O)O)O` | 347.37 | 5 | 0 | Garden cress (Lepidium sativum) ethyl glucosinolate | Water-soluble glucosinolate; converted by myrosinase/gut flora to ethyl isothiocyanate. |
+| 4-Hydroxyglucobrassicin | 656561 | `C1=CC2=C(C(=C1)O)C(=CN2)CC(=NOS(=O)(=O)O)S[C@H]3[C@@H]([C@H]([C@@H]([C@H](O3)CO)O)O)O` | 464.47 | 6 | 0 | Broccoli, cabbage & Brussels sprouts indole glucosinolate | Hydrolyzed by myrosinase/colonic flora to 4-hydroxyindole-3-carbinol and condensed oligomeric adducts. |
