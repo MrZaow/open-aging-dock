@@ -1,0 +1,26 @@
+## Tier 1 Primary Audit: Quabodepistat (OPC-167832) for ROCK2 (`CHEMBL2973`)
+
+### 1. Compound Identity & Commercial Status
+- **Name / Identifiers**: Quabodepistat (`OPC-167832`, `CHEMBL5095080`, PubChem CID `118904282`, CAS `1883747-71-4`), a 3,4-dihydrocarbostyril derivative (`MW 456.8 g/mol`, `XLogP 2.5`, 4 rotatable bonds, `QED 0.6586`).
+- **Regulatory & Availability Status**: Unapproved investigational drug (`max_phase: 2.0` in ChEMBL, `first_approval: None`), currently in Phase 2/3 clinical development for pulmonary tuberculosis (`NCT06114628` [Phase 2], `NCT07773610` [Phase 2], `NCT07209761` [Phase 3]; completed Phase 2b/c `NCT05221502`). Available solely as a research reagent/investigational compound; **not** FDA/EMA-approved and **not** commercially available OTC.
+
+### 2. Target Novelty & Structural Rationale (`ROCK2` / UniProt `O75116`)
+- **PubMed Novelty**: Zero publications link quabodepistat (`OPC-167832`) to Rho-associated protein kinase 2 (`ROCK2`, `CHEMBL2973`, UniProt `O75116`), `ROCK1`, human kinase inhibition, or aging/senescence (`pubmed_novelty: []`).
+- **Computational Docking**: Strong consensus score of `-9.989 kcal/mol` (`conf1: -10.015 kcal/mol`, `conf2: -9.962 kcal/mol`) with `15` contacts (`3` polar) engaging `ILE98_A, GLY99_A, ARG100_A, GLY101_A, ALA102_A, ALA119_A, GLU170_A, ASP218_A, ALA231_A, ASP232_A`. Very low structural similarity to known `CHEMBL2973` ligands (`max_tanimoto = 0.1818`) indicates high scaffold novelty, but **no MD simulation (`md_verdict: null`) and no experimental ROCK2 kinase assay data exist**.
+
+### 3. ChEMBL Pharmacology & Off-Target Profile
+- **Primary Mechanism**: Selective non-covalent inhibitor of mycobacterial **DprE1** (decaprenylphosphoryl-beta-D-ribose 2'-oxidase). ChEMBL records enzymatic `IC50 = 260.0 nM` (`pChEMBL = 6.58`) against recombinant *M. bovis* BCG DprE1 (`CHEMBL612545`) and potent *M. tuberculosis* (`CHEMBL360`) cellular activity (`MIC99 = 0.00053 uM` [0.53 nM], `MIC50 = 0.00024 ug/mL`, `MIC = 0.0005 ug/mL`).
+- **Mammalian Kinome / Off-Targets**: No human kinase `IC50` or `Ki` entries exist in ChEMBL for `CHEMBL5095080`; mammalian kinome selectivity remains empirically uncharacterized.
+
+### 4. Human Pharmacokinetics, Oral `%F`, & Unbound `Cmax` vs. Predicted Affinity
+- **Oral Bioavailability (`%F`) & Absorption**: Absolute human oral `%F` is not publicly disclosed. The free base exhibits low aqueous solubility and dissolution-limited absorption (requiring cocrystal formulations such as 2-hydroxybenzoic acid in preclinical dog studies, and showing a plateau up to 60 mg / less-than-dose-proportional exposure in human SAD trials up to 480 mg). Nonetheless, oral dosing in humans achieves consistent systemic exposure with minimal food effect (`Tmax ~2.5–3.5 h`, `t1/2 ~12.3–15.2 h` in combination TB patients [`PMID:39612928`] and `18–40 h` in healthy volunteers).
+- **Exposure vs. Affinity Mismatch**: In Phase 2a (`PMID:39612928`), `30 mg` oral QD yielded mean total plasma `Cmax` of `175–208 ng/mL` (`208 ng/mL` [SD 61] with delamanid; `175 ng/mL` [SD 31] with bedaquiline; `183 ng/mL` [SD 52] with both), corresponding to **`383–455 nM` total** (`MW 456.8`). Given high plasma protein binding (`fu ~ 0.01`, ~99% bound; ~8-fold MIC shift in 4% human serum albumin), **human unbound plasma `Cmax,u` at 30 mg QD is only `~3.8–4.6 nM`** (and ~11–14 nM if scaled linearly to 90 mg QD, though absorption limits likely cap exposure lower). Even taking `-9.989 kcal/mol` at face value (~47–91 nM nominal equilibrium), clinical unbound `Cmax,u` sits **~10–25x below** the nominal docking estimate, making in vivo ROCK2 target engagement unproven and unlikely without nanomolar potency confirmation.
+
+### 5. Clinical Safety & Regimen Classification
+- **Safety Profile**: Generally well tolerated in humans over 14 days (`PMID:39612928`, `n=44`) and 4 months (`PMID:42214407`, `NCT05221502`, 10/30/90 mg QD in DBQ regimens, `n=100` pooled DBQ). Treatment-emergent adverse events were mostly mild-to-moderate (headache, upper respiratory tract infection, diarrhoea, dizziness, pruritus, nausea), with zero drug-related SAEs or discontinuations attributed to quabodepistat in Phase 2b/c (`PMID:42214407`). Preclinical profiling indicates low intrinsic hERG inhibition / favorable cardiac margin, though clinical protocols restrict strong CYP3A4 inhibitors/inducers and exclude active hepatitis/chronic liver disease for routine DILI monitoring. No black-box warnings or genotoxic/endocrine flags are reported.
+- **Regimen Fit**: **`INTERMITTENT_PULSE_ONLY`** (conditional on target validation). Although 4-month human tolerability is clean, chronic daily use for aging is precluded by unapproved Phase 2/3 status, lack of >6-month chronic/carcinogenicity safety data, CYP3A4 interaction constraints, high protein binding (`fu ~ 0.01`), and absence of confirmed human ROCK2 (`O75116`) biochemical potency (`IC50`/`Ki`).
+
+### 6. Next Steps Required
+1. Run biochemical `ROCK2` (`O75116`) and `ROCK1` `IC50`/`Ki` assays plus a human kinome selectivity panel.
+2. Perform molecular dynamics (`MD`) simulation on the `ROCK2` complex to verify pose stability.
+3. Re-evaluate PK/PD margin if experimental `ROCK2` `IC50` is `<10 nM` to match human unbound `Cmax,u` (`~3.8–4.6 nM` at 30 mg QD).

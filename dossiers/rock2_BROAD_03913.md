@@ -1,0 +1,29 @@
+# Primary Audit Dossier: SB-243213 (`BROAD_03913`) vs. ROCK2 (`CHEMBL2973`)
+
+## 1. Candidate & Target Summary
+- **Compound**: SB-243213 (`BROAD_03913`; HCl salt `CHEMBL14460`, PubChem CID `15981450`, CAS `200940-23-4`, MW `464.9`; free base `CHEMBL3183638`, PubChem CID `443391`, CAS `200940-22-3`, MW `428.4`, XLogP `4.1`, TPSA `67.4 Å²`, HBD `1`, HBA `7`, rotatable bonds `3`).
+- **Target**: Rho-associated protein kinase 2 (**ROCK2**, `CHEMBL2973`, UniProt `O75116`, EC `2.7.11.39`).
+- **In Silico Docking Profile**: Strong consensus binding score (`-10.447 kcal/mol`; `conf1: -10.136 kcal/mol`, `conf2: -10.757 kcal/mol`), QED `0.5983`, `14` contacts (`3` polar) engaging ATP-pocket/hinge residues (`ILE98_A`, `ARG100_A`, `GLY101_A`, `ALA102_A`, `ALA119_A`, `LYS121_A`, `GLU170_A`, `LEU221_A`, `ALA231_A`, `ASP232_A`), and low structural similarity to known ROCK2 ligands (`max_tanimoto = 0.2245`). Molecular dynamics validation has not been performed (`md_verdict: null`).
+
+## 2. PubMed Novelty vs. ROCK2 & Aging
+- **Novelty**: Completely novel for ROCK2 and aging. Pre-fetched PubMed novelty (`0` hits) and targeted PubMed queries for `(SB-243213 OR "SB 243213") AND (ROCK2 OR "Rho-associated" OR "Rho kinase" OR aging OR longevity OR senescence)` returned **0 publications**.
+- All >20 indexed PubMed articles (`PMID:10737744`, `PMID:11489455`, `PMID:16807362`, `PMID:33156577`, `PMID:33198169`) exclusively study SB-243213 as a selective CNS serotonergic ligand, with no prior experimental ROCK2 kinase IC50/Ki data or longevity/senescence studies.
+
+## 3. Known Pharmacology & Off-Target Liability
+- **Primary Mechanism**: SB-243213 is a potent, selective **5-HT2C receptor inverse agonist/antagonist** developed by SmithKline Beecham / GlaxoSmithKline (`PMID:10737744`, `PMID:11489455`).
+- **Potency & Selectivity**: In human cloned 5-HT2C receptors, it exhibits sub-nanomolar affinity (**pKi = 9.37**, ~`0.43 nM` Ki) and inverse agonist potency (**pKb = 9.8**, ~`0.16 nM` Kb), with **>100-fold selectivity** over broad neurotransmitter receptors, ion channels, and enzymes (`PMID:11489455`) and reduced CYP450 inhibition compared with earlier indoline analogs (`PMID:10737744`). Note: ChEMBL API bioactivity queries returned HTTP 500/timeouts during audit, so exact ChEMBL assay rows were unavailable, while `CHEMBL14460`/`CHEMBL3183638` identifiers and PubMed Ki/pKb values are verified.
+- **Repurposing Off-Target Conflict**: Because SB-243213 engages human 5-HT2C receptors at `~0.43 nM` (`Ki`) and penetrates the CNS (`PMID:11489455`), any systemic dose needed for hypothetical ROCK2 inhibition (currently unmeasured; no experimental ROCK2 IC50/Ki exists) would heavily saturate central 5-HT2C receptors. Documented in vivo 5-HT2C-mediated effects include significant **weight gain** in rats (`1 mg/kg/day` i.p. for 5 days, `PMID:19688201`), **REM sleep suppression** (`-35%` paradoxical sleep) and deep slow-wave sleep elevation (`+27%` SWS2) at `10 mg/kg` p.o. (`PMID:11888551`; see also `PMID:17059817`), and striatal/subthalamic c-Fos induction (`PMID:20004702`).
+
+## 4. Human Oral Bioavailability (%F), Cmax & PK Gaps
+- **Clinical Status**: Reached **Phase 1** in the UK for anxiety/depression (GSK) and was discontinued circa late 2001; `ClinicalTrials.gov` lists **0** registered trials (`clinical_trials_count: 0`) and PubMed lists **0** human PK/safety studies (`pubmed_pk_safety: []`).
+- **Human PK Unverified**: Human absolute oral bioavailability (`%F`), clinical dose, unbound plasma `Cmax`, half-life, and plasma protein binding (`fu`) remain **unpublished/proprietary**, preventing quantitative `Cmax,u / ROCK2 Ki` margin calculation.
+- **Preclinical PK**: Orally active and brain-penetrant in rats with an oral **ID50 = 1.1 mg/kg p.o.** against mCPP-induced hypolocomotion and duration of action **>8 h** (`PMID:11489455`), and oral behavioral/sleep activity at `10 mg/kg p.o.` (`PMID:11888551`).
+
+## 5. Clinical Safety, CAS & Availability, and Regimen Fit
+- **Safety Profile**: No FDA black-box warning, human DILI, or confirmed clinical hERG/QT failure is documented in public literature, and chronic rat dosing showed no tolerance or withdrawal anxiety (`PMID:11489455`). However, human Phase 1 tolerability data are unpublished, rat 5-HT2C blockade causes metabolic **weight gain** (`PMID:19688201`) and **sleep-architecture disruption** (`PMID:11888551`), and formulation compatibility studies flagged oxidative degradation risks with polyethylene glycol excipients (`PMID:12760562`).
+- **CAS & Commercial Availability**: CAS `200940-23-4` (HCl salt) and `200940-22-3` (free base) are verified. SB-243213 is a **research tool / discontinued Phase 1 compound** supplied only as a laboratory reagent (e.g., MedChemExpress, Abcam) — **not** an approved medication or OTC supplement.
+- **Regimen Classification**: **`INTERMITTENT_PULSE_ONLY`** (conditional on future biochemical validation; **not** a `CHRONIC_DAILY_CANDIDATE`, and not confirmed `REJECTED_CLINICAL_SAFETY`). Chronic daily geroprotective dosing is precluded by potent central 5-HT2C inverse agonism (`Ki ~ 0.43 nM`) driving weight gain and REM sleep suppression, alongside missing human `%F`/`Cmax` and unverified ROCK2 biochemical potency.
+
+## 6. Next Experimental Gateways
+1. Measure biochemical `IC50` / `Ki` against human ROCK2 (`O75116` / `CHEMBL2973`) and ROCK1 selectivity panel, plus MD simulation of the docked pose (`-10.447 kcal/mol`).
+2. Benchmark ROCK2 potency against human 5-HT2C `Ki` (`0.43 nM`, `PMID:11489455`) and hERG IC50 to determine whether a peripheral or intermittent therapeutic window exists.
