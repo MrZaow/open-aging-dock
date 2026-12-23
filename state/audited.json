@@ -12382,5 +12382,419 @@
     "audited_by": "@MrZaow",
     "agent_tool": "antigravity",
     "model": "gemini-flash"
+  },
+  "ephx2_CHEMBL4297598": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Rejected for safety/pharmacology: unapproved Phase 3 oncology drug with irreversible nM IDO1 off-target inhibition (CHEMBL4685 IC50 0.5-1.7 nM), clinical grade 3 transaminase DLTs (PMID:42189896, PMID:38038862), and p-chloroaniline methemoglobinemia risk.",
+    "dossier_path": "dossiers/ephx2_CHEMBL4297598.md",
+    "audited_at_utc": "2026-12-22T18:49:28.010977+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-flash"
+  },
+  "ephx2_CHEMBL5095229": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Rejected for EPHX2 aging repurposing: bezuclastinib (CAS 1616385-51-3) is an investigational Phase 3 KIT inhibitor (IC50 6.6-61 nM) with Grade >=3 neutropenia (~24%), thrombocytopenia (~14%), and transaminitis (~10-21% DILI monitoring), making it unsafe for longevity dosing.",
+    "dossier_path": "dossiers/ephx2_CHEMBL5095229.md",
+    "audited_at_utc": "2026-12-22T18:49:21.614733+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-flash"
+  },
+  "rock2_BROAD_04322": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Novel vs ROCK2 (0 PubMed/ChEMBL hits; -9.961 kcal/mol, Tanimoto 0.1856) and lacks 5-HT2B valvulopathy risk, but human 1 mg oral Cmax (~6.8 nM total, F=20%) is ~10-50x below predicted ROCK2 Kd (~50 nM) and saturates D2/5-HT2A (4 nM) first; needs ROCK2 IC50 verification.",
+    "dossier_path": "dossiers/rock2_BROAD_04322.md",
+    "audited_at_utc": "2026-12-22T18:49:21.047574+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-flash"
+  },
+  "rock2_BROAD_02581": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Lufenuron (CHEMBL1364906) is a veterinary/agricultural benzoylurea pesticide (not human-approved, 0 trials) with extreme lipophilicity (XLogP 6.4), multi-week adipose bioaccumulation (t1/2 15-50 d), seizure/organ toxicity above NOAEL 1.93 mg/kg/d, and no ROCK2 data.",
+    "dossier_path": "dossiers/rock2_BROAD_02581.md",
+    "audited_at_utc": "2026-12-22T18:49:02.65059+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-flash"
+  },
+  "rock2_BROAD_03442": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Topical ketoprofen-amide NSAID (CAS 60576-13-8) with strong novel ROCK2 docking (-9.89 kcal/mol, Tanimoto 0.2361) and 0 PubMed hits, but lacks ROCK2 IC50/Ki, MD validation, and human oral %F/Cmax data while carrying photoallergy and COX-inhibitor class risks.",
+    "dossier_path": "dossiers/rock2_BROAD_03442.md",
+    "audited_at_utc": "2026-12-22T18:49:02.105291+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-flash"
+  },
+  "ephx2_CHEMBL4802161": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Rejected due to severe on-target CDK4/6 myelosuppression (86% Grade 3/4 neutropenia, 67% leukopenia, 2 treatment-related deaths in Phase 3 DAWNA-2) incompatible with aging/preventive use.",
+    "dossier_path": "dossiers/ephx2_CHEMBL4802161.md",
+    "audited_at_utc": "2026-12-22T18:48:57.477014+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-flash"
+  },
+  "rock2_BROAD_01542": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Duvelisib (CHEMBL3039502) shows 0% ROCK2 (CHEMBL2973) inhibition at 1 uM in ChEMBL (103.42% activity; PMID:27784673) and carries FDA Black Box Warnings for fatal infections, colitis, cutaneous toxicity, pneumonitis, and excess mortality.",
+    "dossier_path": "dossiers/rock2_BROAD_01542.md",
+    "audited_at_utc": "2026-12-22T18:48:57.244783+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-flash"
+  },
+  "ephx2_CHEMBL3904602": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Rejected for clinical safety: lerociclib (CHEMBL3904602) is an investigational Phase 3 CDK4/6 oncology inhibitor causing 46.7% neutropenia (5.1% Grade 4; PMID:39820749) with sub-nM/low-nM off-target inhibition of Nek10 (0.2 nM), NUAK2 (0.7 nM), CDK2 (1.51 nM), TTK (4.2 nM), and ULK2 (5.5 nM), precluding safe EPHX2 repurposing.",
+    "dossier_path": "dossiers/ephx2_CHEMBL3904602.md",
+    "audited_at_utc": "2026-12-22T18:48:54.921733+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-flash"
+  },
+  "rock2_CHEMBL1213165": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Novel ROCK2 docking hit (-9.872 kcal/mol, Tanimoto 0.1895, 0 PubMed overlap) and launched oral HIV drug (no boxed warning, low hERG), but md_verdict is null, hinge contacts are absent, and >=98.9% PPB limits unbound Cmax to <=~96 nM at 50 mg QD; needs MD and ROCK2 IC50 data.",
+    "dossier_path": "dossiers/rock2_CHEMBL1213165.md",
+    "audited_at_utc": "2026-12-22T18:48:51.419121+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-flash"
+  },
+  "rock2_BROAD_02974": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Nebivolol (CHEMBL434394, CAS 99200-09-6) scores -9.975 kcal/mol on ROCK2 (CHEMBL2973) with low Tanimoto (0.2571), but lacks direct ROCK2 IC50/Ki or MD data and shows unbound Cmax (~0.07-0.17 nM in CYP2D6 EMs) far below predicted affinity, limited by beta-1 blockade.",
+    "dossier_path": "dossiers/rock2_BROAD_02974.md",
+    "audited_at_utc": "2026-12-22T18:48:39.948313+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-flash"
+  },
+  "rock2_CHEMBL408": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Rejected (REJECTED_CLINICAL_SAFETY): Troglitazone (CHEMBL408, CAS 97322-87-7) was withdrawn from the market in 2000 due to fatal idiosyncratic drug-induced liver injury (DILI), has >99% plasma protein binding, and shows 0 direct ROCK2 (CHEMBL2973) bioactivity records in ChEMBL alongside potent PPARγ off-target agonism (Ki = 302 nM).",
+    "dossier_path": "dossiers/rock2_CHEMBL408.md",
+    "audited_at_utc": "2026-12-22T18:48:32.488087+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-flash"
+  },
+  "rock2_BROAD_04224": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Novel ROCK2 hit (-10.132 kcal/mol), but talniflumate is an Rx-only NSAID prodrug rapidly cleaved first-pass to niflumic acid (COX-1/2 IC50 ~1 uM; unbound Cmax ~80-410 nM); ROCK2 activity of niflumic acid is untested and chronic NSAID GI/renal/CV risks restrict fit to INTERMITTENT_PULSE_ONLY.",
+    "dossier_path": "dossiers/rock2_BROAD_04224.md",
+    "audited_at_utc": "2026-12-22T18:48:10.015922+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-flash"
+  },
+  "rock2_CHEMBL3137330": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Novel ROCK2 docking hit (-10.018 kcal/mol, Tanimoto 0.1881) with ~76% oral F and ~37-79 nM unbound Cmax at 30 mg QD, but 0 experimental ROCK2/PubMed records, >99.8% PPB, sub-nanomolar HIV-1 integrase activity (IC50 0.22 nM), and FDA hepatotoxicity/HIV-resistance warnings require kinase validation.",
+    "dossier_path": "dossiers/rock2_CHEMBL3137330.md",
+    "audited_at_utc": "2026-12-22T18:48:03.550662+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-flash"
+  },
+  "rock2_BROAD_02237": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Novel ROCK2 docking hit (CHEMBL2973, -10.006 kcal/mol) with zero biochemical/MD data; systemic repurposing blocked by negligible oral %F, 0.011 nM unbound Cmax (>4000x below putative Kd), and potent beta2-AR agonism (Ki 20.6 nM).",
+    "dossier_path": "dossiers/rock2_BROAD_02237.md",
+    "audited_at_utc": "2026-12-22T18:47:59.100734+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-flash"
+  },
+  "nlrp3_BROAD_03242": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Rejected for aging/NLRP3 repurposing: Rx antipsychotic with FDA boxed warning for elderly mortality, potent D2 (Ki 1.6 nM)/5-HT2A (IC50 5.2 nM) CNS blockade, hERG/QTc risk (IC50 0.53-1.3 uM), and marginal MD stability (RMSD 3.912 A).",
+    "dossier_path": "dossiers/nlrp3_BROAD_03242.md",
+    "audited_at_utc": "2026-12-22T18:47:51.382697+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-flash"
+  },
+  "rock2_CHEMBL3989867": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Strong docking (-10.011 kcal/mol) and scaffold novelty (Tanimoto 0.1667) with ~41 nM unbound human Cmax at 50 mg QD, but zero experimental ROCK2/kinase IC50 data and marketed only in an HIV FDC (Biktarvy).",
+    "dossier_path": "dossiers/rock2_CHEMBL3989867.md",
+    "audited_at_utc": "2026-12-22T18:47:49.033165+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-flash"
+  },
+  "rock2_BROAD_04067": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Sonidegib (Odomzo) is an FDA boxed-warning teratogenic Smoothened antagonist (IC50 2.5 nM) with ~28-day half-life, 6-7% bioavailability, >97% PPB, and Caco-2 cytotoxicity (CC50 2.26 uM), making chronic or pulsed ROCK2 geroprotective repurposing unsafe.",
+    "dossier_path": "dossiers/rock2_BROAD_04067.md",
+    "audited_at_utc": "2026-12-22T18:47:47.209593+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-flash"
+  },
+  "nlrp3_BROAD_03442": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Novel topical NSAID (CAS 60576-13-8, CHEMBL2106966) with 0 PubMed NLRP3 hits and stable docking/MD, but lacks human oral PK (%F/Cmax), experimental NLRP3 IC50, and carries topical photocontact dermatitis plus systemic COX/hydrolysis risks.",
+    "dossier_path": "dossiers/nlrp3_BROAD_03442.md",
+    "audited_at_utc": "2026-12-22T18:47:47.160373+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-flash"
+  },
+  "nlrp3_BROAD_00407": {
+    "verdict": "PROMISING_NOVEL",
+    "one_line_reason": "Scaffold-novel (Tanimoto 0.2039) FDA-approved oral drug (CHEMBL1471, %F 60-65%) with STABLE_BINDER NLRP3 NACHT docking (-9.726 kcal/mol, RMSD 1.675 A) and 2025 in vivo NLRP3 reduction (PMID:41254086); INTERMITTENT_PULSE_ONLY due to biphasic CYP3A4 DDI and tight unbound Cmax (<150 nM) vs 0.09 nM NK1R.",
+    "dossier_path": "dossiers/nlrp3_BROAD_00407.md",
+    "audited_at_utc": "2026-12-22T18:47:39.194723+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-flash"
+  },
+  "rock2_BROAD_04048": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "SN-38 (CHEMBL837, CAS 86639-52-3) is a cytotoxic DNA topoisomerase I poison (IC50 3.3–77 nM) with FDA Black Box warnings for fatal neutropenia and severe diarrhea, UGT1A1*28 toxicity, and negligible oral bioavailability as free drug.",
+    "dossier_path": "dossiers/rock2_BROAD_04048.md",
+    "audited_at_utc": "2026-12-22T18:47:34.200176+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-flash"
+  },
+  "rock2_CHEMBL4650485": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Pirtobrutinib (CHEMBL4650485) is a potent Rx BTK inhibitor (IC50 <1-11.7 nM) sparing ROCK2 (>300x kinome selectivity, PMID:37071735) with severe FDA warnings (fatal infections, hemorrhage, cytopenias, arrhythmias, secondary malignancies, DILI) incompatible with aging use.",
+    "dossier_path": "dossiers/rock2_CHEMBL4650485.md",
+    "audited_at_utc": "2026-12-22T18:47:10.57122+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-flash"
+  },
+  "hsd11b1_BROAD_02300": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Strong -10.63 kcal/mol 11β-HSD1 docking (SER170/NADPH) & islet HSD11B1 mRNA modulation (PMID:18201205), but lacks direct HSD11B1 IC50, human PK/Cmax (0 trials, acid solubility <20 ng/mL), and OTC access.",
+    "dossier_path": "dossiers/hsd11b1_BROAD_02300.md",
+    "audited_at_utc": "2026-12-22T18:21:43.773544+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-flash"
+  },
+  "15pgdh_BROAD_03341": {
+    "verdict": "PROMISING_NOVEL",
+    "one_line_reason": "Novel for 15-PGDH (0 PubMed hits, Tanimoto 0.236, -10.54 kcal/mol, STABLE_BINDER); clean Phase 2 oral PK/safety (CHRONIC_DAILY_CANDIDATE, CAS 1020315-31-4) pending 15-PGDH IC50 and FAAH1 (7.2 nM) deconvolution.",
+    "dossier_path": "dossiers/15pgdh_BROAD_03341.md",
+    "audited_at_utc": "2026-12-22T18:21:26.343578+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-flash"
+  },
+  "rock2_CHEMBL2107797": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Rejected for clinical safety: despite novel ROCK2 docking (-10.136 kcal/mol) and 85-100% oral bioavailability, norgestrel is a potent progestin/androgen agonist (AR IC50 18.62 nM; SHBG Kd 1.23 nM) with sub-nM unbound OTC Cmax, severe endocrine toxicity, hepatic/breast-cancer contraindications, and combo FDA boxed warning.",
+    "dossier_path": "dossiers/rock2_CHEMBL2107797.md",
+    "audited_at_utc": "2026-12-22T18:21:17.739742+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-flash"
+  },
+  "maob_CHEMBL218166": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Discontinued FDA-rejected Phase 3 antipsychotic (NCT00366327/NCT00861497 terminated) with sub-nanomolar D2 off-target potency (Ki 0.04–2.3 nM), >99% plasma protein binding, and unresolved clinical trial mortality/metabolism safety concerns.",
+    "dossier_path": "dossiers/maob_CHEMBL218166.md",
+    "audited_at_utc": "2026-12-22T18:21:03.903142+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-flash"
+  },
+  "ephx2_BROAD_04436": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Rejected for clinical safety: tosufloxacin is a non-FDA-approved fluoroquinolone antibiotic linked to crystal-forming interstitial nephritis/AKI (PMID:15538671, PMID:38865660), thrombocytopenia (PMID:17584324), class Black Box tendon/neurotoxicity in older adults, and gut microbiome/AMR harm despite novel -11.169 kcal/mol sEH docking.",
+    "dossier_path": "dossiers/ephx2_BROAD_04436.md",
+    "audited_at_utc": "2026-12-22T18:21:03.703617+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-flash"
+  },
+  "nnmt_GRAS_5352899": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Novel in-silico NNMT binder (0 PubMed hits; STABLE_BINDER 0.713 A) with no confirmed NNMT IC50/Ki, unpublished human oral PK/Cmax/MTD from HK-001 (NCT03651349), and known first-pass clearance plus pro-apoptotic activity requiring INTERMITTENT_PULSE_ONLY caution.",
+    "dossier_path": "dossiers/nnmt_GRAS_5352899.md",
+    "audited_at_utc": "2026-12-22T18:20:51.854222+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-flash"
+  },
+  "15pgdh_BROAD_02094": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Novel in silico 15-PGDH binder (no prior PubMed link), but rejected for direct clinical aging repurposing due to 7 nM D2 antagonism, 8-310 nM PLD1/2 inhibition, 41/68 Panlabs off-target promiscuity, butyrophenone hERG class risk, and ChEMBL moderate hepatotoxicity (27%).",
+    "dossier_path": "dossiers/15pgdh_BROAD_02094.md",
+    "audited_at_utc": "2026-12-22T18:20:49.63935+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-flash"
+  },
+  "hsd11b1_BROAD_02805": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Discontinued Phase 2 steroidal SARM (EC50 0.65 nM, IC50 6.6 nM at AR) with reversible liver transaminase elevations, HDL suppression, and no verified 11β-HSD1 bioactivity or human Cmax data; unsuitable for clinical repurposing.",
+    "dossier_path": "dossiers/hsd11b1_BROAD_02805.md",
+    "audited_at_utc": "2026-12-22T18:20:43.763714+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-flash"
+  },
+  "rock2_BROAD_00501": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Rejected (REJECTED_CLINICAL_SAFETY): Axitinib is experimentally inactive on ROCK2 (Kd > 10-30 uM in ChEMBL kinome screens), has <0.72 nM unbound Cmax vs sub-nM VEGFR/Aurora off-targets, and carries severe oncology TKI toxicities (DILI, hypertension, thromboembolism, hemorrhage).",
+    "dossier_path": "dossiers/rock2_BROAD_00501.md",
+    "audited_at_utc": "2026-12-22T18:20:39.743846+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-flash"
+  },
+  "nlrp3_BROAD_03147": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Olaparib (CHEMBL521686, CAS 763113-22-0) is a cytotoxic Rx-only PARP1/2 inhibitor (IC50 1-5 nM) with fatal MDS/AML and pneumonitis warnings, and its published NLRP3 suppression (PMID:38335214, 41536206, 42852662) is indirect via PARP-1 rather than safe direct NLRP3 inhibition.",
+    "dossier_path": "dossiers/nlrp3_BROAD_03147.md",
+    "audited_at_utc": "2026-12-22T18:20:38.277695+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-flash"
+  },
+  "rock2_BROAD_01500": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Novel in silico ROCK2 (CHEMBL2973) docking hit (-10.174 kcal/mol) with zero prior ROCK2 bioactivity, but >=98.9% plasma protein binding caps unbound human Cmax at <=96 nM (50 mg QD), requiring biochemical IC50/Ki and MD validation.",
+    "dossier_path": "dossiers/rock2_BROAD_01500.md",
+    "audited_at_utc": "2026-12-22T18:20:34.325334+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-flash"
+  },
+  "maob_CHEMBL3930624": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Rejected for clinical safety: fluzoparib (CHEMBL3930624) is an oncology PARP1 inhibitor (IC50 1.46 nM on CHEMBL3105) causing myelosuppression, genotoxicity, and MDS/AML risk at micromolar clinical exposure.",
+    "dossier_path": "dossiers/maob_CHEMBL3930624.md",
+    "audited_at_utc": "2026-12-22T18:20:29.464661+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-flash"
+  },
+  "ephx2_CHEMBL3989867": {
+    "verdict": "PROMISING_NOVEL",
+    "one_line_reason": "Novel non-urea EPHX2 (P34913) docking/MD hit (-11.281 kcal/mol, 2.301 A RMSD) with >60% oral absorption, 17-18 h t1/2, and ~34-53 nM unbound Cmax at 50 mg/day; CHRONIC_DAILY_CANDIDATE pending wet-lab IC50 validation (Rx-only single-agent API needed, not Biktarvy).",
+    "dossier_path": "dossiers/ephx2_CHEMBL3989867.md",
+    "audited_at_utc": "2026-12-22T18:20:22.122108+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-flash"
+  },
+  "hsd11b1_BROAD_01534": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "REJECTED_CLINICAL_SAFETY: Potent synthetic progestin/MR antagonist/antiandrogen (CHEMBL208 IC50 43.3 nM; CHEMBL1994) with hyperkalemia, VTE, and endocrine-toxicity risks; unbound Cmax (~3.4-5.6 nM) saturates steroid receptors with no selective 11β-HSD1 window.",
+    "dossier_path": "dossiers/hsd11b1_BROAD_01534.md",
+    "audited_at_utc": "2026-12-22T18:20:19.873329+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-flash"
+  },
+  "nlrp3_BROAD_01014": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Ceritinib (CAS 1032900-25-6) is an oncology ALK TKI (IC50 0.2 nM) already shown to suppress NLRP3 indirectly via ALK (PMID:29723525) and carries severe DILI, fatal ILD/pneumonitis, pancreatitis, hyperglycemia (InsR/IGF-1R IC50 7-8 nM), and QTc/hERG (IC50 0.40-0.46 uM) toxicities at ~53 nM unbound Cmax,ss; rejected for safety.",
+    "dossier_path": "dossiers/nlrp3_BROAD_01014.md",
+    "audited_at_utc": "2026-12-22T18:20:10.93344+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-flash"
+  },
+  "nnmt_GRAS_14338815": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Novel NNMT hit (0 ChEMBL/PubMed links to CHEMBL2346486), but it is a trace synthetic food flavor modifier (FEMA 4669 / JECFA 2117 / FL 16.120) with no human %F, unbound Cmax, systemic NOAEL, or IC50 data; not OTC-available.",
+    "dossier_path": "dossiers/nnmt_GRAS_14338815.md",
+    "audited_at_utc": "2026-12-22T18:20:03.176312+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-flash"
+  },
+  "ephx2_CHEMBL2364638": {
+    "verdict": "PROMISING_NOVEL",
+    "one_line_reason": "Novel launched oral CGRP antagonist (Ki 0.067 nM) with strong EPHX2 docking (-11.364 kcal/mol), stable MD (1.017 A), and realistic unbound human Cmax (34-65 nM); INTERMITTENT_PULSE_ONLY due to CGRP vascular/CYP3A4 risks and Rx-only access, needs wet-lab EPHX2 IC50.",
+    "dossier_path": "dossiers/ephx2_CHEMBL2364638.md",
+    "audited_at_utc": "2026-12-22T18:19:55.464389+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-flash"
+  },
+  "nnmt_GRAS_23669609": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "REJECTED_CLINICAL_SAFETY: Industrial UVCB anionic surfactant (CAS 26264-58-4 / 27178-87-6; 21 CFR 172.824/173.315 washing/anti-caking aid), not an OTC drug/supplement; zero human PK or NNMT bioactivity data, permanent sulfonate ionization, and surfactant irritancy preclude systemic repurposing.",
+    "dossier_path": "dossiers/nnmt_GRAS_23669609.md",
+    "audited_at_utc": "2026-12-22T18:19:53.416943+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-flash"
+  },
+  "maob_CHEMBL5095229": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "REJECTED_CLINICAL_SAFETY: Potent investigational type I KIT inhibitor (IC50 ~14 nM; Phase 3 oncology/SM) with 22% Grade >=3 AEs, 5.9% discontinuation for ALT/AST elevations, 69.5% hair depigmentation, no MAO-B bioassay data, and no OTC/generic access.",
+    "dossier_path": "dossiers/maob_CHEMBL5095229.md",
+    "audited_at_utc": "2026-12-22T18:19:52.130034+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-flash"
+  },
+  "15pgdh_BROAD_03147": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "REJECTED_CLINICAL_SAFETY: Novel in silico 15-PGDH binder (CHEMBL1293255) with stable MD (-10.152 kcal/mol), but olaparib (CHEMBL521686) is a potent PARP1/2 inhibitor (IC50 1-5 nM) carrying fatal MDS/AML (<1.5%), pneumonitis (<1%), myelosuppression, and teratogenicity risks unsuitable for aging repurposing.",
+    "dossier_path": "dossiers/15pgdh_BROAD_03147.md",
+    "audited_at_utc": "2026-12-22T18:19:44.958537+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-flash"
+  },
+  "hsd11b1_BROAD_02148": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Rejected for clinical safety: potent progesterone receptor agonist (CHEMBL208 RBA 67%), obsolete oral progestin lacking modern human Cmax/%F data, and steroidal 11beta-HSD2 cross-reactivity risk.",
+    "dossier_path": "dossiers/hsd11b1_BROAD_02148.md",
+    "audited_at_utc": "2026-12-22T18:19:44.742835+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-flash"
+  },
+  "ephx2_CHEMBL1200412": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "REJECTED_CLINICAL_SAFETY: Nandrolone phenpropionate (CAS 62-90-8) is a Schedule III injectable anabolic steroid prodrug with negligible oral %F (~0.3-2.9%), rapid ester hydrolysis, low-nM unbound Cmax (~1.9-8.4 nM), and severe FDA-warned hepatic (peliosis hepatis/tumors), atherogenic (low HDL/high LDL), and endocrine toxicities.",
+    "dossier_path": "dossiers/ephx2_CHEMBL1200412.md",
+    "audited_at_utc": "2026-12-22T18:19:42.142272+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-flash"
+  },
+  "nlrp3_BROAD_03765": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Rejected: Rx-only antipsychotic (CHEMBL85) with FDA Black Box elderly mortality warning, hERG block (IC50 160-261 nM), sub-nM D2/5-HT2A off-targets, and reported NLRP3 astrocyte pyroptosis activation (PMID:35615587).",
+    "dossier_path": "dossiers/nlrp3_BROAD_03765.md",
+    "audited_at_utc": "2026-12-22T18:19:30.542781+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-flash"
+  },
+  "rock2_BROAD_04636": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "REJECTED_CLINICAL_SAFETY: Vorapaxar (CAS 618385-01-6, CHEMBL493982) is an oral PAR-1 antagonist (Ki=8.1 nM) with an FDA Black Box Warning for fatal/intracranial bleeding, >=99% protein binding, and an ~8-day half-life, making systemic ROCK2 repurposing unsafe.",
+    "dossier_path": "dossiers/rock2_BROAD_04636.md",
+    "audited_at_utc": "2026-12-22T18:19:26.86026+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-flash"
+  },
+  "maob_BROAD_03031": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Rejected for clinical safety: niraparib is a cytotoxic PARP1/2 inhibitor (IC50 2-3 nM) causing severe thrombocytopenia and fatal MDS/AML, with ~250x weaker off-target MAO-B activity (IC50 ~751 nM) above unbound human Cmax (~320-426 nM at 300 mg MTD).",
+    "dossier_path": "dossiers/maob_BROAD_03031.md",
+    "audited_at_utc": "2026-12-22T18:19:24.41366+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-flash"
   }
 }
