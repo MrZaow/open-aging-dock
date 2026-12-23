@@ -1,0 +1,16 @@
+<!-- task_key=pk_cmax_audit:15pgdh_BROAD_02858 | type=pk_cmax_audit | verdict=PK_SAFETY_BLOCK | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Dose & Oral Bioavailability (%F)
+Although annotated `Preclinical` in input metadata, SMILES resolution confirms `MMV-390048` (`CHEMBL2041980`, `MMV-048`, `InChIKey: RTJQABCNNLMCJF-UHFFFAOYSA-N`, MW `393.39 g/mol`, `max_phase = 2.0`) is a clinical Plasmodium PI4K inhibitor (`IC50 = 1.0-28.0 nM` in ChEMBL) evaluated in **7 ClinicalTrials.gov studies** (`NCT02230579`, `NCT02783820`, `NCT02783833`, `NCT02554799`, `NCT02281344`, `NCT02880241`, `NCT03195387`). Single oral doses of **40, 80, and 120 mg** (Syloid or tartaric acid tablets) were tested in healthy adults and malaria patients (`PMID:31932368` / `PMC7179259`, `PMID:32239164` / `PMC7744986`, `PMID:36509063`). Absolute human `%F` was not stated in retrieved abstracts, though preclinical studies showed good oral bioavailability and rapid absorption (`Tmax = 1.0-2.5 h` fasted, `4 h` fed; `PMC7179259`).
+
+### Plasma Cmax & Unbound Fraction vs Target Exposure
+In the Phase 1 SAD study (`n = 6/cohort`, `PMID:32239164` / `PMC7744986`), mean oral **`Cmax`** was **`272.7 ng/mL` (40 mg)**, **`561.0 ng/mL` (80 mg)**, and **`1,094.0 ng/mL` (120 mg)** (`AUC0-inf = 30,320`, `82,680`, and `137,800 h*ng/mL`; `CL/F = 0.9-1.3 L/h`, `Vz/F = 226.7 L`). At `MW = 393.39 g/mol`, total human `Cmax` reaches **0.69 uM (40 mg) to 2.78 uM (120 mg)**, with an exceptionally long elimination **`t1/2` of 129.4-215.2 hours** (`149-179 h` across tablet formulations; `PMC7179259`). Quantitative human `%` PPB was not stated in the retrieved OA text (`ALogP = 3.82`, `PSA = 85.94 A^2`), and **no 15-PGDH biochemical IC50** exists (`-9.951 kcal/mol` docking, `STABLE_BINDER 1.277 A`).
+
+### BBB Penetration & Tissue Distribution
+With `MW = 393.39 Da`, `ALogP = 3.82`, `PSA = 85.94 A^2`, and `Vz/F = 226.7 L`, MMV-390048 distributes broadly into tissues, though no human CSF/brain PK data are published.
+
+### ClinicalTrials.gov Aging/Safety Cross-Check
+ClinicalTrials.gov lists **7+1 trials** (**0 aging trials**; `NCT02281344` terminated, `NCT02880241` Phase 2 terminated, `NCT03195387` withdrawn). **Critical safety disqualification**: Development was halted in Phase 2a (`PMID:36509063`) due to **emerging embryofetal developmental toxicity (teratogenicity)** and **testicular toxicity**: rat embryofetal studies revealed **diaphragmatic hernias and cardiovascular malformations** linked to inhibition of mammalian **PI4Kbeta**, **MAP4K4**, **MINK1**, and **PI3Kgamma** at clinically relevant free plasma exposures (`PMID:35416431` / `PMC9321963`, `PMID:38918002`), alongside rat testicular toxicity requiring endocrine monitoring in Phase 1 (`PMC7744986`).
+
+### Final PK Verdict
+**`PK_SAFETY_BLOCK`**: Despite `0.69-2.78 uM` human oral `Cmax` and a `129-215 h` half-life, MMV-390048 was **halted in Phase 2a due to severe teratogenicity (diaphragmatic hernias, CV malformations) and testicular toxicity** (`PMID:35416431`, `PMID:36509063`), disqualifying repurposing.

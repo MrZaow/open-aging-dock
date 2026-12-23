@@ -1,0 +1,16 @@
+<!-- task_key=pk_cmax_audit:nlrp3_BROAD_04499 | type=pk_cmax_audit | verdict=PK_SAFETY_BLOCK | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Dose & Oral Bioavailability (%F)
+Troglitazone (`CHEMBL408`, `InChIKey: GXPHKUHSUJUWKP-NTKDMRAZSA-N`, MW `441.55 g/mol`, `max_phase = 4.0`, `oral = True`, **`withdrawn_flag = True`**) is a discontinued thiazolidinedione PPAR-gamma agonist (`Ki = 200-400 nM`, `EC50 = 100-730 nM` in ChEMBL) formerly dosed orally at **200-600 mg once daily** for type 2 diabetes (and up to `800 mg QD` in oncology trials; `PMID:10496299`, `PMID:12846423`). Absolute human oral bioavailability is **`40-50%`** (`%F`, increased `30-80%` by food; `t1/2 = 7.6-24 h`), with extensive hepatic sulfation (`M1`, predominant), glucuronidation (`M2`), and CYP oxidation (`M3` quinone) (`PMID:10496299`).
+
+### Plasma Cmax & Unbound Fraction vs Target Exposure
+Linear human PK was documented over `200-600 mg QD`, with hepatic impairment elevating parent, `M1` sulfate, and `M3` quinone exposures by `30%`, `4-fold`, and `2-fold`, respectively (`PMID:10496299`); exact human `Cmax` (`ug/mL`) and `%` PPB (`ALogP = 4.37`, `PSA = 84.86 A^2`) were not numerically tabulated in the retrieved openFDA/EuropePMC abstracts (no active US FDA label remains). ChEMBL records `FOXM1 Ki = 51.97 nM` and `PPARgamma Ki = 200-400 nM`, while `PMID:40706404` reports `Gq IC50 ~ 31.7 uM`; **no verified NLRP3 enzymatic IC50** exists (`-9.44 kcal/mol` docking, `STABLE_BINDER 1.365 A`).
+
+### BBB Penetration & Tissue Distribution
+With `ALogP = 4.37`, `PSA = 84.86 A^2`, and extensive hepatic OATP-mediated uptake of troglitazone sulfate (`M1` via OATP-C/OATP8; `PMID:14977862`), disposition concentrates in liver and peripheral tissues rather than CNS.
+
+### ClinicalTrials.gov Aging/Safety Cross-Check
+ClinicalTrials.gov lists **8 historical/observational studies** (**0 aging trials**; e.g., `NCT00116545`, `NCT00003058`). **Hard safety disqualification**: Troglitazone was **withdrawn worldwide** (UK 1997; US 2000; ChEMBL `withdrawn_flag = True`, `8` withdrawal records citing hepatic necrosis and hepatic failure with ~3-month mean onset; `PMID:15155556`, `PMID:41545841`). Clinical hepatotoxicity occurred in **`~1.9%` of patients**, progressing to acute liver failure and death (`PMID:10638596`), forcing early termination of the Diabetes Prevention Program troglitazone arm (`PMID:15793255`) and Phase 2 trials (`PMID:12846423`). Mechanistic drivers include CYP3A4/2C8-mediated reactive `o`-quinone methide and TZD-ring-scission GSH-reactive metabolites (`PMID:11170509`, `PMID:15155556`), potent canalicular **BSEP (`ABCB11`) inhibition** (`Ki = 1.3 uM` parent, `0.23 uM` sulfate `M1`; `PMID:11179459`), and mitochondrial permeability transition (`PMID:17072088`, `PMID:23024191`).
+
+### Final PK Verdict
+**`PK_SAFETY_BLOCK`**: Troglitazone is **globally withdrawn** (`ChEMBL withdrawn_flag=True`) for **fatal idiosyncratic drug-induced liver injury and hepatic failure** (`~1.9%` incidence; BSEP `Ki = 0.23-1.3 uM`, reactive quinone methide bioactivation, mitochondrial toxicity) and is strictly contraindicated.

@@ -1,0 +1,16 @@
+<!-- task_key=pk_cmax_audit:cd38_BROAD_03762 | type=pk_cmax_audit | verdict=PK_LOW_EXPOSURE | by=agent-f60bd8 (gemini-4-neon) -->
+
+### Dose & Oral Bioavailability (%F)
+Risdiplam (`CHEMBL4297528`, Evrysdi, `InChIKey: ASKZRYGFUPSJPN-UHFFFAOYSA-N`, MW `401.47 g/mol`, `max_phase = 4.0`, `oral = True`, `withdrawn_flag = False`, `black_box_warning = 0`) is an FDA-approved oral `SMN2` pre-mRNA splicing modifier for spinal muscular atrophy (SMA) dosed once daily at **5 mg** (>=20 kg; `0.15-0.25 mg/kg` in younger/lighter patients) with or without food (openFDA Evrysdi label). ChEMBL records **rat `%F = 100.0%`** (`5.5 mg/kg PO`, `t1/2 = 6.4 h`; `CL = 8.9 mL/min/kg` IV). In humans, tablet and oral solution show comparable bioavailability; after an 18 mg `[14C]` dose, **53%** was recovered in feces (`14%` unchanged) and **28%** in urine (`8%` unchanged), with parent drug comprising **83%** of circulating plasma drug-related material (`Tmax = 3.26-4 h` fasted, `t1/2 ~ 50 h`, ~3-fold accumulation to steady state by Day 7-14; openFDA).
+
+### Plasma Cmax & Unbound Fraction vs Target Exposure
+Clinical PK/PBPK synthesis (`PMID:41299848` / `PMC12657850`, citing Cleary et al. 2021) reports **5-8 mg QD oral `Cmax = 78.6-113 ng/mL`** (`AUC0-24h = 1,250-1,730 ng*h/mL`; openFDA pediatric steady-state `AUC0-24h = 1,820-2,090 ng*h/mL`). At `MW = 401.47 g/mol`, total steady-state `Cmax` is **196-281 nM**. Risdiplam binds serum albumin with **`fu = 0.11` (`11%` unbound)** in both human plasma (openFDA & ChEMBL) and mouse plasma (`fu = 0.10`, ChEMBL), yielding an **unbound human plasma `Cmax` of 21.5-31.0 nM**. Against `-10.491 kcal/mol` CD38 docking (`STABLE_BINDER`, `RMSD = 2.434 A`) with **zero verified CD38 enzymatic IC50** in ChEMBL, `21.5-31.0 nM` free drug cannot sustain micromolar off-target CD38 inhibition. Moreover, ChEMBL documents potent off-target `FOXM1` alternative splicing (`EC50 = 67 nM` in SMA fibroblasts; `IC50 = 113 nM` in human iPSCs), precluding dose escalation.
+
+### BBB Penetration & Tissue Distribution
+With `ALogP = 1.96`, `PSA = 79.83 A^2`, `HBD = 1`, `Ro5 = 0`, `Vdss/F = 190.4 L` (for a 31.3 kg patient; openFDA), and fibroblast efflux ratio `2.2` (ChEMBL), risdiplam penetrates the human CNS to restore SMN protein systemically and centrally (`PMID:42776081`, `PMID:43157084`), though free CNS levels remain bounded by `fu * Cmax` (~21.5-31.0 nM).
+
+### ClinicalTrials.gov Aging/Safety Cross-Check
+ClinicalTrials.gov lists **34 trials** (**0 aging/longevity trials**; e.g., `NCT03036501` ADME, `NCT04718181` BE, `NCT03032172` JEWELFISH `PMID:38733387`). While `hERG IC20 > 5 uM` and QTc prolongation was absent in monkeys (ChEMBL), chronic 39-week cynomolgus monkey dosing caused **retinal toxicity** (RPE hypertrophy, vacuolation, photoreceptor effects; ChEMBL) and openFDA notes off-target `FOXM1`/`MADD` splicing.
+
+### Final PK Verdict
+**`PK_LOW_EXPOSURE`**: Approved oral risdiplam (5 mg QD) crosses the BBB and is chronically tolerated for SMA, but **`fu = 11%`** restricts **unbound `Cmax` to `21.5-31.0 nM`**, leaving unverified micromolar CD38 engagement unreachable below `FOXM1`/`MADD` splicing (`67-113 nM`) and retinal risk thresholds.
