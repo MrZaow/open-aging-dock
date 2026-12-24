@@ -1,0 +1,7 @@
+<!-- task_key=red_team_audit:maob_BROAD_02525 | type=red_team_audit | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `maob_BROAD_02525` (`linifanib`)
+- **Docking Context & Physicochemical Profile**: Docked at `-12.767 kcal/mol` (`max_tanimoto = 0.2361`, `Phase 3` in ChEMBL `CHEMBL223360`, `CID 11485656`). RDKit confirms `MW = 375.41`, `ALogP = 4.90`, `TPSA = 95.83 A^2`, `HBD = 4`, `HBA = 3`, `Ro5 = 0`, `QED = 0.4099`, `PAINS = 0`, `Brenk = 0`, Murcko scaffold `O=C(Nc1ccccc1)Nc1ccc(-c2cccc3n[nH]cc23)cc1`.
+- **Primary Pharmacology & Target Void**: ChEMBL confirms sub-nanomolar multi-RTK inhibition: **`FLT3` (`CHEMBL1974`, `Kd = 0.63 nM`)**, **`Kit` (`CHEMBL1936`, `Kd = 1.7 nM`)**, **`PDGFRB` (`CHEMBL1913`, `Kd = 1.9 nM`)**, and **`VEGFR1` (`CHEMBL1868`, `IC50 = 3.0 nM`)** (`PMID:16648571`, `PMID:17343372`). Live ChEMBL and EuropePMC show **`0` `MAOB` (`CHEMBL2039`) records**.
+- **Safety, Clinical & Patent Liabilities**: Randomized Phase 3 HCC (`PMID:25488963`, linifanib vs sorafenib) failed primary OS endpoint; `PMID:19720910` reports Phase 1 DLTs, `NCT01286974` was **`TERMINATED`**, and FAERS lists `ASCITES (4)` and `HEPATIC ENCEPHALOPATHY (4)`. ChEMBL `hERG` (`CHEMBL240`) was only tested at `0.35 uM` (`5.9%` block), and PubChem lists `8,399` patents (`EP-1638941-B1`).
+- **Verdict (`DOWNGRADE_RISK`)**: Sub-nanomolar `FLT3/KIT/PDGFR/VEGFR` toxicities, failed Phase 3 HCC (`PMID:25488963`), inadequate `hERG` coverage, and zero `MAOB` evidence.

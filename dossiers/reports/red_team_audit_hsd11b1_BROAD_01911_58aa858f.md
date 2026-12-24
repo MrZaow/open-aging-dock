@@ -1,0 +1,7 @@
+<!-- task_key=red_team_audit:hsd11b1_BROAD_01911 | type=red_team_audit | verdict=NEEDS_COUNTER_SCREEN | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `hsd11b1_BROAD_01911` (`ganaxolone` / `ZTALMY`)
+- **Docking Context & Physicochemical Profile**: Docked at `-10.709 kcal/mol` (`max_tanimoto = 0.175`, `Phase 3` tag; FDA-approved `2022` oral `ZTALMY` in ChEMBL `CHEMBL1568698`, `CID 6918305`, `bbw = 0`, `wd = False`). RDKit gives `MW = 332.53`, borderline **`ALogP = 4.99`**, `TPSA = 37.30 A^2`, `Ro5 = 0`, `QED = 0.7346`, `PAINS = 0`, `Brenk = 0`, Murcko scaffold `C1CC[C@@H]2CC[C@H]3[C@@H]4CCCC4CC[C@@H]3C2C1`.
+- **Primary CNS Target & Clinical Warnings**: ChEMBL confirms potent **`GABA-A receptor` (`CHEMBL2093872`) PAM activity (`IC50 = 42.0–80.0 nM`, `EC50 = 100–266 nM`)** (`PMID:9067315`, `PMID:35429480`). FDA **`ZTALMY`** label warns of **somnolence/sedation**, **suicidal behavior/ideation**, and **withdrawal seizures** (FAERS: `SEIZURE 71`, `SOMNOLENCE 18`), plus `CYP3A4` inducer DDIs; `NCT05604170` (Phase 3 TSC) was **`TERMINATED`** (`26` CT.gov studies).
+- **Assay & FTO Gaps**: ChEMBL has **`0` `HSD11B1` (`CHEMBL4235`)** and **`0` `hERG` (`CHEMBL240`)** records, and PubChem lists `2,677` patents.
+- **Verdict (`NEEDS_COUNTER_SCREEN`)**: Requires recombinant human `HSD11B1` vs `HSD11B2` `IC50`, `hERG` patch-clamp, `42 nM` `GABA-A` CNS sedation margin, and FTO clearance.

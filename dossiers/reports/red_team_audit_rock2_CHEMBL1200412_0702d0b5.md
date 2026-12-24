@@ -1,0 +1,7 @@
+<!-- task_key=red_team_audit:rock2_CHEMBL1200412 | type=red_team_audit | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `rock2_CHEMBL1200412` (`NANDROLONE PHENPROPIONATE`)
+- **Docking Context & Ester Prodrug Lipophilicity**: Docked at `-10.421 kcal/mol` (`max_tanimoto = 0.2105`, `Launched` `1959` in ChEMBL `CHEMBL1200412`, `CID 229455`, `oral = False`). RDKit shows `MW = 406.57`, **`ALogP = 5.67` (`> 5`, `Ro5 = 1`)**, `TPSA = 43.37 A^2`, `Ro5_HBA = 3`, `QED = 0.6049`, `PAINS = 0`, `Brenk = 0`, Murcko scaffold `O=C1C=C2CC[C@@H]3[C@H](CCC4[C@@H](OC(=O)CCc5ccccc5)CC[C@H]43)[C@H]2CC1`. As an injectable phenpropionate ester prodrug, in vivo esterase cleavage releases `nandrolone`, invalidating intact ester docking.
+- **Endocrine Abuse & Severe Cardiovascular FAERS Signals**: ChEMBL confirms **`Androgen Receptor` (`CHEMBL1871`) agonism** (`PMID:33187340`, `PMID:25225984` redox disruption in heart/liver/kidney). Live FAERS top reactions for `nandrolone phenpropionate` include **`TOXIC CARDIOMYOPATHY (7)`**, **`HYPERTENSION (6)`**, **`PULMONARY EMBOLISM (6)`**, and **`POLYCYTHAEMIA (5)`** (plus `DRUG ABUSE 137` for `nandrolone`).
+- **Assay & Target Gaps**: Live ChEMBL contains **`0` `ROCK2` (`CHEMBL2973`)** and **`0` `hERG` (`CHEMBL240`)** bioactivity records.
+- **Verdict (`DOWNGRADE_RISK`)**: `ALogP = 5.67` (`Ro5 = 1`), parenteral controlled anabolic-androgenic steroid ester prodrug, severe FAERS cardiomyopathy/thromboembolic signals, and zero `ROCK2` or `hERG` data.

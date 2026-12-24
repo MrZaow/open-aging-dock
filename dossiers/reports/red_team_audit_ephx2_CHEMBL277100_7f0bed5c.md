@@ -1,0 +1,7 @@
+<!-- task_key=red_team_audit:ephx2_CHEMBL277100 | type=red_team_audit | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `ephx2_CHEMBL277100` (`TEMAFLOXACIN`)
+- **Docking Context & Physicochemical Profile**: Docked at `-11.305 kcal/mol` (`max_tanimoto = 0.1935`, `Launched` tag). RDKit confirms `MW = 417.39`, `ALogP = 2.90`, `TPSA = 74.57 A^2`, `Ro5 = 0`, `QED = 0.6857`, `PAINS = 0`, `Brenk = 0`, Murcko scaffold `O=c1ccn(-c2ccccc2)c2cc(N3CCNCC3)ccc12` (`CID 60021`).
+- **Hard Regulatory Withdrawal ("Temafloxacin Syndrome")**: Live ChEMBL (`CHEMBL277100`, `first_approval = 1992`, and hydrochloride `CHEMBL2107495`) explicitly flags **`withdrawn_flag = True`** with **`20` `Withdrawn Worldwide (1992)` drug warnings**. Warnings and `PMID:8086558` / `PMID:21574210` document severe multisystem toxicity within 4 months of launch: **hemolytic anemia, acute kidney failure, drug-induced liver injury (`DILI`)/hepatitis, hypoglycemia, coagulopathy, and anaphylaxis**.
+- **Assay & Target Gaps**: ChEMBL `hERG` (`CHEMBL240`) radioligand binding records have unquantified (`None`) values, `0` `EPHX2` (`CHEMBL2409`) bioactivity records exist, and EuropePMC shows `0` `EPHX2` hits.
+- **Verdict (`DOWNGRADE_RISK`)**: Hard regulatory disqualifier—**withdrawn worldwide in 1992** for life-threatening "temafloxacin syndrome" (`PMID:8086558`), with zero `EPHX2` evidence.

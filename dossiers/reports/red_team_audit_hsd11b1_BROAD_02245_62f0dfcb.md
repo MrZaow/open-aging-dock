@@ -1,0 +1,7 @@
+<!-- task_key=red_team_audit:hsd11b1_BROAD_02245 | type=red_team_audit | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `hsd11b1_BROAD_02245` (`indirubin`)
+- **Docking Context & Structural Alert**: Docked at `-10.361 kcal/mol` (`max_tanimoto = 0.1509`, `Phase 2/Phase 3` in ChEMBL `CHEMBL1276127`, `CID 5318433`). RDKit flags `MW = 262.27`, `ALogP = 2.66`, `TPSA = 58.20 A^2`, `Ro5 = 0`, `QED = 0.7175`, `PAINS = 0`, **but triggers Brenk `Michael_acceptor_1`** on the planar bisindole `O=C1Nc2ccccc2/C1=C1/Nc2ccccc2C1=O` core.
+- **Extreme Polypharmacology & Target Void**: ChEMBL and literature establish picomolar **`Aryl hydrocarbon receptor` (`CHEMBL3201`) agonism (`EC50 = 0.2 nM`, `PMID:11425848`)** alongside broad ATP-site kinase inhibition: **`CDK2` (`CHEMBL301`, `IC50 = 3.0 nM`, `PMID:10559866`)**, **`GSK-3 beta` (`CHEMBL262`, `IC50 = 4.0–5.0 nM`, `PMID:12615961`)**, `CDK1` (`PMID:11161389`), and `MAPT` (`89.1 nM`). Live ChEMBL contains **`0` `HSD11B1` (`CHEMBL4235`)** records.
+- **Safety & PK Gaps**: `0` `hERG` (`CHEMBL240`) records exist; clinical trials (`6` CT.gov studies, e.g., `NCT02669888`) focus on topical dermatology/APL rather than oral chronic dosing due to planar bisindole insolubility.
+- **Verdict (`DOWNGRADE_RISK`)**: `0.2 nM` `AhR` xenobiotic activation, `3–4 nM` `CDK2`/`GSK3B` polypharmacology, `Michael_acceptor_1` alert, missing `hERG`, and zero `HSD11B1` potency.

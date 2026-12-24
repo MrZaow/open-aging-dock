@@ -1,0 +1,7 @@
+<!-- task_key=red_team_audit:rock2_BROAD_02527 | type=red_team_audit | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `rock2_BROAD_02527` (`linsitinib` / `OSI-906`)
+- **Direct Experimental Target Disproof**: Docked at `-10.915 kcal/mol` (`max_tanimoto = 0.2299`, `Phase 3` in ChEMBL `CHEMBL1091644`, `CID 11640390`). Live ChEMBL `ROCK2` (`CHEMBL2973`) assays directly prove inactivity: **`Kd > 30,000 nM`**, **`Inhibition = -17.21%`**, and `< 50%`.
+- **Primary IGF-1R/IR Pharmacology & Metabolic Risk**: RDKit gives `MW = 421.50`, `ALogP = 4.82`, `TPSA = 89.33 A^2`, `Ro5 = 0`, `QED = 0.4358`, `PAINS = 0`, `Brenk = 0`. ChEMBL establishes dual **`IGF-1R` (`CHEMBL1957`, `IC50 = 18.0–24.0 nM`) and `Insulin receptor` (`CHEMBL1981`) inhibition**, driving insulin-axis/hyperglycemia toxicity (`PMID:25208878`, `PMID:25212606`).
+- **Clinical Failures & Safety/FTO Gaps**: `NCT01205685` (Phase 2) was **`TERMINATED`** ("all patients experienced severe toxicities and progressed", `27` CT.gov studies), Phase 3 ACC missed OS (`PMID:25795408`), FAERS logs `CARDIAC DISORDER (7)`, `hERG` (`CHEMBL240`) is missing, and PubChem lists `3,544` patents (`EP-1740591-B1`).
+- **Verdict (`DOWNGRADE_RISK`)**: Experimentally **inactive on `ROCK2` (`Kd > 30,000 nM`)**, `18 nM` `IGF-1R/IR` metabolic toxicity, and severe-toxicity Phase 2 termination (`NCT01205685`).

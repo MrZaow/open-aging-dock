@@ -1,0 +1,7 @@
+<!-- task_key=red_team_audit:nlrp3_BROAD_02452 | type=red_team_audit | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `nlrp3_BROAD_02452` (`lanabecestat`)
+- **Docking Context & Physicochemical/Structural Profile**: Docked at `-9.912 kcal/mol` (`max_tanimoto = 0.1346`, `Phase 3` in ChEMBL `CHEMBL3989948`, `CID 67979346`). RDKit shows `MW = 412.54`, `ALogP = 4.24`, `TPSA = 72.86 A^2`, `Ro5 = 0`, `QED = 0.7502`, `PAINS = 0`, **and flags Brenk `triple_bond`** on Murcko scaffold `C1=N[C@]2(N=C1)c1cc(-c3cccnc3)ccc1C[C@@]21CCCCC1`.
+- **Phase 2/3 Futility Termination & Primary Target**: ChEMBL establishes sub-nanomolar **`Beta-secretase 1` (`BACE1`, `CHEMBL4822`) inhibition (`IC50 = 0.6–1.2 nM`, `APP IC50 = 0.14 nM`, `PMID:29181490`)**. Crucially, AstraZeneca/Lilly **terminated Phase 2/3 `AMARANTH` (`NCT02245737`) for futility** (`DAYBREAK-ALZ` similarly discontinued, `PMID:31764959`, `PMID:33614894`) among `17` CT.gov studies, reflecting `BACE1`-class lack of clinical benefit / cognitive liabilities (`PMID:37386015`).
+- **Assay & Patent Gaps**: Live ChEMBL contains **`0` `NLRP3` (`CHEMBL1741208`) potency records** and **`0` `hERG` (`CHEMBL240`) records** (FAERS notes `1` `ELECTROCARDIOGRAM QT PROLONGED`), while PubChem lists `604` patents (`EP-2655378-B1`).
+- **Verdict (`DOWNGRADE_RISK`)**: Phase 2/3 `AMARANTH`/`DAYBREAK-ALZ` futility termination (`NCT02245737`, `PMID:31764959`), `0.6 nM` `BACE1` mechanism, `triple_bond` alert, missing `hERG`, and zero `NLRP3` inhibition data.

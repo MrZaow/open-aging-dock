@@ -1,0 +1,7 @@
+<!-- task_key=red_team_audit:rock2_BROAD_03271 | type=red_team_audit | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `rock2_BROAD_03271` (`pazopanib`)
+- **Direct Experimental Target Disproof**: Docked at `-10.288 kcal/mol` (`max_tanimoto = 0.200`, `Launched` `2009` in ChEMBL `CHEMBL477772`, `CID 10113978`). Live ChEMBL `ROCK2` (`CHEMBL2973`) assays directly disprove target engagement: **`Kd > 10,000 nM`** and **`Kd > 30,000 nM` (`inactive`)**.
+- **FDA Black Box Warning & Primary Kinase Targets**: ChEMBL (`black_box_warning = 1`) and the FDA **`Pazopanib`** label carry a **Black Box Warning (`WARNING: HEPATOTOXICITY`: "Severe and fatal hepatotoxicity has been observed in clinical trials")**, alongside QT prolongation warnings and strong `CYP3A4` DDIs (`334` CT.gov studies, `NCT02193152` terminated). Primary ChEMBL affinities are **`PDGFRB` (`CHEMBL1913`, `Kd = 2.0 nM`)**, **`Kit` (`CHEMBL1936`, `Kd = 2.3–2.8 nM`)**, **`PDGFRA` (`Kd = 4.9 nM`)**, and **`VEGFR2` (`IC50 = 8.0 nM`)**.
+- **Physicochemical & Patent Context**: RDKit shows `MW = 437.53`, `ALogP = 3.14`, `TPSA = 119.03 A^2`, `Ro5 = 0`, `QED = 0.4922`, `PAINS = 0`, `Brenk = 0`; `hERG` (`CHEMBL240`) is unmeasured in ChEMBL, and PubChem lists `42,858` patents (`EP-1343782-B1`).
+- **Verdict (`DOWNGRADE_RISK`)**: Experimentally **inactive on `ROCK2` (`Kd > 10,000–30,000 nM`)** and carries an **FDA Black Box Warning for severe/fatal hepatotoxicity**.

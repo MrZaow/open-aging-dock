@@ -1,0 +1,7 @@
+<!-- task_key=red_team_audit:hsd11b1_BROAD_01593 | type=red_team_audit | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `hsd11b1_BROAD_01593` (`eltanolone`)
+- **Docking Context & Physicochemical Profile**: Docked at `-10.820 kcal/mol` (`max_tanimoto = 0.1625`, `Phase 3` tag; `max_phase = 2.0`, `oral = False` in ChEMBL `CHEMBL210952`, `CID 31402`). RDKit confirms `MW = 318.50`, `ALogP = 4.60`, `TPSA = 37.30 A^2`, `Ro5 = 0`, `QED = 0.7672`, `PAINS = 0`, `Brenk = 0`, Murcko scaffold `C1CC[C@H]2CC[C@H]3[C@@H]4CCCC4CC[C@@H]3C2C1`.
+- **Acute Anesthetic Pharmacology & Black-Box Analog**: ChEMBL confirms potent **`GABA-A receptor` (`CHEMBL1907607`) potentiation (`IC50 = 44.0–71.0 nM`)**, and `PMID:7839787` / `PMID:8291727` / `PMID:8968176` document rapid intravenous anesthesia induction (`0.6–0.82 mg/kg` IV) with short distribution PK (`t1/2 lambda 1 = 0.3–2 min`, `lambda 2 = 12–29 min`). Critically, its `100%` structural isomer **`BREXANOLONE` (`CHEMBL207538`, Phase 4, `GABA-A IC50 = 22.0 nM`)** carries an **FDA Black Box Warning (`black_box_warning = 1`)** for excessive sedation and sudden loss of consciousness.
+- **Target & Safety Gaps**: Live ChEMBL contains **`0` `HSD11B1` (`CHEMBL4235`)** and **`0` `hERG` (`CHEMBL240`)** records, with `0` EuropePMC `HSD11B1` hits.
+- **Verdict (`DOWNGRADE_RISK`)**: Potent `44 nM` `GABA-A` IV general anesthetic liability, FDA Black-Box isomer (`brexanolone`), non-oral PK, and zero `HSD11B1` evidence.

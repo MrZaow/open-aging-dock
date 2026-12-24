@@ -1,0 +1,7 @@
+<!-- task_key=red_team_audit:rock2_BROAD_02538 | type=red_team_audit | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `rock2_BROAD_02538` (`lixivaptan`)
+- **Docking Context & Physicochemical Failures**: Docked at `-10.157 kcal/mol` (`max_tanimoto = 0.2556`, `Phase 3` in ChEMBL `CHEMBL49429`, `CID 172997`). RDKit confirms poor drug-likeness: `MW = 473.94`, **`ALogP = 6.05` (`> 5`, `Ro5 = 1`)**, **`QED = 0.3935` (`< 0.40`)**, `TPSA = 54.34 A^2`, `HBD = 1`, `HBA = 2`, `PAINS = 0`, `Brenk = 0`, Murcko scaffold `O=C(Nc1ccc(C(=O)N2Cc3cccn3Cc3ccccc32)cc1)c1ccccc1`.
+- **Primary Pharmacology & Target Void**: ChEMBL confirms potent **`Vasopressin V2 receptor` (`CHEMBL3766`/`CHEMBL1790`) antagonism (`IC50 = 0.5–1.2 nM`)** (`PMID:16630999`, `PMID:22932122`). Live ChEMBL contains **`0` `ROCK2` (`CHEMBL2973`) bioactivity records**.
+- **Safety, Clinical & Patent Liabilities**: Vaptan class carries osmotic demyelination / rapid sodium correction and hepatic monitoring concerns (`PMID:22908905`); `NCT03717181` is **`NO_LONGER_AVAILABLE`** (`12` CT.gov studies). ChEMBL contains **`0` `hERG` (`CHEMBL240`) records**, and PubChem lists `1,388` patents (`EP-0636625-B1`).
+- **Verdict (`DOWNGRADE_RISK`)**: Low `QED = 0.3935`, `ALogP = 6.05` (`Ro5 = 1`), potent `0.5 nM` `V2R` aquaretic pharmacology, missing `hERG`, and zero `ROCK2` evidence.

@@ -1,0 +1,7 @@
+<!-- task_key=red_team_audit:rock2_BROAD_01738 | type=red_team_audit | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `rock2_BROAD_01738` (`exatecan-mesylate`)
+- **Docking Context & Physicochemical Profile**: Docked at `-11.454 kcal/mol` (`max_tanimoto = 0.1545`, `Phase 3` in ChEMBL `CHEMBL1614650` / `CHEMBL3989759`, `CID 151115`, `oral = False`). RDKit gives `MW = 435.46`, `ALogP = 2.47`, `TPSA = 107.44 A^2`, `HBD = 2`, `HBA = 6`, `Ro5 = 0`, `QED = 0.445`, `PAINS = 0`, `Brenk = 0`, Murcko scaffold `O=C1Cc2cc3n(c(=O)c2CO1)Cc1c-3nc2cccc3c2c1CCC3`.
+- **Cytotoxic Topoisomerase I Mechanism**: ChEMBL mechanism (`CHEMBL1781`) and `PMID:11895891` / `PMID:20534341` / `PMID:36650546` establish `exatecan` as a **parenteral camptothecin-class `DNA topoisomerase I` poison** developed primarily as a cytotoxic **antibody-drug conjugate (`ADC`) payload** (`54` CT.gov oncology studies) due to severe systemic dose-limiting **myelosuppression/neutropenia** and genotoxicity.
+- **Assay & Patent Gaps**: Live ChEMBL contains **`0` `ROCK2` (`CHEMBL2973`)** and **`0` `hERG` (`CHEMBL240`)** records, with `0` EuropePMC `ROCK2` hits and `10,070` PubChem patents (`EP-0955064-B1`).
+- **Verdict (`DOWNGRADE_RISK`)**: Cytotoxic `DNA topoisomerase I` poison/ADC payload unsuited to chronic systemic `ROCK2` aging therapy, non-oral parenteral route, and zero `ROCK2` or `hERG` data.

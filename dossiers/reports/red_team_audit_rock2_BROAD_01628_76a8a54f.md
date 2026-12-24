@@ -1,0 +1,7 @@
+<!-- task_key=red_team_audit:rock2_BROAD_01628 | type=red_team_audit | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `rock2_BROAD_01628` (`enzalutamide` / `Xtandi`)
+- **Docking Context & Structural Alert**: Docked at `-10.448 kcal/mol` (`max_tanimoto = 0.2043`, `Launched` `2012` in ChEMBL `CHEMBL1082407`, `CID 15951529`). RDKit shows `MW = 464.44`, `ALogP = 3.99`, `TPSA = 76.44 A^2`, `Ro5 = 0`, `QED = 0.5492`, `PAINS = 0`, **and flags Brenk `Thiocarbonyl_group`** on scaffold `O=C1CN(c2ccccc2)C(=S)N1c1ccccc1`.
+- **Primary Endocrine Pharmacology & Target Void**: ChEMBL confirms potent **`Androgen receptor` (`CHEMBL1871`) antagonism (`Ki = 17.0 nM`, `IC50 = 21.0 nM`, `PMID:24881730`)**. Live ChEMBL records **`0` `ROCK2` (`CHEMBL2973`) bioactivity entries**.
+- **Clinical Safety, DDI & Patent Liabilities**: Although `hERG` (`CHEMBL240`) `AC50 > 30,000 nM`, the FDA **`Xtandi`** label warns of **seizures (`0.6%` overall, `2.2%` with predisposing factors -> permanent discontinuation)**, **posterior reversible encephalopathy syndrome (`PRES`)**, and **ischemic heart disease**, plus strong **`CYP2C8` / `CYP3A4` / `CYP2C9` / `CYP2C19`** drug-drug interactions (`514` CT.gov studies; PubChem `18,128` patents, `EP-1893196-B1`).
+- **Verdict (`DOWNGRADE_RISK`)**: Anti-androgenic endocrine blockade, clinical seizure/PRES/ischemic heart disease warnings, broad `CYP` DDIs, `Thiocarbonyl_group` alert, and zero `ROCK2` evidence.

@@ -1,0 +1,7 @@
+<!-- task_key=red_team_audit:rock2_BROAD_02232 | type=red_team_audit | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `rock2_BROAD_02232` (`INC-280` / `CAPMATINIB`)
+- **Direct Experimental Target Disproof**: Docked at `-10.831 kcal/mol` (`max_tanimoto = 0.2614`, `Phase 3` tag; FDA-approved `2020` `TABRECTA` in ChEMBL `CHEMBL3188267`, `CID 25145656`). Crucially, live ChEMBL `ROCK2` (`CHEMBL2973`) screening directly disproves binding: **`Kd > 30,000 nM` (`> 30 uM`, inactive)**, with `0` EuropePMC `ROCK2` hits.
+- **Physicochemical & Primary MET Pharmacology**: RDKit gives `MW = 412.43`, `ALogP = 3.43`, `TPSA = 85.07 A^2`, `Ro5 = 0`, `QED = 0.4889`, `PAINS = 0`, `Brenk = 0`. Primary target is picomolar **`MET` (`CHEMBL3717`, `IC50 = 0.13 nM`, `Kd = 0.3 nM`, `PMID:32877583`)**.
+- **Safety, Clinical & Patent Liabilities**: FDA **`TABRECTA`** label warns of **Interstitial Lung Disease (`ILD`)/pneumonitis**, **hepatotoxicity**, and **pancreatic toxicity**; `NCT04139317` **`TERMINATED`** for lack of tolerability and `NCT01964235` **`WITHDRAWN`** (`62` CT.gov studies); `hERG` (`CHEMBL240`) is missing; `4,665` PubChem patents (`EP-2099447-B1`).
+- **Verdict (`DOWNGRADE_RISK`)**: Experimentally **inactive on `ROCK2` (`Kd > 30,000 nM`)**, `0.13 nM` `MET` kinase pharmacology, and FDA `TABRECTA` ILD/hepatotoxicity warnings.

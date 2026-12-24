@@ -1,0 +1,7 @@
+<!-- task_key=red_team_audit:ephx2_BROAD_04294 | type=red_team_audit | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `ephx2_BROAD_04294` (`tegobuvir`)
+- **Docking Context & Severe Physicochemical Violations**: Docked at `-12.117 kcal/mol` (`max_tanimoto = 0.1444`, `Phase 3` tag; `max_phase = 2.0` in ChEMBL `CHEMBL1957287`, `CID 23649154`). RDKit shows two Lipinski violations (**`Ro5 = 2`**: **`MW = 517.41 > 500`**, **`ALogP = 6.73 > 5`**) and very low **`QED = 0.2482` (`< 0.40`)**, `TPSA = 56.49 A^2`, `HBD = 0`, `HBA = 4`, `PAINS = 0`, `Brenk = 0`, Murcko scaffold `c1ccc(-c2ccc(Cn3ccc4nc(-c5ccccc5)nc-4c3)nn2)cc1`.
+- **Critical hERG Cardiotoxicity Alert**: ChEMBL `hERG` (`CHEMBL240`) CHO patch-clamp assays directly measure **sub-micromolar `hERG IC50 = 794.33 nM` (`pChEMBL = 6.10`)**, an acute QT-prolongation/arrhythmia disqualifier.
+- **Primary Pharmacology, Clinical & Patent Gaps**: Primary target is `HCV` `RNA-directed RNA polymerase` (`CHEMBL4296320`, `EC50 = 2.9 nM`; `CHEMBL379`, `EC50 = 0.7 nM`) across `10` Phase 2 HCV trials (`PMID:27281742`). Live ChEMBL and EuropePMC show **`0` `EPHX2` (`CHEMBL2409`) records**, and PubChem lists `1,342` patents (`EP-2038275-B1`).
+- **Verdict (`DOWNGRADE_RISK`)**: Sub-micromolar **`hERG IC50 = 794.33 nM`** cardiotoxicity, `Ro5 = 2` (`MW 517.41`, `ALogP 6.73`), `QED = 0.2482`, and zero `EPHX2` evidence.

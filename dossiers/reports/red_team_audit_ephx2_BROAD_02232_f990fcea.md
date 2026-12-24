@@ -1,0 +1,7 @@
+<!-- task_key=red_team_audit:ephx2_BROAD_02232 | type=red_team_audit | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `ephx2_BROAD_02232` (`INC-280` / `CAPMATINIB`)
+- **Docking Context & Physicochemical Profile**: Docked at `-11.498 kcal/mol` (`max_tanimoto = 0.1613`, `Phase 3` tag; FDA-approved `2020` `TABRECTA` in ChEMBL `CHEMBL3188267`, `CID 25145656`). RDKit shows `MW = 412.43`, `ALogP = 3.43`, `TPSA = 85.07 A^2`, `HBD = 1`, `HBA = 5`, `Ro5 = 0`, `QED = 0.4889`, `PAINS = 0`, `Brenk = 0`, Murcko scaffold `c1ccc(-c2cnc3ncc(Cc4ccc5ncccc5c4)n3n2)cc1`.
+- **Primary Pharmacology & Target Void**: ChEMBL confirms picomolar **`MET` (`CHEMBL3717`) kinase inhibition (`IC50 = 0.13 nM`, `Kd = 0.3 nM`)** (`PMID:32877583`, `PMID:34344795`). Live ChEMBL contains **`0` `EPHX2` (`CHEMBL2409`) bioactivity records**.
+- **Safety, Clinical & Patent Liabilities**: The FDA **`TABRECTA`** label warns of **Interstitial Lung Disease (`ILD`)/pneumonitis** (requiring permanent discontinuation), **hepatotoxicity**, and **pancreatic toxicity**; FAERS includes `OEDEMA PERIPHERAL (58)` and `DEATH (66)`. ClinicalTrials.gov (`62` studies) flags `NCT04139317` **`TERMINATED`** for lack of tolerability (combination) and `NCT01964235` **`WITHDRAWN`**. ChEMBL lacks `hERG` (`CHEMBL240`) records, and PubChem lists `4,665` patents (`EP-2099447-B1`).
+- **Verdict (`DOWNGRADE_RISK`)**: Picomolar `0.13 nM` `MET` pharmacology, FDA `TABRECTA` ILD/hepatotoxicity/pancreatic warnings, missing `hERG`, and zero `EPHX2` evidence.

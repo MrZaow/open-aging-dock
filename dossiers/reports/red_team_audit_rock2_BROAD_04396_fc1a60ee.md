@@ -1,0 +1,7 @@
+<!-- task_key=red_team_audit:rock2_BROAD_04396 | type=red_team_audit | verdict=DOWNGRADE_RISK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## Independent Red-Team Verification — `rock2_BROAD_04396` (`tivantinib`)
+- **Direct Experimental Target Disproof**: Docked at `-10.893 kcal/mol` (`max_tanimoto = 0.1772`, `Phase 3` in ChEMBL `CHEMBL2103882`, `CID 11494412`). Live ChEMBL `ROCK2` (`CHEMBL2973`) screening directly proves inactivity: **`Kd > 30,000 nM` (`> 30 uM`)**.
+- **Non-Kinase Off-Target Cytotoxicity & Structural Alert**: RDKit gives `MW = 369.42`, `ALogP = 3.59`, `TPSA = 66.89 A^2`, `Ro5 = 0`, `QED = 0.5304`, `PAINS = 0`, **and flags Brenk `phthalimide`**. ChEMBL confirms potent off-target binding to **`Dynamin-like GTPase OPA1, mitochondrial` (`CHEMBL4105705`, `Kd = 17.0 nM`)**, **`Heme oxygenase 2` (`CHEMBL2546`, `Kd = 119.0 nM`)**, and `eIF5B` (`Kd = 232.0 nM`) vs weak `MET` (`Ki = 335–355 nM`), consistent with cytotoxic non-kinase off-target activity (`PMID:38852338`).
+- **Clinical & Safety Gaps**: Phase 3 HCC (`NCT01755767`, `46` CT.gov studies) failed to improve survival (`PMID:29972759`, `PMID:42923263`), FAERS lists `ANAEMIA (8)` and `NEUTROPENIA (6)`, `hERG` (`CHEMBL240`) is missing, and PubChem lists `6,347` patents (`EP-1846406-B1`).
+- **Verdict (`DOWNGRADE_RISK`)**: Experimentally **inactive on `ROCK2` (`Kd > 30,000 nM`)**, `17 nM` mitochondrial `OPA1` cytotoxicity, neutropenia/anemia, `phthalimide` alert, and missing `hERG`.
