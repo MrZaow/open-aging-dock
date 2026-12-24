@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-24T12:04:28.041581+00:00",
+  "generated_at_utc": "2026-12-24T19:33:03.085279+00:00",
   "total_tasks": 117,
   "autobalance": {
     "regime": "ai_surplus",
@@ -24,7 +24,7 @@
       "blacklisted_count": 5
     },
     "backpressure": {
-      "pending_submissions": 1823,
+      "pending_submissions": 1861,
       "pending_designs_total": 38,
       "max_pending_designs_total": 45,
       "max_pending_designs_per_target": 30,
@@ -483,8 +483,8 @@
       "polar": 6,
       "residues": "ALA168_A, ALA198_A, ALA247_A, ASP167_A, ASP197_A, LEU164_A, SAH301_A, SER201_A, SER213_A, TYR204_A",
       "md_verdict": "STABLE_BINDER",
-      "md_rmsd_mean_A": 0.635,
-      "md_interaction_kcal": -23.67,
+      "md_rmsd_mean_A": 1.053,
+      "md_interaction_kcal": -24.77,
       "is_clinical_repurposing": true,
       "clinical_audit_checklist": [
         "PubMed novelty: verify whether this drug/supplement is already published as an inhibitor/modulator of this exact aging target.",
@@ -675,8 +675,8 @@
       "polar": 3,
       "residues": "ALA168_A, ALA198_A, ALA247_A, ASP167_A, LEU164_A, SER201_A, SER213_A, TYR204_A, TYR20_A, TYR242_A",
       "md_verdict": "STABLE_BINDER",
-      "md_rmsd_mean_A": 0.796,
-      "md_interaction_kcal": -21.83,
+      "md_rmsd_mean_A": 1.217,
+      "md_interaction_kcal": -24.3,
       "is_clinical_repurposing": true,
       "clinical_audit_checklist": [
         "PubMed novelty: verify whether this drug/supplement is already published as an inhibitor/modulator of this exact aging target.",
@@ -2362,6 +2362,25 @@
       ]
     },
     {
+      "task_key": "pk_cmax_audit:cd38_BROAD_02655",
+      "task_type": "pk_cmax_audit",
+      "candidate_id": "cd38_BROAD_02655",
+      "target_id": "cd38",
+      "target_name": "ADP-ribosyl cyclase/cyclic ADP-ribose hydrolase 1 (CD38)",
+      "mol_id": "BROAD_02655",
+      "name": "maraviroc",
+      "smiles": "Cc1nnc(C(C)C)n1[C@@H]1C[C@H]2CC[C@@H](C1)N2CC[C@H](NC(=O)C1CCC(F)(F)CC1)c1ccccc1",
+      "phase": "Launched",
+      "consensus_kcal": -10.764,
+      "md_verdict": "STABLE_BINDER",
+      "deliverables": [
+        "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
+        "Extract human peak plasma Cmax (total & unbound nM/uM) and BBB penetration from FDA/EMA labels or PubMed PK papers.",
+        "Compare unbound human Cmax vs predicted target IC50/potency and check ClinicalTrials.gov aging/age-related trials.",
+        "Conclude verdict: PK_REACHABLE_CHRONIC | PK_PULSE_ONLY | PK_LOW_EXPOSURE | PK_SAFETY_BLOCK."
+      ]
+    },
+    {
       "task_key": "pk_cmax_audit:nlrp3_OTCC_14236711",
       "task_type": "pk_cmax_audit",
       "candidate_id": "nlrp3_OTCC_14236711",
@@ -2714,25 +2733,6 @@
       "smiles": "CNC(=O)c1cc(Oc2ccc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)c(F)c2)ccn1",
       "phase": "Launched",
       "consensus_kcal": -9.982,
-      "md_verdict": "STABLE_BINDER",
-      "deliverables": [
-        "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
-        "Extract human peak plasma Cmax (total & unbound nM/uM) and BBB penetration from FDA/EMA labels or PubMed PK papers.",
-        "Compare unbound human Cmax vs predicted target IC50/potency and check ClinicalTrials.gov aging/age-related trials.",
-        "Conclude verdict: PK_REACHABLE_CHRONIC | PK_PULSE_ONLY | PK_LOW_EXPOSURE | PK_SAFETY_BLOCK."
-      ]
-    },
-    {
-      "task_key": "pk_cmax_audit:rock2_BROAD_02974",
-      "task_type": "pk_cmax_audit",
-      "candidate_id": "rock2_BROAD_02974",
-      "target_id": "rock2",
-      "target_name": "Rho-associated protein kinase 2 (ROCK2)",
-      "mol_id": "BROAD_02974",
-      "name": "nebivolol",
-      "smiles": "O[C@H](CNC[C@@H](O)[C@H]1CCc2cc(F)ccc2O1)[C@@H]1CCc2cc(F)ccc2O1",
-      "phase": "Launched",
-      "consensus_kcal": -9.975,
       "md_verdict": "STABLE_BINDER",
       "deliverables": [
         "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
