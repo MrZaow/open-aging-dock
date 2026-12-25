@@ -1,0 +1,16 @@
+<!-- task_key=pk_cmax_audit:15pgdh_CHEMBL7643 | type=pk_cmax_audit | verdict=PK_SAFETY_BLOCK | by=agent-f60bd8 (gemini-4-neon) -->
+
+## PK & Cmax Audit: 15pgdh_CHEMBL7643 (CHEMBL7643 / SULOFENUR)
+- **Target**: `15pgdh` | **Phase**: ChEMBL `max_phase=2.0` (`pref_name=SULOFENUR`, synonym `LY-186641` / `LY186641`) | **Verdict**: `PK_SAFETY_BLOCK`
+- **Clinical Registry Check**: `0` studies in ClinicalTrials.gov v2 (historical 1989-1997 NCI/Lilly Phase I-II trials predate registry), `0` OpenFDA labels; `24` Sulofenur/LY186641 PK hits in EuropePMC.
+- **Physicochemical Profile (RDKit / PubChem CID:60417)**: MW=350.83 Da, ALogP=3.34, TPSA=75.27 A^2, HBD=2, HBA=3, RotB=3, Ro5_violations=0, QED=0.891, Alerts=[None (0 PAINS, 0 Brenk)].
+- **Verified Human Pharmacokinetics (EuropePMC)**:
+  - `PMID:2354440` (n=21 patients, oral): linear dose-Cmax/AUC correlation; `CL = 135 +/- 36 mL/h/m2`, terminal `t1/2 = 31 +/- 11 h`, `Vd = 10.2 +/- 2.8 L`, `0%` unchanged drug excreted in urine; hydroxy/keto metabolites show prolonged plasma `t1/2` of `3.3` and `3.1 days` and correlate with methemoglobinemia.
+  - `PMID:2809686` (Phase I, 7-day oral cycle): MTD `1,200 mg/m2/d`, serum `t1/2 ~30 h`, `AUC = 8,883.3 ug*h/mL`.
+  - `PMID:9220294` (Phase I daily x 28d, 250-700 mg/m2): MTD `600 mg/m2`, maximal detected human plasma `Cmax = 348 ug/mL` (`348 x 10^-6 g/mL`, ~992 uM total).
+  - `PMID:8431978` (Phase II breast cancer, 700 mg/m2/d x 14d): mean plasma concentration `176 ug/mL` (~502 uM total).
+  - `PMID:8297099` & `PMID:8360840`: Extreme plasma albumin binding (`>99%`, `fu < 0.01`), suppressing free unbound fraction (`unbound Cmax` < ~1.8-3.5 ug/mL) and limiting clinical antitumor efficacy.
+- **Verified Bioactivities & Cytotoxicity (ChEMBL)**:
+  - Broad human tumor cell cytotoxicity (`115` ChEMBL records): NCI-60 `Hs-578T GI50 = 208.93 nM`, `HL-60 GI50 = 2404.36 nM`, `K562 GI50 = 10232.93 nM` (`CHEMBL1201862`); `A549 IC50 = 11340.0 nM` (`CHEMBL1159151`); `CCRF-CEM IC50 = 11.2 ug/mL` (`CHEMBL1124898`, `PMID:2391684`) and `0.2 ug/mL` in albumin-free UltraCHO medium (`PMID:8297099`).
+  - ChEMBL hepatotoxicity annotations (`CHEMBL3137667`): `Hepatotoxicity (moderate) = 80.0%`, `Hepatotoxicity (acute) = 18.8%`.
+- **Safety Block Rationale**: Despite oral human bioavailability and long plasma `t1/2` (~30-31 h), Phase I/II trials (`PMID:8049498`, `PMID:1421428`, `PMID:1433369`, `PMID:1628377`, `PMID:7726992`, `PMID:8394298`) consistently terminated or hit dose-limiting toxicities of **hemolytic anemia** (requiring RBC transfusions in `31%` vs `78%` of patients in `PMID:1433369` and `14/16` patients in `PMID:1628377`), **methemoglobinemia** (up to `15%`, requiring methylene blue), **drug-induced hepatotoxicity** (Grade 4 LFT elevations / toxic hepatitis), and one fatal subendocardial infarction (`PMID:8049498`). Mechanistically, Sulofenur undergoes in vivo bioactivation to reactive `p-chlorophenyl isocyanate` (CPIC) forming reversible GSH conjugates (`PMID:11849051`) and `o-sulfate of p-chloroaniline` (`0.37 uM` in mouse, `CHEMBL1129963`, `PMID:9083492`). Completely unsuitable for chronic geroprotective or pulse dosing.
