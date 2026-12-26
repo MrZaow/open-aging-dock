@@ -46,3 +46,16 @@
 ## 6. Recommended Next Experimental Validation
 1. **Direct Cell-Free / Target Engagement Assay:** Measure aprepitant `IC50`/`Ki` on recombinant human NLRP3 (`Q96P20`) NACHT ATPase activity and MCC950 competitive displacement.
 2. **NK1R-Independent Cellular Assay:** Test IL-1β / ASC speck inhibition in LPS+nigericin-stimulated macrophages (with NK1R knockout or comparison against structurally distinct NK1R antagonists) to confirm direct NLRP3 engagement at `<150 nM` free drug.
+
+---
+
+## 7. Wave 4 Boltz-2 & 3×2 ns Explicit-Water MD Update (2026-12-26)
+- **Boltz-2 Co-Folding (Wave 4, Colab T4):** **`p_bind = 0.5209` (52.09%)**, `ipTM = 0.9450`, `complex_pLDDT = 0.9143`, **`affinity_pred_logIC50_uM = -0.5045` (~`313 nM`)**. Watchlist tier (below the `70%` finalist cutoff).
+- **3×2 ns Explicit-Water MD (`7ALV`, `ADP` retained, TIP3P + PME + 150 mM NaCl + 310 K NPT, NVIDIA L4 CUDA, `79,305` atoms, `145.1 ns/day`):**
+  - **Verdict:** **`MARGINAL_EXPLICIT`** *(remains fully bound inside the pocket with `100%` contacts, relaxing slightly into a deeper conformation in r1/3)*
+  - **RMSD:** **`3.231 ± 0.636 Å`** across **`[4.124, 2.870, 2.698] Å`** (`last1ns = 3.392 Å`, `final = 3.163 Å`, `max = 5.134 Å`)
+  - **Contacts / H-bonds:** **`100.0%`** contacts (`56.3`/frame), **`99.7%`** H-bonds (`ARG578_A 81.7%`, `THR439_A 50.3%`, `GLN624_A 43.3%`, `SER626_A 42.3%`, `TYR632_A 37.0%`)
+  - **MM-GBSA (OBC2):** **`-28.96 ± 8.62 kcal/mol`**
+  - **Transparency note:** Replicate 3/3 (`rep_idx=2`) used `rep_seed=3101` after `rep_seed=2101` hit a deterministic equilibration `NaN`. An earlier partial `81,236`-atom solvated run (`results/md_explicit_3x2ns_nlrp3_BROAD_00407_backup_81236atoms.json`) yielded tighter RMSDs across its 2 completed replicates (`r1/3 = 1.643 Å`, `r2/3 = 1.679 Å`, `100%` H-bonds, MM-GBSA `-29.39` / `-27.75 kcal/mol`).
+- **RDKit Structural Alerts:** **`PAINS = 0`**, **`BRENK = 0`**, **`NIH = 0`**, `MW = 534.43` (`1` Lipinski violation; already FDA-approved oral drug), `TPSA = 83.24 Å²`, `QED = 0.4376`.
+- **Updated Verdict:** Remains **`PROMISING_NOVEL`** (strong watchlist candidate backed by 2025 *in vivo* NLRP3 reduction `PMID:41254086`, NOT promoted to Lab-ready finalist due to Boltz-2 `52.1% < 70%`, `MARGINAL_EXPLICIT 3.23 Å`, `<150 nM` free $C_{\max}$, and biphasic CYP3A4 DDI).

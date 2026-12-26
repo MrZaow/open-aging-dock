@@ -21876,23 +21876,53 @@
     "name": "aprepitant",
     "mol_id": "BROAD_00407",
     "temp_k": 310,
-    "verdict": "STABLE_BINDER",
-    "platform": "CPU",
-    "elapsed_s": 4653.29,
-    "node_name": "MacBook-Air-de-Robin",
+    "verdict": "MARGINAL_EXPLICIT",
+    "platform": "CUDA (TIP3P 3x2ns+MMGBSA)",
+    "elapsed_s": 3631.73,
+    "node_name": "Colab-L4-CUDA",
     "target_id": "nlrp3",
-    "replicates": 1,
-    "rmsd_max_A": 2.116,
-    "rmsd_std_A": 0,
-    "duration_ps": 50,
-    "rmsd_mean_A": 1.675,
+    "replicates": 3,
+    "rmsd_max_A": 5.134,
+    "rmsd_std_A": 0.636,
+    "duration_ps": 2000,
+    "rmsd_mean_A": 3.231,
     "conformation": "7ALV",
-    "rmsd_final_A": 1.688,
-    "contacts_mean": 21.6,
+    "rmsd_final_A": 3.163,
+    "contacts_mean": 56.3,
     "extra_metrics": {},
-    "interaction_kcal": -41.2,
-    "validated_at_utc": "2026-12-19T15:10:52.462703+00:00",
-    "contact_persistence_pct": 100
+    "interaction_kcal": -28.96,
+    "validated_at_utc": "2026-12-26T17:58:15.039224+00:00",
+    "contact_persistence_pct": 100.0,
+    "replicate_rmsd_means_A": [
+      4.124,
+      2.87,
+      2.698
+    ],
+    "hbond_occupancy_pct": 99.7,
+    "top_hbonds": [
+      {
+        "residue": "ARG578_A",
+        "occupancy_pct": 81.7
+      },
+      {
+        "residue": "THR439_A",
+        "occupancy_pct": 50.3
+      },
+      {
+        "residue": "GLN624_A",
+        "occupancy_pct": 43.3
+      },
+      {
+        "residue": "SER626_A",
+        "occupancy_pct": 42.3
+      },
+      {
+        "residue": "TYR632_A",
+        "occupancy_pct": 37.0
+      }
+    ],
+    "mmgbsa_kcal_mean": -28.96,
+    "mmgbsa_kcal_std": 8.62
   },
   "nlrp3_BROAD_00419": {
     "id": "nlrp3_BROAD_00419",
@@ -22313,23 +22343,53 @@
     "name": "Dioxinodehydroeckol",
     "mol_id": "OTCC_10429214",
     "temp_k": 310,
-    "verdict": "STABLE_BINDER",
-    "platform": "OpenCL (Apple M1)",
-    "elapsed_s": 1218.11,
-    "node_name": "MacBook-Air-de-Robin",
+    "verdict": "STABLE_EXPLICIT",
+    "platform": "CUDA (TIP3P 3x2ns+MMGBSA)",
+    "elapsed_s": 2684.04,
+    "node_name": "Colab-L4-CUDA",
     "target_id": "cd38",
     "replicates": 3,
-    "rmsd_max_A": 4.23,
-    "rmsd_std_A": 0.31,
-    "duration_ps": 100,
-    "rmsd_mean_A": 1.889,
+    "rmsd_max_A": 2.093,
+    "rmsd_std_A": 0.058,
+    "duration_ps": 2000,
+    "rmsd_mean_A": 1.039,
     "conformation": "4XJS",
-    "rmsd_final_A": 3.119,
-    "contacts_mean": 15.2,
+    "rmsd_final_A": 1.196,
+    "contacts_mean": 29.4,
     "extra_metrics": {},
-    "interaction_kcal": -24.97,
-    "validated_at_utc": "2026-12-24T00:56:40.108384+00:00",
-    "contact_persistence_pct": 100
+    "interaction_kcal": -24.85,
+    "validated_at_utc": "2026-12-26T14:21:31.144829+00:00",
+    "contact_persistence_pct": 100.0,
+    "replicate_rmsd_means_A": [
+      1.068,
+      0.959,
+      1.091
+    ],
+    "hbond_occupancy_pct": 94.7,
+    "top_hbonds": [
+      {
+        "residue": "THR221_A",
+        "occupancy_pct": 69.0
+      },
+      {
+        "residue": "GLU146_A",
+        "occupancy_pct": 45.0
+      },
+      {
+        "residue": "LYS129_A",
+        "occupancy_pct": 28.0
+      },
+      {
+        "residue": "ASP156_A",
+        "occupancy_pct": 23.3
+      },
+      {
+        "residue": "TRP189_A",
+        "occupancy_pct": 22.3
+      }
+    ],
+    "mmgbsa_kcal_mean": -24.85,
+    "mmgbsa_kcal_std": 2.54
   },
   "cd38_OTCC_21679027": {
     "id": "cd38_OTCC_21679027",
@@ -23670,23 +23730,53 @@
     "name": "Steviol",
     "mol_id": "OTCC_452967",
     "temp_k": 310,
-    "verdict": "STABLE_BINDER",
-    "platform": "OpenCL (Apple M1)",
-    "elapsed_s": 1239.84,
-    "node_name": "MacBook-Air-de-Robin",
+    "verdict": "STABLE_EXPLICIT",
+    "platform": "CUDA (TIP3P 3x2ns+MMGBSA)",
+    "elapsed_s": 1859.58,
+    "node_name": "Colab-L4-CUDA",
     "target_id": "hsd11b1",
     "replicates": 3,
-    "rmsd_max_A": 5.393,
-    "rmsd_std_A": 0.828,
-    "duration_ps": 100,
-    "rmsd_mean_A": 2.011,
+    "rmsd_max_A": 4.52,
+    "rmsd_std_A": 1.082,
+    "duration_ps": 2000,
+    "rmsd_mean_A": 2.523,
     "conformation": "2RBE",
-    "rmsd_final_A": 2.155,
-    "contacts_mean": 13.1,
+    "rmsd_final_A": 2.744,
+    "contacts_mean": 36.8,
     "extra_metrics": {},
-    "interaction_kcal": -26.78,
-    "validated_at_utc": "2026-12-24T04:57:21.490338+00:00",
-    "contact_persistence_pct": 100
+    "interaction_kcal": -28.57,
+    "validated_at_utc": "2026-12-26T14:52:30.736863+00:00",
+    "contact_persistence_pct": 100.0,
+    "replicate_rmsd_means_A": [
+      1.008,
+      3.466,
+      3.095
+    ],
+    "hbond_occupancy_pct": 94.7,
+    "top_hbonds": [
+      {
+        "residue": "SER170_A",
+        "occupancy_pct": 63.7
+      },
+      {
+        "residue": "GLY216_A",
+        "occupancy_pct": 46.3
+      },
+      {
+        "residue": "LEU215_A",
+        "occupancy_pct": 29.0
+      },
+      {
+        "residue": "LEU171_A",
+        "occupancy_pct": 19.7
+      },
+      {
+        "residue": "LEU217_A",
+        "occupancy_pct": 14.3
+      }
+    ],
+    "mmgbsa_kcal_mean": -28.57,
+    "mmgbsa_kcal_std": 2.71
   },
   "ephx2_CHEMBL4297498": {
     "id": "ephx2_CHEMBL4297498",

@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26T16:50:17.315489+00:00",
+  "generated_at_utc": "2026-12-26T18:06:33.919744+00:00",
   "total_tasks": 86,
   "autobalance": {
     "regime": "ai_surplus",
@@ -7,11 +7,11 @@
     "active_nodes": {
       "cpu": 1,
       "gpu": 1,
-      "agent": 30,
+      "agent": 0,
       "cpu_cores": 6
     },
     "ratios": {
-      "ai_to_compute": 15.0,
+      "ai_to_compute": 0.0,
       "cpu_to_gpu": 1.0,
       "gpu_to_cpu": 1.0
     },
@@ -24,7 +24,7 @@
       "blacklisted_count": 5
     },
     "backpressure": {
-      "pending_submissions": 224,
+      "pending_submissions": 156,
       "pending_designs_total": 38,
       "max_pending_designs_total": 45,
       "max_pending_designs_per_target": 30,
@@ -733,10 +733,10 @@
       "smiles": "C[C@@H](O[C@H]1OCCN(Cc2n[nH]c(=O)[nH]2)[C@H]1c1ccc(F)cc1)c1cc(C(F)(F)F)cc(C(F)(F)F)c1",
       "phase": "Launched",
       "prior_verdict": "PROMISING_NOVEL",
-      "prior_reason": "Scaffold-novel (Tanimoto 0.2039) FDA-approved oral drug (CHEMBL1471, %F 60-65%) with STABLE_BINDER NLRP3 NACHT docking (-9.726 kcal/mol, RMSD 1.675 A) and 2025 in vivo NLRP3 reduction (PMID:41254086); INTERMITTENT_PULSE_ONLY due to biphasic CYP3A4 DDI and tight unbound Cmax (<150 nM) vs 0.09 nM NK1R.",
+      "prior_reason": "FDA-approved oral drug (Emend, 0 PAINS/BRENK/NIH), Boltz-2 52.09% (ipTM 0.945, ~313 nM) + 3x2 ns explicit-water MD MARGINAL_EXPLICIT (3.231+-0.636 A across [4.124, 2.870, 2.698] A w/ ADP, 100% contacts, ARG578 81.7%, MM-GBSA -28.96 kcal/mol; backup 81k-atom r1-2: 1.66 A) + 2025 in vivo NLRP3 reduction (PMID:41254086); INTERMITTENT_PULSE_ONLY (CYP3A4 DDI, <150 nM free Cmax).",
       "consensus_kcal": -9.726,
-      "md_verdict": "STABLE_BINDER",
-      "md_rmsd_mean_A": 1.675,
+      "md_verdict": "MARGINAL_EXPLICIT",
+      "md_rmsd_mean_A": 3.231,
       "clinical_audit_checklist": [
         "PubMed novelty: verify whether this drug/supplement is already published as an inhibitor/modulator of this exact aging target.",
         "Oral bioavailability & delivery check: verify human oral absorption (%F), first-pass gut/liver metabolism (glucuronidation/sulfation), and unbound plasma Cmax at realistic doses \u2014 flag poor oral absorption and note whether phytosome/liposomal, sublingual, or derivative delivery is needed.",
@@ -1236,25 +1236,6 @@
       ]
     },
     {
-      "task_key": "sar_panel:nlrp3_BROAD_00407",
-      "task_type": "sar_panel",
-      "candidate_id": "nlrp3_BROAD_00407",
-      "target_id": "nlrp3",
-      "target_name": "NACHT, LRR and PYD domains-containing protein 3 (NLRP3)",
-      "mol_id": "BROAD_00407",
-      "name": "aprepitant",
-      "smiles": "C[C@@H](O[C@H]1OCCN(Cc2n[nH]c(=O)[nH]2)[C@H]1c1ccc(F)cc1)c1cc(C(F)(F)F)cc(C(F)(F)F)c1",
-      "phase": "Launched",
-      "residues": "ALA227_A, ALA228_A, ARG351_A, ARG578_A, ASP662_A, GLN624_A, GLU629_A, ILE411_A, LEU628_A, MET408_A",
-      "consensus_kcal": -9.726,
-      "md_verdict": "STABLE_BINDER",
-      "deliverables": [
-        "4-5 matched commercially purchasable close analogs (CAS / PubChem CIDs)",
-        "1 matched negative-control analog (blocks key polar contact or clashes in pocket)",
-        "Testable SAR hypothesis explaining predicted potency cliff"
-      ]
-    },
-    {
       "task_key": "sar_panel:nnmt_BROAD_04483",
       "task_type": "sar_panel",
       "candidate_id": "nnmt_BROAD_04483",
@@ -1350,6 +1331,25 @@
       ]
     },
     {
+      "task_key": "sar_panel:15pgdh_CHEMBL4541964",
+      "task_type": "sar_panel",
+      "candidate_id": "15pgdh_CHEMBL4541964",
+      "target_id": "15pgdh",
+      "target_name": "15-Hydroxyprostaglandin dehydrogenase [NAD(+)] (15-PGDH)",
+      "mol_id": "CHEMBL4541964",
+      "name": "ZATOLMILAST",
+      "smiles": "O=C(O)Cc1ccc(Cc2cc(-c3cccc(Cl)c3)nc(C(F)(F)F)c2)cc1",
+      "phase": "Phase 3",
+      "residues": "ASN95_A, GLN147_A, GLN148_A, GLY184_A, ILE190_A, ILE210_A, LEU139_A, LEU191_A, MET143_A, MET213_A",
+      "consensus_kcal": -10.36,
+      "md_verdict": "STABLE_BINDER",
+      "deliverables": [
+        "4-5 matched commercially purchasable close analogs (CAS / PubChem CIDs)",
+        "1 matched negative-control analog (blocks key polar contact or clashes in pocket)",
+        "Testable SAR hypothesis explaining predicted potency cliff"
+      ]
+    },
+    {
       "task_key": "target_unblock:cgas",
       "task_type": "target_unblock",
       "target_id": "cgas",
@@ -1395,82 +1395,6 @@
       "current_conformations": [
         "5N9T",
         "6F5H"
-      ]
-    },
-    {
-      "task_key": "pk_cmax_audit:rock2_CHEMBL4650350",
-      "task_type": "pk_cmax_audit",
-      "candidate_id": "rock2_CHEMBL4650350",
-      "target_id": "rock2",
-      "target_name": "Rho-associated protein kinase 2 (ROCK2)",
-      "mol_id": "CHEMBL4650350",
-      "name": "INZOMELID",
-      "smiles": "CC(C)n1ccc(S(=O)(=O)NC(=O)Nc2c3c(cc4c2CCC4)CCC3)n1",
-      "phase": "Phase 1",
-      "consensus_kcal": -10.02,
-      "md_verdict": "STABLE_BINDER",
-      "deliverables": [
-        "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
-        "Extract human peak plasma Cmax (total & unbound nM/uM) and BBB penetration from FDA/EMA labels or PubMed PK papers.",
-        "Compare unbound human Cmax vs predicted target IC50/potency and check ClinicalTrials.gov aging/age-related trials.",
-        "Conclude verdict: PK_REACHABLE_CHRONIC | PK_PULSE_ONLY | PK_LOW_EXPOSURE | PK_SAFETY_BLOCK."
-      ]
-    },
-    {
-      "task_key": "pk_cmax_audit:rock2_BROAD_02485",
-      "task_type": "pk_cmax_audit",
-      "candidate_id": "rock2_BROAD_02485",
-      "target_id": "rock2",
-      "target_name": "Rho-associated protein kinase 2 (ROCK2)",
-      "mol_id": "BROAD_02485",
-      "name": "letrazuril",
-      "smiles": "N#C[C@H](c1ccc(F)cc1)c1c(Cl)cc(-n2ncc(=O)[nH]c2=O)cc1Cl",
-      "phase": "Phase 1",
-      "consensus_kcal": -9.999,
-      "md_verdict": "STABLE_BINDER",
-      "deliverables": [
-        "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
-        "Extract human peak plasma Cmax (total & unbound nM/uM) and BBB penetration from FDA/EMA labels or PubMed PK papers.",
-        "Compare unbound human Cmax vs predicted target IC50/potency and check ClinicalTrials.gov aging/age-related trials.",
-        "Conclude verdict: PK_REACHABLE_CHRONIC | PK_PULSE_ONLY | PK_LOW_EXPOSURE | PK_SAFETY_BLOCK."
-      ]
-    },
-    {
-      "task_key": "pk_cmax_audit:15pgdh_CHEMBL3669417",
-      "task_type": "pk_cmax_audit",
-      "candidate_id": "15pgdh_CHEMBL3669417",
-      "target_id": "15pgdh",
-      "target_name": "15-Hydroxyprostaglandin dehydrogenase [NAD(+)] (15-PGDH)",
-      "mol_id": "CHEMBL3669417",
-      "name": "BI-187004",
-      "smiles": "N#Cc1ccc2c(c1)[C@H]1CCCN(C(=O)c3ccc4[nH]cnc4c3)[C@H]1C2",
-      "phase": "Phase 2",
-      "consensus_kcal": -9.97,
-      "md_verdict": "STABLE_BINDER",
-      "deliverables": [
-        "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
-        "Extract human peak plasma Cmax (total & unbound nM/uM) and BBB penetration from FDA/EMA labels or PubMed PK papers.",
-        "Compare unbound human Cmax vs predicted target IC50/potency and check ClinicalTrials.gov aging/age-related trials.",
-        "Conclude verdict: PK_REACHABLE_CHRONIC | PK_PULSE_ONLY | PK_LOW_EXPOSURE | PK_SAFETY_BLOCK."
-      ]
-    },
-    {
-      "task_key": "pk_cmax_audit:rock2_CHEMBL45305",
-      "task_type": "pk_cmax_audit",
-      "candidate_id": "rock2_CHEMBL45305",
-      "target_id": "rock2",
-      "target_name": "Rho-associated protein kinase 2 (ROCK2)",
-      "mol_id": "CHEMBL45305",
-      "name": "BEFIRADOL",
-      "smiles": "Cc1ccc(CNCC2(F)CCN(C(=O)c3ccc(F)c(Cl)c3)CC2)nc1",
-      "phase": "Phase 2",
-      "consensus_kcal": -9.925,
-      "md_verdict": "STABLE_BINDER",
-      "deliverables": [
-        "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
-        "Extract human peak plasma Cmax (total & unbound nM/uM) and BBB penetration from FDA/EMA labels or PubMed PK papers.",
-        "Compare unbound human Cmax vs predicted target IC50/potency and check ClinicalTrials.gov aging/age-related trials.",
-        "Conclude verdict: PK_REACHABLE_CHRONIC | PK_PULSE_ONLY | PK_LOW_EXPOSURE | PK_SAFETY_BLOCK."
       ]
     },
     {
@@ -1873,178 +1797,79 @@
       ]
     },
     {
-      "task_key": "otc_expansion:otc_topical_oral_repurposing:w8",
-      "task_type": "otc_expansion",
-      "target_id": "otc_atlas",
-      "wave": 8,
-      "theme_id": "otc_topical_oral_repurposing",
-      "theme_description": "Non-prescription OTC pharmacy actives & topical/oral cosmeceuticals with human safety history",
-      "constraints": {
-        "must_be_edible_or_otc": true,
-        "forbid_industrial_dyes_packaging_metals": true,
-        "mw_range": [
-          180,
-          560
-        ],
-        "max_rotb": 9,
-        "pains_count": 0,
-        "min_verified_molecules": 10,
-        "require_pubchem_cid_and_canonical_smiles": true
-      },
+      "task_key": "pk_cmax_audit:rock2_BROAD_01735",
+      "task_type": "pk_cmax_audit",
+      "candidate_id": "rock2_BROAD_01735",
+      "target_id": "rock2",
+      "target_name": "Rho-associated protein kinase 2 (ROCK2)",
+      "mol_id": "BROAD_01735",
+      "name": "EW-7197",
+      "smiles": "Cc1cccc(-c2nc(CNc3ccccc3F)[nH]c2-c2ccc3ncnn3c2)n1",
+      "phase": "Phase 2",
+      "consensus_kcal": -10.248,
+      "md_verdict": "MARGINAL_BINDER",
       "deliverables": [
-        "10-15 curated edible OTC supplements / phytobioactives / safe endogenous metabolites matching the theme.",
-        "For each: exact Name, PubChem CID, verified isomeric SMILES, dietary/OTC source, and oral absorption note.",
-        "Exclude any industrial dyes (C.I./FD&C/D&C), plasticizers, or heavy-metal complexes."
+        "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
+        "Extract human peak plasma Cmax (total & unbound nM/uM) and BBB penetration from FDA/EMA labels or PubMed PK papers.",
+        "Compare unbound human Cmax vs predicted target IC50/potency and check ClinicalTrials.gov aging/age-related trials.",
+        "Conclude verdict: PK_REACHABLE_CHRONIC | PK_PULSE_ONLY | PK_LOW_EXPOSURE | PK_SAFETY_BLOCK."
       ]
     },
     {
-      "task_key": "otc_expansion:natural_enzyme_modulators_food:w8",
-      "task_type": "otc_expansion",
-      "target_id": "otc_atlas",
-      "wave": 8,
-      "theme_id": "natural_enzyme_modulators_food",
-      "theme_description": "Lesser-explored GRAS flavor/aroma & botanical enzyme modulators excluding industrial dyes or plasticizers",
-      "constraints": {
-        "must_be_edible_or_otc": true,
-        "forbid_industrial_dyes_packaging_metals": true,
-        "mw_range": [
-          180,
-          560
-        ],
-        "max_rotb": 9,
-        "pains_count": 0,
-        "min_verified_molecules": 10,
-        "require_pubchem_cid_and_canonical_smiles": true
-      },
+      "task_key": "pk_cmax_audit:15pgdh_CHEMBL2111040",
+      "task_type": "pk_cmax_audit",
+      "candidate_id": "15pgdh_CHEMBL2111040",
+      "target_id": "15pgdh",
+      "target_name": "15-Hydroxyprostaglandin dehydrogenase [NAD(+)] (15-PGDH)",
+      "mol_id": "CHEMBL2111040",
+      "name": "NEFLUMOZIDE",
+      "smiles": "O=c1[nH]c2ccccc2n1C1CCN(CCCc2noc3cc(F)ccc23)CC1",
+      "phase": "Phase 2",
+      "consensus_kcal": -10.223,
+      "md_verdict": null,
       "deliverables": [
-        "10-15 curated edible OTC supplements / phytobioactives / safe endogenous metabolites matching the theme.",
-        "For each: exact Name, PubChem CID, verified isomeric SMILES, dietary/OTC source, and oral absorption note.",
-        "Exclude any industrial dyes (C.I./FD&C/D&C), plasticizers, or heavy-metal complexes."
+        "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
+        "Extract human peak plasma Cmax (total & unbound nM/uM) and BBB penetration from FDA/EMA labels or PubMed PK papers.",
+        "Compare unbound human Cmax vs predicted target IC50/potency and check ClinicalTrials.gov aging/age-related trials.",
+        "Conclude verdict: PK_REACHABLE_CHRONIC | PK_PULSE_ONLY | PK_LOW_EXPOSURE | PK_SAFETY_BLOCK."
       ]
     },
     {
-      "task_key": "otc_expansion:flavonoids_polyphenols:w9",
-      "task_type": "otc_expansion",
-      "target_id": "otc_atlas",
-      "wave": 9,
-      "theme_id": "flavonoids_polyphenols",
-      "theme_description": "Dietary flavonoids, isoflavones, anthocyanins & catechins (edible plant polyphenols)",
-      "constraints": {
-        "must_be_edible_or_otc": true,
-        "forbid_industrial_dyes_packaging_metals": true,
-        "mw_range": [
-          180,
-          560
-        ],
-        "max_rotb": 9,
-        "pains_count": 0,
-        "min_verified_molecules": 10,
-        "require_pubchem_cid_and_canonical_smiles": true
-      },
+      "task_key": "pk_cmax_audit:15pgdh_CHEMBL4748352",
+      "task_type": "pk_cmax_audit",
+      "candidate_id": "15pgdh_CHEMBL4748352",
+      "target_id": "15pgdh",
+      "target_name": "15-Hydroxyprostaglandin dehydrogenase [NAD(+)] (15-PGDH)",
+      "mol_id": "CHEMBL4748352",
+      "name": "LXE-408",
+      "smiles": "Cc1nc(C)c(C(=O)Nc2ccc(F)c(-c3nc4ncc(-c5ncccc5C)cn4n3)c2)o1",
+      "phase": "Phase 2",
+      "consensus_kcal": -10.214,
+      "md_verdict": null,
       "deliverables": [
-        "10-15 curated edible OTC supplements / phytobioactives / safe endogenous metabolites matching the theme.",
-        "For each: exact Name, PubChem CID, verified isomeric SMILES, dietary/OTC source, and oral absorption note.",
-        "Exclude any industrial dyes (C.I./FD&C/D&C), plasticizers, or heavy-metal complexes."
+        "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
+        "Extract human peak plasma Cmax (total & unbound nM/uM) and BBB penetration from FDA/EMA labels or PubMed PK papers.",
+        "Compare unbound human Cmax vs predicted target IC50/potency and check ClinicalTrials.gov aging/age-related trials.",
+        "Conclude verdict: PK_REACHABLE_CHRONIC | PK_PULSE_ONLY | PK_LOW_EXPOSURE | PK_SAFETY_BLOCK."
       ]
     },
     {
-      "task_key": "otc_expansion:endogenous_human_metabolites:w9",
-      "task_type": "otc_expansion",
-      "target_id": "otc_atlas",
-      "wave": 9,
-      "theme_id": "endogenous_human_metabolites",
-      "theme_description": "Safe endogenous human metabolites, NAD+/TCA/polyamine intermediates & cofactors",
-      "constraints": {
-        "must_be_edible_or_otc": true,
-        "forbid_industrial_dyes_packaging_metals": true,
-        "mw_range": [
-          180,
-          560
-        ],
-        "max_rotb": 9,
-        "pains_count": 0,
-        "min_verified_molecules": 10,
-        "require_pubchem_cid_and_canonical_smiles": true
-      },
+      "task_key": "pk_cmax_audit:15pgdh_CHEMBL18972",
+      "task_type": "pk_cmax_audit",
+      "candidate_id": "15pgdh_CHEMBL18972",
+      "target_id": "15pgdh",
+      "target_name": "15-Hydroxyprostaglandin dehydrogenase [NAD(+)] (15-PGDH)",
+      "mol_id": "CHEMBL18972",
+      "name": "GLEMANSERIN",
+      "smiles": "OC(c1ccccc1)C1CCN(CCc2ccccc2)CC1",
+      "phase": "Phase 2",
+      "consensus_kcal": -10.188,
+      "md_verdict": null,
       "deliverables": [
-        "10-15 curated edible OTC supplements / phytobioactives / safe endogenous metabolites matching the theme.",
-        "For each: exact Name, PubChem CID, verified isomeric SMILES, dietary/OTC source, and oral absorption note.",
-        "Exclude any industrial dyes (C.I./FD&C/D&C), plasticizers, or heavy-metal complexes."
-      ]
-    },
-    {
-      "task_key": "otc_expansion:adaptogens_herbal_alkaloids:w9",
-      "task_type": "otc_expansion",
-      "target_id": "otc_atlas",
-      "wave": 9,
-      "theme_id": "adaptogens_herbal_alkaloids",
-      "theme_description": "Edible adaptogen & longevity herbal alkaloids (ashwagandha, rhodiola, berberine-class, astragalus)",
-      "constraints": {
-        "must_be_edible_or_otc": true,
-        "forbid_industrial_dyes_packaging_metals": true,
-        "mw_range": [
-          180,
-          560
-        ],
-        "max_rotb": 9,
-        "pains_count": 0,
-        "min_verified_molecules": 10,
-        "require_pubchem_cid_and_canonical_smiles": true
-      },
-      "deliverables": [
-        "10-15 curated edible OTC supplements / phytobioactives / safe endogenous metabolites matching the theme.",
-        "For each: exact Name, PubChem CID, verified isomeric SMILES, dietary/OTC source, and oral absorption note.",
-        "Exclude any industrial dyes (C.I./FD&C/D&C), plasticizers, or heavy-metal complexes."
-      ]
-    },
-    {
-      "task_key": "otc_expansion:terpenoids_carotenoids:w9",
-      "task_type": "otc_expansion",
-      "target_id": "otc_atlas",
-      "wave": 9,
-      "theme_id": "terpenoids_carotenoids",
-      "theme_description": "Food-grade terpenoids, triterpenoids, monoterpenes & carotenoids (ursolic, astaxanthin, celastrol analogs)",
-      "constraints": {
-        "must_be_edible_or_otc": true,
-        "forbid_industrial_dyes_packaging_metals": true,
-        "mw_range": [
-          180,
-          560
-        ],
-        "max_rotb": 9,
-        "pains_count": 0,
-        "min_verified_molecules": 10,
-        "require_pubchem_cid_and_canonical_smiles": true
-      },
-      "deliverables": [
-        "10-15 curated edible OTC supplements / phytobioactives / safe endogenous metabolites matching the theme.",
-        "For each: exact Name, PubChem CID, verified isomeric SMILES, dietary/OTC source, and oral absorption note.",
-        "Exclude any industrial dyes (C.I./FD&C/D&C), plasticizers, or heavy-metal complexes."
-      ]
-    },
-    {
-      "task_key": "otc_expansion:vitamins_coenzymes_amino:w9",
-      "task_type": "otc_expansion",
-      "target_id": "otc_atlas",
-      "wave": 9,
-      "theme_id": "vitamins_coenzymes_amino",
-      "theme_description": "Vitamins, vitamers, coenzymes, non-standard amino acids & peptides available OTC",
-      "constraints": {
-        "must_be_edible_or_otc": true,
-        "forbid_industrial_dyes_packaging_metals": true,
-        "mw_range": [
-          180,
-          560
-        ],
-        "max_rotb": 9,
-        "pains_count": 0,
-        "min_verified_molecules": 10,
-        "require_pubchem_cid_and_canonical_smiles": true
-      },
-      "deliverables": [
-        "10-15 curated edible OTC supplements / phytobioactives / safe endogenous metabolites matching the theme.",
-        "For each: exact Name, PubChem CID, verified isomeric SMILES, dietary/OTC source, and oral absorption note.",
-        "Exclude any industrial dyes (C.I./FD&C/D&C), plasticizers, or heavy-metal complexes."
+        "Verify typical human oral/OTC/clinical dosing regimen and oral bioavailability (%F).",
+        "Extract human peak plasma Cmax (total & unbound nM/uM) and BBB penetration from FDA/EMA labels or PubMed PK papers.",
+        "Compare unbound human Cmax vs predicted target IC50/potency and check ClinicalTrials.gov aging/age-related trials.",
+        "Conclude verdict: PK_REACHABLE_CHRONIC | PK_PULSE_ONLY | PK_LOW_EXPOSURE | PK_SAFETY_BLOCK."
       ]
     },
     {
@@ -2104,6 +1929,181 @@
       "wave": 9,
       "theme_id": "organosulfur_cruciferous",
       "theme_description": "Cruciferous & allium organosulfur food bioactives (sulforaphane, allicin, indole-3-carbinol stable analogs)",
+      "constraints": {
+        "must_be_edible_or_otc": true,
+        "forbid_industrial_dyes_packaging_metals": true,
+        "mw_range": [
+          180,
+          560
+        ],
+        "max_rotb": 9,
+        "pains_count": 0,
+        "min_verified_molecules": 10,
+        "require_pubchem_cid_and_canonical_smiles": true
+      },
+      "deliverables": [
+        "10-15 curated edible OTC supplements / phytobioactives / safe endogenous metabolites matching the theme.",
+        "For each: exact Name, PubChem CID, verified isomeric SMILES, dietary/OTC source, and oral absorption note.",
+        "Exclude any industrial dyes (C.I./FD&C/D&C), plasticizers, or heavy-metal complexes."
+      ]
+    },
+    {
+      "task_key": "otc_expansion:phenolic_acids_lignans:w9",
+      "task_type": "otc_expansion",
+      "target_id": "otc_atlas",
+      "wave": 9,
+      "theme_id": "phenolic_acids_lignans",
+      "theme_description": "Dietary phenolic acids, hydroxycinnamates & flax/sesame lignans (rosmarinic, chlorogenic, sesamin)",
+      "constraints": {
+        "must_be_edible_or_otc": true,
+        "forbid_industrial_dyes_packaging_metals": true,
+        "mw_range": [
+          180,
+          560
+        ],
+        "max_rotb": 9,
+        "pains_count": 0,
+        "min_verified_molecules": 10,
+        "require_pubchem_cid_and_canonical_smiles": true
+      },
+      "deliverables": [
+        "10-15 curated edible OTC supplements / phytobioactives / safe endogenous metabolites matching the theme.",
+        "For each: exact Name, PubChem CID, verified isomeric SMILES, dietary/OTC source, and oral absorption note.",
+        "Exclude any industrial dyes (C.I./FD&C/D&C), plasticizers, or heavy-metal complexes."
+      ]
+    },
+    {
+      "task_key": "otc_expansion:traditional_longevity_botanicals:w9",
+      "task_type": "otc_expansion",
+      "target_id": "otc_atlas",
+      "wave": 9,
+      "theme_id": "traditional_longevity_botanicals",
+      "theme_description": "Well-documented culinary spices & longevity botanicals (gingerols, curcuminoids, boswellic acids)",
+      "constraints": {
+        "must_be_edible_or_otc": true,
+        "forbid_industrial_dyes_packaging_metals": true,
+        "mw_range": [
+          180,
+          560
+        ],
+        "max_rotb": 9,
+        "pains_count": 0,
+        "min_verified_molecules": 10,
+        "require_pubchem_cid_and_canonical_smiles": true
+      },
+      "deliverables": [
+        "10-15 curated edible OTC supplements / phytobioactives / safe endogenous metabolites matching the theme.",
+        "For each: exact Name, PubChem CID, verified isomeric SMILES, dietary/OTC source, and oral absorption note.",
+        "Exclude any industrial dyes (C.I./FD&C/D&C), plasticizers, or heavy-metal complexes."
+      ]
+    },
+    {
+      "task_key": "otc_expansion:dietary_saponins_triterpenes:w9",
+      "task_type": "otc_expansion",
+      "target_id": "otc_atlas",
+      "wave": 9,
+      "theme_id": "dietary_saponins_triterpenes",
+      "theme_description": "Edible plant saponins & pentacyclic triterpenes (ginsenosides, asiaticoside aglycones, oleanolic derivatives)",
+      "constraints": {
+        "must_be_edible_or_otc": true,
+        "forbid_industrial_dyes_packaging_metals": true,
+        "mw_range": [
+          180,
+          560
+        ],
+        "max_rotb": 9,
+        "pains_count": 0,
+        "min_verified_molecules": 10,
+        "require_pubchem_cid_and_canonical_smiles": true
+      },
+      "deliverables": [
+        "10-15 curated edible OTC supplements / phytobioactives / safe endogenous metabolites matching the theme.",
+        "For each: exact Name, PubChem CID, verified isomeric SMILES, dietary/OTC source, and oral absorption note.",
+        "Exclude any industrial dyes (C.I./FD&C/D&C), plasticizers, or heavy-metal complexes."
+      ]
+    },
+    {
+      "task_key": "otc_expansion:stilbenes_chalcones_coumarins:w9",
+      "task_type": "otc_expansion",
+      "target_id": "otc_atlas",
+      "wave": 9,
+      "theme_id": "stilbenes_chalcones_coumarins",
+      "theme_description": "Dietary stilbenes, chalcones & edible coumarins (pterostilbene, xanthohumol, umbelliferone)",
+      "constraints": {
+        "must_be_edible_or_otc": true,
+        "forbid_industrial_dyes_packaging_metals": true,
+        "mw_range": [
+          180,
+          560
+        ],
+        "max_rotb": 9,
+        "pains_count": 0,
+        "min_verified_molecules": 10,
+        "require_pubchem_cid_and_canonical_smiles": true
+      },
+      "deliverables": [
+        "10-15 curated edible OTC supplements / phytobioactives / safe endogenous metabolites matching the theme.",
+        "For each: exact Name, PubChem CID, verified isomeric SMILES, dietary/OTC source, and oral absorption note.",
+        "Exclude any industrial dyes (C.I./FD&C/D&C), plasticizers, or heavy-metal complexes."
+      ]
+    },
+    {
+      "task_key": "otc_expansion:fatty_acid_amides_lipids:w9",
+      "task_type": "otc_expansion",
+      "target_id": "otc_atlas",
+      "wave": 9,
+      "theme_id": "fatty_acid_amides_lipids",
+      "theme_description": "Endocannabinoid-like dietary lipid amides & specialized pro-resolving mediators (PEA, OEA, lipoxins)",
+      "constraints": {
+        "must_be_edible_or_otc": true,
+        "forbid_industrial_dyes_packaging_metals": true,
+        "mw_range": [
+          180,
+          560
+        ],
+        "max_rotb": 9,
+        "pains_count": 0,
+        "min_verified_molecules": 10,
+        "require_pubchem_cid_and_canonical_smiles": true
+      },
+      "deliverables": [
+        "10-15 curated edible OTC supplements / phytobioactives / safe endogenous metabolites matching the theme.",
+        "For each: exact Name, PubChem CID, verified isomeric SMILES, dietary/OTC source, and oral absorption note.",
+        "Exclude any industrial dyes (C.I./FD&C/D&C), plasticizers, or heavy-metal complexes."
+      ]
+    },
+    {
+      "task_key": "otc_expansion:fermented_food_bioactives:w9",
+      "task_type": "otc_expansion",
+      "target_id": "otc_atlas",
+      "wave": 9,
+      "theme_id": "fermented_food_bioactives",
+      "theme_description": "Fermented food & tea/coffee/cocoa small molecules (theaflavins, spermidine/spermine-safe analogs, trigonelline)",
+      "constraints": {
+        "must_be_edible_or_otc": true,
+        "forbid_industrial_dyes_packaging_metals": true,
+        "mw_range": [
+          180,
+          560
+        ],
+        "max_rotb": 9,
+        "pains_count": 0,
+        "min_verified_molecules": 10,
+        "require_pubchem_cid_and_canonical_smiles": true
+      },
+      "deliverables": [
+        "10-15 curated edible OTC supplements / phytobioactives / safe endogenous metabolites matching the theme.",
+        "For each: exact Name, PubChem CID, verified isomeric SMILES, dietary/OTC source, and oral absorption note.",
+        "Exclude any industrial dyes (C.I./FD&C/D&C), plasticizers, or heavy-metal complexes."
+      ]
+    },
+    {
+      "task_key": "otc_expansion:otc_topical_oral_repurposing:w9",
+      "task_type": "otc_expansion",
+      "target_id": "otc_atlas",
+      "wave": 9,
+      "theme_id": "otc_topical_oral_repurposing",
+      "theme_description": "Non-prescription OTC pharmacy actives & topical/oral cosmeceuticals with human safety history",
       "constraints": {
         "must_be_edible_or_otc": true,
         "forbid_industrial_dyes_packaging_metals": true,
