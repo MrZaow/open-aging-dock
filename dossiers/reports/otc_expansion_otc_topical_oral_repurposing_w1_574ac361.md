@@ -1,0 +1,22 @@
+<!-- task_key=otc_expansion:otc_topical_oral_repurposing:w1 | type=otc_expansion | verdict=OTC_BATCH_READY | by=@MrZaow (gemini-flash) -->
+
+# Tier 11 OTC Expansion — Wave 1 (`otc_topical_oral_repurposing`)
+
+Curated 14 non-prescription OTC pharmacy actives, endogenous metabolites, vitamins/cofactors, and dietary cosmeceutical phytobioactives with established human topical and oral safety histories. Every candidate was verified via PubChem PUG REST for single-component isomeric SMILES, organic element composition (`{C, H, N, O, S}`), molecular weight (`188.22–488.70 Da`, within `180–560`), rotatable bond count (`0–8`, within `<= 9`), and clean non-PAINS scaffolds (excluding all dyes, plasticizers, metals, catechols, quinones, and Michael acceptors).
+
+| Name | PubChem_CID | SMILES | Source | Oral_PK_Note |
+| :--- | :--- | :--- | :--- | :--- |
+| Dexpanthenol | 131204 | CC(C)(CO)[C@H](C(=O)NCCCO)O | OTC topical provitamin B5 creams and oral B5 precursor supplements | Rapidly absorbed orally and oxidized in tissues to pantothenic acid with high systemic tolerability |
+| Azelaic acid | 2266 | C(CCCC(=O)O)CCCC(=O)O | Whole grains (wheat, rye, barley) and OTC 10-20% topical acne/rosacea actives | ~60% oral absorption with partial beta-oxidation and primary urinary excretion |
+| N-Acetyl-D-glucosamine | 439174 | CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](OC1O)CO)O)O | Endogenous glycosaminoglycan precursor; OTC oral joint/gut and topical hydrating actives | Well absorbed orally in the small intestine and incorporated into hexosamine biosynthesis |
+| Arbutin | 440936 | C1=CC(=CC=C1O)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O)O)O | Bearberry (Arctostaphylos uva-ursi) leaf and OTC topical brightening serums | Absorbed via SGLT1, hydrolyzed partially in gut, and rapidly cleared as glucuronide/sulfate conjugates |
+| Ascorbyl glucoside | 54693473 | C([C@@H]1[C@H]([C@@H]([C@H]([C@H](O1)OC2=C([C@H](OC2=O)[C@H](CO)O)O)O)O)O)O | Stabilized vitamin C derivative (AA-2G) in OTC cosmeceuticals and oral supplements | Hydrolyzed by intestinal/mucosal alpha-glucosidase to release bioavailable L-ascorbic acid |
+| Biotin | 171548 | C1[C@H]2[C@@H]([C@@H](S1)CCCCC(=O)O)NC(=O)N2 | Dietary vitamin B7 and OTC oral/topical hair, skin, and nail formulations | Nearly complete oral bioavailability at dietary doses via active SMVT intestinal transport |
+| L-Carnosine | 439224 | C1=C(NC=N1)C[C@@H](C(=O)O)NC(=O)CCN | Endogenous skeletal-muscle dipeptide and OTC oral/topical anti-glycation supplement | Actively transported across enterocytes via PEPT1 and rapidly hydrolyzed by serum carnosinase |
+| Acetyl-L-carnitine | 7045767 | CC(=O)O[C@H](CC(=O)[O-])C[N+](C)(C)C | Endogenous acylcarnitine metabolite and OTC oral/topical cellular energy supplement | Absorbed via intestinal OCTN2 with saturable ~15-20% oral bioavailability at gram doses |
+| Lipoic acid | 6112 | C1CSS[C@@H]1CCCCC(=O)O | Endogenous mitochondrial cofactor and OTC oral/topical antioxidant cosmeceutical | Rapidly absorbed orally (~30-40% bioavailability, higher fasted) with hepatic beta-oxidation |
+| Caffeine | 2519 | CN1C=NC2=C1C(=O)N(C(=O)N2C)C | Coffee/tea methylxanthine; OTC topical scalp/eye actives and oral stimulants | ~99% oral bioavailability with rapid distribution and hepatic CYP1A2 clearance |
+| Hesperetin | 72281 | COC1=C(C=C(C=C1)[C@@H]2CC(=O)C3=C(C=C(C=C3O2)O)O)O | Citrus flavanone aglycone (from hesperidin) in OTC venotonic and skin-barrier products | Absorbed after glycoside cleavage in the gut and circulates mainly as glucuronide/sulfate conjugates |
+| Naringenin | 439246 | C1[C@H](OC2=CC(=CC(=C2C1=O)O)O)C3=CC=C(C=C3)O | Grapefruit/citrus flavanone aglycone in oral nutraceuticals and topical UV/antioxidant care | Moderate oral absorption (~15-30%) with rapid first-pass phase II glucuronidation and sulfation |
+| Phloretin | 4788 | C1=CC(=CC=C1CCC(=O)C2=C(C=C(C=C2O)O)O)O | Apple (Malus domestica) dihydrochalcone and OTC topical antioxidant serums | Absorbed in the small intestine following phloridzin deglycosylation with rapid glucuronidation |
+| Asiatic acid | 119034 | C[C@@H]1CC[C@@]2(CC[C@@]3(C(=CC[C@H]4[C@]3(CC[C@@H]5[C@@]4(C[C@H]([C@@H]([C@@]5(C)CO)O)O)C)C)[C@@H]2[C@H]1C)C)C(=O)O | Centella asiatica triterpene in OTC topical barrier/scar care and oral botanicals | Low-to-moderate oral bioavailability due to lipophilicity, improved with lipid/phytosome carriers |
