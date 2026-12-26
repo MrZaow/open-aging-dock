@@ -215,7 +215,7 @@ def _merge_pending_audits(known_ids: set[str]) -> int:
         except Exception:
             existing = {}
 
-    rows = fetch_pending_audits(limit=250, exclude_ids=list(existing.keys()))
+    rows = fetch_pending_audits(limit=500, exclude_ids=list(existing.keys()))
     if not rows:
         return 0
 
@@ -238,7 +238,7 @@ def _merge_pending_audits(known_ids: set[str]) -> int:
             or not _AUDIT_EVIDENCE_RE.search(dossier_md)
         ):
             continue
-        if per_node_counts.get(node_name, 0) >= 250:
+        if per_node_counts.get(node_name, 0) >= 500:
             continue
         per_node_counts[node_name] = per_node_counts.get(node_name, 0) + 1
         dossier_rel = f"dossiers/{aid}.md"
@@ -389,7 +389,7 @@ def _merge_pending_task_reports() -> int:
     reports_dir = DOSSIERS_DIR / "reports"
     reports_dir.mkdir(parents=True, exist_ok=True)
     existing_ids = [p.stem for p in reports_dir.glob("*.md")]
-    rows = fetch_pending_task_reports(limit=100, exclude_ids=existing_ids)
+    rows = fetch_pending_task_reports(limit=250, exclude_ids=existing_ids)
     if not rows:
         return 0
 
@@ -698,30 +698,47 @@ def main() -> None:
 
     existing_ids = [p.stem for p in SUBMISSIONS_DIR.glob("*.json")]
     target_filter = args.target.strip().lower()
-    fetch_lim = 250 if (target_filter or not args.include_catalog) else args.limit
-    pending = fetch_pending_submissions(limit=fetch_lim, exclude_ids=existing_ids)
+    _phase_rank = {
+        "otc/nutra": 0,
+        "otc": 0,
+        "nutraceutical": 0,
+        "gras": 0,
+        "launched": 1,
+        "approved": 1,
+        "phase 4": 1,
+        "phase 3": 2,
+        "phase 2/phase 3": 2,
+        "phase 2": 3,
+        "phase 1/phase 2": 3,
+        "phase 1": 4,
+        "early phase 1": 4,
+    }
+    pending: list[dict] = []
+    exclude_ids = list(existing_ids)
+    seen_sub_ids: set[str] = set(existing_ids)
+    max_pages = 6 if (target_filter or not args.include_catalog) else 1
+    page_lim = 250 if (target_filter or not args.include_catalog) else args.limit
+    for _ in range(max_pages):
+        batch = fetch_pending_submissions(limit=page_lim, exclude_ids=exclude_ids)
+        if not batch:
+            break
+        added_raw = 0
+        for r in batch:
+            sid = str(r.get("submission_id") or "").strip()
+            if not sid or sid in seen_sub_ids:
+                continue
+            seen_sub_ids.add(sid)
+            exclude_ids.append(sid)
+            added_raw += 1
+            if not args.include_catalog and not is_clinical_repurposing_phase(r.get("clinical_phase")):
+                continue
+            if target_filter and str(r.get("target_id") or "").strip().lower() != target_filter:
+                continue
+            pending.append(r)
+        if len(pending) >= args.limit or added_raw == 0:
+            break
     if not args.include_catalog:
-        _phase_rank = {
-            "otc/nutra": 0,
-            "otc": 0,
-            "nutraceutical": 0,
-            "gras": 0,
-            "launched": 1,
-            "approved": 1,
-            "phase 4": 1,
-            "phase 3": 2,
-            "phase 2/phase 3": 2,
-            "phase 2": 3,
-            "phase 1/phase 2": 3,
-            "phase 1": 4,
-            "early phase 1": 4,
-        }
-        pending = [r for r in pending if is_clinical_repurposing_phase(r.get("clinical_phase"))]
         pending.sort(key=lambda r: (_phase_rank.get(str(r.get("clinical_phase") or "").strip().lower(), 9), str(r.get("created_at") or "")))
-    if target_filter:
-        pending = [
-            r for r in pending if str(r.get("target_id") or "").strip().lower() == target_filter
-        ]
     pending = pending[: args.limit]
 
     if args.dry_run:
@@ -743,6 +760,7 @@ def main() -> None:
     accepted = 0
     rejected = 0
     rejected_offtarget = 0
+    rejected_details: list[dict] = []
     written_files: list[str] = []
 
     if pending:
@@ -752,9 +770,12 @@ def main() -> None:
                 res = fut.result()
                 if not res.get("ok"):
                     rejected += 1
-                    if res.get("verdict") == "FAIL_KNOWN_OFFTARGET":
+                    verdict = str(res.get("verdict") or "CI_REJECTED")
+                    sid = str(res.get("sub_id") or "")
+                    if verdict == "FAIL_KNOWN_OFFTARGET":
                         rejected_offtarget += 1
-                    _mark_ci_rejected(str(res.get("sub_id") or ""), str(res.get("verdict") or "CI_REJECTED"))
+                    rejected_details.append({"id": sid, "verdict": verdict})
+                    _mark_ci_rejected(sid, verdict)
                     continue
                 sub_id = res["sub_id"]
                 out_path = SUBMISSIONS_DIR / f"{sub_id}.json"
@@ -805,6 +826,7 @@ def main() -> None:
                 "designs_accepted": designs_accepted,
                 "rejected": rejected,
                 "rejected_offtarget": rejected_offtarget,
+                "rejected_details": rejected_details,
                 "gpu_md_merged": gpu_merged,
                 "finalists_enriched": finalists_enriched,
                 "audits_merged": audits_merged,
