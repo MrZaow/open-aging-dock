@@ -1,4 +1,4 @@
-"""Level-3B Boltz-2 Repurposing Wave 4 runner (13 new clean clinical/launched candidates across ROCK2, NLRP3, EPHX2) on Google Colab T4."""
+"""Level-3B Boltz-2 Repurposing Wave 4 runner (16 top candidates: 7 OTC/Nutra + 3 Launched + 6 Phase 2/3) on Google Colab T4."""
 
 from __future__ import annotations
 
@@ -45,26 +45,33 @@ AA3_TO_1: dict[str, str] = {
 }
 
 TARGET_CONFIGS: dict[str, dict[str, Any]] = {
-    "rock2": {"pdb_id": "8X92", "cofactor": None},
-    "nlrp3": {"pdb_id": "7ALV", "cofactor": "ADP"},
+    "15pgdh": {"pdb_id": "9PFL", "cofactor": "NAD"},
+    "cd38": {"pdb_id": "4XJT", "cofactor": None},
     "ephx2": {"pdb_id": "8QZD", "cofactor": None},
+    "hsd11b1": {"pdb_id": "3TFQ", "cofactor": "NAP"},
+    "nlrp3": {"pdb_id": "7ALV", "cofactor": "ADP"},
+    "nnmt": {"pdb_id": "9GVW", "cofactor": "SAH"},
+    "rock2": {"pdb_id": "8X92", "cofactor": None},
 }
 
 # (key, target_id, label, phase, is_control, smiles)
 CANDIDATES: list[tuple[str, str, str, str, bool, str]] = [
+    ("nlrp3_Withanone", "nlrp3", "Withanone (Ashwagandha)", "OTC/Nutra", False, "CC1=C(C)C(=O)O[C@@H]([C@@H](C)[C@@]2(O)CC[C@H]3[C@@H]4[C@@H]5O[C@@H]5[C@@]5(O)CC=CC(=O)[C@]5(C)[C@H]4CC[C@@]32C)C1"),
+    ("cd38_Withanone", "cd38", "Withanone (Ashwagandha)", "OTC/Nutra", False, "CC1=C(C)C(=O)O[C@@H]([C@@H](C)[C@@]2(O)CC[C@H]3[C@@H]4[C@@H]5O[C@@H]5[C@@]5(O)CC=CC(=O)[C@]5(C)[C@H]4CC[C@@]32C)C1"),
+    ("nlrp3_Ganoderenic_acid_A", "nlrp3", "Ganoderenic acid A (Reishi)", "OTC/Nutra", False, "C/C(=C\\C(=O)CC(C)C(=O)O)[C@H]1C[C@H](O)[C@@]2(C)C3=C(C(=O)C[C@]12C)[C@@]1(C)CCC(=O)C(C)(C)[C@@H]1C[C@@H]3O"),
+    ("cd38_Dioxinodehydroeckol", "cd38", "Dioxinodehydroeckol (Ecklonia cava)", "OTC/Nutra", False, "Oc1cc(O)c2oc3cc(O)c4oc5cc(O)cc(O)c5oc4c3oc2c1"),
+    ("hsd11b1_Steviol", "hsd11b1", "Steviol (Stevia)", "OTC/Nutra", False, "C=C1C[C@@]23CC[C@H]4[C@@](C)(CCC[C@@]4(C)C(=O)O)[C@@H]2CC[C@]1(O)C3"),
+    ("nlrp3_Withanolide_B", "nlrp3", "Withanolide B (Ashwagandha)", "OTC/Nutra", False, "CC1=C(C)C(=O)O[C@@H]([C@@H](C)[C@H]2CC[C@H]3[C@@H]4[C@@H]5O[C@@H]5[C@@]5(O)CC=CC(=O)[C@]5(C)[C@H]4CC[C@]23C)C1"),
+    ("nnmt_Indole_3_acrylic_acid", "nnmt", "Indole-3-acrylic acid", "OTC/Nutra", False, "O=C(O)/C=C/c1c[nH]c2ccccc12"),
+    ("nlrp3_APREPITANT", "nlrp3", "aprepitant", "Launched", False, "C[C@@H](O[C@H]1OCCN(Cc2n[nH]c(=O)[nH]2)[C@H]1c1ccc(F)cc1)c1cc(C(F)(F)F)cc(C(F)(F)F)c1"),
+    ("nnmt_BUTYLPHTHALIDE", "nnmt", "butylphthalide", "Launched", False, "CCCC[C@H]1OC(=O)c2ccccc21"),
+    ("rock2_PIKETOPROFEN", "rock2", "piketoprofen", "Launched", False, "Cc1ccnc(NC(=O)[C@H](C)c2cccc(C(=O)c3ccccc3)c2)c1"),
+    ("15pgdh_PF-04457845", "15pgdh", "PF-04457845", "Phase 2", False, "O=C(Nc1cccnn1)N1CCC(=Cc2cccc(Oc3ccc(C(F)(F)F)cn3)c2)CC1"),
+    ("ephx2_BALINATUNFIB", "ephx2", "BALINATUNFIB", "Phase 2", False, "CN1C(=O)c2cccc(OC(F)F)c2[C@H]2C[C@@H]1c1nc3ccc(-c4cnc(C5(N)CCC5)nc4)cc3n12"),
+    ("ephx2_PROGERININ", "ephx2", "PROGERININ", "Phase 2", False, "CC1(C)Oc2cc3oc(=O)ccc3cc2C[C@@H]1OC/C=C/c1ccccc1"),
     ("rock2_JT-001", "rock2", "JT-001", "Phase 3", False, "O=C(Nc1c2c(cc3c1CCC3)CCC2)NS(=O)(=O)c1cnn2c1OCCC2"),
     ("rock2_DELOCAMTEN", "rock2", "DELOCAMTEN", "Phase 2", False, "Cc1ccc(F)c([C@@H]2Nc3[nH]c(=O)n(C4CCOCC4)c(=O)c3C[C@@H]2F)c1"),
-    ("rock2_ZATOLMILAST", "rock2", "ZATOLMILAST", "Phase 3", False, "O=C(O)Cc1ccc(Cc2cc(-c3cccc(Cl)c3)nc(C(F)(F)F)c2)cc1"),
-    ("rock2_LORUNDROSTAT", "rock2", "LORUNDROSTAT", "Phase 3", False, "CC(=O)N[C@H]1CC[C@H](NC(=O)CN2CCN(c3nncc(-c4ccc(C)cc4)n3)CC2)CC1"),
-    ("rock2_LECOZOTAN", "rock2", "LECOZOTAN", "Phase 3", False, "C[C@H](CN(C(=O)c1ccc(C#N)cc1)c1ccccn1)N1CCN(c2cccc3c2OCCO3)CC1"),
-    ("rock2_PIKETOPROFEN", "rock2", "PIKETOPROFEN", "Launched", False, "Cc1ccnc(NC(=O)C(C)c2cccc(C(=O)c3ccccc3)c2)c1"),
-    ("rock2_TALNIFLUMATE", "rock2", "TALNIFLUMATE", "Phase 2", False, "O=C1OC(OC(=O)c2cccnc2Nc2cccc(C(F)(F)F)c2)c2ccccc21"),
-    ("rock2_INAXAPLIN", "rock2", "INAXAPLIN", "Phase 2", False, "O=C(CCc1c(-c2ccc(F)cc2)[nH]c2c(F)cc(F)cc12)N[C@@H]1C(=O)NC[C@H]1O"),
-    ("rock2_LAZUCIRNON", "rock2", "LAZUCIRNON", "Phase 2", False, "Cc1cc(C(=O)N(C)C)cc(NC(=O)[C@H]2CCC(=O)N2C2CCN(Cc3ccc(Cl)c(C)c3)CC2)n1"),
-    ("rock2_POSENACAFTOR", "rock2", "POSENACAFTOR", "Phase 2", False, "Cc1c(-c2cc(C(=O)O)c3c(O[C@H](C)C4CCOCC4)ccc(C)c3n2)oc2ccccc12"),
-    ("nlrp3_APREPITANT", "nlrp3", "aprepitant", "Launched", False, "C[C@@H](O[C@H]1OCCN(Cc2n[nH]c(=O)[nH]2)[C@H]1c1ccc(F)cc1)c1cc(C(F)(F)F)cc(C(F)(F)F)c1"),
-    ("nlrp3_PIKETOPROFEN", "nlrp3", "piketoprofen", "Launched", False, "Cc1ccnc(NC(=O)[C@H](C)c2cccc(C(=O)c3ccccc3)c2)c1"),
-    ("ephx2_LINRODOSTAT", "ephx2", "LINRODOSTAT", "Phase 3", False, "C[C@@H](C(=O)Nc1ccc(Cl)cc1)C1CCC(c2ccnc3ccc(F)cc23)CC1"),
+    ("rock2_cipargamin", "rock2", "cipargamin", "Phase 2", False, "C[C@H]1Cc2c([nH]c3cc(Cl)c(F)cc23)[C@@]2(N1)C(=O)Nc1ccc(Cl)cc12"),
 ]
 
 
@@ -264,7 +271,7 @@ def main() -> None:
                 cof = TARGET_CONFIGS[tid]["cofactor"] or "-"
                 print(f"  target={tid:8s} pdb={TARGET_CONFIGS[tid]['pdb_id']} len={len(seq)} cofactor={cof}")
                 assert len(seq) > 200, f"Sequence too short for {tid}: {len(seq)}"
-            assert len(yamls) == len(CANDIDATES) == 13, f"Expected 13 YAMLs, got {len(yamls)}"
+            assert len(yamls) == len(CANDIDATES) == 16, f"Expected 16 YAMLs, got {len(yamls)}"
         return
 
     _run(["nvidia-smi"])
