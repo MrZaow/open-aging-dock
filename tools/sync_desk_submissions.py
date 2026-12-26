@@ -272,20 +272,29 @@ def _patch_desk_table(table: str, key_col: str, key_val: str, patch_body: dict) 
     url, _ = get_desk_config()
     if not url:
         return False
+    headers = {
+        "apikey": service_key,
+        "Content-Type": "application/json",
+    }
+    if service_key.startswith("eyJ"):
+        headers["Authorization"] = f"Bearer {service_key}"
     try:
         resp = requests.patch(
             f"{url}/rest/v1/{table}",
             params={key_col: f"eq.{key_val}"},
-            headers={
-                "apikey": service_key,
-                "Authorization": f"Bearer {service_key}",
-                "Content-Type": "application/json",
-            },
+            headers=headers,
             json=patch_body,
             timeout=8,
         )
-        return 200 <= resp.status_code < 300
-    except Exception:
+        if 200 <= resp.status_code < 300:
+            return True
+        print(
+            f"[desk_patch] {table} {key_col}={key_val} failed HTTP {resp.status_code}: {resp.text[:200]}",
+            file=sys.stderr,
+        )
+        return False
+    except Exception as exc:
+        print(f"[desk_patch] {table} {key_col}={key_val} error: {exc}", file=sys.stderr)
         return False
 
 

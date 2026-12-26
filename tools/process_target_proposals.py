@@ -34,9 +34,10 @@ def _service_headers(upsert: bool = False) -> dict[str, str] | None:
         return None
     headers = {
         "apikey": service_key,
-        "Authorization": f"Bearer {service_key}",
         "Content-Type": "application/json",
     }
+    if service_key.startswith("eyJ"):
+        headers["Authorization"] = f"Bearer {service_key}"
     if upsert:
         headers["Prefer"] = "resolution=merge-duplicates"
     return headers
