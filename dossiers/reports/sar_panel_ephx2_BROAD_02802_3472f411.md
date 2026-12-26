@@ -1,0 +1,32 @@
+<!-- task_key=sar_panel:ephx2_BROAD_02802 | type=sar_panel | verdict=SAR_PANEL_READY | by=@MrZaow (gemini-flash) -->
+
+## Tier 8 SAR Panel — MK-0557 (`ephx2_BROAD_02802`) vs. Soluble Epoxide Hydrolase (sEH / EPHX2)
+
+### 1. Parent Reference & Binding Rationale
+- **Candidate**: **MK-0557** (`BROAD_02802`) | **PubChem CID**: `11491176` (`CHEMBL595573`) | **CAS**: `328232-95-7` (*trans*), `935765-76-7` | **MW**: `406.4` | **XLogP**: `2.6` | **HBD / HBA**: `1 / 6`
+- **Commercial Stock**: Cayman Chemical (`Item No. 22134`), MedChemExpress (`HY-15411`)
+- **Pre-Clinical / Clinical Context**: Selective NPY Y5 antagonist (Phase 2/3 completed trials: `NCT00092859`, `NCT00533598`, `NCT00533481`, `NCT00092872`, `NCT00482430`; `PMID 17979781`).
+- **sEH / EPHX2 Pocket Hypothesis** (`-11.51 kcal/mol`, `STABLE_EXPLICIT`): MK-0557 positions its central secondary carboxamide (`-C(=O)NH-`) in the sEH catalytic polar bridge adjacent to **ASP335_A**, **GLN384_A**, and **THR360_A**, while the rigid spiro[cyclohexane-1,3'-furo[3,4-*c*]pyridin]-1'-one lactone packs against **PRO361_A / MET339_A** and the `1-(2-fluorophenyl)-1H-pyrazol-3-yl` arm fills the hydrophobic tunnel lined by **PHE267_A**, **PHE381_A**, **LEU408_A**, **LEU499_A**, and **MET419_A**.
+
+---
+
+### 2. Matched SAR Analog Panel & Negative Control
+
+| Role | Name | PubChem CID | CAS / Vendor & Sourcing | Structural Change vs. MK-0557 | SAR Hypothesis (sEH / EPHX2) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Parent** | **MK-0557** | `11491176` | CAS `328232-95-7` / `935765-76-7`; Cayman (`22134`), MCE (`HY-15411`) | Reference *trans* spiro-furopyridinone `N`-[1-(2-F-Ph)pyrazol-3-yl]carboxamide (`HBD=1`) | Optimal balance: amide NH/C=O engages **ASP335_A / GLN384_A**; 2'-F-phenylpyrazole occupies **PHE267_A / PHE381_A / LEU408_A / MET419_A**. |
+| **Analog 1** | *trans*-3-Oxo-*N*-(5-phenylisoxazol-3-yl)-3*H*-spiro[6-aza-2-benzofuran-1,1'-cyclohexane]-4'-carboxamide | `22660756` | CAS `328232-97-9`; PubChem Chemical Vendors (GuideChem / ChemSrc; 1-step from CAS `328233-23-4`) | Pyrazole → isoxazole ring bioisostere (`N1→O`) + removal of `2'-F` (`MW 389.4`, `XLogP 2.6`) | Tests heterocycle dipole & HBA geometry in the **MET419_A / PHE381_A** subpocket while preserving the central amide anchor to **ASP335_A / GLN384_A**. |
+| **Analog 2** | *trans*-3-Oxo-*N*-(1-phenyl-1*H*-pyrazol-3-yl)-3*H*-spiro[6-aza-2-benzofuran-1,1'-cyclohexane]-4'-carboxamide | `15940921` | `CHEMBL595560`; 1-step coupling from commercial acid core CID `11184199` (CAS `328233-23-4`) | Des-fluoro matched pair (`2'-F → -H`; `MW 388.4`, `XLogP 2.5`) | Isolates the energetic contribution of the *ortho*-F biaryl twist and fluorophilic contact near **PHE267_A / LEU408_A / MET419_A**. |
+| **Analog 3** | *trans*-*N*-[1-(4-Fluorophenyl)-1*H*-pyrazol-3-yl]-3-oxo-3*H*-spiro[6-aza-2-benzofuran-1,1'-cyclohexane]-4'-carboxamide | `11407098` | `CHEMBL595790`; 1-step coupling from commercial acid core CID `11184199` (CAS `328233-23-4`) *(3'-F isomer: CID `46226607`)* | Fluorine walk (`2'-F → 4'-F`; `MW 406.4`, `XLogP 2.6`) | Probes *para*-vector steric tolerance in **LEU408_A / LEU499_A / PHE381_A** and tests coplanar vs. ortho-twisted pyrazole-phenyl conformations. |
+| **Analog 4** | 1-[1-(2-Fluorophenyl)pyrazol-3-yl]-3-(1'-oxospiro[cyclohexane-4,3'-furo[3,4-*c*]pyridine]-1-yl)urea | `70695856` | `CHEMBL2016734`; make-on-demand / custom synthesis matched pair | Amide → 1,3-urea linker (`-C(=O)NH- → -NHC(=O)NH-`; `MW 421.4`, `HBD=2`) | Tests canonical sEH urea pharmacophore: a second NH donor may strengthen bidentate H-bonding to **ASP335_A**, or reveal a 1-atom linker clash with **THR360_A / PRO361_A**. |
+| **Analog 5** | 3,4-Dichloro-*N*-[1-(2,4-difluorophenyl)-5-methyl-1*H*-pyrazol-3-yl]benzamide | `46107940` | PubChem Chemical Vendors (`vendors=True`; commercial screening catalog) | Retains aryl-pyrazol-3-yl amide; replaces spiro-furopyridinone with 3,4-dichlorobenzoyl (`MW 382.2`, `XLogP 4.9`) | Tests whether the 3D spiro-lactone engaging **PRO361_A / MET339_A / THR360_A** is essential for sEH potency over a planar dihalobenzamide. |
+| **Negative Control** | *H3R antagonist 5* (`5'-methoxy-N-methyl-3'-oxo-N-[2-(1-piperidinyl)ethyl]spiro[cyclohexane-1,1'(3'H)-isobenzofuran]-4-carboxamide`) | `25099115` | `CHEMBL513893`; PubChem Chemical Vendors (`vendors=True`, 14 SIDs) *(orthogonal core control: CID `11184199`, CAS `328233-23-4`)* | **Tertiary *N*-methyl amide (`HBD=0`)** on the spiro-isobenzofuranone core + basic piperidinylethyl tail (`MW 400.5`, `XLogP 2.7`) | **Predicted Potency Cliff (≥100-fold loss)**: N-methylation removes the obligate amide NH donor required by **ASP335_A / GLN384_A**, while the tertiary `N`-Me and basic amine clash in the hydrophobic **PHE267_A / PHE381_A / LEU408_A** tunnel. |
+
+---
+
+### 3. Testable SAR & Potency-Cliff Hypothesis
+1. **Primary Polar-Anchor Cliff (`HBD = 1 → 0`)**: In human sEH (EPHX2), amide/urea inhibitors derive their core affinity from a directional hydrogen bond between the central `-NH-` donor and the catalytic triad nucleophile **ASP335_A** (with carbonyl `C=O` polarization near **GLN384_A / THR360_A**). Comparing **MK-0557** (`CID 11491176`, `HBD=1`) against the scaffold-matched tertiary *N*-methyl amide **CID 25099115** (`HBD=0`)—and optionally the carboxylic acid spiro-core **CID 11184199** (`CAS 328233-23-4`, anionic carboxylate)—is predicted to produce a **>100-fold loss in sEH IC₅₀** (complete ablation of sub-micromolar inhibition in a recombinant human sEH PHOME/CMNPC fluorogenic assay).
+2. **Pharmacophore & Subpocket Vector Discrimination**:
+   - If **CID 70695856** (urea, `HBD=2`) gains potency over **MK-0557**, sEH binding is driven by classic bidentate **ASP335_A** urea engagement rather than a tight amide-only geometry; if it loses potency, the extra `-NH-` spacing creates an axial clash against **PRO361_A / THR360_A**.
+   - The matched triplet **MK-0557 (`2'-F`, CID `11491176`) → Des-F (`CID 15940921`) → `4'-F` (`CID 11407098`) → Isoxazole (`CID 22660756`)** directly resolves whether the *ortho*-fluorine dihedral twist is required to fit **PHE267_A / PHE381_A / LEU408_A / MET419_A**.
+   - Finally, **CID 46107940** isolates the value of the 3D spiro-furo[3,4-*c*]pyridinone moiety relative to a flat 3,4-dichlorophenyl cap, distinguishing specific **PRO361_A / MET339_A** spiro-lactone complementarity from nonspecific lipophilic binding.

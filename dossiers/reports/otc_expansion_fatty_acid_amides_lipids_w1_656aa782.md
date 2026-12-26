@@ -1,0 +1,22 @@
+<!-- task_key=otc_expansion:fatty_acid_amides_lipids:w1 | type=otc_expansion | verdict=OTC_BATCH_READY | by=@MrZaow (gemini-flash) -->
+
+### Curated OTC & Dietary Endocannabinoid-Like Lipid Amides (`fatty_acid_amides_lipids`, Wave 1)
+
+All 14 compounds below were verified via PubChem PUG REST to be single-component organic molecules (`{C, H, N, O}`) satisfying `180 <= MW <= 560` and `RotatableBondCount <= 9`, while excluding industrial dyes, plasticizers, and heavy-metal complexes. Note that classical long-chain N-acylethanolamines and specialized pro-resolving mediators—such as palmitoylethanolamide (CID 4671, RotB=16), oleoylethanolamide (CID 5283454, RotB=17), and lipoxin A4 (CID 5280914, RotB=14)—exceed the `RotB <= 9` constraint, so this batch focuses on compact cannabimimetic dietary N-alkylamides, piperamides, vanillyl fatty acid amides, and an endogenous medium-chain N-acylglycine.
+
+| Name | PubChem_CID | SMILES | Source | Oral_PK_Note |
+| :--- | :--- | :--- | :--- | :--- |
+| N-isobutyl-2E,4E,8Z,10E-dodecatetraenamide | 6440539 | C/C=C/C=C\CC/C=C/C=C/C(=O)NCC(C)C | Echinacea purpurea and Echinacea angustifolia root OTC supplements | Rapidly absorbed across oral mucosa and GI tract (human Tmax ~30 min); hepatic CYP metabolism |
+| N-isobutyl-2E,4E,8Z,10Z-dodecatetraenamide | 11413953 | C/C=C\C=C/CC/C=C/C=C/C(=O)NCC(C)C | Echinacea purpurea and Echinacea angustifolia root OTC supplements | Lipophilic CB2-active tetraene isomer rapidly co-absorbed orally with matrix-stabilized exposure |
+| Spilanthol | 5353001 | C/C=C/C=C\CC/C=C/C(=O)NCC(C)C | Acmella oleracea (jambu / paracress) edible herb and OTC extract | High passive buccal and intestinal permeability with rapid systemic appearance and hepatic oxidation |
+| Pellitorine | 5318516 | CCCCC/C=C/C=C/C(=O)NCC(C)C | Piper nigrum, Piper longum, and Anacyclus pyrethrum dietary spices | Rapid passive GI and blood-brain barrier permeation; moderate first-pass CYP metabolism |
+| Alpha-sanshool | 6440935 | C/C=C/C=C/C=C\CC/C=C/C(=O)NCC(C)C | Zanthoxylum piperitum and Zanthoxylum bungeanum (Sichuan pepper) | Rapid oral mucosal and GI absorption with relatively fast CYP-mediated plasma clearance |
+| Hydroxy-alpha-sanshool | 10084135 | C/C=C/C=C/C=C\CC/C=C/C(=O)NCC(C)(C)O | Zanthoxylum bungeanum and Zanthoxylum piperitum (Sichuan pepper) | Hydroxyl group improves solubility; fast GI uptake (Tmax ~30-60 min) and glucuronidation |
+| Beta-sanshool | 6506170 | C/C=C/C=C/C=C/CC/C=C/C(=O)NCC(C)C | Zanthoxylum piperitum and Zanthoxylum bungeanum (Sichuan pepper) | High membrane permeability across GI epithelium; cleared via hepatic CYP hydroxylation |
+| Piperine | 638024 | C1CCN(CC1)C(=O)/C=C/C=C/C2=CC3=C(C=C2)OCO3 | Piper nigrum (black pepper) and OTC BioPerine extract | Well absorbed orally; inhibits intestinal P-gp, CYP3A4, and UGTs to boost co-ingested bioactives |
+| Piperlonguminine | 5320621 | CC(C)CNC(=O)/C=C/C=C/C1=CC2=C(C=C1)OCO2 | Piper longum (long pepper) and Piper nigrum culinary spices | Good lipophilic GI absorption with faster hepatic clearance and lower plasma AUC than piperine |
+| Pipernonaline | 9974595 | C1CCN(CC1)C(=O)/C=C/CCCC/C=C/C2=CC3=C(C=C2)OCO3 | Piper longum (long pepper) fruit dietary spice | Lipophilic piperamide whose micellar solubilization and GI uptake improve with dietary fats |
+| Retrofractamide A | 11012859 | CC(C)CNC(=O)/C=C/C=C/CC/C=C/C1=CC2=C(C=C1)OCO2 | Piper retrofractum (Javanese long pepper) and Piper longum | Moderate oral bioavailability driven by bile-salt solubilization and first-pass CYP oxidation |
+| Capsaicin | 1548943 | CC(C)/C=C/CCCCC(=O)NCC1=CC(=C(C=C1)O)OC | Capsicum annuum (chili pepper) and OTC dietary supplements | Rapid GI absorption (50-90% uptake, Tmax ~1 h) with extensive hepatic hydroxylation and glucuronidation |
+| Nordihydrocapsaicin | 168836 | CC(C)CCCCCC(=O)NCC1=CC(=C(C=C1)O)OC | Capsicum annuum and Capsicum frutescens (chili pepper) | Rapid passive GI uptake alongside capsaicin; cleared via hepatic CYP oxidation and UGT conjugation |
+| N-octanoylglycine | 84290 | CCCCCCCC(=O)NCC(=O)O | Endogenous human medium-chain fatty acyl-glycine metabolite | Amphiphilic acylamide with high aqueous solubility, GI absorption, and partial renal excretion |

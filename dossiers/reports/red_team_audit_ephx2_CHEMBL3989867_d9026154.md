@@ -1,0 +1,26 @@
+<!-- task_key=red_team_audit:ephx2_CHEMBL3989867 | type=red_team_audit | verdict=DOWNGRADE_RISK | by=@MrZaow (gemini-flash) -->
+
+# Tier 4 Red-Team Audit: BICTEGRAVIR SODIUM (`CHEMBL3989867`) on EPHX2 (`P34913`)
+
+**Verdict:** `DOWNGRADE_RISK` (halt further GPU MD compute until low-nanomolar wet-lab `IC50` is confirmed)
+
+## 1. Candidate & Literature Novelty Verification
+- **Identifiers Verified:** Bictegravir sodium (`CHEMBL3989867`; PubChem CID `102593990`; CAS `1807988-02-8`; MW `471.4` g/mol for sodium salt; 3 rotatable bonds). *(Note: ChEMBL API returned HTTP 500 during both pre-fetch and live audit, so ChEMBL bioactivity records could not be retrieved directly.)*
+- **PubMed Novelty Confirmed:** Both the pre-fetched search (`pubmed_novelty: []`) and a live PubMed E-utilities query (`bictegravir AND (EPHX2 OR "epoxide hydrolase" OR sEH)`) returned **0 publications**. All 5 sampled ClinicalTrials.gov records (`NCT05457530`, `NCT04734652`, `NCT03299049`, `NCT04442737`, `NCT05719441`) and recent PubMed PK studies (`PMID 43050916`, `PMID 43012514`, `PMID 42676234`, `PMID 42668592`) investigate HIV antiretroviral regimens rather than `EPHX2`.
+- **Mechanistic / Structural Caveat:** Bictegravir is a non-urea HIV-1 integrase strand-transfer inhibitor (INSTI) containing a β-hydroxy-pyridone-enolate triad engineered to chelate two catalytic $\text{Mg}^{2+}$ ions. While human sEH (`EPHX2`) C-terminal hydrolase is non-metallo (catalytic triad), its N-terminal domain is a $\text{Mg}^{2+}$-dependent lipid phosphatase. Docking/MD (`-11.281 kcal/mol`, `2.301 Å` RMSD) cannot establish whether binding is functionally inhibitory at the C-terminal epoxide hydrolase pocket or non-productive/chelating at the N-terminal phosphatase site.
+
+## 2. Human PK & Exposure vs. `IC50` Realism
+- **FDA Label PK Parameters:** Oral bioavailability is **>70%**, $T_{\max} \approx 2\text{–}4\text{ h}$, and terminal $t_{1/2} \approx 17.3\text{ h}$ (`14.8–20.7 h`). At the approved 50 mg/day dose (in Biktarvy), steady-state total plasma $C_{\max} = 6.15\ \mu\text{g/mL}$ (`CV 22.9%`, $\approx 13.7\ \mu\text{M}$ free acid).
+- **Severe Plasma Protein Binding Bottleneck:** Bictegravir is **>99% bound** to human plasma proteins, with an unbound fraction $f_u \approx 0.25\%$ (`0.25%–0.37%` in clinical cohorts). This yields an unbound $C_{\max}$ of only **~34–53 nM** (consistent with the prior estimate), and proportionally lower unbound $C_{\text{trough}}$.
+- **PK/PD Gap:** Without experimental `IC50` data, expecting sustained systemic sEH inhibition at `~34–53 nM` unbound $C_{\max}$ requires **low-nanomolar to sub-nanomolar potency (`IC50 ≤ 5–20 nM`)**—comparable to dedicated urea sEH clinical leads. If actual biochemical `IC50` is $\ge 100\text{ nM}$, clinical dosing at 50 mg/day will fail to achieve target engagement.
+
+## 3. Chronic Safety, Primary Pharmacology & Regulatory Access Risks
+- **No Standalone Approved Drug Product (Major Repurposing Blocker):** Bictegravir is **not FDA-approved as a standalone agent**; it is marketed only in fixed-dose combinations—principally **Biktarvy** (bictegravir 50 mg / emtricitabine 200 mg / tenofovir alafenamide 25 mg, B/F/TAF). Off-label aging/repurposing trials using commercial Biktarvy would co-expose non-HIV subjects to FTC + TAF (carrying an FDA boxed warning for acute HBV exacerbations upon discontinuation and NRTI toxicity), whereas repurposing bictegravir alone requires a full standalone development/regulatory path. Research-grade API (`CAS 1807988-02-8`) is required for preclinical testing.
+- **Renal Transporter DDIs (OCT2 / MATE1):** Bictegravir inhibits renal **OCT2** and **MATE1**, causing benign early increases in serum creatinine (confounding eGFR monitoring in older adults) and clinically relevant DDIs—**contraindicated with dofetilide** and increasing **metformin** exposure (a major liability in aging/geroprotective cohorts).
+- **Metabolic & CNS Profile:** INSTIs including bictegravir are clinically linked to **weight gain and metabolic shifts**, running counter to cardiometabolic longevity endpoints. It crosses the BBB with measurable unbound CSF exposure (`PMID 43050916`) and occasional mild CNS AEs (headache, insomnia, anxiety).
+- **Favorable Cardiac / Hepatic Signals:** Thorough QT studies at 1.5×–6× therapeutic exposure showed **no clinically significant QTc/hERG prolongation**, and intrinsic bictegravir DILI incidence in trials is low.
+
+## 4. Red-Team Recommendation
+1. **Do not allocate additional GPU MD compute** to `ephx2_CHEMBL3989867`.
+2. **Gate any continuation** on an inexpensive wet-lab recombinant human sEH (`EPHX2`) biochemical assay using standalone `CAS 1807988-02-8`, measuring both C-terminal epoxide hydrolase `IC50` (go/no-go threshold `< 20 nM` given `~34 nM` unbound $C_{\max}$) and N-terminal phosphatase counter-screening.
+3. Even if biochemically potent, classify as a **lead-optimization / scaffold-hopping starting point** rather than a ready-to-repurpose `CHRONIC_DAILY_CANDIDATE`, due to `>99%` protein binding, OCT2/MATE1 DDI liabilities, INSTI weight gain, and lack of a standalone approved formulation.

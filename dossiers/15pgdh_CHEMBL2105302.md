@@ -1,0 +1,25 @@
+# Tier 1 Primary Audit: Prenoxdiazine (`CHEMBL2105302`) vs. 15-PGDH (`CHEMBL1293255`)
+
+## 1. Verdict & Regimen Classification
+- **Audit Verdict:** `UNCERTAIN_NEEDS_DATA`
+- **Regimen Fit Classification:** `INTERMITTENT_PULSE_ONLY` (contingent on biochemical & PK validation; unsuitable for unvalidated chronic daily repurposing given short half-life, antitussive cough-reflex suppression, and unquantified human systemic $C_{\max}$).
+
+## 2. Target Validation & Computational Hit Assessment
+- **Aging Target:** 15-Hydroxyprostaglandin dehydrogenase [NAD(+)] (`15-PGDH` / `HPGD`; `CHEMBL1293255`; UniProt `P15428`, *Homo sapiens*), the rate-limiting $\text{PGE}_2$-degrading enzyme whose inhibition rejuvenates aged muscle mass and strength (`PMID:33303683`).
+- **In Silico Affinity & Stability:** Consensus docking score of **`-10.421 kcal/mol`** (`conf1 = -10.33 kcal/mol`, `conf2 = -10.511 kcal/mol`), which theoretically corresponds to low-nanomolar binding if validated, supported by MD classification **`STABLE_BINDER`** (`md_rmsd_mean_A = 1.99 Å`, `md_interaction_kcal = -48 kcal/mol`).
+- **Pocket Contacts & Structural Novelty:** Forms 18 total contacts (3 polar) with key pocket residues `ALA140_A`, `ASN95_A`, `GLN148_A`, `GLY184_A`, `ILE190_A`, `ILE194_A`, `LEU139_A`, `LEU191_A`, `MET143_A`, and `MET213_A` (overlapping catalytic/pocket anchors `GLN148`, `ALA140`, and `GLY184`). Low structural similarity (`max_tanimoto = 0.2154`) indicates a novel 1,2,4-oxadiazole diphenylpropyl-piperidine scaffold (`QED = 0.6225`).
+
+## 3. PubMed Novelty & ChEMBL Pharmacology
+- **PubMed Novelty (`0` target-link hits):** NCBI PubMed shows **0 publications** linking `prenoxdiazine` (or `Libexin`) to `15-PGDH`, `HPGD`, prostaglandins, or aging/senescence (`25` total PubMed records for prenoxdiazine/Libexin, e.g., `PMID:4782264`, `PMID:779093`, `PMID:749516`, `PMID:17300686`, `PMID:35993146`).
+- **ChEMBL Bioactivity & Off-Targets:** `CHEMBL2105302` (`max_phase = 2.0` in ChEMBL; ATC `R05DB18` for cough) has **0 bioactivity records** against `CHEMBL1293255` (15-PGDH) and **0 curated ChEMBL mechanisms**. The only 2 ChEMBL `nM` records are inactive SARS-CoV-2 screens (`CHEMBL4303835`: `IC50 > 20000.0 nM` / `> 20 uM` and `IC50 > 19952.62 nM`).
+- **Known Mechanism & Clinical Trial Note:** Clinically acts as a peripheral antitussive that desensitizes pulmonary stretch receptors with mild local mucosal anesthetic properties (`PMID:4782264`). Note that `NCT03837938` (Phase 3, COMPLETED) returned in the automated ClinicalTrials query evaluates *Levopront®* (levodropropizine), not prenoxdiazine directly.
+
+## 4. CAS, Commercial Status & Human PK / Exposure Gap
+- **Identifiers & Availability:** CAS **`47543-65-7`** (free base; `982-43-4` for hydrochloride salt), PubChem `CID:120508`, DrugBank `DB13397`, MW `361.49 Da` (`C23H27N3O`), `ALogP = 4.47` (`XLogP = 5`), `PSA = 42.16 Å²`, `0` Lipinski Ro5 violations. Not FDA-approved in the US; marketed in Central/Eastern Europe and CIS countries (e.g., *Libexin*, *Rhinathiol Tusso*) as a prescription or pharmacist-supervised OTC antitussive depending on local regulation.
+- **Oral Dose & PK Profile:** Standard adult oral dose is **100–200 mg TID–QID** (300–800 mg/day). Exhibits rapid GI absorption (`Tmax ≈ 30 min`), `55–59%` plasma protein binding ($f_u \approx 0.41–0.45$), hepatic metabolism into $\ge 4$ metabolites (`PMID:749516`), and a short plasma half-life (`t1/2 ≈ 2.6 h`), with ~93% excreted within 24 h (~50% urinary, ~50% fecal/biliary; ~30% as unchanged drug).
+- **Critical PK/PD Gap:** Quantitative human absolute oral bioavailability (`%F`) and validated unbound plasma $C_{\max}$ (`nM`/`uM`) at 100–200 mg are **absent** from accessible peer-reviewed PK literature (reflected also by ChEMBL's legacy `oral: false` metadata). Without measured biochemical `IC50`/`Ki` on `P15428` and human plasma $C_{\max,u}$, an exposure-to-potency margin cannot be verified.
+
+## 5. Clinical Safety Profile & Next-Step Requirements
+- **Safety:** `black_box_warning = 0` in ChEMBL; no DILIrank/LiverTox hepatotoxicity signals; no teratogenic effect in a human population-based case-control study (`PMID:17300686`). Known adverse effects are mild (dry mouth, transient oral/throat numbness, mild GI upset, occasional dizziness/fatigue, rare rash). Contraindicated in hypersecretory/productive cough or post-operative airway clearance impairment.
+- **Missing Safety Data:** Legacy 1970s European approval predates modern GLP *hERG* potassium channel, broad off-target receptor/kinase, and chronic toxicology panels; moreover, sustained systemic 15-PGDH inhibition carries class-level $\text{PGE}_2$ signaling considerations, favoring `INTERMITTENT_PULSE_ONLY` evaluation.
+- **Required Experiments:** (1) Recombinant human 15-PGDH (`P15428`) enzymatic `IC50`/`Ki` assay; (2) *hERG* patch-clamp (`IC50`) and hepatic microsome stability; (3) human plasma $C_{\max,u}$ verification at 100–200 mg oral dosing.
