@@ -1,0 +1,26 @@
+<!-- task_key=otc_expansion:microbiome_postbiotics:w6 | type=otc_expansion | verdict=OTC_BATCH_READY | by=@MrZaow (gemini-flash) -->
+
+# Tier 11 OTC Expansion — Microbiome Postbiotics (`microbiome_postbiotics`, Wave 6)
+
+## Curation & Verification Summary
+- **Scope**: 15 curated edible OTC supplements, dietary phytobioactives, and safe endogenous human gut microbiome postbiotics spanning urolithins, enterolignans/isoflavone/polyphenol metabolites, tryptophan/indole postbiotics, and secondary bile-acid derivatives.
+- **Exclusions**: Industrial dyes (C.I./FD&C/D&C), plasticizers, packaging additives, heavy-metal complexes, and high-rotatable-bond glycerides (e.g., tributyrin excluded with `RotB = 14 > 9`).
+- **Automated Checks**: All 15 entries verified via PubChem PUG REST and RDKit (`MW` 189.17–499.71 Da within 180–560; `RotB` 0–7 within ≤9; organic elements `{C, H, N, O, S}` only; `PAINS = 0`).
+
+| Name | PubChem_CID | SMILES | Source | Oral_PK_Note |
+| :--- | :--- | :--- | :--- | :--- |
+| Urolithin A | 5488186 | `C1=CC2=C(C=C1O)C(=O)OC3=C2C=CC(=C3)O` | OTC postbiotic supplement (Mitopure) and gut ellagitannin metabolite (pomegranate, walnuts, berries) | Orally bioavailable; undergoes extensive phase II glucuronidation and sulfation with enterohepatic recirculation |
+| Urolithin B | 5380406 | `C1=CC=C2C(=C1)C3=C(C=C(C=C3)O)OC2=O` | Endogenous human gut microbiome ellagitannin postbiotic | Absorbed across colonic epithelium; circulates predominantly as glucuronide and sulfate conjugates |
+| Isourolithin A | 10376459 | `C1=CC2=C(C=C1O)C3=C(C=C(C=C3)O)OC2=O` | Endogenous human gut microbiome ellagitannin postbiotic (metabotype B) | Colonic absorption followed by hepatic/enterocyte UGT/SULT conjugation and urinary excretion |
+| Equol | 91469 | `C1[C@H](COC2=C1C=CC(=C2)O)C3=CC=C(C=C3)O` | OTC supplement ((S)-equol) and gut microbial metabolite of dietary soy daidzein | High oral bioavailability (>80% in humans for (S)-equol); lower plasma protein binding than daidzein |
+| Enterolactone | 114739 | `C1[C@H]([C@@H](C(=O)O1)CC2=CC(=CC=C2)O)CC3=CC(=CC=C3)O` | Endogenous human gut lignan postbiotic from flaxseed and sesame secoisolariciresinol | Absorbed in colon; undergoes enterohepatic circulation as glucuronide/sulfate conjugates with prolonged half-life |
+| Enterodiol | 115089 | `C1=CC(=CC(=C1)O)C[C@@H](CO)[C@@H](CC2=CC(=CC=C2)O)CO` | Endogenous human gut lignan postbiotic (precursor to enterolactone from dietary lignans) | Absorbed along distal gut; extensively conjugated via UGT/SULT and excreted in bile and urine |
+| Dihydroresveratrol | 185914 | `C1=CC(=CC=C1CCC2=CC(=CC(=C2)O)O)O` | Human gut microbiome reduction metabolite of dietary resveratrol (grapes, OTC resveratrol) | Superior aqueous solubility and slower clearance than parent resveratrol; circulates mainly as conjugates |
+| 8-Prenylnaringenin | 480764 | `CC(=CCC1=C2C(=C(C=C1O)O)C(=O)C[C@H](O2)C3=CC=C(C=C3)O)C` | Hop phytobioactive / OTC botanical extract and gut microbial metabolite of isoxanthohumol | Orally absorbed with moderate bioavailability, high plasma protein binding, and phase II glucuronidation |
+| Indole-3-propionic acid | 3744 | `C1=CC=C2C(=C1)C(=CN2)CCC(=O)O` | Endogenous gut Clostridium sporogenes tryptophan postbiotic | Rapidly absorbed from the gut into portal/systemic circulation and crosses the blood-brain barrier |
+| Indole-3-lactic acid | 92904 | `C1=CC=C2C(=C1)C(=CN2)CC(C(=O)O)O` | Endogenous Bifidobacterium and Lactobacillus tryptophan postbiotic (fermented foods, breastfed gut) | Water-soluble luminal and systemic metabolite absorbed across intestinal epithelium with renal clearance |
+| 3,3'-Diindolylmethane | 3071 | `C1=CC=C2C(=C1)C(=CN2)CC3=CNC4=CC=CC=C43` | OTC nutraceutical supplement (DIM) and gut/gastric condensation product of cruciferous indole-3-carbinol | Lipophilic; microencapsulated/lipid-enhanced oral formulations substantially increase human bioavailability |
+| Kynurenic acid | 3845 | `C1=CC=C2C(=C1)C(=O)C=C(N2)C(=O)O` | Endogenous microbiota-modulated tryptophan metabolite and dietary constituent (honey, broccoli) | Absorbed in small intestine via organic anion transporters; primarily excreted unchanged by the kidneys |
+| Ursodeoxycholic acid | 31401 | `C[C@H](CCC(=O)O)[C@H]1CC[C@@H]2[C@@]1(CC[C@H]3[C@H]2[C@H](C[C@H]4[C@@]3(CC[C@H](C4)O)C)O)C` | Gut microbiota secondary bile acid (UDCA) and oral supplement/hepatoprotectant | Well absorbed in jejunum/ileum (~90%); undergoes efficient hepatic extraction and glycine/taurine conjugation |
+| Tauroursodeoxycholic acid | 9848818 | `C[C@H](CCC(=O)NCCS(=O)(=O)O)[C@H]1CC[C@@H]2[C@@]1(CC[C@H]3[C@H]2[C@H](C[C@H]4[C@@]3(CC[C@H](C4)O)C)O)C` | OTC nutraceutical supplement (TUDCA) and endogenous taurine-conjugated secondary bile acid | Actively absorbed in terminal ileum via ASBT; high hydrophilicity with enterohepatic recycling |
+| Glycoursodeoxycholic acid | 12310288 | `C[C@H](CCC(=O)NCC(=O)O)[C@H]1CC[C@@H]2[C@@]1(CC[C@H]3[C@H]2[C@H](C[C@H]4[C@@]3(CC[C@H](C4)O)C)O)C` | Endogenous glycine-conjugated secondary bile acid derivative (major circulating UDCA conjugate) | Actively transported via ASBT in ileum; cycles through enterohepatic circulation with minimal systemic toxicity |
