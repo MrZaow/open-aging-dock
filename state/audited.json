@@ -14326,5 +14326,176 @@
     "audited_by": "@MrZaow",
     "agent_tool": "antigravity",
     "model": "gemini-flash"
+  },
+  "15pgdh_CHEMBL15023": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Disqualified (withdrawn butyrophenone antipsychotic, never FDA-approved): 0 15-PGDH evidence, potent hERG block (63.1 nM, AID 588834; guinea pig QTc Emax 74.7 ms), sub-nM DRD2/Sigma-1 (0.4/0.83 nM) EPS/TD/NMS & dementia-mortality BBW class risk, and >115x unbound Cmax shortfall (0.15-0.53 nM vs 60.3 nM theoretical Kd).",
+    "dossier_path": "dossiers/15pgdh_CHEMBL15023.md",
+    "audited_at_utc": "2026-12-26T14:48:40.343844+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-pro"
+  },
+  "15pgdh_BROAD_00694": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Unproven direct 15-PGDH inhibition (0 ChEMBL records; AR-confounded via PMID:14749354) and disqualifying systemic safety/endocrine liabilities for aging repurposing: LiverTox B fatal hepatotoxicity, uncommon fatal ILD, saturating AR blockade even at 10 mg/d (Css,u 166-2008 nM vs Ki 19-70 nM), teratogenicity, and 5.8-day t1/2 precluding pulse dosing.",
+    "dossier_path": "dossiers/15pgdh_BROAD_00694.md",
+    "audited_at_utc": "2026-12-26T14:47:48.918665+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-pro"
+  },
+  "15pgdh_BROAD_03542": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Novel unvalidated docking hit (0 ChEMBL/PubMed 15-PGDH hits; MD pending; QED 0.294), but 99.7-99.8% PPB limits Cmax,u to 2.7-4.0 nM (12-19x below Vina Kd ~50.5 nM), confounded by SLCO2A1/mPGES-1 activity, and capped by BSEP/MRP4 DILI liability (Css/IC50 0.122/0.134); requires cell-free 15-PGDH IC50 and intermittent-only framing.",
+    "dossier_path": "dossiers/15pgdh_BROAD_03542.md",
+    "audited_at_utc": "2026-12-26T14:47:40.636733+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-pro"
+  },
+  "rock2_BROAD_03728": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Novel scaffold (Tanimoto 0.19, 0 ChEMBL/PubMed ROCK2 hits) with acceptable short-term clinical safety, but UNCERTAIN_NEEDS_DATA: unverified ROCK2 binding (only 1 polar contact, ALogP 5.10, no MD, chiral vs racemate mismatch), unknown exact human fu (est. Cmax,u 1.1–55.5 nM), short t1/2 (2.2–2.4 h), warfarin INR-lowering DDI (PMID:21799301), and gastric acid-suppression confounder.",
+    "dossier_path": "dossiers/rock2_BROAD_03728.md",
+    "audited_at_utc": "2026-12-26T14:47:21.17483+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-pro"
+  },
+  "15pgdh_CHEMBL1909289": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Withdrawn in 1965 (France/Belgium) for severe hepatotoxicity (FDA DILIrank Class 8, Most-DILI-Concern; cholestatic hepatitis PMID:4953066, PMID:5942143). Chemically labile N,O-acetal releasing electrophilic 4-biphenylylglyoxal; zero 15-PGDH bioactivity, analog SAR, or modern human PK data.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL1909289.md",
+    "audited_at_utc": "2026-12-26T14:46:59.412786+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-pro"
+  },
+  "nlrp3_BROAD_01501": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "REJECTED_CLINICAL_SAFETY: Potent hERG blocker (IC50 57-162 nM; SCD OR 1.70 overall, 11.4 at >30 mg/d; FDA unapproved, EMA <=7d cap); 0 NLRP3 evidence; required Cmax,u (159-290 nM) is 2.8-5.1x above hERG IC50 and 180-329x weaker than D2 Ki (0.88 nM); poor %F (~15%), CYP3A4 DDI (3x), P-gp BBB efflux, and D2R blockade elevates IL-6/TNF in vivo.",
+    "dossier_path": "dossiers/nlrp3_BROAD_01501.md",
+    "audited_at_utc": "2026-12-26T14:46:28.79618+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-pro"
+  },
+  "nlrp3_BROAD_02660": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "REJECTED_CLINICAL_SAFETY: No human approval (repeated EMA refusals incl. Oct 2024 ALS), reactive CYP2C8/3A metabolites with DILI/autoimmune hepatitis, neutropenia & SJS/DRESS, ANT3 (Kd=6 nM)/KIT/ABL1/CSF1R saturation at Cmax,u=37-107 nM, non-novel pathway hit (PMID:40505885), and paradoxical NLRP3 activation via lysosomal lysis (PMID:36649377).",
+    "dossier_path": "dossiers/nlrp3_BROAD_02660.md",
+    "audited_at_utc": "2026-12-26T14:46:11.861791+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-pro"
+  },
+  "15pgdh_BROAD_01747": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Rejected: severe dose-limiting hypercalcemia (5.1% at 0.15-0.3 ug/day, plus 0.2% hepatic ADR) blocks scaling past a 155,000x-1,086,000x unbound PK shortfall (Cmax,ss,u 44-306 fM vs Kd,pred 47.4 nM), while VDR agonism opposes 15-PGDH inhibition by up-regulating HPGD.",
+    "dossier_path": "dossiers/15pgdh_BROAD_01747.md",
+    "audited_at_utc": "2026-12-26T14:45:47.95336+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-pro"
+  },
+  "nlrp3_BROAD_01965": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Already published as a weak NLRP3 inhibitor (IC50 ~100 uM, PMID:31712208; 5 uM BV2, PMID:34776934); human Cmax,u (12.3 nM at fu=0.01) is ~406-8,118x too low, and SUR1-driven hypoglycemia makes dose escalation or non-diabetic repurposing clinically unsafe (Rx ex-US only, non-FDA).",
+    "dossier_path": "dossiers/nlrp3_BROAD_01965.md",
+    "audited_at_utc": "2026-12-26T14:45:44.241737+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-pro"
+  },
+  "nlrp3_BROAD_00277": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "REJECTED_CLINICAL_SAFETY: Potent PI3Kα inhibitor (IC50 4.6-5 nM; Cmax,u 618 nM at 300 mg QD) lacking NLRP3 binding data, with 22-134x PI3Kα excess, severe hyperglycemia/DKA (36.6% Gr3/4), SCARs/SJS/TEN, 25% AE discontinuation, bone loss, brand-only cost, and NLRP3/IL-1β activation at 100 nM in human cardiomyocytes (PMID:42074235).",
+    "dossier_path": "dossiers/nlrp3_BROAD_00277.md",
+    "audited_at_utc": "2026-12-26T14:45:35.348499+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-pro"
+  },
+  "15pgdh_BROAD_04224": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Prodrug talniflumate rapidly cleaves to niflumic acid (known 58 uM 15-PGDH inhibitor, PMID:12468268) whose unbound Cmax (10-102 nM at 370 mg) is 571-5,707x below IC50, suppresses PGE2 via COX-2 (IC50 0.1-0.92 uM), inhibits UGT1A9 (Ki 0.10-0.40 uM), and carries NSAID plus skeletal fluorosis toxicity.",
+    "dossier_path": "dossiers/15pgdh_BROAD_04224.md",
+    "audited_at_utc": "2026-12-26T14:45:32.572089+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-pro"
+  },
+  "15pgdh_CHEMBL408": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "REJECTED_CLINICAL_SAFETY: Withdrawn globally (2000) for fatal idiosyncratic DILI (94 FDA liver failures, PMID:12681458; BSEP/M1-sulfate Ki 0.23 uM), TZDs are non-novel 15-PGDH ligands, real human IC50 is 340 uM (>4,500x above Cmax,u <32-75 nM), and PPARg agonism opposes inhibition by inducing 15-PGDH.",
+    "dossier_path": "dossiers/15pgdh_CHEMBL408.md",
+    "audited_at_utc": "2026-12-26T14:45:13.481705+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-pro"
+  },
+  "nlrp3_BROAD_00147": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "REJECTED_CLINICAL_SAFETY: Oncology CDK4/6 inhibitor with severe diarrhea (81-86%), myelosuppression, fatal ILD/VTE (VTE RR 5.14), fatal DILI, teratogenicity, and no direct NLRP3 bioactivity. Unbound Cmax (18-22 nM) saturates CDK4/6, CLK1, DYRK1A, PIM1, and GSK3b far below predicted NLRP3 Kd (106-197 nM), while CDK4/6i ribociclib activates NLRP3.",
+    "dossier_path": "dossiers/nlrp3_BROAD_00147.md",
+    "audited_at_utc": "2026-12-26T14:45:03.157421+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-pro"
+  },
+  "15pgdh_BROAD_03022": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "FDA Boxed Warning (QT prolongation, sudden death in 0.3% of CML patients), severe hERG margin collapse (manual IC50 125.9 nM vs Cmax,u 58-181 nM; margin 0.7-2.2x), 16.5-23.5% 10-yr CV/arterial occlusive events, potent DDR1/ABL1/KIT/PDGFRB polypharmacology (1-20 nM), and zero validated 15-PGDH activity preclude geroscience repurposing.",
+    "dossier_path": "dossiers/15pgdh_BROAD_03022.md",
+    "audited_at_utc": "2026-12-26T14:44:59.16158+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-pro"
+  },
+  "nlrp3_BROAD_04397": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "REJECTED_CLINICAL_SAFETY: Potent VEGFR1-3 TKI (IC50 0.16-0.24 nM) with >99% PPB (Cmax,u <1.91 nM, 52-524x below hypothetical 0.1-1 uM NLRP3 potency), t1/2=111 h, severe CV/MACE toxicity (OR 3.34 in 69 RCTs; 8% fatal AEs), zero NLRP3 literature (confused with tivantinib PMID:36843841), and Rx-only brand cost (~$31k/cycle).",
+    "dossier_path": "dossiers/nlrp3_BROAD_04397.md",
+    "audited_at_utc": "2026-12-26T14:44:41.497964+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-pro"
+  },
+  "15pgdh_CHEMBL141305": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "REJECTED_CLINICAL_SAFETY: Withdrawn in France (1987) for hepatotoxicity (FDA DILIrank Most-DILI-Concern, class 8; 36-56% liver toxicity in trials, positive rechallenge), potent ER/MCF-7 (4.5-27 nM) and DAT (150 nM) off-targets, prothrombotic/Golgi toxicity, zero 15-PGDH evidence, and prodrug docking artifact (F6060/CHEMBL6619 is active species).",
+    "dossier_path": "dossiers/15pgdh_CHEMBL141305.md",
+    "audited_at_utc": "2026-12-26T14:44:41.23406+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-pro"
+  },
+  "ephx2_BROAD_03891": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "REJECTED_CLINICAL_SAFETY: Unapproved/withdrawn veterinary fluoroquinolone (FDA Apr 2001) with severe class boxed warnings (tendon/neuro/aortic), >4,300x JECFA microbiological ADI violation, 100% OATP1B1/1B3 blockade at 10 uM, poor human oral absorption (11-34%), and zero experimental or pharmacophoric sEH/EPHX2 evidence.",
+    "dossier_path": "dossiers/ephx2_BROAD_03891.md",
+    "audited_at_utc": "2026-12-26T14:44:08.992627+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-pro"
+  },
+  "nlrp3_BROAD_00167": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "REJECTED_CLINICAL_SAFETY: Approved covalent BTK inhibitor (not novel upstream NLRP3 modulator, no direct binding); sub-Kd Cmax,u (30.2 nM vs 76-144 nM), poor CNS (0.10 nM), failed CALAVI COVID-19 RCTs, and oncology-grade hazards (29% Gr>=3 infections, 4.7% major bleed, 16% SPM, DILI warning, fatal arrhythmias) preclude aging repurposing.",
+    "dossier_path": "dossiers/nlrp3_BROAD_00167.md",
+    "audited_at_utc": "2026-12-26T14:44:00.527263+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-pro"
+  },
+  "rock2_BROAD_01961": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Rejected for clinical safety: launched SMO antagonist (IC50 5 nM; Daurismo) with 0 ROCK2 records, missing MET172 hinge contact, FDA embryo-fetal Boxed Warning, narrow hERG margin (10.3x vs Cmax,u; QTc>500 ms 5%), irreversible hypospermatogenesis, and G>=2 cramps (85%) / alopecia (50%) forcing early cGVHD trial termination (NCT04111497).",
+    "dossier_path": "dossiers/rock2_BROAD_01961.md",
+    "audited_at_utc": "2026-12-26T14:43:59.485096+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-pro"
   }
 }
