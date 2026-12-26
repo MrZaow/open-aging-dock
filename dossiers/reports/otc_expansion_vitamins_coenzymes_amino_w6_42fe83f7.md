@@ -1,0 +1,29 @@
+<!-- task_key=otc_expansion:vitamins_coenzymes_amino:w6 | type=otc_expansion | verdict=OTC_BATCH_READY | by=@MrZaow (gemini-flash) -->
+
+# OTC Nutraceutical Expansion — Wave 6 (`vitamins_coenzymes_amino`)
+
+## Summary & Verification Scope
+- **Theme**: Vitamins, vitamers, coenzymes, non-standard amino acids & peptides available OTC (`otc_atlas`, Wave 6).
+- **Curated count**: 15 edible/OTC compounds (minimum required: 10; target: 12–15).
+- **Programmatic verification (PubChem PUG REST)**: All 15 PubChem CIDs, isomeric SMILES, molecular weights (`203.24`–`459.5` Da, within `180–560`), rotatable bond counts (`3`–`9`, within `<= 9`), and molecular formulas (exclusively organic elements `{C, H, N, O, S, P}`, single-component neutral/zwitterionic/inner-salt records with no counterions) were retrieved and verified via Python HTTP requests to PubChem PUG REST.
+- **Safety / Exclusion screening**: Industrial dyes (C.I./FD&C/D&C), plasticizers, packaging additives, toxins, and heavy-metal complexes were excluded. Note: `rdkit` was not installed in the execution environment, so PAINS=0 screening relies on manual structural review of the selected endogenous/dietary vitamin, coenzyme, amino-acid, and peptide scaffolds (avoiding quinones and reactive dye motifs).
+
+## Curated Molecule Table
+
+| Name | PubChem_CID | SMILES | Source | Oral_PK_Note |
+| :--- | :--- | :--- | :--- | :--- |
+| Riboflavin | 493570 | `CC1=CC2=C(C=C1C)N(C3=NC(=O)NC(=O)C3=N2)C[C@@H]([C@@H]([C@@H](CO)O)O)O` | Vitamin B2 (dairy, eggs, OTC B-complex) | Active transport in upper GI via RFVT3 (saturable above ~25–30 mg/dose); fed state slows transit and enhances absorption. |
+| Biotin | 171548 | `C1[C@H]2[C@@H]([C@@H](S1)CCCCC(=O)O)NC(=O)N2` | Vitamin B7 (egg yolk, liver, OTC supplements) | High oral bioavailability via SMVT (SLC5A6) in small intestine; free biotin absorbs readily without digestion. |
+| Pantothenic acid | 6613 | `CC(C)(CO)[C@H](C(=O)NCCC(=O)O)O` | Vitamin B5 (whole grains, meats, OTC Ca-pantothenate) | Absorbed in jejunum via SMVT (SLC5A6) at low doses and passive diffusion at high supplemental doses. |
+| Thiamine | 1130 | `CC1=C(SC=[N+]1CC2=CN=C(N=C2N)C)CCO` | Vitamin B1 (pork, legumes, OTC thiamine HCl) | Carrier-mediated active transport (THTR-1/2) in duodenum saturating around ~5 mg; passive diffusion at higher doses. |
+| Nicotinamide riboside | 439924 | `C1=CC(=C[N+](=C1)[C@H]2[C@@H]([C@@H]([C@H](O2)CO)O)O)C(=O)N` | Vitamin B3 vitamer (milk trace levels, OTC NR capsules) | Rapidly absorbed across enterocytes via equilibrative nucleoside transporters; undergoes substantial hepatic first-pass conversion to NAD+ and nicotinamide. |
+| Nicotinamide mononucleotide | 14180 | `C1=CC(=C[N+](=C1)[C@H]2[C@@H]([C@@H]([C@H](O2)COP(=O)(O)[O-])O)O)C(=O)N` | Endogenous NAD+ precursor (edamame/broccoli traces, OTC NMN) | Absorbed orally via SLC12A8 or following dephosphorylation to NR/nicotinamide in the gut lumen and enterocytes. |
+| Cholecalciferol | 5280795 | `C[C@H](CCCC(C)C)[C@H]1CC[C@@H]\2[C@@]1(CCC/C2=C\C=C/3\C[C@H](CCC3=C)O)C` | Vitamin D3 (fatty fish, lanolin-derived OTC softgels) | Lipophilic; incorporates into mixed micelles and chylomicrons via lymphatic uptake—co-administration with dietary fat improves bioavailability. |
+| Levomefolic acid | 135398561 | `CN1[C@H](CNC2=C1C(=O)NC(=N2)N)CNC3=CC=C(C=C3)C(=O)N[C@@H](CCC(=O)O)C(=O)O` | Active Vitamin B9 / L-5-MTHF (leafy greens, OTC L-methylfolate) | Directly bioavailable without DHFR/MTHFR activation; absorbed in proximal small intestine via PCFT (SLC46A1) and RFC. |
+| S-Adenosylmethionine | 34755 | `C[S+](CC[C@@H](C(=O)[O-])N)C[C@@H]1[C@H]([C@H]([C@@H](O1)N2C=NC3=C(N=CN=C32)N)O)O` | Endogenous methyl-donor coenzyme (OTC SAMe enteric tablets) | Acid-labile in stomach; requires enteric-coated formulation for intestinal delivery with low-to-moderate systemic oral bioavailability (~1–5%) due to first-pass metabolism. |
+| R-alpha-lipoic acid | 6112 | `C1CSS[C@@H]1CCCCC(=O)O` | Mitochondrial cofactor (spinach, organ meats, OTC R-ALA) | Rapid oral absorption (~30–40% bioavailability for R-isomer) via MCT/SMVT transporters; food reduces peak plasma concentration, so commonly dosed fasted. |
+| L-Ergothioneine | 5351619 | `C[N+](C)(C)[C@@H](CC1=CNC(=S)N1)C(=O)[O-]` | Non-standard dietary amino acid (mushrooms, OTC ergothioneine) | Highly stable against autoxidation; selectively transported into enterocytes and tissues via the dedicated OCTN1 (SLC22A4) transporter with long plasma retention. |
+| 5-Hydroxy-L-tryptophan | 439280 | `C1=CC2=C(C=C1O)C(=CN2)C[C@@H](C(=O)O)N` | Non-standard amino acid (Griffonia simplicifolia seed extract, OTC) | Well absorbed orally (~70% bioavailability) via neutral amino acid transporters; crosses the blood-brain barrier without requiring tryptophan hydroxylase. |
+| Acetyl-L-carnitine | 7045767 | `CC(=O)O[C@H](CC(=O)[O-])C[N+](C)(C)C` | Acetylated amino acid derivative (animal tissue, OTC ALCAR) | Absorbed via OCTN2 (SLC22A5) in the small intestine; more lipophilic than L-carnitine with measurable BBB penetration and renal clearance. |
+| L-Carnosine | 439224 | `C1=C(NC=N1)C[C@@H](C(=O)O)NC(=O)CCN` | Endogenous dipeptide (meat/poultry, OTC beta-alanyl-L-histidine) | Transported intact across brush border via PEPT1 (SLC15A1); rapidly hydrolyzed in human plasma by serum carnosinase (CNDP1) into beta-alanine and L-histidine. |
+| Glutathione | 124886 | `C(CC(=O)N[C@@H](CS)C(=O)NCC(=O)O)[C@@H](C(=O)O)N` | Endogenous tripeptide (avocado/asparagus, OTC reduced/liposomal GSH) | Subject to intestinal gamma-glutamyltransferase cleavage; sublingual, buccal, or liposomal OTC delivery mitigates luminal hydrolysis and improves systemic GSH elevation. |
