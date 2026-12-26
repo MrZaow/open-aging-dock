@@ -176,38 +176,75 @@ def main() -> None:
         if uv_bin and py312:
             print(f"Creating /content/md_venv via uv ({py312})...", flush=True)
             _run([uv_bin, "venv", "--python", py312, "/content/md_venv"])
-            _run([
-                uv_bin,
-                "pip",
-                "install",
-                "-q",
-                "--python",
-                str(MD_PYTHON),
-                "openmm",
-                "pdbfixer",
-                "rdkit",
-                "numpy",
-                "meeko",
-                "scipy",
-                "gemmi",
-                "requests",
-            ])
+            try:
+                _run([
+                    uv_bin,
+                    "pip",
+                    "install",
+                    "-q",
+                    "--python",
+                    str(MD_PYTHON),
+                    "openmm[cuda12]",
+                    "pdbfixer",
+                    "rdkit",
+                    "numpy",
+                    "meeko",
+                    "scipy",
+                    "gemmi",
+                    "requests",
+                ])
+            except subprocess.CalledProcessError:
+                print("openmm[cuda12] failed, falling back to openmm...", flush=True)
+                _run([
+                    uv_bin,
+                    "pip",
+                    "install",
+                    "-q",
+                    "--python",
+                    str(MD_PYTHON),
+                    "openmm",
+                    "pdbfixer",
+                    "rdkit",
+                    "numpy",
+                    "meeko",
+                    "scipy",
+                    "gemmi",
+                    "requests",
+                ])
         else:
-            _run([
-                sys.executable,
-                "-m",
-                "pip",
-                "install",
-                "-q",
-                "openmm",
-                "pdbfixer",
-                "rdkit",
-                "numpy",
-                "meeko",
-                "scipy",
-                "gemmi",
-                "requests",
-            ])
+            try:
+                _run([
+                    sys.executable,
+                    "-m",
+                    "pip",
+                    "install",
+                    "-q",
+                    "openmm[cuda12]",
+                    "pdbfixer",
+                    "rdkit",
+                    "numpy",
+                    "meeko",
+                    "scipy",
+                    "gemmi",
+                    "requests",
+                ])
+            except subprocess.CalledProcessError:
+                print("openmm[cuda12] failed, falling back to openmm...", flush=True)
+                _run([
+                    sys.executable,
+                    "-m",
+                    "pip",
+                    "install",
+                    "-q",
+                    "openmm",
+                    "pdbfixer",
+                    "rdkit",
+                    "numpy",
+                    "meeko",
+                    "scipy",
+                    "gemmi",
+                    "requests",
+                ])
             _run([sys.executable, *worker_args], cwd=ROOT_DIR)
             return
 
