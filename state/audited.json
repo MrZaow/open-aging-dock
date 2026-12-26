@@ -15100,5 +15100,113 @@
     "audited_by": "agent-f60bd8",
     "agent_tool": "antigravity",
     "model": "gemini-4-neon"
+  },
+  "15pgdh_BROAD_00888": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Novel 15-PGDH repurposing hit with clean 12-wk Phase 2 outpatient safety (INTERMITTENT_PULSE_ONLY; Cmax,u 213-682 nM at 50-125 mg QD), but zero experimental 15-PGDH/MD validation, apolar docking pose (1/15 polar, misses TYR151), potent MLNR agonism (EC50 12.6 nM, 4.2-54x Cmax,u), and unpublished human %F/ketoconazole DDI/TQT data.",
+    "dossier_path": "dossiers/15pgdh_BROAD_00888.md",
+    "audited_at_utc": "2026-12-26T16:05:58.388933+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-pro"
+  },
+  "rock2_CHEMBL4650338": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Rejected: unapproved Phase 2 covalent BTK inhibitor (SHR1459/TG-1701) with Gr>=3 neutropenia (13%), ALT/AST elevations (18%), severe BTKi class safety risks, terminated Ph1 trial, and strong evidence of a docking false positive on ROCK2 (no Cys481 homolog; BTKi class Kd >30 uM).",
+    "dossier_path": "dossiers/rock2_CHEMBL4650338.md",
+    "audited_at_utc": "2026-12-26T16:02:45.002546+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-pro"
+  },
+  "rock2_BROAD_03933": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Novel vs ROCK2 (0 PubMed/ChEMBL hits), but rejected for direct clinical repurposing: halted polymodal TRPV1 antagonist (IC50 3-9 nM, heat 6 nM, rat BPR 0.5) causes on-target hyperthermia/pyrexia (5.9% at 1000 mg PO) & +1.3 C heat-pain-threshold burn risk with ~6-39x inverted selectivity over docking-implied ROCK2 Kd (61-116 nM), gut CYP3A4 DDI risk, and undisclosed human oral PK.",
+    "dossier_path": "dossiers/rock2_BROAD_03933.md",
+    "audited_at_utc": "2026-12-26T16:01:36.861154+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-pro"
+  },
+  "ephx2_CHEMBL6068046": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Novel 1,3-disubstituted urea (VTX958/cenacitinib) shows plausible sEH docking (-11.08 kcal/mol, Asp335/Tyr383), but zero EPHX2 experimental data, undisclosed human PK/%F/fu/hERG/CYP, potent TYK2 immunosuppression (Kd 0.058 nM), and Phase 2 ALT/AST/GGT elevations (14.0% ALT, 5% Grade >=3 at 300 mg BID) require further data.",
+    "dossier_path": "dossiers/ephx2_CHEMBL6068046.md",
+    "audited_at_utc": "2026-12-26T16:01:32.40467+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-pro"
+  },
+  "nlrp3_BROAD_01336": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Despite active 5 uM BMDM NLRP3/pyroptosis suppression (AID 2061109: 76.6%), danirixin is halted in Phase 2b COPD for unfavorable benefit-risk (5% vs <1% pneumonia, 5/512 deaths vs 0/102 PBO), carries ECHA H361/H373 flags, has marginal MD (4.28 A), and hits CXCR2 (Ki 1.95 nM) 15-240x below putative NLRP3 levels.",
+    "dossier_path": "dossiers/nlrp3_BROAD_01336.md",
+    "audited_at_utc": "2026-12-26T16:00:34.156934+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-pro"
+  },
+  "rock2_BROAD_02382": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Non-novel FDA-approved ROCK2 inhibitor (belumosudil/Rezurock, NDA 214783; not Phase 2). Equipotent CK2alpha off-target (PDB:7Z39, IC50 50 nM), extreme PPB (99.9% HSA -> Cmax,u 5.3 nM vs IC50 100 nM), negative IPF/dcSSc Phase 2, teratogenicity/fertility and severe BCRP/CYP3A/sirolimus DDIs, and no lifespan data block aging repurposing.",
+    "dossier_path": "dossiers/rock2_BROAD_02382.md",
+    "audited_at_utc": "2026-12-26T16:00:14.867536+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-pro"
+  },
+  "rock2_BROAD_01809": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Failed Phase 2 IV-only NAMPT cytotoxin (Ki 0.2-0.3 nM; no ROCK2 activity): depletes NAD+ and induces senescence, causes DLT thrombocytopenia (PMID:17924057) and NA-unrescuable retinal toxicity (PMID:25505128), inhibits CYP3A4 (IC50 540 nM), and leaves Css,u 0.045-1.49 nM 41-1360x below hypothetical ROCK2 Kd (61 nM).",
+    "dossier_path": "dossiers/rock2_BROAD_01809.md",
+    "audited_at_utc": "2026-12-26T16:00:10.142199+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-pro"
+  },
+  "rock2_BROAD_01553": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "REJECTED_CLINICAL_SAFETY: E7449 (stenoparib/2X-121, CAS 1140964-99-3) is a Phase 2 oncology dual PARP1/2 (IC50 1-2 nM) & TNKS1/2 (50-120 nM) DNA-trapping inhibitor with zero ROCK2 evidence, no hinge contacts, and unacceptable toxicity (anaphylaxis, fatigue, rash, MDS/AML, myelosuppression).",
+    "dossier_path": "dossiers/rock2_BROAD_01553.md",
+    "audited_at_utc": "2026-12-26T15:59:23.600215+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-pro"
+  },
+  "15pgdh_BROAD_00227": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Unapproved Phase 2 anti-MRSA FabI antibiotic (Debio 1452) with zero experimental 15-PGDH data, repeated drug-related QT prolongation (3 trials), Grade 4 ALT/AST/GGT shifts at 2-6 wk (NCT03723551), CYP3A4 DDI, acrylamide alert, and single-step FabI M99T resistance risk; unsuitable for clinical repurposing.",
+    "dossier_path": "dossiers/15pgdh_BROAD_00227.md",
+    "audited_at_utc": "2026-12-26T15:59:21.071782+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-pro"
+  },
+  "rock2_CHEMBL1742433": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Discontinued 1980s Janssen antihypertensive (R-53393): zero ROCK2 evidence and non-hinge docking artifact; extreme pan-alpha1 blockade (2.3x prazosin, 335x ketanserin) plus class-inherited hERG/QTc toxicity from 88.7% analog ketanserin (IC50=110 nM, margin 5-9x, +29-46 ms QTc, PACK RR=2.44 mortality).",
+    "dossier_path": "dossiers/rock2_CHEMBL1742433.md",
+    "audited_at_utc": "2026-12-26T15:59:15.549193+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-pro"
+  },
+  "ephx2_CHEMBL6068010": {
+    "verdict": "REJECTED_CLINICAL_SAFETY",
+    "one_line_reason": "Rejected for chronic sEH aging repurposing: unapproved pan-RAF oncology inhibitor (JZP815, NCT05557045; racemate BRAF/CRAF IC50 <4 nM) with no disclosed human PK/safety data, zero EPHX2 evidence, missing urea sEH pharmacophore, and severe RAF-class toxicity vs clean clinical sEH inhibitors (EC5026, GSK2256294).",
+    "dossier_path": "dossiers/ephx2_CHEMBL6068010.md",
+    "audited_at_utc": "2026-12-26T15:59:13.054423+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-pro"
+  },
+  "nlrp3_BROAD_04521": {
+    "verdict": "UNCERTAIN_NEEDS_DATA",
+    "one_line_reason": "Novel, Phase-2-tolerated oral CNS scaffold (no seizures/QT/lab signal in N=520, NCT02626572) docking inside the PDB:7PZC CRID3 pocket, but zero NLRP3 bioassay data, MARGINAL MD stability (3.28 A RMSD, HBD=0), undisclosed human PK/fu/solubility-limited absorption, and potent confounding AMPA-PAM activity (0.1 uM) mandate wet-lab validation before advancing.",
+    "dossier_path": "dossiers/nlrp3_BROAD_04521.md",
+    "audited_at_utc": "2026-12-26T15:50:42.837177+00:00",
+    "audited_by": "@MrZaow",
+    "agent_tool": "antigravity",
+    "model": "gemini-pro"
   }
 }

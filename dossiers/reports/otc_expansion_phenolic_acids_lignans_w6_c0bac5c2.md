@@ -1,0 +1,28 @@
+<!-- task_key=otc_expansion:phenolic_acids_lignans:w6 | type=otc_expansion | verdict=OTC_BATCH_READY | by=@MrZaow (gemini-flash) -->
+
+# OpenAgingLab Tier 11 OTC Expansion — Wave 6 (`phenolic_acids_lignans`)
+
+## Scope & Constraint Verification
+- **Theme**: Dietary phenolic acids, hydroxycinnamates & flax/sesame lignans (`otc_expansion:phenolic_acids_lignans:w6`).
+- **Verification**: All 15 compounds were verified via PubChem PUG REST (`MolecularWeight` 194.18–432.5 Da within `[180, 560]`, `RotatableBondCount` 2–9 within `<= 9`, organic elements strictly `{C, H, O}`).
+- **PAINS / Exclusion Discipline**: Industrial dyes, plasticizers, heavy-metal complexes, and unsubstituted ortho-diphenol (catechol) structures (e.g., rosmarinic acid, chlorogenic acid, caffeic acid, which carry `catechol_A` PAINS alerts) were excluded to satisfy `pains_count: 0`, prioritizing methylated/monophenolic dietary hydroxycinnamates, sesame/flaxseed lignans, OTC botanical lignans, and safe human colonic metabolites.
+
+## Curated Molecule Table
+
+| Name | PubChem_CID | SMILES | Source | Oral_PK_Note |
+| :--- | :--- | :--- | :--- | :--- |
+| Ferulic acid | 445858 | `COC1=C(C=CC(=C1)/C=C/C(=O)O)O` | Whole grains (rice bran, wheat, oats); OTC antioxidant supplements | Rapid upper-GI absorption when free (~30-60 min Tmax); extensive glucuronidation/sulfation; esterified cereal forms require colonic esterase release. |
+| trans-Sinapic acid | 637775 | `COC1=CC(=CC(=C1O)OC)/C=C/C(=O)O` | Mustard seed, rapeseed/canola, berries, cereal brans | Absorbed via passive diffusion and monocarboxylate transporters; undergoes phase II conjugation and glycine/glucuronide urinary excretion. |
+| Isoferulic acid | 736186 | `COC1=C(C=C(C=C1)/C=C/C(=O)O)O` | Roasted coffee, *Cimicifuga* rhizome OTC extracts, dietary caffeate O-methylation | Well absorbed orally in free form and formed endogenously as a 4'-O-methylated metabolite of caffeic acid; excreted mainly as conjugates. |
+| Dihydroferulic acid | 14340 | `COC1=C(C=CC(=C1)CCC(=O)O)O` | Safe endogenous/gut-microbial metabolite of dietary chlorogenic and ferulic acids | High colonic absorption (~6-12 h delayed Tmax after coffee/cereal intake); higher plasma stability and lower first-pass clearance than parent hydroxycinnamates. |
+| Syringic acid | 10742 | `COC1=CC(=CC(=C1O)OC)C(=O)O` | Grapes, olives, dates, acai, whole-grain dietary phenolic acid | Rapid oral bioavailability in free form; moderate plasma half-life with glucuronide/sulfate conjugation and renal clearance. |
+| Sesamin | 72307 | `C1[C@H]2[C@H](CO[C@@H]2C3=CC4=C(C=C3)OCO4)[C@H](O1)C5=CC6=C(C=C5)OCO6` | Sesame seeds and sesame oil; OTC standardized lignan supplements | Lipophilic (enhanced absorption with dietary fat); metabolized by CYP2C9 to catechol/monomethyl derivatives and excreted in bile/urine. |
+| Sesamolin | 101746 | `C1[C@H]2[C@H](CO[C@@H]2OC3=CC4=C(C=C3)OCO4)[C@H](O1)C5=CC6=C(C=C5)OCO6` | Sesame seeds and unrefined sesame oil | Lipid-dependent oral uptake; hydrolyzed/metabolized in liver and gut microbiota to sesamol and enterolignan intermediates. |
+| Enterolactone | 114739 | `C1[C@H]([C@@H](C(=O)O1)CC2=CC(=CC=C2)O)CC3=CC(=CC=C3)O` | Safe human colonic metabolite of dietary flaxseed, sesame, and rye lignans | Absorbed across colonic mucosa with enterohepatic recirculation; ~12-24 h Tmax post-flaxseed intake; circulates largely as glucuronide/sulfate conjugates. |
+| Enterodiol | 115089 | `C1=CC(=CC(=C1)O)C[C@@H](CO)[C@@H](CC2=CC(=CC=C2)O)CO` | Safe human colonic metabolite of flaxseed secoisolariciresinol diglucoside | Formed in colon (~8-20 h post-ingestion) before oxidation to enterolactone; well absorbed in colon with extensive phase II conjugation. |
+| (-)-Secoisolariciresinol | 65373 | `COC1=C(C=CC(=C1)C[C@@H](CO)[C@@H](CC2=CC(=C(C=C2)O)OC)CO)O` | Flaxseed (aglycone of SDG), OTC flax lignan supplements | Released from SDG by gut beta-glucosidases; modest intact systemic exposure as microbiota rapidly convert it to enterodiol and enterolactone. |
+| (-)-Matairesinol | 119205 | `COC1=C(C=CC(=C1)C[C@H]2COC(=O)[C@@H]2CC3=CC(=C(C=C3)O)OC)O` | Flaxseed, rye, sesame, whole grains | Absorbed in small intestine when free or converted in colon directly to enterolactone; undergoes glucuronidation and enterohepatic cycling. |
+| (+)-Pinoresinol | 73399 | `COC1=C(C=CC(=C1)[C@@H]2[C@H]3CO[C@@H]([C@H]3CO2)C4=CC(=C(C=C4)O)OC)O` | Extra-virgin olive oil, sesame seeds, flaxseed | Rapidly absorbed from lipid matrices (olive oil) with partial conversion by gut bacteria to lariciresinol and secoisolariciresinol. |
+| (+)-Lariciresinol | 332427 | `COC1=C(C=CC(=C1)C[C@H]2CO[C@@H]([C@H]2CO)C3=CC(=C(C=C3)O)OC)O` | Flaxseed, sesame, brassica vegetables, whole grains | Oral bioavailability exceeds secoisolariciresinol in humans; partially absorbed intact and partially biotransformed to enterolignans. |
+| Honokiol | 72303 | `C=CCC1=CC(=C(C=C1)O)C2=CC(=C(C=C2)O)CC=C` | *Magnolia officinalis* bark OTC dietary supplements | Lipophilic neolignan with improved oral uptake in lipid/emulsion carriers; crosses blood-brain barrier and undergoes hepatic glucuronidation. |
+| Schisandrin | 3001664 | `C[C@H]1CC2=CC(=C(C(=C2C3=C(C(=C(C=C3C[C@]1(C)O)OC)OC)OC)OC)OC)OC` | *Schisandra chinensis* fruit OTC adaptogen extracts | Rapid oral absorption (Tmax ~0.5-2 h); moderate oral bioavailability due to CYP3A4 first-pass metabolism and extensive demethylation/hydroxylation. |
