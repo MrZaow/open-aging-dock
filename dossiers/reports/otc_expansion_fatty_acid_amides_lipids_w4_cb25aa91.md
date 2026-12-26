@@ -1,0 +1,28 @@
+<!-- task_key=otc_expansion:fatty_acid_amides_lipids:w4 | type=otc_expansion | verdict=OTC_BATCH_READY | by=@MrZaow (gemini-flash) -->
+
+# OTC Expansion Wave 4 — Fatty Acid Amides & Pro-Resolving Lipids (`otc_expansion:fatty_acid_amides_lipids:w4`)
+
+## Curation Scope & Constraint Filtering
+- **Theme**: Endocannabinoid-like dietary lipid amides & specialized pro-resolving mediators (PEA, OEA, lipoxins).
+- **PubChem PUG REST Filtering**: All candidates were verified for `MW 180–560`, `RotB <= 9`, organic elements `{C,H,N,O,S,P,F,Cl,Br,I}` only, edible/OTC/endogenous safety, and absence of PAINS alerts (catechols, quinones, dyes, plasticizers, metals).
+- **Note on Canonical Long-Chain Prototypes**: Canonical C16–C22 straight-chain mediators fail the strict `max_rotb <= 9` constraint on PubChem (e.g., Palmitoylethanolamide `CID 4671`, `RotB=16`; Lipoxin B4 `CID 5280915`, `RotB=14`; Resolvin D1 `CID 44251266`, `RotB=14`; Resolvin E1 `CID 10473088`, `RotB=13`; 15-deoxy-Δ12,14-PGJ2 `CID 5311211`, `RotB=11`). Accordingly, this batch curates **15 compliant, constraint-verified** medium-chain N-acylethanolamines, polyunsaturated dietary alkamides/piperamides/vanillamides (rigidified by conjugated double/triple bonds or rings), endocannabinoid-tone phytocannabinoids/sesquiterpenes, and 5-LOX-to-lipoxin class-switching botanicals.
+
+## Verified Molecule Table (n = 15)
+
+| Name | PubChem_CID | SMILES | Source | Oral_PK_Note |
+| :--- | :--- | :--- | :--- | :--- |
+| N-Octanoylethanolamine | 559169 | `CCCCCCCC(=O)NCCO` | Medium-chain C8:0 N-acylethanolamine (endogenous PEA/OEA analog; babassu/coconut lipid amide) | MW 187.28, RotB 8, XLogP 1.9, TPSA 49.3; high passive gut permeability, rapid FAAH/NAAA hydrolysis unless lipid-formulated |
+| Dodeca-2E,4E,8Z,10Z-tetraenoic acid isobutylamide | 11413953 | `C/C=C\C=C/CC/C=C/C=C/C(=O)NCC(C)C` | *Echinacea purpurea* / *E. angustifolia* root OTC extract (CB2 agonist alkylamide) | MW 247.38, RotB 8, XLogP 4.2, TPSA 29.1; rapid oral absorption via Caco-2 passive diffusion, hepatic CYP2E1/CYP1A2 oxidation |
+| Spilanthol | 5353001 | `C/C=C/C=C\CC/C=C/C(=O)NCC(C)C` | *Acmella oleracea* (jambu / paracress) culinary herb & OTC extract | MW 221.34, RotB 7, XLogP 3.6, TPSA 29.1; rapid buccal/intestinal absorption, crosses BBB, hepatic microsomal hydroxylation |
+| Pellitorine | 5318516 | `CCCCC/C=C/C=C/C(=O)NCC(C)C` | *Anacyclus pyrethrum* & *Piper nigrum* (black pepper) dietary alkamide | MW 223.35, RotB 8, XLogP 4.4, TPSA 29.1; good oral/Caco-2 permeability, moderate first-pass CYP metabolism |
+| Hydroxy-alpha-sanshool | 10084135 | `C/C=C/C=C/C=C\CC/C=C/C(=O)NCC(C)(C)O` | *Zanthoxylum bungeanum* (Sichuan pepper) culinary spice & extract | MW 263.37, RotB 8, XLogP 2.8, TPSA 49.3; rapid oral absorption (Tmax ~30–60 min), moderate plasma half-life |
+| Alpha-sanshool | 6440935 | `C/C=C/C=C/C=C\CC/C=C/C(=O)NCC(C)C` | *Zanthoxylum* spp. (Sichuan pepper) dietary polyunsaturated N-isobutylamide | MW 247.38, RotB 8, XLogP 4.2, TPSA 29.1; well absorbed in small intestine, lipophilic distribution with hepatic conjugation |
+| Anacyclin | 5281131 | `CCCC#CC#CCC/C=C/C=C/C(=O)NCC(C)C` | *Anacyclus pyrethrum* (pellitory) root dietary diyne-diene alkamide | MW 271.40, RotB 8, XLogP 4.7, TPSA 29.1; high membrane permeability, low aqueous solubility improved by co-ingested dietary fats |
+| Capsaicin | 1548943 | `CC(C)/C=C/CCCCC(=O)NCC1=CC(=C(C=C1)O)OC` | *Capsicum annuum* / chili pepper OTC supplement (TRPV1 vanillyl lipid amide) | MW 305.40, RotB 9, XLogP 3.6, TPSA 58.6; ~50–90% passive GI absorption, extensive first-pass hepatic hydrolysis & glucuronidation |
+| Piperine | 638024 | `C1CCN(CC1)C(=O)/C=C/C=C/C2=CC3=C(C=C2)OCO3` | *Piper nigrum* (black pepper) OTC bioenhancer & FAAH/TRPV1 modulator | MW 285.34, RotB 3, XLogP 3.5, TPSA 38.8; high oral absorption (~90%+), inhibits CYP3A4/P-gp & slows glucuronidation of co-actives |
+| Pipernonaline | 9974595 | `C1CCN(CC1)C(=O)/C=C/CCCC/C=C/C2=CC3=C(C=C2)OCO3` | *Piper longum* (long pepper) fruit dietary lipid piperamide | MW 341.40, RotB 7, XLogP 4.8, TPSA 38.8; lipophilic passive absorption enhanced by lipid carriers, hepatic CYP metabolism |
+| Cannabidiol | 644019 | `CCCCCC1=CC(=C(C(=C1)O)[C@@H]2C=C(CC[C@H]2C(=C)C)C)O` | *Cannabis sativa* (hemp) OTC phytocannabinoid (FAAH inhibitor elevating PEA/OEA/AEA) | MW 314.50, RotB 6, XLogP 6.5, TPSA 40.5; low fasted oral bioavailability (~6–10%), boosted 3–4× with high-fat meal via lymphatic uptake |
+| Cannabigerol | 5315659 | `CCCCCC1=CC(=C(C(=C1)O)C/C=C(\C)/CCC=C(C)C)O` | *Cannabis sativa* (hemp) OTC phytocannabinoid (CB1/CB2 partial agonist) | MW 316.50, RotB 9, XLogP 7.4, TPSA 40.5; very lipophilic, lipid/MCT emulsion required for oral lymphatic absorption & CYP2C9/2J2 clearance |
+| Beta-caryophyllene | 5281515 | `C/C/1=C\CCC(=C)[C@H]2CC([C@@H]2CC1)(C)C` | Black pepper, clove, copaiba & hemp dietary sesquiterpene (selective CB2 agonist) | MW 204.35, RotB 0, XLogP 4.4, TPSA 0.0; volatile lipophile, ~15–30% oral bioavailability improved via softgels/cyclodextrin complexes |
+| Magnolol | 72300 | `C=CCC1=CC(=C(C=C1)O)C2=C(C=CC(=C2)CC=C)O` | *Magnolia officinalis* bark OTC extract (CB2 agonist & COX/LOX modulator) | MW 266.30, RotB 5, XLogP 5.0, TPSA 40.5; ~5–10% parent oral bioavailability due to rapid UGT glucuronidation and enterohepatic cycling |
+| Acetyl-11-keto-beta-boswellic acid | 11168203 | `C[C@@H]1CC[C@@]2(CC[C@@]3(C(=CC(=O)[C@H]4[C@]3(CC[C@@H]5[C@@]4(CC[C@H]([C@]5(C)C(=O)O)OC(=O)C)C)C)[C@@H]2[C@H]1C)C)C` | *Boswellia serrata* OTC gum resin (5-LOX-to-lipoxin SPM class-switcher) | MW 512.70, RotB 3, XLogP 7.2, TPSA 80.7; poor fasted aqueous solubility, 3–5× higher oral AUC with food or phospholipid phytosomes |
