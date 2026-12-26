@@ -1734,5 +1734,458 @@
         "rationale": "O-methylation caps phenolic OH hydrogen-bond donor"
       }
     }
+  },
+  "cd38_OTCC_10429214": {
+    "id": "cd38_OTCC_10429214",
+    "target_id": "cd38",
+    "mol_id": "OTCC_10429214",
+    "name": "Dioxinodehydroeckol",
+    "smiles": "Oc1cc(O)c2oc3cc(O)c4oc5cc(O)cc(O)c5oc4c3oc2c1",
+    "schema_version": 2,
+    "enriched_at_utc": "2026-12-26T19:37:26.600477+00:00",
+    "admet": {
+      "ph74_smiles": "Oc1cc(O)c2oc3cc(O)c4oc5cc(O)cc(O)c5oc4c3oc2c1",
+      "formal_charge": 0,
+      "ionization_note": "neutre",
+      "mw": 370.27,
+      "wlogp": 4.32,
+      "tpsa": 153.71,
+      "hbd": 5,
+      "hba": 9,
+      "rotb": 0,
+      "fsp3": 0.0,
+      "qed": 0.1979,
+      "sa_score": 3.31,
+      "lipinski_violations": 0,
+      "veber_ok": false,
+      "pfizer_3_75_flag": false,
+      "esol_logs": -5.46,
+      "solubility_class": "Mod\u00e9r\u00e9ment soluble",
+      "gi_absorption_ok": false,
+      "bbb_penetrant": false,
+      "bbb_note": "NON (TPSA=153.7>90)",
+      "herg_risk": "MOD\u00c9R\u00c9",
+      "cyp_risk": "MOD\u00c9R\u00c9",
+      "pains": [],
+      "brenk": [
+        "Polycyclic_aromatic_hydrocarbon_2",
+        "Polycyclic_aromatic_hydrocarbon_3"
+      ],
+      "nih": [
+        "gte_5_phenolic_OH",
+        "linear_polycyclic_aromatic_I"
+      ],
+      "chembl_radar": {
+        "ok": true,
+        "n_found": 1,
+        "cousins": [
+          {
+            "chembl_id": "CHEMBL559870",
+            "name": "DIOXINODEHYDROECKOL",
+            "similarity": 100.0,
+            "offtargets_lt_100nm": []
+          }
+        ]
+      }
+    },
+    "selectivity": {
+      "on_target_id": "cd38",
+      "on_target_kcal": -11.069,
+      "best_offtarget_id": "sirt1",
+      "best_offtarget_label": "SIRT1 (NAD+)",
+      "best_offtarget_kcal": -9.874,
+      "selectivity_delta_kcal": -1.2,
+      "scores": {
+        "bst1": {
+          "kind": "offtarget",
+          "label": "BST-1 / CD157 (paralog CD38)",
+          "affinity_kcal": -9.257
+        },
+        "sirt1": {
+          "kind": "offtarget",
+          "label": "SIRT1 (NAD+)",
+          "affinity_kcal": -9.874
+        },
+        "parp1": {
+          "kind": "offtarget",
+          "label": "PARP-1 (NAD+)",
+          "affinity_kcal": -8.691
+        },
+        "p38a": {
+          "kind": "offtarget",
+          "label": "p38\u03b1 MAPK (MAPK14)",
+          "affinity_kcal": -8.611
+        },
+        "nlrp3": {
+          "kind": "aging",
+          "label": "NLRP3",
+          "affinity_kcal": -8.355
+        },
+        "cd38": {
+          "kind": "aging",
+          "label": "CD38",
+          "affinity_kcal": -11.069
+        },
+        "15pgdh": {
+          "kind": "aging",
+          "label": "15-PGDH",
+          "affinity_kcal": -7.576
+        },
+        "nnmt": {
+          "kind": "aging",
+          "label": "NNMT",
+          "affinity_kcal": 21.521
+        },
+        "sirt2": {
+          "kind": "aging",
+          "label": "SIRT2",
+          "affinity_kcal": -7.994
+        }
+      }
+    },
+    "retrosynthesis": {
+      "status": "no_simple_disconnection",
+      "n_steps": 3,
+      "route_fr": "Synth\u00e8se multi-\u00e9tapes (pas de coupure amide / SNAr / Suzuki directe)",
+      "route_en": "Multi-step synthesis (no direct amide / SNAr / Suzuki disconnection)",
+      "pubchem_cid": 77282922,
+      "cas": "",
+      "has_vendors": false,
+      "top_vendors": [],
+      "vendors_url": "https://pubchem.ncbi.nlm.nih.gov/compound/77282922#section=Chemical-Vendors",
+      "building_blocks": []
+    },
+    "sourcing": {
+      "in_stock": false,
+      "pubchem_cid": 77282922,
+      "cas": "",
+      "top_vendors": [],
+      "vendors_url": "https://pubchem.ncbi.nlm.nih.gov/compound/77282922#section=Chemical-Vendors"
+    },
+    "scoring": {
+      "vina_kcal": -11.069,
+      "vinardo_kcal": -7.437,
+      "dual_consensus_kcal": -9.25,
+      "n_heavy_atoms": 27,
+      "le": 0.41,
+      "lle": 3.8
+    },
+    "sar_panel": {
+      "analogs": [
+        {
+          "id": "SAR_aryl_F_5",
+          "pubchem_cid": 0,
+          "smiles": "Oc1cc(O)c2oc3c(oc2c1)c(O)cc1oc2c(O)cc(O)c(F)c2oc13",
+          "inchi_key": "OOZPJZSATZHPIT-UHFFFAOYSA-N",
+          "tanimoto_to_lead": 0.759,
+          "origin": "RDKit-aryl_F",
+          "role": "sar_analog",
+          "vina_kcal": -11.426,
+          "vinardo_kcal": -7.546,
+          "le": 0.408,
+          "cas": "",
+          "has_vendors": false,
+          "top_vendors": [],
+          "vendors_url": ""
+        },
+        {
+          "id": "SAR_aryl_F_1",
+          "pubchem_cid": 0,
+          "smiles": "Oc1cc(O)c2oc3c(oc2c1)c(O)cc1oc2c(O)c(F)c(O)cc2oc13",
+          "inchi_key": "YCACEJOBBTVJRY-UHFFFAOYSA-N",
+          "tanimoto_to_lead": 0.733,
+          "origin": "RDKit-aryl_F",
+          "role": "sar_analog",
+          "vina_kcal": -11.384,
+          "vinardo_kcal": -7.546,
+          "le": 0.407,
+          "cas": "",
+          "has_vendors": false,
+          "top_vendors": [],
+          "vendors_url": ""
+        },
+        {
+          "id": "SAR_aryl_F_3",
+          "pubchem_cid": 0,
+          "smiles": "Oc1cc(O)c2oc3cc(O)c4oc5c(F)c(O)cc(O)c5oc4c3oc2c1",
+          "inchi_key": "FNPUSUZOWOSFGQ-UHFFFAOYSA-N",
+          "tanimoto_to_lead": 0.759,
+          "origin": "RDKit-aryl_F",
+          "role": "sar_analog",
+          "vina_kcal": -11.352,
+          "vinardo_kcal": -7.496,
+          "le": 0.405,
+          "cas": "",
+          "has_vendors": false,
+          "top_vendors": [],
+          "vendors_url": ""
+        },
+        {
+          "id": "SAR_aryl_Me_6",
+          "pubchem_cid": 0,
+          "smiles": "Cc1c(O)cc2oc3c(cc(O)c4oc5cc(O)cc(O)c5oc43)oc2c1O",
+          "inchi_key": "SIPBIIWPMJUYKD-UHFFFAOYSA-N",
+          "tanimoto_to_lead": 0.733,
+          "origin": "RDKit-aryl_Me",
+          "role": "sar_analog",
+          "vina_kcal": -11.249,
+          "vinardo_kcal": -7.148,
+          "le": 0.402,
+          "cas": "",
+          "has_vendors": false,
+          "top_vendors": [],
+          "vendors_url": ""
+        }
+      ],
+      "negative_control": {
+        "id": "NEG_O_methyl_phenol_blocker",
+        "role": "negative_control",
+        "smiles": "COc1cc(O)c2oc3cc(O)c4oc5cc(O)cc(O)c5oc4c3oc2c1",
+        "vina_kcal": -10.505,
+        "delta_vina_kcal": 0.56,
+        "le": 0.375,
+        "pubchem_cid": 0,
+        "cas": "",
+        "has_vendors": false,
+        "origin": "RDKit-O_methyl_phenol_blocker",
+        "rationale": "O-methylation caps phenolic OH hydrogen-bond donor"
+      }
+    }
+  },
+  "hsd11b1_OTCC_452967": {
+    "id": "hsd11b1_OTCC_452967",
+    "target_id": "hsd11b1",
+    "mol_id": "OTCC_452967",
+    "name": "Steviol",
+    "smiles": "C=C1C[C@@]23CC[C@H]4[C@@](C)(CCC[C@@]4(C)C(=O)O)[C@@H]2CC[C@]1(O)C3",
+    "schema_version": 2,
+    "enriched_at_utc": "2026-12-26T19:38:53.607582+00:00",
+    "admet": {
+      "ph74_smiles": "C=C1C[C@@]23CC[C@H]4[C@@](C)(CCC[C@@]4(C)C(=O)[O-])[C@@H]2CC[C@]1(O)C3",
+      "formal_charge": -1,
+      "ionization_note": "COO- (pKa ~4.2)",
+      "mw": 318.46,
+      "wlogp": 4.16,
+      "tpsa": 57.53,
+      "hbd": 2,
+      "hba": 2,
+      "rotb": 1,
+      "fsp3": 0.85,
+      "qed": 0.7139,
+      "sa_score": 5.63,
+      "lipinski_violations": 0,
+      "veber_ok": true,
+      "pfizer_3_75_flag": true,
+      "esol_logs": -4.37,
+      "solubility_class": "Mod\u00e9r\u00e9ment soluble",
+      "gi_absorption_ok": true,
+      "bbb_penetrant": true,
+      "bbb_note": "OUI (cerveau possible)",
+      "herg_risk": "MOD\u00c9R\u00c9",
+      "cyp_risk": "MOD\u00c9R\u00c9",
+      "pains": [],
+      "brenk": [
+        "isolated_alkene"
+      ],
+      "nih": [],
+      "chembl_radar": {
+        "ok": true,
+        "n_found": 3,
+        "cousins": [
+          {
+            "chembl_id": "CHEMBL1331260",
+            "name": "CHEMBL1331260",
+            "similarity": 100.0,
+            "offtargets_lt_100nm": []
+          },
+          {
+            "chembl_id": "CHEMBL463996",
+            "name": "STEVIOL",
+            "similarity": 100.0,
+            "offtargets_lt_100nm": []
+          },
+          {
+            "chembl_id": "CHEMBL4282487",
+            "name": "CHEMBL4282487",
+            "similarity": 73.5,
+            "offtargets_lt_100nm": []
+          }
+        ]
+      }
+    },
+    "selectivity": {
+      "on_target_id": "hsd11b1",
+      "on_target_kcal": -10.217,
+      "best_offtarget_id": "sirt1",
+      "best_offtarget_label": "SIRT1 (NAD+)",
+      "best_offtarget_kcal": -10.548,
+      "selectivity_delta_kcal": 0.33,
+      "scores": {
+        "p38a": {
+          "kind": "offtarget",
+          "label": "p38\u03b1 MAPK (MAPK14)",
+          "affinity_kcal": -7.93
+        },
+        "bst1": {
+          "kind": "offtarget",
+          "label": "BST-1 / CD157 (paralog CD38)",
+          "affinity_kcal": -9.742
+        },
+        "parp1": {
+          "kind": "offtarget",
+          "label": "PARP-1 (NAD+)",
+          "affinity_kcal": -7.468
+        },
+        "sirt1": {
+          "kind": "offtarget",
+          "label": "SIRT1 (NAD+)",
+          "affinity_kcal": -10.548
+        },
+        "nlrp3": {
+          "kind": "aging",
+          "label": "NLRP3",
+          "affinity_kcal": -8.169
+        },
+        "cd38": {
+          "kind": "aging",
+          "label": "CD38",
+          "affinity_kcal": -7.845
+        },
+        "15pgdh": {
+          "kind": "aging",
+          "label": "15-PGDH",
+          "affinity_kcal": -4.986
+        },
+        "nnmt": {
+          "kind": "aging",
+          "label": "NNMT",
+          "affinity_kcal": 7.335
+        },
+        "hsd11b1": {
+          "kind": "aging",
+          "label": "HSD11B1",
+          "affinity_kcal": -10.217
+        },
+        "sirt2": {
+          "kind": "aging",
+          "label": "SIRT2",
+          "affinity_kcal": -7.699
+        }
+      }
+    },
+    "retrosynthesis": {
+      "status": "in_stock_whole_molecule",
+      "n_steps": 0,
+      "route_fr": "Disponible tel quel sur catalogue commercial (aucune synth\u00e8se requise)",
+      "route_en": "Available as whole catalog compound (no custom synthesis required)",
+      "pubchem_cid": 452967,
+      "cas": "471-80-7",
+      "has_vendors": true,
+      "top_vendors": [
+        "PubChem"
+      ],
+      "vendors_url": "https://pubchem.ncbi.nlm.nih.gov/compound/452967#section=Chemical-Vendors",
+      "building_blocks": [
+        {
+          "smiles": "C=C1C[C@@]23CC[C@H]4[C@@](C)(CCC[C@@]4(C)C(=O)O)[C@@H]2CC[C@]1(O)C3",
+          "pubchem_cid": 452967,
+          "cas": "471-80-7",
+          "inchikey": "QFVOYBUQQBFCRH-VQSWZGCSSA-N",
+          "iupac_name": "(1R,4S,5R,9S,10R,13S)-13-hydroxy-5,9-dimethyl-14-methylidenetetracyclo[11.2.1.01,10.04,9]hexadecane-5-carboxylic acid",
+          "has_vendors": true,
+          "vendor_count": 1,
+          "top_vendors": [
+            "PubChem"
+          ],
+          "vendors_url": "https://pubchem.ncbi.nlm.nih.gov/compound/452967#section=Chemical-Vendors"
+        }
+      ]
+    },
+    "sourcing": {
+      "in_stock": true,
+      "pubchem_cid": 452967,
+      "cas": "471-80-7",
+      "top_vendors": [
+        "PubChem"
+      ],
+      "vendors_url": "https://pubchem.ncbi.nlm.nih.gov/compound/452967#section=Chemical-Vendors"
+    },
+    "scoring": {
+      "vina_kcal": -10.217,
+      "vinardo_kcal": -6.892,
+      "dual_consensus_kcal": -8.55,
+      "n_heavy_atoms": 23,
+      "le": 0.444,
+      "lle": 3.33
+    },
+    "sar_panel": {
+      "analogs": [
+        {
+          "id": "CID_99514",
+          "pubchem_cid": 314424,
+          "smiles": "CC12CCC3C(CCC4C(C)(C(=O)O)CCCC34C)(CC1=O)C2",
+          "inchi_key": "KFVUFODCZDRVSS-UHFFFAOYSA-N",
+          "tanimoto_to_lead": 0.646,
+          "origin": "PubChem-2D",
+          "role": "sar_analog",
+          "vina_kcal": -10.196,
+          "vinardo_kcal": -6.064,
+          "le": 0.443,
+          "cas": "",
+          "has_vendors": true,
+          "top_vendors": [
+            "PubChem"
+          ],
+          "vendors_url": "https://pubchem.ncbi.nlm.nih.gov/compound/314424#section=Chemical-Vendors"
+        },
+        {
+          "id": "CID_73062",
+          "pubchem_cid": 433869,
+          "smiles": "C=C1CC23CCC4C(C)(C(=O)O)CCCC4(C)C2CCC1C3",
+          "inchi_key": "NIKHGUQULKYIGE-UHFFFAOYSA-N",
+          "tanimoto_to_lead": 0.62,
+          "origin": "PubChem-2D",
+          "role": "sar_analog",
+          "vina_kcal": -9.676,
+          "vinardo_kcal": -6.192,
+          "le": 0.44,
+          "cas": "",
+          "has_vendors": true,
+          "top_vendors": [
+            "PubChem"
+          ],
+          "vendors_url": "https://pubchem.ncbi.nlm.nih.gov/compound/433869#section=Chemical-Vendors"
+        },
+        {
+          "id": "CID_440914",
+          "pubchem_cid": 5253706,
+          "smiles": "C=C1CC23CC1(O)CCC2C1(C)CCCC(C)(C(=O)O)C1C3C(=O)O",
+          "inchi_key": "CZEMYYICWZPENF-UHFFFAOYSA-N",
+          "tanimoto_to_lead": 0.608,
+          "origin": "PubChem-2D",
+          "role": "sar_analog",
+          "vina_kcal": -9.041,
+          "vinardo_kcal": -3.664,
+          "le": 0.362,
+          "cas": "",
+          "has_vendors": false,
+          "top_vendors": [],
+          "vendors_url": "https://pubchem.ncbi.nlm.nih.gov/compound/5253706#section=Chemical-Vendors"
+        }
+      ],
+      "negative_control": {
+        "id": "NEG_tBu_ester_COOH",
+        "role": "negative_control",
+        "smiles": "C=C1C[C@@]23CC[C@H]4[C@@](C)(CCC[C@@]4(C)C(=O)OC(C)(C)C)[C@@H]2CC[C@]1(O)C3",
+        "vina_kcal": -9.075,
+        "delta_vina_kcal": 1.14,
+        "le": 0.336,
+        "pubchem_cid": 0,
+        "cas": "",
+        "has_vendors": false,
+        "origin": "RDKit-tBu_ester_COOH",
+        "rationale": "tert-Butyl ester masks catalytic -COOH H-bond/salt-bridge interaction"
+      }
+    }
   }
 }
