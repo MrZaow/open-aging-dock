@@ -496,7 +496,7 @@ _COMMON_CSS = r"""    :root {
     .join-options.open { display:flex; }
     .handle-input { background:var(--surface); border:1px solid var(--border-strong); color:var(--text); border-radius:8px; padding:8px 12px; font-size:14px; min-width:210px; flex:0 1 260px; }
     .handle-input:focus { outline:none; border-color:var(--accent); background:var(--card); }
-    .opt-select { background:var(--surface); border:1px solid var(--border-strong); color:var(--text); border-radius:8px; padding:7px 11px; font-size:13.5px; font-weight:600; cursor:pointer; }
+    .opt-select { background:var(--surface); border:1px solid var(--border-strong); color:var(--text); border-radius:8px; padding:6px 10px; font-size:13.5px; font-weight:600; cursor:pointer; white-space:nowrap; flex-shrink:0; height:36px; line-height:1.2; }
     .os-switch { background:none; border:0; color:var(--accent-dark); cursor:pointer; font-size:13.5px; font-weight:600; padding:0; text-decoration:underline; }
     .reassure-3 { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; margin-bottom:24px; }
     .trust-strip { font-size:13.5px; color:var(--muted); background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:12px 16px; margin:0 0 32px; line-height:1.55; }
@@ -944,7 +944,6 @@ def _render_head(title: str, desc: str, canonical: str, og_type: str = "website"
         '\n  <script>if(/[?&](target|mol)=/.test(location.search))location.replace("targets.html"+location.search);</script>'
         if redirect_query else ""
     )
-    tdmol = '\n  <script src="https://3Dmol.org/build/3Dmol-min.js"></script>' if need_3dmol else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -963,8 +962,9 @@ def _render_head(title: str, desc: str, canonical: str, og_type: str = "website"
   <meta name="twitter:image" content="https://openaginglab.org/og-image.jpg" />{redir}
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />{tdmol}
-  <script src="site_data.js"></script>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" /></noscript>
   <style>
 {_COMMON_CSS}
   </style>
@@ -981,7 +981,7 @@ def _build_index_html() -> str:
         redirect_query=True,
     )
     return head + "\n<body>\n" + _render_nav("home") + r"""
-  <div class="wrap">
+  <main class="wrap">
     <section class="hero-home">
       <button type="button" class="live-pill" id="liveBadge" onclick="toggleLivePanel()">
         <span class="live-dot idle" id="liveDot"></span>
@@ -1099,9 +1099,9 @@ def _build_index_html() -> str:
       </div>
     </section>
 """ + _render_footer() + r"""
-  </div>
+  </main>
 
-<script src="site_data.js"></script>
+<script src="site_data_lite.js"></script>
 <script>
 """ + _COMMON_JS + r"""
 const I18N = mergeI18n({
@@ -1583,6 +1583,7 @@ def _build_results_html() -> str:
 
 """ + _render_dossier_modal() + r"""
 
+<script src="site_data_results.js"></script>
 <script>
 """ + _COMMON_JS + r"""
 const I18N = mergeI18n({
@@ -2432,6 +2433,8 @@ def _build_targets_html() -> str:
 
 """ + _render_dossier_modal() + r"""
 
+<script src="https://cdn.jsdelivr.net/npm/3dmol@2.4.2/build/3Dmol-min.js" onerror="var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/3Dmol/2.4.2/3Dmol-min.js';document.head.appendChild(s);"></script>
+<script src="site_data.js"></script>
 <script>
 """ + _COMMON_JS + r"""
 let activeTargetIdx = 0;
@@ -2914,6 +2917,12 @@ function selectTarget(idx, requestedMol = "") {
 
 function ensureViewer() {
   const el = document.getElementById("viewer3d");
+  if (!el) return null;
+  if (typeof $3Dmol === "undefined") {
+    const fr = (activeLang === "fr");
+    el.innerHTML = `<div style="display:flex;align-items:center;justify-content:center;height:100%;padding:24px;text-align:center;color:var(--muted);font-size:14px;line-height:1.5">${fr ? "Le moteur 3D externe est temporairement indisponible. Vous pouvez télécharger le Pack Labo (.zip) pour ouvrir la structure dans PyMOL." : "The external 3D viewer library is temporarily unavailable. You can download the Lab Pack (.zip) to inspect the structure in PyMOL."}</div>`;
+    return null;
+  }
   if (!viewer) {
     viewer = $3Dmol.createViewer(el, { backgroundColor: "#F3F7F6" });
     el.addEventListener("wheel", (e) => {
@@ -2932,14 +2941,16 @@ function ensureViewer() {
 }
 
 function renderReceptorOnly(trg) {
-  ensureViewer();
-  viewer.clear();
-  const rec = DATA.receptors[trg.target_id];
-  if (rec) {
-    viewer.addModel(rec, "pdb");
-    viewer.setStyle({}, { cartoon: { color: "spectrum", opacity: 0.85 } });
-    viewer.zoomTo({ within: { distance: 12, sel: { x: trg.box.center_x, y: trg.box.center_y, z: trg.box.center_z } } });
-    viewer.render();
+  const v = ensureViewer();
+  if (v) {
+    v.clear();
+    const rec = DATA.receptors[trg.target_id];
+    if (rec) {
+      v.addModel(rec, "pdb");
+      v.setStyle({}, { cartoon: { color: "spectrum", opacity: 0.85 } });
+      v.zoomTo({ within: { distance: 12, sel: { x: trg.box.center_x, y: trg.box.center_y, z: trg.box.center_z } } });
+      v.render();
+    }
   }
   document.getElementById("poseMeta").textContent = t("noPoseTarget");
 }
@@ -3073,17 +3084,19 @@ function showPose(tid, poseId, fromUser = false) {
   document.querySelectorAll("#hitsBody tr").forEach(tr => {
     tr.classList.toggle("selected", tr.getAttribute("data-row-id") === poseId);
   });
-  ensureViewer();
-  viewer.clear();
-  const mRec = viewer.addModel(rec, "pdb");
-  viewer.setStyle({ model: mRec }, { cartoon: { color: "#5F7D8A", opacity: 0.72 } });
-  const mLig = viewer.addModel(parsed.pdb, "pdb");
-  viewer.setStyle({ model: mRec, within: { distance: 4.5, sel: { model: mLig } } }, { cartoon: { color: "#475569", opacity: 0.78 }, stick: { colorscheme: "Jmol", radius: 0.12 } });
-  viewer.setStyle({ model: mRec, resn: ["NAD", "ADP", "ZN", "NA7", "HSX"] }, { stick: { colorscheme: "orangeCarbon", radius: 0.17 } });
-  viewer.setStyle({ model: mLig }, { stick: { color: "#059669", radius: 0.25 }, sphere: { color: "#059669", scale: 0.30 } });
-  viewer.zoomTo({ model: mLig }, 450);
-  viewer.zoom(0.85, 450);
-  viewer.render();
+  const v = ensureViewer();
+  if (v) {
+    v.clear();
+    const mRec = v.addModel(rec, "pdb");
+    v.setStyle({ model: mRec }, { cartoon: { color: "#5F7D8A", opacity: 0.72 } });
+    const mLig = v.addModel(parsed.pdb, "pdb");
+    v.setStyle({ model: mRec, within: { distance: 4.5, sel: { model: mLig } } }, { cartoon: { color: "#475569", opacity: 0.78 }, stick: { colorscheme: "Jmol", radius: 0.12 } });
+    v.setStyle({ model: mRec, resn: ["NAD", "ADP", "ZN", "NA7", "HSX"] }, { stick: { colorscheme: "orangeCarbon", radius: 0.17 } });
+    v.setStyle({ model: mLig }, { stick: { color: "#059669", radius: 0.25 }, sphere: { color: "#059669", scale: 0.30 } });
+    v.zoomTo({ model: mLig }, 450);
+    v.zoom(0.85, 450);
+    v.render();
+  }
 
   const fr = (activeLang === "fr");
   const scoreVal = Number(row.consensus_kcal ?? row.score_kcal ?? 0);
@@ -3585,6 +3598,7 @@ def _build_method_html() -> str:
 """ + _render_footer() + r"""
   </main>
 
+<script src="site_data_lite.js"></script>
 <script>
 """ + _COMMON_JS + r"""
 const I18N = mergeI18n({
@@ -3937,6 +3951,7 @@ def _build_join_html() -> str:
 """ + _render_footer() + r"""
   </main>
 
+<script src="site_data_lite.js"></script>
 <script>
 """ + _COMMON_JS + r"""
 const selectedRes = { cpu: false, gpu: false, ai: false };
@@ -4081,7 +4096,10 @@ function renderJoinBox() {
   const lvlSel = document.getElementById("joinLevelSelect");
   const lvl = lvlSel ? lvlSel.value : "balanced";
   const hasHardware = Boolean(selectedRes.cpu || selectedRes.gpu);
-  if (lvlSel) lvlSel.style.display = hasHardware ? "inline-block" : "none";
+  if (lvlSel) {
+    lvlSel.style.display = hasHardware ? "inline-block" : "none";
+    lvlSel.setAttribute("aria-label", fr ? "Intensité" : "Intensity");
+  }
 
   document.querySelectorAll(".res-chip[data-res]").forEach(el => {
     const k = el.getAttribute("data-res");

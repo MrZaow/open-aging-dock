@@ -827,6 +827,48 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
     (DOCS_DIR / "data.json").write_text(json.dumps(payload), encoding="utf-8")
     (DOCS_DIR / "site_data.js").write_text("window.OAD_DATA = " + json.dumps(payload) + ";\n", encoding="utf-8")
 
+    # Lightweight per-page bundles so homepage/method/join never load 22 MB of 3D poses/receptors/dossiers.
+    lite_payload = {
+        "generated_at_utc": payload["generated_at_utc"],
+        "summary": payload["summary"],
+        "supplements_atlas": payload["supplements_atlas"],
+        "contributors": payload["contributors"],
+    }
+    (DOCS_DIR / "site_data_lite.js").write_text(
+        "window.OAD_DATA = " + json.dumps(lite_payload, separators=(",", ":")) + ";\n",
+        encoding="utf-8",
+    )
+
+    needed_pearl_ids = {"15pgdh_BROAD_02565"} | set(finalist_enrichment_map.keys())
+    for _grp in ("promoted_finalists", "watchlist"):
+        for _item in (boltz2_summary.get(_grp) or []):
+            if _item.get("id"):
+                needed_pearl_ids.add(_item["id"])
+    slim_targets = [
+        {
+            "target_id": t["target_id"],
+            "id": t.get("id", t["target_id"]),
+            "milestone_stage": t.get("milestone_stage", 0),
+            "pearls": [p for p in (t.get("pearls") or []) if p.get("id") in needed_pearl_ids],
+        }
+        for t in targets_out
+    ]
+    results_payload = {
+        "generated_at_utc": payload["generated_at_utc"],
+        "summary": payload["summary"],
+        "repurposing": repurposing_stats,
+        "boltz2_summary": boltz2_summary,
+        "finalist_enrichment": finalist_enrichment_map,
+        "purchasable_hits": purchasable_hits,
+        "lab_packs": lab_packs,
+        "wetlab_ledger": wetlab_ledger,
+        "targets": slim_targets,
+    }
+    (DOCS_DIR / "site_data_results.js").write_text(
+        "window.OAD_DATA = " + json.dumps(results_payload, separators=(",", ":")) + ";\n",
+        encoding="utf-8",
+    )
+
     # Export lightweight unaudited PASS_PEARL queue balanced round-robin across validated targets
     unaudited_by_target: dict[str, list[dict]] = {}
     audited_counts_by_target: dict[str, int] = {}
