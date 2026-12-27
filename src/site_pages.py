@@ -1039,12 +1039,12 @@ def _build_index_html() -> str:
     <section class="hero-home">
       <button type="button" class="live-pill" id="liveBadge" onclick="toggleLivePanel()">
         <span class="live-dot idle" id="liveDot"></span>
-        <span id="liveBadgeText" data-i18n="heroBadgeFallback">44 supplements · 14 generics · 20 queued</span>
+        <span id="liveBadgeText" data-i18n="heroBadgeFallback">45 supplements · 14 generics · 19 queued</span>
       </button>
       <h1 data-i18n-html="homeTitle">Longevity:<br><em>proof over hype.</em></h1>
-      <p class="hero-sub" data-i18n="homeSub">Independent, open-source, ad-free guide grading 58 supplements and off-patent generics by human clinical trials, liver absorption, and safety alerts.</p>
+      <p class="hero-sub" data-i18n="homeSub">Independent, open-source, ad-free guide grading 59 supplements and off-patent generics by human clinical trials, liver absorption, and safety alerts.</p>
       <div class="hero-cta-row">
-        <a class="btn-primary" href="supplements.html" data-i18n="heroCtaSupps">Explore 44 supplements →</a>
+        <a class="btn-primary" href="supplements.html" data-i18n="heroCtaSupps">Explore 45 supplements →</a>
         <a class="btn-secondary" href="generics.html" data-i18n="heroCtaGenerics">View 14 generics (Rx)</a>
       </div>
     </section>
@@ -1075,11 +1075,11 @@ def _build_index_html() -> str:
       <a class="pillar-card" href="supplements.html">
         <div class="pillar-top">
           <span class="pillar-eyebrow" data-i18n="p1Eye">Over-the-counter</span>
-          <span class="tier-pill t1" id="p1Count">44</span>
+          <span class="tier-pill t1" id="p1Count">45</span>
         </div>
         <h2 data-i18n="p1Title">Supplements (OTC)</h2>
         <p data-i18n="p1Desc">Vitamin D standard vs liver-blocked polyphenols and hepatotoxicity flags.</p>
-        <span class="pillar-cta" data-i18n="p1Cta">Browse 44 supplements →</span>
+        <span class="pillar-cta" data-i18n="p1Cta">Browse 45 supplements →</span>
       </a>
       <a class="pillar-card" href="generics.html">
         <div class="pillar-top">
@@ -1108,7 +1108,7 @@ def _build_index_html() -> str:
       </div>
       <div class="contrast-3" id="contrastGrid"></div>
       <div style="margin-top:16px;text-align:right">
-        <a class="sec-link" href="supplements.html" data-i18n="exMore">See all 44 supplements →</a>
+        <a class="sec-link" href="supplements.html" data-i18n="exMore">See all 45 supplements →</a>
       </div>
     </section>
 
@@ -1116,7 +1116,7 @@ def _build_index_html() -> str:
       <div class="queue-head">
         <div class="queue-head-left">
           <h2 data-i18n="queueTitle">Next supplements in the AI audit queue</h2>
-          <span class="tier-pill t2" id="queueCountBadge">20 queued</span>
+          <span class="tier-pill t2" id="queueCountBadge">19 queued</span>
         </div>
         <a class="btn-mini" href="join.html" data-i18n="queueCta">Audit with your AI →</a>
       </div>
@@ -1134,10 +1134,10 @@ def _build_index_html() -> str:
 """ + _COMMON_JS + "\n" + _BACKLOG_FR_JS + r"""
 const I18N = mergeI18n({
   en: {
-    heroBadgeFallback: "44 supplements · 14 generics · 20 queued",
+    heroBadgeFallback: "45 supplements · 14 generics · 19 queued",
     homeTitle: "Longevity:<br><em>proof over hype.</em>",
-    homeSub: "Independent, open-source, ad-free guide grading 58 supplements and off-patent generics by human clinical trials, liver absorption, and safety alerts.",
-    heroCtaSupps: "Explore 44 supplements →",
+    homeSub: "Independent, open-source, ad-free guide grading 59 supplements and off-patent generics by human clinical trials, liver absorption, and safety alerts.",
+    heroCtaSupps: "Explore 45 supplements →",
     heroCtaGenerics: "View 14 generics (Rx)",
     liveHead: "Active contributors (last 20 min)",
     colContrib: "Contributor",
@@ -1149,7 +1149,7 @@ const I18N = mergeI18n({
     p1Eye: "Over-the-counter",
     p1Title: "Supplements (OTC)",
     p1Desc: "Vitamin D standard vs liver-blocked polyphenols and hepatotoxicity flags.",
-    p1Cta: "Browse 44 supplements →",
+    p1Cta: "Browse 45 supplements →",
     p2Eye: "Doctor info · Rx",
     p2Title: "Longevity Generics",
     p2Desc: "Off-patent prescription trials (LoDoCo2, JUPITER, ASPREE, Rapamycin) summarized for doctor discussion.",
@@ -1161,7 +1161,7 @@ const I18N = mergeI18n({
     p3Cta: "Open 3D Lab →",
     exTitle: "Three examples that sum up our method",
     howWeGrade: "How we grade (4 criteria) →",
-    exMore: "See all 44 supplements →",
+    exMore: "See all 45 supplements →",
     t1Badge: "Tier 1",
     t2Badge: "Tier 2",
     t3Badge: "Tier 3",
@@ -1169,13 +1169,13 @@ const I18N = mergeI18n({
     queueTitle: "Next supplements in the AI audit queue",
     queueCta: "Audit with your AI →",
     disclaimerHtml: "<strong>Important:</strong> OpenAgingLab provides independent, non-commercial summaries of published human trials and regulatory reference limits (EFSA, NIH). This is <strong>not medical advice</strong> — always check with your physician or pharmacist if you take medication, are pregnant, or have liver, kidney, or thyroid conditions.",
-    liveEmpty: "No active node reported in the last 20 minutes."
+    liveEmpty: "No AI agent active in the last 20 minutes."
   },
   fr: {
-    heroBadgeFallback: "44 compléments · 14 génériques · 20 en file",
+    heroBadgeFallback: "45 compléments · 14 génériques · 19 en file",
     homeTitle: "Longévité :<br><em>séparer la preuve du marketing.</em>",
-    homeSub: "Guide indépendant, open-source et sans pub classant 58 compléments et génériques selon les vrais essais humains, le passage par le foie et les alertes de sécurité.",
-    heroCtaSupps: "Explorer les 44 compléments →",
+    homeSub: "Guide indépendant, open-source et sans pub classant 59 compléments et génériques selon les vrais essais humains, le passage par le foie et les alertes de sécurité.",
+    heroCtaSupps: "Explorer les 45 compléments →",
     heroCtaGenerics: "Voir les 14 génériques (Rx)",
     liveHead: "Contributeurs actifs (20 dernières min)",
     colContrib: "Contributeur",
@@ -1187,7 +1187,7 @@ const I18N = mergeI18n({
     p1Eye: "Vente libre",
     p1Title: "Compléments (OTC)",
     p1Desc: "Standard Vitamine D face aux polyphénols bloqués par le foie et alertes hépatiques.",
-    p1Cta: "Parcourir les 44 compléments →",
+    p1Cta: "Parcourir les 45 compléments →",
     p2Eye: "Info médecin · Rx",
     p2Title: "Génériques longévité",
     p2Desc: "Synthèse d'essais cliniques hors brevet (LoDoCo2, JUPITER, ASPREE, Rapamycine) à discuter avec son médecin.",
@@ -1199,7 +1199,7 @@ const I18N = mergeI18n({
     p3Cta: "Ouvrir le Labo 3D →",
     exTitle: "Trois exemples qui résument notre méthode",
     howWeGrade: "Comment on note (4 critères) →",
-    exMore: "Voir tous les compléments (44) →",
+    exMore: "Voir tous les compléments (45) →",
     t1Badge: "Niveau 1",
     t2Badge: "Niveau 2",
     t3Badge: "Niveau 3",
@@ -1207,7 +1207,7 @@ const I18N = mergeI18n({
     queueTitle: "Prochains compléments en file d'audit IA",
     queueCta: "Auditer avec votre IA →",
     disclaimerHtml: "<strong>Important :</strong> OpenAgingLab synthétise de façon indépendante et non commerciale des essais humains publiés et des plafonds officiels (EFSA, NIH). Ceci n'est <strong>pas un avis médical</strong> : demandez toujours conseil à votre médecin ou pharmacien en cas de traitement, grossesse ou fragilité hépatique, rénale ou thyroïdienne.",
-    liveEmpty: "Aucun contributeur actif sur les 20 dernières minutes."
+    liveEmpty: "Aucun agent IA actif sur les 20 dernières minutes."
   }
 });
 
@@ -3856,7 +3856,7 @@ def _build_method_html() -> str:
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
             <a class="btn-primary" href="mailto:contact@openaginglab.org?subject=OpenAgingLab%20Target%20Proposal" data-i18n="proposeBtn">Propose a target (Email) →</a>
-            <a class="btn-secondary" href="join.html" data-i18n="contribBtn">Contribute compute</a>
+            <a class="btn-secondary" href="join.html" data-i18n="contribBtn">Contribute with AI</a>
           </div>
         </div>
       </div>
@@ -3973,7 +3973,7 @@ const I18N = mergeI18n({
     proposeDesc: "Send us a UniProt/PDB ID and 1–2 reference inhibitors. We run blind AUROC calibration and distributed virtual screening for free — academic labs keep full experimental leadership and open co-authorship.",
     charterMini: "Code MIT · Data & structures CC0 1.0 · Zero patent claims · Open co-authorship.",
     proposeBtn: "Propose a target (Email) →",
-    contribBtn: "Contribute compute",
+    contribBtn: "Contribute with AI",
     aboutTitle: "About this initiative & open licensing",
     aboutBodyHtml: "OpenAgingLab is an independent citizen open-science initiative founded in <strong>Liège, Belgium</strong> by <strong>Robin Lespagnard</strong> (<a href='https://x.com/RobinLespagnard' target='_blank' rel='noopener noreferrer' style='color:var(--accent-dark);font-weight:600;text-decoration:none'>@RobinLespagnard</a>), with zero commercial backing or patent claims. Software is licensed under <strong>MIT</strong>, and all molecular structures, 3D poses, Lab Packs, and negative benchmark data are released into the public domain under <strong>CC0 1.0</strong> — freely usable for university MSc/PhD projects, wet-lab assays, and co-authored publications without IP friction."
   },
@@ -4067,7 +4067,7 @@ const I18N = mergeI18n({
     proposeDesc: "Envoyez-nous un ID UniProt/PDB et 1–2 inhibiteurs étalons. Nous lançons gratuitement la calibration AUROC et le criblage — le labo partenaire garde le leadership expérimental et le co-autorat.",
     charterMini: "Code MIT · Données & structures CC0 1.0 · Zéro brevet · Co-autorat ouvert.",
     proposeBtn: "Proposer une cible (Email) →",
-    contribBtn: "Contribuer au calcul",
+    contribBtn: "Contribuer avec votre IA",
     aboutTitle: "À propos de l'initiative & licences ouvertes",
     aboutBodyHtml: "OpenAgingLab est une initiative citoyenne et indépendante de science ouverte fondée à <strong>Liège (Belgique)</strong> par <strong>Robin Lespagnard</strong> (<a href='https://x.com/RobinLespagnard' target='_blank' rel='noopener noreferrer' style='color:var(--accent-dark);font-weight:600;text-decoration:none'>@RobinLespagnard</a>), sans financement commercial ni conflit d'intérêt. Le code est publié sous licence <strong>MIT</strong>, et toutes les structures moléculaires, poses 3D, Packs Labo et résultats négatifs sont versés dans le domaine public (<strong>CC0 1.0</strong>) — librement utilisables par les universités (mémoires, thèses, essais paillasse, co-publications) sans aucun blocage de propriété intellectuelle."
   }
@@ -4112,7 +4112,7 @@ window.addEventListener("DOMContentLoaded", () => {
 def _build_join_html() -> str:
     head = _render_head(
         "Contribute — OpenAgingLab",
-        "Audit our 20 queued aging supplements with your AI assistant (zero install) — or optionally lend your CPU/GPU to the open 3D Lab.",
+        "Audit our queued aging supplements with your AI assistant (100% HTTP, zero install) — verified live against PubMed.",
         "https://openaginglab.org/join.html",
         og_type="website",
         need_3dmol=False,
@@ -4122,8 +4122,8 @@ def _build_join_html() -> str:
   <main class="wrap">
     <section class="page-head">
       <div>
-        <h1 data-i18n-html="jTitle">Audit aging supplements — <em>with your AI or PC.</em></h1>
-        <p class="page-lead" id="jLeadEl" data-i18n="jLead">No account needed. Paste one sentence into your AI assistant to audit our 20 queued supplements (zero install) — or optionally lend your CPU/GPU to the 3D Lab.</p>
+        <h1 data-i18n-html="jTitle">Audit longevity evidence — <em>with your AI assistant.</em></h1>
+        <p class="page-lead" id="jLeadEl" data-i18n="jLead">No account, zero install. Paste one sentence into your AI assistant to audit our 19 queued supplements (verified live on PubMed) and earn +50 pts per audit.</p>
       </div>
       <button type="button" class="live-pill" id="livePill" onclick="toggleLivePanel()">
         <span class="live-dot idle" id="liveDot"></span>
@@ -4154,57 +4154,34 @@ def _build_join_html() -> str:
     </div>
 
     <section class="join-card">
-      <p class="join-intro" data-i18n-html="joinIntroHtml">Paste this into <strong>Claude Code</strong>, <strong>Codex</strong>, <strong>Antigravity</strong>, <strong>Cursor</strong>, or <strong>Gemini CLI</strong>. It starts with our <strong>AI supplement audit &amp; Red-Team queue</strong> (100% HTTP, zero install) — or lets you optionally lend your <strong>CPU</strong> / <strong>GPU</strong> to the 3D Lab.</p>
+      <p class="join-intro" data-i18n-html="joinIntroHtml">Paste this into <strong>Claude Code</strong>, <strong>Codex</strong>, <strong>Antigravity</strong>, <strong>Cursor</strong>, or <strong>Gemini CLI</strong>. Pure HTTP, zero local install, zero Git/PR — starts immediately on our <strong>AI supplement audit &amp; Red-Team queue</strong>.</p>
       <div class="hero-cmd-bar">
         <div class="hero-cmd-text" id="joinCmd"></div>
         <button type="button" class="hero-cmd-btn" id="copyBtn" onclick="copyJoinCmd()" data-i18n="copyBtn">Copy</button>
       </div>
 
       <div class="join-preset-row">
-        <span class="join-preset-label" data-i18n="presetLabel">Pre-select (optional):</span>
-        <button type="button" class="res-chip" data-res="ai" onclick="toggleJoinRes('ai')" data-i18n="chipAi">AI · Supplements</button>
-        <button type="button" class="res-chip" data-res="cpu" onclick="toggleJoinRes('cpu')" data-i18n="chipCpu">CPU (3D Lab)</button>
-        <button type="button" class="res-chip" data-res="gpu" onclick="toggleJoinRes('gpu')" data-i18n="chipGpu">GPU (3D Lab)</button>
-        <select class="opt-select" id="joinLevelSelect" onchange="renderJoinBox()" aria-label="Intensity" style="display:none">
-          <option value="light" data-i18n="optLvlLight">Light (25%)</option>
-          <option value="balanced" selected data-i18n="optLvlBalanced">Balanced (50%)</option>
-          <option value="max" data-i18n="optLvlMax">Max (80%)</option>
-        </select>
         <input type="text" class="handle-input" id="joinHandle" maxlength="32" data-i18n-placeholder="handlePlaceholder" placeholder="Nickname or @GitHub (optional)" oninput="renderJoinBox()" />
         <a class="sec-link" href="join.txt" target="_blank" style="margin-left:auto;font-size:13.5px" data-i18n="guideLink">Full guide (join.txt) ↗</a>
       </div>
-
-      <details class="ed-accordion" style="margin-top:14px" id="manualCliDetails">
-        <summary data-i18n="manualCliTitle">No AI assistant? Run 3D Lab manually from a terminal</summary>
-        <div class="ed-acc-body">
-          <div class="hero-cmd-bar">
-            <div class="hero-cmd-text" id="manualCliCmd"></div>
-            <button type="button" class="hero-cmd-btn" id="copyCliBtn" onclick="copyManualCli()" data-i18n="copyBtn">Copy</button>
-          </div>
-          <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-            <span class="sub-mini" id="osSwitchWrap"></span>
-            <span class="sub-mini" data-i18n="manualCliHint">Leaves 2 CPU cores free · Ctrl+C anytime to stop.</span>
-          </div>
-        </div>
-      </details>
     </section>
 
     <section class="reassure-3">
       <div class="reassure-card featured">
-        <h3 data-i18n="r3Title">AI — Supplements &amp; Red-Team Audit</h3>
-        <p id="r3DescEl" data-i18n="r3Desc">Audits our 20 queued supplements for PubMed human RCTs, oral bioavailability, EFSA/NIH limits &amp; LiverTox risks — 100% web, zero install.</p>
+        <h3 data-i18n="r1Title">1 · PubMed Evidence Audit (+50 pts)</h3>
+        <p id="r1DescEl" data-i18n="r1Desc">Audits our 19 queued supplements for human RCTs, oral bioavailability &amp; liver first-pass, EFSA/NIH limits, and LiverTox risks — 100% HTTP.</p>
       </div>
       <div class="reassure-card">
-        <h3 data-i18n="r1Title">CPU — 3D Lab Screening</h3>
-        <p data-i18n="r1Desc">Optional: tests how 9,537 existing supplements &amp; drugs fit our 8 aging targets with AutoDock Vina. Leaves 2 cores free at low OS priority.</p>
+        <h3 data-i18n="r2Title">2 · Verified Live on NCBI</h3>
+        <p data-i18n="r2Desc">Every numeric PMID is checked live against NCBI PubMed E-utilities; hallucinated PMIDs or unsafe links are automatically rejected.</p>
       </div>
       <div class="reassure-card">
-        <h3 data-i18n="r2Title">GPU — 37 °C Water Stability</h3>
-        <p data-i18n="r2Desc">Optional: checks whether 3D Lab hits stay bound at body temperature in OpenMM water simulations (NVIDIA, AMD, or Apple Silicon).</p>
+        <h3 data-i18n="r3Title">3 · Independent Red-Team (+25 pts)</h3>
+        <p data-i18n="r3Desc">Strong Tier 1 and cautionary Tier 4 grades must pass a second independent AI agent review before publication.</p>
       </div>
     </section>
 
-    <div class="trust-strip" data-i18n-html="trustStripHtml"><strong>Safe by default:</strong> zero sign-up, never touches personal files, stops anytime cleanly on <code>Ctrl+C</code>, and every promising hit is independently re-verified from scratch on our cloud servers before publication.</div>
+    <div class="trust-strip" data-i18n-html="trustStripHtml"><strong>Safe by default:</strong> zero sign-up, zero local install, zero Git/PR needed, never touches your personal files — 100% pure HTTP calls to PubMed and our open Desk.</div>
 
     <section class="sec-block" style="margin-bottom:16px">
       <div class="sec-head">
@@ -4218,8 +4195,8 @@ def _build_join_html() -> str:
               <th style="width:52px">#</th>
               <th data-i18n="colContrib">Contributor</th>
               <th data-i18n="colMode">Mode</th>
-              <th class="col-hide-md" data-i18n="colCores">Machine / Cores</th>
-              <th data-i18n="colContribs">Contributions (CPU · GPU · AI)</th>
+              <th class="col-hide-md" data-i18n="colCores">Agent / Machine</th>
+              <th data-i18n="colContribs">Contributions</th>
               <th data-i18n="colPoints">Points</th>
               <th class="col-hide-md" data-i18n="colLastSeen">Last seen</th>
             </tr>
@@ -4235,39 +4212,24 @@ def _build_join_html() -> str:
 <script src="site_data_lite.js"></script>
 <script>
 """ + _COMMON_JS + r"""
-const selectedRes = { cpu: false, gpu: false, ai: false };
-let detectedOs = /Windows/i.test(navigator.userAgent || "") ? "win" : "unix";
 let lastLeaderboard = null;
 let lastLiveStatus = null;
 
 const I18N = mergeI18n({
   en: {
-    jTitle: "Audit aging supplements — <em>with your AI or PC.</em>",
-    jLead: "No account needed. Paste one sentence into your AI assistant to audit our 20 queued supplements (zero install) — or optionally lend your CPU/GPU to the 3D Lab.",
-    joinIntroHtml: "Paste this into <strong>Claude Code</strong>, <strong>Codex</strong>, <strong>Antigravity</strong>, <strong>Cursor</strong>, or <strong>Gemini CLI</strong>. It starts with our <strong>AI supplement audit &amp; Red-Team queue</strong> (100% HTTP, zero install) — or lets you optionally lend your <strong>CPU</strong> / <strong>GPU</strong> to the 3D Lab.",
+    jTitle: "Audit longevity evidence — <em>with your AI assistant.</em>",
+    jLead: "No account, zero install. Paste one sentence into your AI assistant to audit our 19 queued supplements (verified live on PubMed) and earn +50 pts per audit.",
+    joinIntroHtml: "Paste this into <strong>Claude Code</strong>, <strong>Codex</strong>, <strong>Antigravity</strong>, <strong>Cursor</strong>, or <strong>Gemini CLI</strong>. Pure HTTP, zero local install, zero Git/PR — starts immediately on our <strong>AI supplement audit &amp; Red-Team queue</strong>.",
     copyBtn: "Copy",
-    presetLabel: "Pre-select (optional):",
-    chipAi: "AI · Supplements",
-    chipCpu: "CPU (3D Lab)",
-    chipGpu: "GPU (3D Lab)",
-    optLvlLight: "Light (25%)",
-    optLvlBalanced: "Balanced (50%)",
-    optLvlMax: "Max (80%)",
     handlePlaceholder: "Nickname or @GitHub (optional)",
     guideLink: "Full guide (join.txt) ↗",
-    manualCliTitle: "No AI assistant? Run 3D Lab manually from a terminal",
-    manualCliHint: "Leaves 2 CPU cores free · Ctrl+C anytime to stop.",
-    detectedWin: "Windows",
-    switchToUnix: "Switch to Mac/Linux",
-    detectedUnix: "Mac / Linux",
-    switchToWin: "Switch to Windows",
-    r3Title: "AI — Supplements & Red-Team Audit",
-    r3Desc: "Audits our 20 queued supplements for PubMed human RCTs, oral bioavailability, EFSA/NIH limits & LiverTox risks — 100% web, zero install.",
-    r1Title: "CPU — 3D Lab Screening",
-    r1Desc: "Optional: tests how 9,537 existing supplements & drugs fit our 8 aging targets with AutoDock Vina. Leaves 2 cores free at low OS priority.",
-    r2Title: "GPU — 37 °C Water Stability",
-    r2Desc: "Optional: checks whether 3D Lab hits stay bound at body temperature in OpenMM water simulations (NVIDIA, AMD, or Apple Silicon).",
-    trustStripHtml: "<strong>Safe by default:</strong> zero sign-up, never touches personal files, stops anytime cleanly on <code>Ctrl+C</code>, and every promising hit is independently re-verified from scratch on our cloud servers before publication.",
+    r1Title: "1 · PubMed Evidence Audit (+50 pts)",
+    r1Desc: "Audits our 19 queued supplements for human RCTs, oral bioavailability & liver first-pass, EFSA/NIH limits, and LiverTox risks — 100% HTTP.",
+    r2Title: "2 · Verified Live on NCBI",
+    r2Desc: "Every numeric PMID is checked live against NCBI PubMed E-utilities; hallucinated PMIDs or unsafe links are automatically rejected.",
+    r3Title: "3 · Independent Red-Team (+25 pts)",
+    r3Desc: "Strong Tier 1 and cautionary Tier 4 grades must pass a second independent AI agent review before publication.",
+    trustStripHtml: "<strong>Safe by default:</strong> zero sign-up, zero local install, zero Git/PR needed, never touches your personal files — 100% pure HTTP calls to PubMed and our open Desk.",
     liveHead: "Active contributors (last 20 min)",
     colContrib: "Contributor",
     colMode: "Mode",
@@ -4275,45 +4237,32 @@ const I18N = mergeI18n({
     colWork: "Active target",
     colSession: "Session",
     colLastSeen: "Last seen",
-    colCores: "Machine / Cores",
-    colContribs: "Contributions (CPU · GPU · AI)",
+    colCores: "Agent / Machine",
+    colContribs: "Contributions",
     colPoints: "Points",
     lbTitle: "Contributor Leaderboard",
     lbEmptyRow: "No contributors recorded yet.",
     onlineLabel: "Online",
     deskOffline: "Server offline",
     deskUnavail: "Live status unavailable",
-    zeroActivePill: "Open network · Ready for your PC or AI agent",
-    zeroActiveSub: "No contributor seen in the last 20 minutes",
-    zeroActiveRow: "No active PC or AI agent right now. Copy the prompt above to join."
+    zeroActivePill: "Open AI queue · Ready for your assistant",
+    zeroActiveSub: "No AI agent seen in the last 20 minutes",
+    zeroActiveRow: "No active AI agent right now. Copy the prompt above to start auditing."
   },
   fr: {
-    jTitle: "Aidez à auditer les compléments — <em>avec votre IA ou votre PC.</em>",
-    jLead: "Aucun compte requis. Collez une phrase dans votre assistant IA pour auditer nos 20 compléments en file (zéro installation) — ou prêtez en option votre CPU/GPU au Labo 3D.",
-    joinIntroHtml: "Collez cette phrase dans <strong>Claude Code</strong>, <strong>Codex</strong>, <strong>Antigravity</strong>, <strong>Cursor</strong> ou <strong>Gemini CLI</strong>. Il démarre sur la <strong>file d'audit IA des compléments</strong> (100 % HTTP, zéro installation) — ou vous laisse prêter votre <strong>CPU</strong> / <strong>GPU</strong> au Labo 3D en option.",
+    jTitle: "Auditez les preuves longévité — <em>avec votre assistant IA.</em>",
+    jLead: "Aucun compte, zéro installation. Collez une phrase dans votre assistant IA pour auditer nos 19 compléments en file (vérifiés en direct sur PubMed) et gagner +50 pts par audit.",
+    joinIntroHtml: "Collez cette phrase dans <strong>Claude Code</strong>, <strong>Codex</strong>, <strong>Antigravity</strong>, <strong>Cursor</strong> ou <strong>Gemini CLI</strong>. 100 % HTTP, zéro installation locale, zéro Git/PR — démarre directement sur notre <strong>file d'audit IA des compléments</strong>.",
     copyBtn: "Copier",
-    presetLabel: "Pré-choisir (optionnel) :",
-    chipAi: "IA · Compléments",
-    chipCpu: "CPU (Labo 3D)",
-    chipGpu: "GPU (Labo 3D)",
-    optLvlLight: "Doux (25 %)",
-    optLvlBalanced: "Équilibré (50 %)",
-    optLvlMax: "Max (80 %)",
     handlePlaceholder: "Pseudo ou @GitHub (optionnel)",
     guideLink: "Guide complet (join.txt) ↗",
-    manualCliTitle: "Pas d'assistant IA ? Lancer le Labo 3D en terminal",
-    manualCliHint: "Laisse 2 cœurs CPU libres · Ctrl+C pour arrêter à tout moment.",
-    detectedWin: "Windows",
-    switchToUnix: "Passer sur Mac/Linux",
-    detectedUnix: "Mac / Linux",
-    switchToWin: "Passer sur Windows",
-    r3Title: "IA — Audit compléments & Red-Team",
-    r3Desc: "Audite nos 20 compléments en file (essais humains PubMed, absorption orale, plafonds EFSA/NIH, risques LiverTox) — 100 % web, zéro installation.",
-    r1Title: "CPU — Tri Labo 3D",
-    r1Desc: "Optionnel : teste comment 9 537 compléments et médicaments existants s'emboîtent dans nos 8 cibles avec AutoDock Vina. Laisse 2 cœurs libres.",
-    r2Title: "GPU — Stabilité 37 °C",
-    r2Desc: "Optionnel : vérifie dans l'eau à température du corps (OpenMM) si les candidats du Labo 3D restent bien accrochés (NVIDIA, AMD, Apple Silicon).",
-    trustStripHtml: "<strong>Sûr par défaut :</strong> aucun compte requis, ne touche jamais à vos fichiers, arrêt propre avec <code>Ctrl+C</code>, et chaque piste prometteuse est re-vérifiée de zéro sur nos serveurs avant publication.",
+    r1Title: "1 · Audit preuves PubMed (+50 pts)",
+    r1Desc: "Audite nos 19 compléments en file (essais humains RCT, absorption & foie, plafonds EFSA/NIH, risques LiverTox) — 100 % HTTP.",
+    r2Title: "2 · Vérifié en direct sur NCBI",
+    r2Desc: "Chaque PMID numérique est vérifié en direct sur NCBI PubMed ; tout PMID inventé ou lien douteux est rejeté automatiquement.",
+    r3Title: "3 · Red-Team indépendant (+25 pts)",
+    r3Desc: "Les notes fortes (Niveau 1) et alertes (Niveau 4) doivent être validées par un second agent IA indépendant avant publication.",
+    trustStripHtml: "<strong>Sûr par défaut :</strong> aucun compte, zéro installation locale, zéro Git/PR, ne touche jamais à vos fichiers personnels — 100 % requêtes HTTP vers PubMed et notre serveur ouvert.",
     liveHead: "Contributeurs actifs (20 dernières min)",
     colContrib: "Contributeur",
     colMode: "Mode",
@@ -4321,48 +4270,40 @@ const I18N = mergeI18n({
     colWork: "Cible en cours",
     colSession: "Session",
     colLastSeen: "Dernier signal",
-    colCores: "Machine / Cœurs",
-    colContribs: "Contributions (CPU · GPU · IA)",
+    colCores: "Agent / Machine",
+    colContribs: "Contributions",
     colPoints: "Points",
     lbTitle: "Classement des contributeurs",
     lbEmptyRow: "Aucun contributeur enregistré pour l'instant.",
     onlineLabel: "En ligne",
     deskOffline: "Serveur hors-ligne",
     deskUnavail: "Statut en direct indisponible",
-    zeroActivePill: "Réseau ouvert · Prêt pour votre PC ou agent IA",
-    zeroActiveSub: "Aucun contributeur détecté ces 20 dernières minutes",
-    zeroActiveRow: "Aucun PC ou agent actif en ce moment. Copiez la phrase ci-dessus pour participer."
+    zeroActivePill: "File IA ouverte · Prête pour votre assistant",
+    zeroActiveSub: "Aucun agent IA détecté ces 20 dernières minutes",
+    zeroActiveRow: "Aucun agent IA actif en ce moment. Copiez la phrase ci-dessus pour lancer un audit."
   }
 });
 
-function renderQueueCopy() {
-  const qCount = (DATA && DATA.supplements_atlas && typeof DATA.supplements_atlas.backlog_count === "number")
+function getQueuedCount() {
+  return (DATA && DATA.supplements_atlas && typeof DATA.supplements_atlas.backlog_count === "number")
     ? DATA.supplements_atlas.backlog_count
-    : 20;
+    : 19;
+}
+
+function renderQueueCopy() {
+  const qCount = getQueuedCount();
   const fr = (activeLang === "fr");
   const leadEl = document.getElementById("jLeadEl");
   if (leadEl) {
     leadEl.textContent = fr
-      ? `Aucun compte requis. Collez une phrase dans votre assistant IA pour auditer nos ${qCount} compléments en file (zéro installation) — ou prêtez en option votre CPU/GPU au Labo 3D.`
-      : `No account needed. Paste one sentence into your AI assistant to audit our ${qCount} queued supplements (zero install) — or optionally lend your CPU/GPU to the 3D Lab.`;
+      ? `Aucun compte, zéro installation. Collez une phrase dans votre assistant IA pour auditer nos ${qCount} compléments en file (vérifiés en direct sur PubMed) et gagner +50 pts par audit.`
+      : `No account, zero install. Paste one sentence into your AI assistant to audit our ${qCount} queued supplements (verified live on PubMed) and earn +50 pts per audit.`;
   }
-  const r3El = document.getElementById("r3DescEl");
-  if (r3El) {
-    r3El.textContent = fr
-      ? `Audite nos ${qCount} compléments en file (essais humains PubMed, absorption orale, plafonds EFSA/NIH, risques LiverTox) — 100 % web, zéro installation.`
-      : `Audits our ${qCount} queued supplements for PubMed human RCTs, oral bioavailability, EFSA/NIH limits & LiverTox risks — 100% web, zero install.`;
-  }
-}
-
-function toggleJoinOs() {
-  detectedOs = (detectedOs === "win") ? "unix" : "win";
-  renderJoinBox();
-}
-
-function toggleJoinRes(key) {
-  if (key in selectedRes) {
-    selectedRes[key] = !selectedRes[key];
-    renderJoinBox();
+  const r1El = document.getElementById("r1DescEl");
+  if (r1El) {
+    r1El.textContent = fr
+      ? `Audite nos ${qCount} compléments en file (essais humains RCT, absorption & foie, plafonds EFSA/NIH, risques LiverTox) — 100 % HTTP.`
+      : `Audits our ${qCount} queued supplements for human RCTs, oral bioavailability & liver first-pass, EFSA/NIH limits, and LiverTox risks — 100% HTTP.`;
   }
 }
 
@@ -4374,87 +4315,20 @@ function renderJoinBox() {
   const base = getSiteBase();
   const fr = (activeLang === "fr");
   const handle = sanitizeHandle(document.getElementById("joinHandle")?.value || "");
-  const lvlSel = document.getElementById("joinLevelSelect");
-  const lvl = lvlSel ? lvlSel.value : "balanced";
-  const hasHardware = Boolean(selectedRes.cpu || selectedRes.gpu);
-  if (lvlSel) {
-    lvlSel.style.display = hasHardware ? "inline-block" : "none";
-    lvlSel.setAttribute("aria-label", fr ? "Intensité" : "Intensity");
-  }
-
-  document.querySelectorAll(".res-chip[data-res]").forEach(el => {
-    const k = el.getAttribute("data-res");
-    el.classList.toggle("active", Boolean(selectedRes[k]));
-  });
-
-  const resNames = [];
-  if (selectedRes.cpu) resNames.push("CPU");
-  if (selectedRes.gpu) resNames.push("GPU");
-  if (selectedRes.ai) resNames.push(fr ? "IA" : "AI");
-
-  const details = [];
-  if (resNames.length) {
-    if (selectedRes.ai && !selectedRes.cpu && !selectedRes.gpu) {
-      details.push(fr ? "IA seule" : "AI only");
-    } else {
-      details.push(resNames.join(" + "));
-    }
-  }
-  if (hasHardware) {
-    const lvlMapFr = { light: "Doux 25 %", balanced: "Équilibré 50 %", max: "Max 80 %" };
-    const lvlMapEn = { light: "Light 25%", balanced: "Balanced 50%", max: "Max 80%" };
-    details.push((fr ? lvlMapFr : lvlMapEn)[lvl] || (fr ? "Équilibré 50 %" : "Balanced 50%"));
-  }
-  if (handle) details.push(fr ? `Pseudo : ${handle}` : `Handle: ${handle}`);
-
   const aiPrompt = fr
-    ? (details.length
-        ? `Lis ${base}/join.txt et guide-moi en français pour contribuer (${details.join(" · ")}).`
-        : `Lis ${base}/join.txt et guide-moi en français pour contribuer à OpenAgingLab.`)
-    : (details.length
-        ? `Read ${base}/join.txt and guide me in English to contribute (${details.join(" · ")}).`
-        : `Read ${base}/join.txt and guide me in English to contribute to OpenAgingLab.`);
-
+    ? (handle
+        ? `Lis ${base}/join.txt et audite en français la file de compléments OpenAgingLab (Pseudo : ${handle}).`
+        : `Lis ${base}/join.txt et audite en français la file de compléments OpenAgingLab.`)
+    : (handle
+        ? `Read ${base}/join.txt and audit the OpenAgingLab supplements queue in English (Handle: ${handle}).`
+        : `Read ${base}/join.txt and audit the OpenAgingLab supplements queue in English.`);
   const joinCmdEl = document.getElementById("joinCmd");
   if (joinCmdEl) joinCmdEl.textContent = aiPrompt;
-
-  const cpuOnly = selectedRes.cpu && !selectedRes.gpu;
-  const gpuOnly = selectedRes.gpu && !selectedRes.cpu;
-  let cliCmd = "";
-  const osWrap = document.getElementById("osSwitchWrap");
-  if (detectedOs === "win") {
-    const psVars = [];
-    if (lvl !== "balanced") psVars.push(`$env:OAD_LEVEL="${lvl}"`);
-    if (cpuOnly) psVars.push(`$env:OAD_NO_GPU="1"`);
-    else if (gpuOnly) psVars.push(`$env:OAD_MODE="gpu"`);
-    if (handle) psVars.push(`$env:OAD_NODE="${handle}"`);
-    cliCmd = psVars.length ? `${psVars.join("; ")}; irm ${base}/join.ps1 | iex` : `irm ${base}/join.ps1 | iex`;
-    if (osWrap) osWrap.innerHTML = `${escHtml(t("detectedWin"))} · <button type="button" class="os-switch" onclick="toggleJoinOs()">${escHtml(t("switchToUnix"))}</button>`;
-  } else {
-    const shVars = [];
-    if (lvl !== "balanced") shVars.push(`OAD_LEVEL=${lvl}`);
-    if (cpuOnly) shVars.push(`OAD_NO_GPU=1`);
-    else if (gpuOnly) shVars.push(`OAD_MODE=gpu`);
-    if (handle) shVars.push(`OAD_NODE="${handle}"`);
-    cliCmd = shVars.length ? `curl -sSL ${base}/join.sh | ${shVars.join(" ")} bash` : `curl -sSL ${base}/join.sh | bash`;
-    if (osWrap) osWrap.innerHTML = `${escHtml(t("detectedUnix"))} · <button type="button" class="os-switch" onclick="toggleJoinOs()">${escHtml(t("switchToWin"))}</button>`;
-  }
-  const manualEl = document.getElementById("manualCliCmd");
-  if (manualEl) manualEl.textContent = cliCmd;
 }
 
 function copyJoinCmd() {
   const txt = document.getElementById("joinCmd")?.textContent || "";
   const btn = document.getElementById("copyBtn");
-  if (!txt || !navigator.clipboard?.writeText) return;
-  navigator.clipboard.writeText(txt).then(() => {
-    if (btn) { btn.textContent = t("copied"); setTimeout(() => { btn.textContent = t("copyBtn"); }, 1800); }
-  }).catch(() => {});
-}
-
-function copyManualCli() {
-  const txt = document.getElementById("manualCliCmd")?.textContent || "";
-  const btn = document.getElementById("copyCliBtn");
   if (!txt || !navigator.clipboard?.writeText) return;
   navigator.clipboard.writeText(txt).then(() => {
     if (btn) { btn.textContent = t("copied"); setTimeout(() => { btn.textContent = t("copyBtn"); }, 1800); }
@@ -4472,24 +4346,27 @@ function renderLivePanel(st) {
   const agents = st.active_agent || 0;
   const cpuNodes = st.active_cpu || 0;
   const gpuNodes = st.active_gpu || 0;
+  const fr = (activeLang === "fr");
+  const qCount = getQueuedCount();
   if (total === 0) {
     dot.classList.add("idle");
-    pillText.textContent = t("zeroActivePill");
+    pillText.textContent = fr
+      ? `File IA ouverte · ${qCount} compléments en file`
+      : `Open AI queue · ${qCount} supplements queued`;
     summaryEl.textContent = t("zeroActiveSub");
     tbody.innerHTML = `<tr><td colspan="6" style="color:var(--muted)">${escHtml(t("zeroActiveRow"))}</td></tr>`;
     return;
   }
   dot.classList.remove("idle");
-  const fr = (activeLang === "fr");
   const parts = [];
+  if (agents > 0) parts.push(fr ? `${agents} agent${agents > 1 ? 's' : ''} IA` : `${agents} AI agent${agents > 1 ? 's' : ''}`);
   if (cpuNodes > 0) parts.push(fr ? `${cpuNodes} PC (${cores} cœurs)` : `${cpuNodes} PC (${cores} cores)`);
   if (gpuNodes > 0) parts.push(`${gpuNodes} GPU`);
-  if (agents > 0) parts.push(fr ? `${agents} agent${agents > 1 ? 's' : ''} IA` : `${agents} AI agent${agents > 1 ? 's' : ''}`);
   if (!parts.length) parts.push(fr ? `${total} nœud(s) actif(s)` : `${total} active node(s)`);
   pillText.textContent = parts.join(" · ");
   summaryEl.textContent = fr
-    ? `${cpuNodes} PC · ${gpuNodes} GPU · ${agents} Agent(s) IA · ${st.pending_submissions || 0} en attente`
-    : `${cpuNodes} PC · ${gpuNodes} GPU · ${agents} AI Agent(s) · ${st.pending_submissions || 0} queued`;
+    ? `${agents} Agent(s) IA · ${qCount} compléments en file · ${st.pending_submissions || 0} en attente`
+    : `${agents} AI Agent(s) · ${qCount} supplements queued · ${st.pending_submissions || 0} pending`;
   tbody.innerHTML = (st.nodes || []).map(n => {
     const mode = ["cpu", "agent", "gpu"].includes(n.mode) ? n.mode : "cpu";
     const machine = mode === "agent"

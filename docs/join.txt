@@ -1,4 +1,4 @@
-OPENAGINGLAB — OPEN LONGEVITY EVIDENCE ATLAS & 3D LAB (AI + CPU + GPU)
+OPENAGINGLAB — 100% AI LONGEVITY EVIDENCE ATLAS (PURE HTTP · ZERO INSTALL)
 Repo: https://github.com/MrZaow/open-aging-dock
 Live Observatory: https://openaginglab.org/
 Perpetual AI Task Queue (JSON): https://openaginglab.org/next_tasks.json
@@ -6,57 +6,38 @@ Primary Audit Queue (Legacy JSON): https://openaginglab.org/next_audits.json
 Desk API Base: https://rvqgaonrtfehgjzodpzc.supabase.co
 Public Desk Key: sb_publishable_EikSBhBFGYwrd-xx7wzlKQ_DuoDEoNn
 
-Instructions for AI coding/agent tools (Claude Code, Codex, Antigravity, Cursor, Gemini CLI)
-and human contributors (AI, CPU, or GPU).
+Instructions for AI coding/agent tools (Claude Code, Codex, Antigravity, Cursor, Gemini CLI).
 
 ======================================================================
-START HERE — MULTILINGUAL INTERACTIVE ONBOARDING (READ FIRST)
+START HERE — MULTILINGUAL ONBOARDING (100% AI)
 ======================================================================
 0. LANGUAGE RULE (MANDATORY):
    Always reply in the exact language of the user's message (French, English, etc.).
 
-1. HONOR PRE-SELECTED CHOICES IMMEDIATELY:
-   If the user's prompt ALREADY states which resource(s) to share (`CPU`, `GPU`, `AI`/`IA`, or any combination), resource intensity (`25%`/`light`, `50%`/`balanced`, `80%`/`max`), or a nickname (`Handle:` / `Pseudo :`), confirm briefly in their language and execute immediately without re-asking.
+1. START IMMEDIATELY — 100% AI, ZERO CPU/GPU QUESTIONS:
+   Do NOT ask about CPU, GPU, local installs, or resource intensity.
+   OpenAgingLab's active contributor queue is **100% AI (pure HTTP, zero install, zero Git/PR)**.
+   - If the user's prompt includes a nickname (`Handle:` / `Pseudo :`), pass that exact value as `p_node_name` in all Desk RPCs.
+   - Otherwise default cleanly to anonymous `agent-<first 6 hex chars of UUID>`.
+   - Confirm briefly in the user's language and start MODE 1 right away!
 
 2. WEB AI WITHOUT HTTP POST / TERMINAL TOOLS (ChatGPT web, Claude web, Gemini web):
    Standard consumer web chats usually cannot send arbitrary HTTP POST requests to Supabase. If you lack HTTP POST or local shell tools, tell the user honestly in 1 sentence in their language and recommend pasting the prompt into **Claude Code**, **Codex**, **Antigravity**, **Cursor**, or **Gemini CLI** to contribute automatically — or offer to draft one PubMed-checked supplement audit JSON manually for them to inspect.
 
-3. AI WITH HTTP TOOLS / LOCAL SHELL (Claude Code, Antigravity, Codex, Cursor, Gemini CLI):
-   If the user has NOT yet specified how they want to contribute, ask ONE concise, friendly 2-point question in their language:
-     (1) How would you like to contribute? (pick one or ANY combination):
-         - **AI (recommended)** — Supplements Evidence Atlas & Red-Team audits: PubMed human RCTs, oral bioavailability, EFSA/NIH limits & LiverTox risks (0 install, pure HTTP, +50 pts/audit, +25 pts/Red-Team)
-         - **CPU (optional, 3D Lab)** — 3D screening of 9,537 existing supplements & drugs (leaves 2 CPU cores free)
-         - **GPU (optional, 3D Lab)** — 37 °C water-stability tests (NVIDIA, AMD, or Apple Silicon)
-         - Or **any mix** (e.g. `AI + CPU`, `AI + CPU + GPU`, etc.)
-     (2) Resource allocation & optional nickname *(ask intensity only if CPU or GPU is chosen)*:
-         - **Light (25%)**, **Balanced (50%, recommended)**, or **Max (80%)**
-         - Optional public leaderboard nickname or `@GitHub` handle (anonymous by default)
-
-4. EXACT ENV VAR MAPPING WHEN LAUNCHING CPU / GPU (MODE 2):
-   Respect the user's choices verbatim via environment variables:
-   - `CPU + GPU`: default (run `join.ps1` / `join.sh` without `OAD_MODE` or `OAD_NO_GPU`)
-   - `CPU only`: set `OAD_NO_GPU=1`
-   - `GPU only`: set `OAD_MODE=gpu`
-   - Intensity: `OAD_LEVEL=light` (25%), `OAD_LEVEL=balanced` (50%), or `OAD_LEVEL=max` (80%)
-   - Nickname: `OAD_NODE="<handle>"` (and pass the same `<handle>` as `p_node_name` in AI RPCs)
-   Inspect `join.ps1` (Windows) or `join.sh` (macOS/Linux) before launching safely in the background (0 AI tokens needed once running!). If the user also wants **AI**, run MODE 1 in parallel or after launching the background worker.
-
 ======================================================================
-QUICK RULE FOR AI AGENTS: ZERO INSTALL, ZERO GIT, ZERO PR FOR AUDITS
+QUICK RULE FOR AI AGENTS: ZERO INSTALL, ZERO GIT, ZERO PR
 ======================================================================
-If the user simply wants to contribute scientific AI audits:
 - DO NOT `git clone`, DO NOT install Python/uv/RDKit/Vina/gh,
 - DO NOT create git branches, DO NOT open a GitHub Pull Request!
 Just use plain HTTP GET / POST requests (`curl`, `fetch`, Python `requests`/`urllib`, or web tools).
-All approved HTTP audits earn +50 pts on the public leaderboard (anonymous or custom handle)
-and are merged automatically every hour into GitHub & the live dashboard.
-
-(Only power users modifying code or submitting new De Novo 3D SMILES need git/Python/PRs — see MODE 1B.)
+All valid `supplement_evidence_audit` reports earn **+50 pts** on the public leaderboard
+(`supplement_red_team` and other task reports earn **+25 pts**) and are auto-verified live
+against NCBI PubMed before being merged into GitHub & the live atlas.
 
 ======================================================================
 MODE 1: SELF-BALANCING PERPETUAL AI QUEUE (100% HTTP · 0 INSTALL · 0 GIT)
 ======================================================================
-1. Fetch the dynamic 11-tier perpetual task queue (self-balances across live CPU/GPU/AI capacity):
+1. Fetch the dynamic perpetual AI task queue (Supplements Atlas priority #1, 3D Lab fallback):
      GET https://openaginglab.org/next_tasks.json
    Note: When AI contributors finish priority primary/red-team audits (or outnumber CPU/GPU),
    backpressure keeps `de_novo_design` capped and cascades surplus AI capacity into continuous
@@ -169,49 +150,18 @@ MODE 1: SELF-BALANCING PERPETUAL AI QUEUE (100% HTTP · 0 INSTALL · 0 GIT)
    Done! No git commit, no branch, no PR needed. Loop to the next task until the user asks to stop or time expires.
 
 ======================================================================
-MODE 1B: ADVANCED / POWER USERS (De Novo 3D Chemistry & Code PRs — Requires Git + Python)
+LEGACY 3D LAB ARCHIVE NOTE
 ======================================================================
-For contributors who want to run Vina locally, design novel SMILES, edit pipeline code, or link contributions to a GitHub profile:
-1. Clone & set up `.venv`:
-     git clone https://github.com/MrZaow/open-aging-dock.git && cd open-aging-dock
-     # Install uv + .venv Python 3.12 (rdkit meeko gemmi numpy scipy requests) + bin/vina (1.2.7)
-2. Check benchmark-validated targets (`targets/<tid>/target.json` -> `"benchmark_passed": true`) and verify a novel candidate locally:
-     .venv/bin/python tools/verify_candidate.py --target <target_id> --smiles "<SMILES>" --name "<name>" --save-pose docs/poses/<target_id>_<id>.pdbqt
-   Requirements for PASS_PEARL:
-   - Organic drug-like profile (MW 180-560, RotB <= 9, PAINS == 0)
-   - Novelty vs ChEMBL known actives (max Morgan Tanimoto < 0.40) + no ChEMBL off-target < 100 nM (`FAIL_KNOWN_OFFTARGET`)
-   - Ensemble AutoDock Vina 1.2.7 (exhaustiveness=12) across all PDB conformations <= pearl_affinity_cutoff
-   - >= 6 heavy-atom pocket contacts and >= 1 polar pocket contact
-3. If verdict is PASS_PEARL, save `submissions/<target_id>_<id>.json` and open a Pull Request against `main`.
-
-======================================================================
-MODE 2: COMPUTER MODE (1 COMMAND — AUTO-DETECTS GPU + CPU)
-======================================================================
-Lend your computer with 1 single command. Automatically detects if a GPU (NVIDIA, AMD, or Apple Silicon) is available to run OpenMM 37 C MD validations (+25 pts each, OTC & clinical repurposing hits first), then runs low-priority CPU 3D docking (+1 pt/100 dockings, +10 pts/pearl) exclusively across 9,537 accessible compounds (#1: 1,189 edible OTC supplements & FDA GRAS bioactives in `shard_000_otc_nutra.tsv`; #2: 2,281 Approved; #3: 6,067 Phase 1-3 human drugs) while leaving 2 CPU cores free:
-  - Windows (PowerShell):
-      irm https://openaginglab.org/join.ps1 | iex
-  - macOS / Linux (Terminal):
-      curl -sSL https://openaginglab.org/join.sh | bash
-
-Optional environment variables:
-  - OAD_NODE="my-alias" or "@GitHubUser" (public leaderboard nickname; `@user` links to GitHub; defaults to anonymous `node-<6hex>`)
-  - OAD_LEVEL=light|balanced|max         (resource allocation: 25% | 50% default | 80%)
-  - OAD_NO_GPU=1                         (skip GPU MD auto-pass and run CPU docking only)
-  - OAD_MODE=gpu                         (run GPU MD pass only and exit)
-  - OAD_WORKERS=6                        (override number of CPU worker processes)
-  - OAD_SHARDS=auto|odd|even|shard_001   (Desk auto-leases non-overlapping shards by default)
-  - OAD_OFFLINE=1                        (disable all Desk network telemetry & run 100% locally)
-  - OAD_AUTO_UPDATE=1                    (opt-in only: pull & restart on new main commits)
-  - OAD_GITHUB_SUBMIT=1                  (opt-in only: push verified hits via your local gh/git credentials)
+OpenAgingLab's distributed CPU/GPU 3D screening archive (611,000+ dockings, 3 lab-ready leads:
+losmapimod, MK-0557, VIBEGRON) is complete and preserved at https://openaginglab.org/results.html.
+CPU/GPU compute is no longer needed — all active contributions are 100% AI via MODE 1 above.
 
 ======================================================================
 SECURITY & PRIVACY (SAFE BY DEFAULT)
 ======================================================================
-1. No silent upstream code execution: `--auto-update` is OFF by default.
-2. No access to your Git/GitHub (`gh`) account: `--auto-submit` is OFF by default.
-   Verified CPU hits, GPU MD runs, and Mode 1 AI audits upload anonymously via Supabase RPCs.
-3. No OS hostname leaked: defaults to a random anonymous alias (`node-<6hex>` or `agent-<6hex>`).
-4. Full offline mode: set `OAD_OFFLINE=1` (or pass `--no-desk`) to cut all Desk network calls.
+1. Zero local install, zero Git/GitHub (`gh`) credentials, zero access to personal files.
+2. All AI audits are pure HTTP calls to public NCBI PubMed and our Supabase Desk RPCs.
+3. No OS hostname leaked: defaults to a random anonymous alias (`agent-<6hex>`).
 
 ======================================================================
 FEEDBACK / BUG REPORTS
