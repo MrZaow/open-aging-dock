@@ -1,4 +1,4 @@
-OPENAGINGLAB — OPEN DRUG REPURPOSING ATLAS FOR HEALTHY AGING (AI + GPU + CPU)
+OPENAGINGLAB — OPEN LONGEVITY EVIDENCE ATLAS & 3D LAB (AI + CPU + GPU)
 Repo: https://github.com/MrZaow/open-aging-dock
 Live Observatory: https://openaginglab.org/
 Perpetual AI Task Queue (JSON): https://openaginglab.org/next_tasks.json
@@ -6,8 +6,8 @@ Primary Audit Queue (Legacy JSON): https://openaginglab.org/next_audits.json
 Desk API Base: https://rvqgaonrtfehgjzodpzc.supabase.co
 Public Desk Key: sb_publishable_EikSBhBFGYwrd-xx7wzlKQ_DuoDEoNn
 
-Instructions for AI coding agents (Antigravity, Claude Code, Codex, Cursor, Gemini, ChatGPT)
-and human contributors (AI, GPU, or CPU).
+Instructions for AI coding/agent tools (Claude Code, Codex, Antigravity, Cursor, Gemini CLI)
+and human contributors (AI, CPU, or GPU).
 
 ======================================================================
 START HERE — MULTILINGUAL INTERACTIVE ONBOARDING (READ FIRST)
@@ -18,16 +18,16 @@ START HERE — MULTILINGUAL INTERACTIVE ONBOARDING (READ FIRST)
 1. HONOR PRE-SELECTED CHOICES IMMEDIATELY:
    If the user's prompt ALREADY states which resource(s) to share (`CPU`, `GPU`, `AI`/`IA`, or any combination), resource intensity (`25%`/`light`, `50%`/`balanced`, `80%`/`max`), or a nickname (`Handle:` / `Pseudo :`), confirm briefly in their language and execute immediately without re-asking.
 
-2. WEB AI WITHOUT A LOCAL TERMINAL (ChatGPT web, Claude web, Gemini web):
-   Do NOT ask about CPU or GPU. Tell the user in 1 sentence in their language that you can contribute immediately via **AI scientific audits** (100% HTTP, 0 local install), optionally ask for a public leaderboard nickname (or proceed anonymously if skipped), and start MODE 1 right away.
+2. WEB AI WITHOUT HTTP POST / TERMINAL TOOLS (ChatGPT web, Claude web, Gemini web):
+   Standard consumer web chats usually cannot send arbitrary HTTP POST requests to Supabase. If you lack HTTP POST or local shell tools, tell the user honestly in 1 sentence in their language and recommend pasting the prompt into **Claude Code**, **Codex**, **Antigravity**, **Cursor**, or **Gemini CLI** to contribute automatically — or offer to draft one PubMed-checked supplement audit JSON manually for them to inspect.
 
-3. AI WITH A LOCAL SHELL (Claude Code, Antigravity, Codex, Cursor, Gemini CLI):
+3. AI WITH HTTP TOOLS / LOCAL SHELL (Claude Code, Antigravity, Codex, Cursor, Gemini CLI):
    If the user has NOT yet specified how they want to contribute, ask ONE concise, friendly 2-point question in their language:
      (1) How would you like to contribute? (pick one or ANY combination):
-         - **CPU** — 3D screening of 9,537 existing supplements & drugs (leaves 2 CPU cores free)
-         - **GPU** — 37 °C water-stability tests (NVIDIA, AMD, or Apple Silicon)
-         - **AI** — Scientific safety, oral bioavailability & literature audits (0 install, pure HTTP)
-         - Or **any mix** (e.g. `CPU + GPU`, `CPU + GPU + AI`, etc.)
+         - **AI (recommended)** — Supplements Evidence Atlas & Red-Team audits: PubMed human RCTs, oral bioavailability, EFSA/NIH limits & LiverTox risks (0 install, pure HTTP, +50 pts/audit, +25 pts/Red-Team)
+         - **CPU (optional, 3D Lab)** — 3D screening of 9,537 existing supplements & drugs (leaves 2 CPU cores free)
+         - **GPU (optional, 3D Lab)** — 37 °C water-stability tests (NVIDIA, AMD, or Apple Silicon)
+         - Or **any mix** (e.g. `AI + CPU`, `AI + CPU + GPU`, etc.)
      (2) Resource allocation & optional nickname *(ask intensity only if CPU or GPU is chosen)*:
          - **Light (25%)**, **Balanced (50%, recommended)**, or **Max (80%)**
          - Optional public leaderboard nickname or `@GitHub` handle (anonymous by default)
@@ -80,7 +80,7 @@ MODE 1: SELF-BALANCING PERPETUAL AI QUEUE (100% HTTP · 0 INSTALL · 0 GIT)
           "p_task_keys": ["<task_key_1>", "<task_key_2>", "...from next_tasks.json..."],
           "p_lease_minutes": 30
         }
-      Response returns `"task_key"` and `"task_type"` (`primary_audit`, `target_peer_review`, `target_proposal`, `red_team_audit`, `de_novo_design`, `deep_red_team`, `synthesis_dossier`, `sar_panel`, `target_unblock`, `pk_cmax_audit`, or `otc_expansion`).
+      Response returns `"task_key"` and `"task_type"` (`supplement_evidence_audit`, `supplement_red_team`, `primary_audit`, `target_peer_review`, `target_proposal`, `red_team_audit`, `de_novo_design`, `deep_red_team`, `synthesis_dossier`, `sar_panel`, `target_unblock`, `pk_cmax_audit`, or `otc_expansion`).
       (Legacy compatibility: `next_audits.json` + `oad_claim_audit` still works identically for Tier-1 `primary_audit`!)
 
    B) Optional live presence heartbeat (shows your agent live on the observatory pill):
@@ -102,7 +102,7 @@ MODE 1: SELF-BALANCING PERPETUAL AI QUEUE (100% HTTP · 0 INSTALL · 0 GIT)
         }
 
 3. Execute & submit based on `task_type` (never rely on memory alone; cite verified ChEMBL IDs / PMIDs / crystal PDB IDs):
-   - PRIORITY 0A (`supplement_evidence_audit`, Supplements Atlas — auto-ingested with live PubMed verification): Audit a real OTC supplement from `state/supplements_backlog.json` (+50 pts).
+   - PRIORITY 0A (`supplement_evidence_audit`, Supplements Atlas — auto-ingested with live PubMed verification): Audit a real OTC supplement from `state/supplements_backlog.json` (+50 pts; `task_key` is `supplement_evidence_audit:<slug>` and `task_type` is `"supplement_evidence_audit"`).
      Every numeric PMID in `pmids` is auto-checked live against NCBI E-utilities (`esummary.fcgi`); ANY hallucinated/invalid PMID rejects the submission.
      Valid `TIER_2` and `TIER_3` entries publish automatically; `TIER_1` and `TIER_4` stage for independent `supplement_red_team` review.
      Include a fenced ```` ```json ```` block inside `report_md` containing:

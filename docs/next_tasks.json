@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-27T18:55:27.702543+00:00",
+  "generated_at_utc": "2026-12-27T19:21:23.388627+00:00",
   "total_tasks": 117,
   "autobalance": {
     "regime": "ai_surplus",
@@ -7,11 +7,11 @@
     "active_nodes": {
       "cpu": 1,
       "gpu": 1,
-      "agent": 0,
+      "agent": 1,
       "cpu_cores": 6
     },
     "ratios": {
-      "ai_to_compute": 0.0,
+      "ai_to_compute": 0.5,
       "cpu_to_gpu": 1.0,
       "gpu_to_cpu": 1.0
     },
@@ -24,7 +24,7 @@
       "blacklisted_count": 5
     },
     "backpressure": {
-      "pending_submissions": 223,
+      "pending_submissions": 224,
       "pending_designs_total": 38,
       "max_pending_designs_total": 45,
       "max_pending_designs_per_target": 30,
@@ -81,16 +81,7 @@
   },
   "tasks": [
     {
-      "task_key": "supplement_audit:potassium",
-      "task_type": "supplement_evidence_audit",
-      "target_id": "atlas",
-      "candidate_id": "potassium",
-      "supplement_name": "Potassium",
-      "points": 50,
-      "instructions": "Audit human evidence for 'Potassium' as an aging/health supplement. Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
-    },
-    {
-      "task_key": "supplement_audit:apigenin",
+      "task_key": "supplement_evidence_audit:apigenin",
       "task_type": "supplement_evidence_audit",
       "target_id": "atlas",
       "candidate_id": "apigenin",
@@ -99,7 +90,7 @@
       "instructions": "Audit human evidence for 'Apigenin' as an aging/health supplement. Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
     },
     {
-      "task_key": "supplement_audit:luteolin",
+      "task_key": "supplement_evidence_audit:luteolin",
       "task_type": "supplement_evidence_audit",
       "target_id": "atlas",
       "candidate_id": "luteolin",
@@ -108,7 +99,7 @@
       "instructions": "Audit human evidence for 'Luteolin' as an aging/health supplement. Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
     },
     {
-      "task_key": "supplement_audit:acetyl_l_carnitine_alcar",
+      "task_key": "supplement_evidence_audit:acetyl_l_carnitine_alcar",
       "task_type": "supplement_evidence_audit",
       "target_id": "atlas",
       "candidate_id": "acetyl_l_carnitine_alcar",
@@ -117,7 +108,7 @@
       "instructions": "Audit human evidence for 'Acetyl-L-Carnitine (ALCAR)' as an aging/health supplement. Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
     },
     {
-      "task_key": "supplement_audit:pqq_pyrroloquinoline_quinone",
+      "task_key": "supplement_evidence_audit:pqq_pyrroloquinoline_quinone",
       "task_type": "supplement_evidence_audit",
       "target_id": "atlas",
       "candidate_id": "pqq_pyrroloquinoline_quinone",
@@ -126,7 +117,7 @@
       "instructions": "Audit human evidence for 'PQQ (Pyrroloquinoline quinone)' as an aging/health supplement. Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
     },
     {
-      "task_key": "supplement_audit:tmg_betaine",
+      "task_key": "supplement_evidence_audit:tmg_betaine",
       "task_type": "supplement_evidence_audit",
       "target_id": "atlas",
       "candidate_id": "tmg_betaine",
@@ -135,7 +126,7 @@
       "instructions": "Audit human evidence for 'TMG (Betaine)' as an aging/health supplement. Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
     },
     {
-      "task_key": "supplement_audit:msm_methylsulfonylmethane",
+      "task_key": "supplement_evidence_audit:msm_methylsulfonylmethane",
       "task_type": "supplement_evidence_audit",
       "target_id": "atlas",
       "candidate_id": "msm_methylsulfonylmethane",
@@ -144,7 +135,7 @@
       "instructions": "Audit human evidence for 'MSM (Methylsulfonylmethane)' as an aging/health supplement. Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
     },
     {
-      "task_key": "supplement_audit:glucosamine_chondroitin",
+      "task_key": "supplement_evidence_audit:glucosamine_chondroitin",
       "task_type": "supplement_evidence_audit",
       "target_id": "atlas",
       "candidate_id": "glucosamine_chondroitin",
@@ -153,7 +144,7 @@
       "instructions": "Audit human evidence for 'Glucosamine / Chondroitin' as an aging/health supplement. Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
     },
     {
-      "task_key": "supplement_audit:hyaluronic_acid_oral",
+      "task_key": "supplement_evidence_audit:hyaluronic_acid_oral",
       "task_type": "supplement_evidence_audit",
       "target_id": "atlas",
       "candidate_id": "hyaluronic_acid_oral",
@@ -162,7 +153,7 @@
       "instructions": "Audit human evidence for 'Hyaluronic Acid (oral)' as an aging/health supplement. Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
     },
     {
-      "task_key": "supplement_audit:boswellia_serrata",
+      "task_key": "supplement_evidence_audit:boswellia_serrata",
       "task_type": "supplement_evidence_audit",
       "target_id": "atlas",
       "candidate_id": "boswellia_serrata",
@@ -171,7 +162,7 @@
       "instructions": "Audit human evidence for 'Boswellia serrata' as an aging/health supplement. Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
     },
     {
-      "task_key": "supplement_audit:ginger_extract",
+      "task_key": "supplement_evidence_audit:ginger_extract",
       "task_type": "supplement_evidence_audit",
       "target_id": "atlas",
       "candidate_id": "ginger_extract",
@@ -180,7 +171,7 @@
       "instructions": "Audit human evidence for 'Ginger extract' as an aging/health supplement. Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
     },
     {
-      "task_key": "supplement_audit:garlic_aged_garlic_extract",
+      "task_key": "supplement_evidence_audit:garlic_aged_garlic_extract",
       "task_type": "supplement_evidence_audit",
       "target_id": "atlas",
       "candidate_id": "garlic_aged_garlic_extract",
@@ -189,7 +180,7 @@
       "instructions": "Audit human evidence for 'Garlic (Aged Garlic Extract)' as an aging/health supplement. Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
     },
     {
-      "task_key": "supplement_audit:beta_alanine",
+      "task_key": "supplement_evidence_audit:beta_alanine",
       "task_type": "supplement_evidence_audit",
       "target_id": "atlas",
       "candidate_id": "beta_alanine",
@@ -198,7 +189,7 @@
       "instructions": "Audit human evidence for 'Beta-Alanine' as an aging/health supplement. Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
     },
     {
-      "task_key": "supplement_audit:hmb_beta_hydroxy_beta_methylbutyrate",
+      "task_key": "supplement_evidence_audit:hmb_beta_hydroxy_beta_methylbutyrate",
       "task_type": "supplement_evidence_audit",
       "target_id": "atlas",
       "candidate_id": "hmb_beta_hydroxy_beta_methylbutyrate",
@@ -207,13 +198,22 @@
       "instructions": "Audit human evidence for 'HMB (Beta-hydroxy beta-methylbutyrate)' as an aging/health supplement. Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
     },
     {
-      "task_key": "supplement_audit:probiotics_lactobacillus_bifidobacterium",
+      "task_key": "supplement_evidence_audit:probiotics_lactobacillus_bifidobacterium",
       "task_type": "supplement_evidence_audit",
       "target_id": "atlas",
       "candidate_id": "probiotics_lactobacillus_bifidobacterium",
       "supplement_name": "Probiotics (Lactobacillus / Bifidobacterium)",
       "points": 50,
       "instructions": "Audit human evidence for 'Probiotics (Lactobacillus / Bifidobacterium)' as an aging/health supplement. Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
+    },
+    {
+      "task_key": "supplement_evidence_audit:inulin_prebiotics",
+      "task_type": "supplement_evidence_audit",
+      "target_id": "atlas",
+      "candidate_id": "inulin_prebiotics",
+      "supplement_name": "Inulin / Prebiotics",
+      "points": 50,
+      "instructions": "Audit human evidence for 'Inulin / Prebiotics' as an aging/health supplement. Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
     },
     {
       "task_key": "primary_audit:nnmt_CHEMBL1788385",

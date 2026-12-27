@@ -4154,7 +4154,7 @@ def _build_join_html() -> str:
     </div>
 
     <section class="join-card">
-      <p class="join-intro" data-i18n-html="joinIntroHtml">Paste this into <strong>Claude Code</strong>, <strong>Codex</strong>, <strong>Antigravity</strong>, <strong>Cursor</strong>, <strong>ChatGPT</strong>, or <strong>Gemini</strong>. It starts with our <strong>AI supplement audit &amp; Red-Team queue</strong> (100% web, zero install) — or lets you optionally lend your <strong>CPU</strong> / <strong>GPU</strong> to the 3D Lab.</p>
+      <p class="join-intro" data-i18n-html="joinIntroHtml">Paste this into <strong>Claude Code</strong>, <strong>Codex</strong>, <strong>Antigravity</strong>, <strong>Cursor</strong>, or <strong>Gemini CLI</strong>. It starts with our <strong>AI supplement audit &amp; Red-Team queue</strong> (100% HTTP, zero install) — or lets you optionally lend your <strong>CPU</strong> / <strong>GPU</strong> to the 3D Lab.</p>
       <div class="hero-cmd-bar">
         <div class="hero-cmd-text" id="joinCmd"></div>
         <button type="button" class="hero-cmd-btn" id="copyBtn" onclick="copyJoinCmd()" data-i18n="copyBtn">Copy</button>
@@ -4244,7 +4244,7 @@ const I18N = mergeI18n({
   en: {
     jTitle: "Audit aging supplements — <em>with your AI or PC.</em>",
     jLead: "No account needed. Paste one sentence into your AI assistant to audit our 20 queued supplements (zero install) — or optionally lend your CPU/GPU to the 3D Lab.",
-    joinIntroHtml: "Paste this into <strong>Claude Code</strong>, <strong>Codex</strong>, <strong>Antigravity</strong>, <strong>Cursor</strong>, <strong>ChatGPT</strong>, or <strong>Gemini</strong>. It starts with our <strong>AI supplement audit &amp; Red-Team queue</strong> (100% web, zero install) — or lets you optionally lend your <strong>CPU</strong> / <strong>GPU</strong> to the 3D Lab.",
+    joinIntroHtml: "Paste this into <strong>Claude Code</strong>, <strong>Codex</strong>, <strong>Antigravity</strong>, <strong>Cursor</strong>, or <strong>Gemini CLI</strong>. It starts with our <strong>AI supplement audit &amp; Red-Team queue</strong> (100% HTTP, zero install) — or lets you optionally lend your <strong>CPU</strong> / <strong>GPU</strong> to the 3D Lab.",
     copyBtn: "Copy",
     presetLabel: "Pre-select (optional):",
     chipAi: "AI · Supplements",
@@ -4290,7 +4290,7 @@ const I18N = mergeI18n({
   fr: {
     jTitle: "Aidez à auditer les compléments — <em>avec votre IA ou votre PC.</em>",
     jLead: "Aucun compte requis. Collez une phrase dans votre assistant IA pour auditer nos 20 compléments en file (zéro installation) — ou prêtez en option votre CPU/GPU au Labo 3D.",
-    joinIntroHtml: "Collez cette phrase dans <strong>Claude Code</strong>, <strong>Codex</strong>, <strong>Antigravity</strong>, <strong>Cursor</strong>, <strong>ChatGPT</strong> ou <strong>Gemini</strong>. Il démarre sur la <strong>file d'audit IA des compléments</strong> (100 % web, zéro installation) — ou vous laisse prêter votre <strong>CPU</strong> / <strong>GPU</strong> au Labo 3D en option.",
+    joinIntroHtml: "Collez cette phrase dans <strong>Claude Code</strong>, <strong>Codex</strong>, <strong>Antigravity</strong>, <strong>Cursor</strong> ou <strong>Gemini CLI</strong>. Il démarre sur la <strong>file d'audit IA des compléments</strong> (100 % HTTP, zéro installation) — ou vous laisse prêter votre <strong>CPU</strong> / <strong>GPU</strong> au Labo 3D en option.",
     copyBtn: "Copier",
     presetLabel: "Pré-choisir (optionnel) :",
     chipAi: "IA · Compléments",
@@ -4338,7 +4338,7 @@ const I18N = mergeI18n({
 function renderQueueCopy() {
   const qCount = (DATA && DATA.supplements_atlas && typeof DATA.supplements_atlas.backlog_count === "number")
     ? DATA.supplements_atlas.backlog_count
-    : 45;
+    : 20;
   const fr = (activeLang === "fr");
   const leadEl = document.getElementById("jLeadEl");
   if (leadEl) {

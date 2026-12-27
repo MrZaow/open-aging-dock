@@ -71,22 +71,24 @@ def main() -> None:
         proc_p.write_text("[]", encoding="utf-8")
 
         # 1. Valid Tier 2 auto-publishes & leaves backlog
-        _write_report(reports / "r1_apigenin.md", "supplement_audit:apigenin", "supplement_evidence_audit", "TIER_2", "agent-a", _make_entry("apigenin", 2, "Apigenin"))
+        _write_report(reports / "r1_apigenin.md", "supplement_evidence_audit:apigenin", "supplement_evidence_audit", "TIER_2", "agent-a", _make_entry("apigenin", 2, "Apigenin"))
+        # 1b. Legacy supplement_audit alias also accepted cleanly
+        _write_report(reports / "r1b_legacy.md", "supplement_audit:boswellia_serrata", "supplement_audit", "TIER_3", "agent-a", _make_entry("boswellia_serrata", 3, "Boswellia serrata"))
         # 2. Hallucinated PMID rejected
-        _write_report(reports / "r2_fake.md", "supplement_audit:fakeherb", "supplement_evidence_audit", "TIER_2", "agent-a", _make_entry("fakeherb", 2, "FakeHerb", pmids=["999999999"]))
+        _write_report(reports / "r2_fake.md", "supplement_evidence_audit:fakeherb", "supplement_evidence_audit", "TIER_2", "agent-a", _make_entry("fakeherb", 2, "FakeHerb", pmids=["999999999"]))
         # 3. Bad non-HTTPS ref URL rejected
-        _write_report(reports / "r3_badurl.md", "supplement_audit:badurlherb", "supplement_evidence_audit", "TIER_3", "agent-a", _make_entry("badurlherb", 3, "BadUrlHerb", refs=[{"label": "Bad", "url": "javascript:alert(1)"}]))
+        _write_report(reports / "r3_badurl.md", "supplement_evidence_audit:badurlherb", "supplement_evidence_audit", "TIER_3", "agent-a", _make_entry("badurlherb", 3, "BadUrlHerb", refs=[{"label": "Bad", "url": "javascript:alert(1)"}]))
         # 4. Tier 1 staged for independent Red-Team
-        _write_report(reports / "r4_luteolin.md", "supplement_audit:luteolin", "supplement_evidence_audit", "TIER_1", "agent-a", _make_entry("luteolin", 1, "Luteolin"))
+        _write_report(reports / "r4_luteolin.md", "supplement_evidence_audit:luteolin", "supplement_evidence_audit", "TIER_1", "agent-a", _make_entry("luteolin", 1, "Luteolin"))
         # 5. Another Tier 1 staged for downgrade, and Tier 4 staged for reject
-        _write_report(reports / "r5_down.md", "supplement_audit:downgradeherb", "supplement_evidence_audit", "TIER_1", "agent-a", _make_entry("downgradeherb", 1, "DowngradeHerb"))
-        _write_report(reports / "r6_rej.md", "supplement_audit:rejectherb", "supplement_evidence_audit", "TIER_4", "agent-a", _make_entry("rejectherb", 4, "RejectHerb"))
+        _write_report(reports / "r5_down.md", "supplement_evidence_audit:downgradeherb", "supplement_evidence_audit", "TIER_1", "agent-a", _make_entry("downgradeherb", 1, "DowngradeHerb"))
+        _write_report(reports / "r6_rej.md", "supplement_evidence_audit:rejectherb", "supplement_evidence_audit", "TIER_4", "agent-a", _make_entry("rejectherb", 4, "RejectHerb"))
 
         st1 = ingest_supplement_reports(reports, atlas_p, backlog_p, pending_p, proc_p, pmid_verifier=_fake_verifier)
-        assert st1["published"] == 1, st1
+        assert st1["published"] == 2, st1
         assert st1["staged_redteam"] == 3, st1
         assert st1["invalid_skipped"] == 2, st1
-        print("Scenario 1-4 PASSED:", st1)
+        print("Scenario 1-4 (incl. legacy alias) PASSED:", st1)
 
         # 5. Self-review by agent-a MUST be ignored
         _write_report(reports / "r7_self.md", "supplement_red_team:luteolin", "supplement_red_team", "APPROVE", "agent-a")
@@ -107,7 +109,7 @@ def main() -> None:
         backlog = json.loads(backlog_p.read_text(encoding="utf-8"))
         pending = json.loads(pending_p.read_text(encoding="utf-8"))
         by_id = {x["id"]: x for x in atlas}
-        assert set(by_id.keys()) == {"apigenin", "luteolin", "downgradeherb"}, by_id
+        assert set(by_id.keys()) == {"apigenin", "boswellia_serrata", "luteolin", "downgradeherb"}, by_id
         assert by_id["luteolin"]["tier"] == 1
         assert by_id["downgradeherb"]["tier"] == 3
         assert "RejectHerb" in backlog and "Apigenin" not in backlog and "Luteolin" not in backlog, backlog

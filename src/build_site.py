@@ -993,7 +993,7 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
         while "__" in slug:
             slug = slug.replace("__", "_")
         supp_tasks.append({
-            "task_key": f"supplement_audit:{slug}",
+            "task_key": f"supplement_evidence_audit:{slug}",
             "task_type": "supplement_evidence_audit",
             "target_id": "atlas",
             "candidate_id": slug,

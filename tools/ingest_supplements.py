@@ -272,7 +272,7 @@ def ingest_supplement_reports(
         text = rp.read_text(encoding="utf-8", errors="replace")
         meta = parse_report_header(text)
         ttype = meta.get("type", "").strip().lower()
-        if ttype == "supplement_evidence_audit":
+        if ttype in ("supplement_evidence_audit", "supplement_audit"):
             audit_files.append((rp, meta, text))
         elif ttype == "supplement_red_team":
             redteam_files.append((rp, meta, text))
