@@ -1,0 +1,145 @@
+"""Fast, lightweight 100% Atlas AI sync (zero RDKit, zero Vina, zero 3D re-docking)."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import sys
+from pathlib import Path
+
+import requests
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT_DIR / "src"))
+sys.path.insert(0, str(ROOT_DIR / "tools"))
+
+from build_site import build_site
+from desk_client import fetch_pending_task_reports, get_desk_config
+from ingest_supplements import ingest_supplement_reports
+
+STATE_DIR = ROOT_DIR / "state"
+REPORTS_DIR = ROOT_DIR / "dossiers" / "reports"
+ATLAS_TYPES = {
+    "supplement_evidence_audit",
+    "supplement_red_team",
+    "generics_evidence_audit",
+    "generics_red_team",
+}
+
+
+def _mark_merged(report_id: str) -> bool:
+    service_key = os.environ.get("OAD_SUPABASE_SERVICE_KEY", "").strip()
+    if not service_key or not report_id:
+        return False
+    url, _ = get_desk_config()
+    if not url:
+        return False
+    headers = {
+        "apikey": service_key,
+        "Content-Type": "application/json",
+    }
+    if service_key.startswith("eyJ"):
+        headers["Authorization"] = f"Bearer {service_key}"
+    try:
+        resp = requests.patch(
+            f"{url}/rest/v1/oad_task_reports",
+            params={"report_id": f"eq.{report_id}"},
+            headers=headers,
+            json={"merged": True},
+            timeout=10,
+        )
+        return 200 <= resp.status_code < 300
+    except Exception as exc:
+        print(f"[atlas_sync] patch failed for {report_id}: {exc}", file=sys.stderr)
+        return False
+
+
+def _save_pending_atlas_reports(limit: int = 50) -> int:
+    REPORTS_DIR.mkdir(parents=True, exist_ok=True)
+    existing_ids = [
+        p.stem
+        for p in REPORTS_DIR.glob("*.md")
+        if p.stem.startswith(("supplement_", "generics_"))
+    ]
+    rows = fetch_pending_task_reports(limit=limit, exclude_ids=existing_ids)
+    if not rows:
+        return 0
+
+    saved = 0
+    for r in rows:
+        ttype = str(r.get("task_type") or "").strip().lower()
+        if ttype not in ATLAS_TYPES:
+            continue
+        rid = re.sub(r"[^A-Za-z0-9_.-]+", "_", str(r.get("report_id") or "").strip())
+        md = str(r.get("report_md") or "")
+        summary = str(r.get("summary") or "").strip()
+        if not rid or len(md) < 200 or len(summary) < 15:
+            continue
+        out_path = REPORTS_DIR / f"{rid}.md"
+        if not out_path.exists():
+            header = (
+                f"<!-- task_key={r.get('task_key','')} | type={ttype} "
+                f"| verdict={r.get('verdict','')} | by={r.get('node_name','')} ({r.get('model','')}) -->\n\n"
+            )
+            out_path.write_text(header + md, encoding="utf-8")
+            saved += 1
+        _mark_merged(str(r.get("report_id") or ""))
+    return saved
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description="Fast Atlas-only AI report sync")
+    ap.add_argument("--limit", type=int, default=50)
+    ap.add_argument("--force-build", action="store_true")
+    args = ap.parse_args()
+
+    reports_saved = _save_pending_atlas_reports(limit=max(1, min(args.limit, 50)))
+
+    supp_ingest = ingest_supplement_reports(
+        REPORTS_DIR,
+        STATE_DIR / "supplements_atlas.json",
+        STATE_DIR / "supplements_backlog.json",
+        STATE_DIR / "supplements_pending_redteam.json",
+        STATE_DIR / "supplements_processed_reports.json",
+    )
+    gen_ingest = ingest_supplement_reports(
+        REPORTS_DIR,
+        STATE_DIR / "generics_atlas.json",
+        STATE_DIR / "generics_backlog.json",
+        STATE_DIR / "generics_pending_redteam.json",
+        STATE_DIR / "supplements_processed_reports.json",
+        audit_types=("generics_evidence_audit", "generics_audit"),
+        redteam_types=("generics_red_team",),
+        is_rx=True,
+    )
+
+    rebuilt = False
+    if (
+        reports_saved > 0
+        or supp_ingest.get("changed", 0) > 0
+        or gen_ingest.get("changed", 0) > 0
+        or args.force_build
+    ):
+        build_site()
+        rebuilt = True
+
+    print(
+        json.dumps(
+            {
+                "reports_saved": reports_saved,
+                "supplements_ingested": supp_ingest,
+                "generics_ingested": gen_ingest,
+                "rebuilt": rebuilt,
+                "supabase_service_key_configured": bool(
+                    os.environ.get("OAD_SUPABASE_SERVICE_KEY", "").strip()
+                ),
+            },
+            indent=2,
+        )
+    )
+
+
+if __name__ == "__main__":
+    main()
