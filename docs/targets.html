@@ -472,7 +472,18 @@
     .supp-empty { grid-column:1 / -1; text-align:center; padding:32px 18px; color:var(--muted); background:var(--surface); border:1px dashed var(--border-strong); border-radius:14px; font-size:14.5px; }
 
     .disclaimer-banner { margin-top:28px; background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--border-strong); border-radius:12px; padding:14px 18px; font-size:13.5px; line-height:1.55; color:var(--text-2); }
-    .lab-bridge-card { margin-top:26px; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:22px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:18px; }
+    .guide-head-bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin:20px 0 10px; font-size:13.5px; color:var(--muted); }
+    .queue-strip { margin-top:22px; background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:18px 20px; display:flex; flex-direction:column; gap:12px; min-width:0; max-width:100%; }
+    .queue-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+    .queue-head-left { display:flex; align-items:center; flex-wrap:wrap; gap:10px; min-width:0; }
+    .queue-head h2 { margin:0; font-family:var(--serif); font-size:21px; font-weight:500; color:var(--text); }
+    .queue-chips { display:flex; flex-wrap:wrap; gap:8px; min-width:0; }
+    .queue-chip { font-size:12.5px; font-weight:500; color:var(--text-2); background:var(--card); border:1px solid var(--border); border-radius:999px; padding:4px 11px; max-width:100%; overflow-wrap:anywhere; }
+    .queue-chip.more { background:var(--surface-alt); color:var(--muted); font-weight:600; border-style:dashed; }
+    .rubric-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:14px; margin-bottom:28px; }
+    .reassure-card.featured { border-color:var(--accent-border); background:var(--accent-soft); }
+    .page-head-actions { display:flex; align-items:center; flex-wrap:wrap; gap:10px; }
+    .lab-bridge-card { margin-top:22px; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:22px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:18px; }
     .lab-bridge-copy { max-width:600px; }
     .lab-bridge-copy h2 { margin:0 0 6px; font-family:var(--serif); font-size:24px; font-weight:500; color:var(--text); }
     .lab-bridge-copy p { margin:0; font-size:14.5px; line-height:1.55; color:var(--text-2); }
@@ -489,6 +500,7 @@
       .viewer-panel { position:static; }
       .pack-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
       .funnel-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+      .rubric-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
       .pipe-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
       .tier-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
       .bench-snap-list { grid-template-columns:repeat(2, minmax(0, 1fr)); }
@@ -509,8 +521,9 @@
       .cmd-mode-slot { border-right:0; border-bottom:1px solid var(--border); }
       .hero-cmd-btn { width:100%; min-height:44px; }
       .lead-kpi-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
-      .pack-grid, .funnel-grid, .lab-neg-grid, .pose-cards, .pipe-grid, .tier-grid, .bench-snap-list, .tstatus-grid { grid-template-columns:minmax(0, 1fr); }
+      .pack-grid, .funnel-grid, .rubric-grid, .lab-neg-grid, .pose-cards, .pipe-grid, .tier-grid, .bench-snap-list, .tstatus-grid { grid-template-columns:minmax(0, 1fr); }
       .supp-card { padding:16px 16px; }
+      .queue-strip { padding:15px 15px; }
       .kpi-num, .pipe-num { font-size:28px; }
       #viewer3d { height:320px; }
       th, td { padding:10px 10px; font-size:13.5px; }
@@ -535,9 +548,9 @@
         <span>OpenAgingLab</span>
       </a>
       <div class="nav-links">
-        <a href="targets.html" class="active" data-i18n="navTargets">Targets</a>
-        <a href="results.html" data-i18n="navResults">Lab leads</a>
+        <a href="./" data-i18n="navSupplements">Supplements</a>
         <a href="method.html" data-i18n="navMethod">Method</a>
+        <a href="results.html" class="active" data-i18n="navLab">3D Lab</a>
       </div>
       <div class="header-right">
         <a class="btn-primary nav-btn" href="join.html" data-i18n="navContribute">Contribute</a>
@@ -548,9 +561,9 @@
       </div>
     </div>
     <div class="mobile-nav">
-      <a href="targets.html" class="active" data-i18n="navTargets">Targets</a>
-      <a href="results.html" data-i18n="navResults">Lab leads</a>
+      <a href="./" data-i18n="navSupplements">Supplements</a>
       <a href="method.html" data-i18n="navMethod">Method</a>
+      <a href="results.html" class="active" data-i18n="navLab">3D Lab</a>
     </div>
   </nav>
   <main class="wrap-wide">
@@ -559,7 +572,10 @@
         <h1 style="margin:0 0 6px;font-size:clamp(28px,3.2vw,38px)" data-i18n-html="obsPageTitle">Aging <em>targets.</em></h1>
         <p class="page-lead" style="font-size:15px" data-i18n-html="obsPageLead">Our 8 validated biological proteins: aging role, current top candidate, excluded leads, and integrated molecular inspection.</p>
       </div>
-      <div class="sub-mini" id="updatedAt"></div>
+      <div class="page-head-actions">
+        <a class="btn-mini" href="results.html" data-i18n="backToLab3d">← Back to 3D Lab</a>
+        <div class="sub-mini" id="updatedAt"></div>
+      </div>
     </section>
 
     <div class="tabs" id="targetTabs"></div>
@@ -613,13 +629,13 @@
     <footer class="site-footer">
       <div style="display:inline-flex;align-items:center;gap:8px">
         <img src="logo.svg" alt="OpenAgingLab logo" width="20" height="20" />
-        <strong style="color:var(--text)">OpenAgingLab</strong> · <span data-i18n="footerTag">Open-source computational &amp; AI longevity lab</span>
+        <strong style="color:var(--text)">OpenAgingLab</strong> · <span data-i18n="footerTag">Independent aging supplements atlas &amp; open 3D lab</span>
       </div>
       <div class="footer-links">
-        <a href="./" data-i18n="navHome">Home</a>
-        <a href="targets.html" data-i18n="navTargets">Targets</a>
-        <a href="results.html" data-i18n="navResults">Candidates</a>
+        <a href="./" data-i18n="navSupplements">Supplements</a>
         <a href="method.html" data-i18n="navMethod">Method</a>
+        <a href="results.html" data-i18n="navLab">3D Lab</a>
+        <a href="targets.html" data-i18n="navTargets">8 3D Targets</a>
         <a href="join.html" data-i18n="navContribute">Contribute</a>
         <a href="method.html#about" data-i18n="navAbout">About</a>
         <a href="mailto:contact@openaginglab.org">contact@openaginglab.org</a>
@@ -654,12 +670,14 @@ let activeLang = (() => {
 const COMMON_I18N = {
   en: {
     navHome: "Home",
-    navTargets: "Targets",
-    navResults: "Lab leads",
+    navSupplements: "Supplements",
+    navTargets: "8 3D Targets",
+    navResults: "3D Lab",
+    navLab: "3D Lab",
     navMethod: "Method",
     navContribute: "Contribute",
     navAbout: "About",
-    footerTag: "Open-source computational & AI longevity lab",
+    footerTag: "Independent aging supplements atlas & open 3D lab",
     updatedPrefix: "Updated: ",
     copied: "Copied ✓",
     btnDossier: "📄 Dossier",
@@ -668,12 +686,14 @@ const COMMON_I18N = {
   },
   fr: {
     navHome: "Accueil",
-    navTargets: "Cibles",
-    navResults: "Pistes labo",
+    navSupplements: "Compléments",
+    navTargets: "8 cibles 3D",
+    navResults: "Labo 3D",
+    navLab: "Labo 3D",
     navMethod: "Méthode",
     navContribute: "Contribuer",
     navAbout: "À propos",
-    footerTag: "Laboratoire ouvert de chimie computationnelle & IA",
+    footerTag: "Guide indépendant des compléments anti-âge & labo 3D ouvert",
     updatedPrefix: "Mis à jour : ",
     copied: "Copié ✓",
     btnDossier: "📄 Dossier",
@@ -971,6 +991,7 @@ const I18N = mergeI18n({
   en: {
     obsPageTitle: "Aging <em>targets.</em>",
     obsPageLead: "Our 8 validated biological proteins: aging role, current top candidate, excluded leads, and integrated molecular inspection.",
+    backToLab3d: "← Back to 3D Lab",
     benchTitle: "Full 11-Target Validation Matrix",
     benchMethodLink: "Method & ≥ 0.70 gate →",
     benchExplain: "Before screening thousands of molecules, each target must score AUROC ≥ 0.70 — proving our simulator reliably separates known drugs from decoys.",
@@ -998,6 +1019,7 @@ const I18N = mergeI18n({
   fr: {
     obsPageTitle: "Les cibles du <em>vieillissement.</em>",
     obsPageLead: "Nos 8 protéines actives : rôle contre le vieillissement, meilleur candidat actuel, pistes déjà écartées et inspection moléculaire intégrée.",
+    backToLab3d: "← Retour au Labo 3D",
     benchTitle: "Matrice complète des 11 cibles",
     benchMethodLink: "Méthode & seuil ≥ 0,70 →",
     benchExplain: "Avant de lancer un criblage, chaque cible doit atteindre un score AUROC ≥ 0,70 : le simulateur doit prouver qu'il sait reconnaître les vrais médicaments connus.",

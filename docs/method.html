@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Method &amp; Scientific Rigor — OpenAgingLab</title>
-  <meta name="description" content="5-step open drug repurposing workflow: existing catalog, Vina + Vinardo 3D docking, 37 °C OpenMM water simulations, Boltz-2 AI cross-checks, and CC0 1.0 Lab Packs." />
+  <title>Method &amp; Grading Rubric — OpenAgingLab</title>
+  <meta name="description" content="4 transparent criteria grading aging supplements (human RCTs, oral absorption &amp; liver first-pass, EFSA/NIH/LiverTox safety, independence), plus our open 3D Lab computational pipeline." />
   <link rel="canonical" href="https://openaginglab.org/method.html" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <meta property="og:url" content="https://openaginglab.org/method.html" />
-  <meta property="og:title" content="Method &amp; Scientific Rigor — OpenAgingLab" />
-  <meta property="og:description" content="5-step open drug repurposing workflow: existing catalog, Vina + Vinardo 3D docking, 37 °C OpenMM water simulations, Boltz-2 AI cross-checks, and CC0 1.0 Lab Packs." />
+  <meta property="og:title" content="Method &amp; Grading Rubric — OpenAgingLab" />
+  <meta property="og:description" content="4 transparent criteria grading aging supplements (human RCTs, oral absorption &amp; liver first-pass, EFSA/NIH/LiverTox safety, independence), plus our open 3D Lab computational pipeline." />
   <meta property="og:image" content="https://openaginglab.org/og-image.jpg" />
   <meta property="og:type" content="article" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -471,7 +471,18 @@
     .supp-empty { grid-column:1 / -1; text-align:center; padding:32px 18px; color:var(--muted); background:var(--surface); border:1px dashed var(--border-strong); border-radius:14px; font-size:14.5px; }
 
     .disclaimer-banner { margin-top:28px; background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--border-strong); border-radius:12px; padding:14px 18px; font-size:13.5px; line-height:1.55; color:var(--text-2); }
-    .lab-bridge-card { margin-top:26px; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:22px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:18px; }
+    .guide-head-bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin:20px 0 10px; font-size:13.5px; color:var(--muted); }
+    .queue-strip { margin-top:22px; background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:18px 20px; display:flex; flex-direction:column; gap:12px; min-width:0; max-width:100%; }
+    .queue-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+    .queue-head-left { display:flex; align-items:center; flex-wrap:wrap; gap:10px; min-width:0; }
+    .queue-head h2 { margin:0; font-family:var(--serif); font-size:21px; font-weight:500; color:var(--text); }
+    .queue-chips { display:flex; flex-wrap:wrap; gap:8px; min-width:0; }
+    .queue-chip { font-size:12.5px; font-weight:500; color:var(--text-2); background:var(--card); border:1px solid var(--border); border-radius:999px; padding:4px 11px; max-width:100%; overflow-wrap:anywhere; }
+    .queue-chip.more { background:var(--surface-alt); color:var(--muted); font-weight:600; border-style:dashed; }
+    .rubric-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:14px; margin-bottom:28px; }
+    .reassure-card.featured { border-color:var(--accent-border); background:var(--accent-soft); }
+    .page-head-actions { display:flex; align-items:center; flex-wrap:wrap; gap:10px; }
+    .lab-bridge-card { margin-top:22px; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:22px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:18px; }
     .lab-bridge-copy { max-width:600px; }
     .lab-bridge-copy h2 { margin:0 0 6px; font-family:var(--serif); font-size:24px; font-weight:500; color:var(--text); }
     .lab-bridge-copy p { margin:0; font-size:14.5px; line-height:1.55; color:var(--text-2); }
@@ -488,6 +499,7 @@
       .viewer-panel { position:static; }
       .pack-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
       .funnel-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+      .rubric-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
       .pipe-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
       .tier-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
       .bench-snap-list { grid-template-columns:repeat(2, minmax(0, 1fr)); }
@@ -508,8 +520,9 @@
       .cmd-mode-slot { border-right:0; border-bottom:1px solid var(--border); }
       .hero-cmd-btn { width:100%; min-height:44px; }
       .lead-kpi-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
-      .pack-grid, .funnel-grid, .lab-neg-grid, .pose-cards, .pipe-grid, .tier-grid, .bench-snap-list, .tstatus-grid { grid-template-columns:minmax(0, 1fr); }
+      .pack-grid, .funnel-grid, .rubric-grid, .lab-neg-grid, .pose-cards, .pipe-grid, .tier-grid, .bench-snap-list, .tstatus-grid { grid-template-columns:minmax(0, 1fr); }
       .supp-card { padding:16px 16px; }
+      .queue-strip { padding:15px 15px; }
       .kpi-num, .pipe-num { font-size:28px; }
       #viewer3d { height:320px; }
       th, td { padding:10px 10px; font-size:13.5px; }
@@ -534,9 +547,9 @@
         <span>OpenAgingLab</span>
       </a>
       <div class="nav-links">
-        <a href="targets.html" data-i18n="navTargets">Targets</a>
-        <a href="results.html" data-i18n="navResults">Lab leads</a>
+        <a href="./" data-i18n="navSupplements">Supplements</a>
         <a href="method.html" class="active" data-i18n="navMethod">Method</a>
+        <a href="results.html" data-i18n="navLab">3D Lab</a>
       </div>
       <div class="header-right">
         <a class="btn-primary nav-btn" href="join.html" data-i18n="navContribute">Contribute</a>
@@ -547,142 +560,223 @@
       </div>
     </div>
     <div class="mobile-nav">
-      <a href="targets.html" data-i18n="navTargets">Targets</a>
-      <a href="results.html" data-i18n="navResults">Lab leads</a>
+      <a href="./" data-i18n="navSupplements">Supplements</a>
       <a href="method.html" class="active" data-i18n="navMethod">Method</a>
+      <a href="results.html" data-i18n="navLab">3D Lab</a>
     </div>
   </nav>
   <main class="wrap">
     <section class="page-head">
       <div>
-        <h1 data-i18n-html="mTitle">Physics first. <em>AI verifies second.</em></h1>
-        <p class="page-lead" data-i18n="mLead">Every molecule passes 5 independent physics, biology, and AI checks before a single euro is spent in a wet lab.</p>
+        <h1 data-i18n-html="mTitle">Human proof first. <em>Zero hype.</em></h1>
+        <p class="page-lead" data-i18n="mLead">Every supplement is audited against 4 strict human-evidence, liver-absorption, and safety criteria before receiving a Tier 1–4 grade — with zero ads, sponsors, or affiliate links.</p>
       </div>
     </section>
 
-    <section class="funnel-grid" aria-label="Discovery stages">
-      <div class="funnel-step">
-        <div class="funnel-num">01</div>
-        <strong data-i18n="f1Title">Existing catalog</strong>
-        <span data-i18n="f1Desc">We start from 9,537 supplements and drugs already tested in humans (OTC first, then pharmacy, then Phase 1–3) to avoid 10 years of trials and blocking patents.</span>
+    <section class="sec-block">
+      <div class="sec-head" style="margin-bottom:10px">
+        <h2 class="sec-title" data-i18n="rubricTitle">The 4 grading criteria</h2>
       </div>
-      <div class="funnel-step">
-        <div class="funnel-num">02</div>
-        <strong data-i18n="f2Title">Distributed 3D screening</strong>
-        <span data-i18n="f2Desc">Volunteer PCs test how each molecule fits the target protein (AutoDock Vina + Vinardo), only on targets verified at ≥ 70% simulator reliability.</span>
-      </div>
-      <div class="funnel-step">
-        <div class="funnel-num">03</div>
-        <strong data-i18n="f3Title">37 °C water stability</strong>
-        <span data-i18n="f3Desc">Volunteer GPUs (OpenMM) test whether the molecule stays bound in body-temperature water across independent multi-nanosecond simulations.</span>
-      </div>
-      <div class="funnel-step">
-        <div class="funnel-num">04</div>
-        <strong data-i18n="f4Title">AI cross-check &amp; safety</strong>
-        <span data-i18n="f4Desc">Boltz-2 re-predicts binding from scratch, then we audit human safety (heart, liver, realistic oral dose, and CAS catalog availability).</span>
-      </div>
-      <div class="funnel-step">
-        <div class="funnel-num">05</div>
-        <strong data-i18n="f5Title">Open lab dossier</strong>
-        <span data-i18n="f5Desc">3D structures, test protocols, and transparent bench results published free in the public domain (CC0 1.0) for any partner lab.</span>
+      <div class="rubric-grid" aria-label="Supplement grading criteria">
+        <div class="funnel-step">
+          <div class="funnel-num">01</div>
+          <strong data-i18n="c1Title">Human clinical evidence</strong>
+          <span data-i18n="c1Desc">Randomized human trials (RCTs), meta-analyses, cohort size, and replication — never extrapolating from mice, Petri dishes, or 3D binding alone.</span>
+        </div>
+        <div class="funnel-step">
+          <div class="funnel-num">02</div>
+          <strong data-i18n="c2Title">Oral absorption &amp; liver first-pass</strong>
+          <span data-i18n="c2Desc">Real oral bioavailability (%F), gut and hepatic glucuronidation, and clinically absorbed forms versus dead-end polyphenols.</span>
+        </div>
+        <div class="funnel-step">
+          <div class="funnel-num">03</div>
+          <strong data-i18n="c3Title">Safety &amp; official limits</strong>
+          <span data-i18n="c3Desc">EFSA and NIH upper intake limits, LiverTox hepatotoxicity signals, endocrine effects, kidney load, and known drug interactions.</span>
+        </div>
+        <div class="funnel-step">
+          <div class="funnel-num">04</div>
+          <strong data-i18n="c4Title">Independence &amp; AI Red-Team</strong>
+          <span data-i18n="c4Desc">Zero ads, zero sponsors, zero affiliate links. Every claim cites verified PubMed PMIDs only and is challenged by a skeptical second-pass AI audit.</span>
+        </div>
       </div>
     </section>
 
     <section class="sec-block">
       <div class="sec-head" style="margin-bottom:6px">
-        <h2 class="sec-title" data-i18n="judgesTitle">How we prove our filter separates real hits from noise</h2>
+        <h2 class="sec-title" data-i18n="tiersOverviewTitle">How Tiers 1 to 4 work</h2>
+        <a class="sec-link" href="./#guide" data-i18n="tiersOverviewLink">Browse the graded guide →</a>
       </div>
-      <p class="sub" style="margin:0 0 14px" data-i18n="judgesSub">Five concrete benchmarks showing real actives retained, lead repurposing candidates promoted, and false positives caught.</p>
-      <div class="tbl-card h-scroll">
-        <table>
-          <thead>
-            <tr>
-              <th data-i18n="thMol">Molecule (Target)</th>
-              <th data-i18n="thRole">Clinical status</th>
-              <th data-i18n="thBoltz">AI confirmation (Boltz-2)</th>
-              <th data-i18n="thMd5">37 °C water stability</th>
-              <th data-i18n="thStatus">Verdict</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>SW033291</strong> (15-PGDH)</td>
-              <td data-i18n="rSw">Known real inhibitor (1.5 nM)</td>
-              <td class="num" data-i18n="bSw">93.6% · ipTM 0.99</td>
-              <td class="num" data-i18n="mSw">2.31 ± 0.25 Å · 100%</td>
-              <td><span class="pill ok" data-i18n="vBench">Baseline validated</span></td>
-            </tr>
-            <tr>
-              <td><strong>losmapimod</strong> (15-PGDH)</td>
-              <td data-i18n="rLos">Phase 3 · CAS 585543-15-3</td>
-              <td class="num" data-i18n="bLos">86.6% · ipTM 0.97</td>
-              <td class="num" data-i18n="mLos">3×2 ns: 2.23 ± 0.12 Å</td>
-              <td><span class="pill ok" data-i18n="vLab1">Lab-ready (#1)</span></td>
-            </tr>
-            <tr>
-              <td><strong>MK-0557</strong> (EPHX2)</td>
-              <td data-i18n="rMk">Phase 3 · CAS 328232-95-7</td>
-              <td class="num" data-i18n="bMk">77.8% · ipTM 0.98</td>
-              <td class="num" data-i18n="mMk">3×2 ns: 2.48 ± 0.44 Å</td>
-              <td><span class="pill ok" data-i18n="vLab2">Lab-ready (#2)</span></td>
-            </tr>
-            <tr>
-              <td><strong>VIBEGRON</strong> (EPHX2)</td>
-              <td data-i18n="rVib">Approved · CAS 1190389-15-1</td>
-              <td class="num" data-i18n="bVib">72.8% · ipTM 0.97</td>
-              <td class="num" data-i18n="mVib">3×2 ns: 2.23 ± 0.55 Å</td>
-              <td><span class="pill ok" data-i18n="vLab3">Lab-ready (#3)</span></td>
-            </tr>
-            <tr>
-              <td><strong>filgotinib</strong> (15-PGDH)</td>
-              <td data-i18n="rNeg">False positive caught</td>
-              <td class="num" data-i18n="bNeg">31.1%</td>
-              <td data-i18n="mNeg">3D-stable, caught by AI</td>
-              <td><span class="pill warn" data-i18n="vSuperseded">Rejected</span></td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="tier-grid" style="margin:12px 0 0">
+        <div class="tier-card t1" style="cursor:default">
+          <div class="tier-top">
+            <span class="tier-pill t1" data-i18n="t1Badge">Tier 1</span>
+          </div>
+          <div class="tier-title" data-i18n="t1Title">Vitamin D Standard</div>
+          <div class="tier-desc" data-i18n="t1Ex">Strong replicated human RCTs, clear oral absorption, and established long-term safety. Examples: Vitamin D3, Creatine.</div>
+        </div>
+        <div class="tier-card t2" style="cursor:default">
+          <div class="tier-top">
+            <span class="tier-pill t2" data-i18n="t2Badge">Tier 2</span>
+          </div>
+          <div class="tier-title" data-i18n="t2Title">Promising in Humans</div>
+          <div class="tier-desc" data-i18n="t2Ex">Positive human trials, smaller cohorts, or specific age/health profiles with manageable limits. Examples: Berberine, GlyNAC.</div>
+        </div>
+        <div class="tier-card t3" style="cursor:default">
+          <div class="tier-top">
+            <span class="tier-pill t3" data-i18n="t3Badge">Tier 3</span>
+          </div>
+          <div class="tier-title" data-i18n="t3Title">Preclinical / Hype</div>
+          <div class="tier-desc" data-i18n="t3Ex">Exciting in animals or 3D models, but blocked by liver first-pass or weak human outcomes. Examples: Resveratrol, NMN.</div>
+        </div>
+        <div class="tier-card t4" style="cursor:default">
+          <div class="tier-top">
+            <span class="tier-pill t4" data-i18n="t4Badge">Tier 4</span>
+          </div>
+          <div class="tier-title" data-i18n="t4Title">Caution / Avoid</div>
+          <div class="tier-desc" data-i18n="t4Ex">Documented hepatotoxicity signals, active hormones, or serious drug-interaction risks. Examples: Ashwagandha, High-dose EGCG.</div>
+        </div>
       </div>
     </section>
 
     <section class="sec-block two-col">
       <div class="panel" style="margin-bottom:0">
-        <h2 class="sec-title" style="font-size:23px;margin-bottom:8px" id="discTitle" data-i18n="discTitle">Why 3 out of 11 targets stay blocked</h2>
-        <p class="sub" style="margin:0 0 12px" data-i18n="discDesc">Before volunteers spend compute, we test our 3D simulator blind on known real drugs versus matched decoys. If reliability falls below 70% (AUROC &lt; 0.70), the target stays blocked instead of wasting compute.</p>
-        <a class="sec-link" href="targets.html#matrix" data-i18n="discLink">View full 11-target matrix →</a>
+        <h2 class="sec-title" style="font-size:23px;margin-bottom:8px" data-i18n="scopeTitle">What this guide is (and isn't)</h2>
+        <p class="sub" style="margin:0 0 12px" data-i18n="scopeDesc">OpenAgingLab publishes independent, non-commercial syntheses of peer-reviewed human trials and EFSA/NIH reference limits. It is never medical advice or a personal prescription — always check with your doctor or pharmacist if you take medication or have liver, kidney, or thyroid conditions.</p>
+        <a class="sec-link" href="./#guide" data-i18n="scopeLink">Explore all graded supplements →</a>
       </div>
       <div class="panel" style="margin-bottom:0">
-        <h2 class="sec-title" style="font-size:23px;margin-bottom:8px" data-i18n="limTitle">What computers cannot prove alone</h2>
-        <p class="sub" style="margin:0 0 12px" data-i18n="limDesc">Even 3×2 ns explicit-water simulations and Boltz-2 remain predictions — never clinical proof. Our immediate milestone is benchtop validation of our 3 lab-ready candidates: losmapimod (15-PGDH), MK-0557 (EPHX2), and VIBEGRON (EPHX2).</p>
-        <a class="sec-link" href="results.html#wetlab" data-i18n="limLink">Open real-world lab tracker →</a>
+        <h2 class="sec-title" style="font-size:23px;margin-bottom:8px" data-i18n="livingTitle">Living atlas: how grades change</h2>
+        <p class="sub" style="margin:0 0 12px" data-i18n="livingDesc">No grade is set in stone. A new replicated human RCT, an updated EFSA upper limit, or a LiverTox safety alert can promote or demote any supplement openly via our public AI audit queue and GitHub history.</p>
+        <a class="sec-link" href="join.html" data-i18n="livingLink">Help audit the queue →</a>
       </div>
     </section>
 
     <section class="sec-block">
-      <div class="sec-head">
-        <h2 class="sec-title" style="font-size:24px" data-i18n="deepTitle">For researchers (technical details)</h2>
-      </div>
-      <details class="ed-accordion">
-        <summary data-i18n="acc1Title">01 · What runs on contributor CPUs &amp; GPUs (CI re-verified)</summary>
-        <div class="ed-acc-body" data-i18n-html="acc1Body">
-          <strong>CPU (AutoDock Vina 1.2.7 + Vinardo):</strong> Multi-conformation docking across 9,537 accessible compounds — Priority #1 OTC supplements &amp; FDA GRAS bioactives (1,189), then Approved (2,281) &amp; Phase 1–3 human drugs (6,067), always leaving 2 cores free. Hits must clear the Q25 active affinity cutoff with ≥ 6 pocket contacts and ≥ 1 polar H-bond, and every hit is re-docked independently from scratch in GitHub Actions CI.<br><br>
-          <strong>GPU (OpenMM 310 K):</strong> Runs on NVIDIA, AMD, or Apple Silicon GPUs, prioritizing OTC &amp; approved repurposing hits first and escalating from 50 ps triage to 3×2 ns explicit TIP3P water + 150 mM NaCl replicates with OBC2 MM-GBSA interaction energy and H-bond occupancy.
-        </div>
-      </details>
-      <details class="ed-accordion">
-        <summary data-i18n="acc2Title">02 · How AI agents work &amp; how new targets are selected</summary>
-        <div class="ed-acc-body" data-i18n-html="acc2Body">
-          AI agents collaborate via pure HTTP (<code>next_tasks.json</code> &amp; <code>join.txt</code>). Clinical &amp; OTC hits are audited for PubMed novelty, real oral bioavailability (%F / gut-liver first-pass metabolism), realistic human unbound <code>Cmax</code>/dose, chronic vs intermittent safety (<code>hERG</code>/DILI/selectivity), and CAS catalog availability.<br><br>
-          Every candidate aging target must pass two independent trap reviews (filtering out cytotoxic targets like NAMPT or covalent traps like SARM1) plus a blind CI AUROC ≥ 0.70 benchmark before opening to distributed screening.
-        </div>
-      </details>
-      <details class="ed-accordion">
-        <summary data-i18n="acc3Title">03 · Validated (8), Blocked (3) &amp; Blacklisted (5) targets + raw reports</summary>
-        <div class="ed-acc-body" data-i18n-html="acc3Body">
-          <strong>Validated (8):</strong> <code>15-PGDH</code> (0.7679), <code>NLRP3</code> (0.7192), <code>CD38</code> (0.7128), <code>NNMT</code> (0.8320), <code>11β-HSD1</code> (0.8500), <code>sEH / EPHX2</code> (0.7658), <code>MAO-B</code> (0.8550), <code>ROCK2</code> (0.7605).<br>
-          <strong>Blocked (3):</strong> <code>SIRT2</code> (0.6921), <code>cGAS</code> (0.6437), <code>USP7</code> (0.5464).<br>
-          <strong>Blacklisted traps (5):</strong> <code>NAMPT</code> (cytotoxic), <code>SARM1</code> (0.0510), <code>IDO1</code> (0.6316), <code>GSK3B</code> (0.4715), <code>TYK2</code> (0.6947).<br><br>
-          <strong>Raw validation reports on GitHub:</strong> <a href="https://github.com/MrZaow/open-aging-dock/blob/main/dossiers/_RAPPORT_niveau3BC_boltz2_explicit5ns.md" target="_blank" rel="noopener noreferrer">Boltz-2 + explicit water MD report ↗</a> · <a href="https://github.com/MrZaow/open-aging-dock/blob/main/dossiers/_RAPPORT_niveau3A_pre_wetlab.md" target="_blank" rel="noopener noreferrer">Pre-wet-lab clinical audit report ↗</a>
+      <details class="ed-accordion" id="lab3d-method">
+        <summary data-i18n="lab3dAccTitle">3D Lab Method — Molecular Repurposing Pipeline</summary>
+        <div class="ed-acc-body" style="padding-top:18px">
+          <p class="sub" style="margin:0 0 18px" data-i18n="mLeadLab">Every candidate drug in our 3D Lab passes 5 independent physics, biology, and AI checks before a single euro is spent in a wet lab.</p>
+
+          <div class="funnel-grid" aria-label="Discovery stages" style="margin-bottom:28px">
+            <div class="funnel-step">
+              <div class="funnel-num">01</div>
+              <strong data-i18n="f1Title">Existing catalog</strong>
+              <span data-i18n="f1Desc">We start from 9,537 supplements and drugs already tested in humans (OTC first, then pharmacy, then Phase 1–3) to avoid 10 years of trials and blocking patents.</span>
+            </div>
+            <div class="funnel-step">
+              <div class="funnel-num">02</div>
+              <strong data-i18n="f2Title">Distributed 3D screening</strong>
+              <span data-i18n="f2Desc">Volunteer PCs test how each molecule fits the target protein (AutoDock Vina + Vinardo), only on targets verified at ≥ 70% simulator reliability.</span>
+            </div>
+            <div class="funnel-step">
+              <div class="funnel-num">03</div>
+              <strong data-i18n="f3Title">37 °C water stability</strong>
+              <span data-i18n="f3Desc">Volunteer GPUs (OpenMM) test whether the molecule stays bound in body-temperature water across independent multi-nanosecond simulations.</span>
+            </div>
+            <div class="funnel-step">
+              <div class="funnel-num">04</div>
+              <strong data-i18n="f4Title">AI cross-check &amp; safety</strong>
+              <span data-i18n="f4Desc">Boltz-2 re-predicts binding from scratch, then we audit human safety (heart, liver, realistic oral dose, and CAS catalog availability).</span>
+            </div>
+            <div class="funnel-step">
+              <div class="funnel-num">05</div>
+              <strong data-i18n="f5Title">Open lab dossier</strong>
+              <span data-i18n="f5Desc">3D structures, test protocols, and transparent bench results published free in the public domain (CC0 1.0) for any partner lab.</span>
+            </div>
+          </div>
+
+          <div class="sec-head" style="margin-bottom:6px">
+            <h3 class="sec-title" style="font-size:23px" data-i18n="judgesTitle">How we prove our filter separates real hits from noise</h3>
+          </div>
+          <p class="sub" style="margin:0 0 14px" data-i18n="judgesSub">Five concrete benchmarks showing real actives retained, lead repurposing candidates promoted, and false positives caught.</p>
+          <div class="tbl-card h-scroll" style="margin-bottom:26px">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="thMol">Molecule (Target)</th>
+                  <th data-i18n="thRole">Clinical status</th>
+                  <th data-i18n="thBoltz">AI confirmation (Boltz-2)</th>
+                  <th data-i18n="thMd5">37 °C water stability</th>
+                  <th data-i18n="thStatus">Verdict</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>SW033291</strong> (15-PGDH)</td>
+                  <td data-i18n="rSw">Known real inhibitor (1.5 nM)</td>
+                  <td class="num" data-i18n="bSw">93.6% · ipTM 0.99</td>
+                  <td class="num" data-i18n="mSw">2.31 ± 0.25 Å · 100%</td>
+                  <td><span class="pill ok" data-i18n="vBench">Baseline validated</span></td>
+                </tr>
+                <tr>
+                  <td><strong>losmapimod</strong> (15-PGDH)</td>
+                  <td data-i18n="rLos">Phase 3 · CAS 585543-15-3</td>
+                  <td class="num" data-i18n="bLos">86.6% · ipTM 0.97</td>
+                  <td class="num" data-i18n="mLos">3×2 ns: 2.23 ± 0.12 Å</td>
+                  <td><span class="pill ok" data-i18n="vLab1">Lab-ready (#1)</span></td>
+                </tr>
+                <tr>
+                  <td><strong>MK-0557</strong> (EPHX2)</td>
+                  <td data-i18n="rMk">Phase 3 · CAS 328232-95-7</td>
+                  <td class="num" data-i18n="bMk">77.8% · ipTM 0.98</td>
+                  <td class="num" data-i18n="mMk">3×2 ns: 2.48 ± 0.44 Å</td>
+                  <td><span class="pill ok" data-i18n="vLab2">Lab-ready (#2)</span></td>
+                </tr>
+                <tr>
+                  <td><strong>VIBEGRON</strong> (EPHX2)</td>
+                  <td data-i18n="rVib">Approved · CAS 1190389-15-1</td>
+                  <td class="num" data-i18n="bVib">72.8% · ipTM 0.97</td>
+                  <td class="num" data-i18n="mVib">3×2 ns: 2.23 ± 0.55 Å</td>
+                  <td><span class="pill ok" data-i18n="vLab3">Lab-ready (#3)</span></td>
+                </tr>
+                <tr>
+                  <td><strong>filgotinib</strong> (15-PGDH)</td>
+                  <td data-i18n="rNeg">False positive caught</td>
+                  <td class="num" data-i18n="bNeg">31.1%</td>
+                  <td data-i18n="mNeg">3D-stable, caught by AI</td>
+                  <td><span class="pill warn" data-i18n="vSuperseded">Rejected</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="two-col" style="margin-bottom:24px">
+            <div class="panel" style="margin-bottom:0">
+              <h3 class="sec-title" style="font-size:21px;margin-bottom:8px" id="discTitle" data-i18n="discTitle">Why 3 out of 11 targets stay blocked</h3>
+              <p class="sub" style="margin:0 0 12px" data-i18n="discDesc">Before volunteers spend compute, we test our 3D simulator blind on known real drugs versus matched decoys. If reliability falls below 70% (AUROC &lt; 0.70), the target stays blocked instead of wasting compute.</p>
+              <a class="sec-link" href="targets.html#matrix" data-i18n="discLink">View full 11-target matrix →</a>
+            </div>
+            <div class="panel" style="margin-bottom:0">
+              <h3 class="sec-title" style="font-size:21px;margin-bottom:8px" data-i18n="limTitle">What computers cannot prove alone</h3>
+              <p class="sub" style="margin:0 0 12px" data-i18n="limDesc">Even 3×2 ns explicit-water simulations and Boltz-2 remain predictions — never clinical proof. Our immediate milestone is benchtop validation of our 3 lab-ready candidates: losmapimod (15-PGDH), MK-0557 (EPHX2), and VIBEGRON (EPHX2).</p>
+              <a class="sec-link" href="results.html#wetlab" data-i18n="limLink">Open real-world lab tracker →</a>
+            </div>
+          </div>
+
+          <h3 class="sec-title" style="font-size:21px;margin:0 0 10px" data-i18n="deepTitle">For researchers (technical details)</h3>
+          <details class="ed-accordion">
+            <summary data-i18n="acc1Title">01 · What runs on contributor CPUs &amp; GPUs (CI re-verified)</summary>
+            <div class="ed-acc-body" data-i18n-html="acc1Body">
+              <strong>CPU (AutoDock Vina 1.2.7 + Vinardo):</strong> Multi-conformation docking across 9,537 accessible compounds — Priority #1 OTC supplements &amp; FDA GRAS bioactives (1,189), then Approved (2,281) &amp; Phase 1–3 human drugs (6,067), always leaving 2 cores free. Hits must clear the Q25 active affinity cutoff with ≥ 6 pocket contacts and ≥ 1 polar H-bond, and every hit is re-docked independently from scratch in GitHub Actions CI.<br><br>
+              <strong>GPU (OpenMM 310 K):</strong> Runs on NVIDIA, AMD, or Apple Silicon GPUs, prioritizing OTC &amp; approved repurposing hits first and escalating from 50 ps triage to 3×2 ns explicit TIP3P water + 150 mM NaCl replicates with OBC2 MM-GBSA interaction energy and H-bond occupancy.
+            </div>
+          </details>
+          <details class="ed-accordion">
+            <summary data-i18n="acc2Title">02 · How AI agents work &amp; how new targets are selected</summary>
+            <div class="ed-acc-body" data-i18n-html="acc2Body">
+              AI agents collaborate via pure HTTP (<code>next_tasks.json</code> &amp; <code>join.txt</code>). Clinical &amp; OTC hits are audited for PubMed novelty, real oral bioavailability (%F / gut-liver first-pass metabolism), realistic human unbound <code>Cmax</code>/dose, chronic vs intermittent safety (<code>hERG</code>/DILI/selectivity), and CAS catalog availability.<br><br>
+              Every candidate aging target must pass two independent trap reviews (filtering out cytotoxic targets like NAMPT or covalent traps like SARM1) plus a blind CI AUROC ≥ 0.70 benchmark before opening to distributed screening.
+            </div>
+          </details>
+          <details class="ed-accordion">
+            <summary data-i18n="acc3Title">03 · Validated (8), Blocked (3) &amp; Blacklisted (5) targets + raw reports</summary>
+            <div class="ed-acc-body" data-i18n-html="acc3Body">
+              <strong>Validated (8):</strong> <code>15-PGDH</code> (0.7679), <code>NLRP3</code> (0.7192), <code>CD38</code> (0.7128), <code>NNMT</code> (0.8320), <code>11β-HSD1</code> (0.8500), <code>sEH / EPHX2</code> (0.7658), <code>MAO-B</code> (0.8550), <code>ROCK2</code> (0.7605).<br>
+              <strong>Blocked (3):</strong> <code>SIRT2</code> (0.6921), <code>cGAS</code> (0.6437), <code>USP7</code> (0.5464).<br>
+              <strong>Blacklisted traps (5):</strong> <code>NAMPT</code> (cytotoxic), <code>SARM1</code> (0.0510), <code>IDO1</code> (0.6316), <code>GSK3B</code> (0.4715), <code>TYK2</code> (0.6947).<br><br>
+              <strong>Raw validation reports on GitHub:</strong> <a href="https://github.com/MrZaow/open-aging-dock/blob/main/dossiers/_RAPPORT_niveau3BC_boltz2_explicit5ns.md" target="_blank" rel="noopener noreferrer">Boltz-2 + explicit water MD report ↗</a> · <a href="https://github.com/MrZaow/open-aging-dock/blob/main/dossiers/_RAPPORT_niveau3A_pre_wetlab.md" target="_blank" rel="noopener noreferrer">Pre-wet-lab clinical audit report ↗</a>
+            </div>
+          </details>
         </div>
       </details>
     </section>
@@ -741,13 +835,13 @@
     <footer class="site-footer">
       <div style="display:inline-flex;align-items:center;gap:8px">
         <img src="logo.svg" alt="OpenAgingLab logo" width="20" height="20" />
-        <strong style="color:var(--text)">OpenAgingLab</strong> · <span data-i18n="footerTag">Open-source computational &amp; AI longevity lab</span>
+        <strong style="color:var(--text)">OpenAgingLab</strong> · <span data-i18n="footerTag">Independent aging supplements atlas &amp; open 3D lab</span>
       </div>
       <div class="footer-links">
-        <a href="./" data-i18n="navHome">Home</a>
-        <a href="targets.html" data-i18n="navTargets">Targets</a>
-        <a href="results.html" data-i18n="navResults">Candidates</a>
+        <a href="./" data-i18n="navSupplements">Supplements</a>
         <a href="method.html" data-i18n="navMethod">Method</a>
+        <a href="results.html" data-i18n="navLab">3D Lab</a>
+        <a href="targets.html" data-i18n="navTargets">8 3D Targets</a>
         <a href="join.html" data-i18n="navContribute">Contribute</a>
         <a href="method.html#about" data-i18n="navAbout">About</a>
         <a href="mailto:contact@openaginglab.org">contact@openaginglab.org</a>
@@ -772,12 +866,14 @@ let activeLang = (() => {
 const COMMON_I18N = {
   en: {
     navHome: "Home",
-    navTargets: "Targets",
-    navResults: "Lab leads",
+    navSupplements: "Supplements",
+    navTargets: "8 3D Targets",
+    navResults: "3D Lab",
+    navLab: "3D Lab",
     navMethod: "Method",
     navContribute: "Contribute",
     navAbout: "About",
-    footerTag: "Open-source computational & AI longevity lab",
+    footerTag: "Independent aging supplements atlas & open 3D lab",
     updatedPrefix: "Updated: ",
     copied: "Copied ✓",
     btnDossier: "📄 Dossier",
@@ -786,12 +882,14 @@ const COMMON_I18N = {
   },
   fr: {
     navHome: "Accueil",
-    navTargets: "Cibles",
-    navResults: "Pistes labo",
+    navSupplements: "Compléments",
+    navTargets: "8 cibles 3D",
+    navResults: "Labo 3D",
+    navLab: "Labo 3D",
     navMethod: "Méthode",
     navContribute: "Contribuer",
     navAbout: "À propos",
-    footerTag: "Laboratoire ouvert de chimie computationnelle & IA",
+    footerTag: "Guide indépendant des compléments anti-âge & labo 3D ouvert",
     updatedPrefix: "Mis à jour : ",
     copied: "Copié ✓",
     btnDossier: "📄 Dossier",
@@ -1070,8 +1168,39 @@ function closeDossier() {
 window.addEventListener("keydown", e => { if (e.key === "Escape") closeDossier(); });
 const I18N = mergeI18n({
   en: {
-    mTitle: "Physics first. <em>AI verifies second.</em>",
-    mLead: "Every molecule passes 5 independent physics, biology, and AI checks before a single euro is spent in a wet lab.",
+    mTitle: "Human proof first. <em>Zero hype.</em>",
+    mLead: "Every supplement is audited against 4 strict human-evidence, liver-absorption, and safety criteria before receiving a Tier 1–4 grade — with zero ads, sponsors, or affiliate links.",
+    rubricTitle: "The 4 grading criteria",
+    c1Title: "Human clinical evidence",
+    c1Desc: "Randomized human trials (RCTs), meta-analyses, cohort size, and replication — never extrapolating from mice, Petri dishes, or 3D binding alone.",
+    c2Title: "Oral absorption & liver first-pass",
+    c2Desc: "Real oral bioavailability (%F), gut and hepatic glucuronidation, and clinically absorbed forms versus dead-end polyphenols.",
+    c3Title: "Safety & official limits",
+    c3Desc: "EFSA and NIH upper intake limits, LiverTox hepatotoxicity signals, endocrine effects, kidney load, and known drug interactions.",
+    c4Title: "Independence & AI Red-Team",
+    c4Desc: "Zero ads, zero sponsors, zero affiliate links. Every claim cites verified PubMed PMIDs only and is challenged by a skeptical second-pass AI audit.",
+    tiersOverviewTitle: "How Tiers 1 to 4 work",
+    tiersOverviewLink: "Browse the graded guide →",
+    t1Badge: "Tier 1",
+    t1Title: "Vitamin D Standard",
+    t1Ex: "Strong replicated human RCTs, clear oral absorption, and established long-term safety. Examples: Vitamin D3, Creatine.",
+    t2Badge: "Tier 2",
+    t2Title: "Promising in Humans",
+    t2Ex: "Positive human trials, smaller cohorts, or specific age/health profiles with manageable limits. Examples: Berberine, GlyNAC.",
+    t3Badge: "Tier 3",
+    t3Title: "Preclinical / Hype",
+    t3Ex: "Exciting in animals or 3D models, but blocked by liver first-pass or weak human outcomes. Examples: Resveratrol, NMN.",
+    t4Badge: "Tier 4",
+    t4Title: "Caution / Avoid",
+    t4Ex: "Documented hepatotoxicity signals, active hormones, or serious drug-interaction risks. Examples: Ashwagandha, High-dose EGCG.",
+    scopeTitle: "What this guide is (and isn't)",
+    scopeDesc: "OpenAgingLab publishes independent, non-commercial syntheses of peer-reviewed human trials and EFSA/NIH reference limits. It is never medical advice or a personal prescription — always check with your doctor or pharmacist if you take medication or have liver, kidney, or thyroid conditions.",
+    scopeLink: "Explore all graded supplements →",
+    livingTitle: "Living atlas: how grades change",
+    livingDesc: "No grade is set in stone. A new replicated human RCT, an updated EFSA upper limit, or a LiverTox safety alert can promote or demote any supplement openly via our public AI audit queue and GitHub history.",
+    livingLink: "Help audit the queue →",
+    lab3dAccTitle: "3D Lab Method — Molecular Repurposing Pipeline",
+    mLeadLab: "Every candidate drug in our 3D Lab passes 5 independent physics, biology, and AI checks before a single euro is spent in a wet lab.",
     f1Title: "Existing catalog",
     f1Desc: "We start from 9,537 supplements and drugs already tested in humans (OTC first, then pharmacy, then Phase 1–3) to avoid 10 years of trials and blocking patents.",
     f2Title: "Distributed 3D screening",
@@ -1133,8 +1262,39 @@ const I18N = mergeI18n({
     aboutBodyHtml: "OpenAgingLab is an independent citizen open-science initiative founded in <strong>Liège, Belgium</strong> by <strong>Robin Lespagnard</strong> (<a href='https://x.com/RobinLespagnard' target='_blank' rel='noopener noreferrer' style='color:var(--accent-dark);font-weight:600;text-decoration:none'>@RobinLespagnard</a>), with zero commercial backing or patent claims. Software is licensed under <strong>MIT</strong>, and all molecular structures, 3D poses, Lab Packs, and negative benchmark data are released into the public domain under <strong>CC0 1.0</strong> — freely usable for university MSc/PhD projects, wet-lab assays, and co-authored publications without IP friction."
   },
   fr: {
-    mTitle: "La physique d'abord. <em>L'IA vérifie ensuite.</em>",
-    mLead: "Chaque molécule franchit 5 étapes indépendantes de physique, de biologie et d'IA avant la moindre dépense en laboratoire.",
+    mTitle: "La preuve humaine d'abord. <em>Zéro marketing.</em>",
+    mLead: "Chaque complément est audité selon 4 critères stricts de preuve humaine, d'absorption hépatique et de sécurité avant de recevoir une note de Niveau 1 à 4 — sans pub, sans sponsor et sans lien affilié.",
+    rubricTitle: "Les 4 critères de notation",
+    c1Title: "Preuves humaines réelles",
+    c1Desc: "Essais randomisés chez l'humain (RCT), méta-analyses, taille des cohortes et réplication — jamais d'extrapolation depuis la souris, la boîte de Pétri ou la 3D seule.",
+    c2Title: "Absorption & passage hépatique",
+    c2Desc: "Biodisponibilité orale réelle (%F), glucuronidation intestinale/hépatique et formes effectivement absorbées face aux polyphénols bloqués par le foie.",
+    c3Title: "Sécurité & plafonds officiels",
+    c3Desc: "Limites maximales EFSA et NIH, alertes hépatiques LiverTox, effets endocriniens, charge rénale et interactions médicamenteuses documentées.",
+    c4Title: "Indépendance & relecture critique IA",
+    c4Desc: "Zéro pub, zéro sponsor, zéro lien affilié. Chaque affirmation cite des PMID PubMed exacts et subit une seconde passe critique indépendante.",
+    tiersOverviewTitle: "Comment fonctionnent les Niveaux 1 à 4",
+    tiersOverviewLink: "Parcourir le guide noté →",
+    t1Badge: "Niveau 1",
+    t1Title: "Standard Vitamine D",
+    t1Ex: "Essais humains solides et répliqués, absorption claire et sécurité établie à long terme. Exemples : Vitamine D3, Créatine.",
+    t2Badge: "Niveau 2",
+    t2Title: "Prometteur humain",
+    t2Ex: "Premiers essais humains positifs, cohortes plus petites ou profils ciblés avec limites gérables. Exemples : Berbérine, GlyNAC.",
+    t3Badge: "Niveau 3",
+    t3Title: "Préclinique / Hype",
+    t3Ex: "Séduisant chez l'animal ou en 3D, mais bloqué par le foie ou peu prouvé chez l'humain. Exemples : Resvératrol, NMN.",
+    t4Badge: "Niveau 4",
+    t4Title: "Prudence / À éviter",
+    t4Ex: "Alertes hépatiques documentées, hormones actives ou risques d'interactions sérieuses. Exemples : Ashwagandha, EGCG à forte dose.",
+    scopeTitle: "Ce que ce guide est (et n'est pas)",
+    scopeDesc: "OpenAgingLab publie des synthèses indépendantes et non commerciales d'essais humains publiés et des plafonds officiels EFSA/NIH. Ce n'est jamais un avis médical ni une ordonnance : vérifiez toujours auprès de votre médecin ou pharmacien en cas de traitement ou de fragilité hépatique, rénale ou thyroïdienne.",
+    scopeLink: "Explorer tous les compléments notés →",
+    livingTitle: "Atlas vivant : comment les notes évoluent",
+    livingDesc: "Aucune note n'est figée. Un nouvel essai humain répliqué, une révision EFSA ou une alerte LiverTox peut faire monter ou descendre un complément publiquement via notre file d'audit IA et GitHub.",
+    livingLink: "Aider à auditer la file →",
+    lab3dAccTitle: "Méthode du volet Labo 3D — Criblage moléculaire & simulations 37 °C",
+    mLeadLab: "Chaque molécule candidate du Labo 3D franchit 5 étapes indépendantes de physique, de biologie et d'IA avant la moindre dépense en laboratoire.",
     f1Title: "Catalogue existant",
     f1Desc: "On part de 9 537 compléments et médicaments déjà testés chez l'humain (libre-service d'abord, puis pharmacie, puis Phase 1–3) pour éviter 10 ans d'essais et les brevets bloquants.",
     f2Title: "Tri 3D distribué",

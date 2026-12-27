@@ -472,7 +472,18 @@
     .supp-empty { grid-column:1 / -1; text-align:center; padding:32px 18px; color:var(--muted); background:var(--surface); border:1px dashed var(--border-strong); border-radius:14px; font-size:14.5px; }
 
     .disclaimer-banner { margin-top:28px; background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--border-strong); border-radius:12px; padding:14px 18px; font-size:13.5px; line-height:1.55; color:var(--text-2); }
-    .lab-bridge-card { margin-top:26px; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:22px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:18px; }
+    .guide-head-bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin:20px 0 10px; font-size:13.5px; color:var(--muted); }
+    .queue-strip { margin-top:22px; background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:18px 20px; display:flex; flex-direction:column; gap:12px; min-width:0; max-width:100%; }
+    .queue-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+    .queue-head-left { display:flex; align-items:center; flex-wrap:wrap; gap:10px; min-width:0; }
+    .queue-head h2 { margin:0; font-family:var(--serif); font-size:21px; font-weight:500; color:var(--text); }
+    .queue-chips { display:flex; flex-wrap:wrap; gap:8px; min-width:0; }
+    .queue-chip { font-size:12.5px; font-weight:500; color:var(--text-2); background:var(--card); border:1px solid var(--border); border-radius:999px; padding:4px 11px; max-width:100%; overflow-wrap:anywhere; }
+    .queue-chip.more { background:var(--surface-alt); color:var(--muted); font-weight:600; border-style:dashed; }
+    .rubric-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:14px; margin-bottom:28px; }
+    .reassure-card.featured { border-color:var(--accent-border); background:var(--accent-soft); }
+    .page-head-actions { display:flex; align-items:center; flex-wrap:wrap; gap:10px; }
+    .lab-bridge-card { margin-top:22px; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:22px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:18px; }
     .lab-bridge-copy { max-width:600px; }
     .lab-bridge-copy h2 { margin:0 0 6px; font-family:var(--serif); font-size:24px; font-weight:500; color:var(--text); }
     .lab-bridge-copy p { margin:0; font-size:14.5px; line-height:1.55; color:var(--text-2); }
@@ -489,6 +500,7 @@
       .viewer-panel { position:static; }
       .pack-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
       .funnel-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+      .rubric-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
       .pipe-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
       .tier-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
       .bench-snap-list { grid-template-columns:repeat(2, minmax(0, 1fr)); }
@@ -509,8 +521,9 @@
       .cmd-mode-slot { border-right:0; border-bottom:1px solid var(--border); }
       .hero-cmd-btn { width:100%; min-height:44px; }
       .lead-kpi-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
-      .pack-grid, .funnel-grid, .lab-neg-grid, .pose-cards, .pipe-grid, .tier-grid, .bench-snap-list, .tstatus-grid { grid-template-columns:minmax(0, 1fr); }
+      .pack-grid, .funnel-grid, .rubric-grid, .lab-neg-grid, .pose-cards, .pipe-grid, .tier-grid, .bench-snap-list, .tstatus-grid { grid-template-columns:minmax(0, 1fr); }
       .supp-card { padding:16px 16px; }
+      .queue-strip { padding:15px 15px; }
       .kpi-num, .pipe-num { font-size:28px; }
       #viewer3d { height:320px; }
       th, td { padding:10px 10px; font-size:13.5px; }
@@ -535,9 +548,9 @@
         <span>OpenAgingLab</span>
       </a>
       <div class="nav-links">
-        <a href="targets.html" data-i18n="navTargets">Targets</a>
-        <a href="results.html" data-i18n="navResults">Lab leads</a>
+        <a href="./" class="active" data-i18n="navSupplements">Supplements</a>
         <a href="method.html" data-i18n="navMethod">Method</a>
+        <a href="results.html" data-i18n="navLab">3D Lab</a>
       </div>
       <div class="header-right">
         <a class="btn-primary nav-btn" href="join.html" data-i18n="navContribute">Contribute</a>
@@ -548,9 +561,9 @@
       </div>
     </div>
     <div class="mobile-nav">
-      <a href="targets.html" data-i18n="navTargets">Targets</a>
-      <a href="results.html" data-i18n="navResults">Lab leads</a>
+      <a href="./" class="active" data-i18n="navSupplements">Supplements</a>
       <a href="method.html" data-i18n="navMethod">Method</a>
+      <a href="results.html" data-i18n="navLab">3D Lab</a>
     </div>
   </nav>
   <div class="wrap">
@@ -590,7 +603,11 @@
     </div>
 
     <section id="guide" style="scroll-margin-top:84px">
-      <div class="tier-grid" id="tierGrid">
+      <div class="guide-head-bar">
+        <span data-i18n="guideFilterHint">Click a tier to filter</span>
+        <a class="sec-link" href="method.html" data-i18n="howWeGrade">How we grade (4 criteria) →</a>
+      </div>
+      <div class="tier-grid" id="tierGrid" style="margin-top:0">
         <button type="button" class="tier-card t1" data-tier="1" onclick="toggleTier(1)">
           <div class="tier-top">
             <span class="tier-pill t1" data-i18n="t1Badge">Tier 1</span>
@@ -645,26 +662,37 @@
       <strong>Important:</strong> OpenAgingLab provides independent, non-commercial summaries of published human trials and regulatory reference limits (EFSA, NIH). This is <strong>not medical advice</strong> — always check with your physician or pharmacist if you take medication, are pregnant, or have liver, kidney, or thyroid conditions.
     </div>
 
+    <section class="queue-strip" id="suppQueueStrip">
+      <div class="queue-head">
+        <div class="queue-head-left">
+          <h2 data-i18n="queueTitle">Next supplements in the AI audit queue</h2>
+          <span class="tier-pill t2" id="queueCountBadge">45 queued</span>
+        </div>
+        <a class="btn-mini" href="join.html" data-i18n="queueCta">Audit with your AI →</a>
+      </div>
+      <div class="queue-chips" id="queueChips"></div>
+    </section>
+
     <section class="lab-bridge-card">
       <div class="lab-bridge-copy">
-        <h2 data-i18n="bridgeTitle">Lab Repurposing Research</h2>
+        <h2 data-i18n="bridgeTitle">3D Lab — Drug Repurposing Research</h2>
         <p id="bridgeDesc" data-i18n="bridgeDesc">Our open 3D simulation pipeline continues screening existing human drugs against 8 aging enzymes. Three lab-ready candidates (losmapimod, MK-0557, and VIBEGRON) are published with open PyMOL dossiers for academic teams.</p>
       </div>
       <div class="lab-bridge-actions">
-        <a class="btn-primary" href="results.html" data-i18n="bridgeCtaLeads">View lab leads →</a>
-        <a class="btn-secondary" href="targets.html" data-i18n="bridgeCtaTargets">8 aging targets</a>
+        <a class="btn-primary" href="results.html" data-i18n="bridgeCtaLeads">Open 3D Lab →</a>
+        <a class="btn-secondary" href="targets.html" data-i18n="bridgeCtaTargets">8 targets &amp; 3D views</a>
       </div>
     </section>
     <footer class="site-footer">
       <div style="display:inline-flex;align-items:center;gap:8px">
         <img src="logo.svg" alt="OpenAgingLab logo" width="20" height="20" />
-        <strong style="color:var(--text)">OpenAgingLab</strong> · <span data-i18n="footerTag">Open-source computational &amp; AI longevity lab</span>
+        <strong style="color:var(--text)">OpenAgingLab</strong> · <span data-i18n="footerTag">Independent aging supplements atlas &amp; open 3D lab</span>
       </div>
       <div class="footer-links">
-        <a href="./" data-i18n="navHome">Home</a>
-        <a href="targets.html" data-i18n="navTargets">Targets</a>
-        <a href="results.html" data-i18n="navResults">Candidates</a>
+        <a href="./" data-i18n="navSupplements">Supplements</a>
         <a href="method.html" data-i18n="navMethod">Method</a>
+        <a href="results.html" data-i18n="navLab">3D Lab</a>
+        <a href="targets.html" data-i18n="navTargets">8 3D Targets</a>
         <a href="join.html" data-i18n="navContribute">Contribute</a>
         <a href="method.html#about" data-i18n="navAbout">About</a>
         <a href="mailto:contact@openaginglab.org">contact@openaginglab.org</a>
@@ -690,12 +718,14 @@ let activeLang = (() => {
 const COMMON_I18N = {
   en: {
     navHome: "Home",
-    navTargets: "Targets",
-    navResults: "Lab leads",
+    navSupplements: "Supplements",
+    navTargets: "8 3D Targets",
+    navResults: "3D Lab",
+    navLab: "3D Lab",
     navMethod: "Method",
     navContribute: "Contribute",
     navAbout: "About",
-    footerTag: "Open-source computational & AI longevity lab",
+    footerTag: "Independent aging supplements atlas & open 3D lab",
     updatedPrefix: "Updated: ",
     copied: "Copied ✓",
     btnDossier: "📄 Dossier",
@@ -704,12 +734,14 @@ const COMMON_I18N = {
   },
   fr: {
     navHome: "Accueil",
-    navTargets: "Cibles",
-    navResults: "Pistes labo",
+    navSupplements: "Compléments",
+    navTargets: "8 cibles 3D",
+    navResults: "Labo 3D",
+    navLab: "Labo 3D",
     navMethod: "Méthode",
     navContribute: "Contribuer",
     navAbout: "À propos",
-    footerTag: "Laboratoire ouvert de chimie computationnelle & IA",
+    footerTag: "Guide indépendant des compléments anti-âge & labo 3D ouvert",
     updatedPrefix: "Mis à jour : ",
     copied: "Copié ✓",
     btnDossier: "📄 Dossier",
@@ -1027,11 +1059,15 @@ const I18N = mergeI18n({
     lblLiver: "Absorption & liver reality:",
     lblNoMatch: "No supplement matches this filter.",
     lblReset: "Show all",
+    guideFilterHint: "Click a tier to filter",
+    howWeGrade: "How we grade (4 criteria) →",
+    queueTitle: "Next supplements in the AI audit queue",
+    queueCta: "Audit with your AI →",
     disclaimerHtml: "<strong>Important:</strong> OpenAgingLab provides independent, non-commercial summaries of published human trials and regulatory reference limits (EFSA, NIH). This is <strong>not medical advice</strong> — always check with your physician or pharmacist if you take medication, are pregnant, or have liver, kidney, or thyroid conditions.",
-    bridgeTitle: "Lab Repurposing Research",
+    bridgeTitle: "3D Lab — Drug Repurposing Research",
     bridgeDesc: "Our open 3D simulation pipeline continues screening existing human drugs against 8 aging enzymes. Three lab-ready candidates (losmapimod, MK-0557, and VIBEGRON) are published with open PyMOL dossiers for academic teams.",
-    bridgeCtaLeads: "View lab leads →",
-    bridgeCtaTargets: "8 aging targets",
+    bridgeCtaLeads: "Open 3D Lab →",
+    bridgeCtaTargets: "8 targets & 3D views",
     liveNone: "No active node right now — click to inspect",
     liveEmpty: "No active node reported in the last 20 minutes."
   },
@@ -1075,11 +1111,15 @@ const I18N = mergeI18n({
     lblLiver: "Absorption & passage par le foie :",
     lblNoMatch: "Aucun complément ne correspond à ce filtre.",
     lblReset: "Tout afficher",
+    guideFilterHint: "Cliquez sur un niveau pour filtrer",
+    howWeGrade: "Comment on note (4 critères) →",
+    queueTitle: "Prochains compléments en file d'audit IA",
+    queueCta: "Auditer avec votre IA →",
     disclaimerHtml: "<strong>Important :</strong> OpenAgingLab synthétise de façon indépendante et non commerciale des essais humains publiés et des plafonds officiels (EFSA, NIH). Ceci n'est <strong>pas un avis médical</strong> : demandez toujours conseil à votre médecin ou pharmacien en cas de traitement, grossesse ou fragilité hépatique, rénale ou thyroïdienne.",
-    bridgeTitle: "Volet Recherche Labo (Repositionnement)",
+    bridgeTitle: "Labo 3D — Pistes de repositionnement",
     bridgeDesc: "Notre pipeline 3D ouvert continue de cribler des médicaments existants sur 8 enzymes du vieillissement. Trois candidats prêts pour la paillasse (losmapimod, MK-0557 et VIBEGRON) sont publiés avec leurs dossiers PyMOL ouverts pour les laboratoires.",
-    bridgeCtaLeads: "Voir les pistes labo →",
-    bridgeCtaTargets: "Les 8 cibles",
+    bridgeCtaLeads: "Ouvrir le Labo 3D →",
+    bridgeCtaTargets: "8 cibles & vues 3D",
     liveNone: "Aucun nœud actif en ce moment — voir",
     liveEmpty: "Aucun contributeur actif sur les 20 dernières minutes."
   }
@@ -1239,6 +1279,28 @@ function renderSupplements() {
   }).join("");
 }
 
+function renderBacklogStrip() {
+  const strip = document.getElementById("suppQueueStrip");
+  const chipsEl = document.getElementById("queueChips");
+  const badgeEl = document.getElementById("queueCountBadge");
+  if (!strip || !chipsEl) return;
+  const atlas = (DATA && DATA.supplements_atlas) ? DATA.supplements_atlas : null;
+  const preview = (atlas && Array.isArray(atlas.backlog_preview)) ? atlas.backlog_preview : [];
+  const total = (atlas && typeof atlas.backlog_count === "number") ? atlas.backlog_count : preview.length;
+  if (!preview.length && !total) {
+    strip.style.display = "none";
+    return;
+  }
+  strip.style.display = "";
+  const fr = activeLang === "fr";
+  if (badgeEl) {
+    badgeEl.textContent = fr ? `${total} en file` : `${total} queued`;
+  }
+  const rest = Math.max(0, total - preview.length);
+  chipsEl.innerHTML = preview.map(name => `<span class="queue-chip">${escHtml(name)}</span>`).join("")
+    + (rest > 0 ? `<span class="queue-chip more">+${rest} ${fr ? "autres" : "more"}</span>` : "");
+}
+
 function renderBridgeStats() {
   const el = document.getElementById("bridgeDesc");
   if (!el || !DATA || !DATA.summary) return;
@@ -1246,8 +1308,8 @@ function renderBridgeStats() {
   const docked = Number(s.total_docked || 0).toLocaleString(activeLang === "fr" ? "fr-FR" : "en-US");
   const md = Number(s.total_gpu_validated || 0).toLocaleString(activeLang === "fr" ? "fr-FR" : "en-US");
   el.textContent = activeLang === "fr"
-    ? `${docked} simulations 3D et ${md} tests à 37 °C alimentent notre volet recherche ouverte sur 8 enzymes du vieillissement. Trois candidats prêts pour la paillasse (losmapimod, MK-0557 et VIBEGRON) sont publiés avec leurs dossiers PyMOL.`
-    : `${docked} 3D dockings and ${md} simulations at 37 °C power our open repurposing track across 8 aging enzymes. Three lab-ready candidates (losmapimod, MK-0557, and VIBEGRON) are published with open PyMOL dossiers.`;
+    ? `${docked} simulations 3D et ${md} tests à 37 °C alimentent notre Labo 3D ouvert sur 8 enzymes du vieillissement. Trois candidats prêts pour la paillasse (losmapimod, MK-0557 et VIBEGRON) sont publiés avec leurs dossiers PyMOL.`
+    : `${docked} 3D dockings and ${md} simulations at 37 °C power our open 3D Lab across 8 aging enzymes. Three lab-ready candidates (losmapimod, MK-0557, and VIBEGRON) are published with open PyMOL dossiers.`;
 }
 
 function toggleLivePanel() {
@@ -1329,6 +1391,7 @@ function onLangChanged() {
   syncSearchAria();
   renderTierCounts();
   renderSupplements();
+  renderBacklogStrip();
   renderBridgeStats();
   if (lastLiveStatus) renderLivePanel(lastLiveStatus);
 }
@@ -1338,6 +1401,7 @@ function init() {
   syncSearchAria();
   renderTierCounts();
   renderSupplements();
+  renderBacklogStrip();
   renderBridgeStats();
   refreshLiveStatus();
   setInterval(refreshLiveStatus, 30000);

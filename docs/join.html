@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Contribute — OpenAgingLab</title>
-  <meta name="description" content="Contribute CPU, GPU, or AI research in one paste — your AI assistant adapts to your language and asks what you want to share." />
+  <meta name="description" content="Audit our 45 queued aging supplements with your AI assistant (zero install) — or optionally lend your CPU/GPU to the open 3D Lab." />
   <link rel="canonical" href="https://openaginglab.org/join.html" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <meta property="og:url" content="https://openaginglab.org/join.html" />
   <meta property="og:title" content="Contribute — OpenAgingLab" />
-  <meta property="og:description" content="Contribute CPU, GPU, or AI research in one paste — your AI assistant adapts to your language and asks what you want to share." />
+  <meta property="og:description" content="Audit our 45 queued aging supplements with your AI assistant (zero install) — or optionally lend your CPU/GPU to the open 3D Lab." />
   <meta property="og:image" content="https://openaginglab.org/og-image.jpg" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -471,7 +471,18 @@
     .supp-empty { grid-column:1 / -1; text-align:center; padding:32px 18px; color:var(--muted); background:var(--surface); border:1px dashed var(--border-strong); border-radius:14px; font-size:14.5px; }
 
     .disclaimer-banner { margin-top:28px; background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--border-strong); border-radius:12px; padding:14px 18px; font-size:13.5px; line-height:1.55; color:var(--text-2); }
-    .lab-bridge-card { margin-top:26px; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:22px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:18px; }
+    .guide-head-bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin:20px 0 10px; font-size:13.5px; color:var(--muted); }
+    .queue-strip { margin-top:22px; background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:18px 20px; display:flex; flex-direction:column; gap:12px; min-width:0; max-width:100%; }
+    .queue-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+    .queue-head-left { display:flex; align-items:center; flex-wrap:wrap; gap:10px; min-width:0; }
+    .queue-head h2 { margin:0; font-family:var(--serif); font-size:21px; font-weight:500; color:var(--text); }
+    .queue-chips { display:flex; flex-wrap:wrap; gap:8px; min-width:0; }
+    .queue-chip { font-size:12.5px; font-weight:500; color:var(--text-2); background:var(--card); border:1px solid var(--border); border-radius:999px; padding:4px 11px; max-width:100%; overflow-wrap:anywhere; }
+    .queue-chip.more { background:var(--surface-alt); color:var(--muted); font-weight:600; border-style:dashed; }
+    .rubric-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:14px; margin-bottom:28px; }
+    .reassure-card.featured { border-color:var(--accent-border); background:var(--accent-soft); }
+    .page-head-actions { display:flex; align-items:center; flex-wrap:wrap; gap:10px; }
+    .lab-bridge-card { margin-top:22px; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:22px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:18px; }
     .lab-bridge-copy { max-width:600px; }
     .lab-bridge-copy h2 { margin:0 0 6px; font-family:var(--serif); font-size:24px; font-weight:500; color:var(--text); }
     .lab-bridge-copy p { margin:0; font-size:14.5px; line-height:1.55; color:var(--text-2); }
@@ -488,6 +499,7 @@
       .viewer-panel { position:static; }
       .pack-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
       .funnel-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+      .rubric-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
       .pipe-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
       .tier-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
       .bench-snap-list { grid-template-columns:repeat(2, minmax(0, 1fr)); }
@@ -508,8 +520,9 @@
       .cmd-mode-slot { border-right:0; border-bottom:1px solid var(--border); }
       .hero-cmd-btn { width:100%; min-height:44px; }
       .lead-kpi-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
-      .pack-grid, .funnel-grid, .lab-neg-grid, .pose-cards, .pipe-grid, .tier-grid, .bench-snap-list, .tstatus-grid { grid-template-columns:minmax(0, 1fr); }
+      .pack-grid, .funnel-grid, .rubric-grid, .lab-neg-grid, .pose-cards, .pipe-grid, .tier-grid, .bench-snap-list, .tstatus-grid { grid-template-columns:minmax(0, 1fr); }
       .supp-card { padding:16px 16px; }
+      .queue-strip { padding:15px 15px; }
       .kpi-num, .pipe-num { font-size:28px; }
       #viewer3d { height:320px; }
       th, td { padding:10px 10px; font-size:13.5px; }
@@ -534,9 +547,9 @@
         <span>OpenAgingLab</span>
       </a>
       <div class="nav-links">
-        <a href="targets.html" data-i18n="navTargets">Targets</a>
-        <a href="results.html" data-i18n="navResults">Lab leads</a>
+        <a href="./" data-i18n="navSupplements">Supplements</a>
         <a href="method.html" data-i18n="navMethod">Method</a>
+        <a href="results.html" data-i18n="navLab">3D Lab</a>
       </div>
       <div class="header-right">
         <a class="btn-primary nav-btn active" href="join.html" data-i18n="navContribute">Contribute</a>
@@ -547,16 +560,16 @@
       </div>
     </div>
     <div class="mobile-nav">
-      <a href="targets.html" data-i18n="navTargets">Targets</a>
-      <a href="results.html" data-i18n="navResults">Lab leads</a>
+      <a href="./" data-i18n="navSupplements">Supplements</a>
       <a href="method.html" data-i18n="navMethod">Method</a>
+      <a href="results.html" data-i18n="navLab">3D Lab</a>
     </div>
   </nav>
   <main class="wrap">
     <section class="page-head">
       <div>
-        <h1 data-i18n-html="jTitle">Lend compute or AI research to <em>longevity science.</em></h1>
-        <p class="page-lead" data-i18n="jLead">No account needed. Copy one sentence into your AI assistant: it guides you to share your CPU, your GPU, your AI, or any mix.</p>
+        <h1 data-i18n-html="jTitle">Audit aging supplements — <em>with your AI or PC.</em></h1>
+        <p class="page-lead" id="jLeadEl" data-i18n="jLead">No account needed. Paste one sentence into your AI assistant to audit our 45 queued supplements (zero install) — or optionally lend your CPU/GPU to the 3D Lab.</p>
       </div>
       <button type="button" class="live-pill" id="livePill" onclick="toggleLivePanel()">
         <span class="live-dot idle" id="liveDot"></span>
@@ -587,7 +600,7 @@
     </div>
 
     <section class="join-card">
-      <p class="join-intro" data-i18n-html="joinIntroHtml">Paste this into <strong>Claude Code</strong>, <strong>Codex</strong>, <strong>Antigravity</strong>, <strong>Cursor</strong>, <strong>ChatGPT</strong>, or <strong>Gemini</strong>. It will ask whether you want to lend your <strong>CPU</strong>, your <strong>GPU</strong>, your <strong>AI</strong>, or a mix.</p>
+      <p class="join-intro" data-i18n-html="joinIntroHtml">Paste this into <strong>Claude Code</strong>, <strong>Codex</strong>, <strong>Antigravity</strong>, <strong>Cursor</strong>, <strong>ChatGPT</strong>, or <strong>Gemini</strong>. It starts with our <strong>AI supplement audit &amp; Red-Team queue</strong> (100% web, zero install) — or lets you optionally lend your <strong>CPU</strong> / <strong>GPU</strong> to the 3D Lab.</p>
       <div class="hero-cmd-bar">
         <div class="hero-cmd-text" id="joinCmd"></div>
         <button type="button" class="hero-cmd-btn" id="copyBtn" onclick="copyJoinCmd()" data-i18n="copyBtn">Copy</button>
@@ -595,9 +608,9 @@
 
       <div class="join-preset-row">
         <span class="join-preset-label" data-i18n="presetLabel">Pre-select (optional):</span>
-        <button type="button" class="res-chip" data-res="cpu" onclick="toggleJoinRes('cpu')">CPU</button>
-        <button type="button" class="res-chip" data-res="gpu" onclick="toggleJoinRes('gpu')">GPU</button>
-        <button type="button" class="res-chip" data-res="ai" onclick="toggleJoinRes('ai')" data-i18n="chipAi">AI</button>
+        <button type="button" class="res-chip" data-res="ai" onclick="toggleJoinRes('ai')" data-i18n="chipAi">AI · Supplements</button>
+        <button type="button" class="res-chip" data-res="cpu" onclick="toggleJoinRes('cpu')" data-i18n="chipCpu">CPU (3D Lab)</button>
+        <button type="button" class="res-chip" data-res="gpu" onclick="toggleJoinRes('gpu')" data-i18n="chipGpu">GPU (3D Lab)</button>
         <select class="opt-select" id="joinLevelSelect" onchange="renderJoinBox()" aria-label="Intensity" style="display:none">
           <option value="light" data-i18n="optLvlLight">Light (25%)</option>
           <option value="balanced" selected data-i18n="optLvlBalanced">Balanced (50%)</option>
@@ -608,7 +621,7 @@
       </div>
 
       <details class="ed-accordion" style="margin-top:14px" id="manualCliDetails">
-        <summary data-i18n="manualCliTitle">No AI assistant? Run manually from a terminal</summary>
+        <summary data-i18n="manualCliTitle">No AI assistant? Run 3D Lab manually from a terminal</summary>
         <div class="ed-acc-body">
           <div class="hero-cmd-bar">
             <div class="hero-cmd-text" id="manualCliCmd"></div>
@@ -623,17 +636,17 @@
     </section>
 
     <section class="reassure-3">
+      <div class="reassure-card featured">
+        <h3 data-i18n="r3Title">AI — Supplements &amp; Red-Team Audit</h3>
+        <p id="r3DescEl" data-i18n="r3Desc">Audits our 45 queued supplements for PubMed human RCTs, oral bioavailability, EFSA/NIH limits &amp; LiverTox risks — 100% web, zero install.</p>
+      </div>
       <div class="reassure-card">
-        <h3 data-i18n="r1Title">CPU — 3D Screening</h3>
-        <p data-i18n="r1Desc">Tests how 9,537 existing supplements &amp; drugs fit our aging targets with AutoDock Vina. Leaves 2 cores free at low OS priority.</p>
+        <h3 data-i18n="r1Title">CPU — 3D Lab Screening</h3>
+        <p data-i18n="r1Desc">Optional: tests how 9,537 existing supplements &amp; drugs fit our 8 aging targets with AutoDock Vina. Leaves 2 cores free at low OS priority.</p>
       </div>
       <div class="reassure-card">
         <h3 data-i18n="r2Title">GPU — 37 °C Water Stability</h3>
-        <p data-i18n="r2Desc">Checks whether top hits stay bound at body temperature in OpenMM water simulations (NVIDIA, AMD, or Apple Silicon).</p>
-      </div>
-      <div class="reassure-card">
-        <h3 data-i18n="r3Title">AI — Safety &amp; Literature</h3>
-        <p data-i18n="r3Desc">Audits PubMed novelty, oral bioavailability, clinical safety &amp; CAS availability — 100% web, zero local install.</p>
+        <p data-i18n="r2Desc">Optional: checks whether 3D Lab hits stay bound at body temperature in OpenMM water simulations (NVIDIA, AMD, or Apple Silicon).</p>
       </div>
     </section>
 
@@ -665,13 +678,13 @@
     <footer class="site-footer">
       <div style="display:inline-flex;align-items:center;gap:8px">
         <img src="logo.svg" alt="OpenAgingLab logo" width="20" height="20" />
-        <strong style="color:var(--text)">OpenAgingLab</strong> · <span data-i18n="footerTag">Open-source computational &amp; AI longevity lab</span>
+        <strong style="color:var(--text)">OpenAgingLab</strong> · <span data-i18n="footerTag">Independent aging supplements atlas &amp; open 3D lab</span>
       </div>
       <div class="footer-links">
-        <a href="./" data-i18n="navHome">Home</a>
-        <a href="targets.html" data-i18n="navTargets">Targets</a>
-        <a href="results.html" data-i18n="navResults">Candidates</a>
+        <a href="./" data-i18n="navSupplements">Supplements</a>
         <a href="method.html" data-i18n="navMethod">Method</a>
+        <a href="results.html" data-i18n="navLab">3D Lab</a>
+        <a href="targets.html" data-i18n="navTargets">8 3D Targets</a>
         <a href="join.html" data-i18n="navContribute">Contribute</a>
         <a href="method.html#about" data-i18n="navAbout">About</a>
         <a href="mailto:contact@openaginglab.org">contact@openaginglab.org</a>
@@ -696,12 +709,14 @@ let activeLang = (() => {
 const COMMON_I18N = {
   en: {
     navHome: "Home",
-    navTargets: "Targets",
-    navResults: "Lab leads",
+    navSupplements: "Supplements",
+    navTargets: "8 3D Targets",
+    navResults: "3D Lab",
+    navLab: "3D Lab",
     navMethod: "Method",
     navContribute: "Contribute",
     navAbout: "About",
-    footerTag: "Open-source computational & AI longevity lab",
+    footerTag: "Independent aging supplements atlas & open 3D lab",
     updatedPrefix: "Updated: ",
     copied: "Copied ✓",
     btnDossier: "📄 Dossier",
@@ -710,12 +725,14 @@ const COMMON_I18N = {
   },
   fr: {
     navHome: "Accueil",
-    navTargets: "Cibles",
-    navResults: "Pistes labo",
+    navSupplements: "Compléments",
+    navTargets: "8 cibles 3D",
+    navResults: "Labo 3D",
+    navLab: "Labo 3D",
     navMethod: "Méthode",
     navContribute: "Contribuer",
     navAbout: "À propos",
-    footerTag: "Laboratoire ouvert de chimie computationnelle & IA",
+    footerTag: "Guide indépendant des compléments anti-âge & labo 3D ouvert",
     updatedPrefix: "Mis à jour : ",
     copied: "Copié ✓",
     btnDossier: "📄 Dossier",
@@ -999,29 +1016,31 @@ let lastLiveStatus = null;
 
 const I18N = mergeI18n({
   en: {
-    jTitle: "Lend compute or AI research to <em>longevity science.</em>",
-    jLead: "No account needed. Copy one sentence into your AI assistant: it guides you to share your CPU, your GPU, your AI, or any mix.",
-    joinIntroHtml: "Paste this into <strong>Claude Code</strong>, <strong>Codex</strong>, <strong>Antigravity</strong>, <strong>Cursor</strong>, <strong>ChatGPT</strong>, or <strong>Gemini</strong>. It will ask whether you want to lend your <strong>CPU</strong>, your <strong>GPU</strong>, your <strong>AI</strong>, or a mix.",
+    jTitle: "Audit aging supplements — <em>with your AI or PC.</em>",
+    jLead: "No account needed. Paste one sentence into your AI assistant to audit our 45 queued supplements (zero install) — or optionally lend your CPU/GPU to the 3D Lab.",
+    joinIntroHtml: "Paste this into <strong>Claude Code</strong>, <strong>Codex</strong>, <strong>Antigravity</strong>, <strong>Cursor</strong>, <strong>ChatGPT</strong>, or <strong>Gemini</strong>. It starts with our <strong>AI supplement audit &amp; Red-Team queue</strong> (100% web, zero install) — or lets you optionally lend your <strong>CPU</strong> / <strong>GPU</strong> to the 3D Lab.",
     copyBtn: "Copy",
     presetLabel: "Pre-select (optional):",
-    chipAi: "AI",
+    chipAi: "AI · Supplements",
+    chipCpu: "CPU (3D Lab)",
+    chipGpu: "GPU (3D Lab)",
     optLvlLight: "Light (25%)",
     optLvlBalanced: "Balanced (50%)",
     optLvlMax: "Max (80%)",
     handlePlaceholder: "Nickname or @GitHub (optional)",
     guideLink: "Full guide (join.txt) ↗",
-    manualCliTitle: "No AI assistant? Run manually from a terminal",
+    manualCliTitle: "No AI assistant? Run 3D Lab manually from a terminal",
     manualCliHint: "Leaves 2 CPU cores free · Ctrl+C anytime to stop.",
     detectedWin: "Windows",
     switchToUnix: "Switch to Mac/Linux",
     detectedUnix: "Mac / Linux",
     switchToWin: "Switch to Windows",
-    r1Title: "CPU — 3D Screening",
-    r1Desc: "Tests how 9,537 existing supplements & drugs fit our aging targets with AutoDock Vina. Leaves 2 cores free at low OS priority.",
+    r3Title: "AI — Supplements & Red-Team Audit",
+    r3Desc: "Audits our 45 queued supplements for PubMed human RCTs, oral bioavailability, EFSA/NIH limits & LiverTox risks — 100% web, zero install.",
+    r1Title: "CPU — 3D Lab Screening",
+    r1Desc: "Optional: tests how 9,537 existing supplements & drugs fit our 8 aging targets with AutoDock Vina. Leaves 2 cores free at low OS priority.",
     r2Title: "GPU — 37 °C Water Stability",
-    r2Desc: "Checks whether top hits stay bound at body temperature in OpenMM water simulations (NVIDIA, AMD, or Apple Silicon).",
-    r3Title: "AI — Safety & Literature",
-    r3Desc: "Audits PubMed novelty, oral bioavailability, clinical safety & CAS availability — 100% web, zero local install.",
+    r2Desc: "Optional: checks whether 3D Lab hits stay bound at body temperature in OpenMM water simulations (NVIDIA, AMD, or Apple Silicon).",
     trustStripHtml: "<strong>Safe by default:</strong> zero sign-up, never touches personal files, stops anytime cleanly on <code>Ctrl+C</code>, and every promising hit is independently re-verified from scratch on our cloud servers before publication.",
     liveHead: "Active contributors (last 20 min)",
     colContrib: "Contributor",
@@ -1043,29 +1062,31 @@ const I18N = mergeI18n({
     zeroActiveRow: "No active PC or AI agent right now. Copy the prompt above to join."
   },
   fr: {
-    jTitle: "Prêtez votre puissance de calcul ou votre IA à la <em>recherche longévité.</em>",
-    jLead: "Aucun compte requis. Collez une phrase dans votre assistant IA : il vous guide pour prêter votre CPU, votre GPU, votre IA, ou une combinaison.",
-    joinIntroHtml: "Collez cette phrase dans <strong>Claude Code</strong>, <strong>Codex</strong>, <strong>Antigravity</strong>, <strong>Cursor</strong>, <strong>ChatGPT</strong> ou <strong>Gemini</strong>. Il vous demandera ce que vous souhaitez prêter : <strong>CPU</strong>, <strong>GPU</strong>, <strong>IA</strong>, ou un mix.",
+    jTitle: "Aidez à auditer les compléments — <em>avec votre IA ou votre PC.</em>",
+    jLead: "Aucun compte requis. Collez une phrase dans votre assistant IA pour auditer nos 45 compléments en file (zéro installation) — ou prêtez en option votre CPU/GPU au Labo 3D.",
+    joinIntroHtml: "Collez cette phrase dans <strong>Claude Code</strong>, <strong>Codex</strong>, <strong>Antigravity</strong>, <strong>Cursor</strong>, <strong>ChatGPT</strong> ou <strong>Gemini</strong>. Il démarre sur la <strong>file d'audit IA des compléments</strong> (100 % web, zéro installation) — ou vous laisse prêter votre <strong>CPU</strong> / <strong>GPU</strong> au Labo 3D en option.",
     copyBtn: "Copier",
     presetLabel: "Pré-choisir (optionnel) :",
-    chipAi: "IA",
+    chipAi: "IA · Compléments",
+    chipCpu: "CPU (Labo 3D)",
+    chipGpu: "GPU (Labo 3D)",
     optLvlLight: "Doux (25 %)",
     optLvlBalanced: "Équilibré (50 %)",
     optLvlMax: "Max (80 %)",
     handlePlaceholder: "Pseudo ou @GitHub (optionnel)",
     guideLink: "Guide complet (join.txt) ↗",
-    manualCliTitle: "Pas d'assistant IA ? Lancer manuellement en terminal",
+    manualCliTitle: "Pas d'assistant IA ? Lancer le Labo 3D en terminal",
     manualCliHint: "Laisse 2 cœurs CPU libres · Ctrl+C pour arrêter à tout moment.",
     detectedWin: "Windows",
     switchToUnix: "Passer sur Mac/Linux",
     detectedUnix: "Mac / Linux",
     switchToWin: "Passer sur Windows",
-    r1Title: "CPU — Tri 3D",
-    r1Desc: "Teste comment 9 537 compléments et médicaments existants s'emboîtent dans nos cibles avec AutoDock Vina. Laisse 2 cœurs libres.",
-    r2Title: "GPU — Stabilité à 37 °C",
-    r2Desc: "Vérifie dans l'eau à température du corps (OpenMM) si les meilleurs candidats restent bien accrochés (NVIDIA, AMD, Apple Silicon).",
-    r3Title: "IA — Sécurité & littérature",
-    r3Desc: "Vérifie les études PubMed, l'absorption orale, la sécurité humaine et l'accès fournisseur CAS — 100 % web, zéro installation.",
+    r3Title: "IA — Audit compléments & Red-Team",
+    r3Desc: "Audite nos 45 compléments en file (essais humains PubMed, absorption orale, plafonds EFSA/NIH, risques LiverTox) — 100 % web, zéro installation.",
+    r1Title: "CPU — Tri Labo 3D",
+    r1Desc: "Optionnel : teste comment 9 537 compléments et médicaments existants s'emboîtent dans nos 8 cibles avec AutoDock Vina. Laisse 2 cœurs libres.",
+    r2Title: "GPU — Stabilité 37 °C",
+    r2Desc: "Optionnel : vérifie dans l'eau à température du corps (OpenMM) si les candidats du Labo 3D restent bien accrochés (NVIDIA, AMD, Apple Silicon).",
     trustStripHtml: "<strong>Sûr par défaut :</strong> aucun compte requis, ne touche jamais à vos fichiers, arrêt propre avec <code>Ctrl+C</code>, et chaque piste prometteuse est re-vérifiée de zéro sur nos serveurs avant publication.",
     liveHead: "Contributeurs actifs (20 dernières min)",
     colContrib: "Contributeur",
@@ -1087,6 +1108,25 @@ const I18N = mergeI18n({
     zeroActiveRow: "Aucun PC ou agent actif en ce moment. Copiez la phrase ci-dessus pour participer."
   }
 });
+
+function renderQueueCopy() {
+  const qCount = (DATA && DATA.supplements_atlas && typeof DATA.supplements_atlas.backlog_count === "number")
+    ? DATA.supplements_atlas.backlog_count
+    : 45;
+  const fr = (activeLang === "fr");
+  const leadEl = document.getElementById("jLeadEl");
+  if (leadEl) {
+    leadEl.textContent = fr
+      ? `Aucun compte requis. Collez une phrase dans votre assistant IA pour auditer nos ${qCount} compléments en file (zéro installation) — ou prêtez en option votre CPU/GPU au Labo 3D.`
+      : `No account needed. Paste one sentence into your AI assistant to audit our ${qCount} queued supplements (zero install) — or optionally lend your CPU/GPU to the 3D Lab.`;
+  }
+  const r3El = document.getElementById("r3DescEl");
+  if (r3El) {
+    r3El.textContent = fr
+      ? `Audite nos ${qCount} compléments en file (essais humains PubMed, absorption orale, plafonds EFSA/NIH, risques LiverTox) — 100 % web, zéro installation.`
+      : `Audits our ${qCount} queued supplements for PubMed human RCTs, oral bioavailability, EFSA/NIH limits & LiverTox risks — 100% web, zero install.`;
+  }
+}
 
 function toggleJoinOs() {
   detectedOs = (detectedOs === "win") ? "unix" : "win";
@@ -1313,6 +1353,7 @@ async function refreshLiveStatus() {
 }
 
 function onLangChanged() {
+  renderQueueCopy();
   renderJoinBox();
   renderLeaderboard();
   if (lastLiveStatus) renderLivePanel(lastLiveStatus);
@@ -1320,6 +1361,7 @@ function onLangChanged() {
 
 function init() {
   applyStaticI18n();
+  renderQueueCopy();
   renderJoinBox();
   renderLeaderboard();
   refreshLiveStatus();
