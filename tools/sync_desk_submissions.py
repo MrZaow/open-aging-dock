@@ -817,6 +817,16 @@ def main() -> None:
         STATE_DIR / "supplements_pending_redteam.json",
         STATE_DIR / "supplements_processed_reports.json",
     )
+    gen_ingest = ingest_supplement_reports(
+        DOSSIERS_DIR / "reports",
+        STATE_DIR / "generics_atlas.json",
+        STATE_DIR / "generics_backlog.json",
+        STATE_DIR / "generics_pending_redteam.json",
+        STATE_DIR / "supplements_processed_reports.json",
+        audit_types=("generics_evidence_audit", "generics_audit"),
+        redteam_types=("generics_red_team",),
+        is_rx=True,
+    )
     otc_ingested = _ingest_otc_expansion_reports()
     policy_updated, autobalance_plan, new_nt_sig = _apply_autobalance_policy_updates()
     queue_shifted = bool(new_nt_sig and new_nt_sig != old_nt_sig)
@@ -829,6 +839,7 @@ def main() -> None:
         or audits_merged > 0
         or reports_merged > 0
         or supp_ingest.get("changed", 0) > 0
+        or gen_ingest.get("changed", 0) > 0
         or otc_ingested > 0
         or policy_updated > 0
         or queue_shifted
@@ -850,6 +861,7 @@ def main() -> None:
                 "audits_merged": audits_merged,
                 "reports_merged": reports_merged,
                 "supplements_ingested": supp_ingest,
+                "generics_ingested": gen_ingest,
                 "otc_ingested": otc_ingested,
                 "policy_updated": policy_updated,
                 "queue_shifted": queue_shifted,

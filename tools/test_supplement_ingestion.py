@@ -121,11 +121,42 @@ def main() -> None:
         assert st4["changed"] == 0, st4
         print("Scenario 9 (idempotency) PASSED")
 
-    # 10. Live NCBI PubMed check
+        # 10. Rx generics ingestion & Red-Team (is_rx=True stamps rx=True)
+        g_atlas_p = base / "g_atlas.json"
+        g_backlog_p = base / "g_backlog.json"
+        g_pending_p = base / "g_pending.json"
+        g_atlas_p.write_text("[]", encoding="utf-8")
+        g_backlog_p.write_text(json.dumps(["Atorvastatin", "Ezetimibe"]), encoding="utf-8")
+        g_pending_p.write_text("[]", encoding="utf-8")
+        _write_report(reports / "g1_ezetimibe.md", "generics_evidence_audit:ezetimibe", "generics_evidence_audit", "TIER_2", "agent-a", _make_entry("ezetimibe", 2, "Ezetimibe"))
+        _write_report(reports / "g2_atorva.md", "generics_evidence_audit:atorvastatin", "generics_evidence_audit", "TIER_1", "agent-a", _make_entry("atorvastatin", 1, "Atorvastatin"))
+        gst1 = ingest_supplement_reports(
+            reports, g_atlas_p, g_backlog_p, g_pending_p, proc_p,
+            pmid_verifier=_fake_verifier,
+            audit_types=("generics_evidence_audit", "generics_audit"),
+            redteam_types=("generics_red_team",),
+            is_rx=True,
+        )
+        assert gst1["published"] == 1 and gst1["staged_redteam"] == 1, gst1
+        _write_report(reports / "g3_atorva_rt.md", "generics_red_team:atorvastatin", "generics_red_team", "APPROVE", "agent-b")
+        gst2 = ingest_supplement_reports(
+            reports, g_atlas_p, g_backlog_p, g_pending_p, proc_p,
+            pmid_verifier=_fake_verifier,
+            audit_types=("generics_evidence_audit", "generics_audit"),
+            redteam_types=("generics_red_team",),
+            is_rx=True,
+        )
+        assert gst2["promoted_redteam"] == 1, gst2
+        g_atlas = json.loads(g_atlas_p.read_text(encoding="utf-8"))
+        assert len(g_atlas) == 2 and all(x.get("rx") is True for x in g_atlas), g_atlas
+        assert json.loads(g_backlog_p.read_text(encoding="utf-8")) == []
+        print("Scenario 10 (Rx generics audit + Red-Team + rx:true) PASSED")
+
+    # 11. Live NCBI PubMed check
     valid, invalid = verify_pmids_live(["28698222", "999999999"])
     assert valid == ["28698222"] and invalid == ["999999999"], (valid, invalid)
-    print("Scenario 10 (live NCBI PubMed check) PASSED")
-    print("All 10 supplement ingestion test scenarios PASSED.")
+    print("Scenario 11 (live NCBI PubMed check) PASSED")
+    print("All 11 supplement/generics ingestion test scenarios PASSED.")
 
 
 if __name__ == "__main__":

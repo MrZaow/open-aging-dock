@@ -656,6 +656,16 @@
       <div class="supp-grid" id="suppGrid"></div>
       <div class="supp-more-bar" id="suppMoreBar"></div>
     </section>
+    <section class="queue-strip" id="suppQueueStrip">
+      <div class="queue-head">
+        <div class="queue-head-left">
+          <h2 data-i18n="queueTitle">Next generics (Rx) in the AI audit queue</h2>
+          <span class="tier-pill t2" id="queueCountBadge">25 queued</span>
+        </div>
+        <a class="btn-mini" href="join.html" data-i18n="queueCta">Audit with your AI →</a>
+      </div>
+      <div class="queue-chips" id="queueChips"></div>
+    </section>
 
     <div class="disclaimer-banner" data-i18n-html="disclaimerHtml">
       <strong>Important:</strong> OpenAgingLab provides independent, non-commercial summaries of published human trials and regulatory reference limits (EFSA, NIH). This is <strong>not medical advice</strong> — always check with your physician or pharmacist if you take medication, are pregnant, or have liver, kidney, or thyroid conditions.
@@ -663,7 +673,7 @@
     <footer class="site-footer">
       <div style="display:inline-flex;align-items:center;gap:8px">
         <img src="logo.svg" alt="OpenAgingLab logo" width="20" height="20" />
-        <strong style="color:var(--text)">OpenAgingLab</strong> · <span data-i18n="footerTag">Independent aging supplements atlas &amp; open 3D lab</span>
+        <strong style="color:var(--text)">OpenAgingLab</strong> · <span data-i18n="footerTag">Independent aging supplements &amp; generics atlas (open-source, ad-free)</span>
       </div>
       <div class="footer-links">
         <a href="./" data-i18n="navHome">Home</a>
@@ -705,7 +715,7 @@ const COMMON_I18N = {
     navMethod: "Method",
     navContribute: "Contribute",
     navAbout: "About",
-    footerTag: "Independent aging supplements atlas & open 3D lab",
+    footerTag: "Independent aging supplements & generics atlas (open-source, ad-free)",
     updatedPrefix: "Updated: ",
     copied: "Copied ✓",
     btnDossier: "📄 Dossier",
@@ -722,7 +732,7 @@ const COMMON_I18N = {
     navMethod: "Méthode",
     navContribute: "Contribuer",
     navAbout: "À propos",
-    footerTag: "Guide indépendant des compléments anti-âge & labo 3D ouvert",
+    footerTag: "Atlas indépendant des compléments & génériques longévité (open-source, sans pub)",
     updatedPrefix: "Mis à jour : ",
     copied: "Copié ✓",
     btnDossier: "📄 Dossier",
@@ -1019,7 +1029,93 @@ const BACKLOG_FR_MAP = {
   "Phosphatidylserine": "Phosphatidylsérine",
   "Pterostilbene": "Ptérostilbène",
   "Olive leaf / Oleuropein": "Feuille d'olivier / Oleuropéine",
-  "Sesamin / Sesamolin": "Sésamine / Sésamoline"
+  "Sesamin / Sesamolin": "Sésamine / Sésamoline",
+  "Lutein & Zeaxanthin": "Lutéine & Zéaxanthine",
+  "Grape Seed Extract (OPC)": "Extrait de pépins de raisin (OPC)",
+  "Milk Thistle (Silymarin)": "Chardon-Marie (Silymarine)",
+  "Ginkgo biloba": "Ginkgo biloba",
+  "St. John's Wort": "Millepertuis",
+  "Valerian Root": "Racine de valériane",
+  "Passionflower": "Passiflore",
+  "Maca Root": "Maca",
+  "Tongkat Ali (Eurycoma longifolia)": "Tongkat Ali",
+  "Shilajit": "Shilajit",
+  "Cistanche tubulosa": "Cistanche tubulosa",
+  "Myo-Inositol": "Myo-Inositol",
+  "Vitamin B6 (Pyridoxine / P5P)": "Vitamine B6 (P5P)",
+  "Vitamin E (Mixed Tocopherols)": "Vitamine E (Tocophérols)",
+  "Vitamin A (Retinol / Beta-Carotene)": "Vitamine A / Bêta-carotène",
+  "Vitamin C": "Vitamine C",
+  "Biotin (Vitamin B7)": "Biotine (Vitamine B7)",
+  "Vitamin B1 (Thiamine / Benfotiamine)": "Vitamine B1 / Benfotiamine",
+  "Niacin (Vitamin B3)": "Niacine (Vitamine B3)",
+  "Calcium": "Calcium",
+  "Copper": "Cuivre",
+  "Chromium Picolinate": "Chrome (picolinate)",
+  "Boron": "Bore",
+  "Iodine": "Iode",
+  "Spirulina": "Spiruline",
+  "Chlorella": "Chlorelle",
+  "Reishi Mushroom": "Reishi",
+  "Cordyceps": "Cordyceps",
+  "Chaga Mushroom": "Chaga",
+  "Turkey Tail (Trametes versicolor)": "Coriolus (Queue de dinde)",
+  "Echinacea": "Échinacée",
+  "Elderberry": "Sureau noir",
+  "Cranberry Extract": "Canneberge (Cranberry)",
+  "Saw Palmetto": "Palmier nain (Saw Palmetto)",
+  "Pygeum africanum": "Pygeum africanum",
+  "Fenugreek": "Fenugrec",
+  "Tribulus terrestris": "Tribulus terrestris",
+  "DIM (Diindolylmethane)": "DIM (Diindolylméthane)",
+  "Palmitoylethanolamide (PEA)": "PEA (Palmitoyléthanolamide)",
+  "Nattokinase": "Nattokinase",
+  "Serrapeptase": "Serrapeptase",
+  "Bromelain": "Bromélaïne",
+  "Maritime Pine Bark (Pycnogenol)": "Écorce de pin (Pycnogénol)",
+  "Cocoa Flavanols": "Flavanols de cacao",
+  "Bilberry / Anthocyanins": "Myrtille / Anthocyanes",
+  "Green Coffee Bean Extract": "Café vert (extrait)",
+  "Evening Primrose Oil": "Huile d'onagre",
+  "Borage Oil": "Huile de bourrache",
+  "L-Tyrosine": "L-Tyrosine",
+  "5-HTP": "5-HTP",
+  "Oral GABA": "GABA (oral)",
+  "L-Glutamine": "L-Glutamine",
+  "BCAAs": "BCAA",
+  "D-Ribose": "D-Ribose",
+  "Type II Collagen (UC-II)": "Collagène type II (UC-II)",
+  "Silica (Bamboo Extract)": "Silice (bambou)",
+  "Tart Cherry Extract": "Cerise acide (Tart Cherry)",
+  "Beetroot Extract (Dietary Nitrates)": "Betterave (nitrates)",
+  "Black Seed Oil (Nigella sativa)": "Huile de nigelle",
+  "Fadogia agrestis": "Fadogia agrestis",
+  "Kava (Piper methysticum)": "Kava",
+  "Atorvastatin": "Atorvastatine",
+  "Ezetimibe": "Ézétimibe",
+  "Bempedoic Acid": "Acide bempédoïque",
+  "Fenofibrate": "Fénofibrate",
+  "Dapagliflozin": "Dapagliflozine",
+  "Canagliflozin": "Canagliflozine",
+  "Pioglitazone": "Pioglitazone",
+  "Tirzepatide": "Tirzépatide",
+  "Perindopril": "Périndopril",
+  "Ramipril": "Ramipril",
+  "Amlodipine": "Amlodipine",
+  "Nebivolol": "Nébivolol",
+  "Allopurinol": "Allopurinol",
+  "Finasteride": "Finastéride",
+  "Dutasteride": "Dutastéride",
+  "Low-Dose Oral Minoxidil": "Minoxidil oral faible dose",
+  "Sildenafil": "Sildénafil",
+  "Transdermal Estradiol (MHT)": "Œstradiol transdermique (THM)",
+  "Micronized Progesterone": "Progestérone micronisée",
+  "Testosterone (TRT)": "Testostérone (TRT)",
+  "DHEA (Prescription / Clinical)": "DHEA (clinique / Rx)",
+  "Clopidogrel": "Clopidogrel",
+  "Lithium (Low-Dose Prescription)": "Lithium faible dose (Rx)",
+  "Selegiline (Deprenyl)": "Sélégiline (Déprényl)",
+  "Tretinoin (Topical Retinoic Acid)": "Trétinoïne (topique)"
 };
 const CATALOG_MODE = "generics";
 const IS_RX = (CATALOG_MODE === "generics");
@@ -1059,7 +1155,7 @@ const I18N = mergeI18n({
     lblLiver: "Absorption & liver reality:",
     lblNoMatch: "No entry matches this filter.",
     lblReset: "Show all",
-    queueTitle: "Next supplements in the AI audit queue",
+    queueTitle: IS_RX ? "Next generics (Rx) in the AI audit queue" : "Next supplements in the AI audit queue",
     queueCta: "Audit with your AI →",
     disclaimerHtml: "<strong>Important:</strong> OpenAgingLab provides independent, non-commercial summaries of published human trials and regulatory reference limits (EFSA, NIH). This is <strong>not medical advice</strong> — always check with your physician or pharmacist if you take medication, are pregnant, or have liver, kidney, or thyroid conditions."
   },
@@ -1097,7 +1193,7 @@ const I18N = mergeI18n({
     lblLiver: "Absorption & passage par le foie :",
     lblNoMatch: "Aucune fiche ne correspond à ce filtre.",
     lblReset: "Tout afficher",
-    queueTitle: "Prochains compléments en file d'audit IA",
+    queueTitle: IS_RX ? "Prochains génériques (Rx) en file d'audit IA" : "Prochains compléments en file d'audit IA",
     queueCta: "Auditer avec votre IA →",
     disclaimerHtml: "<strong>Important :</strong> OpenAgingLab synthétise de façon indépendante et non commerciale des essais humains publiés et des plafonds officiels (EFSA, NIH). Ceci n'est <strong>pas un avis médical</strong> : demandez toujours conseil à votre médecin ou pharmacien en cas de traitement, grossesse ou fragilité hépatique, rénale ou thyroïdienne."
   }
@@ -1272,7 +1368,9 @@ function renderBacklogStrip() {
   const chipsEl = document.getElementById("queueChips");
   const badgeEl = document.getElementById("queueCountBadge");
   if (!strip || !chipsEl) return;
-  const atlas = (DATA && DATA.supplements_atlas) ? DATA.supplements_atlas : null;
+  const atlas = IS_RX
+    ? ((DATA && DATA.generics_atlas) ? DATA.generics_atlas : null)
+    : ((DATA && DATA.supplements_atlas) ? DATA.supplements_atlas : null);
   const preview = (atlas && Array.isArray(atlas.backlog_preview)) ? atlas.backlog_preview : [];
   const total = (atlas && typeof atlas.backlog_count === "number") ? atlas.backlog_count : preview.length;
   if (!preview.length && !total) { strip.style.display = "none"; return; }

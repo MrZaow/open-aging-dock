@@ -604,6 +604,8 @@
       </div>
     </section>
 
+    <div class="disclaimer-banner" style="margin:0 0 14px" data-i18n-html="archiveBannerHtml"><strong>Completed open-science archive (CC0 1.0):</strong> Our 3D screening campaign (611,000+ simulations across 8 aging proteins, 3 lab-ready dossiers) is complete and archived here for academic wet labs. Active AI work now focuses on the Supplements &amp; Generics Atlas.</div>
+
     <div class="tabs" id="targetTabs"></div>
     <div class="grid">
       <div class="panel">
@@ -655,7 +657,7 @@
     <footer class="site-footer">
       <div style="display:inline-flex;align-items:center;gap:8px">
         <img src="logo.svg" alt="OpenAgingLab logo" width="20" height="20" />
-        <strong style="color:var(--text)">OpenAgingLab</strong> · <span data-i18n="footerTag">Independent aging supplements atlas &amp; open 3D lab</span>
+        <strong style="color:var(--text)">OpenAgingLab</strong> · <span data-i18n="footerTag">Independent aging supplements &amp; generics atlas (open-source, ad-free)</span>
       </div>
       <div class="footer-links">
         <a href="./" data-i18n="navHome">Home</a>
@@ -708,7 +710,7 @@ const COMMON_I18N = {
     navMethod: "Method",
     navContribute: "Contribute",
     navAbout: "About",
-    footerTag: "Independent aging supplements atlas & open 3D lab",
+    footerTag: "Independent aging supplements & generics atlas (open-source, ad-free)",
     updatedPrefix: "Updated: ",
     copied: "Copied ✓",
     btnDossier: "📄 Dossier",
@@ -725,7 +727,7 @@ const COMMON_I18N = {
     navMethod: "Méthode",
     navContribute: "Contribuer",
     navAbout: "À propos",
-    footerTag: "Guide indépendant des compléments anti-âge & labo 3D ouvert",
+    footerTag: "Atlas indépendant des compléments & génériques longévité (open-source, sans pub)",
     updatedPrefix: "Mis à jour : ",
     copied: "Copié ✓",
     btnDossier: "📄 Dossier",
@@ -1038,7 +1040,8 @@ const I18N = mergeI18n({
     posePlaceholder: "Click any molecule with a 3D pose to inspect it in the binding pocket.",
     blockedTabsLink: "paused →",
     emptyFilter: "No molecule matches this filter.",
-    emptyTargetClinical: "Screening OTC supplements and clinical drugs on this target in progress…",
+    emptyTargetClinical: "No clinical-phase shortlisted hit in this archived target.",
+    archiveBannerHtml: "<strong>Completed open-science archive (CC0 1.0):</strong> Our 3D screening campaign (611,000+ simulations across 8 aging proteins, 3 lab-ready dossiers) is complete and archived here for academic wet labs. Active AI work now focuses on the Supplements &amp; Generics Atlas.",
     showingFmt: (a, b, tot) => `${a}–${b} of ${tot} candidate${tot > 1 ? 's' : ''}`,
     prevBtn: "← Prev",
     nextBtn: "Next →",
@@ -1066,7 +1069,8 @@ const I18N = mergeI18n({
     posePlaceholder: "Cliquez sur une molécule avec pose 3D pour l'inspecter dans la poche.",
     blockedTabsLink: "en pause →",
     emptyFilter: "Aucune molécule ne correspond à ce filtre.",
-    emptyTargetClinical: "Criblage des compléments libre-service et médicaments cliniques en cours sur cette cible…",
+    emptyTargetClinical: "Aucune piste clinique retenue dans cette archive pour cette cible.",
+    archiveBannerHtml: "<strong>Archive de recherche ouverte (terminée · CC0 1.0) :</strong> Notre campagne de criblage 3D (611 000+ simulations sur 8 protéines du vieillissement, 3 dossiers prêts labo) est terminée et archivée ici pour les équipes académiques. Les audits IA actifs portent désormais sur l'Atlas Compléments &amp; Génériques.",
     showingFmt: (a, b, tot) => `${a}–${b} sur ${tot} candidat${tot > 1 ? 's' : ''}`,
     prevBtn: "← Préc.",
     nextBtn: "Suiv. →",

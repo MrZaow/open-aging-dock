@@ -240,8 +240,11 @@ def ingest_supplement_reports(
     pending_path: Path,
     processed_path: Path,
     pmid_verifier: Callable[[list[str]], tuple[list[str], list[str]]] | None = None,
+    audit_types: tuple[str, ...] = ("supplement_evidence_audit", "supplement_audit"),
+    redteam_types: tuple[str, ...] = ("supplement_red_team",),
+    is_rx: bool = False,
 ) -> dict:
-    """Ingest supplement_evidence_audit and independent supplement_red_team reports safely."""
+    """Ingest supplement/generics evidence audits and independent Red-Team reports safely."""
     stats = {
         "published": 0,
         "staged_redteam": 0,
@@ -272,9 +275,9 @@ def ingest_supplement_reports(
         text = rp.read_text(encoding="utf-8", errors="replace")
         meta = parse_report_header(text)
         ttype = meta.get("type", "").strip().lower()
-        if ttype in ("supplement_evidence_audit", "supplement_audit"):
+        if ttype in audit_types:
             audit_files.append((rp, meta, text))
-        elif ttype == "supplement_red_team":
+        elif ttype in redteam_types:
             redteam_files.append((rp, meta, text))
 
     atlas_dirty = False
@@ -301,6 +304,9 @@ def ingest_supplement_reports(
             processed.add(rp.stem)
             processed_dirty = True
             continue
+
+        if is_rx:
+            entry["rx"] = True
 
         sid = entry["id"]
         if sid in atlas_ids or sid in pending_by_id:

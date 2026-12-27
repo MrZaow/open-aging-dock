@@ -789,10 +789,14 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
     backlog_path = ROOT_DIR / "state" / "supplements_backlog.json"
     pending_rt_path = ROOT_DIR / "state" / "supplements_pending_redteam.json"
     generics_path = ROOT_DIR / "state" / "generics_atlas.json"
+    generics_backlog_path = ROOT_DIR / "state" / "generics_backlog.json"
+    generics_pending_rt_path = ROOT_DIR / "state" / "generics_pending_redteam.json"
     supplements_items = json.loads(atlas_path.read_text(encoding="utf-8")) if atlas_path.exists() else []
     supplements_backlog = json.loads(backlog_path.read_text(encoding="utf-8")) if backlog_path.exists() else []
     supplements_pending_rt = json.loads(pending_rt_path.read_text(encoding="utf-8")) if pending_rt_path.exists() else []
     generics_items = json.loads(generics_path.read_text(encoding="utf-8")) if generics_path.exists() else []
+    generics_backlog = json.loads(generics_backlog_path.read_text(encoding="utf-8")) if generics_backlog_path.exists() else []
+    generics_pending_rt = json.loads(generics_pending_rt_path.read_text(encoding="utf-8")) if generics_pending_rt_path.exists() else []
 
     payload = {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -818,6 +822,8 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
         },
         "generics_atlas": {
             "items": generics_items,
+            "backlog_count": len(generics_backlog),
+            "backlog_preview": generics_backlog[:12],
         },
         "targets": targets_out,
         "receptors": receptors_inline,
@@ -987,8 +993,30 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
             ),
         })
 
+    redteam_gen_tasks = []
+    for staged in generics_pending_rt:
+        if not isinstance(staged, dict) or not staged.get("id"):
+            continue
+        slug = str(staged["id"])
+        entry_obj = staged.get("entry") or {}
+        redteam_gen_tasks.append({
+            "task_key": f"generics_red_team:{slug}",
+            "task_type": "generics_red_team",
+            "target_id": "generics_atlas",
+            "candidate_id": slug,
+            "exclude_node": str(staged.get("author_node") or ""),
+            "staged_entry": entry_obj,
+            "points": 25,
+            "instructions": (
+                f"Independent Red-Team check on proposed Tier {entry_obj.get('tier')} Rx generic '{entry_obj.get('name_en', slug)}'. "
+                "Reviewer MUST use a different node_name than exclude_node. Verify every PMID against NCBI PubMed, "
+                "confirm strict doctor-discussion framing (no personal dosing advice), check blood-test monitoring & contraindications, "
+                "and submit verdict: APPROVE | DOWNGRADE_TIER_2 | DOWNGRADE_TIER_3 | REJECT."
+            ),
+        })
+
     supp_tasks = []
-    for supp_name in supplements_backlog[:15]:
+    for supp_name in supplements_backlog[:30]:
         slug = "".join(ch.lower() if ch.isalnum() else "_" for ch in supp_name).strip("_")
         while "__" in slug:
             slug = slug.replace("__", "_")
@@ -1000,7 +1028,7 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
             "supplement_name": supp_name,
             "points": 50,
             "instructions": (
-                f"Audit human evidence for '{supp_name}' as an aging/health supplement. "
+                f"Audit human evidence for '{supp_name}' as an aging/health supplement (OTC). "
                 "Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY — every PMID is auto-checked live and hallucinated PMIDs are rejected), "
                 "oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. "
                 "Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). "
@@ -1010,24 +1038,43 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
                 "refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
             ),
         })
-    tasks_out = redteam_supp_tasks + supp_tasks + tasks_out
+
+    gen_tasks = []
+    for gen_name in generics_backlog[:15]:
+        slug = "".join(ch.lower() if ch.isalnum() else "_" for ch in gen_name).strip("_")
+        while "__" in slug:
+            slug = slug.replace("__", "_")
+        gen_tasks.append({
+            "task_key": f"generics_evidence_audit:{slug}",
+            "task_type": "generics_evidence_audit",
+            "target_id": "generics_atlas",
+            "candidate_id": slug,
+            "generic_name": gen_name,
+            "points": 50,
+            "instructions": (
+                f"Audit published human clinical trials for '{gen_name}' as an off-patent Rx longevity generic (doctor-discussion summary ONLY — NEVER personal dosing or self-medication advice). "
+                "Research NCBI PubMed landmark RCTs/meta-analyses (exact verified numeric PMIDs ONLY — hallucinated PMIDs are rejected), "
+                "trial regimens studied (framed strictly as observed trial regimens), lab monitoring (eGFR, lipids, HbA1c, K+, etc.), contraindications, and off-label status. "
+                "Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). "
+                "Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), rx (true), "
+                "name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, "
+                "safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), "
+                "refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
+            ),
+        })
+
+    # 100% Atlas AI queue (zero fallback to archived 3D Lab tasks)
+    tasks_out = redteam_supp_tasks + redteam_gen_tasks + supp_tasks + gen_tasks
 
     next_tasks_payload = {
         "generated_at_utc": payload["generated_at_utc"],
         "total_tasks": len(tasks_out),
-        "autobalance": autobalance_summary,
+        "queue_mode": "atlas_only_100pct_ai",
         "tier_counts": {
             "supplement_red_team": len(redteam_supp_tasks),
+            "generics_red_team": len(redteam_gen_tasks),
             "supplement_evidence_audit": len(supp_tasks),
-            "primary_audit": sum(1 for x in tasks_out if x["task_type"] == "primary_audit"),
-            "target_peer_review": sum(1 for x in tasks_out if x["task_type"] == "target_peer_review"),
-            "target_proposal": sum(1 for x in tasks_out if x["task_type"] == "target_proposal"),
-            "red_team_audit": sum(1 for x in tasks_out if x["task_type"] == "red_team_audit"),
-            "de_novo_design": sum(1 for x in tasks_out if x["task_type"] == "de_novo_design"),
-            "deep_red_team": sum(1 for x in tasks_out if x["task_type"] == "deep_red_team"),
-            "synthesis_dossier": sum(1 for x in tasks_out if x["task_type"] == "synthesis_dossier"),
-            "sar_panel": sum(1 for x in tasks_out if x["task_type"] == "sar_panel"),
-            "target_unblock": sum(1 for x in tasks_out if x["task_type"] == "target_unblock"),
+            "generics_evidence_audit": len(gen_tasks),
         },
         "desk_url": desk_url,
         "desk_key": desk_key,

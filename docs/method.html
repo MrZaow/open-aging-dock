@@ -680,7 +680,7 @@
 
     <section class="sec-block">
       <details class="ed-accordion" id="lab3d-method">
-        <summary data-i18n="lab3dAccTitle">3D Lab Method — Molecular Repurposing Pipeline</summary>
+        <summary data-i18n="lab3dAccTitle">Archived 3D Lab Method — Completed Molecular Repurposing Pipeline</summary>
         <div class="ed-acc-body" style="padding-top:18px">
           <p class="sub" style="margin:0 0 18px" data-i18n="mLeadLab">Every candidate drug in our 3D Lab passes 5 independent physics, biology, and AI checks before a single euro is spent in a wet lab.</p>
 
@@ -819,10 +819,10 @@
             </div>
           </div>
           <pre class="bib-pre" id="bibBlock">@software{OpenAgingLab_2026,
-  title     = {OpenAgingLab: Distributed Physics &amp; AI Aging Drug Discovery},
+  title     = {OpenAgingLab: Open Longevity Evidence Atlas &amp; 3D Repurposing Archive},
   author    = {Robin Lespagnard and OpenAgingLab Contributors},
   year      = {2026},
-  version   = {v1.0.0},
+  version   = {v2.0.0},
   publisher = {Zenodo},
   doi       = {10.5281/zenodo.25068724},
   url       = {https://doi.org/10.5281/zenodo.25068724},
@@ -833,12 +833,12 @@
 
         <div class="panel" style="margin-bottom:0;display:flex;flex-direction:column;justify-content:space-between;gap:14px">
           <div>
-            <h2 class="sec-title" style="font-size:23px;margin-bottom:8px" data-i18n="proposeTitle">Have an assay for an aging target?</h2>
-            <p class="sub" style="margin:0 0 12px" data-i18n="proposeDesc">Send us a UniProt/PDB ID and 1–2 reference inhibitors. We run blind AUROC calibration and distributed virtual screening for free — academic labs keep full experimental leadership and open co-authorship.</p>
-            <p class="sub-mini" style="margin:0" data-i18n="charterMini">Code MIT · Data &amp; structures CC0 1.0 · Zero patent claims · Open co-authorship.</p>
+            <h2 class="sec-title" style="font-size:23px;margin-bottom:8px" data-i18n="proposeTitle">Suggest a supplement, generic, or new study</h2>
+            <p class="sub" style="margin:0 0 12px" data-i18n="proposeDesc">Missing a popular supplement or off-patent generic, or spotted a new clinical trial / safety alert? Suggest it by email or GitHub — or audit the queue directly with your AI.</p>
+            <p class="sub-mini" style="margin:0" data-i18n="charterMini">Code MIT · Open data &amp; atlas CC0 1.0 · Zero ads · Zero affiliate links.</p>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
-            <a class="btn-primary" href="mailto:contact@openaginglab.org?subject=OpenAgingLab%20Target%20Proposal" data-i18n="proposeBtn">Propose a target (Email) →</a>
+            <a class="btn-primary" href="mailto:contact@openaginglab.org?subject=OpenAgingLab%20Atlas%20Suggestion" data-i18n="proposeBtn">Suggest an item (Email) →</a>
             <a class="btn-secondary" href="join.html" data-i18n="contribBtn">Contribute with AI</a>
           </div>
         </div>
@@ -848,7 +848,7 @@
     <section class="sec-block" id="about" style="margin-bottom:16px">
       <div class="panel" style="margin-bottom:0">
         <h2 class="sec-title" style="font-size:23px;margin-bottom:10px" data-i18n="aboutTitle">About this initiative &amp; open licensing</h2>
-        <p class="sub" style="margin:0 0 14px;line-height:1.65" data-i18n-html="aboutBodyHtml">OpenAgingLab is an independent citizen open-science initiative founded in <strong>Liège, Belgium</strong> by <strong>Robin Lespagnard</strong> (<a href="https://x.com/RobinLespagnard" target="_blank" rel="noopener noreferrer" style="color:var(--accent-dark);font-weight:600;text-decoration:none">@RobinLespagnard</a>), with zero commercial backing or patent claims. Software is licensed under <strong>MIT</strong>, and all molecular structures, 3D poses, Lab Packs, and negative benchmark data are released into the public domain under <strong>CC0 1.0</strong> — freely usable for university MSc/PhD projects, wet-lab assays, and co-authored publications without IP friction.</p>
+        <p class="sub" style="margin:0 0 14px;line-height:1.65" data-i18n-html="aboutBodyHtml">OpenAgingLab is an independent, ad-free citizen open-science initiative founded in <strong>Liège, Belgium</strong> by <strong>Robin Lespagnard</strong> (<a href="https://x.com/RobinLespagnard" target="_blank" rel="noopener noreferrer" style="color:var(--accent-dark);font-weight:600;text-decoration:none">@RobinLespagnard</a>), with zero commercial backing or affiliate links. Software is licensed under <strong>MIT</strong>, and all graded supplement &amp; generic summaries plus the completed 3D Lab archive (structures, poses, Lab Packs) are released into the public domain under <strong>CC0 1.0</strong>.</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
           <a class="btn-mini" href="mailto:contact@openaginglab.org">contact@openaginglab.org</a>
           <a class="btn-mini" href="https://x.com/RobinLespagnard" target="_blank" rel="noopener noreferrer">X (@RobinLespagnard) ↗</a>
@@ -862,7 +862,7 @@
     <footer class="site-footer">
       <div style="display:inline-flex;align-items:center;gap:8px">
         <img src="logo.svg" alt="OpenAgingLab logo" width="20" height="20" />
-        <strong style="color:var(--text)">OpenAgingLab</strong> · <span data-i18n="footerTag">Independent aging supplements atlas &amp; open 3D lab</span>
+        <strong style="color:var(--text)">OpenAgingLab</strong> · <span data-i18n="footerTag">Independent aging supplements &amp; generics atlas (open-source, ad-free)</span>
       </div>
       <div class="footer-links">
         <a href="./" data-i18n="navHome">Home</a>
@@ -904,7 +904,7 @@ const COMMON_I18N = {
     navMethod: "Method",
     navContribute: "Contribute",
     navAbout: "About",
-    footerTag: "Independent aging supplements atlas & open 3D lab",
+    footerTag: "Independent aging supplements & generics atlas (open-source, ad-free)",
     updatedPrefix: "Updated: ",
     copied: "Copied ✓",
     btnDossier: "📄 Dossier",
@@ -921,7 +921,7 @@ const COMMON_I18N = {
     navMethod: "Méthode",
     navContribute: "Contribuer",
     navAbout: "À propos",
-    footerTag: "Guide indépendant des compléments anti-âge & labo 3D ouvert",
+    footerTag: "Atlas indépendant des compléments & génériques longévité (open-source, sans pub)",
     updatedPrefix: "Mis à jour : ",
     copied: "Copié ✓",
     btnDossier: "📄 Dossier",
@@ -1231,18 +1231,18 @@ const I18N = mergeI18n({
     livingTitle: "Living atlas: how grades change",
     livingDesc: "No grade is set in stone. A new replicated human RCT, an updated EFSA upper limit, or a LiverTox safety alert can promote or demote any supplement openly via our public AI audit queue and GitHub history.",
     livingLink: "Help audit the queue →",
-    lab3dAccTitle: "3D Lab Method — Molecular Repurposing Pipeline",
-    mLeadLab: "Every candidate drug in our 3D Lab passes 5 independent physics, biology, and AI checks before a single euro is spent in a wet lab.",
+    lab3dAccTitle: "Archived 3D Lab Method — Completed Molecular Repurposing Pipeline",
+    mLeadLab: "During our completed 3D Lab campaign, every candidate drug passed 5 independent physics, biology, and AI checks before publication as a CC0 1.0 archive.",
     f1Title: "Existing catalog",
-    f1Desc: "We start from 9,537 supplements and drugs already tested in humans (OTC first, then pharmacy, then Phase 1–3) to avoid 10 years of trials and blocking patents.",
+    f1Desc: "We started from 9,537 supplements and drugs already tested in humans (OTC first, then pharmacy, then Phase 1–3) to avoid 10 years of trials and blocking patents.",
     f2Title: "Distributed 3D screening",
-    f2Desc: "Volunteer PCs test how each molecule fits the target protein (AutoDock Vina + Vinardo), only on targets verified at ≥ 70% simulator reliability.",
+    f2Desc: "Volunteer PCs tested how each molecule fit the target protein (AutoDock Vina + Vinardo), only on targets verified at ≥ 70% simulator reliability.",
     f3Title: "37 °C water stability",
-    f3Desc: "Volunteer GPUs (OpenMM) test whether the molecule stays bound in body-temperature water across independent multi-nanosecond simulations.",
+    f3Desc: "Volunteer GPUs (OpenMM) tested whether each molecule stayed bound in body-temperature water across independent multi-nanosecond simulations.",
     f4Title: "AI cross-check & safety",
-    f4Desc: "Boltz-2 re-predicts binding from scratch, then we audit human safety (heart, liver, realistic oral dose, and CAS catalog availability).",
+    f4Desc: "Boltz-2 re-predicted binding from scratch, then we audited human safety (heart, liver, realistic oral dose, and CAS catalog availability).",
     f5Title: "Open lab dossier",
-    f5Desc: "3D structures, test protocols, and transparent bench results published free in the public domain (CC0 1.0) for any partner lab.",
+    f5Desc: "3D structures, test protocols, and benchmark files are published free in the public domain (CC0 1.0) for any academic lab.",
     judgesTitle: "How we prove our filter separates real hits from noise",
     judgesSub: "Five concrete benchmarks showing real actives retained, lead repurposing candidates promoted, and false positives caught.",
     thMol: "Molecule (Target)",
@@ -1271,10 +1271,10 @@ const I18N = mergeI18n({
     mNeg: "3D-stable, caught by AI",
     vSuperseded: "Rejected",
     discTitle: "Why 3 out of 11 targets stay blocked",
-    discDesc: "Before volunteers spend compute, we test our 3D simulator blind on known real drugs versus matched decoys. If reliability falls below 70% (AUROC < 0.70), the target stays blocked instead of wasting compute.",
+    discDesc: "Before running the screening campaign, we tested our 3D simulator blind on known real drugs versus matched decoys. Targets below 70% reliability (AUROC < 0.70) stayed blocked.",
     discLink: "View full 11-target matrix →",
     limTitle: "What computers cannot prove alone",
-    limDesc: "Even 3×2 ns explicit-water simulations and Boltz-2 remain predictions — never clinical proof. Our immediate milestone is benchtop validation of our 3 lab-ready candidates: losmapimod (15-PGDH), MK-0557 (EPHX2), and VIBEGRON (EPHX2).",
+    limDesc: "Even 3×2 ns explicit-water simulations and Boltz-2 remain predictions — never clinical proof. These 3 lab-ready candidates (losmapimod, MK-0557, and VIBEGRON) are published as a completed CC0 1.0 archive for any academic lab.",
     limLink: "Open real-world lab tracker →",
     deepTitle: "For researchers (technical details)",
     acc1Title: "01 · What runs on contributor CPUs & GPUs (CI re-verified)",
@@ -1285,13 +1285,13 @@ const I18N = mergeI18n({
     acc3Body: "<strong>Validated (8):</strong> <code>15-PGDH</code> (0.7679), <code>NLRP3</code> (0.7192), <code>CD38</code> (0.7128), <code>NNMT</code> (0.8320), <code>11β-HSD1</code> (0.8500), <code>sEH / EPHX2</code> (0.7658), <code>MAO-B</code> (0.8550), <code>ROCK2</code> (0.7605).<br><strong>Blocked (3):</strong> <code>SIRT2</code> (0.6921), <code>cGAS</code> (0.6437), <code>USP7</code> (0.5464).<br><strong>Blacklisted traps (5):</strong> <code>NAMPT</code> (cytotoxic), <code>SARM1</code> (0.0510), <code>IDO1</code> (0.6316), <code>GSK3B</code> (0.4715), <code>TYK2</code> (0.6947).<br><br><strong>Raw validation reports on GitHub:</strong> <a href='https://github.com/MrZaow/open-aging-dock/blob/main/dossiers/_RAPPORT_niveau3BC_boltz2_explicit5ns.md' target='_blank' rel='noopener noreferrer'>Boltz-2 + explicit water MD report ↗</a> · <a href='https://github.com/MrZaow/open-aging-dock/blob/main/dossiers/_RAPPORT_niveau3A_pre_wetlab.md' target='_blank' rel='noopener noreferrer'>Pre-wet-lab clinical audit report ↗</a>",
     citeTitle: "Cite OpenAgingLab",
     copyBib: "Copy BibTeX",
-    proposeTitle: "Have an assay for an aging target?",
-    proposeDesc: "Send us a UniProt/PDB ID and 1–2 reference inhibitors. We run blind AUROC calibration and distributed virtual screening for free — academic labs keep full experimental leadership and open co-authorship.",
-    charterMini: "Code MIT · Data & structures CC0 1.0 · Zero patent claims · Open co-authorship.",
-    proposeBtn: "Propose a target (Email) →",
+    proposeTitle: "Suggest a supplement, generic, or new study",
+    proposeDesc: "Missing a popular supplement or off-patent generic, or spotted a new clinical trial / safety alert? Suggest it by email or GitHub — or audit the queue directly with your AI.",
+    charterMini: "Code MIT · Open data & atlas CC0 1.0 · Zero ads · Zero affiliate links.",
+    proposeBtn: "Suggest an item (Email) →",
     contribBtn: "Contribute with AI",
     aboutTitle: "About this initiative & open licensing",
-    aboutBodyHtml: "OpenAgingLab is an independent citizen open-science initiative founded in <strong>Liège, Belgium</strong> by <strong>Robin Lespagnard</strong> (<a href='https://x.com/RobinLespagnard' target='_blank' rel='noopener noreferrer' style='color:var(--accent-dark);font-weight:600;text-decoration:none'>@RobinLespagnard</a>), with zero commercial backing or patent claims. Software is licensed under <strong>MIT</strong>, and all molecular structures, 3D poses, Lab Packs, and negative benchmark data are released into the public domain under <strong>CC0 1.0</strong> — freely usable for university MSc/PhD projects, wet-lab assays, and co-authored publications without IP friction."
+    aboutBodyHtml: "OpenAgingLab is an independent, ad-free citizen open-science initiative founded in <strong>Liège, Belgium</strong> by <strong>Robin Lespagnard</strong> (<a href='https://x.com/RobinLespagnard' target='_blank' rel='noopener noreferrer' style='color:var(--accent-dark);font-weight:600;text-decoration:none'>@RobinLespagnard</a>), with zero commercial backing or affiliate links. Software is licensed under <strong>MIT</strong>, and all graded supplement &amp; generic summaries plus the completed 3D Lab archive (structures, poses, Lab Packs) are released into the public domain under <strong>CC0 1.0</strong>."
   },
   fr: {
     mTitle: "La preuve humaine d'abord. <em>Zéro marketing.</em>",
@@ -1325,18 +1325,18 @@ const I18N = mergeI18n({
     livingTitle: "Atlas vivant : comment les notes évoluent",
     livingDesc: "Aucune note n'est figée. Un nouvel essai humain répliqué, une révision EFSA ou une alerte LiverTox peut faire monter ou descendre un complément publiquement via notre file d'audit IA et GitHub.",
     livingLink: "Aider à auditer la file →",
-    lab3dAccTitle: "Méthode du volet Labo 3D — Criblage moléculaire & simulations 37 °C",
-    mLeadLab: "Chaque molécule candidate du Labo 3D franchit 5 étapes indépendantes de physique, de biologie et d'IA avant la moindre dépense en laboratoire.",
+    lab3dAccTitle: "Méthode du Labo 3D (archive) — Criblage moléculaire terminé",
+    mLeadLab: "Lors de notre campagne Labo 3D désormais terminée, chaque molécule candidate a franchi 5 étapes indépendantes avant publication en archive CC0 1.0.",
     f1Title: "Catalogue existant",
-    f1Desc: "On part de 9 537 compléments et médicaments déjà testés chez l'humain (libre-service d'abord, puis pharmacie, puis Phase 1–3) pour éviter 10 ans d'essais et les brevets bloquants.",
+    f1Desc: "Nous sommes partis de 9 537 compléments et médicaments déjà testés chez l'humain (libre-service d'abord, puis pharmacie, puis Phase 1–3).",
     f2Title: "Tri 3D distribué",
-    f2Desc: "Les PC volontaires testent comment chaque molécule s'emboîte dans la protéine cible (AutoDock Vina + Vinardo), uniquement sur des cibles fiables à ≥ 70 %.",
+    f2Desc: "Les PC volontaires ont testé l'emboîtement dans la protéine cible (AutoDock Vina + Vinardo), uniquement sur des cibles fiables à ≥ 70 %.",
     f3Title: "Stabilité dans l'eau à 37 °C",
-    f3Desc: "Les cartes graphiques (OpenMM) vérifient que la molécule reste accrochée dans les conditions réelles du corps humain, sur plusieurs simulations indépendantes.",
+    f3Desc: "Les cartes graphiques (OpenMM) ont vérifié la stabilité à température du corps sur plusieurs simulations indépendantes.",
     f4Title: "Contre-vérification IA & sécurité",
-    f4Desc: "L'IA Boltz-2 recalcule la liaison de zéro, puis on vérifie la sécurité humaine (cœur, foie, dose orale réaliste et disponibilité fournisseur CAS).",
+    f4Desc: "L'IA Boltz-2 a recalculé la liaison de zéro, puis nous avons audité la sécurité humaine (cœur, foie, dose orale réaliste et disponibilité CAS).",
     f5Title: "Dossier ouvert pour le labo",
-    f5Desc: "Tout est publié gratuitement dans le domaine public (CC0 1.0) : structures 3D, protocole d'essai et suivi transparent des tests réels.",
+    f5Desc: "Tout est publié gratuitement dans le domaine public (CC0 1.0) : structures 3D, protocoles d'essai et données de référence.",
     judgesTitle: "Comment on prouve que notre filtre trie juste",
     judgesSub: "Cinq cas concrets montrant les vrais inhibiteurs reconnus, nos trois pistes prêtes pour la paillasse et les faux positifs écartés.",
     thMol: "Molécule (Cible)",
@@ -1365,10 +1365,10 @@ const I18N = mergeI18n({
     mNeg: "Stable en 3D, recalé par l'IA",
     vSuperseded: "Rejeté",
     discTitle: "Pourquoi 3 cibles sur 11 restent bloquées",
-    discDesc: "Avant de lancer les PC volontaires, on teste notre simulateur 3D à l'aveugle sur de vrais médicaments connus face à des leurres. S'il n'atteint pas 70 % de fiabilité, on bloque la cible au lieu de gaspiller du calcul.",
+    discDesc: "Avant de lancer le criblage, nous avons testé notre simulateur 3D à l'aveugle sur de vrais médicaments connus face à des leurres. Les cibles sous 70 % (AUROC < 0,70) sont restées bloquées.",
     discLink: "Voir la matrice des 11 cibles →",
     limTitle: "Ce que l'ordinateur seul ne prouve pas",
-    limDesc: "Même des simulations dans l'eau sur 3×2 ns et Boltz-2 restent des prédictions, jamais une preuve clinique. Notre prochaine étape est le test réel en laboratoire de nos 3 candidats prêts : losmapimod (15-PGDH), MK-0557 (EPHX2) et VIBEGRON (EPHX2).",
+    limDesc: "Même des simulations dans l'eau sur 3×2 ns et Boltz-2 restent des prédictions, jamais une preuve clinique. Ces 3 candidats prêts (losmapimod, MK-0557 et VIBEGRON) sont publiés en archive ouverte CC0 1.0 pour tout laboratoire académique.",
     limLink: "Ouvrir le suivi des tests labo →",
     deepTitle: "Pour les chercheurs (détails techniques)",
     acc1Title: "01 · Ce qui tourne sur les CPU & GPU contributeurs (re-vérifié en CI)",
@@ -1379,13 +1379,13 @@ const I18N = mergeI18n({
     acc3Body: "<strong>Validées (8) :</strong> <code>15-PGDH</code> (0,7679), <code>NLRP3</code> (0,7192), <code>CD38</code> (0,7128), <code>NNMT</code> (0,8320), <code>11β-HSD1</code> (0,8500), <code>sEH / EPHX2</code> (0,7658), <code>MAO-B</code> (0,8550), <code>ROCK2</code> (0,7605).<br><strong>Bloquées (3) :</strong> <code>SIRT2</code> (0,6921), <code>cGAS</code> (0,6437), <code>USP7</code> (0,5464).<br><strong>Écartées (5) :</strong> <code>NAMPT</code> (cytotoxique), <code>SARM1</code> (0,0510), <code>IDO1</code> (0,6316), <code>GSK3B</code> (0,4715), <code>TYK2</code> (0,6947).<br><br><strong>Rapports bruts sur GitHub :</strong> <a href='https://github.com/MrZaow/open-aging-dock/blob/main/dossiers/_RAPPORT_niveau3BC_boltz2_explicit5ns.md' target='_blank' rel='noopener noreferrer'>Rapport Boltz-2 + dynamique eau explicite ↗</a> · <a href='https://github.com/MrZaow/open-aging-dock/blob/main/dossiers/_RAPPORT_niveau3A_pre_wetlab.md' target='_blank' rel='noopener noreferrer'>Rapport d'audit clinique pré-labo ↗</a>",
     citeTitle: "Citer OpenAgingLab",
     copyBib: "Copier BibTeX",
-    proposeTitle: "Vous avez un essai sur une protéine du vieillissement ?",
-    proposeDesc: "Envoyez-nous un ID UniProt/PDB et 1–2 inhibiteurs étalons. Nous lançons gratuitement la calibration AUROC et le criblage — le labo partenaire garde le leadership expérimental et le co-autorat.",
-    charterMini: "Code MIT · Données & structures CC0 1.0 · Zéro brevet · Co-autorat ouvert.",
-    proposeBtn: "Proposer une cible (Email) →",
+    proposeTitle: "Proposer un complément, un générique ou une étude",
+    proposeDesc: "Un complément ou générique populaire manque, ou un nouvel essai clinique / une alerte sécurité vient de sortir ? Signalez-le par email ou sur GitHub — ou auditez la file directement avec votre IA.",
+    charterMini: "Code MIT · Données & atlas CC0 1.0 · Zéro pub · Zéro lien affilié.",
+    proposeBtn: "Proposer une fiche (Email) →",
     contribBtn: "Contribuer avec votre IA",
     aboutTitle: "À propos de l'initiative & licences ouvertes",
-    aboutBodyHtml: "OpenAgingLab est une initiative citoyenne et indépendante de science ouverte fondée à <strong>Liège (Belgique)</strong> par <strong>Robin Lespagnard</strong> (<a href='https://x.com/RobinLespagnard' target='_blank' rel='noopener noreferrer' style='color:var(--accent-dark);font-weight:600;text-decoration:none'>@RobinLespagnard</a>), sans financement commercial ni conflit d'intérêt. Le code est publié sous licence <strong>MIT</strong>, et toutes les structures moléculaires, poses 3D, Packs Labo et résultats négatifs sont versés dans le domaine public (<strong>CC0 1.0</strong>) — librement utilisables par les universités (mémoires, thèses, essais paillasse, co-publications) sans aucun blocage de propriété intellectuelle."
+    aboutBodyHtml: "OpenAgingLab est une initiative citoyenne indépendante et sans pub fondée à <strong>Liège (Belgique)</strong> par <strong>Robin Lespagnard</strong> (<a href='https://x.com/RobinLespagnard' target='_blank' rel='noopener noreferrer' style='color:var(--accent-dark);font-weight:600;text-decoration:none'>@RobinLespagnard</a>), sans financement commercial ni lien affilié. Le code est sous licence <strong>MIT</strong>, et toutes les synthèses compléments &amp; génériques ainsi que l'archive terminée du Labo 3D (structures, poses, Packs Labo) sont dans le domaine public (<strong>CC0 1.0</strong>)."
   }
 });
 

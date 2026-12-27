@@ -82,7 +82,7 @@ def _render_footer() -> str:
     return """    <footer class="site-footer">
       <div style="display:inline-flex;align-items:center;gap:8px">
         <img src="logo.svg" alt="OpenAgingLab logo" width="20" height="20" />
-        <strong style="color:var(--text)">OpenAgingLab</strong> · <span data-i18n="footerTag">Independent aging supplements atlas &amp; open 3D lab</span>
+        <strong style="color:var(--text)">OpenAgingLab</strong> · <span data-i18n="footerTag">Independent aging supplements &amp; generics atlas (open-source, ad-free)</span>
       </div>
       <div class="footer-links">
         <a href="./" data-i18n="navHome">Home</a>
@@ -673,7 +673,7 @@ const COMMON_I18N = {
     navMethod: "Method",
     navContribute: "Contribute",
     navAbout: "About",
-    footerTag: "Independent aging supplements atlas & open 3D lab",
+    footerTag: "Independent aging supplements & generics atlas (open-source, ad-free)",
     updatedPrefix: "Updated: ",
     copied: "Copied ✓",
     btnDossier: "📄 Dossier",
@@ -690,7 +690,7 @@ const COMMON_I18N = {
     navMethod: "Méthode",
     navContribute: "Contribuer",
     navAbout: "À propos",
-    footerTag: "Guide indépendant des compléments anti-âge & labo 3D ouvert",
+    footerTag: "Atlas indépendant des compléments & génériques longévité (open-source, sans pub)",
     updatedPrefix: "Mis à jour : ",
     copied: "Copié ✓",
     btnDossier: "📄 Dossier",
@@ -1021,7 +1021,93 @@ _BACKLOG_FR_JS = r"""const BACKLOG_FR_MAP = {
   "Phosphatidylserine": "Phosphatidylsérine",
   "Pterostilbene": "Ptérostilbène",
   "Olive leaf / Oleuropein": "Feuille d'olivier / Oleuropéine",
-  "Sesamin / Sesamolin": "Sésamine / Sésamoline"
+  "Sesamin / Sesamolin": "Sésamine / Sésamoline",
+  "Lutein & Zeaxanthin": "Lutéine & Zéaxanthine",
+  "Grape Seed Extract (OPC)": "Extrait de pépins de raisin (OPC)",
+  "Milk Thistle (Silymarin)": "Chardon-Marie (Silymarine)",
+  "Ginkgo biloba": "Ginkgo biloba",
+  "St. John's Wort": "Millepertuis",
+  "Valerian Root": "Racine de valériane",
+  "Passionflower": "Passiflore",
+  "Maca Root": "Maca",
+  "Tongkat Ali (Eurycoma longifolia)": "Tongkat Ali",
+  "Shilajit": "Shilajit",
+  "Cistanche tubulosa": "Cistanche tubulosa",
+  "Myo-Inositol": "Myo-Inositol",
+  "Vitamin B6 (Pyridoxine / P5P)": "Vitamine B6 (P5P)",
+  "Vitamin E (Mixed Tocopherols)": "Vitamine E (Tocophérols)",
+  "Vitamin A (Retinol / Beta-Carotene)": "Vitamine A / Bêta-carotène",
+  "Vitamin C": "Vitamine C",
+  "Biotin (Vitamin B7)": "Biotine (Vitamine B7)",
+  "Vitamin B1 (Thiamine / Benfotiamine)": "Vitamine B1 / Benfotiamine",
+  "Niacin (Vitamin B3)": "Niacine (Vitamine B3)",
+  "Calcium": "Calcium",
+  "Copper": "Cuivre",
+  "Chromium Picolinate": "Chrome (picolinate)",
+  "Boron": "Bore",
+  "Iodine": "Iode",
+  "Spirulina": "Spiruline",
+  "Chlorella": "Chlorelle",
+  "Reishi Mushroom": "Reishi",
+  "Cordyceps": "Cordyceps",
+  "Chaga Mushroom": "Chaga",
+  "Turkey Tail (Trametes versicolor)": "Coriolus (Queue de dinde)",
+  "Echinacea": "Échinacée",
+  "Elderberry": "Sureau noir",
+  "Cranberry Extract": "Canneberge (Cranberry)",
+  "Saw Palmetto": "Palmier nain (Saw Palmetto)",
+  "Pygeum africanum": "Pygeum africanum",
+  "Fenugreek": "Fenugrec",
+  "Tribulus terrestris": "Tribulus terrestris",
+  "DIM (Diindolylmethane)": "DIM (Diindolylméthane)",
+  "Palmitoylethanolamide (PEA)": "PEA (Palmitoyléthanolamide)",
+  "Nattokinase": "Nattokinase",
+  "Serrapeptase": "Serrapeptase",
+  "Bromelain": "Bromélaïne",
+  "Maritime Pine Bark (Pycnogenol)": "Écorce de pin (Pycnogénol)",
+  "Cocoa Flavanols": "Flavanols de cacao",
+  "Bilberry / Anthocyanins": "Myrtille / Anthocyanes",
+  "Green Coffee Bean Extract": "Café vert (extrait)",
+  "Evening Primrose Oil": "Huile d'onagre",
+  "Borage Oil": "Huile de bourrache",
+  "L-Tyrosine": "L-Tyrosine",
+  "5-HTP": "5-HTP",
+  "Oral GABA": "GABA (oral)",
+  "L-Glutamine": "L-Glutamine",
+  "BCAAs": "BCAA",
+  "D-Ribose": "D-Ribose",
+  "Type II Collagen (UC-II)": "Collagène type II (UC-II)",
+  "Silica (Bamboo Extract)": "Silice (bambou)",
+  "Tart Cherry Extract": "Cerise acide (Tart Cherry)",
+  "Beetroot Extract (Dietary Nitrates)": "Betterave (nitrates)",
+  "Black Seed Oil (Nigella sativa)": "Huile de nigelle",
+  "Fadogia agrestis": "Fadogia agrestis",
+  "Kava (Piper methysticum)": "Kava",
+  "Atorvastatin": "Atorvastatine",
+  "Ezetimibe": "Ézétimibe",
+  "Bempedoic Acid": "Acide bempédoïque",
+  "Fenofibrate": "Fénofibrate",
+  "Dapagliflozin": "Dapagliflozine",
+  "Canagliflozin": "Canagliflozine",
+  "Pioglitazone": "Pioglitazone",
+  "Tirzepatide": "Tirzépatide",
+  "Perindopril": "Périndopril",
+  "Ramipril": "Ramipril",
+  "Amlodipine": "Amlodipine",
+  "Nebivolol": "Nébivolol",
+  "Allopurinol": "Allopurinol",
+  "Finasteride": "Finastéride",
+  "Dutasteride": "Dutastéride",
+  "Low-Dose Oral Minoxidil": "Minoxidil oral faible dose",
+  "Sildenafil": "Sildénafil",
+  "Transdermal Estradiol (MHT)": "Œstradiol transdermique (THM)",
+  "Micronized Progesterone": "Progestérone micronisée",
+  "Testosterone (TRT)": "Testostérone (TRT)",
+  "DHEA (Prescription / Clinical)": "DHEA (clinique / Rx)",
+  "Clopidogrel": "Clopidogrel",
+  "Lithium (Low-Dose Prescription)": "Lithium faible dose (Rx)",
+  "Selegiline (Deprenyl)": "Sélégiline (Déprényl)",
+  "Tretinoin (Topical Retinoic Acid)": "Trétinoïne (topique)"
 };"""
 
 
@@ -1039,7 +1125,7 @@ def _build_index_html() -> str:
     <section class="hero-home">
       <button type="button" class="live-pill" id="liveBadge" onclick="toggleLivePanel()">
         <span class="live-dot idle" id="liveDot"></span>
-        <span id="liveBadgeText" data-i18n="heroBadgeFallback">45 supplements · 14 generics · 19 queued</span>
+        <span id="liveBadgeText" data-i18n="heroBadgeFallback">45 supplements · 14 generics · 105 queued</span>
       </button>
       <h1 data-i18n-html="homeTitle">Longevity:<br><em>proof over hype.</em></h1>
       <p class="hero-sub" data-i18n="homeSub">Independent, open-source, ad-free guide grading 59 supplements and off-patent generics by human clinical trials, liver absorption, and safety alerts.</p>
@@ -1116,7 +1202,7 @@ def _build_index_html() -> str:
       <div class="queue-head">
         <div class="queue-head-left">
           <h2 data-i18n="queueTitle">Next supplements in the AI audit queue</h2>
-          <span class="tier-pill t2" id="queueCountBadge">19 queued</span>
+          <span class="tier-pill t2" id="queueCountBadge">80 queued</span>
         </div>
         <a class="btn-mini" href="join.html" data-i18n="queueCta">Audit with your AI →</a>
       </div>
@@ -1134,7 +1220,7 @@ def _build_index_html() -> str:
 """ + _COMMON_JS + "\n" + _BACKLOG_FR_JS + r"""
 const I18N = mergeI18n({
   en: {
-    heroBadgeFallback: "45 supplements · 14 generics · 19 queued",
+    heroBadgeFallback: "45 supplements · 14 generics · 105 queued",
     homeTitle: "Longevity:<br><em>proof over hype.</em>",
     homeSub: "Independent, open-source, ad-free guide grading 59 supplements and off-patent generics by human clinical trials, liver absorption, and safety alerts.",
     heroCtaSupps: "Explore 45 supplements →",
@@ -1172,7 +1258,7 @@ const I18N = mergeI18n({
     liveEmpty: "No AI agent active in the last 20 minutes."
   },
   fr: {
-    heroBadgeFallback: "45 compléments · 14 génériques · 19 en file",
+    heroBadgeFallback: "45 compléments · 14 génériques · 105 en file",
     homeTitle: "Longévité :<br><em>séparer la preuve du marketing.</em>",
     homeSub: "Guide indépendant, open-source et sans pub classant 59 compléments et génériques selon les vrais essais humains, le passage par le foie et les alertes de sécurité.",
     heroCtaSupps: "Explorer les 45 compléments →",
@@ -1216,7 +1302,9 @@ let lastLiveStatus = null;
 function renderHomeStats() {
   const sItems = (DATA && DATA.supplements_atlas && Array.isArray(DATA.supplements_atlas.items)) ? DATA.supplements_atlas.items : [];
   const gItems = (DATA && DATA.generics_atlas && Array.isArray(DATA.generics_atlas.items)) ? DATA.generics_atlas.items : [];
-  const qCount = (DATA && DATA.supplements_atlas && typeof DATA.supplements_atlas.backlog_count === "number") ? DATA.supplements_atlas.backlog_count : 0;
+  const sQ = (DATA && DATA.supplements_atlas && typeof DATA.supplements_atlas.backlog_count === "number") ? DATA.supplements_atlas.backlog_count : 0;
+  const gQ = (DATA && DATA.generics_atlas && typeof DATA.generics_atlas.backlog_count === "number") ? DATA.generics_atlas.backlog_count : 0;
+  const qCount = sQ + gQ;
   const p1c = document.getElementById("p1Count");
   const p2c = document.getElementById("p2Count");
   if (p1c) p1c.textContent = String(sItems.length);
@@ -1304,7 +1392,8 @@ function renderLivePanel(st) {
   const gLen = (DATA && DATA.generics_atlas && Array.isArray(DATA.generics_atlas.items)) ? DATA.generics_atlas.items.length : 0;
   if (total === 0) {
     if (dot) dot.classList.add("idle");
-    const qCount = (DATA && DATA.supplements_atlas && DATA.supplements_atlas.backlog_count) || 0;
+    const qCount = ((DATA && DATA.supplements_atlas && DATA.supplements_atlas.backlog_count) || 0)
+      + ((DATA && DATA.generics_atlas && DATA.generics_atlas.backlog_count) || 0);
     badge.textContent = fr
       ? `${sLen} compléments · ${gLen} génériques · ${qCount} en file`
       : `${sLen} supplements · ${gLen} generics · ${qCount} queued`;
@@ -1382,7 +1471,7 @@ def _build_catalog_page(mode: str) -> str:
     desc = (
         "14 off-patent prescription drugs summarized from human clinical trials & ITP studies — strictly for discussion with your physician."
         if is_rx
-        else "44 over-the-counter aging supplements graded by human RCTs, oral bioavailability, liver safety, and EFSA/NIH limits."
+        else "45 over-the-counter aging supplements graded by human RCTs, oral bioavailability, liver safety, and EFSA/NIH limits."
     )
     canonical = "https://openaginglab.org/generics.html" if is_rx else "https://openaginglab.org/supplements.html"
     head = _render_head(title, desc, canonical, og_type="website", need_3dmol=False, redirect_query=False)
@@ -1396,14 +1485,13 @@ def _build_catalog_page(mode: str) -> str:
         '\n    <section class="queue-strip" id="suppQueueStrip">\n'
         '      <div class="queue-head">\n'
         '        <div class="queue-head-left">\n'
-        '          <h2 data-i18n="queueTitle">Next supplements in the AI audit queue</h2>\n'
-        '          <span class="tier-pill t2" id="queueCountBadge">20 queued</span>\n'
+        '          <h2 data-i18n="queueTitle">' + ("Next generics (Rx) in the AI audit queue" if is_rx else "Next supplements in the AI audit queue") + '</h2>\n'
+        '          <span class="tier-pill t2" id="queueCountBadge">' + ("25 queued" if is_rx else "80 queued") + '</span>\n'
         '        </div>\n'
         '        <a class="btn-mini" href="join.html" data-i18n="queueCta">Audit with your AI →</a>\n'
         '      </div>\n'
         '      <div class="queue-chips" id="queueChips"></div>\n'
         '    </section>'
-        if not is_rx else ""
     )
     active_mode_js = "generics" if is_rx else "supplements"
 
@@ -1519,7 +1607,7 @@ const I18N = mergeI18n({
     lblLiver: "Absorption & liver reality:",
     lblNoMatch: "No entry matches this filter.",
     lblReset: "Show all",
-    queueTitle: "Next supplements in the AI audit queue",
+    queueTitle: IS_RX ? "Next generics (Rx) in the AI audit queue" : "Next supplements in the AI audit queue",
     queueCta: "Audit with your AI →",
     disclaimerHtml: "<strong>Important:</strong> OpenAgingLab provides independent, non-commercial summaries of published human trials and regulatory reference limits (EFSA, NIH). This is <strong>not medical advice</strong> — always check with your physician or pharmacist if you take medication, are pregnant, or have liver, kidney, or thyroid conditions."
   },
@@ -1557,7 +1645,7 @@ const I18N = mergeI18n({
     lblLiver: "Absorption & passage par le foie :",
     lblNoMatch: "Aucune fiche ne correspond à ce filtre.",
     lblReset: "Tout afficher",
-    queueTitle: "Prochains compléments en file d'audit IA",
+    queueTitle: IS_RX ? "Prochains génériques (Rx) en file d'audit IA" : "Prochains compléments en file d'audit IA",
     queueCta: "Auditer avec votre IA →",
     disclaimerHtml: "<strong>Important :</strong> OpenAgingLab synthétise de façon indépendante et non commerciale des essais humains publiés et des plafonds officiels (EFSA, NIH). Ceci n'est <strong>pas un avis médical</strong> : demandez toujours conseil à votre médecin ou pharmacien en cas de traitement, grossesse ou fragilité hépatique, rénale ou thyroïdienne."
   }
@@ -1732,7 +1820,9 @@ function renderBacklogStrip() {
   const chipsEl = document.getElementById("queueChips");
   const badgeEl = document.getElementById("queueCountBadge");
   if (!strip || !chipsEl) return;
-  const atlas = (DATA && DATA.supplements_atlas) ? DATA.supplements_atlas : null;
+  const atlas = IS_RX
+    ? ((DATA && DATA.generics_atlas) ? DATA.generics_atlas : null)
+    : ((DATA && DATA.supplements_atlas) ? DATA.supplements_atlas : null);
   const preview = (atlas && Array.isArray(atlas.backlog_preview)) ? atlas.backlog_preview : [];
   const total = (atlas && typeof atlas.backlog_count === "number") ? atlas.backlog_count : preview.length;
   if (!preview.length && !total) { strip.style.display = "none"; return; }
@@ -1802,6 +1892,8 @@ def _build_results_html() -> str:
       </div>
       <div class="sub-mini" id="updatedAt"></div>
     </section>
+
+    <div class="disclaimer-banner" style="margin:0 0 22px" data-i18n-html="archiveBannerHtml"><strong>Completed open-science archive (CC0 1.0):</strong> Our 3D screening campaign (611,000+ simulations across 8 aging proteins, 3 lab-ready dossiers) is complete and archived here for academic wet labs. Active AI work now focuses on the Supplements &amp; Generics Atlas.</div>
 
     <div class="jump-bar">
       <a class="jump-pill" href="#lab-ready" data-i18n="jLeads">Lab-ready</a>
@@ -1885,7 +1977,8 @@ const I18N = mergeI18n({
     packsSub: "3D structures, assay protocols, and raw files ready for PyMOL",
     ledgerTitle: "Real-world lab test tracker",
     submitReadoutBtn: "Share a lab result →",
-    ledgerSub: "Every bench test (active or inactive) is published here transparently for open co-authorship."
+    ledgerSub: "Every bench test (active or inactive) is published here transparently for open co-authorship.",
+    archiveBannerHtml: "<strong>Completed open-science archive (CC0 1.0):</strong> Our 3D screening campaign (611,000+ simulations across 8 aging proteins, 3 lab-ready dossiers) is complete and archived here for academic wet labs. Active AI work now focuses on the Supplements &amp; Generics Atlas."
   },
   fr: {
     resPageTitle: "Labo 3D : <em>pistes de repositionnement.</em>",
@@ -1904,7 +1997,8 @@ const I18N = mergeI18n({
     packsSub: "Structures 3D, protocoles de test et données brutes prêtes à ouvrir dans PyMOL",
     ledgerTitle: "Suivi des vrais tests en laboratoire",
     submitReadoutBtn: "Partager un résultat labo →",
-    ledgerSub: "Chaque test réalisé en laboratoire (positif comme négatif) est publié ici en toute transparence."
+    ledgerSub: "Chaque test réalisé en laboratoire (positif comme négatif) est publié ici en toute transparence.",
+    archiveBannerHtml: "<strong>Archive de recherche ouverte (terminée · CC0 1.0) :</strong> Notre campagne de criblage 3D (611 000+ simulations sur 8 protéines du vieillissement, 3 dossiers prêts labo) est terminée et archivée ici pour les équipes académiques. Les audits IA actifs portent désormais sur l'Atlas Compléments &amp; Génériques."
   }
 });
 
@@ -2661,6 +2755,8 @@ def _build_targets_html() -> str:
       </div>
     </section>
 
+    <div class="disclaimer-banner" style="margin:0 0 14px" data-i18n-html="archiveBannerHtml"><strong>Completed open-science archive (CC0 1.0):</strong> Our 3D screening campaign (611,000+ simulations across 8 aging proteins, 3 lab-ready dossiers) is complete and archived here for academic wet labs. Active AI work now focuses on the Supplements &amp; Generics Atlas.</div>
+
     <div class="tabs" id="targetTabs"></div>
     <div class="grid">
       <div class="panel">
@@ -2754,7 +2850,8 @@ const I18N = mergeI18n({
     posePlaceholder: "Click any molecule with a 3D pose to inspect it in the binding pocket.",
     blockedTabsLink: "paused →",
     emptyFilter: "No molecule matches this filter.",
-    emptyTargetClinical: "Screening OTC supplements and clinical drugs on this target in progress…",
+    emptyTargetClinical: "No clinical-phase shortlisted hit in this archived target.",
+    archiveBannerHtml: "<strong>Completed open-science archive (CC0 1.0):</strong> Our 3D screening campaign (611,000+ simulations across 8 aging proteins, 3 lab-ready dossiers) is complete and archived here for academic wet labs. Active AI work now focuses on the Supplements &amp; Generics Atlas.",
     showingFmt: (a, b, tot) => `${a}–${b} of ${tot} candidate${tot > 1 ? 's' : ''}`,
     prevBtn: "← Prev",
     nextBtn: "Next →",
@@ -2782,7 +2879,8 @@ const I18N = mergeI18n({
     posePlaceholder: "Cliquez sur une molécule avec pose 3D pour l'inspecter dans la poche.",
     blockedTabsLink: "en pause →",
     emptyFilter: "Aucune molécule ne correspond à ce filtre.",
-    emptyTargetClinical: "Criblage des compléments libre-service et médicaments cliniques en cours sur cette cible…",
+    emptyTargetClinical: "Aucune piste clinique retenue dans cette archive pour cette cible.",
+    archiveBannerHtml: "<strong>Archive de recherche ouverte (terminée · CC0 1.0) :</strong> Notre campagne de criblage 3D (611 000+ simulations sur 8 protéines du vieillissement, 3 dossiers prêts labo) est terminée et archivée ici pour les équipes académiques. Les audits IA actifs portent désormais sur l'Atlas Compléments &amp; Génériques.",
     showingFmt: (a, b, tot) => `${a}–${b} sur ${tot} candidat${tot > 1 ? 's' : ''}`,
     prevBtn: "← Préc.",
     nextBtn: "Suiv. →",
@@ -3697,7 +3795,7 @@ def _build_method_html() -> str:
 
     <section class="sec-block">
       <details class="ed-accordion" id="lab3d-method">
-        <summary data-i18n="lab3dAccTitle">3D Lab Method — Molecular Repurposing Pipeline</summary>
+        <summary data-i18n="lab3dAccTitle">Archived 3D Lab Method — Completed Molecular Repurposing Pipeline</summary>
         <div class="ed-acc-body" style="padding-top:18px">
           <p class="sub" style="margin:0 0 18px" data-i18n="mLeadLab">Every candidate drug in our 3D Lab passes 5 independent physics, biology, and AI checks before a single euro is spent in a wet lab.</p>
 
@@ -3836,10 +3934,10 @@ def _build_method_html() -> str:
             </div>
           </div>
           <pre class="bib-pre" id="bibBlock">@software{OpenAgingLab_2026,
-  title     = {OpenAgingLab: Distributed Physics &amp; AI Aging Drug Discovery},
+  title     = {OpenAgingLab: Open Longevity Evidence Atlas &amp; 3D Repurposing Archive},
   author    = {Robin Lespagnard and OpenAgingLab Contributors},
   year      = {2026},
-  version   = {v1.0.0},
+  version   = {v2.0.0},
   publisher = {Zenodo},
   doi       = {10.5281/zenodo.25068724},
   url       = {https://doi.org/10.5281/zenodo.25068724},
@@ -3850,12 +3948,12 @@ def _build_method_html() -> str:
 
         <div class="panel" style="margin-bottom:0;display:flex;flex-direction:column;justify-content:space-between;gap:14px">
           <div>
-            <h2 class="sec-title" style="font-size:23px;margin-bottom:8px" data-i18n="proposeTitle">Have an assay for an aging target?</h2>
-            <p class="sub" style="margin:0 0 12px" data-i18n="proposeDesc">Send us a UniProt/PDB ID and 1–2 reference inhibitors. We run blind AUROC calibration and distributed virtual screening for free — academic labs keep full experimental leadership and open co-authorship.</p>
-            <p class="sub-mini" style="margin:0" data-i18n="charterMini">Code MIT · Data &amp; structures CC0 1.0 · Zero patent claims · Open co-authorship.</p>
+            <h2 class="sec-title" style="font-size:23px;margin-bottom:8px" data-i18n="proposeTitle">Suggest a supplement, generic, or new study</h2>
+            <p class="sub" style="margin:0 0 12px" data-i18n="proposeDesc">Missing a popular supplement or off-patent generic, or spotted a new clinical trial / safety alert? Suggest it by email or GitHub — or audit the queue directly with your AI.</p>
+            <p class="sub-mini" style="margin:0" data-i18n="charterMini">Code MIT · Open data &amp; atlas CC0 1.0 · Zero ads · Zero affiliate links.</p>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
-            <a class="btn-primary" href="mailto:contact@openaginglab.org?subject=OpenAgingLab%20Target%20Proposal" data-i18n="proposeBtn">Propose a target (Email) →</a>
+            <a class="btn-primary" href="mailto:contact@openaginglab.org?subject=OpenAgingLab%20Atlas%20Suggestion" data-i18n="proposeBtn">Suggest an item (Email) →</a>
             <a class="btn-secondary" href="join.html" data-i18n="contribBtn">Contribute with AI</a>
           </div>
         </div>
@@ -3865,7 +3963,7 @@ def _build_method_html() -> str:
     <section class="sec-block" id="about" style="margin-bottom:16px">
       <div class="panel" style="margin-bottom:0">
         <h2 class="sec-title" style="font-size:23px;margin-bottom:10px" data-i18n="aboutTitle">About this initiative &amp; open licensing</h2>
-        <p class="sub" style="margin:0 0 14px;line-height:1.65" data-i18n-html="aboutBodyHtml">OpenAgingLab is an independent citizen open-science initiative founded in <strong>Liège, Belgium</strong> by <strong>Robin Lespagnard</strong> (<a href="https://x.com/RobinLespagnard" target="_blank" rel="noopener noreferrer" style="color:var(--accent-dark);font-weight:600;text-decoration:none">@RobinLespagnard</a>), with zero commercial backing or patent claims. Software is licensed under <strong>MIT</strong>, and all molecular structures, 3D poses, Lab Packs, and negative benchmark data are released into the public domain under <strong>CC0 1.0</strong> — freely usable for university MSc/PhD projects, wet-lab assays, and co-authored publications without IP friction.</p>
+        <p class="sub" style="margin:0 0 14px;line-height:1.65" data-i18n-html="aboutBodyHtml">OpenAgingLab is an independent, ad-free citizen open-science initiative founded in <strong>Liège, Belgium</strong> by <strong>Robin Lespagnard</strong> (<a href="https://x.com/RobinLespagnard" target="_blank" rel="noopener noreferrer" style="color:var(--accent-dark);font-weight:600;text-decoration:none">@RobinLespagnard</a>), with zero commercial backing or affiliate links. Software is licensed under <strong>MIT</strong>, and all graded supplement &amp; generic summaries plus the completed 3D Lab archive (structures, poses, Lab Packs) are released into the public domain under <strong>CC0 1.0</strong>.</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
           <a class="btn-mini" href="mailto:contact@openaginglab.org">contact@openaginglab.org</a>
           <a class="btn-mini" href="https://x.com/RobinLespagnard" target="_blank" rel="noopener noreferrer">X (@RobinLespagnard) ↗</a>
@@ -3915,18 +4013,18 @@ const I18N = mergeI18n({
     livingTitle: "Living atlas: how grades change",
     livingDesc: "No grade is set in stone. A new replicated human RCT, an updated EFSA upper limit, or a LiverTox safety alert can promote or demote any supplement openly via our public AI audit queue and GitHub history.",
     livingLink: "Help audit the queue →",
-    lab3dAccTitle: "3D Lab Method — Molecular Repurposing Pipeline",
-    mLeadLab: "Every candidate drug in our 3D Lab passes 5 independent physics, biology, and AI checks before a single euro is spent in a wet lab.",
+    lab3dAccTitle: "Archived 3D Lab Method — Completed Molecular Repurposing Pipeline",
+    mLeadLab: "During our completed 3D Lab campaign, every candidate drug passed 5 independent physics, biology, and AI checks before publication as a CC0 1.0 archive.",
     f1Title: "Existing catalog",
-    f1Desc: "We start from 9,537 supplements and drugs already tested in humans (OTC first, then pharmacy, then Phase 1–3) to avoid 10 years of trials and blocking patents.",
+    f1Desc: "We started from 9,537 supplements and drugs already tested in humans (OTC first, then pharmacy, then Phase 1–3) to avoid 10 years of trials and blocking patents.",
     f2Title: "Distributed 3D screening",
-    f2Desc: "Volunteer PCs test how each molecule fits the target protein (AutoDock Vina + Vinardo), only on targets verified at ≥ 70% simulator reliability.",
+    f2Desc: "Volunteer PCs tested how each molecule fit the target protein (AutoDock Vina + Vinardo), only on targets verified at ≥ 70% simulator reliability.",
     f3Title: "37 °C water stability",
-    f3Desc: "Volunteer GPUs (OpenMM) test whether the molecule stays bound in body-temperature water across independent multi-nanosecond simulations.",
+    f3Desc: "Volunteer GPUs (OpenMM) tested whether each molecule stayed bound in body-temperature water across independent multi-nanosecond simulations.",
     f4Title: "AI cross-check & safety",
-    f4Desc: "Boltz-2 re-predicts binding from scratch, then we audit human safety (heart, liver, realistic oral dose, and CAS catalog availability).",
+    f4Desc: "Boltz-2 re-predicted binding from scratch, then we audited human safety (heart, liver, realistic oral dose, and CAS catalog availability).",
     f5Title: "Open lab dossier",
-    f5Desc: "3D structures, test protocols, and transparent bench results published free in the public domain (CC0 1.0) for any partner lab.",
+    f5Desc: "3D structures, test protocols, and benchmark files are published free in the public domain (CC0 1.0) for any academic lab.",
     judgesTitle: "How we prove our filter separates real hits from noise",
     judgesSub: "Five concrete benchmarks showing real actives retained, lead repurposing candidates promoted, and false positives caught.",
     thMol: "Molecule (Target)",
@@ -3955,10 +4053,10 @@ const I18N = mergeI18n({
     mNeg: "3D-stable, caught by AI",
     vSuperseded: "Rejected",
     discTitle: "Why 3 out of 11 targets stay blocked",
-    discDesc: "Before volunteers spend compute, we test our 3D simulator blind on known real drugs versus matched decoys. If reliability falls below 70% (AUROC < 0.70), the target stays blocked instead of wasting compute.",
+    discDesc: "Before running the screening campaign, we tested our 3D simulator blind on known real drugs versus matched decoys. Targets below 70% reliability (AUROC < 0.70) stayed blocked.",
     discLink: "View full 11-target matrix →",
     limTitle: "What computers cannot prove alone",
-    limDesc: "Even 3×2 ns explicit-water simulations and Boltz-2 remain predictions — never clinical proof. Our immediate milestone is benchtop validation of our 3 lab-ready candidates: losmapimod (15-PGDH), MK-0557 (EPHX2), and VIBEGRON (EPHX2).",
+    limDesc: "Even 3×2 ns explicit-water simulations and Boltz-2 remain predictions — never clinical proof. These 3 lab-ready candidates (losmapimod, MK-0557, and VIBEGRON) are published as a completed CC0 1.0 archive for any academic lab.",
     limLink: "Open real-world lab tracker →",
     deepTitle: "For researchers (technical details)",
     acc1Title: "01 · What runs on contributor CPUs & GPUs (CI re-verified)",
@@ -3969,13 +4067,13 @@ const I18N = mergeI18n({
     acc3Body: "<strong>Validated (8):</strong> <code>15-PGDH</code> (0.7679), <code>NLRP3</code> (0.7192), <code>CD38</code> (0.7128), <code>NNMT</code> (0.8320), <code>11β-HSD1</code> (0.8500), <code>sEH / EPHX2</code> (0.7658), <code>MAO-B</code> (0.8550), <code>ROCK2</code> (0.7605).<br><strong>Blocked (3):</strong> <code>SIRT2</code> (0.6921), <code>cGAS</code> (0.6437), <code>USP7</code> (0.5464).<br><strong>Blacklisted traps (5):</strong> <code>NAMPT</code> (cytotoxic), <code>SARM1</code> (0.0510), <code>IDO1</code> (0.6316), <code>GSK3B</code> (0.4715), <code>TYK2</code> (0.6947).<br><br><strong>Raw validation reports on GitHub:</strong> <a href='https://github.com/MrZaow/open-aging-dock/blob/main/dossiers/_RAPPORT_niveau3BC_boltz2_explicit5ns.md' target='_blank' rel='noopener noreferrer'>Boltz-2 + explicit water MD report ↗</a> · <a href='https://github.com/MrZaow/open-aging-dock/blob/main/dossiers/_RAPPORT_niveau3A_pre_wetlab.md' target='_blank' rel='noopener noreferrer'>Pre-wet-lab clinical audit report ↗</a>",
     citeTitle: "Cite OpenAgingLab",
     copyBib: "Copy BibTeX",
-    proposeTitle: "Have an assay for an aging target?",
-    proposeDesc: "Send us a UniProt/PDB ID and 1–2 reference inhibitors. We run blind AUROC calibration and distributed virtual screening for free — academic labs keep full experimental leadership and open co-authorship.",
-    charterMini: "Code MIT · Data & structures CC0 1.0 · Zero patent claims · Open co-authorship.",
-    proposeBtn: "Propose a target (Email) →",
+    proposeTitle: "Suggest a supplement, generic, or new study",
+    proposeDesc: "Missing a popular supplement or off-patent generic, or spotted a new clinical trial / safety alert? Suggest it by email or GitHub — or audit the queue directly with your AI.",
+    charterMini: "Code MIT · Open data & atlas CC0 1.0 · Zero ads · Zero affiliate links.",
+    proposeBtn: "Suggest an item (Email) →",
     contribBtn: "Contribute with AI",
     aboutTitle: "About this initiative & open licensing",
-    aboutBodyHtml: "OpenAgingLab is an independent citizen open-science initiative founded in <strong>Liège, Belgium</strong> by <strong>Robin Lespagnard</strong> (<a href='https://x.com/RobinLespagnard' target='_blank' rel='noopener noreferrer' style='color:var(--accent-dark);font-weight:600;text-decoration:none'>@RobinLespagnard</a>), with zero commercial backing or patent claims. Software is licensed under <strong>MIT</strong>, and all molecular structures, 3D poses, Lab Packs, and negative benchmark data are released into the public domain under <strong>CC0 1.0</strong> — freely usable for university MSc/PhD projects, wet-lab assays, and co-authored publications without IP friction."
+    aboutBodyHtml: "OpenAgingLab is an independent, ad-free citizen open-science initiative founded in <strong>Liège, Belgium</strong> by <strong>Robin Lespagnard</strong> (<a href='https://x.com/RobinLespagnard' target='_blank' rel='noopener noreferrer' style='color:var(--accent-dark);font-weight:600;text-decoration:none'>@RobinLespagnard</a>), with zero commercial backing or affiliate links. Software is licensed under <strong>MIT</strong>, and all graded supplement &amp; generic summaries plus the completed 3D Lab archive (structures, poses, Lab Packs) are released into the public domain under <strong>CC0 1.0</strong>."
   },
   fr: {
     mTitle: "La preuve humaine d'abord. <em>Zéro marketing.</em>",
@@ -4009,18 +4107,18 @@ const I18N = mergeI18n({
     livingTitle: "Atlas vivant : comment les notes évoluent",
     livingDesc: "Aucune note n'est figée. Un nouvel essai humain répliqué, une révision EFSA ou une alerte LiverTox peut faire monter ou descendre un complément publiquement via notre file d'audit IA et GitHub.",
     livingLink: "Aider à auditer la file →",
-    lab3dAccTitle: "Méthode du volet Labo 3D — Criblage moléculaire & simulations 37 °C",
-    mLeadLab: "Chaque molécule candidate du Labo 3D franchit 5 étapes indépendantes de physique, de biologie et d'IA avant la moindre dépense en laboratoire.",
+    lab3dAccTitle: "Méthode du Labo 3D (archive) — Criblage moléculaire terminé",
+    mLeadLab: "Lors de notre campagne Labo 3D désormais terminée, chaque molécule candidate a franchi 5 étapes indépendantes avant publication en archive CC0 1.0.",
     f1Title: "Catalogue existant",
-    f1Desc: "On part de 9 537 compléments et médicaments déjà testés chez l'humain (libre-service d'abord, puis pharmacie, puis Phase 1–3) pour éviter 10 ans d'essais et les brevets bloquants.",
+    f1Desc: "Nous sommes partis de 9 537 compléments et médicaments déjà testés chez l'humain (libre-service d'abord, puis pharmacie, puis Phase 1–3).",
     f2Title: "Tri 3D distribué",
-    f2Desc: "Les PC volontaires testent comment chaque molécule s'emboîte dans la protéine cible (AutoDock Vina + Vinardo), uniquement sur des cibles fiables à ≥ 70 %.",
+    f2Desc: "Les PC volontaires ont testé l'emboîtement dans la protéine cible (AutoDock Vina + Vinardo), uniquement sur des cibles fiables à ≥ 70 %.",
     f3Title: "Stabilité dans l'eau à 37 °C",
-    f3Desc: "Les cartes graphiques (OpenMM) vérifient que la molécule reste accrochée dans les conditions réelles du corps humain, sur plusieurs simulations indépendantes.",
+    f3Desc: "Les cartes graphiques (OpenMM) ont vérifié la stabilité à température du corps sur plusieurs simulations indépendantes.",
     f4Title: "Contre-vérification IA & sécurité",
-    f4Desc: "L'IA Boltz-2 recalcule la liaison de zéro, puis on vérifie la sécurité humaine (cœur, foie, dose orale réaliste et disponibilité fournisseur CAS).",
+    f4Desc: "L'IA Boltz-2 a recalculé la liaison de zéro, puis nous avons audité la sécurité humaine (cœur, foie, dose orale réaliste et disponibilité CAS).",
     f5Title: "Dossier ouvert pour le labo",
-    f5Desc: "Tout est publié gratuitement dans le domaine public (CC0 1.0) : structures 3D, protocole d'essai et suivi transparent des tests réels.",
+    f5Desc: "Tout est publié gratuitement dans le domaine public (CC0 1.0) : structures 3D, protocoles d'essai et données de référence.",
     judgesTitle: "Comment on prouve que notre filtre trie juste",
     judgesSub: "Cinq cas concrets montrant les vrais inhibiteurs reconnus, nos trois pistes prêtes pour la paillasse et les faux positifs écartés.",
     thMol: "Molécule (Cible)",
@@ -4049,10 +4147,10 @@ const I18N = mergeI18n({
     mNeg: "Stable en 3D, recalé par l'IA",
     vSuperseded: "Rejeté",
     discTitle: "Pourquoi 3 cibles sur 11 restent bloquées",
-    discDesc: "Avant de lancer les PC volontaires, on teste notre simulateur 3D à l'aveugle sur de vrais médicaments connus face à des leurres. S'il n'atteint pas 70 % de fiabilité, on bloque la cible au lieu de gaspiller du calcul.",
+    discDesc: "Avant de lancer le criblage, nous avons testé notre simulateur 3D à l'aveugle sur de vrais médicaments connus face à des leurres. Les cibles sous 70 % (AUROC < 0,70) sont restées bloquées.",
     discLink: "Voir la matrice des 11 cibles →",
     limTitle: "Ce que l'ordinateur seul ne prouve pas",
-    limDesc: "Même des simulations dans l'eau sur 3×2 ns et Boltz-2 restent des prédictions, jamais une preuve clinique. Notre prochaine étape est le test réel en laboratoire de nos 3 candidats prêts : losmapimod (15-PGDH), MK-0557 (EPHX2) et VIBEGRON (EPHX2).",
+    limDesc: "Même des simulations dans l'eau sur 3×2 ns et Boltz-2 restent des prédictions, jamais une preuve clinique. Ces 3 candidats prêts (losmapimod, MK-0557 et VIBEGRON) sont publiés en archive ouverte CC0 1.0 pour tout laboratoire académique.",
     limLink: "Ouvrir le suivi des tests labo →",
     deepTitle: "Pour les chercheurs (détails techniques)",
     acc1Title: "01 · Ce qui tourne sur les CPU & GPU contributeurs (re-vérifié en CI)",
@@ -4063,13 +4161,13 @@ const I18N = mergeI18n({
     acc3Body: "<strong>Validées (8) :</strong> <code>15-PGDH</code> (0,7679), <code>NLRP3</code> (0,7192), <code>CD38</code> (0,7128), <code>NNMT</code> (0,8320), <code>11β-HSD1</code> (0,8500), <code>sEH / EPHX2</code> (0,7658), <code>MAO-B</code> (0,8550), <code>ROCK2</code> (0,7605).<br><strong>Bloquées (3) :</strong> <code>SIRT2</code> (0,6921), <code>cGAS</code> (0,6437), <code>USP7</code> (0,5464).<br><strong>Écartées (5) :</strong> <code>NAMPT</code> (cytotoxique), <code>SARM1</code> (0,0510), <code>IDO1</code> (0,6316), <code>GSK3B</code> (0,4715), <code>TYK2</code> (0,6947).<br><br><strong>Rapports bruts sur GitHub :</strong> <a href='https://github.com/MrZaow/open-aging-dock/blob/main/dossiers/_RAPPORT_niveau3BC_boltz2_explicit5ns.md' target='_blank' rel='noopener noreferrer'>Rapport Boltz-2 + dynamique eau explicite ↗</a> · <a href='https://github.com/MrZaow/open-aging-dock/blob/main/dossiers/_RAPPORT_niveau3A_pre_wetlab.md' target='_blank' rel='noopener noreferrer'>Rapport d'audit clinique pré-labo ↗</a>",
     citeTitle: "Citer OpenAgingLab",
     copyBib: "Copier BibTeX",
-    proposeTitle: "Vous avez un essai sur une protéine du vieillissement ?",
-    proposeDesc: "Envoyez-nous un ID UniProt/PDB et 1–2 inhibiteurs étalons. Nous lançons gratuitement la calibration AUROC et le criblage — le labo partenaire garde le leadership expérimental et le co-autorat.",
-    charterMini: "Code MIT · Données & structures CC0 1.0 · Zéro brevet · Co-autorat ouvert.",
-    proposeBtn: "Proposer une cible (Email) →",
+    proposeTitle: "Proposer un complément, un générique ou une étude",
+    proposeDesc: "Un complément ou générique populaire manque, ou un nouvel essai clinique / une alerte sécurité vient de sortir ? Signalez-le par email ou sur GitHub — ou auditez la file directement avec votre IA.",
+    charterMini: "Code MIT · Données & atlas CC0 1.0 · Zéro pub · Zéro lien affilié.",
+    proposeBtn: "Proposer une fiche (Email) →",
     contribBtn: "Contribuer avec votre IA",
     aboutTitle: "À propos de l'initiative & licences ouvertes",
-    aboutBodyHtml: "OpenAgingLab est une initiative citoyenne et indépendante de science ouverte fondée à <strong>Liège (Belgique)</strong> par <strong>Robin Lespagnard</strong> (<a href='https://x.com/RobinLespagnard' target='_blank' rel='noopener noreferrer' style='color:var(--accent-dark);font-weight:600;text-decoration:none'>@RobinLespagnard</a>), sans financement commercial ni conflit d'intérêt. Le code est publié sous licence <strong>MIT</strong>, et toutes les structures moléculaires, poses 3D, Packs Labo et résultats négatifs sont versés dans le domaine public (<strong>CC0 1.0</strong>) — librement utilisables par les universités (mémoires, thèses, essais paillasse, co-publications) sans aucun blocage de propriété intellectuelle."
+    aboutBodyHtml: "OpenAgingLab est une initiative citoyenne indépendante et sans pub fondée à <strong>Liège (Belgique)</strong> par <strong>Robin Lespagnard</strong> (<a href='https://x.com/RobinLespagnard' target='_blank' rel='noopener noreferrer' style='color:var(--accent-dark);font-weight:600;text-decoration:none'>@RobinLespagnard</a>), sans financement commercial ni lien affilié. Le code est sous licence <strong>MIT</strong>, et toutes les synthèses compléments &amp; génériques ainsi que l'archive terminée du Labo 3D (structures, poses, Packs Labo) sont dans le domaine public (<strong>CC0 1.0</strong>)."
   }
 });
 
@@ -4123,7 +4221,7 @@ def _build_join_html() -> str:
     <section class="page-head">
       <div>
         <h1 data-i18n-html="jTitle">Audit longevity evidence — <em>with your AI assistant.</em></h1>
-        <p class="page-lead" id="jLeadEl" data-i18n="jLead">No account, zero install. Paste one sentence into your AI assistant to audit our 19 queued supplements (verified live on PubMed) and earn +50 pts per audit.</p>
+        <p class="page-lead" id="jLeadEl" data-i18n="jLead">No account, zero install. Paste one sentence into your AI assistant to audit our 105 items (80 supplements · 25 generics) queued (verified live on PubMed) and earn +50 pts per audit.</p>
       </div>
       <button type="button" class="live-pill" id="livePill" onclick="toggleLivePanel()">
         <span class="live-dot idle" id="liveDot"></span>
@@ -4143,7 +4241,7 @@ def _build_join_html() -> str:
               <th data-i18n="colContrib">Contributor</th>
               <th data-i18n="colMode">Mode</th>
               <th class="col-hide-md" data-i18n="colMachine">Machine / Model</th>
-              <th data-i18n="colWork">Active target</th>
+              <th data-i18n="colWork">Active task</th>
               <th class="col-hide-md" data-i18n="colSession">Session</th>
               <th data-i18n="colLastSeen">Last seen</th>
             </tr>
@@ -4169,7 +4267,7 @@ def _build_join_html() -> str:
     <section class="reassure-3">
       <div class="reassure-card featured">
         <h3 data-i18n="r1Title">1 · PubMed Evidence Audit (+50 pts)</h3>
-        <p id="r1DescEl" data-i18n="r1Desc">Audits our 19 queued supplements for human RCTs, oral bioavailability &amp; liver first-pass, EFSA/NIH limits, and LiverTox risks — 100% HTTP.</p>
+        <p id="r1DescEl" data-i18n="r1Desc">Audits our 80 queued supplements and 25 Rx generics for human RCTs, oral bioavailability &amp; liver first-pass, EFSA/NIH limits, and LiverTox risks — 100% HTTP.</p>
       </div>
       <div class="reassure-card">
         <h3 data-i18n="r2Title">2 · Verified Live on NCBI</h3>
@@ -4218,13 +4316,13 @@ let lastLiveStatus = null;
 const I18N = mergeI18n({
   en: {
     jTitle: "Audit longevity evidence — <em>with your AI assistant.</em>",
-    jLead: "No account, zero install. Paste one sentence into your AI assistant to audit our 19 queued supplements (verified live on PubMed) and earn +50 pts per audit.",
+    jLead: "No account, zero install. Paste one sentence into your AI assistant to audit our 105 items (80 supplements · 25 generics) queued (verified live on PubMed) and earn +50 pts per audit.",
     joinIntroHtml: "Paste this into <strong>Claude Code</strong>, <strong>Codex</strong>, <strong>Antigravity</strong>, <strong>Cursor</strong>, or <strong>Gemini CLI</strong>. Pure HTTP, zero local install, zero Git/PR — starts immediately on our <strong>AI supplement audit &amp; Red-Team queue</strong>.",
     copyBtn: "Copy",
     handlePlaceholder: "Nickname or @GitHub (optional)",
     guideLink: "Full guide (join.txt) ↗",
     r1Title: "1 · PubMed Evidence Audit (+50 pts)",
-    r1Desc: "Audits our 19 queued supplements for human RCTs, oral bioavailability & liver first-pass, EFSA/NIH limits, and LiverTox risks — 100% HTTP.",
+    r1Desc: "Audits our 80 queued supplements and 25 Rx generics for human RCTs, oral bioavailability & liver first-pass, EFSA/NIH limits, and LiverTox risks — 100% HTTP.",
     r2Title: "2 · Verified Live on NCBI",
     r2Desc: "Every numeric PMID is checked live against NCBI PubMed E-utilities; hallucinated PMIDs or unsafe links are automatically rejected.",
     r3Title: "3 · Independent Red-Team (+25 pts)",
@@ -4234,7 +4332,7 @@ const I18N = mergeI18n({
     colContrib: "Contributor",
     colMode: "Mode",
     colMachine: "Machine / Model",
-    colWork: "Active target",
+    colWork: "Active task",
     colSession: "Session",
     colLastSeen: "Last seen",
     colCores: "Agent / Machine",
@@ -4251,13 +4349,13 @@ const I18N = mergeI18n({
   },
   fr: {
     jTitle: "Auditez les preuves longévité — <em>avec votre assistant IA.</em>",
-    jLead: "Aucun compte, zéro installation. Collez une phrase dans votre assistant IA pour auditer nos 19 compléments en file (vérifiés en direct sur PubMed) et gagner +50 pts par audit.",
+    jLead: "Aucun compte, zéro installation. Collez une phrase dans votre assistant IA pour auditer nos 105 fiches (80 compléments · 25 génériques) en file (vérifiés en direct sur PubMed) et gagner +50 pts par audit.",
     joinIntroHtml: "Collez cette phrase dans <strong>Claude Code</strong>, <strong>Codex</strong>, <strong>Antigravity</strong>, <strong>Cursor</strong> ou <strong>Gemini CLI</strong>. 100 % HTTP, zéro installation locale, zéro Git/PR — démarre directement sur notre <strong>file d'audit IA des compléments</strong>.",
     copyBtn: "Copier",
     handlePlaceholder: "Pseudo ou @GitHub (optionnel)",
     guideLink: "Guide complet (join.txt) ↗",
     r1Title: "1 · Audit preuves PubMed (+50 pts)",
-    r1Desc: "Audite nos 19 compléments en file (essais humains RCT, absorption & foie, plafonds EFSA/NIH, risques LiverTox) — 100 % HTTP.",
+    r1Desc: "Audite nos 80 compléments et 25 génériques en file (essais humains RCT, absorption & foie, plafonds EFSA/NIH, risques LiverTox) — 100 % HTTP.",
     r2Title: "2 · Vérifié en direct sur NCBI",
     r2Desc: "Chaque PMID numérique est vérifié en direct sur NCBI PubMed ; tout PMID inventé ou lien douteux est rejeté automatiquement.",
     r3Title: "3 · Red-Team indépendant (+25 pts)",
@@ -4267,7 +4365,7 @@ const I18N = mergeI18n({
     colContrib: "Contributeur",
     colMode: "Mode",
     colMachine: "Machine / Modèle",
-    colWork: "Cible en cours",
+    colWork: "Tâche en cours",
     colSession: "Session",
     colLastSeen: "Dernier signal",
     colCores: "Agent / Machine",
@@ -4285,25 +4383,30 @@ const I18N = mergeI18n({
 });
 
 function getQueuedCount() {
-  return (DATA && DATA.supplements_atlas && typeof DATA.supplements_atlas.backlog_count === "number")
-    ? DATA.supplements_atlas.backlog_count
-    : 19;
+  const s = (DATA && DATA.supplements_atlas && typeof DATA.supplements_atlas.backlog_count === "number")
+    ? DATA.supplements_atlas.backlog_count : 0;
+  const g = (DATA && DATA.generics_atlas && typeof DATA.generics_atlas.backlog_count === "number")
+    ? DATA.generics_atlas.backlog_count : 0;
+  return { supp: s, gen: g, total: (s + g) || 105 };
 }
 
 function renderQueueCopy() {
-  const qCount = getQueuedCount();
+  const q = getQueuedCount();
   const fr = (activeLang === "fr");
+  const detail = fr
+    ? `${q.total} fiches (${q.supp} compléments · ${q.gen} génériques)`
+    : `${q.total} items (${q.supp} supplements · ${q.gen} generics)`;
   const leadEl = document.getElementById("jLeadEl");
   if (leadEl) {
     leadEl.textContent = fr
-      ? `Aucun compte, zéro installation. Collez une phrase dans votre assistant IA pour auditer nos ${qCount} compléments en file (vérifiés en direct sur PubMed) et gagner +50 pts par audit.`
-      : `No account, zero install. Paste one sentence into your AI assistant to audit our ${qCount} queued supplements (verified live on PubMed) and earn +50 pts per audit.`;
+      ? `Aucun compte, zéro installation. Collez une phrase dans votre assistant IA pour auditer nos ${detail} en file (vérifiés en direct sur PubMed) et gagner +50 pts par audit.`
+      : `No account, zero install. Paste one sentence into your AI assistant to audit our ${detail} queued (verified live on PubMed) and earn +50 pts per audit.`;
   }
   const r1El = document.getElementById("r1DescEl");
   if (r1El) {
     r1El.textContent = fr
-      ? `Audite nos ${qCount} compléments en file (essais humains RCT, absorption & foie, plafonds EFSA/NIH, risques LiverTox) — 100 % HTTP.`
-      : `Audits our ${qCount} queued supplements for human RCTs, oral bioavailability & liver first-pass, EFSA/NIH limits, and LiverTox risks — 100% HTTP.`;
+      ? `Audite nos ${q.supp} compléments et ${q.gen} génériques en file (essais humains RCT, absorption & foie, plafonds EFSA/NIH, risques LiverTox) — 100 % HTTP.`
+      : `Audits our ${q.supp} queued supplements and ${q.gen} Rx generics for human RCTs, oral bioavailability & liver first-pass, EFSA/NIH limits, and LiverTox risks — 100% HTTP.`;
   }
 }
 
@@ -4347,12 +4450,12 @@ function renderLivePanel(st) {
   const cpuNodes = st.active_cpu || 0;
   const gpuNodes = st.active_gpu || 0;
   const fr = (activeLang === "fr");
-  const qCount = getQueuedCount();
+  const qCount = getQueuedCount().total;
   if (total === 0) {
     dot.classList.add("idle");
     pillText.textContent = fr
-      ? `File IA ouverte · ${qCount} compléments en file`
-      : `Open AI queue · ${qCount} supplements queued`;
+      ? `File IA ouverte · ${qCount} fiches en file`
+      : `Open AI queue · ${qCount} items queued`;
     summaryEl.textContent = t("zeroActiveSub");
     tbody.innerHTML = `<tr><td colspan="6" style="color:var(--muted)">${escHtml(t("zeroActiveRow"))}</td></tr>`;
     return;
@@ -4400,8 +4503,8 @@ function renderLeaderboard() {
   const fr = (activeLang === "fr");
   if (summaryEl) {
     summaryEl.textContent = fr
-      ? `${items.length} contributeur(s) · ${deskDocked.toLocaleString()} simulations · ${deskGpu} validations 37 °C · ${deskAudits} audits IA`
-      : `${items.length} contributor(s) · ${deskDocked.toLocaleString()} simulations · ${deskGpu} 37 °C runs · ${deskAudits} AI audits`;
+      ? `${items.length} contributeur(s) · ${deskAudits} audits IA · ${deskDocked.toLocaleString()} simulations 3D archivées`
+      : `${items.length} contributor(s) · ${deskAudits} AI audits · ${deskDocked.toLocaleString()} archived 3D simulations`;
   }
   tbody.innerHTML = items.slice(0, 20).map((c, idx) => {
     const mode = ["cpu", "agent", "gpu"].includes(c.mode) ? c.mode : "cpu";

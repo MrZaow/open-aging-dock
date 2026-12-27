@@ -596,7 +596,7 @@
     <section class="page-head">
       <div>
         <h1 data-i18n-html="jTitle">Audit longevity evidence — <em>with your AI assistant.</em></h1>
-        <p class="page-lead" id="jLeadEl" data-i18n="jLead">No account, zero install. Paste one sentence into your AI assistant to audit our 19 queued supplements (verified live on PubMed) and earn +50 pts per audit.</p>
+        <p class="page-lead" id="jLeadEl" data-i18n="jLead">No account, zero install. Paste one sentence into your AI assistant to audit our 105 items (80 supplements · 25 generics) queued (verified live on PubMed) and earn +50 pts per audit.</p>
       </div>
       <button type="button" class="live-pill" id="livePill" onclick="toggleLivePanel()">
         <span class="live-dot idle" id="liveDot"></span>
@@ -616,7 +616,7 @@
               <th data-i18n="colContrib">Contributor</th>
               <th data-i18n="colMode">Mode</th>
               <th class="col-hide-md" data-i18n="colMachine">Machine / Model</th>
-              <th data-i18n="colWork">Active target</th>
+              <th data-i18n="colWork">Active task</th>
               <th class="col-hide-md" data-i18n="colSession">Session</th>
               <th data-i18n="colLastSeen">Last seen</th>
             </tr>
@@ -642,7 +642,7 @@
     <section class="reassure-3">
       <div class="reassure-card featured">
         <h3 data-i18n="r1Title">1 · PubMed Evidence Audit (+50 pts)</h3>
-        <p id="r1DescEl" data-i18n="r1Desc">Audits our 19 queued supplements for human RCTs, oral bioavailability &amp; liver first-pass, EFSA/NIH limits, and LiverTox risks — 100% HTTP.</p>
+        <p id="r1DescEl" data-i18n="r1Desc">Audits our 80 queued supplements and 25 Rx generics for human RCTs, oral bioavailability &amp; liver first-pass, EFSA/NIH limits, and LiverTox risks — 100% HTTP.</p>
       </div>
       <div class="reassure-card">
         <h3 data-i18n="r2Title">2 · Verified Live on NCBI</h3>
@@ -682,7 +682,7 @@
     <footer class="site-footer">
       <div style="display:inline-flex;align-items:center;gap:8px">
         <img src="logo.svg" alt="OpenAgingLab logo" width="20" height="20" />
-        <strong style="color:var(--text)">OpenAgingLab</strong> · <span data-i18n="footerTag">Independent aging supplements atlas &amp; open 3D lab</span>
+        <strong style="color:var(--text)">OpenAgingLab</strong> · <span data-i18n="footerTag">Independent aging supplements &amp; generics atlas (open-source, ad-free)</span>
       </div>
       <div class="footer-links">
         <a href="./" data-i18n="navHome">Home</a>
@@ -724,7 +724,7 @@ const COMMON_I18N = {
     navMethod: "Method",
     navContribute: "Contribute",
     navAbout: "About",
-    footerTag: "Independent aging supplements atlas & open 3D lab",
+    footerTag: "Independent aging supplements & generics atlas (open-source, ad-free)",
     updatedPrefix: "Updated: ",
     copied: "Copied ✓",
     btnDossier: "📄 Dossier",
@@ -741,7 +741,7 @@ const COMMON_I18N = {
     navMethod: "Méthode",
     navContribute: "Contribuer",
     navAbout: "À propos",
-    footerTag: "Guide indépendant des compléments anti-âge & labo 3D ouvert",
+    footerTag: "Atlas indépendant des compléments & génériques longévité (open-source, sans pub)",
     updatedPrefix: "Mis à jour : ",
     copied: "Copié ✓",
     btnDossier: "📄 Dossier",
@@ -1024,13 +1024,13 @@ let lastLiveStatus = null;
 const I18N = mergeI18n({
   en: {
     jTitle: "Audit longevity evidence — <em>with your AI assistant.</em>",
-    jLead: "No account, zero install. Paste one sentence into your AI assistant to audit our 19 queued supplements (verified live on PubMed) and earn +50 pts per audit.",
+    jLead: "No account, zero install. Paste one sentence into your AI assistant to audit our 105 items (80 supplements · 25 generics) queued (verified live on PubMed) and earn +50 pts per audit.",
     joinIntroHtml: "Paste this into <strong>Claude Code</strong>, <strong>Codex</strong>, <strong>Antigravity</strong>, <strong>Cursor</strong>, or <strong>Gemini CLI</strong>. Pure HTTP, zero local install, zero Git/PR — starts immediately on our <strong>AI supplement audit &amp; Red-Team queue</strong>.",
     copyBtn: "Copy",
     handlePlaceholder: "Nickname or @GitHub (optional)",
     guideLink: "Full guide (join.txt) ↗",
     r1Title: "1 · PubMed Evidence Audit (+50 pts)",
-    r1Desc: "Audits our 19 queued supplements for human RCTs, oral bioavailability & liver first-pass, EFSA/NIH limits, and LiverTox risks — 100% HTTP.",
+    r1Desc: "Audits our 80 queued supplements and 25 Rx generics for human RCTs, oral bioavailability & liver first-pass, EFSA/NIH limits, and LiverTox risks — 100% HTTP.",
     r2Title: "2 · Verified Live on NCBI",
     r2Desc: "Every numeric PMID is checked live against NCBI PubMed E-utilities; hallucinated PMIDs or unsafe links are automatically rejected.",
     r3Title: "3 · Independent Red-Team (+25 pts)",
@@ -1040,7 +1040,7 @@ const I18N = mergeI18n({
     colContrib: "Contributor",
     colMode: "Mode",
     colMachine: "Machine / Model",
-    colWork: "Active target",
+    colWork: "Active task",
     colSession: "Session",
     colLastSeen: "Last seen",
     colCores: "Agent / Machine",
@@ -1057,13 +1057,13 @@ const I18N = mergeI18n({
   },
   fr: {
     jTitle: "Auditez les preuves longévité — <em>avec votre assistant IA.</em>",
-    jLead: "Aucun compte, zéro installation. Collez une phrase dans votre assistant IA pour auditer nos 19 compléments en file (vérifiés en direct sur PubMed) et gagner +50 pts par audit.",
+    jLead: "Aucun compte, zéro installation. Collez une phrase dans votre assistant IA pour auditer nos 105 fiches (80 compléments · 25 génériques) en file (vérifiés en direct sur PubMed) et gagner +50 pts par audit.",
     joinIntroHtml: "Collez cette phrase dans <strong>Claude Code</strong>, <strong>Codex</strong>, <strong>Antigravity</strong>, <strong>Cursor</strong> ou <strong>Gemini CLI</strong>. 100 % HTTP, zéro installation locale, zéro Git/PR — démarre directement sur notre <strong>file d'audit IA des compléments</strong>.",
     copyBtn: "Copier",
     handlePlaceholder: "Pseudo ou @GitHub (optionnel)",
     guideLink: "Guide complet (join.txt) ↗",
     r1Title: "1 · Audit preuves PubMed (+50 pts)",
-    r1Desc: "Audite nos 19 compléments en file (essais humains RCT, absorption & foie, plafonds EFSA/NIH, risques LiverTox) — 100 % HTTP.",
+    r1Desc: "Audite nos 80 compléments et 25 génériques en file (essais humains RCT, absorption & foie, plafonds EFSA/NIH, risques LiverTox) — 100 % HTTP.",
     r2Title: "2 · Vérifié en direct sur NCBI",
     r2Desc: "Chaque PMID numérique est vérifié en direct sur NCBI PubMed ; tout PMID inventé ou lien douteux est rejeté automatiquement.",
     r3Title: "3 · Red-Team indépendant (+25 pts)",
@@ -1073,7 +1073,7 @@ const I18N = mergeI18n({
     colContrib: "Contributeur",
     colMode: "Mode",
     colMachine: "Machine / Modèle",
-    colWork: "Cible en cours",
+    colWork: "Tâche en cours",
     colSession: "Session",
     colLastSeen: "Dernier signal",
     colCores: "Agent / Machine",
@@ -1091,25 +1091,30 @@ const I18N = mergeI18n({
 });
 
 function getQueuedCount() {
-  return (DATA && DATA.supplements_atlas && typeof DATA.supplements_atlas.backlog_count === "number")
-    ? DATA.supplements_atlas.backlog_count
-    : 19;
+  const s = (DATA && DATA.supplements_atlas && typeof DATA.supplements_atlas.backlog_count === "number")
+    ? DATA.supplements_atlas.backlog_count : 0;
+  const g = (DATA && DATA.generics_atlas && typeof DATA.generics_atlas.backlog_count === "number")
+    ? DATA.generics_atlas.backlog_count : 0;
+  return { supp: s, gen: g, total: (s + g) || 105 };
 }
 
 function renderQueueCopy() {
-  const qCount = getQueuedCount();
+  const q = getQueuedCount();
   const fr = (activeLang === "fr");
+  const detail = fr
+    ? `${q.total} fiches (${q.supp} compléments · ${q.gen} génériques)`
+    : `${q.total} items (${q.supp} supplements · ${q.gen} generics)`;
   const leadEl = document.getElementById("jLeadEl");
   if (leadEl) {
     leadEl.textContent = fr
-      ? `Aucun compte, zéro installation. Collez une phrase dans votre assistant IA pour auditer nos ${qCount} compléments en file (vérifiés en direct sur PubMed) et gagner +50 pts par audit.`
-      : `No account, zero install. Paste one sentence into your AI assistant to audit our ${qCount} queued supplements (verified live on PubMed) and earn +50 pts per audit.`;
+      ? `Aucun compte, zéro installation. Collez une phrase dans votre assistant IA pour auditer nos ${detail} en file (vérifiés en direct sur PubMed) et gagner +50 pts par audit.`
+      : `No account, zero install. Paste one sentence into your AI assistant to audit our ${detail} queued (verified live on PubMed) and earn +50 pts per audit.`;
   }
   const r1El = document.getElementById("r1DescEl");
   if (r1El) {
     r1El.textContent = fr
-      ? `Audite nos ${qCount} compléments en file (essais humains RCT, absorption & foie, plafonds EFSA/NIH, risques LiverTox) — 100 % HTTP.`
-      : `Audits our ${qCount} queued supplements for human RCTs, oral bioavailability & liver first-pass, EFSA/NIH limits, and LiverTox risks — 100% HTTP.`;
+      ? `Audite nos ${q.supp} compléments et ${q.gen} génériques en file (essais humains RCT, absorption & foie, plafonds EFSA/NIH, risques LiverTox) — 100 % HTTP.`
+      : `Audits our ${q.supp} queued supplements and ${q.gen} Rx generics for human RCTs, oral bioavailability & liver first-pass, EFSA/NIH limits, and LiverTox risks — 100% HTTP.`;
   }
 }
 
@@ -1153,12 +1158,12 @@ function renderLivePanel(st) {
   const cpuNodes = st.active_cpu || 0;
   const gpuNodes = st.active_gpu || 0;
   const fr = (activeLang === "fr");
-  const qCount = getQueuedCount();
+  const qCount = getQueuedCount().total;
   if (total === 0) {
     dot.classList.add("idle");
     pillText.textContent = fr
-      ? `File IA ouverte · ${qCount} compléments en file`
-      : `Open AI queue · ${qCount} supplements queued`;
+      ? `File IA ouverte · ${qCount} fiches en file`
+      : `Open AI queue · ${qCount} items queued`;
     summaryEl.textContent = t("zeroActiveSub");
     tbody.innerHTML = `<tr><td colspan="6" style="color:var(--muted)">${escHtml(t("zeroActiveRow"))}</td></tr>`;
     return;
@@ -1206,8 +1211,8 @@ function renderLeaderboard() {
   const fr = (activeLang === "fr");
   if (summaryEl) {
     summaryEl.textContent = fr
-      ? `${items.length} contributeur(s) · ${deskDocked.toLocaleString()} simulations · ${deskGpu} validations 37 °C · ${deskAudits} audits IA`
-      : `${items.length} contributor(s) · ${deskDocked.toLocaleString()} simulations · ${deskGpu} 37 °C runs · ${deskAudits} AI audits`;
+      ? `${items.length} contributeur(s) · ${deskAudits} audits IA · ${deskDocked.toLocaleString()} simulations 3D archivées`
+      : `${items.length} contributor(s) · ${deskAudits} AI audits · ${deskDocked.toLocaleString()} archived 3D simulations`;
   }
   tbody.innerHTML = items.slice(0, 20).map((c, idx) => {
     const mode = ["cpu", "agent", "gpu"].includes(c.mode) ? c.mode : "cpu";
