@@ -787,8 +787,12 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
 
     atlas_path = ROOT_DIR / "state" / "supplements_atlas.json"
     backlog_path = ROOT_DIR / "state" / "supplements_backlog.json"
+    pending_rt_path = ROOT_DIR / "state" / "supplements_pending_redteam.json"
+    generics_path = ROOT_DIR / "state" / "generics_atlas.json"
     supplements_items = json.loads(atlas_path.read_text(encoding="utf-8")) if atlas_path.exists() else []
     supplements_backlog = json.loads(backlog_path.read_text(encoding="utf-8")) if backlog_path.exists() else []
+    supplements_pending_rt = json.loads(pending_rt_path.read_text(encoding="utf-8")) if pending_rt_path.exists() else []
+    generics_items = json.loads(generics_path.read_text(encoding="utf-8")) if generics_path.exists() else []
 
     payload = {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -812,6 +816,9 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
             "backlog_count": len(supplements_backlog),
             "backlog_preview": supplements_backlog[:12],
         },
+        "generics_atlas": {
+            "items": generics_items,
+        },
         "targets": targets_out,
         "receptors": receptors_inline,
         "poses": poses_inline,
@@ -832,6 +839,7 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
         "generated_at_utc": payload["generated_at_utc"],
         "summary": payload["summary"],
         "supplements_atlas": payload["supplements_atlas"],
+        "generics_atlas": payload["generics_atlas"],
         "contributors": payload["contributors"],
     }
     (DOCS_DIR / "site_data_lite.js").write_text(
@@ -957,6 +965,28 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
         repurposing_only=True,
     )
 
+    redteam_supp_tasks = []
+    for staged in supplements_pending_rt:
+        if not isinstance(staged, dict) or not staged.get("id"):
+            continue
+        slug = str(staged["id"])
+        entry_obj = staged.get("entry") or {}
+        redteam_supp_tasks.append({
+            "task_key": f"supplement_red_team:{slug}",
+            "task_type": "supplement_red_team",
+            "target_id": "atlas",
+            "candidate_id": slug,
+            "exclude_node": str(staged.get("author_node") or ""),
+            "staged_entry": entry_obj,
+            "points": 25,
+            "instructions": (
+                f"Independent Red-Team check on proposed Tier {entry_obj.get('tier')} supplement '{entry_obj.get('name_en', slug)}'. "
+                "Reviewer MUST use a different node_name than exclude_node. Verify every PMID against NCBI PubMed, "
+                "challenge overhyped efficacy claims, confirm EFSA/NIH upper limits & LiverTox risk, and submit verdict: "
+                "APPROVE | DOWNGRADE_TIER_2 | DOWNGRADE_TIER_3 | REJECT."
+            ),
+        })
+
     supp_tasks = []
     for supp_name in supplements_backlog[:15]:
         slug = "".join(ch.lower() if ch.isalnum() else "_" for ch in supp_name).strip("_")
@@ -970,21 +1000,24 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
             "supplement_name": supp_name,
             "points": 50,
             "instructions": (
-                f"Audit human evidence for '{supp_name}' as an aging/health supplement: "
-                "verify peer-reviewed human RCTs/meta-analyses (exact PMIDs only, never guess), "
-                "oral bioavailability & gut/liver first-pass metabolism (best absorbed form), "
-                "EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions, "
-                "and assign Tier 1 (Vitamin D standard), Tier 2 (Promising human), "
-                "Tier 3 (Preclinical/hype/liver-blocked), or Tier 4 (Caution/avoid)."
+                f"Audit human evidence for '{supp_name}' as an aging/health supplement. "
+                "Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY — every PMID is auto-checked live and hallucinated PMIDs are rejected), "
+                "oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. "
+                "Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). "
+                "Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), "
+                "name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, "
+                "safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), "
+                "refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
             ),
         })
-    tasks_out = supp_tasks + tasks_out
+    tasks_out = redteam_supp_tasks + supp_tasks + tasks_out
 
     next_tasks_payload = {
         "generated_at_utc": payload["generated_at_utc"],
         "total_tasks": len(tasks_out),
         "autobalance": autobalance_summary,
         "tier_counts": {
+            "supplement_red_team": len(redteam_supp_tasks),
             "supplement_evidence_audit": len(supp_tasks),
             "primary_audit": sum(1 for x in tasks_out if x["task_type"] == "primary_audit"),
             "target_peer_review": sum(1 for x in tasks_out if x["task_type"] == "target_peer_review"),

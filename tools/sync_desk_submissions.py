@@ -38,6 +38,7 @@ from desk_client import (
 )
 from dock_core import ORGANIC_ELEMENTS, standardize_and_profile
 from enrich_finalists import enrich_finalists
+from ingest_supplements import ingest_supplement_reports
 from prepare_library import _NON_EDIBLE_DYE_RE
 from verify_candidate import is_clinical_repurposing_phase, verify_candidate
 
@@ -809,6 +810,13 @@ def main() -> None:
         finalists_enriched = 0
     audits_merged = _merge_pending_audits(known_ids)
     reports_merged = _merge_pending_task_reports()
+    supp_ingest = ingest_supplement_reports(
+        DOSSIERS_DIR / "reports",
+        STATE_DIR / "supplements_atlas.json",
+        STATE_DIR / "supplements_backlog.json",
+        STATE_DIR / "supplements_pending_redteam.json",
+        STATE_DIR / "supplements_processed_reports.json",
+    )
     otc_ingested = _ingest_otc_expansion_reports()
     policy_updated, autobalance_plan, new_nt_sig = _apply_autobalance_policy_updates()
     queue_shifted = bool(new_nt_sig and new_nt_sig != old_nt_sig)
@@ -820,6 +828,7 @@ def main() -> None:
         or finalists_enriched > 0
         or audits_merged > 0
         or reports_merged > 0
+        or supp_ingest.get("changed", 0) > 0
         or otc_ingested > 0
         or policy_updated > 0
         or queue_shifted
@@ -840,6 +849,7 @@ def main() -> None:
                 "finalists_enriched": finalists_enriched,
                 "audits_merged": audits_merged,
                 "reports_merged": reports_merged,
+                "supplements_ingested": supp_ingest,
                 "otc_ingested": otc_ingested,
                 "policy_updated": policy_updated,
                 "queue_shifted": queue_shifted,

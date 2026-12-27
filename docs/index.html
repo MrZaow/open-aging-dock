@@ -409,7 +409,7 @@
     .join-options.open { display:flex; }
     .handle-input { background:var(--surface); border:1px solid var(--border-strong); color:var(--text); border-radius:8px; padding:8px 12px; font-size:14px; min-width:210px; flex:0 1 260px; }
     .handle-input:focus { outline:none; border-color:var(--accent); background:var(--card); }
-    .opt-select { appearance:none; -webkit-appearance:none; background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23374151' d='M2.5 4.25L6 7.75l3.5-3.5'/%3E%3C/svg%3E") no-repeat right 10px center; border:1px solid var(--border-strong); color:var(--text); border-radius:8px; padding:6px 30px 6px 12px; min-width:160px; font-size:13.5px; font-weight:600; cursor:pointer; white-space:nowrap; flex-shrink:0; height:36px; line-height:1.2; }
+    .opt-select { background:var(--surface); border:1px solid var(--border-strong); color:var(--text); border-radius:8px; padding:6px 12px; min-width:170px; font-size:13.5px; font-weight:600; cursor:pointer; white-space:nowrap; flex-shrink:0; height:36px; line-height:1.2; }
     .os-switch { background:none; border:0; color:var(--accent-dark); cursor:pointer; font-size:13.5px; font-weight:600; padding:0; text-decoration:underline; }
     .reassure-3 { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; margin-bottom:24px; }
     .trust-strip { font-size:13.5px; color:var(--muted); background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:12px 16px; margin:0 0 32px; line-height:1.55; }
@@ -471,6 +471,17 @@
     .supp-ref-link { font-family:var(--mono); font-size:12px; color:var(--indigo); background:var(--indigo-soft); border:1px solid var(--indigo-border); padding:3px 9px; border-radius:6px; text-decoration:none; max-width:100%; overflow-wrap:anywhere; }
     .supp-ref-link:hover { text-decoration:underline; }
     .supp-empty { grid-column:1 / -1; text-align:center; padding:32px 18px; color:var(--muted); background:var(--surface); border:1px dashed var(--border-strong); border-radius:14px; font-size:14.5px; }
+    .supp-more-bar { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:10px; margin-top:20px; }
+    .atlas-switch { display:inline-flex; align-items:center; gap:4px; background:var(--surface-alt); border:1px solid var(--border); border-radius:12px; padding:4px; margin:0 auto 14px; max-width:100%; flex-wrap:wrap; justify-content:center; }
+    .atlas-switch-wrap { display:flex; justify-content:center; }
+    .atlas-tab { display:inline-flex; align-items:center; gap:7px; border:0; background:transparent; color:var(--text-2); font-family:inherit; font-size:14px; font-weight:600; padding:8px 15px; border-radius:9px; cursor:pointer; transition:all .15s; white-space:nowrap; }
+    .atlas-tab:hover { color:var(--text); }
+    .atlas-tab.active { background:var(--card); color:var(--accent-dark); box-shadow:0 1px 4px rgba(17,24,39,.09); }
+    .atlas-tab-count { font-family:var(--mono); font-size:11.5px; font-weight:700; padding:2px 7px; border-radius:999px; background:var(--surface); border:1px solid var(--border); color:var(--muted); }
+    .atlas-tab.active .atlas-tab-count { background:var(--accent-soft); border-color:var(--accent-border); color:var(--accent-hover); }
+    .rx-banner { background:var(--warn-soft); border:1px solid var(--warn-border); border-left:3px solid var(--warn); border-radius:12px; padding:13px 16px; margin:0 0 14px; font-size:13.5px; line-height:1.5; color:var(--text); }
+    .rx-pill { font-family:var(--mono); font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; padding:2px 7px; border-radius:999px; background:var(--indigo-soft); color:var(--indigo); border:1px solid var(--indigo-border); }
+    .supp-pill-row { display:flex; align-items:center; gap:6px; flex-shrink:0; }
 
     .disclaimer-banner { margin-top:28px; background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--border-strong); border-radius:12px; padding:14px 18px; font-size:13.5px; line-height:1.55; color:var(--text-2); }
     .guide-head-bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin:20px 0 10px; font-size:13.5px; color:var(--muted); }
@@ -604,6 +615,19 @@
     </div>
 
     <section id="guide" style="scroll-margin-top:84px">
+      <div class="atlas-switch-wrap">
+        <div class="atlas-switch" id="atlasSwitch" role="tablist" aria-label="Evidence track">
+          <button type="button" class="atlas-tab active" role="tab" aria-selected="true" data-mode="supplements" onclick="setAtlasMode('supplements')">
+            <span data-i18n="tabSupps">Supplements (OTC)</span>
+            <span class="atlas-tab-count" id="tabCntSupps">44</span>
+          </button>
+          <button type="button" class="atlas-tab" role="tab" aria-selected="false" data-mode="generics" onclick="setAtlasMode('generics')">
+            <span data-i18n="tabGenerics">Generics (Rx · Doctor Info)</span>
+            <span class="atlas-tab-count" id="tabCntGenerics">14</span>
+          </button>
+        </div>
+      </div>
+      <div class="rx-banner" id="rxBanner" style="display:none" data-i18n-html="rxBannerHtml"></div>
       <div class="guide-head-bar">
         <span data-i18n="guideFilterHint">Click a tier to filter</span>
         <a class="sec-link" href="method.html" data-i18n="howWeGrade">How we grade (4 criteria) →</a>
@@ -614,32 +638,32 @@
             <span class="tier-pill t1" data-i18n="t1Badge">Tier 1</span>
             <span class="tier-count" id="cntTier1">–</span>
           </div>
-          <div class="tier-title" data-i18n="t1Title">Vitamin D Standard</div>
-          <div class="tier-desc" data-i18n="t1Desc">Strong human RCTs, clear absorption &amp; long-term safety.</div>
+          <div class="tier-title" id="tierTitle1" data-i18n="t1Title">Vitamin D Standard</div>
+          <div class="tier-desc" id="tierDesc1" data-i18n="t1Desc">Strong human RCTs, clear absorption &amp; long-term safety.</div>
         </button>
         <button type="button" class="tier-card t2" data-tier="2" onclick="toggleTier(2)">
           <div class="tier-top">
             <span class="tier-pill t2" data-i18n="t2Badge">Tier 2</span>
             <span class="tier-count" id="cntTier2">–</span>
           </div>
-          <div class="tier-title" data-i18n="t2Title">Promising in Humans</div>
-          <div class="tier-desc" data-i18n="t2Desc">Positive human trials, smaller cohorts or specific profiles.</div>
+          <div class="tier-title" id="tierTitle2" data-i18n="t2Title">Promising in Humans</div>
+          <div class="tier-desc" id="tierDesc2" data-i18n="t2Desc">Positive human trials, smaller cohorts or specific profiles.</div>
         </button>
         <button type="button" class="tier-card t3" data-tier="3" onclick="toggleTier(3)">
           <div class="tier-top">
             <span class="tier-pill t3" data-i18n="t3Badge">Tier 3</span>
             <span class="tier-count" id="cntTier3">–</span>
           </div>
-          <div class="tier-title" data-i18n="t3Title">Preclinical / Hype</div>
-          <div class="tier-desc" data-i18n="t3Desc">Compelling in animals or 3D, blocked by liver or weak RCTs.</div>
+          <div class="tier-title" id="tierTitle3" data-i18n="t3Title">Preclinical / Hype</div>
+          <div class="tier-desc" id="tierDesc3" data-i18n="t3Desc">Compelling in animals or 3D, blocked by liver or weak RCTs.</div>
         </button>
         <button type="button" class="tier-card t4" data-tier="4" onclick="toggleTier(4)">
           <div class="tier-top">
             <span class="tier-pill t4" data-i18n="t4Badge">Tier 4</span>
             <span class="tier-count" id="cntTier4">–</span>
           </div>
-          <div class="tier-title" data-i18n="t4Title">Caution / Avoid</div>
-          <div class="tier-desc" data-i18n="t4Desc">Liver injury signals, hormones, or drug-interaction hazards.</div>
+          <div class="tier-title" id="tierTitle4" data-i18n="t4Title">Caution / Avoid</div>
+          <div class="tier-desc" id="tierDesc4" data-i18n="t4Desc">Liver injury signals, hormones, or drug-interaction hazards.</div>
         </button>
       </div>
 
@@ -652,11 +676,12 @@
           <button type="button" class="f-pill" data-cat="cells" onclick="setCat('cells')" data-i18n="catCells">Cells &amp; NAD+</button>
           <button type="button" class="f-pill" data-cat="inflammation" onclick="setCat('inflammation')" data-i18n="catInflam">Immunity &amp; Skin</button>
         </div>
-        <input type="search" class="supp-search" id="suppSearch" oninput="renderSupplements()" data-i18n-placeholder="searchPh" placeholder="Search a supplement…" aria-label="Search supplements" />
+        <input type="search" class="supp-search" id="suppSearch" oninput="onSuppSearch()" data-i18n-placeholder="searchPh" placeholder="Search a supplement…" aria-label="Search supplements" />
       </div>
 
       <div id="suppMetaBar" class="sub" style="margin:-6px 0 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"></div>
       <div class="supp-grid" id="suppGrid"></div>
+      <div class="supp-more-bar" id="suppMoreBar"></div>
     </section>
 
     <div class="disclaimer-banner" data-i18n-html="disclaimerHtml">
@@ -1045,6 +1070,21 @@ const I18N = mergeI18n({
     t4Badge: "Tier 4",
     t4Title: "Caution / Avoid",
     t4Desc: "Liver injury signals, hormones, or drug-interaction hazards.",
+    tabSupps: "Supplements (OTC)",
+    tabGenerics: "Generics (Rx · Doctor Info)",
+    rxBannerHtml: "<strong>Prescription-only clinical evidence (information for physician discussion):</strong> These off-patent drugs are <strong>never self-medication</strong>. Listed regimens reflect published clinical trials only — never personal prescriptions. Always discuss risks, off-label status, and lab monitoring (eGFR, lipids, HbA1c, B12, potassium) with your doctor.",
+    rxT1Title: "Hard Human Outcomes",
+    rxT1Desc: "Proven CV, kidney, or mortality benefit in large RCTs for target risk profiles.",
+    rxT2Title: "Promising / Off-Label",
+    rxT2Desc: "Positive clinical or metabolic signals; aging use in healthy adults unproven.",
+    rxT3Title: "Mouse Hype / Early",
+    rxT3Desc: "Famous preclinical lifespan hits with small or pending human longevity RCTs.",
+    rxT4Title: "Unfavorable Balance",
+    rxT4Desc: "Weak benefit vs bleeding, endocrine, or metabolic harms in healthy aging.",
+    lblRxProfile: "Studied profile:",
+    lblRxDose: "Trial regimen (info only):",
+    lblRxSafety: "Medical monitoring & risks:",
+    searchPhRx: "Search a generic drug…",
     catAll: "All",
     catMuscle: "Muscle & Energy",
     catCardio: "Heart & Metabolism",
@@ -1097,6 +1137,21 @@ const I18N = mergeI18n({
     t4Badge: "Niveau 4",
     t4Title: "Prudence / À éviter",
     t4Desc: "Alertes hépatiques, hormones actives ou interactions lourdes.",
+    tabSupps: "Compléments (OTC)",
+    tabGenerics: "Génériques (Ordonnance · Info médecin)",
+    rxBannerHtml: "<strong>Médicaments sur ordonnance uniquement (synthèse pour discussion médicale) :</strong> Ces génériques hors brevet ne sont <strong>jamais de l'automédication</strong>. Les schémas indiqués reflètent uniquement les essais cliniques publiés — jamais une posologie conseillée. Parlez-en toujours à votre médecin (statut hors-AMM et bilans sanguins : DFGe, lipides, HbA1c, B12, potassium).",
+    rxT1Title: "Preuves cliniques dures",
+    rxT1Desc: "Bénéfice prouvé (CV, reins, mortalité) dans de grands RCT chez les profils ciblés.",
+    rxT2Title: "Prometteur / Hors-AMM",
+    rxT2Desc: "Signaux cliniques encourageants ; bénéfice longévité chez l'adulte sain non prouvé.",
+    rxT3Title: "Hype souris / Précoce",
+    rxT3Desc: "Célèbres chez la souris (ITP), essais humains longévité encore absents ou pilotes.",
+    rxT4Title: "Balance défavorable",
+    rxT4Desc: "Bénéfice faible face aux hémorragies, risques hormonaux ou métaboliques.",
+    lblRxProfile: "Profil étudié :",
+    lblRxDose: "Schéma observé en essai :",
+    lblRxSafety: "Suivi médical & risques :",
+    searchPhRx: "Rechercher un générique…",
     catAll: "Tous",
     catMuscle: "Muscle & Énergie",
     catCardio: "Cœur & Métabolisme",
@@ -1126,18 +1181,84 @@ const I18N = mergeI18n({
   }
 });
 
+let activeAtlas = "supplements";
 let selectedTier = 0;
 let selectedCat = "all";
+const PAGE_STEP = 12;
+let visibleLimit = PAGE_STEP;
 let lastLiveStatus = null;
 
-function atlasItems() {
+function suppItems() {
   return (DATA && DATA.supplements_atlas && Array.isArray(DATA.supplements_atlas.items))
     ? DATA.supplements_atlas.items
     : [];
 }
 
+function genericItems() {
+  return (DATA && DATA.generics_atlas && Array.isArray(DATA.generics_atlas.items))
+    ? DATA.generics_atlas.items
+    : [];
+}
+
+function atlasItems() {
+  return activeAtlas === "generics" ? genericItems() : suppItems();
+}
+
+function setAtlasMode(mode) {
+  activeAtlas = (mode === "generics") ? "generics" : "supplements";
+  selectedTier = 0;
+  selectedCat = "all";
+  visibleLimit = PAGE_STEP;
+  const sEl = document.getElementById("suppSearch");
+  if (sEl) sEl.value = "";
+  document.querySelectorAll("#atlasSwitch .atlas-tab").forEach(btn => {
+    const isAct = btn.dataset.mode === activeAtlas;
+    btn.classList.toggle("active", isAct);
+    btn.setAttribute("aria-selected", isAct ? "true" : "false");
+  });
+  document.querySelectorAll("#tierGrid .tier-card").forEach(btn => btn.classList.remove("active"));
+  document.querySelectorAll("#catPills .f-pill").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.cat === "all");
+  });
+  const rxBanner = document.getElementById("rxBanner");
+  if (rxBanner) rxBanner.style.display = (activeAtlas === "generics") ? "" : "none";
+  const qStrip = document.getElementById("suppQueueStrip");
+  if (qStrip) qStrip.style.display = (activeAtlas === "supplements") ? "" : "none";
+  syncTierCopy();
+  syncSearchAria();
+  renderTierCounts();
+  renderSupplements();
+}
+
+function syncTierCopy() {
+  const dict = I18N[activeLang] || I18N.en;
+  const isRx = activeAtlas === "generics";
+  [1, 2, 3, 4].forEach(t => {
+    const tEl = document.getElementById("tierTitle" + t);
+    const dEl = document.getElementById("tierDesc" + t);
+    if (tEl) tEl.textContent = isRx ? dict[`rxT${t}Title`] : dict[`t${t}Title`];
+    if (dEl) dEl.textContent = isRx ? dict[`rxT${t}Desc`] : dict[`t${t}Desc`];
+  });
+}
+
+function onSuppSearch() {
+  visibleLimit = PAGE_STEP;
+  renderSupplements();
+}
+
+function showMoreSupps() {
+  visibleLimit += PAGE_STEP;
+  renderSupplements();
+}
+
+function showAllSupps() {
+  visibleLimit = 9999;
+  renderSupplements();
+}
+
 function toggleTier(t) {
   selectedTier = (selectedTier === t) ? 0 : t;
+  visibleLimit = PAGE_STEP;
   document.querySelectorAll("#tierGrid .tier-card").forEach(btn => {
     btn.classList.toggle("active", Number(btn.dataset.tier) === selectedTier);
   });
@@ -1146,6 +1267,7 @@ function toggleTier(t) {
 
 function setCat(c) {
   selectedCat = c;
+  visibleLimit = PAGE_STEP;
   document.querySelectorAll("#catPills .f-pill").forEach(btn => {
     btn.classList.toggle("active", btn.dataset.cat === selectedCat);
   });
@@ -1153,6 +1275,13 @@ function setCat(c) {
 }
 
 function renderTierCounts() {
+  const sAll = suppItems();
+  const gAll = genericItems();
+  const tsEl = document.getElementById("tabCntSupps");
+  const tgEl = document.getElementById("tabCntGenerics");
+  if (tsEl) tsEl.textContent = String(sAll.length);
+  if (tgEl) tgEl.textContent = String(gAll.length);
+
   const items = atlasItems();
   const counts = { 1: 0, 2: 0, 3: 0, 4: 0 };
   items.forEach(it => {
@@ -1166,14 +1295,15 @@ function renderTierCounts() {
   const badge = document.getElementById("liveBadgeText");
   if (badge && !lastLiveStatus) {
     badge.textContent = activeLang === "fr"
-      ? `${items.length} compléments audités · ${qCount} en file IA`
-      : `${items.length} supplements audited · ${qCount} queued`;
+      ? `${sAll.length} compléments audités · ${qCount} en file IA`
+      : `${sAll.length} supplements audited · ${qCount} queued`;
   }
 }
 
 function resetFilters() {
   selectedTier = 0;
   selectedCat = "all";
+  visibleLimit = PAGE_STEP;
   const sEl = document.getElementById("suppSearch");
   if (sEl) sEl.value = "";
   document.querySelectorAll("#tierGrid .tier-card").forEach(btn => btn.classList.remove("active"));
@@ -1186,9 +1316,11 @@ function resetFilters() {
 function renderSupplements() {
   const grid = document.getElementById("suppGrid");
   const metaBar = document.getElementById("suppMetaBar");
+  const moreBar = document.getElementById("suppMoreBar");
   if (!grid) return;
   const dict = I18N[activeLang] || I18N.en;
   const fr = activeLang === "fr";
+  const isRx = activeAtlas === "generics";
   const allItems = atlasItems();
   const q = (document.getElementById("suppSearch")?.value || "").trim().toLowerCase();
 
@@ -1213,11 +1345,15 @@ function renderSupplements() {
     })
     .sort((a, b) => (a.tier - b.tier) || String(fr ? a.name_fr : a.name_en).localeCompare(String(fr ? b.name_fr : b.name_en)));
 
+  const shown = filtered.slice(0, visibleLimit);
   const isFiltered = !!(selectedTier || selectedCat !== "all" || q);
   if (metaBar) {
+    const suffix = isFiltered
+      ? (fr ? ` (sur ${allItems.length} au total)` : ` (of ${allItems.length} total)`)
+      : "";
     const countTxt = fr
-      ? `Affichage : <strong>${filtered.length}</strong> sur ${allItems.length}`
-      : `Showing: <strong>${filtered.length}</strong> of ${allItems.length}`;
+      ? `Affichage : <strong>${shown.length}</strong> sur ${filtered.length}${suffix}`
+      : `Showing: <strong>${shown.length}</strong> of ${filtered.length}${suffix}`;
     const resetBtn = isFiltered
       ? `<button type="button" class="link-btn" onclick="resetFilters()" style="background:none;border:0;color:var(--accent-dark);font-weight:600;font-size:13.5px;cursor:pointer;padding:0;text-decoration:underline">${escHtml(dict.lblReset)}</button>`
       : "";
@@ -1226,10 +1362,15 @@ function renderSupplements() {
 
   if (!filtered.length) {
     grid.innerHTML = `<div class="supp-empty">${escHtml(dict.lblNoMatch)}</div>`;
+    if (moreBar) moreBar.innerHTML = "";
     return;
   }
 
-  grid.innerHTML = filtered.map(it => {
+  const lblProfile = isRx ? dict.lblRxProfile : dict.lblProfile;
+  const lblDose = isRx ? dict.lblRxDose : dict.lblDose;
+  const lblSafety = isRx ? dict.lblRxSafety : dict.lblSafety;
+
+  grid.innerHTML = shown.map(it => {
     const name = fr ? it.name_fr : it.name_en;
     const sub = fr ? it.subtitle_fr : it.subtitle_en;
     const verdict = fr ? it.verdict_fr : it.verdict_en;
@@ -1250,6 +1391,7 @@ function renderSupplements() {
     const oadChip = it.oad_link
       ? `<a class="supp-oad-chip" href="${escHtml(it.oad_link)}">${escHtml(oadBadge || "OpenAgingLab 3D")} →</a>`
       : "";
+    const rxBadge = it.rx_only ? `<span class="rx-pill">Rx</span>` : "";
 
     return `
       <article class="supp-card">
@@ -1258,14 +1400,14 @@ function renderSupplements() {
             <h3 class="supp-name">${escHtml(name)}</h3>
             <div class="supp-sub">${escHtml(sub)}</div>
           </div>
-          <span class="tier-pill ${tCls}" style="flex-shrink:0">${escHtml(tierLabels[it.tier] || "")}</span>
+          <div class="supp-pill-row">${rxBadge}<span class="tier-pill ${tCls}">${escHtml(tierLabels[it.tier] || "")}</span></div>
         </div>
         ${oadChip}
         <p class="supp-verdict">${escHtml(verdict)}</p>
         <div class="supp-kv">
-          <div><strong>${escHtml(dict.lblProfile)}</strong> ${escHtml(profile)}</div>
-          <div><strong>${escHtml(dict.lblDose)}</strong> ${escHtml(dose)}</div>
-          <div><strong>${escHtml(dict.lblSafety)}</strong> ${escHtml(safety)}</div>
+          <div><strong>${escHtml(lblProfile)}</strong> ${escHtml(profile)}</div>
+          <div><strong>${escHtml(lblDose)}</strong> ${escHtml(dose)}</div>
+          <div><strong>${escHtml(lblSafety)}</strong> ${escHtml(safety)}</div>
         </div>
         <details class="ed-accordion" style="margin-top:auto">
           <summary>${escHtml(dict.accMore)}</summary>
@@ -1278,6 +1420,20 @@ function renderSupplements() {
       </article>
     `;
   }).join("");
+
+  if (moreBar) {
+    const remaining = filtered.length - shown.length;
+    if (remaining > 0) {
+      const nextBatch = Math.min(PAGE_STEP, remaining);
+      const moreTxt = fr
+        ? `Afficher ${nextBatch} de plus (${shown.length} / ${filtered.length}) ↓`
+        : `Show ${nextBatch} more (${shown.length} / ${filtered.length}) ↓`;
+      const allTxt = fr ? `Tout afficher (${filtered.length})` : `Show all (${filtered.length})`;
+      moreBar.innerHTML = `<button type="button" class="btn-secondary" onclick="showMoreSupps()">${escHtml(moreTxt)}</button><button type="button" class="btn-mini" onclick="showAllSupps()">${escHtml(allTxt)}</button>`;
+    } else {
+      moreBar.innerHTML = "";
+    }
+  }
 }
 
 const BACKLOG_FR_MAP = {
@@ -1408,10 +1564,18 @@ async function refreshLiveStatus() {
 
 function syncSearchAria() {
   const sEl = document.getElementById("suppSearch");
-  if (sEl) sEl.setAttribute("aria-label", activeLang === "fr" ? "Rechercher un complément" : "Search supplements");
+  const dict = I18N[activeLang] || I18N.en;
+  const isRx = activeAtlas === "generics";
+  if (sEl) {
+    sEl.placeholder = isRx ? dict.searchPhRx : dict.searchPh;
+    sEl.setAttribute("aria-label", isRx
+      ? (activeLang === "fr" ? "Rechercher un générique" : "Search generic drugs")
+      : (activeLang === "fr" ? "Rechercher un complément" : "Search supplements"));
+  }
 }
 
 function onLangChanged() {
+  syncTierCopy();
   syncSearchAria();
   renderTierCounts();
   renderSupplements();

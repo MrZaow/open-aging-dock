@@ -408,7 +408,7 @@
     .join-options.open { display:flex; }
     .handle-input { background:var(--surface); border:1px solid var(--border-strong); color:var(--text); border-radius:8px; padding:8px 12px; font-size:14px; min-width:210px; flex:0 1 260px; }
     .handle-input:focus { outline:none; border-color:var(--accent); background:var(--card); }
-    .opt-select { appearance:none; -webkit-appearance:none; background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23374151' d='M2.5 4.25L6 7.75l3.5-3.5'/%3E%3C/svg%3E") no-repeat right 10px center; border:1px solid var(--border-strong); color:var(--text); border-radius:8px; padding:6px 30px 6px 12px; min-width:160px; font-size:13.5px; font-weight:600; cursor:pointer; white-space:nowrap; flex-shrink:0; height:36px; line-height:1.2; }
+    .opt-select { background:var(--surface); border:1px solid var(--border-strong); color:var(--text); border-radius:8px; padding:6px 12px; min-width:170px; font-size:13.5px; font-weight:600; cursor:pointer; white-space:nowrap; flex-shrink:0; height:36px; line-height:1.2; }
     .os-switch { background:none; border:0; color:var(--accent-dark); cursor:pointer; font-size:13.5px; font-weight:600; padding:0; text-decoration:underline; }
     .reassure-3 { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; margin-bottom:24px; }
     .trust-strip { font-size:13.5px; color:var(--muted); background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:12px 16px; margin:0 0 32px; line-height:1.55; }
@@ -470,6 +470,17 @@
     .supp-ref-link { font-family:var(--mono); font-size:12px; color:var(--indigo); background:var(--indigo-soft); border:1px solid var(--indigo-border); padding:3px 9px; border-radius:6px; text-decoration:none; max-width:100%; overflow-wrap:anywhere; }
     .supp-ref-link:hover { text-decoration:underline; }
     .supp-empty { grid-column:1 / -1; text-align:center; padding:32px 18px; color:var(--muted); background:var(--surface); border:1px dashed var(--border-strong); border-radius:14px; font-size:14.5px; }
+    .supp-more-bar { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:10px; margin-top:20px; }
+    .atlas-switch { display:inline-flex; align-items:center; gap:4px; background:var(--surface-alt); border:1px solid var(--border); border-radius:12px; padding:4px; margin:0 auto 14px; max-width:100%; flex-wrap:wrap; justify-content:center; }
+    .atlas-switch-wrap { display:flex; justify-content:center; }
+    .atlas-tab { display:inline-flex; align-items:center; gap:7px; border:0; background:transparent; color:var(--text-2); font-family:inherit; font-size:14px; font-weight:600; padding:8px 15px; border-radius:9px; cursor:pointer; transition:all .15s; white-space:nowrap; }
+    .atlas-tab:hover { color:var(--text); }
+    .atlas-tab.active { background:var(--card); color:var(--accent-dark); box-shadow:0 1px 4px rgba(17,24,39,.09); }
+    .atlas-tab-count { font-family:var(--mono); font-size:11.5px; font-weight:700; padding:2px 7px; border-radius:999px; background:var(--surface); border:1px solid var(--border); color:var(--muted); }
+    .atlas-tab.active .atlas-tab-count { background:var(--accent-soft); border-color:var(--accent-border); color:var(--accent-hover); }
+    .rx-banner { background:var(--warn-soft); border:1px solid var(--warn-border); border-left:3px solid var(--warn); border-radius:12px; padding:13px 16px; margin:0 0 14px; font-size:13.5px; line-height:1.5; color:var(--text); }
+    .rx-pill { font-family:var(--mono); font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; padding:2px 7px; border-radius:999px; background:var(--indigo-soft); color:var(--indigo); border:1px solid var(--indigo-border); }
+    .supp-pill-row { display:flex; align-items:center; gap:6px; flex-shrink:0; }
 
     .disclaimer-banner { margin-top:28px; background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--border-strong); border-radius:12px; padding:14px 18px; font-size:13.5px; line-height:1.55; color:var(--text-2); }
     .guide-head-bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin:20px 0 10px; font-size:13.5px; color:var(--muted); }
