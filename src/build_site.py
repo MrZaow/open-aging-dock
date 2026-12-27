@@ -785,6 +785,11 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
         t["top_clinical"] = top_clin
         t["milestone_stage"] = m_stage
 
+    atlas_path = ROOT_DIR / "state" / "supplements_atlas.json"
+    backlog_path = ROOT_DIR / "state" / "supplements_backlog.json"
+    supplements_items = json.loads(atlas_path.read_text(encoding="utf-8")) if atlas_path.exists() else []
+    supplements_backlog = json.loads(backlog_path.read_text(encoding="utf-8")) if backlog_path.exists() else []
+
     payload = {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "summary": {
@@ -802,6 +807,11 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
         },
         "repurposing": repurposing_stats,
         "autobalance": autobalance_summary,
+        "supplements_atlas": {
+            "items": supplements_items,
+            "backlog_count": len(supplements_backlog),
+            "backlog_preview": supplements_backlog[:12],
+        },
         "targets": targets_out,
         "receptors": receptors_inline,
         "poses": poses_inline,
@@ -905,11 +915,35 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
         repurposing_only=True,
     )
 
+    supp_tasks = []
+    for supp_name in supplements_backlog[:15]:
+        slug = "".join(ch.lower() if ch.isalnum() else "_" for ch in supp_name).strip("_")
+        while "__" in slug:
+            slug = slug.replace("__", "_")
+        supp_tasks.append({
+            "task_key": f"supplement_audit:{slug}",
+            "task_type": "supplement_evidence_audit",
+            "target_id": "atlas",
+            "candidate_id": slug,
+            "supplement_name": supp_name,
+            "points": 50,
+            "instructions": (
+                f"Audit human evidence for '{supp_name}' as an aging/health supplement: "
+                "verify peer-reviewed human RCTs/meta-analyses (exact PMIDs only, never guess), "
+                "oral bioavailability & gut/liver first-pass metabolism (best absorbed form), "
+                "EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions, "
+                "and assign Tier 1 (Vitamin D standard), Tier 2 (Promising human), "
+                "Tier 3 (Preclinical/hype/liver-blocked), or Tier 4 (Caution/avoid)."
+            ),
+        })
+    tasks_out = supp_tasks + tasks_out
+
     next_tasks_payload = {
         "generated_at_utc": payload["generated_at_utc"],
         "total_tasks": len(tasks_out),
         "autobalance": autobalance_summary,
         "tier_counts": {
+            "supplement_evidence_audit": len(supp_tasks),
             "primary_audit": sum(1 for x in tasks_out if x["task_type"] == "primary_audit"),
             "target_peer_review": sum(1 for x in tasks_out if x["task_type"] == "target_peer_review"),
             "target_proposal": sum(1 for x in tasks_out if x["task_type"] == "target_proposal"),

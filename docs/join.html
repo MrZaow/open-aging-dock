@@ -430,6 +430,52 @@
     .modal-body ul { padding-left:20px; margin:6px 0; }
     .modal-body a { color:var(--accent-dark); }
 
+    /* Supplements Evidence Atlas (New Homepage) */
+    .tier-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:12px; margin:26px 0 22px; }
+    .tier-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px 16px 15px; text-align:left; cursor:pointer; display:flex; flex-direction:column; gap:6px; transition:border-color .15s, box-shadow .15s, background .15s; font-family:inherit; color:inherit; }
+    .tier-card:hover { border-color:var(--border-strong); box-shadow:0 4px 16px rgba(17,24,39,.05); }
+    .tier-card.t1.active { border-color:var(--accent); background:var(--accent-soft); }
+    .tier-card.t2.active { border-color:#3B82F6; background:#EFF6FF; }
+    .tier-card.t3.active { border-color:#D97706; background:var(--warn-soft); }
+    .tier-card.t4.active { border-color:#DC2626; background:var(--bad-soft); }
+    .tier-top { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .tier-pill { font-family:var(--mono); font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; padding:3px 9px; border-radius:999px; }
+    .tier-pill.t1 { background:var(--accent-soft); color:var(--accent-hover); border:1px solid var(--accent-border); }
+    .tier-pill.t2 { background:#EFF6FF; color:#1D4ED8; border:1px solid #BFDBFE; }
+    .tier-pill.t3 { background:var(--warn-soft); color:var(--warn); border:1px solid var(--warn-border); }
+    .tier-pill.t4 { background:var(--bad-soft); color:var(--bad); border:1px solid var(--bad-border); }
+    .tier-count { font-family:var(--serif); font-size:26px; font-weight:500; color:var(--text); line-height:1; font-variant-numeric:tabular-nums; }
+    .tier-title { font-size:14.5px; font-weight:700; color:var(--text); line-height:1.25; }
+    .tier-desc { font-size:12.5px; color:var(--text-2); line-height:1.4; }
+
+    .supp-controls { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:18px; }
+    .supp-controls .filter-pills { margin-bottom:0; }
+    .supp-search { width:260px; max-width:100%; padding:8px 14px; border:1px solid var(--border-strong); border-radius:10px; font-family:inherit; font-size:14px; color:var(--text); background:#FFFFFF; outline:none; transition:border-color .15s, box-shadow .15s; }
+    .supp-search:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(5,150,105,.12); }
+
+    .supp-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:16px; }
+    .supp-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px 22px; display:flex; flex-direction:column; gap:12px; transition:border-color .15s, box-shadow .15s; }
+    .supp-card:hover { border-color:var(--border-strong); box-shadow:0 4px 18px rgba(17,24,39,.04); }
+    .supp-head { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+    .supp-name { margin:0; font-family:var(--serif); font-size:23px; font-weight:500; color:var(--text); line-height:1.15; }
+    .supp-sub { font-size:13px; color:var(--muted); margin-top:4px; line-height:1.35; }
+    .supp-verdict { margin:0; font-size:14.5px; font-weight:600; color:var(--text); line-height:1.45; }
+    .supp-kv { display:flex; flex-direction:column; gap:7px; background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:11px 13px; font-size:13.5px; line-height:1.48; color:var(--text-2); }
+    .supp-kv div strong { color:var(--text); font-weight:600; }
+    .supp-oad-chip { display:inline-flex; align-items:center; gap:6px; align-self:flex-start; background:var(--accent-soft); border:1px solid var(--accent-border); color:var(--accent-hover); font-size:12px; font-weight:600; padding:4px 10px; border-radius:999px; text-decoration:none; }
+    .supp-oad-chip:hover { background:#D1FAE5; }
+    .supp-refs { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+    .supp-ref-link { font-family:var(--mono); font-size:12px; color:var(--indigo); background:var(--indigo-soft); border:1px solid var(--indigo-border); padding:3px 9px; border-radius:6px; text-decoration:none; }
+    .supp-ref-link:hover { text-decoration:underline; }
+    .supp-empty { grid-column:1 / -1; text-align:center; padding:32px 18px; color:var(--muted); background:var(--surface); border:1px dashed var(--border-strong); border-radius:14px; font-size:14.5px; }
+
+    .disclaimer-banner { margin-top:28px; background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--border-strong); border-radius:12px; padding:14px 18px; font-size:13.5px; line-height:1.55; color:var(--text-2); }
+    .lab-bridge-card { margin-top:26px; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:22px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:18px; }
+    .lab-bridge-copy { max-width:600px; }
+    .lab-bridge-copy h2 { margin:0 0 6px; font-family:var(--serif); font-size:24px; font-weight:500; color:var(--text); }
+    .lab-bridge-copy p { margin:0; font-size:14.5px; line-height:1.55; color:var(--text-2); }
+    .lab-bridge-actions { display:flex; flex-wrap:wrap; gap:10px; }
+
     /* Footer */
     .site-footer { margin-top:44px; padding-top:22px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; font-size:13.5px; color:var(--muted); }
     .footer-links { display:flex; flex-wrap:wrap; gap:18px; align-items:center; }
@@ -442,12 +488,14 @@
       .pack-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
       .funnel-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
       .pipe-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+      .tier-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
       .bench-snap-list { grid-template-columns:repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 900px) {
       .nav-links { display:none; }
       .mobile-nav { display:flex; }
-      .campaigns-3, .lab-grid, .two-col, .reassure-3, .target-grid { grid-template-columns:1fr; }
+      .campaigns-3, .lab-grid, .two-col, .reassure-3, .target-grid, .supp-grid { grid-template-columns:1fr; }
+      .supp-search { width:100%; }
       .kpi-strip { grid-template-columns:repeat(2, minmax(0, 1fr)); }
       .kpi-cell { border-bottom:1px solid var(--border); }
     }
@@ -459,7 +507,7 @@
       .cmd-mode-slot { border-right:0; border-bottom:1px solid var(--border); }
       .hero-cmd-btn { width:100%; min-height:44px; }
       .lead-kpi-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
-      .pack-grid, .funnel-grid, .lab-neg-grid, .pose-cards, .pipe-grid, .bench-snap-list, .tstatus-grid { grid-template-columns:1fr; }
+      .pack-grid, .funnel-grid, .lab-neg-grid, .pose-cards, .pipe-grid, .tier-grid, .bench-snap-list, .tstatus-grid { grid-template-columns:1fr; }
       .kpi-num, .pipe-num { font-size:28px; }
       #viewer3d { height:320px; }
       th, td { padding:10px 10px; font-size:13.5px; }
@@ -485,7 +533,7 @@
       </a>
       <div class="nav-links">
         <a href="targets.html" data-i18n="navTargets">Targets</a>
-        <a href="results.html" data-i18n="navResults">Candidates</a>
+        <a href="results.html" data-i18n="navResults">Lab leads</a>
         <a href="method.html" data-i18n="navMethod">Method</a>
       </div>
       <div class="header-right">
@@ -498,7 +546,7 @@
     </div>
     <div class="mobile-nav">
       <a href="targets.html" data-i18n="navTargets">Targets</a>
-      <a href="results.html" data-i18n="navResults">Candidates</a>
+      <a href="results.html" data-i18n="navResults">Lab leads</a>
       <a href="method.html" data-i18n="navMethod">Method</a>
     </div>
   </nav>
@@ -647,7 +695,7 @@ const COMMON_I18N = {
   en: {
     navHome: "Home",
     navTargets: "Targets",
-    navResults: "Candidates",
+    navResults: "Lab leads",
     navMethod: "Method",
     navContribute: "Contribute",
     navAbout: "About",
@@ -661,7 +709,7 @@ const COMMON_I18N = {
   fr: {
     navHome: "Accueil",
     navTargets: "Cibles",
-    navResults: "Candidats",
+    navResults: "Pistes labo",
     navMethod: "Méthode",
     navContribute: "Contribuer",
     navAbout: "À propos",
