@@ -962,8 +962,8 @@ def _build_index_html() -> str:
     return head + "\n<body>\n" + _render_nav("home") + r"""
   <div class="wrap">
     <section class="hero-home">
-      <button type="button" class="live-chip" id="liveBadge" onclick="toggleLivePanel()">
-        <span class="dot"></span>
+      <button type="button" class="live-pill" id="liveBadge" onclick="toggleLivePanel()">
+        <span class="live-dot idle" id="liveDot"></span>
         <span id="liveBadgeText" data-i18n="heroBadgeFallback">19 supplements audited · 45 queued</span>
       </button>
       <h1 data-i18n-html="homeTitle">Aging supplements,<br><em>graded by human proof.</em></h1>
@@ -1039,11 +1039,12 @@ def _build_index_html() -> str:
           <button type="button" class="f-pill" data-cat="cardio" onclick="setCat('cardio')" data-i18n="catCardio">Heart &amp; Metabolism</button>
           <button type="button" class="f-pill" data-cat="brain" onclick="setCat('brain')" data-i18n="catBrain">Brain &amp; Stress</button>
           <button type="button" class="f-pill" data-cat="cells" onclick="setCat('cells')" data-i18n="catCells">Cells &amp; NAD+</button>
-          <button type="button" class="f-pill" data-cat="inflammation" onclick="setCat('inflammation')" data-i18n="catInflam">Inflammation &amp; Skin</button>
+          <button type="button" class="f-pill" data-cat="inflammation" onclick="setCat('inflammation')" data-i18n="catInflam">Immunity &amp; Skin</button>
         </div>
         <input type="search" class="supp-search" id="suppSearch" oninput="renderSupplements()" data-i18n-placeholder="searchPh" placeholder="Search a supplement…" aria-label="Search supplements" />
       </div>
 
+      <div id="suppMetaBar" class="sub" style="margin:-6px 0 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"></div>
       <div class="supp-grid" id="suppGrid"></div>
     </section>
 
@@ -1067,99 +1068,103 @@ def _build_index_html() -> str:
 <script src="site_data.js"></script>
 <script>
 """ + _COMMON_JS + r"""
-Object.assign(I18N.en, {
-  heroBadgeFallback: "19 supplements audited · 45 queued",
-  homeTitle: "Aging supplements,<br><em>graded by human proof.</em>",
-  homeSub: "Independent, ad-free guide separating real human clinical evidence (Vitamin D level) from liver-blocked hype and hepatotoxicity alerts.",
-  heroCtaGuide: "Explore the guide →",
-  heroCtaJoin: "Contribute (AI / PC)",
-  liveHead: "Active contributors (last 20 min)",
-  colContrib: "Contributor",
-  colMode: "Mode",
-  colMachine: "Machine / Model",
-  colWork: "Active task",
-  colSession: "Session",
-  colLastSeen: "Last seen",
-  t1Badge: "Tier 1",
-  t1Title: "Vitamin D Standard",
-  t1Desc: "Strong human RCTs, clear absorption & long-term safety.",
-  t2Badge: "Tier 2",
-  t2Title: "Promising in Humans",
-  t2Desc: "Positive human trials, smaller cohorts or specific profiles.",
-  t3Badge: "Tier 3",
-  t3Title: "Preclinical / Hype",
-  t3Desc: "Compelling in animals or 3D, blocked by liver or weak RCTs.",
-  t4Badge: "Tier 4",
-  t4Title: "Caution / Avoid",
-  t4Desc: "Liver injury signals, hormones, or drug-interaction hazards.",
-  catAll: "All",
-  catMuscle: "Muscle & Energy",
-  catCardio: "Heart & Metabolism",
-  catBrain: "Brain & Stress",
-  catCells: "Cells & NAD+",
-  catInflam: "Inflammation & Skin",
-  searchPh: "Search a supplement…",
-  lblProfile: "Best fit:",
-  lblDose: "Studied dose & form:",
-  lblSafety: "Safety & limits:",
-  accMore: "Human studies, liver & sources",
-  lblHuman: "What human trials show:",
-  lblLiver: "Absorption & liver reality:",
-  lblNoMatch: "No supplement matches this filter.",
-  disclaimerHtml: "<strong>Important:</strong> OpenAgingLab provides independent, non-commercial summaries of published human trials and regulatory reference limits (EFSA, NIH). This is <strong>not medical advice</strong> — always check with your physician or pharmacist if you take medication, are pregnant, or have liver, kidney, or thyroid conditions.",
-  bridgeTitle: "Lab Repurposing Research",
-  bridgeDesc: "Our open 3D simulation pipeline continues screening existing human drugs against 8 aging enzymes. Three lab-ready candidates (losmapimod, MK-0557, and VIBEGRON) are published with open PyMOL dossiers for academic teams.",
-  bridgeCtaLeads: "View lab leads →",
-  bridgeCtaTargets: "8 aging targets",
-  liveNone: "No active node right now — click to inspect",
-  liveEmpty: "No active node reported in the last 20 minutes."
-});
-Object.assign(I18N.fr, {
-  heroBadgeFallback: "19 compléments audités · 45 en file IA",
-  homeTitle: "Compléments anti-âge,<br><em>classés par preuve humaine.</em>",
-  homeSub: "Guide indépendant et sans pub pour distinguer ce qui est prouvé chez l'humain (niveau Vitamine D) du marketing bloqué par le foie et des risques hépatiques.",
-  heroCtaGuide: "Explorer le guide →",
-  heroCtaJoin: "Contribuer (IA / PC)",
-  liveHead: "Contributeurs actifs (20 dernières min)",
-  colContrib: "Contributeur",
-  colMode: "Mode",
-  colMachine: "Machine / Modèle",
-  colWork: "Tâche active",
-  colSession: "Session",
-  colLastSeen: "Vu il y a",
-  t1Badge: "Niveau 1",
-  t1Title: "Standard Vitamine D",
-  t1Desc: "Essais humains solides, absorption claire et sécurité établie.",
-  t2Badge: "Niveau 2",
-  t2Title: "Prometteur humain",
-  t2Desc: "Premiers essais positifs, cohortes réduites ou profils ciblés.",
-  t3Badge: "Niveau 3",
-  t3Title: "Préclinique / Hype",
-  t3Desc: "Intéressant en 3D ou souris, bloqué par le foie ou peu prouvé.",
-  t4Badge: "Niveau 4",
-  t4Title: "Prudence / À éviter",
-  t4Desc: "Alertes hépatiques, hormones actives ou interactions lourdes.",
-  catAll: "Tous",
-  catMuscle: "Muscle & Énergie",
-  catCardio: "Cœur & Métabolisme",
-  catBrain: "Cerveau & Stress",
-  catCells: "Cellules & NAD+",
-  catInflam: "Inflammation & Peau",
-  searchPh: "Rechercher un complément…",
-  lblProfile: "Pour qui :",
-  lblDose: "Dose & forme étudiées :",
-  lblSafety: "Sécurité & limites :",
-  accMore: "Études humaines, foie & sources",
-  lblHuman: "Ce que montrent les essais humains :",
-  lblLiver: "Absorption & passage par le foie :",
-  lblNoMatch: "Aucun complément ne correspond à ce filtre.",
-  disclaimerHtml: "<strong>Important :</strong> OpenAgingLab synthétise de façon indépendante et non commerciale des essais humains publiés et des plafonds officiels (EFSA, NIH). Ceci n'est <strong>pas un avis médical</strong> : demandez toujours conseil à votre médecin ou pharmacien en cas de traitement, grossesse ou fragilité hépatique, rénale ou thyroïdienne.",
-  bridgeTitle: "Volet Recherche Labo (Repositionnement)",
-  bridgeDesc: "Notre pipeline 3D ouvert continue de cribler des médicaments existants sur 8 enzymes du vieillissement. Trois candidats prêts pour la paillasse (losmapimod, MK-0557 et VIBEGRON) sont publiés avec leurs dossiers PyMOL ouverts pour les laboratoires.",
-  bridgeCtaLeads: "Voir les pistes labo →",
-  bridgeCtaTargets: "Les 8 cibles",
-  liveNone: "Aucun nœud actif en ce moment — voir",
-  liveEmpty: "Aucun contributeur actif sur les 20 dernières minutes."
+const I18N = mergeI18n({
+  en: {
+    heroBadgeFallback: "19 supplements audited · 45 queued",
+    homeTitle: "Aging supplements,<br><em>graded by human proof.</em>",
+    homeSub: "Independent, ad-free guide separating real human clinical evidence (Vitamin D level) from liver-blocked hype and hepatotoxicity alerts.",
+    heroCtaGuide: "Explore the guide →",
+    heroCtaJoin: "Contribute (AI / PC)",
+    liveHead: "Active contributors (last 20 min)",
+    colContrib: "Contributor",
+    colMode: "Mode",
+    colMachine: "Machine / Model",
+    colWork: "Active task",
+    colSession: "Session",
+    colLastSeen: "Last seen",
+    t1Badge: "Tier 1",
+    t1Title: "Vitamin D Standard",
+    t1Desc: "Strong human RCTs, clear absorption & long-term safety.",
+    t2Badge: "Tier 2",
+    t2Title: "Promising in Humans",
+    t2Desc: "Positive human trials, smaller cohorts or specific profiles.",
+    t3Badge: "Tier 3",
+    t3Title: "Preclinical / Hype",
+    t3Desc: "Compelling in animals or 3D, blocked by liver or weak RCTs.",
+    t4Badge: "Tier 4",
+    t4Title: "Caution / Avoid",
+    t4Desc: "Liver injury signals, hormones, or drug-interaction hazards.",
+    catAll: "All",
+    catMuscle: "Muscle & Energy",
+    catCardio: "Heart & Metabolism",
+    catBrain: "Brain & Stress",
+    catCells: "Cells & NAD+",
+    catInflam: "Immunity & Skin",
+    searchPh: "Search a supplement…",
+    lblProfile: "Best fit:",
+    lblDose: "Studied dose & form:",
+    lblSafety: "Safety & limits:",
+    accMore: "Human studies, liver & sources",
+    lblHuman: "What human trials show:",
+    lblLiver: "Absorption & liver reality:",
+    lblNoMatch: "No supplement matches this filter.",
+    lblReset: "Show all",
+    disclaimerHtml: "<strong>Important:</strong> OpenAgingLab provides independent, non-commercial summaries of published human trials and regulatory reference limits (EFSA, NIH). This is <strong>not medical advice</strong> — always check with your physician or pharmacist if you take medication, are pregnant, or have liver, kidney, or thyroid conditions.",
+    bridgeTitle: "Lab Repurposing Research",
+    bridgeDesc: "Our open 3D simulation pipeline continues screening existing human drugs against 8 aging enzymes. Three lab-ready candidates (losmapimod, MK-0557, and VIBEGRON) are published with open PyMOL dossiers for academic teams.",
+    bridgeCtaLeads: "View lab leads →",
+    bridgeCtaTargets: "8 aging targets",
+    liveNone: "No active node right now — click to inspect",
+    liveEmpty: "No active node reported in the last 20 minutes."
+  },
+  fr: {
+    heroBadgeFallback: "19 compléments audités · 45 en file IA",
+    homeTitle: "Compléments anti-âge,<br><em>classés par preuve humaine.</em>",
+    homeSub: "Guide indépendant et sans pub pour distinguer ce qui est prouvé chez l'humain (niveau Vitamine D) du marketing bloqué par le foie et des risques hépatiques.",
+    heroCtaGuide: "Explorer le guide →",
+    heroCtaJoin: "Contribuer (IA / PC)",
+    liveHead: "Contributeurs actifs (20 dernières min)",
+    colContrib: "Contributeur",
+    colMode: "Mode",
+    colMachine: "Machine / Modèle",
+    colWork: "Tâche active",
+    colSession: "Session",
+    colLastSeen: "Vu il y a",
+    t1Badge: "Niveau 1",
+    t1Title: "Standard Vitamine D",
+    t1Desc: "Essais humains solides, absorption claire et sécurité établie.",
+    t2Badge: "Niveau 2",
+    t2Title: "Prometteur humain",
+    t2Desc: "Premiers essais positifs, cohortes réduites ou profils ciblés.",
+    t3Badge: "Niveau 3",
+    t3Title: "Préclinique / Hype",
+    t3Desc: "Intéressant en 3D ou souris, bloqué par le foie ou peu prouvé.",
+    t4Badge: "Niveau 4",
+    t4Title: "Prudence / À éviter",
+    t4Desc: "Alertes hépatiques, hormones actives ou interactions lourdes.",
+    catAll: "Tous",
+    catMuscle: "Muscle & Énergie",
+    catCardio: "Cœur & Métabolisme",
+    catBrain: "Cerveau & Stress",
+    catCells: "Cellules & NAD+",
+    catInflam: "Immunité & Peau",
+    searchPh: "Rechercher un complément…",
+    lblProfile: "Pour qui :",
+    lblDose: "Dose & forme étudiées :",
+    lblSafety: "Sécurité & limites :",
+    accMore: "Études humaines, foie & sources",
+    lblHuman: "Ce que montrent les essais humains :",
+    lblLiver: "Absorption & passage par le foie :",
+    lblNoMatch: "Aucun complément ne correspond à ce filtre.",
+    lblReset: "Tout afficher",
+    disclaimerHtml: "<strong>Important :</strong> OpenAgingLab synthétise de façon indépendante et non commerciale des essais humains publiés et des plafonds officiels (EFSA, NIH). Ceci n'est <strong>pas un avis médical</strong> : demandez toujours conseil à votre médecin ou pharmacien en cas de traitement, grossesse ou fragilité hépatique, rénale ou thyroïdienne.",
+    bridgeTitle: "Volet Recherche Labo (Repositionnement)",
+    bridgeDesc: "Notre pipeline 3D ouvert continue de cribler des médicaments existants sur 8 enzymes du vieillissement. Trois candidats prêts pour la paillasse (losmapimod, MK-0557 et VIBEGRON) sont publiés avec leurs dossiers PyMOL ouverts pour les laboratoires.",
+    bridgeCtaLeads: "Voir les pistes labo →",
+    bridgeCtaTargets: "Les 8 cibles",
+    liveNone: "Aucun nœud actif en ce moment — voir",
+    liveEmpty: "Aucun contributeur actif sur les 20 dernières minutes."
+  }
 });
 
 let selectedTier = 0;
@@ -1207,11 +1212,25 @@ function renderTierCounts() {
   }
 }
 
+function resetFilters() {
+  selectedTier = 0;
+  selectedCat = "all";
+  const sEl = document.getElementById("suppSearch");
+  if (sEl) sEl.value = "";
+  document.querySelectorAll("#tierGrid .tier-card").forEach(btn => btn.classList.remove("active"));
+  document.querySelectorAll("#catPills .f-pill").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.cat === "all");
+  });
+  renderSupplements();
+}
+
 function renderSupplements() {
   const grid = document.getElementById("suppGrid");
+  const metaBar = document.getElementById("suppMetaBar");
   if (!grid) return;
   const dict = I18N[activeLang] || I18N.en;
   const fr = activeLang === "fr";
+  const allItems = atlasItems();
   const q = (document.getElementById("suppSearch")?.value || "").trim().toLowerCase();
 
   const tierLabels = {
@@ -1221,7 +1240,7 @@ function renderSupplements() {
     4: dict.t4Badge,
   };
 
-  const filtered = atlasItems()
+  const filtered = allItems
     .filter(it => !selectedTier || it.tier === selectedTier)
     .filter(it => selectedCat === "all" || it.category === selectedCat)
     .filter(it => {
@@ -1234,6 +1253,17 @@ function renderSupplements() {
       return hay.includes(q);
     })
     .sort((a, b) => (a.tier - b.tier) || String(fr ? a.name_fr : a.name_en).localeCompare(String(fr ? b.name_fr : b.name_en)));
+
+  const isFiltered = !!(selectedTier || selectedCat !== "all" || q);
+  if (metaBar) {
+    const countTxt = fr
+      ? `Affichage : <strong>${filtered.length}</strong> sur ${allItems.length}`
+      : `Showing: <strong>${filtered.length}</strong> of ${allItems.length}`;
+    const resetBtn = isFiltered
+      ? `<button type="button" class="link-btn" onclick="resetFilters()" style="background:none;border:0;color:var(--accent-dark);font-weight:600;font-size:13.5px;cursor:pointer;padding:0;text-decoration:underline">${escHtml(dict.lblReset)}</button>`
+      : "";
+    metaBar.innerHTML = `<span>${countTxt}</span>${resetBtn}`;
+  }
 
   if (!filtered.length) {
     grid.innerHTML = `<div class="supp-empty">${escHtml(dict.lblNoMatch)}</div>`;
@@ -1309,47 +1339,61 @@ function toggleLivePanel() {
 
 function renderLivePanel(st) {
   const dict = I18N[activeLang] || I18N.en;
+  const dot = document.getElementById("liveDot");
   const badge = document.getElementById("liveBadgeText");
   const body = document.getElementById("liveNodesBody");
   const sum = document.getElementById("livePanelSummary");
   if (!st || !badge || !body) return;
-  const nodes = Array.isArray(st.active_nodes) ? st.active_nodes : [];
+  const fr = (activeLang === "fr");
+  const total = st.active_total || 0;
+  const cores = st.total_cores || 0;
+  const agents = st.active_agent || 0;
+  const cpuNodes = st.active_cpu || 0;
+  const gpuNodes = st.active_gpu || 0;
   const items = atlasItems();
   const qCount = (DATA && DATA.supplements_atlas && DATA.supplements_atlas.backlog_count) || 0;
-  if (!nodes.length) {
-    badge.textContent = activeLang === "fr"
+  if (total === 0) {
+    if (dot) dot.classList.add("idle");
+    badge.textContent = fr
       ? `${items.length} compléments audités · ${qCount} en file IA`
       : `${items.length} supplements audited · ${qCount} queued`;
     if (sum) sum.textContent = dict.liveEmpty;
     body.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--muted)">${escHtml(dict.liveEmpty)}</td></tr>`;
     return;
   }
-  const nCpu = nodes.filter(n => n.mode === "cpu").length;
-  const nGpu = nodes.filter(n => n.mode === "gpu").length;
-  const nAi = nodes.filter(n => n.mode === "agent").length;
+  if (dot) dot.classList.remove("idle");
   const parts = [];
-  if (nAi) parts.push(`${nAi} ${activeLang === "fr" ? "IA" : "AI"}`);
-  if (nGpu) parts.push(`${nGpu} GPU`);
-  if (nCpu) parts.push(`${nCpu} CPU`);
-  badge.textContent = `${items.length} ${activeLang === "fr" ? "audités" : "audited"} · ${parts.join(" · ")}`;
-  if (sum) sum.textContent = `${nodes.length} ${activeLang === "fr" ? "actifs" : "active"}`;
-  body.innerHTML = nodes.map(n => `
-    <tr>
-      <td><strong>${escHtml(n.node_name || "anon")}</strong></td>
-      <td><span class="mode-badge mode-${escHtml(n.mode || "cpu")}">${escHtml(n.mode || "cpu")}</span></td>
-      <td class="col-hide-md">${escHtml(n.model || [n.os, n.arch].filter(Boolean).join(" ") || "–")}</td>
-      <td>${escHtml(n.target_id || "–")} ${n.shard ? `<span class="sub">(${escHtml(n.shard)})</span>` : ""}</td>
-      <td class="col-hide-md num">${Number(n.docked_count || 0).toLocaleString()}</td>
-      <td class="num">${escHtml(formatAgo(n.seconds_ago || 0))}</td>
-    </tr>
-  `).join("");
+  if (cpuNodes > 0) parts.push(fr ? `${cpuNodes} PC (${cores} cœurs)` : `${cpuNodes} PC (${cores} cores)`);
+  if (gpuNodes > 0) parts.push(`${gpuNodes} GPU`);
+  if (agents > 0) parts.push(fr ? `${agents} agent${agents > 1 ? "s" : ""} IA` : `${agents} AI agent${agents > 1 ? "s" : ""}`);
+  if (!parts.length) parts.push(fr ? `${total} nœud(s)` : `${total} active`);
+  badge.textContent = `${items.length} ${fr ? "audités" : "audited"} · ${parts.join(" · ")}`;
+  if (sum) sum.textContent = fr
+    ? `${cpuNodes} PC · ${gpuNodes} GPU · ${agents} Agent(s) IA · ${st.pending_submissions || 0} en attente`
+    : `${cpuNodes} PC · ${gpuNodes} GPU · ${agents} AI Agent(s) · ${st.pending_submissions || 0} queued`;
+  body.innerHTML = (st.nodes || []).map(n => {
+    const mode = ["cpu", "agent", "gpu"].includes(n.mode) ? n.mode : "cpu";
+    const machine = mode === "agent"
+      ? [n.agent_tool || "AI Agent", n.model].filter(Boolean).join(" · ")
+      : `${n.os || "-"} ${n.arch || ""} (${n.cores || 0} ${fr ? "cœurs" : "cores"})`.trim();
+    const work = n.target_id || "-";
+    return `<tr>
+      <td>${formatContributorName(n.node_name)}</td>
+      <td><span class="mode-badge mode-${mode}">${mode}</span></td>
+      <td class="col-hide-md">${escHtml(machine)}</td>
+      <td><code>${escHtml(work)}</code></td>
+      <td class="col-hide-md num">${(n.docked_count || 0).toLocaleString()}</td>
+      <td style="color:var(--muted)">${escHtml(formatAgo(n.last_seen_at))}</td>
+    </tr>`;
+  }).join("");
 }
 
 async function refreshLiveStatus() {
+  if (!OAD_DESK_URL || !OAD_DESK_KEY) return;
   try {
     const r = await fetch(`${OAD_DESK_URL}/rest/v1/rpc/oad_live_status`, {
       method: "POST",
-      headers: { apikey: OAD_DESK_KEY, "Content-Type": "application/json" },
+      headers: deskHeaders(),
       body: "{}"
     });
     if (!r.ok) return;
@@ -1358,16 +1402,7 @@ async function refreshLiveStatus() {
   } catch (_) {}
 }
 
-function applyPlaceholders() {
-  const dict = I18N[activeLang] || I18N.en;
-  document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
-    const k = el.getAttribute("data-i18n-placeholder");
-    if (dict[k]) el.setAttribute("placeholder", dict[k]);
-  });
-}
-
-function onLangChange() {
-  applyPlaceholders();
+function onLangChanged() {
   renderTierCounts();
   renderSupplements();
   renderBridgeStats();
@@ -1376,7 +1411,6 @@ function onLangChange() {
 
 function init() {
   applyStaticI18n();
-  applyPlaceholders();
   renderTierCounts();
   renderSupplements();
   renderBridgeStats();
