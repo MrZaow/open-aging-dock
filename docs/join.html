@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Contribute — OpenAgingLab</title>
-  <meta name="description" content="Audit our 45 queued aging supplements with your AI assistant (zero install) — or optionally lend your CPU/GPU to the open 3D Lab." />
+  <meta name="description" content="Audit our 20 queued aging supplements with your AI assistant (zero install) — or optionally lend your CPU/GPU to the open 3D Lab." />
   <link rel="canonical" href="https://openaginglab.org/join.html" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <meta property="og:url" content="https://openaginglab.org/join.html" />
   <meta property="og:title" content="Contribute — OpenAgingLab" />
-  <meta property="og:description" content="Audit our 45 queued aging supplements with your AI assistant (zero install) — or optionally lend your CPU/GPU to the open 3D Lab." />
+  <meta property="og:description" content="Audit our 20 queued aging supplements with your AI assistant (zero install) — or optionally lend your CPU/GPU to the open 3D Lab." />
   <meta property="og:image" content="https://openaginglab.org/og-image.jpg" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -408,7 +408,7 @@
     .join-options.open { display:flex; }
     .handle-input { background:var(--surface); border:1px solid var(--border-strong); color:var(--text); border-radius:8px; padding:8px 12px; font-size:14px; min-width:210px; flex:0 1 260px; }
     .handle-input:focus { outline:none; border-color:var(--accent); background:var(--card); }
-    .opt-select { background:var(--surface); border:1px solid var(--border-strong); color:var(--text); border-radius:8px; padding:6px 10px; font-size:13.5px; font-weight:600; cursor:pointer; white-space:nowrap; flex-shrink:0; height:36px; line-height:1.2; }
+    .opt-select { appearance:none; -webkit-appearance:none; background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23374151' d='M2.5 4.25L6 7.75l3.5-3.5'/%3E%3C/svg%3E") no-repeat right 10px center; border:1px solid var(--border-strong); color:var(--text); border-radius:8px; padding:6px 30px 6px 12px; min-width:160px; font-size:13.5px; font-weight:600; cursor:pointer; white-space:nowrap; flex-shrink:0; height:36px; line-height:1.2; }
     .os-switch { background:none; border:0; color:var(--accent-dark); cursor:pointer; font-size:13.5px; font-weight:600; padding:0; text-decoration:underline; }
     .reassure-3 { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; margin-bottom:24px; }
     .trust-strip { font-size:13.5px; color:var(--muted); background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:12px 16px; margin:0 0 32px; line-height:1.55; }
@@ -570,7 +570,7 @@
     <section class="page-head">
       <div>
         <h1 data-i18n-html="jTitle">Audit aging supplements — <em>with your AI or PC.</em></h1>
-        <p class="page-lead" id="jLeadEl" data-i18n="jLead">No account needed. Paste one sentence into your AI assistant to audit our 45 queued supplements (zero install) — or optionally lend your CPU/GPU to the 3D Lab.</p>
+        <p class="page-lead" id="jLeadEl" data-i18n="jLead">No account needed. Paste one sentence into your AI assistant to audit our 20 queued supplements (zero install) — or optionally lend your CPU/GPU to the 3D Lab.</p>
       </div>
       <button type="button" class="live-pill" id="livePill" onclick="toggleLivePanel()">
         <span class="live-dot idle" id="liveDot"></span>
@@ -639,7 +639,7 @@
     <section class="reassure-3">
       <div class="reassure-card featured">
         <h3 data-i18n="r3Title">AI — Supplements &amp; Red-Team Audit</h3>
-        <p id="r3DescEl" data-i18n="r3Desc">Audits our 45 queued supplements for PubMed human RCTs, oral bioavailability, EFSA/NIH limits &amp; LiverTox risks — 100% web, zero install.</p>
+        <p id="r3DescEl" data-i18n="r3Desc">Audits our 20 queued supplements for PubMed human RCTs, oral bioavailability, EFSA/NIH limits &amp; LiverTox risks — 100% web, zero install.</p>
       </div>
       <div class="reassure-card">
         <h3 data-i18n="r1Title">CPU — 3D Lab Screening</h3>
@@ -1019,7 +1019,7 @@ let lastLiveStatus = null;
 const I18N = mergeI18n({
   en: {
     jTitle: "Audit aging supplements — <em>with your AI or PC.</em>",
-    jLead: "No account needed. Paste one sentence into your AI assistant to audit our 45 queued supplements (zero install) — or optionally lend your CPU/GPU to the 3D Lab.",
+    jLead: "No account needed. Paste one sentence into your AI assistant to audit our 20 queued supplements (zero install) — or optionally lend your CPU/GPU to the 3D Lab.",
     joinIntroHtml: "Paste this into <strong>Claude Code</strong>, <strong>Codex</strong>, <strong>Antigravity</strong>, <strong>Cursor</strong>, <strong>ChatGPT</strong>, or <strong>Gemini</strong>. It starts with our <strong>AI supplement audit &amp; Red-Team queue</strong> (100% web, zero install) — or lets you optionally lend your <strong>CPU</strong> / <strong>GPU</strong> to the 3D Lab.",
     copyBtn: "Copy",
     presetLabel: "Pre-select (optional):",
@@ -1038,7 +1038,7 @@ const I18N = mergeI18n({
     detectedUnix: "Mac / Linux",
     switchToWin: "Switch to Windows",
     r3Title: "AI — Supplements & Red-Team Audit",
-    r3Desc: "Audits our 45 queued supplements for PubMed human RCTs, oral bioavailability, EFSA/NIH limits & LiverTox risks — 100% web, zero install.",
+    r3Desc: "Audits our 20 queued supplements for PubMed human RCTs, oral bioavailability, EFSA/NIH limits & LiverTox risks — 100% web, zero install.",
     r1Title: "CPU — 3D Lab Screening",
     r1Desc: "Optional: tests how 9,537 existing supplements & drugs fit our 8 aging targets with AutoDock Vina. Leaves 2 cores free at low OS priority.",
     r2Title: "GPU — 37 °C Water Stability",
@@ -1065,7 +1065,7 @@ const I18N = mergeI18n({
   },
   fr: {
     jTitle: "Aidez à auditer les compléments — <em>avec votre IA ou votre PC.</em>",
-    jLead: "Aucun compte requis. Collez une phrase dans votre assistant IA pour auditer nos 45 compléments en file (zéro installation) — ou prêtez en option votre CPU/GPU au Labo 3D.",
+    jLead: "Aucun compte requis. Collez une phrase dans votre assistant IA pour auditer nos 20 compléments en file (zéro installation) — ou prêtez en option votre CPU/GPU au Labo 3D.",
     joinIntroHtml: "Collez cette phrase dans <strong>Claude Code</strong>, <strong>Codex</strong>, <strong>Antigravity</strong>, <strong>Cursor</strong>, <strong>ChatGPT</strong> ou <strong>Gemini</strong>. Il démarre sur la <strong>file d'audit IA des compléments</strong> (100 % web, zéro installation) — ou vous laisse prêter votre <strong>CPU</strong> / <strong>GPU</strong> au Labo 3D en option.",
     copyBtn: "Copier",
     presetLabel: "Pré-choisir (optionnel) :",
@@ -1084,7 +1084,7 @@ const I18N = mergeI18n({
     detectedUnix: "Mac / Linux",
     switchToWin: "Passer sur Windows",
     r3Title: "IA — Audit compléments & Red-Team",
-    r3Desc: "Audite nos 45 compléments en file (essais humains PubMed, absorption orale, plafonds EFSA/NIH, risques LiverTox) — 100 % web, zéro installation.",
+    r3Desc: "Audite nos 20 compléments en file (essais humains PubMed, absorption orale, plafonds EFSA/NIH, risques LiverTox) — 100 % web, zéro installation.",
     r1Title: "CPU — Tri Labo 3D",
     r1Desc: "Optionnel : teste comment 9 537 compléments et médicaments existants s'emboîtent dans nos 8 cibles avec AutoDock Vina. Laisse 2 cœurs libres.",
     r2Title: "GPU — Stabilité 37 °C",

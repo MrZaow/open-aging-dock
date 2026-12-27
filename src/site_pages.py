@@ -496,7 +496,7 @@ _COMMON_CSS = r"""    :root {
     .join-options.open { display:flex; }
     .handle-input { background:var(--surface); border:1px solid var(--border-strong); color:var(--text); border-radius:8px; padding:8px 12px; font-size:14px; min-width:210px; flex:0 1 260px; }
     .handle-input:focus { outline:none; border-color:var(--accent); background:var(--card); }
-    .opt-select { background:var(--surface); border:1px solid var(--border-strong); color:var(--text); border-radius:8px; padding:6px 10px; font-size:13.5px; font-weight:600; cursor:pointer; white-space:nowrap; flex-shrink:0; height:36px; line-height:1.2; }
+    .opt-select { appearance:none; -webkit-appearance:none; background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23374151' d='M2.5 4.25L6 7.75l3.5-3.5'/%3E%3C/svg%3E") no-repeat right 10px center; border:1px solid var(--border-strong); color:var(--text); border-radius:8px; padding:6px 30px 6px 12px; min-width:160px; font-size:13.5px; font-weight:600; cursor:pointer; white-space:nowrap; flex-shrink:0; height:36px; line-height:1.2; }
     .os-switch { background:none; border:0; color:var(--accent-dark); cursor:pointer; font-size:13.5px; font-weight:600; padding:0; text-decoration:underline; }
     .reassure-3 { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; margin-bottom:24px; }
     .trust-strip { font-size:13.5px; color:var(--muted); background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:12px 16px; margin:0 0 32px; line-height:1.55; }
@@ -985,7 +985,7 @@ def _build_index_html() -> str:
     <section class="hero-home">
       <button type="button" class="live-pill" id="liveBadge" onclick="toggleLivePanel()">
         <span class="live-dot idle" id="liveDot"></span>
-        <span id="liveBadgeText" data-i18n="heroBadgeFallback">19 supplements audited · 45 queued</span>
+        <span id="liveBadgeText" data-i18n="heroBadgeFallback">44 supplements audited · 20 queued</span>
       </button>
       <h1 data-i18n-html="homeTitle">Aging supplements,<br><em>graded by human proof.</em></h1>
       <p class="hero-sub" data-i18n="homeSub">Independent, ad-free guide separating real human clinical evidence (Vitamin D level) from liver-blocked hype and hepatotoxicity alerts.</p>
@@ -1081,7 +1081,7 @@ def _build_index_html() -> str:
       <div class="queue-head">
         <div class="queue-head-left">
           <h2 data-i18n="queueTitle">Next supplements in the AI audit queue</h2>
-          <span class="tier-pill t2" id="queueCountBadge">45 queued</span>
+          <span class="tier-pill t2" id="queueCountBadge">20 queued</span>
         </div>
         <a class="btn-mini" href="join.html" data-i18n="queueCta">Audit with your AI →</a>
       </div>
@@ -1106,7 +1106,7 @@ def _build_index_html() -> str:
 """ + _COMMON_JS + r"""
 const I18N = mergeI18n({
   en: {
-    heroBadgeFallback: "19 supplements audited · 45 queued",
+    heroBadgeFallback: "44 supplements audited · 20 queued",
     homeTitle: "Aging supplements,<br><em>graded by human proof.</em>",
     homeSub: "Independent, ad-free guide separating real human clinical evidence (Vitamin D level) from liver-blocked hype and hepatotoxicity alerts.",
     heroCtaGuide: "Explore the guide →",
@@ -1158,7 +1158,7 @@ const I18N = mergeI18n({
     liveEmpty: "No active node reported in the last 20 minutes."
   },
   fr: {
-    heroBadgeFallback: "19 compléments audités · 45 en file IA",
+    heroBadgeFallback: "44 compléments audités · 20 en file IA",
     homeTitle: "Compléments anti-âge,<br><em>classés par preuve humaine.</em>",
     homeSub: "Guide indépendant et sans pub pour distinguer ce qui est prouvé chez l'humain (niveau Vitamine D) du marketing bloqué par le foie et des risques hépatiques.",
     heroCtaGuide: "Explorer le guide →",
@@ -1365,6 +1365,29 @@ function renderSupplements() {
   }).join("");
 }
 
+const BACKLOG_FR_MAP = {
+  "Potassium": "Potassium",
+  "Apigenin": "Apigénine",
+  "Luteolin": "Lutéoline",
+  "Acetyl-L-Carnitine (ALCAR)": "Acétyl-L-Carnitine (ALCAR)",
+  "PQQ (Pyrroloquinoline quinone)": "PQQ",
+  "TMG (Betaine)": "TMG (Bétaïne)",
+  "MSM (Methylsulfonylmethane)": "MSM",
+  "Glucosamine / Chondroitin": "Glucosamine / Chondroïtine",
+  "Hyaluronic Acid (oral)": "Acide hyaluronique (oral)",
+  "Boswellia serrata": "Boswellia serrata",
+  "Ginger extract": "Extrait de gingembre",
+  "Garlic (Aged Garlic Extract)": "Ail vieilli (extrait)",
+  "Beta-Alanine": "Bêta-Alanine",
+  "HMB (Beta-hydroxy beta-methylbutyrate)": "HMB",
+  "Probiotics (Lactobacillus / Bifidobacterium)": "Probiotiques",
+  "Inulin / Prebiotics": "Inuline / Prébiotiques",
+  "Phosphatidylserine": "Phosphatidylsérine",
+  "Pterostilbene": "Ptérostilbène",
+  "Olive leaf / Oleuropein": "Feuille d'olivier / Oleuropéine",
+  "Sesamin / Sesamolin": "Sésamine / Sésamoline"
+};
+
 function renderBacklogStrip() {
   const strip = document.getElementById("suppQueueStrip");
   const chipsEl = document.getElementById("queueChips");
@@ -1383,7 +1406,7 @@ function renderBacklogStrip() {
     badgeEl.textContent = fr ? `${total} en file` : `${total} queued`;
   }
   const rest = Math.max(0, total - preview.length);
-  chipsEl.innerHTML = preview.map(name => `<span class="queue-chip">${escHtml(name)}</span>`).join("")
+  chipsEl.innerHTML = preview.map(name => `<span class="queue-chip">${escHtml(fr ? (BACKLOG_FR_MAP[name] || name) : name)}</span>`).join("")
     + (rest > 0 ? `<span class="queue-chip more">+${rest} ${fr ? "autres" : "more"}</span>` : "");
 }
 
@@ -3831,7 +3854,7 @@ window.addEventListener("DOMContentLoaded", () => {
 def _build_join_html() -> str:
     head = _render_head(
         "Contribute — OpenAgingLab",
-        "Audit our 45 queued aging supplements with your AI assistant (zero install) — or optionally lend your CPU/GPU to the open 3D Lab.",
+        "Audit our 20 queued aging supplements with your AI assistant (zero install) — or optionally lend your CPU/GPU to the open 3D Lab.",
         "https://openaginglab.org/join.html",
         og_type="website",
         need_3dmol=False,
@@ -3842,7 +3865,7 @@ def _build_join_html() -> str:
     <section class="page-head">
       <div>
         <h1 data-i18n-html="jTitle">Audit aging supplements — <em>with your AI or PC.</em></h1>
-        <p class="page-lead" id="jLeadEl" data-i18n="jLead">No account needed. Paste one sentence into your AI assistant to audit our 45 queued supplements (zero install) — or optionally lend your CPU/GPU to the 3D Lab.</p>
+        <p class="page-lead" id="jLeadEl" data-i18n="jLead">No account needed. Paste one sentence into your AI assistant to audit our 20 queued supplements (zero install) — or optionally lend your CPU/GPU to the 3D Lab.</p>
       </div>
       <button type="button" class="live-pill" id="livePill" onclick="toggleLivePanel()">
         <span class="live-dot idle" id="liveDot"></span>
@@ -3911,7 +3934,7 @@ def _build_join_html() -> str:
     <section class="reassure-3">
       <div class="reassure-card featured">
         <h3 data-i18n="r3Title">AI — Supplements &amp; Red-Team Audit</h3>
-        <p id="r3DescEl" data-i18n="r3Desc">Audits our 45 queued supplements for PubMed human RCTs, oral bioavailability, EFSA/NIH limits &amp; LiverTox risks — 100% web, zero install.</p>
+        <p id="r3DescEl" data-i18n="r3Desc">Audits our 20 queued supplements for PubMed human RCTs, oral bioavailability, EFSA/NIH limits &amp; LiverTox risks — 100% web, zero install.</p>
       </div>
       <div class="reassure-card">
         <h3 data-i18n="r1Title">CPU — 3D Lab Screening</h3>
@@ -3962,7 +3985,7 @@ let lastLiveStatus = null;
 const I18N = mergeI18n({
   en: {
     jTitle: "Audit aging supplements — <em>with your AI or PC.</em>",
-    jLead: "No account needed. Paste one sentence into your AI assistant to audit our 45 queued supplements (zero install) — or optionally lend your CPU/GPU to the 3D Lab.",
+    jLead: "No account needed. Paste one sentence into your AI assistant to audit our 20 queued supplements (zero install) — or optionally lend your CPU/GPU to the 3D Lab.",
     joinIntroHtml: "Paste this into <strong>Claude Code</strong>, <strong>Codex</strong>, <strong>Antigravity</strong>, <strong>Cursor</strong>, <strong>ChatGPT</strong>, or <strong>Gemini</strong>. It starts with our <strong>AI supplement audit &amp; Red-Team queue</strong> (100% web, zero install) — or lets you optionally lend your <strong>CPU</strong> / <strong>GPU</strong> to the 3D Lab.",
     copyBtn: "Copy",
     presetLabel: "Pre-select (optional):",
@@ -3981,7 +4004,7 @@ const I18N = mergeI18n({
     detectedUnix: "Mac / Linux",
     switchToWin: "Switch to Windows",
     r3Title: "AI — Supplements & Red-Team Audit",
-    r3Desc: "Audits our 45 queued supplements for PubMed human RCTs, oral bioavailability, EFSA/NIH limits & LiverTox risks — 100% web, zero install.",
+    r3Desc: "Audits our 20 queued supplements for PubMed human RCTs, oral bioavailability, EFSA/NIH limits & LiverTox risks — 100% web, zero install.",
     r1Title: "CPU — 3D Lab Screening",
     r1Desc: "Optional: tests how 9,537 existing supplements & drugs fit our 8 aging targets with AutoDock Vina. Leaves 2 cores free at low OS priority.",
     r2Title: "GPU — 37 °C Water Stability",
@@ -4008,7 +4031,7 @@ const I18N = mergeI18n({
   },
   fr: {
     jTitle: "Aidez à auditer les compléments — <em>avec votre IA ou votre PC.</em>",
-    jLead: "Aucun compte requis. Collez une phrase dans votre assistant IA pour auditer nos 45 compléments en file (zéro installation) — ou prêtez en option votre CPU/GPU au Labo 3D.",
+    jLead: "Aucun compte requis. Collez une phrase dans votre assistant IA pour auditer nos 20 compléments en file (zéro installation) — ou prêtez en option votre CPU/GPU au Labo 3D.",
     joinIntroHtml: "Collez cette phrase dans <strong>Claude Code</strong>, <strong>Codex</strong>, <strong>Antigravity</strong>, <strong>Cursor</strong>, <strong>ChatGPT</strong> ou <strong>Gemini</strong>. Il démarre sur la <strong>file d'audit IA des compléments</strong> (100 % web, zéro installation) — ou vous laisse prêter votre <strong>CPU</strong> / <strong>GPU</strong> au Labo 3D en option.",
     copyBtn: "Copier",
     presetLabel: "Pré-choisir (optionnel) :",
@@ -4027,7 +4050,7 @@ const I18N = mergeI18n({
     detectedUnix: "Mac / Linux",
     switchToWin: "Passer sur Windows",
     r3Title: "IA — Audit compléments & Red-Team",
-    r3Desc: "Audite nos 45 compléments en file (essais humains PubMed, absorption orale, plafonds EFSA/NIH, risques LiverTox) — 100 % web, zéro installation.",
+    r3Desc: "Audite nos 20 compléments en file (essais humains PubMed, absorption orale, plafonds EFSA/NIH, risques LiverTox) — 100 % web, zéro installation.",
     r1Title: "CPU — Tri Labo 3D",
     r1Desc: "Optionnel : teste comment 9 537 compléments et médicaments existants s'emboîtent dans nos 8 cibles avec AutoDock Vina. Laisse 2 cœurs libres.",
     r2Title: "GPU — Stabilité 37 °C",
