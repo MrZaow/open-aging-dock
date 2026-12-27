@@ -58,7 +58,6 @@ def _render_nav(active_page: str) -> str:
       <div class="nav-links">
         <a href="supplements.html"{cls("supplements")} data-i18n="navSupplements">Supplements</a>
         <a href="generics.html"{cls("generics")} data-i18n="navGenerics">Generics</a>
-        <a href="results.html"{cls_lab} data-i18n="navLab">3D Lab</a>
         <a href="method.html"{cls("method")} data-i18n="navMethod">Method</a>
       </div>
       <div class="header-right">
@@ -72,7 +71,6 @@ def _render_nav(active_page: str) -> str:
     <div class="mobile-nav">
       <a href="supplements.html"{cls_mob("supplements")} data-i18n="navSupplements">Supplements</a>
       <a href="generics.html"{cls_mob("generics")} data-i18n="navGenerics">Generics</a>
-      <a href="results.html"{cls_mob_lab} data-i18n="navLab">3D Lab</a>
       <a href="method.html"{cls_mob("method")} data-i18n="navMethod">Method</a>
     </div>
   </nav>"""
@@ -88,7 +86,7 @@ def _render_footer() -> str:
         <a href="./" data-i18n="navHome">Home</a>
         <a href="supplements.html" data-i18n="navSupplements">Supplements</a>
         <a href="generics.html" data-i18n="navGenerics">Generics</a>
-        <a href="results.html" data-i18n="navLab">3D Lab</a>
+        <a href="results.html" data-i18n="navLab">3D Lab Archive</a>
         <a href="targets.html" data-i18n="navTargets">8 3D Targets</a>
         <a href="method.html" data-i18n="navMethod">Method</a>
         <a href="join.html" data-i18n="navContribute">Contribute</a>
@@ -573,7 +571,7 @@ _COMMON_CSS = r"""    :root {
     .rx-banner { background:var(--warn-soft); border:1px solid var(--warn-border); border-left:3px solid var(--warn); border-radius:12px; padding:13px 16px; margin:0 0 14px; font-size:13.5px; line-height:1.5; color:var(--text); }
     .rx-pill { font-family:var(--mono); font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; padding:2px 7px; border-radius:999px; background:var(--indigo-soft); color:var(--indigo); border:1px solid var(--indigo-border); }
     .supp-pill-row { display:flex; align-items:center; gap:6px; flex-shrink:0; }
-    .pillars-3 { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; margin:24px 0 38px; }
+    .pillars-2 { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:18px; margin:24px 0 38px; }
     .pillar-card { background:var(--card); border:1px solid var(--border); border-radius:15px; padding:22px 22px 20px; display:flex; flex-direction:column; gap:10px; min-width:0; transition:border-color .15s, box-shadow .15s; text-decoration:none; color:inherit; }
     .pillar-card:hover { border-color:var(--accent-border); box-shadow:0 6px 20px rgba(17,24,39,.05); }
     .pillar-top { display:flex; justify-content:space-between; align-items:center; gap:8px; }
@@ -624,7 +622,7 @@ _COMMON_CSS = r"""    :root {
     @media (max-width: 900px) {
       .nav-links { display:none; }
       .mobile-nav { display:flex; }
-      .campaigns-3, .lab-grid, .two-col, .reassure-3, .target-grid, .supp-grid, .pillars-3, .contrast-3 { grid-template-columns:minmax(0, 1fr); }
+      .campaigns-3, .lab-grid, .two-col, .reassure-3, .target-grid, .supp-grid, .pillars-2, .contrast-3 { grid-template-columns:minmax(0, 1fr); }
       .supp-search { width:100%; }
       .kpi-strip { grid-template-columns:repeat(2, minmax(0, 1fr)); }
       .kpi-cell { border-bottom:1px solid var(--border); }
@@ -668,8 +666,8 @@ const COMMON_I18N = {
     navSupplements: "Supplements",
     navGenerics: "Generics",
     navTargets: "8 3D Targets",
-    navResults: "3D Lab",
-    navLab: "3D Lab",
+    navResults: "3D Lab Archive",
+    navLab: "3D Lab Archive",
     navMethod: "Method",
     navContribute: "Contribute",
     navAbout: "About",
@@ -685,8 +683,8 @@ const COMMON_I18N = {
     navSupplements: "Compléments",
     navGenerics: "Génériques",
     navTargets: "8 cibles 3D",
-    navResults: "Labo 3D",
-    navLab: "Labo 3D",
+    navResults: "Archive Labo 3D",
+    navLab: "Archive Labo 3D",
     navMethod: "Méthode",
     navContribute: "Contribuer",
     navAbout: "À propos",
@@ -1125,13 +1123,13 @@ def _build_index_html() -> str:
     <section class="hero-home">
       <button type="button" class="live-pill" id="liveBadge" onclick="toggleLivePanel()">
         <span class="live-dot idle" id="liveDot"></span>
-        <span id="liveBadgeText" data-i18n="heroBadgeFallback">45 supplements · 14 generics · 105 queued</span>
+        <span id="liveBadgeText" data-i18n="heroBadgeFallback">73 supplements · 14 generics · 75 queued</span>
       </button>
       <h1 data-i18n-html="homeTitle">Longevity:<br><em>proof over hype.</em></h1>
-      <p class="hero-sub" data-i18n="homeSub">Independent, open-source, ad-free guide grading 59 supplements and off-patent generics by human clinical trials, liver absorption, and safety alerts.</p>
+      <p class="hero-sub" id="homeSubEl" data-i18n="homeSub">Independent, open-source, ad-free guide grading 87 supplements and off-patent generics by human clinical trials, liver absorption, and safety alerts.</p>
       <div class="hero-cta-row">
-        <a class="btn-primary" href="supplements.html" data-i18n="heroCtaSupps">Explore 45 supplements →</a>
-        <a class="btn-secondary" href="generics.html" data-i18n="heroCtaGenerics">View 14 generics (Rx)</a>
+        <a class="btn-primary" id="heroCtaSuppsEl" href="supplements.html" data-i18n="heroCtaSupps">Explore 73 supplements →</a>
+        <a class="btn-secondary" id="heroCtaGenericsEl" href="generics.html" data-i18n="heroCtaGenerics">View 14 generics (Rx)</a>
       </div>
     </section>
 
@@ -1157,15 +1155,15 @@ def _build_index_html() -> str:
       </div>
     </div>
 
-    <section class="pillars-3" aria-label="OpenAgingLab tracks">
+    <section class="pillars-2" aria-label="OpenAgingLab tracks">
       <a class="pillar-card" href="supplements.html">
         <div class="pillar-top">
           <span class="pillar-eyebrow" data-i18n="p1Eye">Over-the-counter</span>
-          <span class="tier-pill t1" id="p1Count">45</span>
+          <span class="tier-pill t1" id="p1Count">73</span>
         </div>
         <h2 data-i18n="p1Title">Supplements (OTC)</h2>
         <p data-i18n="p1Desc">Vitamin D standard vs liver-blocked polyphenols and hepatotoxicity flags.</p>
-        <span class="pillar-cta" data-i18n="p1Cta">Browse 45 supplements →</span>
+        <span class="pillar-cta" id="p1CtaEl" data-i18n="p1Cta">Browse 73 supplements →</span>
       </a>
       <a class="pillar-card" href="generics.html">
         <div class="pillar-top">
@@ -1174,16 +1172,7 @@ def _build_index_html() -> str:
         </div>
         <h2 data-i18n="p2Title">Longevity Generics</h2>
         <p data-i18n="p2Desc">Off-patent prescription trials (LoDoCo2, JUPITER, ASPREE, Rapamycin) summarized for doctor discussion.</p>
-        <span class="pillar-cta" data-i18n="p2Cta">View 14 generics (Rx) →</span>
-      </a>
-      <a class="pillar-card" href="results.html">
-        <div class="pillar-top">
-          <span class="pillar-eyebrow" data-i18n="p3Eye">Open research</span>
-          <span class="tier-pill t2" data-i18n="p3Badge">3 leads</span>
-        </div>
-        <h2 data-i18n="p3Title">Open 3D Lab</h2>
-        <p id="p3DescEl" data-i18n="p3Desc">Open computational screening across 8 aging proteins for academic wet labs (600,000+ 3D simulations).</p>
-        <span class="pillar-cta" data-i18n="p3Cta">Open 3D Lab →</span>
+        <span class="pillar-cta" id="p2CtaEl" data-i18n="p2Cta">View 14 generics (Rx) →</span>
       </a>
     </section>
 
@@ -1194,7 +1183,7 @@ def _build_index_html() -> str:
       </div>
       <div class="contrast-3" id="contrastGrid"></div>
       <div style="margin-top:16px;text-align:right">
-        <a class="sec-link" href="supplements.html" data-i18n="exMore">See all 45 supplements →</a>
+        <a class="sec-link" id="exMoreEl" href="supplements.html" data-i18n="exMore">See all 73 supplements →</a>
       </div>
     </section>
 
@@ -1202,7 +1191,7 @@ def _build_index_html() -> str:
       <div class="queue-head">
         <div class="queue-head-left">
           <h2 data-i18n="queueTitle">Next supplements in the AI audit queue</h2>
-          <span class="tier-pill t2" id="queueCountBadge">80 queued</span>
+          <span class="tier-pill t2" id="queueCountBadge">50 queued</span>
         </div>
         <a class="btn-mini" href="join.html" data-i18n="queueCta">Audit with your AI →</a>
       </div>
@@ -1220,10 +1209,10 @@ def _build_index_html() -> str:
 """ + _COMMON_JS + "\n" + _BACKLOG_FR_JS + r"""
 const I18N = mergeI18n({
   en: {
-    heroBadgeFallback: "45 supplements · 14 generics · 105 queued",
+    heroBadgeFallback: "73 supplements · 14 generics · 75 queued",
     homeTitle: "Longevity:<br><em>proof over hype.</em>",
-    homeSub: "Independent, open-source, ad-free guide grading 59 supplements and off-patent generics by human clinical trials, liver absorption, and safety alerts.",
-    heroCtaSupps: "Explore 45 supplements →",
+    homeSub: "Independent, open-source, ad-free guide grading 87 supplements and off-patent generics by human clinical trials, liver absorption, and safety alerts.",
+    heroCtaSupps: "Explore 73 supplements →",
     heroCtaGenerics: "View 14 generics (Rx)",
     liveHead: "Active contributors (last 20 min)",
     colContrib: "Contributor",
@@ -1235,19 +1224,14 @@ const I18N = mergeI18n({
     p1Eye: "Over-the-counter",
     p1Title: "Supplements (OTC)",
     p1Desc: "Vitamin D standard vs liver-blocked polyphenols and hepatotoxicity flags.",
-    p1Cta: "Browse 45 supplements →",
+    p1Cta: "Browse 73 supplements →",
     p2Eye: "Doctor info · Rx",
     p2Title: "Longevity Generics",
     p2Desc: "Off-patent prescription trials (LoDoCo2, JUPITER, ASPREE, Rapamycin) summarized for doctor discussion.",
     p2Cta: "View 14 generics (Rx) →",
-    p3Eye: "Open research",
-    p3Badge: "3 leads",
-    p3Title: "Open 3D Lab",
-    p3Desc: "Open computational screening across 8 aging proteins for academic wet labs (600,000+ 3D simulations).",
-    p3Cta: "Open 3D Lab →",
     exTitle: "Three examples that sum up our method",
     howWeGrade: "How we grade (4 criteria) →",
-    exMore: "See all 45 supplements →",
+    exMore: "See all 73 supplements →",
     t1Badge: "Tier 1",
     t2Badge: "Tier 2",
     t3Badge: "Tier 3",
@@ -1258,10 +1242,10 @@ const I18N = mergeI18n({
     liveEmpty: "No AI agent active in the last 20 minutes."
   },
   fr: {
-    heroBadgeFallback: "45 compléments · 14 génériques · 105 en file",
+    heroBadgeFallback: "73 compléments · 14 génériques · 75 en file",
     homeTitle: "Longévité :<br><em>séparer la preuve du marketing.</em>",
-    homeSub: "Guide indépendant, open-source et sans pub classant 59 compléments et génériques selon les vrais essais humains, le passage par le foie et les alertes de sécurité.",
-    heroCtaSupps: "Explorer les 45 compléments →",
+    homeSub: "Guide indépendant, open-source et sans pub classant 87 compléments et génériques selon les vrais essais humains, le passage par le foie et les alertes de sécurité.",
+    heroCtaSupps: "Explorer les 73 compléments →",
     heroCtaGenerics: "Voir les 14 génériques (Rx)",
     liveHead: "Contributeurs actifs (20 dernières min)",
     colContrib: "Contributeur",
@@ -1273,19 +1257,14 @@ const I18N = mergeI18n({
     p1Eye: "Vente libre",
     p1Title: "Compléments (OTC)",
     p1Desc: "Standard Vitamine D face aux polyphénols bloqués par le foie et alertes hépatiques.",
-    p1Cta: "Parcourir les 45 compléments →",
+    p1Cta: "Parcourir les 73 compléments →",
     p2Eye: "Info médecin · Rx",
     p2Title: "Génériques longévité",
     p2Desc: "Synthèse d'essais cliniques hors brevet (LoDoCo2, JUPITER, ASPREE, Rapamycine) à discuter avec son médecin.",
     p2Cta: "Voir les 14 génériques (Rx) →",
-    p3Eye: "Recherche ouverte",
-    p3Badge: "3 pistes",
-    p3Title: "Labo 3D ouvert",
-    p3Desc: "Volet recherche ouverte pour laboratoires : 600 000+ simulations 3D sur 8 protéines du vieillissement (3 pistes publiées).",
-    p3Cta: "Ouvrir le Labo 3D →",
     exTitle: "Trois exemples qui résument notre méthode",
     howWeGrade: "Comment on note (4 critères) →",
-    exMore: "Voir tous les compléments (45) →",
+    exMore: "Voir tous les compléments (73) →",
     t1Badge: "Niveau 1",
     t2Badge: "Niveau 2",
     t3Badge: "Niveau 3",
@@ -1304,23 +1283,27 @@ function renderHomeStats() {
   const gItems = (DATA && DATA.generics_atlas && Array.isArray(DATA.generics_atlas.items)) ? DATA.generics_atlas.items : [];
   const sQ = (DATA && DATA.supplements_atlas && typeof DATA.supplements_atlas.backlog_count === "number") ? DATA.supplements_atlas.backlog_count : 0;
   const gQ = (DATA && DATA.generics_atlas && typeof DATA.generics_atlas.backlog_count === "number") ? DATA.generics_atlas.backlog_count : 0;
+  const sLen = sItems.length;
+  const gLen = gItems.length;
+  const totalLen = sLen + gLen;
   const qCount = sQ + gQ;
-  const p1c = document.getElementById("p1Count");
-  const p2c = document.getElementById("p2Count");
-  if (p1c) p1c.textContent = String(sItems.length);
-  if (p2c) p2c.textContent = String(gItems.length);
+  const fr = activeLang === "fr";
+  const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+  setTxt("p1Count", String(sLen));
+  setTxt("p2Count", String(gLen));
+  setTxt("homeSubEl", fr
+    ? `Guide indépendant, open-source et sans pub classant ${totalLen} compléments et génériques selon les vrais essais humains, le passage par le foie et les alertes de sécurité.`
+    : `Independent, open-source, ad-free guide grading ${totalLen} supplements and off-patent generics by human clinical trials, liver absorption, and safety alerts.`);
+  setTxt("heroCtaSuppsEl", fr ? `Explorer les ${sLen} compléments →` : `Explore ${sLen} supplements →`);
+  setTxt("heroCtaGenericsEl", fr ? `Voir les ${gLen} génériques (Rx)` : `View ${gLen} generics (Rx)`);
+  setTxt("p1CtaEl", fr ? `Parcourir les ${sLen} compléments →` : `Browse ${sLen} supplements →`);
+  setTxt("p2CtaEl", fr ? `Voir les ${gLen} génériques (Rx) →` : `View ${gLen} generics (Rx) →`);
+  setTxt("exMoreEl", fr ? `Voir tous les compléments (${sLen}) →` : `See all ${sLen} supplements →`);
   const badge = document.getElementById("liveBadgeText");
   if (badge && !lastLiveStatus) {
-    badge.textContent = activeLang === "fr"
-      ? `${sItems.length} compléments · ${gItems.length} génériques · ${qCount} en file`
-      : `${sItems.length} supplements · ${gItems.length} generics · ${qCount} queued`;
-  }
-  const p3 = document.getElementById("p3DescEl");
-  if (p3 && DATA && DATA.summary && DATA.summary.total_docked) {
-    const docked = Number(DATA.summary.total_docked).toLocaleString(activeLang === "fr" ? "fr-FR" : "en-US");
-    p3.textContent = activeLang === "fr"
-      ? `Volet recherche ouverte pour laboratoires : ${docked} simulations 3D sur 8 protéines du vieillissement (3 pistes publiées).`
-      : `Open computational screening for academic wet labs: ${docked} 3D simulations across 8 aging proteins (3 leads published).`;
+    badge.textContent = fr
+      ? `${sLen} compléments · ${gLen} génériques · ${qCount} en file`
+      : `${sLen} supplements · ${gLen} generics · ${qCount} queued`;
   }
 }
 
@@ -1383,17 +1366,14 @@ function renderLivePanel(st) {
   const sum = document.getElementById("livePanelSummary");
   if (!st || !badge || !body) return;
   const fr = activeLang === "fr";
-  const total = st.active_total || 0;
-  const cores = st.total_cores || 0;
-  const agents = st.active_agent || 0;
-  const cpuNodes = st.active_cpu || 0;
-  const gpuNodes = st.active_gpu || 0;
+  const aiNodes = (st.nodes || []).filter(n => n.mode === "agent");
+  const agents = aiNodes.length;
   const sLen = (DATA && DATA.supplements_atlas && Array.isArray(DATA.supplements_atlas.items)) ? DATA.supplements_atlas.items.length : 0;
   const gLen = (DATA && DATA.generics_atlas && Array.isArray(DATA.generics_atlas.items)) ? DATA.generics_atlas.items.length : 0;
-  if (total === 0) {
+  const qCount = ((DATA && DATA.supplements_atlas && DATA.supplements_atlas.backlog_count) || 0)
+    + ((DATA && DATA.generics_atlas && DATA.generics_atlas.backlog_count) || 0);
+  if (agents === 0) {
     if (dot) dot.classList.add("idle");
-    const qCount = ((DATA && DATA.supplements_atlas && DATA.supplements_atlas.backlog_count) || 0)
-      + ((DATA && DATA.generics_atlas && DATA.generics_atlas.backlog_count) || 0);
     badge.textContent = fr
       ? `${sLen} compléments · ${gLen} génériques · ${qCount} en file`
       : `${sLen} supplements · ${gLen} generics · ${qCount} queued`;
@@ -1402,24 +1382,17 @@ function renderLivePanel(st) {
     return;
   }
   if (dot) dot.classList.remove("idle");
-  const parts = [];
-  if (cpuNodes > 0) parts.push(fr ? `${cpuNodes} PC (${cores} cœurs)` : `${cpuNodes} PC (${cores} cores)`);
-  if (gpuNodes > 0) parts.push(`${gpuNodes} GPU`);
-  if (agents > 0) parts.push(fr ? `${agents} agent${agents > 1 ? "s" : ""} IA` : `${agents} AI agent${agents > 1 ? "s" : ""}`);
-  if (!parts.length) parts.push(fr ? `${total} nœud(s)` : `${total} active`);
-  badge.textContent = `${sLen + gLen} ${fr ? "fiches" : "entries"} · ${parts.join(" · ")}`;
+  const agentTxt = fr ? `${agents} agent${agents > 1 ? "s" : ""} IA` : `${agents} AI agent${agents > 1 ? "s" : ""}`;
+  badge.textContent = `${sLen + gLen} ${fr ? "fiches" : "entries"} · ${agentTxt}`;
   if (sum) sum.textContent = fr
-    ? `${cpuNodes} PC · ${gpuNodes} GPU · ${agents} Agent(s) IA · ${st.pending_submissions || 0} en attente`
-    : `${cpuNodes} PC · ${gpuNodes} GPU · ${agents} AI Agent(s) · ${st.pending_submissions || 0} queued`;
-  body.innerHTML = (st.nodes || []).map(n => {
-    const mode = ["cpu", "agent", "gpu"].includes(n.mode) ? n.mode : "cpu";
-    const machine = mode === "agent"
-      ? [n.agent_tool || "AI Agent", n.model].filter(Boolean).join(" · ")
-      : `${n.os || "-"} ${n.arch || ""} (${n.cores || 0} ${fr ? "cœurs" : "cores"})`.trim();
-    const work = n.target_id || "-";
+    ? `${agentTxt} · ${qCount} fiches en file`
+    : `${agentTxt} · ${qCount} items queued`;
+  body.innerHTML = aiNodes.map(n => {
+    const machine = [n.agent_tool || "AI Agent", n.model].filter(Boolean).join(" · ");
+    const work = n.target_id || "atlas";
     return `<tr>
       <td>${formatContributorName(n.node_name)}</td>
-      <td><span class="mode-badge mode-${mode}">${mode}</span></td>
+      <td><span class="mode-badge mode-agent">agent</span></td>
       <td class="col-hide-md">${escHtml(machine)}</td>
       <td><code>${escHtml(work)}</code></td>
       <td class="col-hide-md num">${(n.docked_count || 0).toLocaleString()}</td>
@@ -4444,14 +4417,11 @@ function renderLivePanel(st) {
   const tbody = document.getElementById("liveNodesBody");
   const summaryEl = document.getElementById("livePanelSummary");
   if (!dot || !pillText || !tbody || !summaryEl) return;
-  const total = st.active_total || 0;
-  const cores = st.total_cores || 0;
-  const agents = st.active_agent || 0;
-  const cpuNodes = st.active_cpu || 0;
-  const gpuNodes = st.active_gpu || 0;
+  const aiNodes = (st.nodes || []).filter(n => n.mode === "agent");
+  const agents = aiNodes.length;
   const fr = (activeLang === "fr");
   const qCount = getQueuedCount().total;
-  if (total === 0) {
+  if (agents === 0) {
     dot.classList.add("idle");
     pillText.textContent = fr
       ? `File IA ouverte · ${qCount} fiches en file`
@@ -4461,24 +4431,17 @@ function renderLivePanel(st) {
     return;
   }
   dot.classList.remove("idle");
-  const parts = [];
-  if (agents > 0) parts.push(fr ? `${agents} agent${agents > 1 ? 's' : ''} IA` : `${agents} AI agent${agents > 1 ? 's' : ''}`);
-  if (cpuNodes > 0) parts.push(fr ? `${cpuNodes} PC (${cores} cœurs)` : `${cpuNodes} PC (${cores} cores)`);
-  if (gpuNodes > 0) parts.push(`${gpuNodes} GPU`);
-  if (!parts.length) parts.push(fr ? `${total} nœud(s) actif(s)` : `${total} active node(s)`);
-  pillText.textContent = parts.join(" · ");
+  const agentTxt = fr ? `${agents} agent${agents > 1 ? 's' : ''} IA` : `${agents} AI agent${agents > 1 ? 's' : ''}`;
+  pillText.textContent = `${agentTxt} · ${qCount} ${fr ? "en file" : "queued"}`;
   summaryEl.textContent = fr
-    ? `${agents} Agent(s) IA · ${qCount} compléments en file · ${st.pending_submissions || 0} en attente`
-    : `${agents} AI Agent(s) · ${qCount} supplements queued · ${st.pending_submissions || 0} pending`;
-  tbody.innerHTML = (st.nodes || []).map(n => {
-    const mode = ["cpu", "agent", "gpu"].includes(n.mode) ? n.mode : "cpu";
-    const machine = mode === "agent"
-      ? [n.agent_tool || "AI Agent", n.model].filter(Boolean).join(" · ")
-      : `${n.os || "-"} ${n.arch || ""} (${n.cores || 0} ${fr ? 'cœurs' : 'cores'})`.trim();
-    const work = n.target_id || "-";
+    ? `${agentTxt} · ${qCount} fiches en file`
+    : `${agentTxt} · ${qCount} items queued`;
+  tbody.innerHTML = aiNodes.map(n => {
+    const machine = [n.agent_tool || "AI Agent", n.model].filter(Boolean).join(" · ");
+    const work = n.target_id || "atlas";
     return `<tr>
       <td>${formatContributorName(n.node_name)}</td>
-      <td><span class="mode-badge mode-${mode}">${mode}</span></td>
+      <td><span class="mode-badge mode-agent">agent</span></td>
       <td class="col-hide-md">${escHtml(machine)}</td>
       <td><code>${escHtml(work)}</code></td>
       <td class="col-hide-md num">${(n.docked_count || 0).toLocaleString()}</td>

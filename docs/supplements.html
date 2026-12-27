@@ -481,7 +481,7 @@
     .rx-banner { background:var(--warn-soft); border:1px solid var(--warn-border); border-left:3px solid var(--warn); border-radius:12px; padding:13px 16px; margin:0 0 14px; font-size:13.5px; line-height:1.5; color:var(--text); }
     .rx-pill { font-family:var(--mono); font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; padding:2px 7px; border-radius:999px; background:var(--indigo-soft); color:var(--indigo); border:1px solid var(--indigo-border); }
     .supp-pill-row { display:flex; align-items:center; gap:6px; flex-shrink:0; }
-    .pillars-3 { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; margin:24px 0 38px; }
+    .pillars-2 { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:18px; margin:24px 0 38px; }
     .pillar-card { background:var(--card); border:1px solid var(--border); border-radius:15px; padding:22px 22px 20px; display:flex; flex-direction:column; gap:10px; min-width:0; transition:border-color .15s, box-shadow .15s; text-decoration:none; color:inherit; }
     .pillar-card:hover { border-color:var(--accent-border); box-shadow:0 6px 20px rgba(17,24,39,.05); }
     .pillar-top { display:flex; justify-content:space-between; align-items:center; gap:8px; }
@@ -532,7 +532,7 @@
     @media (max-width: 900px) {
       .nav-links { display:none; }
       .mobile-nav { display:flex; }
-      .campaigns-3, .lab-grid, .two-col, .reassure-3, .target-grid, .supp-grid, .pillars-3, .contrast-3 { grid-template-columns:minmax(0, 1fr); }
+      .campaigns-3, .lab-grid, .two-col, .reassure-3, .target-grid, .supp-grid, .pillars-2, .contrast-3 { grid-template-columns:minmax(0, 1fr); }
       .supp-search { width:100%; }
       .kpi-strip { grid-template-columns:repeat(2, minmax(0, 1fr)); }
       .kpi-cell { border-bottom:1px solid var(--border); }
@@ -574,7 +574,6 @@
       <div class="nav-links">
         <a href="supplements.html" class="active" data-i18n="navSupplements">Supplements</a>
         <a href="generics.html" data-i18n="navGenerics">Generics</a>
-        <a href="results.html" data-i18n="navLab">3D Lab</a>
         <a href="method.html" data-i18n="navMethod">Method</a>
       </div>
       <div class="header-right">
@@ -588,7 +587,6 @@
     <div class="mobile-nav">
       <a href="supplements.html" class="active" data-i18n="navSupplements">Supplements</a>
       <a href="generics.html" data-i18n="navGenerics">Generics</a>
-      <a href="results.html" data-i18n="navLab">3D Lab</a>
       <a href="method.html" data-i18n="navMethod">Method</a>
     </div>
   </nav>
@@ -678,7 +676,7 @@
         <a href="./" data-i18n="navHome">Home</a>
         <a href="supplements.html" data-i18n="navSupplements">Supplements</a>
         <a href="generics.html" data-i18n="navGenerics">Generics</a>
-        <a href="results.html" data-i18n="navLab">3D Lab</a>
+        <a href="results.html" data-i18n="navLab">3D Lab Archive</a>
         <a href="targets.html" data-i18n="navTargets">8 3D Targets</a>
         <a href="method.html" data-i18n="navMethod">Method</a>
         <a href="join.html" data-i18n="navContribute">Contribute</a>
@@ -709,8 +707,8 @@ const COMMON_I18N = {
     navSupplements: "Supplements",
     navGenerics: "Generics",
     navTargets: "8 3D Targets",
-    navResults: "3D Lab",
-    navLab: "3D Lab",
+    navResults: "3D Lab Archive",
+    navLab: "3D Lab Archive",
     navMethod: "Method",
     navContribute: "Contribute",
     navAbout: "About",
@@ -726,8 +724,8 @@ const COMMON_I18N = {
     navSupplements: "Compléments",
     navGenerics: "Génériques",
     navTargets: "8 cibles 3D",
-    navResults: "Labo 3D",
-    navLab: "Labo 3D",
+    navResults: "Archive Labo 3D",
+    navLab: "Archive Labo 3D",
     navMethod: "Méthode",
     navContribute: "Contribuer",
     navAbout: "À propos",
