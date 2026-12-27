@@ -56,9 +56,10 @@ def _render_nav(active_page: str) -> str:
         <span>OpenAgingLab</span>
       </a>
       <div class="nav-links">
-        <a href="./"{cls("home")} data-i18n="navSupplements">Supplements</a>
-        <a href="method.html"{cls("method")} data-i18n="navMethod">Method</a>
+        <a href="supplements.html"{cls("supplements")} data-i18n="navSupplements">Supplements</a>
+        <a href="generics.html"{cls("generics")} data-i18n="navGenerics">Generics</a>
         <a href="results.html"{cls_lab} data-i18n="navLab">3D Lab</a>
+        <a href="method.html"{cls("method")} data-i18n="navMethod">Method</a>
       </div>
       <div class="header-right">
         <a class="{cls_join}" href="join.html" data-i18n="navContribute">Contribute</a>
@@ -69,9 +70,10 @@ def _render_nav(active_page: str) -> str:
       </div>
     </div>
     <div class="mobile-nav">
-      <a href="./"{cls_mob("home")} data-i18n="navSupplements">Supplements</a>
-      <a href="method.html"{cls_mob("method")} data-i18n="navMethod">Method</a>
+      <a href="supplements.html"{cls_mob("supplements")} data-i18n="navSupplements">Supplements</a>
+      <a href="generics.html"{cls_mob("generics")} data-i18n="navGenerics">Generics</a>
       <a href="results.html"{cls_mob_lab} data-i18n="navLab">3D Lab</a>
+      <a href="method.html"{cls_mob("method")} data-i18n="navMethod">Method</a>
     </div>
   </nav>"""
 
@@ -83,10 +85,12 @@ def _render_footer() -> str:
         <strong style="color:var(--text)">OpenAgingLab</strong> · <span data-i18n="footerTag">Independent aging supplements atlas &amp; open 3D lab</span>
       </div>
       <div class="footer-links">
-        <a href="./" data-i18n="navSupplements">Supplements</a>
-        <a href="method.html" data-i18n="navMethod">Method</a>
+        <a href="./" data-i18n="navHome">Home</a>
+        <a href="supplements.html" data-i18n="navSupplements">Supplements</a>
+        <a href="generics.html" data-i18n="navGenerics">Generics</a>
         <a href="results.html" data-i18n="navLab">3D Lab</a>
         <a href="targets.html" data-i18n="navTargets">8 3D Targets</a>
+        <a href="method.html" data-i18n="navMethod">Method</a>
         <a href="join.html" data-i18n="navContribute">Contribute</a>
         <a href="method.html#about" data-i18n="navAbout">About</a>
         <a href="mailto:contact@openaginglab.org">contact@openaginglab.org</a>
@@ -167,7 +171,7 @@ _COMMON_CSS = r"""    :root {
     .nav-links a:hover, .nav-links a.active { color:var(--accent-dark); font-weight:600; }
     .header-right { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
     .nav-btn { padding:7px 15px !important; font-size:13.5px !important; border-radius:9px !important; }
-    .mobile-nav { display:none; border-top:1px solid var(--border); padding:9px 14px; gap:24px; justify-content:center; overflow-x:auto; background:rgba(255,255,255,.98); }
+    .mobile-nav { display:none; border-top:1px solid var(--border); padding:9px 12px; gap:18px; justify-content:center; overflow-x:auto; background:rgba(255,255,255,.98); }
     .mobile-nav a { color:var(--text-2); text-decoration:none; font-size:13.5px; font-weight:500; white-space:nowrap; }
     .mobile-nav a.active { color:var(--accent-dark); font-weight:700; }
 
@@ -496,7 +500,7 @@ _COMMON_CSS = r"""    :root {
     .join-options.open { display:flex; }
     .handle-input { background:var(--surface); border:1px solid var(--border-strong); color:var(--text); border-radius:8px; padding:8px 12px; font-size:14px; min-width:210px; flex:0 1 260px; }
     .handle-input:focus { outline:none; border-color:var(--accent); background:var(--card); }
-    .opt-select { background:var(--surface); border:1px solid var(--border-strong); color:var(--text); border-radius:8px; padding:6px 12px; min-width:170px; font-size:13.5px; font-weight:600; cursor:pointer; white-space:nowrap; flex-shrink:0; height:36px; line-height:1.2; }
+    .opt-select { background:var(--surface); border:1px solid var(--border-strong); color:var(--text); border-radius:8px; padding:6px 10px; font-size:13.5px; font-weight:600; cursor:pointer; line-height:normal; }
     .os-switch { background:none; border:0; color:var(--accent-dark); cursor:pointer; font-size:13.5px; font-weight:600; padding:0; text-decoration:underline; }
     .reassure-3 { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; margin-bottom:24px; }
     .trust-strip { font-size:13.5px; color:var(--muted); background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:12px 16px; margin:0 0 32px; line-height:1.55; }
@@ -569,6 +573,19 @@ _COMMON_CSS = r"""    :root {
     .rx-banner { background:var(--warn-soft); border:1px solid var(--warn-border); border-left:3px solid var(--warn); border-radius:12px; padding:13px 16px; margin:0 0 14px; font-size:13.5px; line-height:1.5; color:var(--text); }
     .rx-pill { font-family:var(--mono); font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; padding:2px 7px; border-radius:999px; background:var(--indigo-soft); color:var(--indigo); border:1px solid var(--indigo-border); }
     .supp-pill-row { display:flex; align-items:center; gap:6px; flex-shrink:0; }
+    .pillars-3 { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; margin:24px 0 38px; }
+    .pillar-card { background:var(--card); border:1px solid var(--border); border-radius:15px; padding:22px 22px 20px; display:flex; flex-direction:column; gap:10px; min-width:0; transition:border-color .15s, box-shadow .15s; text-decoration:none; color:inherit; }
+    .pillar-card:hover { border-color:var(--accent-border); box-shadow:0 6px 20px rgba(17,24,39,.05); }
+    .pillar-top { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .pillar-eyebrow { font-family:var(--mono); font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); }
+    .pillar-card h2 { margin:0; font-family:var(--serif); font-size:24px; font-weight:500; color:var(--text); line-height:1.15; }
+    .pillar-card p { margin:0; font-size:14.5px; line-height:1.52; color:var(--text-2); flex:1; }
+    .pillar-cta { font-size:14px; font-weight:600; color:var(--accent-dark); margin-top:4px; }
+    .contrast-3 { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; }
+    .contrast-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px 20px; display:flex; flex-direction:column; gap:10px; min-width:0; }
+    .contrast-card h3 { margin:0; font-family:var(--serif); font-size:21px; font-weight:500; color:var(--text); line-height:1.18; }
+    .contrast-card p { margin:0; font-size:14px; line-height:1.5; color:var(--text-2); }
+    .contrast-note { font-size:13px; color:var(--muted); background:var(--surface); border:1px solid var(--border); border-radius:9px; padding:9px 11px; line-height:1.45; margin-top:auto; }
 
     .disclaimer-banner { margin-top:28px; background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--border-strong); border-radius:12px; padding:14px 18px; font-size:13.5px; line-height:1.55; color:var(--text-2); }
     .guide-head-bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin:20px 0 10px; font-size:13.5px; color:var(--muted); }
@@ -607,7 +624,7 @@ _COMMON_CSS = r"""    :root {
     @media (max-width: 900px) {
       .nav-links { display:none; }
       .mobile-nav { display:flex; }
-      .campaigns-3, .lab-grid, .two-col, .reassure-3, .target-grid, .supp-grid { grid-template-columns:minmax(0, 1fr); }
+      .campaigns-3, .lab-grid, .two-col, .reassure-3, .target-grid, .supp-grid, .pillars-3, .contrast-3 { grid-template-columns:minmax(0, 1fr); }
       .supp-search { width:100%; }
       .kpi-strip { grid-template-columns:repeat(2, minmax(0, 1fr)); }
       .kpi-cell { border-bottom:1px solid var(--border); }
@@ -649,6 +666,7 @@ const COMMON_I18N = {
   en: {
     navHome: "Home",
     navSupplements: "Supplements",
+    navGenerics: "Generics",
     navTargets: "8 3D Targets",
     navResults: "3D Lab",
     navLab: "3D Lab",
@@ -665,6 +683,7 @@ const COMMON_I18N = {
   fr: {
     navHome: "Accueil",
     navSupplements: "Compléments",
+    navGenerics: "Génériques",
     navTargets: "8 cibles 3D",
     navResults: "Labo 3D",
     navLab: "Labo 3D",
@@ -740,7 +759,7 @@ function formatContributorName(name) {
 function getSiteBase() {
   if (window.location.protocol === "http:" || window.location.protocol === "https:") {
     const cleanPath = window.location.pathname
-      .replace(/\/(?:index|observatory|results|method|wetlab|join)\.html$/, "")
+      .replace(/\/(?:index|supplements|generics|targets|observatory|results|method|wetlab|join)\.html$/, "")
       .replace(/\/+$/, "");
     return window.location.origin + cleanPath;
   }
@@ -982,10 +1001,34 @@ def _render_head(title: str, desc: str, canonical: str, og_type: str = "website"
 </head>"""
 
 
+_BACKLOG_FR_JS = r"""const BACKLOG_FR_MAP = {
+  "Potassium": "Potassium",
+  "Apigenin": "Apigénine",
+  "Luteolin": "Lutéoline",
+  "Acetyl-L-Carnitine (ALCAR)": "Acétyl-L-Carnitine (ALCAR)",
+  "PQQ (Pyrroloquinoline quinone)": "PQQ",
+  "TMG (Betaine)": "TMG (Bétaïne)",
+  "MSM (Methylsulfonylmethane)": "MSM",
+  "Glucosamine / Chondroitin": "Glucosamine / Chondroïtine",
+  "Hyaluronic Acid (oral)": "Acide hyaluronique (oral)",
+  "Boswellia serrata": "Boswellia serrata",
+  "Ginger extract": "Extrait de gingembre",
+  "Garlic (Aged Garlic Extract)": "Ail vieilli (extrait)",
+  "Beta-Alanine": "Bêta-Alanine",
+  "HMB (Beta-hydroxy beta-methylbutyrate)": "HMB",
+  "Probiotics (Lactobacillus / Bifidobacterium)": "Probiotiques",
+  "Inulin / Prebiotics": "Inuline / Prébiotiques",
+  "Phosphatidylserine": "Phosphatidylsérine",
+  "Pterostilbene": "Ptérostilbène",
+  "Olive leaf / Oleuropein": "Feuille d'olivier / Oleuropéine",
+  "Sesamin / Sesamolin": "Sésamine / Sésamoline"
+};"""
+
+
 def _build_index_html() -> str:
     head = _render_head(
-        "OpenAgingLab — Evidence-Graded Aging Supplements Atlas",
-        "Independent, open-source guide ranking aging and longevity supplements by human clinical trials, oral bioavailability, liver safety, and EFSA/NIH limits.",
+        "OpenAgingLab — Longevity: Proof Over Hype",
+        "Independent, open-source, ad-free guide grading aging supplements (OTC) and off-patent generics (Rx) by human clinical trials, oral bioavailability, and safety alerts.",
         "https://openaginglab.org/",
         og_type="website",
         need_3dmol=False,
@@ -996,13 +1039,13 @@ def _build_index_html() -> str:
     <section class="hero-home">
       <button type="button" class="live-pill" id="liveBadge" onclick="toggleLivePanel()">
         <span class="live-dot idle" id="liveDot"></span>
-        <span id="liveBadgeText" data-i18n="heroBadgeFallback">44 supplements audited · 20 queued</span>
+        <span id="liveBadgeText" data-i18n="heroBadgeFallback">44 supplements · 14 generics · 20 queued</span>
       </button>
-      <h1 data-i18n-html="homeTitle">Aging supplements,<br><em>graded by human proof.</em></h1>
-      <p class="hero-sub" data-i18n="homeSub">Independent, ad-free guide separating real human clinical evidence (Vitamin D level) from liver-blocked hype and hepatotoxicity alerts.</p>
+      <h1 data-i18n-html="homeTitle">Longevity:<br><em>proof over hype.</em></h1>
+      <p class="hero-sub" data-i18n="homeSub">Independent, open-source, ad-free guide grading 58 supplements and off-patent generics by human clinical trials, liver absorption, and safety alerts.</p>
       <div class="hero-cta-row">
-        <a class="btn-primary" href="#guide" data-i18n="heroCtaGuide">Explore the guide →</a>
-        <a class="btn-secondary" href="join.html" data-i18n="heroCtaJoin">Contribute (AI / PC)</a>
+        <a class="btn-primary" href="supplements.html" data-i18n="heroCtaSupps">Explore 44 supplements →</a>
+        <a class="btn-secondary" href="generics.html" data-i18n="heroCtaGenerics">View 14 generics (Rx)</a>
       </div>
     </section>
 
@@ -1028,79 +1071,46 @@ def _build_index_html() -> str:
       </div>
     </div>
 
-    <section id="guide" style="scroll-margin-top:84px">
-      <div class="atlas-switch-wrap">
-        <div class="atlas-switch" id="atlasSwitch" role="tablist" aria-label="Evidence track">
-          <button type="button" class="atlas-tab active" role="tab" aria-selected="true" data-mode="supplements" onclick="setAtlasMode('supplements')">
-            <span data-i18n="tabSupps">Supplements (OTC)</span>
-            <span class="atlas-tab-count" id="tabCntSupps">44</span>
-          </button>
-          <button type="button" class="atlas-tab" role="tab" aria-selected="false" data-mode="generics" onclick="setAtlasMode('generics')">
-            <span data-i18n="tabGenerics">Generics (Rx · Doctor Info)</span>
-            <span class="atlas-tab-count" id="tabCntGenerics">14</span>
-          </button>
+    <section class="pillars-3" aria-label="OpenAgingLab tracks">
+      <a class="pillar-card" href="supplements.html">
+        <div class="pillar-top">
+          <span class="pillar-eyebrow" data-i18n="p1Eye">Over-the-counter</span>
+          <span class="tier-pill t1" id="p1Count">44</span>
         </div>
-      </div>
-      <div class="rx-banner" id="rxBanner" style="display:none" data-i18n-html="rxBannerHtml"></div>
-      <div class="guide-head-bar">
-        <span data-i18n="guideFilterHint">Click a tier to filter</span>
-        <a class="sec-link" href="method.html" data-i18n="howWeGrade">How we grade (4 criteria) →</a>
-      </div>
-      <div class="tier-grid" id="tierGrid" style="margin-top:0">
-        <button type="button" class="tier-card t1" data-tier="1" onclick="toggleTier(1)">
-          <div class="tier-top">
-            <span class="tier-pill t1" data-i18n="t1Badge">Tier 1</span>
-            <span class="tier-count" id="cntTier1">–</span>
-          </div>
-          <div class="tier-title" id="tierTitle1" data-i18n="t1Title">Vitamin D Standard</div>
-          <div class="tier-desc" id="tierDesc1" data-i18n="t1Desc">Strong human RCTs, clear absorption &amp; long-term safety.</div>
-        </button>
-        <button type="button" class="tier-card t2" data-tier="2" onclick="toggleTier(2)">
-          <div class="tier-top">
-            <span class="tier-pill t2" data-i18n="t2Badge">Tier 2</span>
-            <span class="tier-count" id="cntTier2">–</span>
-          </div>
-          <div class="tier-title" id="tierTitle2" data-i18n="t2Title">Promising in Humans</div>
-          <div class="tier-desc" id="tierDesc2" data-i18n="t2Desc">Positive human trials, smaller cohorts or specific profiles.</div>
-        </button>
-        <button type="button" class="tier-card t3" data-tier="3" onclick="toggleTier(3)">
-          <div class="tier-top">
-            <span class="tier-pill t3" data-i18n="t3Badge">Tier 3</span>
-            <span class="tier-count" id="cntTier3">–</span>
-          </div>
-          <div class="tier-title" id="tierTitle3" data-i18n="t3Title">Preclinical / Hype</div>
-          <div class="tier-desc" id="tierDesc3" data-i18n="t3Desc">Compelling in animals or 3D, blocked by liver or weak RCTs.</div>
-        </button>
-        <button type="button" class="tier-card t4" data-tier="4" onclick="toggleTier(4)">
-          <div class="tier-top">
-            <span class="tier-pill t4" data-i18n="t4Badge">Tier 4</span>
-            <span class="tier-count" id="cntTier4">–</span>
-          </div>
-          <div class="tier-title" id="tierTitle4" data-i18n="t4Title">Caution / Avoid</div>
-          <div class="tier-desc" id="tierDesc4" data-i18n="t4Desc">Liver injury signals, hormones, or drug-interaction hazards.</div>
-        </button>
-      </div>
-
-      <div class="supp-controls">
-        <div class="filter-pills" id="catPills">
-          <button type="button" class="f-pill active" data-cat="all" onclick="setCat('all')" data-i18n="catAll">All</button>
-          <button type="button" class="f-pill" data-cat="muscle" onclick="setCat('muscle')" data-i18n="catMuscle">Muscle &amp; Energy</button>
-          <button type="button" class="f-pill" data-cat="cardio" onclick="setCat('cardio')" data-i18n="catCardio">Heart &amp; Metabolism</button>
-          <button type="button" class="f-pill" data-cat="brain" onclick="setCat('brain')" data-i18n="catBrain">Brain &amp; Stress</button>
-          <button type="button" class="f-pill" data-cat="cells" onclick="setCat('cells')" data-i18n="catCells">Cells &amp; NAD+</button>
-          <button type="button" class="f-pill" data-cat="inflammation" onclick="setCat('inflammation')" data-i18n="catInflam">Immunity &amp; Skin</button>
+        <h2 data-i18n="p1Title">Supplements (OTC)</h2>
+        <p data-i18n="p1Desc">Vitamin D standard vs liver-blocked polyphenols and hepatotoxicity flags.</p>
+        <span class="pillar-cta" data-i18n="p1Cta">Browse 44 supplements →</span>
+      </a>
+      <a class="pillar-card" href="generics.html">
+        <div class="pillar-top">
+          <span class="pillar-eyebrow" data-i18n="p2Eye">Doctor info · Rx</span>
+          <span class="rx-pill" id="p2Count">14</span>
         </div>
-        <input type="search" class="supp-search" id="suppSearch" oninput="onSuppSearch()" data-i18n-placeholder="searchPh" placeholder="Search a supplement…" aria-label="Search supplements" />
-      </div>
-
-      <div id="suppMetaBar" class="sub" style="margin:-6px 0 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"></div>
-      <div class="supp-grid" id="suppGrid"></div>
-      <div class="supp-more-bar" id="suppMoreBar"></div>
+        <h2 data-i18n="p2Title">Longevity Generics</h2>
+        <p data-i18n="p2Desc">Off-patent prescription trials (LoDoCo2, JUPITER, ASPREE, Rapamycin) summarized for doctor discussion.</p>
+        <span class="pillar-cta" data-i18n="p2Cta">View 14 generics (Rx) →</span>
+      </a>
+      <a class="pillar-card" href="results.html">
+        <div class="pillar-top">
+          <span class="pillar-eyebrow" data-i18n="p3Eye">Open research</span>
+          <span class="tier-pill t2" data-i18n="p3Badge">3 leads</span>
+        </div>
+        <h2 data-i18n="p3Title">Open 3D Lab</h2>
+        <p id="p3DescEl" data-i18n="p3Desc">Open computational screening across 8 aging proteins for academic wet labs (600,000+ 3D simulations).</p>
+        <span class="pillar-cta" data-i18n="p3Cta">Open 3D Lab →</span>
+      </a>
     </section>
 
-    <div class="disclaimer-banner" data-i18n-html="disclaimerHtml">
-      <strong>Important:</strong> OpenAgingLab provides independent, non-commercial summaries of published human trials and regulatory reference limits (EFSA, NIH). This is <strong>not medical advice</strong> — always check with your physician or pharmacist if you take medication, are pregnant, or have liver, kidney, or thyroid conditions.
-    </div>
+    <section class="sec-block" id="examples">
+      <div class="sec-head">
+        <h2 class="sec-title" data-i18n="exTitle">Three examples that sum up our method</h2>
+        <a class="sec-link" href="method.html" data-i18n="howWeGrade">How we grade (4 criteria) →</a>
+      </div>
+      <div class="contrast-3" id="contrastGrid"></div>
+      <div style="margin-top:16px;text-align:right">
+        <a class="sec-link" href="supplements.html" data-i18n="exMore">See all 44 supplements →</a>
+      </div>
+    </section>
 
     <section class="queue-strip" id="suppQueueStrip">
       <div class="queue-head">
@@ -1113,29 +1123,22 @@ def _build_index_html() -> str:
       <div class="queue-chips" id="queueChips"></div>
     </section>
 
-    <section class="lab-bridge-card">
-      <div class="lab-bridge-copy">
-        <h2 data-i18n="bridgeTitle">3D Lab — Drug Repurposing Research</h2>
-        <p id="bridgeDesc" data-i18n="bridgeDesc">Our open 3D simulation pipeline continues screening existing human drugs against 8 aging enzymes. Three lab-ready candidates (losmapimod, MK-0557, and VIBEGRON) are published with open PyMOL dossiers for academic teams.</p>
-      </div>
-      <div class="lab-bridge-actions">
-        <a class="btn-primary" href="results.html" data-i18n="bridgeCtaLeads">Open 3D Lab →</a>
-        <a class="btn-secondary" href="targets.html" data-i18n="bridgeCtaTargets">8 targets &amp; 3D views</a>
-      </div>
-    </section>
+    <div class="disclaimer-banner" data-i18n-html="disclaimerHtml">
+      <strong>Important:</strong> OpenAgingLab provides independent, non-commercial summaries of published human trials and regulatory reference limits (EFSA, NIH). This is <strong>not medical advice</strong> — always check with your physician or pharmacist if you take medication, are pregnant, or have liver, kidney, or thyroid conditions.
+    </div>
 """ + _render_footer() + r"""
   </main>
 
 <script src="site_data_lite.js"></script>
 <script>
-""" + _COMMON_JS + r"""
+""" + _COMMON_JS + "\n" + _BACKLOG_FR_JS + r"""
 const I18N = mergeI18n({
   en: {
-    heroBadgeFallback: "44 supplements audited · 20 queued",
-    homeTitle: "Aging supplements,<br><em>graded by human proof.</em>",
-    homeSub: "Independent, ad-free guide separating real human clinical evidence (Vitamin D level) from liver-blocked hype and hepatotoxicity alerts.",
-    heroCtaGuide: "Explore the guide →",
-    heroCtaJoin: "Contribute (AI / PC)",
+    heroBadgeFallback: "44 supplements · 14 generics · 20 queued",
+    homeTitle: "Longevity:<br><em>proof over hype.</em>",
+    homeSub: "Independent, open-source, ad-free guide grading 58 supplements and off-patent generics by human clinical trials, liver absorption, and safety alerts.",
+    heroCtaSupps: "Explore 44 supplements →",
+    heroCtaGenerics: "View 14 generics (Rx)",
     liveHead: "Active contributors (last 20 min)",
     colContrib: "Contributor",
     colMode: "Mode",
@@ -1143,66 +1146,37 @@ const I18N = mergeI18n({
     colWork: "Active task",
     colSession: "Session",
     colLastSeen: "Last seen",
-    t1Badge: "Tier 1",
-    t1Title: "Vitamin D Standard",
-    t1Desc: "Strong human RCTs, clear absorption & long-term safety.",
-    t2Badge: "Tier 2",
-    t2Title: "Promising in Humans",
-    t2Desc: "Positive human trials, smaller cohorts or specific profiles.",
-    t3Badge: "Tier 3",
-    t3Title: "Preclinical / Hype",
-    t3Desc: "Compelling in animals or 3D, blocked by liver or weak RCTs.",
-    t4Badge: "Tier 4",
-    t4Title: "Caution / Avoid",
-    t4Desc: "Liver injury signals, hormones, or drug-interaction hazards.",
-    tabSupps: "Supplements (OTC)",
-    tabGenerics: "Generics (Rx · Doctor Info)",
-    rxBannerHtml: "<strong>Prescription-only clinical evidence (information for physician discussion):</strong> These off-patent drugs are <strong>never self-medication</strong>. Listed regimens reflect published clinical trials only — never personal prescriptions. Always discuss risks, off-label status, and lab monitoring (eGFR, lipids, HbA1c, B12, potassium) with your doctor.",
-    rxT1Title: "Hard Human Outcomes",
-    rxT1Desc: "Proven CV, kidney, or mortality benefit in large RCTs for target risk profiles.",
-    rxT2Title: "Promising / Off-Label",
-    rxT2Desc: "Positive clinical or metabolic signals; aging use in healthy adults unproven.",
-    rxT3Title: "Mouse Hype / Early",
-    rxT3Desc: "Famous preclinical lifespan hits with small or pending human longevity RCTs.",
-    rxT4Title: "Unfavorable Balance",
-    rxT4Desc: "Weak benefit vs bleeding, endocrine, or metabolic harms in healthy aging.",
-    lblRxProfile: "Studied profile:",
-    lblRxDose: "Trial regimen (info only):",
-    lblRxSafety: "Medical monitoring & risks:",
-    searchPhRx: "Search a generic drug…",
-    catAll: "All",
-    catMuscle: "Muscle & Energy",
-    catCardio: "Heart & Metabolism",
-    catBrain: "Brain & Stress",
-    catCells: "Cells & NAD+",
-    catInflam: "Immunity & Skin",
-    searchPh: "Search a supplement…",
-    lblProfile: "Best fit:",
-    lblDose: "Studied dose & form:",
-    lblSafety: "Safety & limits:",
-    accMore: "Human studies, liver & sources",
-    lblHuman: "What human trials show:",
-    lblLiver: "Absorption & liver reality:",
-    lblNoMatch: "No supplement matches this filter.",
-    lblReset: "Show all",
-    guideFilterHint: "Click a tier to filter",
+    p1Eye: "Over-the-counter",
+    p1Title: "Supplements (OTC)",
+    p1Desc: "Vitamin D standard vs liver-blocked polyphenols and hepatotoxicity flags.",
+    p1Cta: "Browse 44 supplements →",
+    p2Eye: "Doctor info · Rx",
+    p2Title: "Longevity Generics",
+    p2Desc: "Off-patent prescription trials (LoDoCo2, JUPITER, ASPREE, Rapamycin) summarized for doctor discussion.",
+    p2Cta: "View 14 generics (Rx) →",
+    p3Eye: "Open research",
+    p3Badge: "3 leads",
+    p3Title: "Open 3D Lab",
+    p3Desc: "Open computational screening across 8 aging proteins for academic wet labs (600,000+ 3D simulations).",
+    p3Cta: "Open 3D Lab →",
+    exTitle: "Three examples that sum up our method",
     howWeGrade: "How we grade (4 criteria) →",
+    exMore: "See all 44 supplements →",
+    t1Badge: "Tier 1",
+    t2Badge: "Tier 2",
+    t3Badge: "Tier 3",
+    t4Badge: "Tier 4",
     queueTitle: "Next supplements in the AI audit queue",
     queueCta: "Audit with your AI →",
     disclaimerHtml: "<strong>Important:</strong> OpenAgingLab provides independent, non-commercial summaries of published human trials and regulatory reference limits (EFSA, NIH). This is <strong>not medical advice</strong> — always check with your physician or pharmacist if you take medication, are pregnant, or have liver, kidney, or thyroid conditions.",
-    bridgeTitle: "3D Lab — Drug Repurposing Research",
-    bridgeDesc: "Our open 3D simulation pipeline continues screening existing human drugs against 8 aging enzymes. Three lab-ready candidates (losmapimod, MK-0557, and VIBEGRON) are published with open PyMOL dossiers for academic teams.",
-    bridgeCtaLeads: "Open 3D Lab →",
-    bridgeCtaTargets: "8 targets & 3D views",
-    liveNone: "No active node right now — click to inspect",
     liveEmpty: "No active node reported in the last 20 minutes."
   },
   fr: {
-    heroBadgeFallback: "44 compléments audités · 20 en file IA",
-    homeTitle: "Compléments anti-âge,<br><em>classés par preuve humaine.</em>",
-    homeSub: "Guide indépendant et sans pub pour distinguer ce qui est prouvé chez l'humain (niveau Vitamine D) du marketing bloqué par le foie et des risques hépatiques.",
-    heroCtaGuide: "Explorer le guide →",
-    heroCtaJoin: "Contribuer (IA / PC)",
+    heroBadgeFallback: "44 compléments · 14 génériques · 20 en file",
+    homeTitle: "Longévité :<br><em>séparer la preuve du marketing.</em>",
+    homeSub: "Guide indépendant, open-source et sans pub classant 58 compléments et génériques selon les vrais essais humains, le passage par le foie et les alertes de sécurité.",
+    heroCtaSupps: "Explorer les 44 compléments →",
+    heroCtaGenerics: "Voir les 14 génériques (Rx)",
     liveHead: "Contributeurs actifs (20 dernières min)",
     colContrib: "Contributeur",
     colMode: "Mode",
@@ -1210,339 +1184,83 @@ const I18N = mergeI18n({
     colWork: "Tâche active",
     colSession: "Session",
     colLastSeen: "Vu il y a",
-    t1Badge: "Niveau 1",
-    t1Title: "Standard Vitamine D",
-    t1Desc: "Essais humains solides, absorption claire et sécurité établie.",
-    t2Badge: "Niveau 2",
-    t2Title: "Prometteur humain",
-    t2Desc: "Premiers essais positifs, cohortes réduites ou profils ciblés.",
-    t3Badge: "Niveau 3",
-    t3Title: "Préclinique / Hype",
-    t3Desc: "Intéressant en 3D ou souris, bloqué par le foie ou peu prouvé.",
-    t4Badge: "Niveau 4",
-    t4Title: "Prudence / À éviter",
-    t4Desc: "Alertes hépatiques, hormones actives ou interactions lourdes.",
-    tabSupps: "Compléments (OTC)",
-    tabGenerics: "Génériques (Ordonnance · Info médecin)",
-    rxBannerHtml: "<strong>Médicaments sur ordonnance uniquement (synthèse pour discussion médicale) :</strong> Ces génériques hors brevet ne sont <strong>jamais de l'automédication</strong>. Les schémas indiqués reflètent uniquement les essais cliniques publiés — jamais une posologie conseillée. Parlez-en toujours à votre médecin (statut hors-AMM et bilans sanguins : DFGe, lipides, HbA1c, B12, potassium).",
-    rxT1Title: "Preuves cliniques dures",
-    rxT1Desc: "Bénéfice prouvé (CV, reins, mortalité) dans de grands RCT chez les profils ciblés.",
-    rxT2Title: "Prometteur / Hors-AMM",
-    rxT2Desc: "Signaux cliniques encourageants ; bénéfice longévité chez l'adulte sain non prouvé.",
-    rxT3Title: "Hype souris / Précoce",
-    rxT3Desc: "Célèbres chez la souris (ITP), essais humains longévité encore absents ou pilotes.",
-    rxT4Title: "Balance défavorable",
-    rxT4Desc: "Bénéfice faible face aux hémorragies, risques hormonaux ou métaboliques.",
-    lblRxProfile: "Profil étudié :",
-    lblRxDose: "Schéma observé en essai :",
-    lblRxSafety: "Suivi médical & risques :",
-    searchPhRx: "Rechercher un générique…",
-    catAll: "Tous",
-    catMuscle: "Muscle & Énergie",
-    catCardio: "Cœur & Métabolisme",
-    catBrain: "Cerveau & Stress",
-    catCells: "Cellules & NAD+",
-    catInflam: "Immunité & Peau",
-    searchPh: "Rechercher un complément…",
-    lblProfile: "Pour qui :",
-    lblDose: "Dose & forme étudiées :",
-    lblSafety: "Sécurité & limites :",
-    accMore: "Études humaines, foie & sources",
-    lblHuman: "Ce que montrent les essais humains :",
-    lblLiver: "Absorption & passage par le foie :",
-    lblNoMatch: "Aucun complément ne correspond à ce filtre.",
-    lblReset: "Tout afficher",
-    guideFilterHint: "Cliquez sur un niveau pour filtrer",
+    p1Eye: "Vente libre",
+    p1Title: "Compléments (OTC)",
+    p1Desc: "Standard Vitamine D face aux polyphénols bloqués par le foie et alertes hépatiques.",
+    p1Cta: "Parcourir les 44 compléments →",
+    p2Eye: "Info médecin · Rx",
+    p2Title: "Génériques longévité",
+    p2Desc: "Synthèse d'essais cliniques hors brevet (LoDoCo2, JUPITER, ASPREE, Rapamycine) à discuter avec son médecin.",
+    p2Cta: "Voir les 14 génériques (Rx) →",
+    p3Eye: "Recherche ouverte",
+    p3Badge: "3 pistes",
+    p3Title: "Labo 3D ouvert",
+    p3Desc: "Volet recherche ouverte pour laboratoires : 600 000+ simulations 3D sur 8 protéines du vieillissement (3 pistes publiées).",
+    p3Cta: "Ouvrir le Labo 3D →",
+    exTitle: "Trois exemples qui résument notre méthode",
     howWeGrade: "Comment on note (4 critères) →",
+    exMore: "Voir tous les compléments (44) →",
+    t1Badge: "Niveau 1",
+    t2Badge: "Niveau 2",
+    t3Badge: "Niveau 3",
+    t4Badge: "Niveau 4",
     queueTitle: "Prochains compléments en file d'audit IA",
     queueCta: "Auditer avec votre IA →",
     disclaimerHtml: "<strong>Important :</strong> OpenAgingLab synthétise de façon indépendante et non commerciale des essais humains publiés et des plafonds officiels (EFSA, NIH). Ceci n'est <strong>pas un avis médical</strong> : demandez toujours conseil à votre médecin ou pharmacien en cas de traitement, grossesse ou fragilité hépatique, rénale ou thyroïdienne.",
-    bridgeTitle: "Labo 3D — Pistes de repositionnement",
-    bridgeDesc: "Notre pipeline 3D ouvert continue de cribler des médicaments existants sur 8 enzymes du vieillissement. Trois candidats prêts pour la paillasse (losmapimod, MK-0557 et VIBEGRON) sont publiés avec leurs dossiers PyMOL ouverts pour les laboratoires.",
-    bridgeCtaLeads: "Ouvrir le Labo 3D →",
-    bridgeCtaTargets: "8 cibles & vues 3D",
-    liveNone: "Aucun nœud actif en ce moment — voir",
     liveEmpty: "Aucun contributeur actif sur les 20 dernières minutes."
   }
 });
 
-let activeAtlas = "supplements";
-let selectedTier = 0;
-let selectedCat = "all";
-const PAGE_STEP = 12;
-let visibleLimit = PAGE_STEP;
 let lastLiveStatus = null;
 
-function suppItems() {
-  return (DATA && DATA.supplements_atlas && Array.isArray(DATA.supplements_atlas.items))
-    ? DATA.supplements_atlas.items
-    : [];
-}
-
-function genericItems() {
-  return (DATA && DATA.generics_atlas && Array.isArray(DATA.generics_atlas.items))
-    ? DATA.generics_atlas.items
-    : [];
-}
-
-function atlasItems() {
-  return activeAtlas === "generics" ? genericItems() : suppItems();
-}
-
-function setAtlasMode(mode) {
-  activeAtlas = (mode === "generics") ? "generics" : "supplements";
-  selectedTier = 0;
-  selectedCat = "all";
-  visibleLimit = PAGE_STEP;
-  const sEl = document.getElementById("suppSearch");
-  if (sEl) sEl.value = "";
-  document.querySelectorAll("#atlasSwitch .atlas-tab").forEach(btn => {
-    const isAct = btn.dataset.mode === activeAtlas;
-    btn.classList.toggle("active", isAct);
-    btn.setAttribute("aria-selected", isAct ? "true" : "false");
-  });
-  document.querySelectorAll("#tierGrid .tier-card").forEach(btn => btn.classList.remove("active"));
-  document.querySelectorAll("#catPills .f-pill").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.cat === "all");
-  });
-  const rxBanner = document.getElementById("rxBanner");
-  if (rxBanner) rxBanner.style.display = (activeAtlas === "generics") ? "" : "none";
-  const qStrip = document.getElementById("suppQueueStrip");
-  if (qStrip) qStrip.style.display = (activeAtlas === "supplements") ? "" : "none";
-  syncTierCopy();
-  syncSearchAria();
-  renderTierCounts();
-  renderSupplements();
-}
-
-function syncTierCopy() {
-  const dict = I18N[activeLang] || I18N.en;
-  const isRx = activeAtlas === "generics";
-  [1, 2, 3, 4].forEach(t => {
-    const tEl = document.getElementById("tierTitle" + t);
-    const dEl = document.getElementById("tierDesc" + t);
-    if (tEl) tEl.textContent = isRx ? dict[`rxT${t}Title`] : dict[`t${t}Title`];
-    if (dEl) dEl.textContent = isRx ? dict[`rxT${t}Desc`] : dict[`t${t}Desc`];
-  });
-}
-
-function onSuppSearch() {
-  visibleLimit = PAGE_STEP;
-  renderSupplements();
-}
-
-function showMoreSupps() {
-  visibleLimit += PAGE_STEP;
-  renderSupplements();
-}
-
-function showAllSupps() {
-  visibleLimit = 9999;
-  renderSupplements();
-}
-
-function toggleTier(t) {
-  selectedTier = (selectedTier === t) ? 0 : t;
-  visibleLimit = PAGE_STEP;
-  document.querySelectorAll("#tierGrid .tier-card").forEach(btn => {
-    btn.classList.toggle("active", Number(btn.dataset.tier) === selectedTier);
-  });
-  renderSupplements();
-}
-
-function setCat(c) {
-  selectedCat = c;
-  visibleLimit = PAGE_STEP;
-  document.querySelectorAll("#catPills .f-pill").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.cat === selectedCat);
-  });
-  renderSupplements();
-}
-
-function renderTierCounts() {
-  const sAll = suppItems();
-  const gAll = genericItems();
-  const tsEl = document.getElementById("tabCntSupps");
-  const tgEl = document.getElementById("tabCntGenerics");
-  if (tsEl) tsEl.textContent = String(sAll.length);
-  if (tgEl) tgEl.textContent = String(gAll.length);
-
-  const items = atlasItems();
-  const counts = { 1: 0, 2: 0, 3: 0, 4: 0 };
-  items.forEach(it => {
-    if (counts[it.tier] != null) counts[it.tier] += 1;
-  });
-  [1, 2, 3, 4].forEach(t => {
-    const el = document.getElementById("cntTier" + t);
-    if (el) el.textContent = String(counts[t]);
-  });
-  const qCount = (DATA && DATA.supplements_atlas && DATA.supplements_atlas.backlog_count) || 0;
+function renderHomeStats() {
+  const sItems = (DATA && DATA.supplements_atlas && Array.isArray(DATA.supplements_atlas.items)) ? DATA.supplements_atlas.items : [];
+  const gItems = (DATA && DATA.generics_atlas && Array.isArray(DATA.generics_atlas.items)) ? DATA.generics_atlas.items : [];
+  const qCount = (DATA && DATA.supplements_atlas && typeof DATA.supplements_atlas.backlog_count === "number") ? DATA.supplements_atlas.backlog_count : 0;
+  const p1c = document.getElementById("p1Count");
+  const p2c = document.getElementById("p2Count");
+  if (p1c) p1c.textContent = String(sItems.length);
+  if (p2c) p2c.textContent = String(gItems.length);
   const badge = document.getElementById("liveBadgeText");
   if (badge && !lastLiveStatus) {
     badge.textContent = activeLang === "fr"
-      ? `${sAll.length} compléments audités · ${qCount} en file IA`
-      : `${sAll.length} supplements audited · ${qCount} queued`;
+      ? `${sItems.length} compléments · ${gItems.length} génériques · ${qCount} en file`
+      : `${sItems.length} supplements · ${gItems.length} generics · ${qCount} queued`;
+  }
+  const p3 = document.getElementById("p3DescEl");
+  if (p3 && DATA && DATA.summary && DATA.summary.total_docked) {
+    const docked = Number(DATA.summary.total_docked).toLocaleString(activeLang === "fr" ? "fr-FR" : "en-US");
+    p3.textContent = activeLang === "fr"
+      ? `Volet recherche ouverte pour laboratoires : ${docked} simulations 3D sur 8 protéines du vieillissement (3 pistes publiées).`
+      : `Open computational screening for academic wet labs: ${docked} 3D simulations across 8 aging proteins (3 leads published).`;
   }
 }
 
-function resetFilters() {
-  selectedTier = 0;
-  selectedCat = "all";
-  visibleLimit = PAGE_STEP;
-  const sEl = document.getElementById("suppSearch");
-  if (sEl) sEl.value = "";
-  document.querySelectorAll("#tierGrid .tier-card").forEach(btn => btn.classList.remove("active"));
-  document.querySelectorAll("#catPills .f-pill").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.cat === "all");
-  });
-  renderSupplements();
-}
-
-function renderSupplements() {
-  const grid = document.getElementById("suppGrid");
-  const metaBar = document.getElementById("suppMetaBar");
-  const moreBar = document.getElementById("suppMoreBar");
+function renderContrasts() {
+  const grid = document.getElementById("contrastGrid");
   if (!grid) return;
-  const dict = I18N[activeLang] || I18N.en;
+  const items = (DATA && DATA.supplements_atlas && Array.isArray(DATA.supplements_atlas.items)) ? DATA.supplements_atlas.items : [];
+  const byId = new Map(items.map(x => [x.id, x]));
+  const picks = ["creatine", "spermidine", "egcg_extract"].map(id => byId.get(id)).filter(Boolean);
   const fr = activeLang === "fr";
-  const isRx = activeAtlas === "generics";
-  const allItems = atlasItems();
-  const q = (document.getElementById("suppSearch")?.value || "").trim().toLowerCase();
-
-  const tierLabels = {
-    1: dict.t1Badge,
-    2: dict.t2Badge,
-    3: dict.t3Badge,
-    4: dict.t4Badge,
-  };
-
-  const filtered = allItems
-    .filter(it => !selectedTier || it.tier === selectedTier)
-    .filter(it => selectedCat === "all" || it.category === selectedCat)
-    .filter(it => {
-      if (!q) return true;
-      const hay = [
-        it.name_fr, it.name_en, it.subtitle_fr, it.subtitle_en,
-        it.verdict_fr, it.verdict_en, it.profile_fr, it.profile_en,
-        it.dose_form_fr, it.dose_form_en, it.safety_fr, it.safety_en
-      ].join(" ").toLowerCase();
-      return hay.includes(q);
-    })
-    .sort((a, b) => (a.tier - b.tier) || String(fr ? a.name_fr : a.name_en).localeCompare(String(fr ? b.name_fr : b.name_en)));
-
-  const shown = filtered.slice(0, visibleLimit);
-  const isFiltered = !!(selectedTier || selectedCat !== "all" || q);
-  if (metaBar) {
-    const suffix = isFiltered
-      ? (fr ? ` (sur ${allItems.length} au total)` : ` (of ${allItems.length} total)`)
-      : "";
-    const countTxt = fr
-      ? `Affichage : <strong>${shown.length}</strong> sur ${filtered.length}${suffix}`
-      : `Showing: <strong>${shown.length}</strong> of ${filtered.length}${suffix}`;
-    const resetBtn = isFiltered
-      ? `<button type="button" class="link-btn" onclick="resetFilters()" style="background:none;border:0;color:var(--accent-dark);font-weight:600;font-size:13.5px;cursor:pointer;padding:0;text-decoration:underline">${escHtml(dict.lblReset)}</button>`
-      : "";
-    metaBar.innerHTML = `<span>${countTxt}</span>${resetBtn}`;
-  }
-
-  if (!filtered.length) {
-    grid.innerHTML = `<div class="supp-empty">${escHtml(dict.lblNoMatch)}</div>`;
-    if (moreBar) moreBar.innerHTML = "";
-    return;
-  }
-
-  const lblProfile = isRx ? dict.lblRxProfile : dict.lblProfile;
-  const lblDose = isRx ? dict.lblRxDose : dict.lblDose;
-  const lblSafety = isRx ? dict.lblRxSafety : dict.lblSafety;
-
-  grid.innerHTML = shown.map(it => {
+  const dict = I18N[activeLang] || I18N.en;
+  const tierLabels = { 1: dict.t1Badge, 2: dict.t2Badge, 3: dict.t3Badge, 4: dict.t4Badge };
+  grid.innerHTML = picks.map(it => {
     const name = fr ? it.name_fr : it.name_en;
-    const sub = fr ? it.subtitle_fr : it.subtitle_en;
     const verdict = fr ? it.verdict_fr : it.verdict_en;
-    const profile = fr ? it.profile_fr : it.profile_en;
-    const dose = fr ? it.dose_form_fr : it.dose_form_en;
-    const safety = fr ? it.safety_fr : it.safety_en;
-    const human = fr ? it.human_evidence_fr : it.human_evidence_en;
-    const liver = fr ? it.pk_liver_fr : it.pk_liver_en;
-    const oadBadge = fr ? (it.oad_badge_fr || "") : (it.oad_badge_en || "");
-    const tCls = "t" + it.tier;
-
-    const pmidLinks = (it.pmids || []).map(id =>
-      `<a class="supp-ref-link" href="https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(id)}/" target="_blank" rel="noopener noreferrer">PMID:${escHtml(id)} ↗</a>`
-    ).join("");
-    const refLinks = (it.refs || []).map(rf =>
-      `<a class="supp-ref-link" href="${escHtml(rf.url)}" target="_blank" rel="noopener noreferrer">${escHtml(rf.label)} ↗</a>`
-    ).join("");
-    const oadChip = it.oad_link
-      ? `<a class="supp-oad-chip" href="${escHtml(it.oad_link)}">${escHtml(oadBadge || "OpenAgingLab 3D")} →</a>`
-      : "";
-    const rxBadge = it.rx_only ? `<span class="rx-pill">Rx</span>` : "";
-
+    const note = fr ? it.pk_liver_fr : it.pk_liver_en;
     return `
-      <article class="supp-card">
+      <article class="contrast-card">
         <div class="supp-head">
-          <div>
-            <h3 class="supp-name">${escHtml(name)}</h3>
-            <div class="supp-sub">${escHtml(sub)}</div>
-          </div>
-          <div class="supp-pill-row">${rxBadge}<span class="tier-pill ${tCls}">${escHtml(tierLabels[it.tier] || "")}</span></div>
+          <h3>${escHtml(name)}</h3>
+          <span class="tier-pill t${it.tier}" style="flex-shrink:0">${escHtml(tierLabels[it.tier] || "")}</span>
         </div>
-        ${oadChip}
-        <p class="supp-verdict">${escHtml(verdict)}</p>
-        <div class="supp-kv">
-          <div><strong>${escHtml(lblProfile)}</strong> ${escHtml(profile)}</div>
-          <div><strong>${escHtml(lblDose)}</strong> ${escHtml(dose)}</div>
-          <div><strong>${escHtml(lblSafety)}</strong> ${escHtml(safety)}</div>
-        </div>
-        <details class="ed-accordion" style="margin-top:auto">
-          <summary>${escHtml(dict.accMore)}</summary>
-          <div class="ed-acc-body">
-            <p style="margin:0 0 8px"><strong>${escHtml(dict.lblHuman)}</strong> ${escHtml(human)}</p>
-            <p style="margin:0"><strong>${escHtml(dict.lblLiver)}</strong> ${escHtml(liver)}</p>
-            <div class="supp-refs">${pmidLinks}${refLinks}</div>
-          </div>
-        </details>
+        <p>${escHtml(verdict)}</p>
+        <div class="contrast-note">${escHtml(note)}</div>
       </article>
     `;
   }).join("");
-
-  if (moreBar) {
-    const remaining = filtered.length - shown.length;
-    if (remaining > 0) {
-      const nextBatch = Math.min(PAGE_STEP, remaining);
-      const moreTxt = fr
-        ? `Afficher ${nextBatch} de plus (${shown.length} / ${filtered.length}) ↓`
-        : `Show ${nextBatch} more (${shown.length} / ${filtered.length}) ↓`;
-      const allTxt = fr ? `Tout afficher (${filtered.length})` : `Show all (${filtered.length})`;
-      moreBar.innerHTML = `<button type="button" class="btn-secondary" onclick="showMoreSupps()">${escHtml(moreTxt)}</button><button type="button" class="btn-mini" onclick="showAllSupps()">${escHtml(allTxt)}</button>`;
-    } else {
-      moreBar.innerHTML = "";
-    }
-  }
 }
-
-const BACKLOG_FR_MAP = {
-  "Potassium": "Potassium",
-  "Apigenin": "Apigénine",
-  "Luteolin": "Lutéoline",
-  "Acetyl-L-Carnitine (ALCAR)": "Acétyl-L-Carnitine (ALCAR)",
-  "PQQ (Pyrroloquinoline quinone)": "PQQ",
-  "TMG (Betaine)": "TMG (Bétaïne)",
-  "MSM (Methylsulfonylmethane)": "MSM",
-  "Glucosamine / Chondroitin": "Glucosamine / Chondroïtine",
-  "Hyaluronic Acid (oral)": "Acide hyaluronique (oral)",
-  "Boswellia serrata": "Boswellia serrata",
-  "Ginger extract": "Extrait de gingembre",
-  "Garlic (Aged Garlic Extract)": "Ail vieilli (extrait)",
-  "Beta-Alanine": "Bêta-Alanine",
-  "HMB (Beta-hydroxy beta-methylbutyrate)": "HMB",
-  "Probiotics (Lactobacillus / Bifidobacterium)": "Probiotiques",
-  "Inulin / Prebiotics": "Inuline / Prébiotiques",
-  "Phosphatidylserine": "Phosphatidylsérine",
-  "Pterostilbene": "Ptérostilbène",
-  "Olive leaf / Oleuropein": "Feuille d'olivier / Oleuropéine",
-  "Sesamin / Sesamolin": "Sésamine / Sésamoline"
-};
 
 function renderBacklogStrip() {
   const strip = document.getElementById("suppQueueStrip");
@@ -1558,23 +1276,10 @@ function renderBacklogStrip() {
   }
   strip.style.display = "";
   const fr = activeLang === "fr";
-  if (badgeEl) {
-    badgeEl.textContent = fr ? `${total} en file` : `${total} queued`;
-  }
+  if (badgeEl) badgeEl.textContent = fr ? `${total} en file` : `${total} queued`;
   const rest = Math.max(0, total - preview.length);
   chipsEl.innerHTML = preview.map(name => `<span class="queue-chip">${escHtml(fr ? (BACKLOG_FR_MAP[name] || name) : name)}</span>`).join("")
     + (rest > 0 ? `<span class="queue-chip more">+${rest} ${fr ? "autres" : "more"}</span>` : "");
-}
-
-function renderBridgeStats() {
-  const el = document.getElementById("bridgeDesc");
-  if (!el || !DATA || !DATA.summary) return;
-  const s = DATA.summary;
-  const docked = Number(s.total_docked || 0).toLocaleString(activeLang === "fr" ? "fr-FR" : "en-US");
-  const md = Number(s.total_gpu_validated || 0).toLocaleString(activeLang === "fr" ? "fr-FR" : "en-US");
-  el.textContent = activeLang === "fr"
-    ? `${docked} simulations 3D et ${md} tests à 37 °C alimentent notre Labo 3D ouvert sur 8 enzymes du vieillissement. Trois candidats prêts pour la paillasse (losmapimod, MK-0557 et VIBEGRON) sont publiés avec leurs dossiers PyMOL.`
-    : `${docked} 3D dockings and ${md} simulations at 37 °C power our open 3D Lab across 8 aging enzymes. Three lab-ready candidates (losmapimod, MK-0557, and VIBEGRON) are published with open PyMOL dossiers.`;
 }
 
 function toggleLivePanel() {
@@ -1589,19 +1294,20 @@ function renderLivePanel(st) {
   const body = document.getElementById("liveNodesBody");
   const sum = document.getElementById("livePanelSummary");
   if (!st || !badge || !body) return;
-  const fr = (activeLang === "fr");
+  const fr = activeLang === "fr";
   const total = st.active_total || 0;
   const cores = st.total_cores || 0;
   const agents = st.active_agent || 0;
   const cpuNodes = st.active_cpu || 0;
   const gpuNodes = st.active_gpu || 0;
-  const items = atlasItems();
-  const qCount = (DATA && DATA.supplements_atlas && DATA.supplements_atlas.backlog_count) || 0;
+  const sLen = (DATA && DATA.supplements_atlas && Array.isArray(DATA.supplements_atlas.items)) ? DATA.supplements_atlas.items.length : 0;
+  const gLen = (DATA && DATA.generics_atlas && Array.isArray(DATA.generics_atlas.items)) ? DATA.generics_atlas.items.length : 0;
   if (total === 0) {
     if (dot) dot.classList.add("idle");
+    const qCount = (DATA && DATA.supplements_atlas && DATA.supplements_atlas.backlog_count) || 0;
     badge.textContent = fr
-      ? `${items.length} compléments audités · ${qCount} en file IA`
-      : `${items.length} supplements audited · ${qCount} queued`;
+      ? `${sLen} compléments · ${gLen} génériques · ${qCount} en file`
+      : `${sLen} supplements · ${gLen} generics · ${qCount} queued`;
     if (sum) sum.textContent = dict.liveEmpty;
     body.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--muted)">${escHtml(dict.liveEmpty)}</td></tr>`;
     return;
@@ -1612,7 +1318,7 @@ function renderLivePanel(st) {
   if (gpuNodes > 0) parts.push(`${gpuNodes} GPU`);
   if (agents > 0) parts.push(fr ? `${agents} agent${agents > 1 ? "s" : ""} IA` : `${agents} AI agent${agents > 1 ? "s" : ""}`);
   if (!parts.length) parts.push(fr ? `${total} nœud(s)` : `${total} active`);
-  badge.textContent = `${items.length} ${fr ? "audités" : "audited"} · ${parts.join(" · ")}`;
+  badge.textContent = `${sLen + gLen} ${fr ? "fiches" : "entries"} · ${parts.join(" · ")}`;
   if (sum) sum.textContent = fr
     ? `${cpuNodes} PC · ${gpuNodes} GPU · ${agents} Agent(s) IA · ${st.pending_submissions || 0} en attente`
     : `${cpuNodes} PC · ${gpuNodes} GPU · ${agents} AI Agent(s) · ${st.pending_submissions || 0} queued`;
@@ -1647,35 +1353,18 @@ async function refreshLiveStatus() {
   } catch (_) {}
 }
 
-function syncSearchAria() {
-  const sEl = document.getElementById("suppSearch");
-  const dict = I18N[activeLang] || I18N.en;
-  const isRx = activeAtlas === "generics";
-  if (sEl) {
-    sEl.placeholder = isRx ? dict.searchPhRx : dict.searchPh;
-    sEl.setAttribute("aria-label", isRx
-      ? (activeLang === "fr" ? "Rechercher un générique" : "Search generic drugs")
-      : (activeLang === "fr" ? "Rechercher un complément" : "Search supplements"));
-  }
-}
-
 function onLangChanged() {
-  syncTierCopy();
-  syncSearchAria();
-  renderTierCounts();
-  renderSupplements();
+  renderHomeStats();
+  renderContrasts();
   renderBacklogStrip();
-  renderBridgeStats();
   if (lastLiveStatus) renderLivePanel(lastLiveStatus);
 }
 
 function init() {
   applyStaticI18n();
-  syncSearchAria();
-  renderTierCounts();
-  renderSupplements();
+  renderHomeStats();
+  renderContrasts();
   renderBacklogStrip();
-  renderBridgeStats();
   refreshLiveStatus();
   setInterval(refreshLiveStatus, 30000);
 }
@@ -1684,6 +1373,411 @@ window.addEventListener("DOMContentLoaded", init);
 </script>
 </body>
 </html>"""
+
+
+def _build_catalog_page(mode: str) -> str:
+    """Shared renderer for dedicated supplements.html (OTC) and generics.html (Rx) catalog pages."""
+    is_rx = (mode == "generics")
+    title = "Longevity Generics (Rx) — OpenAgingLab" if is_rx else "Aging Supplements (OTC) — OpenAgingLab"
+    desc = (
+        "14 off-patent prescription drugs summarized from human clinical trials & ITP studies — strictly for discussion with your physician."
+        if is_rx
+        else "44 over-the-counter aging supplements graded by human RCTs, oral bioavailability, liver safety, and EFSA/NIH limits."
+    )
+    canonical = "https://openaginglab.org/generics.html" if is_rx else "https://openaginglab.org/supplements.html"
+    head = _render_head(title, desc, canonical, og_type="website", need_3dmol=False, redirect_query=False)
+    rx_banner_html = (
+        '\n    <div class="rx-banner" id="rxBanner" data-i18n-html="rxBannerHtml">'
+        '<strong>Prescription-only clinical evidence (information for physician discussion):</strong> '
+        'These off-patent drugs are <strong>never self-medication</strong>. Listed regimens reflect published clinical trials only — never personal prescriptions.</div>'
+        if is_rx else ""
+    )
+    queue_html = (
+        '\n    <section class="queue-strip" id="suppQueueStrip">\n'
+        '      <div class="queue-head">\n'
+        '        <div class="queue-head-left">\n'
+        '          <h2 data-i18n="queueTitle">Next supplements in the AI audit queue</h2>\n'
+        '          <span class="tier-pill t2" id="queueCountBadge">20 queued</span>\n'
+        '        </div>\n'
+        '        <a class="btn-mini" href="join.html" data-i18n="queueCta">Audit with your AI →</a>\n'
+        '      </div>\n'
+        '      <div class="queue-chips" id="queueChips"></div>\n'
+        '    </section>'
+        if not is_rx else ""
+    )
+    active_mode_js = "generics" if is_rx else "supplements"
+
+    return head + "\n<body>\n" + _render_nav(mode) + f"""
+  <main class="wrap">
+    <section class="page-head" style="padding:2px 0 16px;margin-bottom:18px">
+      <div>
+        <h1 style="margin:0 0 6px;font-size:clamp(30px,3.6vw,42px)" data-i18n-html="catPageTitle">Aging <em>supplements.</em></h1>
+        <p class="page-lead" style="font-size:15.5px" data-i18n="catPageLead">{desc}</p>
+      </div>
+      <div class="page-head-actions">
+        <a class="sec-link" href="method.html" data-i18n="howWeGrade">How we grade (4 criteria) →</a>
+      </div>
+    </section>{rx_banner_html}
+
+    <section id="guide" style="scroll-margin-top:84px">
+      <div class="tier-grid" id="tierGrid" style="margin:0 0 16px">
+        <button type="button" class="tier-card t1" data-tier="1" onclick="toggleTier(1)">
+          <div class="tier-top">
+            <span class="tier-pill t1" data-i18n="t1Badge">Tier 1</span>
+            <span class="tier-count" id="cntTier1">–</span>
+          </div>
+          <div class="tier-title" data-i18n="t1Title">Tier 1</div>
+          <div class="tier-desc" data-i18n="t1Desc"></div>
+        </button>
+        <button type="button" class="tier-card t2" data-tier="2" onclick="toggleTier(2)">
+          <div class="tier-top">
+            <span class="tier-pill t2" data-i18n="t2Badge">Tier 2</span>
+            <span class="tier-count" id="cntTier2">–</span>
+          </div>
+          <div class="tier-title" data-i18n="t2Title">Tier 2</div>
+          <div class="tier-desc" data-i18n="t2Desc"></div>
+        </button>
+        <button type="button" class="tier-card t3" data-tier="3" onclick="toggleTier(3)">
+          <div class="tier-top">
+            <span class="tier-pill t3" data-i18n="t3Badge">Tier 3</span>
+            <span class="tier-count" id="cntTier3">–</span>
+          </div>
+          <div class="tier-title" data-i18n="t3Title">Tier 3</div>
+          <div class="tier-desc" data-i18n="t3Desc"></div>
+        </button>
+        <button type="button" class="tier-card t4" data-tier="4" onclick="toggleTier(4)">
+          <div class="tier-top">
+            <span class="tier-pill t4" data-i18n="t4Badge">Tier 4</span>
+            <span class="tier-count" id="cntTier4">–</span>
+          </div>
+          <div class="tier-title" data-i18n="t4Title">Tier 4</div>
+          <div class="tier-desc" data-i18n="t4Desc"></div>
+        </button>
+      </div>
+
+      <div class="supp-controls">
+        <div class="filter-pills" id="catPills">
+          <button type="button" class="f-pill active" data-cat="all" onclick="setCat('all')" data-i18n="catAll">All</button>
+          <button type="button" class="f-pill" data-cat="muscle" onclick="setCat('muscle')" data-i18n="catMuscle">Muscle &amp; Energy</button>
+          <button type="button" class="f-pill" data-cat="cardio" onclick="setCat('cardio')" data-i18n="catCardio">Heart &amp; Metabolism</button>
+          <button type="button" class="f-pill" data-cat="brain" onclick="setCat('brain')" data-i18n="catBrain">Brain &amp; Stress</button>
+          <button type="button" class="f-pill" data-cat="cells" onclick="setCat('cells')" data-i18n="catCells">Cells &amp; NAD+</button>
+          <button type="button" class="f-pill" data-cat="inflammation" onclick="setCat('inflammation')" data-i18n="catInflam">Immunity &amp; Skin</button>
+        </div>
+        <input type="search" class="supp-search" id="suppSearch" oninput="onSuppSearch()" data-i18n-placeholder="searchPh" placeholder="Search…" aria-label="Search" />
+      </div>
+
+      <div id="suppMetaBar" class="sub" style="margin:-6px 0 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"></div>
+      <div class="supp-grid" id="suppGrid"></div>
+      <div class="supp-more-bar" id="suppMoreBar"></div>
+    </section>{queue_html}
+
+    <div class="disclaimer-banner" data-i18n-html="disclaimerHtml">
+      <strong>Important:</strong> OpenAgingLab provides independent, non-commercial summaries of published human trials and regulatory reference limits (EFSA, NIH). This is <strong>not medical advice</strong> — always check with your physician or pharmacist if you take medication, are pregnant, or have liver, kidney, or thyroid conditions.
+    </div>
+""" + _render_footer() + f"""
+  </main>
+
+<script src="site_data_lite.js"></script>
+<script>
+""" + _COMMON_JS + "\n" + _BACKLOG_FR_JS + f"""
+const CATALOG_MODE = "{active_mode_js}";
+const IS_RX = (CATALOG_MODE === "generics");
+""" + r"""
+const I18N = mergeI18n({
+  en: {
+    catPageTitle: IS_RX ? "Longevity <em>generics (Rx).</em>" : "Aging <em>supplements.</em>",
+    catPageLead: IS_RX
+      ? "Off-patent prescription drugs summarized from human clinical trials & ITP studies — strictly for discussion with your physician."
+      : "Over-the-counter supplements graded by human RCTs, oral absorption, liver reality, and EFSA/NIH/LiverTox safety.",
+    howWeGrade: "How we grade (4 criteria) →",
+    rxBannerHtml: "<strong>Prescription-only clinical evidence (information for physician discussion):</strong> These off-patent drugs are <strong>never self-medication</strong>. Listed regimens reflect published clinical trials only — never personal prescriptions. Always discuss risks, off-label status, and lab monitoring (eGFR, lipids, HbA1c, B12, potassium) with your doctor.",
+    t1Badge: "Tier 1",
+    t2Badge: "Tier 2",
+    t3Badge: "Tier 3",
+    t4Badge: "Tier 4",
+    t1Title: IS_RX ? "Hard Human Outcomes" : "Vitamin D Standard",
+    t1Desc: IS_RX ? "Proven CV, kidney, or mortality benefit in large RCTs for target risk profiles." : "Strong human RCTs, clear absorption & long-term safety.",
+    t2Title: IS_RX ? "Promising / Off-Label" : "Promising in Humans",
+    t2Desc: IS_RX ? "Positive clinical or metabolic signals; aging use in healthy adults unproven." : "Positive human trials, smaller cohorts or specific profiles.",
+    t3Title: IS_RX ? "Mouse Hype / Early" : "Preclinical / Hype",
+    t3Desc: IS_RX ? "Famous preclinical lifespan hits with small or pending human longevity RCTs." : "Compelling in animals or 3D, blocked by liver or weak RCTs.",
+    t4Title: IS_RX ? "Unfavorable Balance" : "Caution / Avoid",
+    t4Desc: IS_RX ? "Weak benefit vs bleeding, endocrine, or metabolic harms in healthy aging." : "Liver injury signals, hormones, or drug-interaction hazards.",
+    catAll: "All",
+    catMuscle: "Muscle & Energy",
+    catCardio: "Heart & Metabolism",
+    catBrain: "Brain & Stress",
+    catCells: "Cells & NAD+",
+    catInflam: "Immunity & Skin",
+    searchPh: IS_RX ? "Search a generic drug…" : "Search a supplement…",
+    lblProfile: IS_RX ? "Studied profile:" : "Best fit:",
+    lblDose: IS_RX ? "Trial regimen (info only):" : "Studied dose & form:",
+    lblSafety: IS_RX ? "Medical monitoring & risks:" : "Safety & limits:",
+    accMore: "Human studies, liver & sources",
+    lblHuman: "What human trials show:",
+    lblLiver: "Absorption & liver reality:",
+    lblNoMatch: "No entry matches this filter.",
+    lblReset: "Show all",
+    queueTitle: "Next supplements in the AI audit queue",
+    queueCta: "Audit with your AI →",
+    disclaimerHtml: "<strong>Important:</strong> OpenAgingLab provides independent, non-commercial summaries of published human trials and regulatory reference limits (EFSA, NIH). This is <strong>not medical advice</strong> — always check with your physician or pharmacist if you take medication, are pregnant, or have liver, kidney, or thyroid conditions."
+  },
+  fr: {
+    catPageTitle: IS_RX ? "Génériques <em>longévité (Rx).</em>" : "Compléments <em>anti-âge.</em>",
+    catPageLead: IS_RX
+      ? "Médicaments génériques hors brevet synthétisés d'après les essais cliniques humains & ITP — strictement pour discussion avec votre médecin."
+      : "Compléments en vente libre classés par essais humains, absorption hépatique et plafonds EFSA/NIH/LiverTox.",
+    howWeGrade: "Comment on note (4 critères) →",
+    rxBannerHtml: "<strong>Médicaments sur ordonnance uniquement (synthèse pour discussion médicale) :</strong> Ces génériques hors brevet ne sont <strong>jamais de l'automédication</strong>. Les schémas indiqués reflètent uniquement les essais cliniques publiés — jamais une posologie conseillée. Parlez-en toujours à votre médecin (statut hors-AMM et bilans sanguins : DFGe, lipides, HbA1c, B12, potassium).",
+    t1Badge: "Niveau 1",
+    t2Badge: "Niveau 2",
+    t3Badge: "Niveau 3",
+    t4Badge: "Niveau 4",
+    t1Title: IS_RX ? "Preuves cliniques dures" : "Standard Vitamine D",
+    t1Desc: IS_RX ? "Bénéfice prouvé (CV, reins, mortalité) dans de grands RCT chez les profils ciblés." : "Essais humains solides, absorption claire et sécurité établie.",
+    t2Title: IS_RX ? "Prometteur / Hors-AMM" : "Prometteur humain",
+    t2Desc: IS_RX ? "Signaux cliniques encourageants ; bénéfice longévité chez l'adulte sain non prouvé." : "Premiers essais positifs, cohortes réduites ou profils ciblés.",
+    t3Title: IS_RX ? "Hype souris / Précoce" : "Préclinique / Hype",
+    t3Desc: IS_RX ? "Célèbres chez la souris (ITP), essais humains longévité encore absents ou pilotes." : "Intéressant en 3D ou souris, bloqué par le foie ou peu prouvé.",
+    t4Title: IS_RX ? "Balance défavorable" : "Prudence / À éviter",
+    t4Desc: IS_RX ? "Bénéfice faible face aux hémorragies, risques hormonaux ou métaboliques." : "Alertes hépatiques, hormones actives ou interactions lourdes.",
+    catAll: "Tous",
+    catMuscle: "Muscle & Énergie",
+    catCardio: "Cœur & Métabolisme",
+    catBrain: "Cerveau & Stress",
+    catCells: "Cellules & NAD+",
+    catInflam: "Immunité & Peau",
+    searchPh: IS_RX ? "Rechercher un générique…" : "Rechercher un complément…",
+    lblProfile: IS_RX ? "Profil étudié :" : "Pour qui :",
+    lblDose: IS_RX ? "Schéma observé en essai :" : "Dose & forme étudiées :",
+    lblSafety: IS_RX ? "Suivi médical & risques :" : "Sécurité & limites :",
+    accMore: "Études humaines, foie & sources",
+    lblHuman: "Ce que montrent les essais humains :",
+    lblLiver: "Absorption & passage par le foie :",
+    lblNoMatch: "Aucune fiche ne correspond à ce filtre.",
+    lblReset: "Tout afficher",
+    queueTitle: "Prochains compléments en file d'audit IA",
+    queueCta: "Auditer avec votre IA →",
+    disclaimerHtml: "<strong>Important :</strong> OpenAgingLab synthétise de façon indépendante et non commerciale des essais humains publiés et des plafonds officiels (EFSA, NIH). Ceci n'est <strong>pas un avis médical</strong> : demandez toujours conseil à votre médecin ou pharmacien en cas de traitement, grossesse ou fragilité hépatique, rénale ou thyroïdienne."
+  }
+});
+
+let selectedTier = 0;
+let selectedCat = "all";
+const PAGE_STEP = 12;
+let visibleLimit = PAGE_STEP;
+
+function atlasItems() {
+  if (IS_RX) {
+    return (DATA && DATA.generics_atlas && Array.isArray(DATA.generics_atlas.items)) ? DATA.generics_atlas.items : [];
+  }
+  return (DATA && DATA.supplements_atlas && Array.isArray(DATA.supplements_atlas.items)) ? DATA.supplements_atlas.items : [];
+}
+
+function onSuppSearch() { visibleLimit = PAGE_STEP; renderSupplements(); }
+function showMoreSupps() { visibleLimit += PAGE_STEP; renderSupplements(); }
+function showAllSupps() { visibleLimit = 9999; renderSupplements(); }
+
+function toggleTier(t) {
+  selectedTier = (selectedTier === t) ? 0 : t;
+  visibleLimit = PAGE_STEP;
+  document.querySelectorAll("#tierGrid .tier-card").forEach(btn => {
+    btn.classList.toggle("active", Number(btn.dataset.tier) === selectedTier);
+  });
+  renderSupplements();
+}
+
+function setCat(c) {
+  selectedCat = c;
+  visibleLimit = PAGE_STEP;
+  document.querySelectorAll("#catPills .f-pill").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.cat === selectedCat);
+  });
+  renderSupplements();
+}
+
+function renderTierCounts() {
+  const counts = { 1: 0, 2: 0, 3: 0, 4: 0 };
+  atlasItems().forEach(it => { if (counts[it.tier] != null) counts[it.tier] += 1; });
+  [1, 2, 3, 4].forEach(t => {
+    const el = document.getElementById("cntTier" + t);
+    if (el) el.textContent = String(counts[t]);
+  });
+}
+
+function resetFilters() {
+  selectedTier = 0;
+  selectedCat = "all";
+  visibleLimit = PAGE_STEP;
+  const sEl = document.getElementById("suppSearch");
+  if (sEl) sEl.value = "";
+  document.querySelectorAll("#tierGrid .tier-card").forEach(btn => btn.classList.remove("active"));
+  document.querySelectorAll("#catPills .f-pill").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.cat === "all");
+  });
+  renderSupplements();
+}
+
+function renderSupplements() {
+  const grid = document.getElementById("suppGrid");
+  const metaBar = document.getElementById("suppMetaBar");
+  const moreBar = document.getElementById("suppMoreBar");
+  if (!grid) return;
+  const dict = I18N[activeLang] || I18N.en;
+  const fr = activeLang === "fr";
+  const allItems = atlasItems();
+  const q = (document.getElementById("suppSearch")?.value || "").trim().toLowerCase();
+  const tierLabels = { 1: dict.t1Badge, 2: dict.t2Badge, 3: dict.t3Badge, 4: dict.t4Badge };
+
+  const filtered = allItems
+    .filter(it => !selectedTier || it.tier === selectedTier)
+    .filter(it => selectedCat === "all" || it.category === selectedCat)
+    .filter(it => {
+      if (!q) return true;
+      const hay = [
+        it.name_fr, it.name_en, it.subtitle_fr, it.subtitle_en,
+        it.verdict_fr, it.verdict_en, it.profile_fr, it.profile_en,
+        it.dose_form_fr, it.dose_form_en, it.safety_fr, it.safety_en
+      ].join(" ").toLowerCase();
+      return hay.includes(q);
+    })
+    .sort((a, b) => (a.tier - b.tier) || String(fr ? a.name_fr : a.name_en).localeCompare(String(fr ? b.name_fr : b.name_en)));
+
+  const shown = filtered.slice(0, visibleLimit);
+  const isFiltered = !!(selectedTier || selectedCat !== "all" || q);
+  if (metaBar) {
+    const suffix = isFiltered ? (fr ? ` (sur ${allItems.length} au total)` : ` (of ${allItems.length} total)`) : "";
+    const countTxt = fr
+      ? `Affichage : <strong>${shown.length}</strong> sur ${filtered.length}${suffix}`
+      : `Showing: <strong>${shown.length}</strong> of ${filtered.length}${suffix}`;
+    const resetBtn = isFiltered
+      ? `<button type="button" class="link-btn" onclick="resetFilters()" style="background:none;border:0;color:var(--accent-dark);font-weight:600;font-size:13.5px;cursor:pointer;padding:0;text-decoration:underline">${escHtml(dict.lblReset)}</button>`
+      : "";
+    metaBar.innerHTML = `<span>${countTxt}</span>${resetBtn}`;
+  }
+
+  if (!filtered.length) {
+    grid.innerHTML = `<div class="supp-empty">${escHtml(dict.lblNoMatch)}</div>`;
+    if (moreBar) moreBar.innerHTML = "";
+    return;
+  }
+
+  grid.innerHTML = shown.map(it => {
+    const name = fr ? it.name_fr : it.name_en;
+    const sub = fr ? it.subtitle_fr : it.subtitle_en;
+    const verdict = fr ? it.verdict_fr : it.verdict_en;
+    const profile = fr ? it.profile_fr : it.profile_en;
+    const dose = fr ? it.dose_form_fr : it.dose_form_en;
+    const safety = fr ? it.safety_fr : it.safety_en;
+    const human = fr ? it.human_evidence_fr : it.human_evidence_en;
+    const liver = fr ? it.pk_liver_fr : it.pk_liver_en;
+    const oadBadge = fr ? (it.oad_badge_fr || "") : (it.oad_badge_en || "");
+    const pmidLinks = (it.pmids || []).map(id =>
+      `<a class="supp-ref-link" href="https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(id)}/" target="_blank" rel="noopener noreferrer">PMID:${escHtml(id)} ↗</a>`
+    ).join("");
+    const refLinks = (it.refs || []).map(rf =>
+      `<a class="supp-ref-link" href="${escHtml(rf.url)}" target="_blank" rel="noopener noreferrer">${escHtml(rf.label)} ↗</a>`
+    ).join("");
+    const oadChip = it.oad_link
+      ? `<a class="supp-oad-chip" href="${escHtml(it.oad_link)}">${escHtml(oadBadge || "OpenAgingLab 3D")} →</a>`
+      : "";
+    const rxBadge = it.rx_only ? `<span class="rx-pill">Rx</span>` : "";
+
+    return `
+      <article class="supp-card">
+        <div class="supp-head">
+          <div>
+            <h3 class="supp-name">${escHtml(name)}</h3>
+            <div class="supp-sub">${escHtml(sub)}</div>
+          </div>
+          <div class="supp-pill-row">${rxBadge}<span class="tier-pill t${it.tier}">${escHtml(tierLabels[it.tier] || "")}</span></div>
+        </div>
+        ${oadChip}
+        <p class="supp-verdict">${escHtml(verdict)}</p>
+        <div class="supp-kv">
+          <div><strong>${escHtml(dict.lblProfile)}</strong> ${escHtml(profile)}</div>
+          <div><strong>${escHtml(dict.lblDose)}</strong> ${escHtml(dose)}</div>
+          <div><strong>${escHtml(dict.lblSafety)}</strong> ${escHtml(safety)}</div>
+        </div>
+        <details class="ed-accordion" style="margin-top:auto">
+          <summary>${escHtml(dict.accMore)}</summary>
+          <div class="ed-acc-body">
+            <p style="margin:0 0 8px"><strong>${escHtml(dict.lblHuman)}</strong> ${escHtml(human)}</p>
+            <p style="margin:0"><strong>${escHtml(dict.lblLiver)}</strong> ${escHtml(liver)}</p>
+            <div class="supp-refs">${pmidLinks}${refLinks}</div>
+          </div>
+        </details>
+      </article>
+    `;
+  }).join("");
+
+  if (moreBar) {
+    const remaining = filtered.length - shown.length;
+    if (remaining > 0) {
+      const nextBatch = Math.min(PAGE_STEP, remaining);
+      const moreTxt = fr
+        ? `Afficher ${nextBatch} de plus (${shown.length} / ${filtered.length}) ↓`
+        : `Show ${nextBatch} more (${shown.length} / ${filtered.length}) ↓`;
+      const allTxt = fr ? `Tout afficher (${filtered.length})` : `Show all (${filtered.length})`;
+      moreBar.innerHTML = `<button type="button" class="btn-secondary" onclick="showMoreSupps()">${escHtml(moreTxt)}</button><button type="button" class="btn-mini" onclick="showAllSupps()">${escHtml(allTxt)}</button>`;
+    } else {
+      moreBar.innerHTML = "";
+    }
+  }
+}
+
+function renderBacklogStrip() {
+  const strip = document.getElementById("suppQueueStrip");
+  const chipsEl = document.getElementById("queueChips");
+  const badgeEl = document.getElementById("queueCountBadge");
+  if (!strip || !chipsEl) return;
+  const atlas = (DATA && DATA.supplements_atlas) ? DATA.supplements_atlas : null;
+  const preview = (atlas && Array.isArray(atlas.backlog_preview)) ? atlas.backlog_preview : [];
+  const total = (atlas && typeof atlas.backlog_count === "number") ? atlas.backlog_count : preview.length;
+  if (!preview.length && !total) { strip.style.display = "none"; return; }
+  strip.style.display = "";
+  const fr = activeLang === "fr";
+  if (badgeEl) badgeEl.textContent = fr ? `${total} en file` : `${total} queued`;
+  const rest = Math.max(0, total - preview.length);
+  chipsEl.innerHTML = preview.map(name => `<span class="queue-chip">${escHtml(fr ? (BACKLOG_FR_MAP[name] || name) : name)}</span>`).join("")
+    + (rest > 0 ? `<span class="queue-chip more">+${rest} ${fr ? "autres" : "more"}</span>` : "");
+}
+
+function syncSearchAria() {
+  const sEl = document.getElementById("suppSearch");
+  if (sEl) sEl.setAttribute("aria-label", IS_RX
+    ? (activeLang === "fr" ? "Rechercher un générique" : "Search generic drugs")
+    : (activeLang === "fr" ? "Rechercher un complément" : "Search supplements"));
+}
+
+function onLangChanged() {
+  syncSearchAria();
+  renderTierCounts();
+  renderSupplements();
+  renderBacklogStrip();
+}
+
+function init() {
+  applyStaticI18n();
+  syncSearchAria();
+  renderTierCounts();
+  renderSupplements();
+  renderBacklogStrip();
+}
+
+window.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>"""
+
+
+def _build_supplements_html() -> str:
+    return _build_catalog_page("supplements")
+
+
+def _build_generics_html() -> str:
+    return _build_catalog_page("generics")
 
 
 def _build_results_html() -> str:
@@ -1703,7 +1797,7 @@ def _build_results_html() -> str:
         <p class="page-lead" data-i18n="resPageLead">Our open computational research track for wet-lab teams: existing human drugs screened across 8 aging enzymes, with 3D poses, 37 °C simulations, and CC0 PyMOL packs.</p>
         <div class="page-head-actions" style="margin-top:16px">
           <a class="btn-primary" href="targets.html" data-i18n="ctaTargets3d">Explore 8 targets &amp; 3D views →</a>
-          <a class="btn-secondary" href="./" data-i18n="ctaBackGuide">← Supplements guide</a>
+          <a class="btn-secondary" href="supplements.html" data-i18n="ctaBackGuide">← Supplements guide</a>
         </div>
       </div>
       <div class="sub-mini" id="updatedAt"></div>
@@ -3554,7 +3648,7 @@ def _build_method_html() -> str:
     <section class="sec-block">
       <div class="sec-head" style="margin-bottom:6px">
         <h2 class="sec-title" data-i18n="tiersOverviewTitle">How Tiers 1 to 4 work</h2>
-        <a class="sec-link" href="./#guide" data-i18n="tiersOverviewLink">Browse the graded guide →</a>
+        <a class="sec-link" href="supplements.html" data-i18n="tiersOverviewLink">Browse the graded guide →</a>
       </div>
       <div class="tier-grid" style="margin:12px 0 0">
         <div class="tier-card t1" style="cursor:default">
@@ -3592,7 +3686,7 @@ def _build_method_html() -> str:
       <div class="panel" style="margin-bottom:0">
         <h2 class="sec-title" style="font-size:23px;margin-bottom:8px" data-i18n="scopeTitle">What this guide is (and isn't)</h2>
         <p class="sub" style="margin:0 0 12px" data-i18n="scopeDesc">OpenAgingLab publishes independent, non-commercial syntheses of peer-reviewed human trials and EFSA/NIH reference limits. It is never medical advice or a personal prescription — always check with your doctor or pharmacist if you take medication or have liver, kidney, or thyroid conditions.</p>
-        <a class="sec-link" href="./#guide" data-i18n="scopeLink">Explore all graded supplements →</a>
+        <a class="sec-link" href="supplements.html" data-i18n="scopeLink">Explore all graded supplements →</a>
       </div>
       <div class="panel" style="margin-bottom:0">
         <h2 class="sec-title" style="font-size:23px;margin-bottom:8px" data-i18n="livingTitle">Living atlas: how grades change</h2>
@@ -4549,6 +4643,8 @@ def write_all_pages(docs_dir: Path, desk_url: str, desk_key: str) -> None:
     _write_finalist_2d_svgs(docs_dir)
     pages = {
         "index.html": _build_index_html(),
+        "supplements.html": _build_supplements_html(),
+        "generics.html": _build_generics_html(),
         "targets.html": _build_targets_html(),
         "results.html": _build_results_html(),
         "observatory.html": _build_observatory_redirect_html(),

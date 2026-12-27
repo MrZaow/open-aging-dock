@@ -79,7 +79,7 @@
     .nav-links a:hover, .nav-links a.active { color:var(--accent-dark); font-weight:600; }
     .header-right { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
     .nav-btn { padding:7px 15px !important; font-size:13.5px !important; border-radius:9px !important; }
-    .mobile-nav { display:none; border-top:1px solid var(--border); padding:9px 14px; gap:24px; justify-content:center; overflow-x:auto; background:rgba(255,255,255,.98); }
+    .mobile-nav { display:none; border-top:1px solid var(--border); padding:9px 12px; gap:18px; justify-content:center; overflow-x:auto; background:rgba(255,255,255,.98); }
     .mobile-nav a { color:var(--text-2); text-decoration:none; font-size:13.5px; font-weight:500; white-space:nowrap; }
     .mobile-nav a.active { color:var(--accent-dark); font-weight:700; }
 
@@ -408,7 +408,7 @@
     .join-options.open { display:flex; }
     .handle-input { background:var(--surface); border:1px solid var(--border-strong); color:var(--text); border-radius:8px; padding:8px 12px; font-size:14px; min-width:210px; flex:0 1 260px; }
     .handle-input:focus { outline:none; border-color:var(--accent); background:var(--card); }
-    .opt-select { background:var(--surface); border:1px solid var(--border-strong); color:var(--text); border-radius:8px; padding:6px 12px; min-width:170px; font-size:13.5px; font-weight:600; cursor:pointer; white-space:nowrap; flex-shrink:0; height:36px; line-height:1.2; }
+    .opt-select { background:var(--surface); border:1px solid var(--border-strong); color:var(--text); border-radius:8px; padding:6px 10px; font-size:13.5px; font-weight:600; cursor:pointer; line-height:normal; }
     .os-switch { background:none; border:0; color:var(--accent-dark); cursor:pointer; font-size:13.5px; font-weight:600; padding:0; text-decoration:underline; }
     .reassure-3 { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; margin-bottom:24px; }
     .trust-strip { font-size:13.5px; color:var(--muted); background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:12px 16px; margin:0 0 32px; line-height:1.55; }
@@ -481,6 +481,19 @@
     .rx-banner { background:var(--warn-soft); border:1px solid var(--warn-border); border-left:3px solid var(--warn); border-radius:12px; padding:13px 16px; margin:0 0 14px; font-size:13.5px; line-height:1.5; color:var(--text); }
     .rx-pill { font-family:var(--mono); font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; padding:2px 7px; border-radius:999px; background:var(--indigo-soft); color:var(--indigo); border:1px solid var(--indigo-border); }
     .supp-pill-row { display:flex; align-items:center; gap:6px; flex-shrink:0; }
+    .pillars-3 { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; margin:24px 0 38px; }
+    .pillar-card { background:var(--card); border:1px solid var(--border); border-radius:15px; padding:22px 22px 20px; display:flex; flex-direction:column; gap:10px; min-width:0; transition:border-color .15s, box-shadow .15s; text-decoration:none; color:inherit; }
+    .pillar-card:hover { border-color:var(--accent-border); box-shadow:0 6px 20px rgba(17,24,39,.05); }
+    .pillar-top { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .pillar-eyebrow { font-family:var(--mono); font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); }
+    .pillar-card h2 { margin:0; font-family:var(--serif); font-size:24px; font-weight:500; color:var(--text); line-height:1.15; }
+    .pillar-card p { margin:0; font-size:14.5px; line-height:1.52; color:var(--text-2); flex:1; }
+    .pillar-cta { font-size:14px; font-weight:600; color:var(--accent-dark); margin-top:4px; }
+    .contrast-3 { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; }
+    .contrast-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px 20px; display:flex; flex-direction:column; gap:10px; min-width:0; }
+    .contrast-card h3 { margin:0; font-family:var(--serif); font-size:21px; font-weight:500; color:var(--text); line-height:1.18; }
+    .contrast-card p { margin:0; font-size:14px; line-height:1.5; color:var(--text-2); }
+    .contrast-note { font-size:13px; color:var(--muted); background:var(--surface); border:1px solid var(--border); border-radius:9px; padding:9px 11px; line-height:1.45; margin-top:auto; }
 
     .disclaimer-banner { margin-top:28px; background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--border-strong); border-radius:12px; padding:14px 18px; font-size:13.5px; line-height:1.55; color:var(--text-2); }
     .guide-head-bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin:20px 0 10px; font-size:13.5px; color:var(--muted); }
@@ -519,7 +532,7 @@
     @media (max-width: 900px) {
       .nav-links { display:none; }
       .mobile-nav { display:flex; }
-      .campaigns-3, .lab-grid, .two-col, .reassure-3, .target-grid, .supp-grid { grid-template-columns:minmax(0, 1fr); }
+      .campaigns-3, .lab-grid, .two-col, .reassure-3, .target-grid, .supp-grid, .pillars-3, .contrast-3 { grid-template-columns:minmax(0, 1fr); }
       .supp-search { width:100%; }
       .kpi-strip { grid-template-columns:repeat(2, minmax(0, 1fr)); }
       .kpi-cell { border-bottom:1px solid var(--border); }
@@ -559,9 +572,10 @@
         <span>OpenAgingLab</span>
       </a>
       <div class="nav-links">
-        <a href="./" data-i18n="navSupplements">Supplements</a>
-        <a href="method.html" data-i18n="navMethod">Method</a>
+        <a href="supplements.html" data-i18n="navSupplements">Supplements</a>
+        <a href="generics.html" data-i18n="navGenerics">Generics</a>
         <a href="results.html" class="active" data-i18n="navLab">3D Lab</a>
+        <a href="method.html" data-i18n="navMethod">Method</a>
       </div>
       <div class="header-right">
         <a class="btn-primary nav-btn" href="join.html" data-i18n="navContribute">Contribute</a>
@@ -572,9 +586,10 @@
       </div>
     </div>
     <div class="mobile-nav">
-      <a href="./" data-i18n="navSupplements">Supplements</a>
-      <a href="method.html" data-i18n="navMethod">Method</a>
+      <a href="supplements.html" data-i18n="navSupplements">Supplements</a>
+      <a href="generics.html" data-i18n="navGenerics">Generics</a>
       <a href="results.html" class="active" data-i18n="navLab">3D Lab</a>
+      <a href="method.html" data-i18n="navMethod">Method</a>
     </div>
   </nav>
   <main class="wrap">
@@ -584,7 +599,7 @@
         <p class="page-lead" data-i18n="resPageLead">Our open computational research track for wet-lab teams: existing human drugs screened across 8 aging enzymes, with 3D poses, 37 °C simulations, and CC0 PyMOL packs.</p>
         <div class="page-head-actions" style="margin-top:16px">
           <a class="btn-primary" href="targets.html" data-i18n="ctaTargets3d">Explore 8 targets &amp; 3D views →</a>
-          <a class="btn-secondary" href="./" data-i18n="ctaBackGuide">← Supplements guide</a>
+          <a class="btn-secondary" href="supplements.html" data-i18n="ctaBackGuide">← Supplements guide</a>
         </div>
       </div>
       <div class="sub-mini" id="updatedAt"></div>
@@ -652,10 +667,12 @@
         <strong style="color:var(--text)">OpenAgingLab</strong> · <span data-i18n="footerTag">Independent aging supplements atlas &amp; open 3D lab</span>
       </div>
       <div class="footer-links">
-        <a href="./" data-i18n="navSupplements">Supplements</a>
-        <a href="method.html" data-i18n="navMethod">Method</a>
+        <a href="./" data-i18n="navHome">Home</a>
+        <a href="supplements.html" data-i18n="navSupplements">Supplements</a>
+        <a href="generics.html" data-i18n="navGenerics">Generics</a>
         <a href="results.html" data-i18n="navLab">3D Lab</a>
         <a href="targets.html" data-i18n="navTargets">8 3D Targets</a>
+        <a href="method.html" data-i18n="navMethod">Method</a>
         <a href="join.html" data-i18n="navContribute">Contribute</a>
         <a href="method.html#about" data-i18n="navAbout">About</a>
         <a href="mailto:contact@openaginglab.org">contact@openaginglab.org</a>
@@ -692,6 +709,7 @@ const COMMON_I18N = {
   en: {
     navHome: "Home",
     navSupplements: "Supplements",
+    navGenerics: "Generics",
     navTargets: "8 3D Targets",
     navResults: "3D Lab",
     navLab: "3D Lab",
@@ -708,6 +726,7 @@ const COMMON_I18N = {
   fr: {
     navHome: "Accueil",
     navSupplements: "Compléments",
+    navGenerics: "Génériques",
     navTargets: "8 cibles 3D",
     navResults: "Labo 3D",
     navLab: "Labo 3D",
@@ -783,7 +802,7 @@ function formatContributorName(name) {
 function getSiteBase() {
   if (window.location.protocol === "http:" || window.location.protocol === "https:") {
     const cleanPath = window.location.pathname
-      .replace(/\/(?:index|observatory|results|method|wetlab|join)\.html$/, "")
+      .replace(/\/(?:index|supplements|generics|targets|observatory|results|method|wetlab|join)\.html$/, "")
       .replace(/\/+$/, "");
     return window.location.origin + cleanPath;
   }
