@@ -10,7 +10,13 @@ from pathlib import Path
 ROOT_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT_DIR / "tools"))
 
-from ingest_supplements import ingest_supplement_reports, verify_pmids_live
+from ingest_supplements import (
+    ingest_atlas_expansions,
+    ingest_evidence_refreshes,
+    ingest_interaction_reports,
+    ingest_supplement_reports,
+    verify_pmids_live,
+)
 
 
 def _make_entry(slug: str, tier: int, name_en: str, pmids=None, refs=None, category="cells") -> dict:
@@ -152,11 +158,109 @@ def main() -> None:
         assert json.loads(g_backlog_p.read_text(encoding="utf-8")) == []
         print("Scenario 10 (Rx generics audit + Red-Team + rx:true) PASSED")
 
+        # 12. Perpetual atlas_expansion (verified vs fake PMIDs, dedup)
+        _write_report(
+            reports / "exp_otc_1.md",
+            "atlas_expansion:otc:bioavailable_forms:w1",
+            "atlas_expansion",
+            "EXPANSION_READY",
+            "agent-c",
+            {
+                "target": "otc",
+                "candidates": [
+                    {"name": "Curcumin Phytosome", "pmid": "28698222", "rationale": "Improved oral absorption"},
+                    {"name": "Apigenin", "pmid": "28698222", "rationale": "Duplicate of existing atlas entry"},
+                    {"name": "Hallucinated Compound", "pmid": "999999999", "rationale": "Bad PMID"},
+                ],
+            },
+        )
+        _write_report(
+            reports / "exp_rx_1.md",
+            "atlas_expansion:rx:cardiovascular_metabolic:w1",
+            "atlas_expansion",
+            "EXPANSION_READY",
+            "agent-c",
+            {
+                "target": "rx",
+                "candidates": [
+                    {"name": "Empagliflozin", "pmid": "25694037", "rationale": "SGLT2i mortality RCT"},
+                ],
+            },
+        )
+        est = ingest_atlas_expansions(
+            reports, atlas_p, backlog_p, pending_p, g_atlas_p, g_backlog_p, g_pending_p, proc_p, pmid_verifier=_fake_verifier
+        )
+        assert est["added_otc"] == 1 and est["added_rx"] == 1 and est["duplicates_skipped"] == 1 and est["invalid_skipped"] == 1, est
+        assert "Curcumin Phytosome" in json.loads(backlog_p.read_text(encoding="utf-8"))
+        assert "Empagliflozin" in json.loads(g_backlog_p.read_text(encoding="utf-8"))
+        print("Scenario 12 (atlas_expansion) PASSED:", est)
+
+        # 13. interaction_evidence_audit (valid + invalid PMID + dedup)
+        int_atlas_p = base / "int_atlas.json"
+        int_backlog_p = base / "int_backlog.json"
+        int_atlas_p.write_text("[]", encoding="utf-8")
+        int_backlog_p.write_text(json.dumps([{"pair_a": "Vitamin D3", "pair_b": "Vitamin K2"}]), encoding="utf-8")
+        int_entry = {
+            "id": "vitamin_d3_plus_vitamin_k2",
+            "pair_a": "Vitamin D3",
+            "pair_b": "Vitamin K2",
+            "interaction_type": "SYNERGY",
+            "severity": 1,
+            "name_fr": "Vitamine D3 + Vitamine K2",
+            "name_en": "Vitamin D3 + Vitamin K2",
+            "subtitle_fr": "Synergie potentielle calcium-os-artères",
+            "subtitle_en": "Potential calcium bone-artery synergy",
+            "verdict_fr": "Association cohérente avec tolérance favorable aux doses usuelles.",
+            "verdict_en": "Coherent pairing with favorable safety at standard doses.",
+            "mechanism_fr": "La K2 active l'ostéocalcine et la MGP induites par la vitamine D3.",
+            "mechanism_en": "K2 carboxylates osteocalcin and MGP induced by vitamin D3.",
+            "clinical_evidence_fr": "Essais humains suggérant un intérêt osseux et vasculaire modeste.",
+            "clinical_evidence_en": "Human trials suggest modest bone and vascular benefits.",
+            "guidance_fr": "Vérifier l'INR en cas d'anticoagulant anti-vitamine K concomitant.",
+            "guidance_en": "Check INR if co-administered with vitamin K antagonist anticoagulants.",
+            "pmids": ["28698222"],
+            "refs": [{"label": "PubMed", "url": "https://pubmed.ncbi.nlm.nih.gov/28698222/"}],
+        }
+        _write_report(reports / "int_1.md", "interaction_evidence_audit:vitamin_d3_plus_vitamin_k2", "interaction_evidence_audit", "SYNERGY", "agent-c", int_entry)
+        bad_int = dict(int_entry, id="bad_pair", pair_a="Foo", pair_b="Bar", pmids=["999999999"])
+        _write_report(reports / "int_2.md", "interaction_evidence_audit:bad_pair", "interaction_evidence_audit", "SYNERGY", "agent-c", bad_int)
+        ist = ingest_interaction_reports(reports, int_atlas_p, int_backlog_p, proc_p, pmid_verifier=_fake_verifier)
+        assert ist["published"] == 1 and ist["invalid_skipped"] == 1, ist
+        assert json.loads(int_backlog_p.read_text(encoding="utf-8")) == []
+        print("Scenario 13 (interaction_evidence_audit) PASSED:", ist)
+
+        # 14. evidence_refresh (CONFIRMED + new_pmids, and UPDATED)
+        _write_report(
+            reports / "ref_1.md",
+            "evidence_refresh:otc:apigenin:q2026q4",
+            "evidence_refresh",
+            "CONFIRMED",
+            "agent-d",
+            {"new_pmids": ["25694037", "999999999"]},
+        )
+        updated_e = _make_entry("ezetimibe", 1, "Ezetimibe", pmids=["28698222", "25694037"])
+        _write_report(
+            reports / "ref_2.md",
+            "evidence_refresh:rx:ezetimibe:q2026q4",
+            "evidence_refresh",
+            "UPDATED",
+            "agent-d",
+            updated_e,
+        )
+        rst_otc = ingest_evidence_refreshes(reports, atlas_p, proc_p, target_scope="otc", pmid_verifier=_fake_verifier)
+        rst_rx = ingest_evidence_refreshes(reports, g_atlas_p, proc_p, target_scope="rx", pmid_verifier=_fake_verifier)
+        assert rst_otc["confirmed"] == 1 and rst_rx["updated"] == 1, (rst_otc, rst_rx)
+        ap_after = next(x for x in json.loads(atlas_p.read_text(encoding="utf-8")) if x["id"] == "apigenin")
+        assert set(ap_after["pmids"]) == {"28698222", "25694037"} and ap_after.get("last_refreshed_utc"), ap_after
+        ez_after = next(x for x in json.loads(g_atlas_p.read_text(encoding="utf-8")) if x["id"] == "ezetimibe")
+        assert ez_after["tier"] == 1 and ez_after.get("rx") is True and ez_after.get("last_refreshed_utc"), ez_after
+        print("Scenario 14 (evidence_refresh OTC+Rx) PASSED:", rst_otc, rst_rx)
+
     # 11. Live NCBI PubMed check
     valid, invalid = verify_pmids_live(["28698222", "999999999"])
     assert valid == ["28698222"] and invalid == ["999999999"], (valid, invalid)
     print("Scenario 11 (live NCBI PubMed check) PASSED")
-    print("All 11 supplement/generics ingestion test scenarios PASSED.")
+    print("All 14 supplement/generics/perpetual ingestion test scenarios PASSED.")
 
 
 if __name__ == "__main__":

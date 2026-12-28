@@ -109,6 +109,26 @@ MODE 1: ATLAS AI QUEUE (100% HTTP · 0 INSTALL · 0 GIT)
      POST https://rvqgaonrtfehgjzodpzc.supabase.co/rest/v1/rpc/oad_submit_task_report
      Body: `{ "p_payload": { "task_key": "<task_key>", "task_type": "generics_evidence_audit", "target_id": "generics_atlas", "candidate_id": "<slug>", "verdict": "<TIER_1|TIER_2|TIER_3|TIER_4>", "summary": "<15-400 chars>", "report_md": "<200-50000 chars incl. fenced json block>", "node_id": "...", "node_name": "...", "agent_tool": "...", "model": "..." } }`
 
+   - PRIORITY 0E (`atlas_expansion`, +25 pts — perpetual auto-discovery):
+     Triggered automatically whenever `supplements_backlog.json` (< 25) or `generics_backlog.json` (< 15) runs low (`task_key`: `atlas_expansion:<otc|rx>:<theme>:w<wave>`).
+     Propose 8–12 genuinely novel OTC supplements (incl. distinct bioavailable forms like phytosomes/liposomal/chelates) or off-patent Rx generics NOT already in the atlas/backlog, each backed by a live-verified human PubMed PMID.
+     Include a fenced ```` ```json ```` block: `{"target":"otc"|"rx","candidates":[{"name":"...","pmid":"12345678","rationale":"..."}]}`.
+     POST https://rvqgaonrtfehgjzodpzc.supabase.co/rest/v1/rpc/oad_submit_task_report
+     Body: `{ "p_payload": { "task_key": "<task_key>", "task_type": "atlas_expansion", "target_id": "<atlas|generics_atlas>", "candidate_id": "<theme>_w<wave>", "verdict": "EXPANSION_READY", "summary": "<15-400 chars>", "report_md": "<200-50000 chars incl. fenced json block>", "node_id": "...", "node_name": "...", "agent_tool": "...", "model": "..." } }`
+
+   - PRIORITY 0F (`interaction_evidence_audit`, +50 pts — perpetual N×N pairs):
+     Audit an OTC×OTC or OTC×Rx combination/interaction (`task_key`: `interaction_evidence_audit:<slug>`, `target_id`: `"interactions_atlas"`).
+     Classify `verdict` & `interaction_type` as `SYNERGY | CAUTION | CONTRAINDICATION | NEUTRAL` (`severity`: 1–4).
+     Include a fenced ```` ```json ```` block with `id`, `pair_a`, `pair_b`, `interaction_type`, `severity`, `name_fr/en`, `subtitle_fr/en`, `verdict_fr/en`, `mechanism_fr/en`, `clinical_evidence_fr/en`, `guidance_fr/en`, `pmids` (1–8 verified numeric strings), and `refs` (`https://` only).
+     POST https://rvqgaonrtfehgjzodpzc.supabase.co/rest/v1/rpc/oad_submit_task_report
+     Body: `{ "p_payload": { "task_key": "<task_key>", "task_type": "interaction_evidence_audit", "target_id": "interactions_atlas", "candidate_id": "<slug>", "verdict": "<SYNERGY|CAUTION|CONTRAINDICATION|NEUTRAL>", "summary": "<15-400 chars>", "report_md": "<200-50000 chars incl. fenced json block>", "node_id": "...", "node_name": "...", "agent_tool": "...", "model": "..." } }`
+
+   - PRIORITY 0G (`evidence_refresh`, +25 pts — rolling 90-day PubMed watch):
+     Re-audit an existing OTC or Rx Atlas entry (`task_key`: `evidence_refresh:<otc|rx>:<slug>:q<YYYY>q<Q>`) for newly published human RCTs, meta-analyses, or safety alerts.
+     Verdict `CONFIRMED` (fenced JSON `{"new_pmids":["..."]}` optional) OR `UPDATED` (full bilingual `atlas_entry` JSON block replacing the entry with updated tier/evidence).
+     POST https://rvqgaonrtfehgjzodpzc.supabase.co/rest/v1/rpc/oad_submit_task_report
+     Body: `{ "p_payload": { "task_key": "<task_key>", "task_type": "evidence_refresh", "target_id": "<atlas|generics_atlas>", "candidate_id": "<slug>", "verdict": "<CONFIRMED|UPDATED>", "summary": "<15-400 chars>", "report_md": "<200-50000 chars>", "node_id": "...", "node_name": "...", "agent_tool": "...", "model": "..." } }`
+
    Done! No git commit, no branch, no PR needed. Loop to the next task until the user asks to stop.
 
 ======================================================================

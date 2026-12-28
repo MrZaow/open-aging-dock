@@ -17,7 +17,12 @@ sys.path.insert(0, str(ROOT_DIR / "tools"))
 
 from build_site import build_site
 from desk_client import fetch_pending_task_reports, get_desk_config
-from ingest_supplements import ingest_supplement_reports
+from ingest_supplements import (
+    ingest_atlas_expansions,
+    ingest_evidence_refreshes,
+    ingest_interaction_reports,
+    ingest_supplement_reports,
+)
 
 STATE_DIR = ROOT_DIR / "state"
 REPORTS_DIR = ROOT_DIR / "dossiers" / "reports"
@@ -26,7 +31,17 @@ ATLAS_TYPES = {
     "supplement_red_team",
     "generics_evidence_audit",
     "generics_red_team",
+    "atlas_expansion",
+    "interaction_evidence_audit",
+    "evidence_refresh",
 }
+ATLAS_PREFIXES = (
+    "supplement_",
+    "generics_",
+    "atlas_expansion",
+    "interaction_",
+    "evidence_refresh",
+)
 
 
 def _mark_merged(report_id: str) -> bool:
@@ -56,12 +71,12 @@ def _mark_merged(report_id: str) -> bool:
         return False
 
 
-def _save_pending_atlas_reports(limit: int = 50) -> int:
+def _save_pending_atlas_reports(limit: int = 100) -> int:
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     existing_ids = [
         p.stem
         for p in REPORTS_DIR.glob("*.md")
-        if p.stem.startswith(("supplement_", "generics_"))
+        if p.stem.startswith(ATLAS_PREFIXES)
     ]
     rows = fetch_pending_task_reports(limit=limit, exclude_ids=existing_ids)
     if not rows:
@@ -91,35 +106,68 @@ def _save_pending_atlas_reports(limit: int = 50) -> int:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Fast Atlas-only AI report sync")
-    ap.add_argument("--limit", type=int, default=50)
+    ap.add_argument("--limit", type=int, default=100)
     ap.add_argument("--force-build", action="store_true")
     args = ap.parse_args()
 
-    reports_saved = _save_pending_atlas_reports(limit=max(1, min(args.limit, 50)))
+    reports_saved = _save_pending_atlas_reports(limit=max(1, min(args.limit, 100)))
 
+    processed_p = STATE_DIR / "supplements_processed_reports.json"
+    expansion_ingest = ingest_atlas_expansions(
+        REPORTS_DIR,
+        STATE_DIR / "supplements_atlas.json",
+        STATE_DIR / "supplements_backlog.json",
+        STATE_DIR / "supplements_pending_redteam.json",
+        STATE_DIR / "generics_atlas.json",
+        STATE_DIR / "generics_backlog.json",
+        STATE_DIR / "generics_pending_redteam.json",
+        processed_p,
+    )
     supp_ingest = ingest_supplement_reports(
         REPORTS_DIR,
         STATE_DIR / "supplements_atlas.json",
         STATE_DIR / "supplements_backlog.json",
         STATE_DIR / "supplements_pending_redteam.json",
-        STATE_DIR / "supplements_processed_reports.json",
+        processed_p,
     )
     gen_ingest = ingest_supplement_reports(
         REPORTS_DIR,
         STATE_DIR / "generics_atlas.json",
         STATE_DIR / "generics_backlog.json",
         STATE_DIR / "generics_pending_redteam.json",
-        STATE_DIR / "supplements_processed_reports.json",
+        processed_p,
         audit_types=("generics_evidence_audit", "generics_audit"),
         redteam_types=("generics_red_team",),
         is_rx=True,
+    )
+    interaction_ingest = ingest_interaction_reports(
+        REPORTS_DIR,
+        STATE_DIR / "interactions_atlas.json",
+        STATE_DIR / "interactions_backlog.json",
+        processed_p,
+    )
+    refresh_otc_ingest = ingest_evidence_refreshes(
+        REPORTS_DIR,
+        STATE_DIR / "supplements_atlas.json",
+        processed_p,
+        target_scope="otc",
+    )
+    refresh_rx_ingest = ingest_evidence_refreshes(
+        REPORTS_DIR,
+        STATE_DIR / "generics_atlas.json",
+        processed_p,
+        target_scope="rx",
     )
 
     rebuilt = False
     if (
         reports_saved > 0
+        or expansion_ingest.get("changed", 0) > 0
         or supp_ingest.get("changed", 0) > 0
         or gen_ingest.get("changed", 0) > 0
+        or interaction_ingest.get("changed", 0) > 0
+        or refresh_otc_ingest.get("changed", 0) > 0
+        or refresh_rx_ingest.get("changed", 0) > 0
         or args.force_build
     ):
         build_site()
@@ -129,8 +177,12 @@ def main() -> None:
         json.dumps(
             {
                 "reports_saved": reports_saved,
+                "expansions_ingested": expansion_ingest,
                 "supplements_ingested": supp_ingest,
                 "generics_ingested": gen_ingest,
+                "interactions_ingested": interaction_ingest,
+                "refresh_otc_ingested": refresh_otc_ingest,
+                "refresh_rx_ingested": refresh_rx_ingest,
                 "rebuilt": rebuilt,
                 "supabase_service_key_configured": bool(
                     os.environ.get("OAD_SUPABASE_SERVICE_KEY", "").strip()

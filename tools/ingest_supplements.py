@@ -437,3 +437,461 @@ def ingest_supplement_reports(
         + stats["rejected_redteam"]
     )
     return stats
+
+
+# ---------------------------------------------------------------------------
+# Perpetual Atlas loops: atlas_expansion, interaction_evidence_audit, evidence_refresh
+# ---------------------------------------------------------------------------
+
+VALID_INTERACTION_TYPES = {"SYNERGY", "CAUTION", "CONTRAINDICATION", "NEUTRAL"}
+REQUIRED_INTERACTION_TEXT_FIELDS = (
+    "name_fr",
+    "name_en",
+    "subtitle_fr",
+    "subtitle_en",
+    "verdict_fr",
+    "verdict_en",
+    "mechanism_fr",
+    "mechanism_en",
+    "clinical_evidence_fr",
+    "clinical_evidence_en",
+    "guidance_fr",
+    "guidance_en",
+)
+_PAIR_SLUG_RE = re.compile(r"^[a-z0-9_]{3,64}$")
+
+
+def _slugify_pair(val: str) -> str:
+    s = re.sub(r"[^a-z0-9]+", "_", str(val or "").strip().lower()).strip("_")
+    s = re.sub(r"_+", "_", s)
+    return s[:64].strip("_")
+
+
+def ingest_atlas_expansions(
+    reports_dir: Path,
+    supp_atlas_path: Path,
+    supp_backlog_path: Path,
+    supp_pending_path: Path,
+    gen_atlas_path: Path,
+    gen_backlog_path: Path,
+    gen_pending_path: Path,
+    processed_path: Path,
+    pmid_verifier: Callable[[list[str]], tuple[list[str], list[str]]] | None = None,
+) -> dict:
+    """Ingest PubMed-verified atlas_expansion candidate lists into OTC/Rx backlogs."""
+    stats = {
+        "added_otc": 0,
+        "added_rx": 0,
+        "invalid_skipped": 0,
+        "duplicates_skipped": 0,
+        "changed": 0,
+    }
+    if not reports_dir.exists():
+        return stats
+
+    supp_atlas: list[dict] = _load_json(supp_atlas_path, [])
+    supp_backlog: list[str] = _load_json(supp_backlog_path, [])
+    supp_pending: list[dict] = _load_json(supp_pending_path, [])
+    gen_atlas: list[dict] = _load_json(gen_atlas_path, [])
+    gen_backlog: list[str] = _load_json(gen_backlog_path, [])
+    gen_pending: list[dict] = _load_json(gen_pending_path, [])
+    processed_list: list[str] = _load_json(processed_path, [])
+    processed: set[str] = set(processed_list)
+
+    def _collect_existing(atlas: list[dict], backlog: list[str], pending: list[dict]) -> tuple[set[str], list[str]]:
+        slugs: set[str] = set()
+        lows: list[str] = []
+        for x in atlas:
+            if isinstance(x, dict):
+                if x.get("id"):
+                    slugs.add(_slugify(str(x["id"])))
+                if x.get("name_en"):
+                    s = str(x["name_en"]).strip().lower()
+                    slugs.add(_slugify(s))
+                    lows.append(s)
+        for p in pending:
+            if isinstance(p, dict):
+                if p.get("id"):
+                    slugs.add(_slugify(str(p["id"])))
+                en = str((p.get("entry") or {}).get("name_en") or "").strip().lower()
+                if en:
+                    slugs.add(_slugify(en))
+                    lows.append(en)
+        for b in backlog:
+            bs = str(b or "").strip()
+            if bs:
+                slugs.add(_slugify(bs))
+                lows.append(bs.lower())
+        return slugs, lows
+
+    def _is_dup(name: str, slugs: set[str], lows: list[str]) -> bool:
+        sl = _slugify(name)
+        nl = name.strip().lower()
+        if not sl or sl in slugs:
+            return True
+        for ex in lows:
+            if min(len(nl), len(ex)) >= 5 and (nl == ex or nl in ex or ex in nl):
+                return True
+        return False
+
+    otc_slugs, otc_lows = _collect_existing(supp_atlas, supp_backlog, supp_pending)
+    rx_slugs, rx_lows = _collect_existing(gen_atlas, gen_backlog, gen_pending)
+
+    supp_backlog_dirty = False
+    gen_backlog_dirty = False
+    processed_dirty = False
+    verifier = pmid_verifier or verify_pmids_live
+
+    for rp in sorted(reports_dir.glob("*.md")):
+        if rp.stem in processed:
+            continue
+        text = rp.read_text(encoding="utf-8", errors="replace")
+        meta = parse_report_header(text)
+        if meta.get("type", "").strip().lower() != "atlas_expansion":
+            continue
+
+        raw_obj = extract_json_block(text)
+        if not isinstance(raw_obj, dict):
+            stats["invalid_skipped"] += 1
+            processed.add(rp.stem)
+            processed_dirty = True
+            continue
+
+        target = str(raw_obj.get("target") or "").strip().lower()
+        if target not in ("otc", "rx"):
+            tk = meta.get("task_key", "").lower()
+            if ":rx:" in tk:
+                target = "rx"
+            elif ":otc:" in tk:
+                target = "otc"
+        candidates = raw_obj.get("candidates")
+        if target not in ("otc", "rx") or not isinstance(candidates, list) or not candidates:
+            stats["invalid_skipped"] += 1
+            processed.add(rp.stem)
+            processed_dirty = True
+            continue
+
+        trimmed_cands = [c for c in candidates[:15] if isinstance(c, dict)]
+        cand_pmids = [str(c.get("pmid") or "").strip() for c in trimmed_cands if _PMID_RE.fullmatch(str(c.get("pmid") or "").strip())]
+        valid_pmids_list, _ = verifier(cand_pmids) if cand_pmids else ([], [])
+        valid_pmids = set(valid_pmids_list)
+
+        for c in trimmed_cands:
+            name = str(c.get("name") or "").strip()
+            pmid = str(c.get("pmid") or "").strip()
+            if not (3 <= len(name) <= 90) or pmid not in valid_pmids:
+                stats["invalid_skipped"] += 1
+                continue
+            if target == "otc":
+                if _is_dup(name, otc_slugs, otc_lows):
+                    stats["duplicates_skipped"] += 1
+                    continue
+                supp_backlog.append(name)
+                otc_slugs.add(_slugify(name))
+                otc_lows.append(name.lower())
+                supp_backlog_dirty = True
+                stats["added_otc"] += 1
+            else:
+                if _is_dup(name, rx_slugs, rx_lows):
+                    stats["duplicates_skipped"] += 1
+                    continue
+                gen_backlog.append(name)
+                rx_slugs.add(_slugify(name))
+                rx_lows.append(name.lower())
+                gen_backlog_dirty = True
+                stats["added_rx"] += 1
+
+        processed.add(rp.stem)
+        processed_dirty = True
+
+    if supp_backlog_dirty:
+        _save_json(supp_backlog_path, supp_backlog)
+    if gen_backlog_dirty:
+        _save_json(gen_backlog_path, gen_backlog)
+    if processed_dirty:
+        _save_json(processed_path, sorted(processed))
+
+    stats["changed"] = stats["added_otc"] + stats["added_rx"]
+    return stats
+
+
+def validate_interaction_entry(
+    entry: dict,
+    expected_verdict: str = "",
+    pmid_verifier: Callable[[list[str]], tuple[list[str], list[str]]] | None = None,
+) -> tuple[dict | None, str]:
+    """Validate bilingual OTC×OTC / OTC×Rx interaction entry and live-verify PMIDs."""
+    if not isinstance(entry, dict):
+        return None, "ENTRY_NOT_OBJECT"
+
+    pair_a = str(entry.get("pair_a") or "").strip()
+    pair_b = str(entry.get("pair_b") or "").strip()
+    if not (2 <= len(pair_a) <= 90) or not (2 <= len(pair_b) <= 90):
+        return None, "INVALID_PAIR"
+
+    raw_id = str(entry.get("id") or f"{pair_a}_plus_{pair_b}").strip()
+    slug = _slugify_pair(raw_id)
+    if not _PAIR_SLUG_RE.fullmatch(slug):
+        return None, "INVALID_ID"
+
+    itype = str(entry.get("interaction_type") or "").strip().upper()
+    if itype not in VALID_INTERACTION_TYPES:
+        return None, "INVALID_INTERACTION_TYPE"
+    ev = str(expected_verdict or "").strip().upper()
+    if ev in VALID_INTERACTION_TYPES and ev != itype:
+        return None, "INTERACTION_VERDICT_MISMATCH"
+
+    try:
+        severity = int(entry.get("severity"))
+    except Exception:
+        return None, "INVALID_SEVERITY"
+    if severity not in (1, 2, 3, 4):
+        return None, "INVALID_SEVERITY"
+
+    sanitized: dict = {
+        "id": slug,
+        "pair_a": pair_a,
+        "pair_b": pair_b,
+        "interaction_type": itype,
+        "severity": severity,
+    }
+    for field in REQUIRED_INTERACTION_TEXT_FIELDS:
+        val = str(entry.get(field) or "").strip()
+        if field.startswith("name_"):
+            min_len, max_len = 2, 140
+        elif field.startswith("subtitle_"):
+            min_len, max_len = 4, 240
+        else:
+            min_len, max_len = 15, 1200
+        if len(val) < min_len or len(val) > max_len:
+            return None, f"INVALID_FIELD_{field.upper()}"
+        sanitized[field] = val
+
+    raw_pmids = entry.get("pmids")
+    if not isinstance(raw_pmids, list) or not (1 <= len(raw_pmids) <= 8):
+        return None, "PMIDS_REQUIRED"
+    norm_pmids = [str(p).strip() for p in raw_pmids if str(p).strip()]
+    if not norm_pmids or any(not _PMID_RE.fullmatch(p) for p in norm_pmids):
+        return None, "INVALID_PMID_FORMAT"
+
+    verifier = pmid_verifier or verify_pmids_live
+    valid_pmids, invalid_pmids = verifier(norm_pmids)
+    if invalid_pmids or not valid_pmids:
+        return None, f"UNVERIFIED_PMIDS:{','.join(invalid_pmids[:5]) or 'NONE'}"
+    sanitized["pmids"] = valid_pmids
+
+    clean_refs: list[dict[str, str]] = []
+    raw_refs = entry.get("refs") or []
+    if isinstance(raw_refs, list):
+        for rf in raw_refs[:6]:
+            if not isinstance(rf, dict):
+                continue
+            label = str(rf.get("label") or "").strip()[:140]
+            url = str(rf.get("url") or "").strip()
+            if not label or not url.startswith("https://") or len(url) > 400 or any(ch.isspace() for ch in url):
+                return None, "INVALID_REF_URL"
+            clean_refs.append({"label": label, "url": url})
+    sanitized["refs"] = clean_refs
+    sanitized["audited_at_utc"] = datetime.now(timezone.utc).isoformat()
+    return sanitized, "OK"
+
+
+def _canonical_pair_key(a: str, b: str) -> str:
+    sa, sb = sorted((_slugify(a), _slugify(b)))
+    return f"{sa}__{sb}"
+
+
+def ingest_interaction_reports(
+    reports_dir: Path,
+    atlas_path: Path,
+    backlog_path: Path,
+    processed_path: Path,
+    pmid_verifier: Callable[[list[str]], tuple[list[str], list[str]]] | None = None,
+) -> dict:
+    """Ingest PubMed-verified interaction_evidence_audit reports safely."""
+    stats = {
+        "published": 0,
+        "invalid_skipped": 0,
+        "duplicates_skipped": 0,
+        "changed": 0,
+    }
+    if not reports_dir.exists():
+        return stats
+
+    atlas: list[dict] = _load_json(atlas_path, [])
+    backlog: list[dict] = _load_json(backlog_path, [])
+    processed_list: list[str] = _load_json(processed_path, [])
+    processed: set[str] = set(processed_list)
+
+    atlas_ids = {str(x.get("id") or "").strip() for x in atlas if isinstance(x, dict)}
+    atlas_pairs = {
+        _canonical_pair_key(str(x.get("pair_a") or ""), str(x.get("pair_b") or ""))
+        for x in atlas
+        if isinstance(x, dict)
+    }
+
+    atlas_dirty = False
+    backlog_dirty = False
+    processed_dirty = False
+
+    for rp in sorted(reports_dir.glob("*.md")):
+        if rp.stem in processed:
+            continue
+        text = rp.read_text(encoding="utf-8", errors="replace")
+        meta = parse_report_header(text)
+        if meta.get("type", "").strip().lower() != "interaction_evidence_audit":
+            continue
+
+        raw_obj = extract_json_block(text)
+        if not raw_obj:
+            stats["invalid_skipped"] += 1
+            processed.add(rp.stem)
+            processed_dirty = True
+            continue
+
+        entry, reason = validate_interaction_entry(
+            raw_obj,
+            expected_verdict=meta.get("verdict", ""),
+            pmid_verifier=pmid_verifier,
+        )
+        if entry is None:
+            print(f"[interaction_ingest] skipped {rp.name}: {reason}")
+            stats["invalid_skipped"] += 1
+            processed.add(rp.stem)
+            processed_dirty = True
+            continue
+
+        pkey = _canonical_pair_key(entry["pair_a"], entry["pair_b"])
+        if entry["id"] in atlas_ids or pkey in atlas_pairs:
+            stats["duplicates_skipped"] += 1
+            processed.add(rp.stem)
+            processed_dirty = True
+            continue
+
+        atlas.append(entry)
+        atlas_ids.add(entry["id"])
+        atlas_pairs.add(pkey)
+        atlas_dirty = True
+        stats["published"] += 1
+
+        new_backlog = [
+            b for b in backlog
+            if not (isinstance(b, dict) and _canonical_pair_key(str(b.get("pair_a") or ""), str(b.get("pair_b") or "")) == pkey)
+        ]
+        if len(new_backlog) != len(backlog):
+            backlog = new_backlog
+            backlog_dirty = True
+
+        processed.add(rp.stem)
+        processed_dirty = True
+
+    if atlas_dirty:
+        _save_json(atlas_path, atlas)
+    if backlog_dirty:
+        _save_json(backlog_path, backlog)
+    if processed_dirty:
+        _save_json(processed_path, sorted(processed))
+
+    stats["changed"] = stats["published"]
+    return stats
+
+
+def ingest_evidence_refreshes(
+    reports_dir: Path,
+    atlas_path: Path,
+    processed_path: Path,
+    target_scope: str = "otc",
+    pmid_verifier: Callable[[list[str]], tuple[list[str], list[str]]] | None = None,
+) -> dict:
+    """Ingest PubMed-verified evidence_refresh updates for published OTC or Rx entries."""
+    stats = {
+        "updated": 0,
+        "confirmed": 0,
+        "invalid_skipped": 0,
+        "changed": 0,
+    }
+    if not reports_dir.exists():
+        return stats
+
+    scope = target_scope.strip().lower()
+    prefix = f"evidence_refresh:{scope}:"
+    atlas: list[dict] = _load_json(atlas_path, [])
+    processed_list: list[str] = _load_json(processed_path, [])
+    processed: set[str] = set(processed_list)
+    idx_by_id = {str(x.get("id") or "").strip(): i for i, x in enumerate(atlas) if isinstance(x, dict)}
+
+    atlas_dirty = False
+    processed_dirty = False
+    verifier = pmid_verifier or verify_pmids_live
+    now_iso = datetime.now(timezone.utc).isoformat()
+
+    for rp in sorted(reports_dir.glob("*.md")):
+        if rp.stem in processed:
+            continue
+        text = rp.read_text(encoding="utf-8", errors="replace")
+        meta = parse_report_header(text)
+        if meta.get("type", "").strip().lower() != "evidence_refresh":
+            continue
+        tk = meta.get("task_key", "").strip()
+        if not tk.lower().startswith(prefix):
+            continue
+
+        parts = tk.split(":")
+        slug = _slugify(parts[2] if len(parts) >= 3 else "")
+        idx = idx_by_id.get(slug)
+        if idx is None:
+            stats["invalid_skipped"] += 1
+            processed.add(rp.stem)
+            processed_dirty = True
+            continue
+
+        verdict = meta.get("verdict", "").strip().upper()
+        raw_obj = extract_json_block(text) or {}
+        if verdict == "UPDATED":
+            entry, reason = validate_supplement_entry(
+                raw_obj,
+                expected_verdict="",
+                pmid_verifier=verifier,
+            )
+            if entry is None:
+                print(f"[refresh_ingest] skipped {rp.name}: {reason}")
+                stats["invalid_skipped"] += 1
+                processed.add(rp.stem)
+                processed_dirty = True
+                continue
+            entry["id"] = slug
+            if scope == "rx":
+                entry["rx"] = True
+            entry["last_refreshed_utc"] = now_iso
+            atlas[idx] = entry
+            atlas_dirty = True
+            stats["updated"] += 1
+        elif verdict == "CONFIRMED":
+            cur = dict(atlas[idx])
+            cur["last_refreshed_utc"] = now_iso
+            new_pmids_raw = raw_obj.get("new_pmids") if isinstance(raw_obj, dict) else None
+            if isinstance(new_pmids_raw, list) and new_pmids_raw:
+                cand = [str(p).strip() for p in new_pmids_raw if _PMID_RE.fullmatch(str(p).strip())]
+                if cand:
+                    valid_new, _ = verifier(cand)
+                    existing_pmids = [str(p).strip() for p in (cur.get("pmids") or [])]
+                    for npid in valid_new:
+                        if npid not in existing_pmids and len(existing_pmids) < 8:
+                            existing_pmids.append(npid)
+                    cur["pmids"] = existing_pmids
+            atlas[idx] = cur
+            atlas_dirty = True
+            stats["confirmed"] += 1
+        else:
+            stats["invalid_skipped"] += 1
+
+        processed.add(rp.stem)
+        processed_dirty = True
+
+    if atlas_dirty:
+        _save_json(atlas_path, atlas)
+    if processed_dirty:
+        _save_json(processed_path, sorted(processed))
+
+    stats["changed"] = stats["updated"] + stats["confirmed"]
+    return stats

@@ -33,12 +33,12 @@ jobs:
       - name: Sync & PubMed-verify pending Atlas AI audits
         env:
           OAD_SUPABASE_SERVICE_KEY: ${{ secrets.OAD_SUPABASE_SERVICE_KEY }}
-        run: python tools/sync_atlas_only.py --limit 50
+        run: python tools/sync_atlas_only.py --limit 100
 
       - name: Commit and push newly verified Atlas data
         id: commit_push
         run: |
-          TARGETS="dossiers/reports/ state/supplements_atlas.json state/supplements_backlog.json state/supplements_pending_redteam.json state/supplements_processed_reports.json state/generics_atlas.json state/generics_backlog.json state/generics_pending_redteam.json docs/index.html docs/supplements.html docs/generics.html docs/targets.html docs/observatory.html docs/results.html docs/method.html docs/join.html docs/wetlab.html docs/data.json docs/site_data.js docs/site_data_lite.js docs/site_data_results.js docs/next_audits.json docs/next_tasks.json"
+          TARGETS="dossiers/reports/ state/supplements_atlas.json state/supplements_backlog.json state/supplements_pending_redteam.json state/supplements_processed_reports.json state/generics_atlas.json state/generics_backlog.json state/generics_pending_redteam.json state/interactions_atlas.json state/interactions_backlog.json docs/index.html docs/supplements.html docs/generics.html docs/targets.html docs/observatory.html docs/results.html docs/method.html docs/join.html docs/wetlab.html docs/data.json docs/site_data.js docs/site_data_lite.js docs/site_data_results.js docs/next_audits.json docs/next_tasks.json"
           if [ -n "$(git status --porcelain $TARGETS)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

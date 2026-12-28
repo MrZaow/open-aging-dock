@@ -791,12 +791,18 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
     generics_path = ROOT_DIR / "state" / "generics_atlas.json"
     generics_backlog_path = ROOT_DIR / "state" / "generics_backlog.json"
     generics_pending_rt_path = ROOT_DIR / "state" / "generics_pending_redteam.json"
+    interactions_path = ROOT_DIR / "state" / "interactions_atlas.json"
+    interactions_backlog_path = ROOT_DIR / "state" / "interactions_backlog.json"
+    processed_reports_path = ROOT_DIR / "state" / "supplements_processed_reports.json"
     supplements_items = json.loads(atlas_path.read_text(encoding="utf-8")) if atlas_path.exists() else []
     supplements_backlog = json.loads(backlog_path.read_text(encoding="utf-8")) if backlog_path.exists() else []
     supplements_pending_rt = json.loads(pending_rt_path.read_text(encoding="utf-8")) if pending_rt_path.exists() else []
     generics_items = json.loads(generics_path.read_text(encoding="utf-8")) if generics_path.exists() else []
     generics_backlog = json.loads(generics_backlog_path.read_text(encoding="utf-8")) if generics_backlog_path.exists() else []
     generics_pending_rt = json.loads(generics_pending_rt_path.read_text(encoding="utf-8")) if generics_pending_rt_path.exists() else []
+    interactions_items = json.loads(interactions_path.read_text(encoding="utf-8")) if interactions_path.exists() else []
+    interactions_backlog = json.loads(interactions_backlog_path.read_text(encoding="utf-8")) if interactions_backlog_path.exists() else []
+    processed_reports_list = json.loads(processed_reports_path.read_text(encoding="utf-8")) if processed_reports_path.exists() else []
 
     payload = {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -825,6 +831,10 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
             "backlog_count": len(generics_backlog),
             "backlog_preview": generics_backlog[:12],
         },
+        "interactions_atlas": {
+            "items": interactions_items,
+            "backlog_count": len(interactions_backlog),
+        },
         "targets": targets_out,
         "receptors": receptors_inline,
         "poses": poses_inline,
@@ -846,6 +856,7 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
         "summary": payload["summary"],
         "supplements_atlas": payload["supplements_atlas"],
         "generics_atlas": payload["generics_atlas"],
+        "interactions_atlas": payload["interactions_atlas"],
         "contributors": payload["contributors"],
     }
     (DOCS_DIR / "site_data_lite.js").write_text(
@@ -1063,18 +1074,255 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
             ),
         })
 
-    # 100% Atlas AI queue (zero fallback to archived 3D Lab tasks)
-    tasks_out = redteam_supp_tasks + redteam_gen_tasks + supp_tasks + gen_tasks
+    # 0E: atlas_expansion (auto-discovers novel OTC/Rx items when backlogs drop low)
+    def _atlas_slug(val: str, max_len: int = 48) -> str:
+        out = "".join(ch.lower() if ch.isalnum() else "_" for ch in str(val or "")).strip("_")
+        while "__" in out:
+            out = out.replace("__", "_")
+        return out[:max_len].strip("_")
+
+    def _next_wave_for(prefix_tag: str) -> int:
+        used_waves: list[int] = []
+        tag_low = prefix_tag.lower()
+        for stem in processed_reports_list:
+            sl = str(stem or "").lower()
+            if sl.startswith(tag_low):
+                m_w = __import__("re").search(r"_w(\d+)(?:_|$)", sl[len(tag_low):])
+                if m_w:
+                    used_waves.append(int(m_w.group(1)))
+        return (max(used_waves) + 1) if used_waves else 1
+
+    otc_expansion_themes = [
+        ("bioavailable_forms", "Distinct bioavailable OTC delivery forms (phytosomes, liposomal, chelates, dihydro/reduced forms, standardized extracts)"),
+        ("polyphenols_flavonoids", "Dietary polyphenols, flavones, flavanones, anthocyanidins & plant stilbenes with human RCTs"),
+        ("microbiome_postbiotics", "Postbiotics, prebiotic fibers, SCFA esters, specific probiotic strains & fermented-food bioactives"),
+        ("amino_peptides_mitochondrial", "Amino-acid derivatives, bioactive peptides, mitochondrial cofactors & organic acids with human trials"),
+        ("botanical_adaptogens_mushrooms", "Standardized botanical adaptogens, medicinal mushroom beta-glucans/extracts & herbal RCT candidates"),
+        ("marine_lipids_micronutrients", "Specialized marine/omega-3 fractions, fat-soluble vitamins, trace minerals & dietary sterols"),
+    ]
+    rx_expansion_themes = [
+        ("cardiovascular_metabolic", "Off-patent cardiovascular, lipid, antihypertensive, glycemic & metabolic Rx generics with human trials"),
+        ("neuro_cognition_sleep", "Off-patent neurology, cognition, mood, sleep & neuroprotection Rx generics with human RCT data"),
+        ("inflammation_immune_senolytics", "Off-patent anti-inflammatory, immunomodulatory, antifibrotic & senomorphic Rx generics"),
+        ("endocrine_bone_muscle", "Off-patent endocrine, bone density, sarcopenia & hormone-modulating Rx generics"),
+        ("renal_hepatic_vascular", "Off-patent renal-protective, hepatic/MASLD & microvascular Rx generics"),
+        ("dermatology_ocular_sensory", "Off-patent dermatology/photoaging, ocular & sensory-aging Rx generics"),
+    ]
+
+    expansion_tasks = []
+    existing_otc_sample = [str(x.get("name_en") or x.get("id") or "") for x in supplements_items[-40:] if isinstance(x, dict)]
+    existing_rx_sample = [str(x.get("name_en") or x.get("id") or "") for x in generics_items[-30:] if isinstance(x, dict)]
+    if len(supplements_backlog) < 25:
+        for theme_id, theme_desc in otc_expansion_themes[:6]:
+            wave = _next_wave_for(f"atlas_expansion_otc_{theme_id}")
+            expansion_tasks.append({
+                "task_key": f"atlas_expansion:otc:{theme_id}:w{wave}",
+                "task_type": "atlas_expansion",
+                "target_id": "atlas",
+                "candidate_id": f"{theme_id}_w{wave}",
+                "target_scope": "otc",
+                "theme_id": theme_id,
+                "theme_description": theme_desc,
+                "wave": wave,
+                "existing_slugs_count": len(supplements_items) + len(supplements_pending_rt) + len(supplements_backlog),
+                "existing_sample": existing_otc_sample,
+                "points": 25,
+                "instructions": (
+                    f"Discover 8-12 novel OTC aging/health supplements or distinct bioavailable forms matching '{theme_desc}' "
+                    "NOT already in the atlas or backlog. Every candidate MUST include a real human PubMed PMID (auto-verified live via esummary.fcgi). "
+                    "Submit verdict 'EXPANSION_READY' with a fenced ```json``` block: "
+                    '{"target":"otc","candidates":[{"name":"...","pmid":"12345678","rationale":"..."}]}.'
+                ),
+            })
+    if len(generics_backlog) < 15:
+        for theme_id, theme_desc in rx_expansion_themes[:4]:
+            wave = _next_wave_for(f"atlas_expansion_rx_{theme_id}")
+            expansion_tasks.append({
+                "task_key": f"atlas_expansion:rx:{theme_id}:w{wave}",
+                "task_type": "atlas_expansion",
+                "target_id": "generics_atlas",
+                "candidate_id": f"{theme_id}_w{wave}",
+                "target_scope": "rx",
+                "theme_id": theme_id,
+                "theme_description": theme_desc,
+                "wave": wave,
+                "existing_slugs_count": len(generics_items) + len(generics_pending_rt) + len(generics_backlog),
+                "existing_sample": existing_rx_sample,
+                "points": 25,
+                "instructions": (
+                    f"Discover 8-12 novel off-patent Rx generics matching '{theme_desc}' with human clinical trial evidence, "
+                    "NOT already in the atlas or backlog. Every candidate MUST include a real human PubMed PMID (auto-verified live via esummary.fcgi). "
+                    "Submit verdict 'EXPANSION_READY' with a fenced ```json``` block: "
+                    '{"target":"rx","candidates":[{"name":"...","pmid":"12345678","rationale":"..."}]}.'
+                ),
+            })
+
+    # 0F: interaction_evidence_audit (seeded backlog + infinite deterministic N×N auto-pairing)
+    def _pair_key(a: str, b: str) -> str:
+        sa, sb = sorted((_atlas_slug(a), _atlas_slug(b)))
+        return f"{sa}__{sb}"
+
+    seen_pair_keys = {
+        _pair_key(str(x.get("pair_a") or ""), str(x.get("pair_b") or ""))
+        for x in interactions_items
+        if isinstance(x, dict)
+    }
+    interaction_tasks = []
+    for pair in interactions_backlog:
+        if len(interaction_tasks) >= 20:
+            break
+        if not isinstance(pair, dict):
+            continue
+        pa = str(pair.get("pair_a") or "").strip()
+        pb = str(pair.get("pair_b") or "").strip()
+        if not pa or not pb:
+            continue
+        pk = _pair_key(pa, pb)
+        if pk in seen_pair_keys:
+            continue
+        seen_pair_keys.add(pk)
+        slug = _atlas_slug(f"{pa}_plus_{pb}", max_len=64)
+        interaction_tasks.append({
+            "task_key": f"interaction_evidence_audit:{slug}",
+            "task_type": "interaction_evidence_audit",
+            "target_id": "interactions_atlas",
+            "candidate_id": slug,
+            "pair_a": pa,
+            "pair_b": pb,
+            "points": 50,
+            "instructions": (
+                f"Audit human clinical evidence for the combination/interaction '{pa} + {pb}' (OTC×OTC or OTC×Rx). "
+                "Verify PMIDs live via NCBI PubMed. Classify verdict & interaction_type as SYNERGY | CAUTION | CONTRAINDICATION | NEUTRAL (severity 1-4). "
+                "Include a fenced ```json``` block with keys: id, pair_a, pair_b, interaction_type, severity (1-4), "
+                "name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, mechanism_fr, mechanism_en, "
+                "clinical_evidence_fr, clinical_evidence_en, guidance_fr, guidance_en, pmids (1-8 verified numeric strings), refs (https:// only)."
+            ),
+        })
+
+    if len(interaction_tasks) < 20:
+        otc_names = [str(x.get("name_en") or "").strip() for x in supplements_items if isinstance(x, dict) and x.get("name_en")]
+        rx_names = [str(x.get("name_en") or "").strip() for x in generics_items if isinstance(x, dict) and x.get("name_en")]
+        for pa in otc_names:
+            if len(interaction_tasks) >= 20:
+                break
+            for pb in rx_names:
+                pk = _pair_key(pa, pb)
+                if pk in seen_pair_keys:
+                    continue
+                seen_pair_keys.add(pk)
+                slug = _atlas_slug(f"{pa}_plus_{pb}", max_len=64)
+                interaction_tasks.append({
+                    "task_key": f"interaction_evidence_audit:{slug}",
+                    "task_type": "interaction_evidence_audit",
+                    "target_id": "interactions_atlas",
+                    "candidate_id": slug,
+                    "pair_a": pa,
+                    "pair_b": pb,
+                    "points": 50,
+                    "instructions": (
+                        f"Audit human clinical evidence for the combination/interaction '{pa} + {pb}' (OTC×Rx). "
+                        "Doctor-discussion framing only for Rx agents. Verify PMIDs live via NCBI PubMed. "
+                        "Classify verdict & interaction_type as SYNERGY | CAUTION | CONTRAINDICATION | NEUTRAL (severity 1-4). "
+                        "Include a fenced ```json``` block with keys: id, pair_a, pair_b, interaction_type, severity (1-4), "
+                        "name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, mechanism_fr, mechanism_en, "
+                        "clinical_evidence_fr, clinical_evidence_en, guidance_fr, guidance_en, pmids (1-8 verified numeric strings), refs (https:// only)."
+                    ),
+                })
+                if len(interaction_tasks) >= 20:
+                    break
+        if len(interaction_tasks) < 20:
+            for i_a, pa in enumerate(otc_names):
+                if len(interaction_tasks) >= 20:
+                    break
+                for pb in otc_names[i_a + 1:]:
+                    pk = _pair_key(pa, pb)
+                    if pk in seen_pair_keys:
+                        continue
+                    seen_pair_keys.add(pk)
+                    slug = _atlas_slug(f"{pa}_plus_{pb}", max_len=64)
+                    interaction_tasks.append({
+                        "task_key": f"interaction_evidence_audit:{slug}",
+                        "task_type": "interaction_evidence_audit",
+                        "target_id": "interactions_atlas",
+                        "candidate_id": slug,
+                        "pair_a": pa,
+                        "pair_b": pb,
+                        "points": 50,
+                        "instructions": (
+                            f"Audit human clinical evidence for the combination/interaction '{pa} + {pb}' (OTC×OTC). "
+                            "Verify PMIDs live via NCBI PubMed. Classify verdict & interaction_type as SYNERGY | CAUTION | CONTRAINDICATION | NEUTRAL (severity 1-4). "
+                            "Include a fenced ```json``` block with keys: id, pair_a, pair_b, interaction_type, severity (1-4), "
+                            "name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, mechanism_fr, mechanism_en, "
+                            "clinical_evidence_fr, clinical_evidence_en, guidance_fr, guidance_en, pmids (1-8 verified numeric strings), refs (https:// only)."
+                        ),
+                    })
+                    if len(interaction_tasks) >= 20:
+                        break
+
+    # 0G: evidence_refresh (rolling 90-day PubMed watch on existing OTC/Rx entries)
+    now_dt = datetime.now(timezone.utc)
+    quarter_tag = f"q{now_dt.year}q{(now_dt.month - 1) // 3 + 1}"
+    refresh_candidates: list[tuple[str, str, dict]] = []
+    for scope_tag, items_list in (("otc", supplements_items), ("rx", generics_items)):
+        for item in items_list:
+            if not isinstance(item, dict) or not item.get("id"):
+                continue
+            ref_ts = str(item.get("last_refreshed_utc") or "").strip()
+            stale = True
+            sort_ts = ""
+            if ref_ts:
+                try:
+                    parsed = datetime.fromisoformat(ref_ts.replace("Z", "+00:00"))
+                    stale = (now_dt - parsed).days >= 90
+                    sort_ts = ref_ts
+                except Exception:
+                    stale = True
+            if stale:
+                refresh_candidates.append((sort_ts, scope_tag, item))
+    refresh_candidates.sort(key=lambda x: (x[0], x[1], str(x[2].get("id") or "")))
+    refresh_tasks = []
+    for _, scope_tag, item in refresh_candidates[:15]:
+        slug = str(item["id"])
+        refresh_tasks.append({
+            "task_key": f"evidence_refresh:{scope_tag}:{slug}:{quarter_tag}",
+            "task_type": "evidence_refresh",
+            "target_id": "generics_atlas" if scope_tag == "rx" else "atlas",
+            "candidate_id": slug,
+            "target_scope": scope_tag,
+            "name_en": str(item.get("name_en") or slug),
+            "current_tier": item.get("tier"),
+            "current_pmids": item.get("pmids") or [],
+            "points": 25,
+            "instructions": (
+                f"Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on '{item.get('name_en', slug)}' ({scope_tag.upper()}). "
+                "If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). "
+                "If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
+            ),
+        })
+
+    # Perpetual 7-tier 100% Atlas AI queue
+    tasks_out = (
+        redteam_supp_tasks
+        + redteam_gen_tasks
+        + supp_tasks
+        + gen_tasks
+        + expansion_tasks
+        + interaction_tasks
+        + refresh_tasks
+    )
 
     next_tasks_payload = {
         "generated_at_utc": payload["generated_at_utc"],
         "total_tasks": len(tasks_out),
-        "queue_mode": "atlas_only_100pct_ai",
+        "queue_mode": "perpetual_atlas_100pct_ai",
         "tier_counts": {
             "supplement_red_team": len(redteam_supp_tasks),
             "generics_red_team": len(redteam_gen_tasks),
             "supplement_evidence_audit": len(supp_tasks),
             "generics_evidence_audit": len(gen_tasks),
+            "atlas_expansion": len(expansion_tasks),
+            "interaction_evidence_audit": len(interaction_tasks),
+            "evidence_refresh": len(refresh_tasks),
         },
         "desk_url": desk_url,
         "desk_key": desk_key,
