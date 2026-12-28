@@ -1,12 +1,12 @@
 {
-  "generated_at_utc": "2026-12-28T00:23:47.948988+00:00",
-  "total_tasks": 51,
+  "generated_at_utc": "2026-12-28T08:04:57.554865+00:00",
+  "total_tasks": 43,
   "queue_mode": "atlas_only_100pct_ai",
   "tier_counts": {
-    "supplement_red_team": 2,
-    "generics_red_team": 5,
-    "supplement_evidence_audit": 30,
-    "generics_evidence_audit": 14
+    "supplement_red_team": 6,
+    "generics_red_team": 7,
+    "supplement_evidence_audit": 20,
+    "generics_evidence_audit": 10
   },
   "desk_url": "https://rvqgaonrtfehgjzodpzc.supabase.co",
   "desk_key": "sb_publishable_EikSBhBFGYwrd-xx7wzlKQ_DuoDEoNn",
@@ -153,6 +153,270 @@
       },
       "points": 25,
       "instructions": "Independent Red-Team check on proposed Tier 4 supplement 'Tongkat Ali (Eurycoma longifolia)'. Reviewer MUST use a different node_name than exclude_node. Verify every PMID against NCBI PubMed, challenge overhyped efficacy claims, confirm EFSA/NIH upper limits & LiverTox risk, and submit verdict: APPROVE | DOWNGRADE_TIER_2 | DOWNGRADE_TIER_3 | REJECT."
+    },
+    {
+      "task_key": "supplement_red_team:chaga_mushroom",
+      "task_type": "supplement_red_team",
+      "target_id": "atlas",
+      "candidate_id": "chaga_mushroom",
+      "exclude_node": "@MrZaow",
+      "staged_entry": {
+        "id": "chaga_mushroom",
+        "tier": 4,
+        "category": "inflammation",
+        "name_fr": "Champignon Chaga (Inonotus obliquus)",
+        "name_en": "Chaga Mushroom (Inonotus obliquus)",
+        "subtitle_fr": "Champignon du bouleau riche en oxalates : z\u00e9ro ECR humain publi\u00e9, biodisponibilit\u00e9 faible et risque r\u00e9nal grave.",
+        "subtitle_en": "Oxalate-rich birch fungus: zero published human RCTs, poor oral exposure, and serious renal toxicity risk.",
+        "verdict_fr": "Niveau 4 (D\u00e9conseill\u00e9). Malgr\u00e9 un marketing massif autour de l'immunit\u00e9, de la long\u00e9vit\u00e9 et de l'inflammation, aucun essai randomis\u00e9 contr\u00f4l\u00e9 humain \u00e9valuant le chaga isol\u00e9 n'est publi\u00e9 dans PubMed. L'inotodiol affiche une biodisponibilit\u00e9 orale de 0,45 % en pr\u00e9clinique, la qualit\u00e9 commerciale est tr\u00e8s h\u00e9t\u00e9rog\u00e8ne et plusieurs cas biopsi\u00e9s de n\u00e9phropathie oxalique grave (dialyse, insuffisance r\u00e9nale terminale) justifient d'\u00e9viter une suppl\u00e9mentation chronique.",
+        "verdict_en": "Tier 4 (Avoid / Not Recommended). Despite heavy marketing for immunity, aging, and inflammation, zero published human RCTs in PubMed evaluate isolated chaga. Its marker triterpenoid inotodiol shows only 0.45% preclinical oral bioavailability, retail quality varies sharply due to grain-fermented mycelium substitution, and multiple biopsy-proven cases of severe oxalate nephropathy (hemodialysis, end-stage renal disease) make chronic supplementation a poor risk-reward choice.",
+        "profile_fr": "Le chaga (Inonotus obliquus) est un scl\u00e9rote parasitaire des bouleaux nordiques utilis\u00e9 en m\u00e9decine traditionnelle d'Europe de l'Est et d'Asie. Il contient des b\u00eata-glucanes polysaccharidiques, de la m\u00e9lanine, des compos\u00e9s ph\u00e9noliques (osmundac\u00e9tone) et des triterp\u00e8nes (inotodiol, acide b\u00e9tulinique, acide tram\u00e9t\u00e9nolique), mais aussi des concentrations exceptionnellement \u00e9lev\u00e9es d'oxalates (jusqu'\u00e0 14,2 g/100 g mesur\u00e9s dans un produit impliqu\u00e9 en n\u00e9phrologie). Ses all\u00e9gations anti-\u00e2ge reposent presque uniquement sur des \u00e9tudes cellulaires et animales.",
+        "profile_en": "Chaga (Inonotus obliquus) is a parasitic conk (sclerotium) growing on northern birch trees, used in Eastern European and Asian folk medicine. It contains high-molecular-weight beta-glucan polysaccharides, melanin, phenolics (osmundacetone), and triterpenoids (inotodiol, betulinic acid, trametenolic acid), alongside exceptionally high oxalate levels (up to 14.2 g/100 g measured in a clinical case sample). Anti-aging and anticancer claims rely almost entirely on cell and rodent data.",
+        "dose_form_fr": "Aucune dose humaine valid\u00e9e cliniquement ni limite d'apport \u00e9tablie n'existent. Les compl\u00e9ments vendent soit des d\u00e9coctions/extraits hydro-alcooliques de scl\u00e9rote sauvage, soit de la poudre brute, soit du myc\u00e9lium ferment\u00e9 sur c\u00e9r\u00e9ales. L'\u00e9tude analytique Windsor 2025 (PMID 40243601) montre que des produits nord-am\u00e9ricains contiennent surtout de l'amidon avec peu ou pas d'inotodiol, d'acide tram\u00e9t\u00e9nolique ou de m\u00e9lanine. La poudre concentr\u00e9e majore fortement la charge en oxalates ; \u00e0 \u00e9viter en usage quotidien chronique.",
+        "dose_form_en": "No clinically validated human dose or safe chronic upper intake exists. Retail products range from wildcrafted sclerotium hot-water or dual extracts to raw powder or myceliated fermented grain. A 2025 multi-analytical study (PMID 40243601) showed stark deviations between authentic chaga canker and grain-fermented North American supplements rich in starch yet deficient in inotodiol, trametenolic acid, and melanin. Concentrated raw powders sharply increase oxalate load and should be avoided chronically.",
+        "safety_fr": "Signal humain grave : n\u00e9phropathie oxalique confirm\u00e9e par biopsie (PMID 23149251, 32419395, 35451393) pouvant mener \u00e0 la dialyse ou \u00e0 l'insuffisance r\u00e9nale terminale (poudre mesur\u00e9e \u00e0 14,2 % d'oxalate ; un cas co-ing\u00e9rait 500 mg/j de vitamine C), reproduite chez le rat \u00e0 forte dose (PMID 41555803). Aucune limite sup\u00e9rieure EFSA ni NIH ODS, et pas de monographie d\u00e9di\u00e9e d'h\u00e9patotoxicit\u00e9 sur LiverTox. Interactions (MSKCC) : anticoagulants/antiplaquettaires (risque h\u00e9morragique, peptide antiagr\u00e9gant PMID 16289471), antidiab\u00e9tiques, vitamine C et chimioth\u00e9rapies. Contre-indiqu\u00e9 si lithiase ou insuffisance r\u00e9nale.",
+        "safety_en": "Serious documented human harm: biopsy-proven oxalate nephropathy (PMID 23149251, 32419395, 35451393) causing acute kidney injury, hemodialysis, or end-stage renal disease (one sample held 14.2 g oxalate/100 g; one case co-ingested 500 mg/day vitamin C), corroborated in Wistar rats (PMID 41555803). No EFSA or NIH ODS upper limit exists, and chaga lacks a dedicated LiverTox hepatotoxicity monograph. Interactions (MSKCC): blood thinners (antiplatelet peptide, PMID 16289471), antidiabetics, vitamin C, and chemotherapy. Contraindicated in kidney disease or stones.",
+        "human_evidence_fr": "Preuves humaines absentes pour l'efficacit\u00e9. Sur PubMed, z\u00e9ro essai randomis\u00e9 contr\u00f4l\u00e9, z\u00e9ro revue syst\u00e9matique et z\u00e9ro m\u00e9ta-analyse \u00e9valuent le chaga isol\u00e9 chez l'humain. Sur ClinicalTrials.gov, un petit essai termin\u00e9 en mars 2021 (NCT05508529, bras chaga n=20 vs placebo, immunit\u00e9/humeur) n'a ni r\u00e9sultats publi\u00e9s ni article associ\u00e9 ; NCT04821258 teste un m\u00e9lange de 9 champignons. Les effets m\u00e9taboliques (PMID 33640441, voies PI3K/Akt et AMPK/ACC) et anti-inflammatoires coliques (PMID 22819687) ne sont d\u00e9montr\u00e9s que chez la souris.",
+        "human_evidence_en": "Human efficacy evidence is absent. PubMed indexes zero randomized controlled trials, systematic reviews, or meta-analyses evaluating isolated chaga in humans. ClinicalTrials.gov lists one small completed trial (NCT05508529, March 2021, chaga arm n=20 vs placebo, immune/mood) with no posted results and no linked publication, plus a 9-mushroom blend trial (NCT04821258). Claimed glycolipid (PMID 33640441, PI3K/Akt and AMPK/ACC) and anti-colitic (PMID 22819687) benefits stem solely from mouse models.",
+        "pk_liver_fr": "Pharmacocin\u00e9tique humaine non \u00e9tudi\u00e9e. Pour l'inotodiol, un triterp\u00e8ne lipophile majeur du chaga, une \u00e9tude pr\u00e9clinique LC-MS/MS (PMID 34451676) rapporte une biodisponibilit\u00e9 orale absolue de seulement 0,45 % (Cmax orale 49,56 ng/mL vs 2 582 ng/mL IV ; Tmax 40 min ; T1/2 138,6 min), proche des phytost\u00e9rols apolaires. Les b\u00eata-glucanes de haut poids mol\u00e9culaire sont tr\u00e8s peu absorb\u00e9s de mani\u00e8re passive et agiraient localement via le tissu lympho\u00efde intestinal. Le m\u00e9tabolisme de premier passage (glucuronidation/sulfatation) et les interactions CYP restent non quantifi\u00e9s chez l'humain.",
+        "pk_liver_en": "Human pharmacokinetics remain unstudied. For inotodiol, a signature lipophilic triterpenoid, a preclinical LC-MS/MS study (PMID 34451676) measured absolute oral bioavailability of only 0.45% (oral Cmax 49.56 ng/mL vs 2,582 ng/mL IV; Tmax 40 min; T1/2 138.6 min), resembling poorly absorbed nonpolar phytosterols. High-molecular-weight beta-glucans undergo minimal passive systemic absorption and are hypothesized to interact locally with gut-associated lymphoid tissue. Human first-pass conjugation (glucuronidation/sulfation) and CYP interactions remain unquantified.",
+        "pmids": [
+          "33640441",
+          "22819687",
+          "23149251",
+          "32419395",
+          "35451393",
+          "41555803",
+          "34451676",
+          "40243601"
+        ],
+        "refs": [
+          {
+            "label": "MSKCC About Herbs \u2014 Chaga Mushroom (interactions & safety)",
+            "url": "https://www.mskcc.org/cancer-care/integrative-medicine/herbs/chaga-mushroom"
+          },
+          {
+            "label": "PubMed 32419395 \u2014 ESRD after long-term Chaga (14.2% oxalate)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32419395/"
+          },
+          {
+            "label": "PubMed 34451676 \u2014 Inotodiol LC-MS/MS PK (0.45% oral bioavail.)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34451676/"
+          },
+          {
+            "label": "PubMed 40243601 \u2014 Wildcrafted vs myceliated grain Chaga (2025)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/40243601/"
+          },
+          {
+            "label": "PubMed 41555803 \u2014 Rat kidney injury from high-dose Chaga (2026)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41555803/"
+          },
+          {
+            "label": "ClinicalTrials.gov NCT05508529 \u2014 Chaga immune/mood (no results)",
+            "url": "https://clinicaltrials.gov/study/NCT05508529"
+          }
+        ]
+      },
+      "points": 25,
+      "instructions": "Independent Red-Team check on proposed Tier 4 supplement 'Chaga Mushroom (Inonotus obliquus)'. Reviewer MUST use a different node_name than exclude_node. Verify every PMID against NCBI PubMed, challenge overhyped efficacy claims, confirm EFSA/NIH upper limits & LiverTox risk, and submit verdict: APPROVE | DOWNGRADE_TIER_2 | DOWNGRADE_TIER_3 | REJECT."
+    },
+    {
+      "task_key": "supplement_red_team:niacin_vitamin_b3",
+      "task_type": "supplement_red_team",
+      "target_id": "atlas",
+      "candidate_id": "niacin_vitamin_b3",
+      "exclude_node": "@MrZaow",
+      "staged_entry": {
+        "id": "niacin_vitamin_b3",
+        "tier": 4,
+        "category": "cardio",
+        "name_fr": "Niacine (Vitamine B3)",
+        "name_en": "Niacin (Vitamin B3)",
+        "subtitle_fr": "Vitamine essentielle (14\u201316 mg/j), mais suppl\u00e9mentation OTC \u00e0 haute dose d\u00e9favorable : \u00e9chec CV, diab\u00e8te, h\u00e9patotoxicit\u00e9 SR et 4PY.",
+        "subtitle_en": "Essential vitamin (14\u201316 mg/d), yet high-dose OTC use fails CV outcome RCTs with diabetes, SR hepatotoxicity, and 4PY inflammation risks.",
+        "verdict_fr": "Verdict Tier 4 en compl\u00e9ment OTC sant\u00e9/long\u00e9vit\u00e9. \u00c0 dose nutritionnelle (14\u201316 mg NE/j), la niacine est indispensable contre la pellagre. Mais en autom\u00e9dication \u00e0 forte dose (100\u20131 500 mg/j), la balance b\u00e9n\u00e9fice-risque est d\u00e9favorable : aucun gain cardiovasculaire sous statine dans 29 000+ patients (AIM-HIGH, HPS2-THRIVE), absence d\u2019essai anti-\u00e2ge chez le sujet sain, inefficacit\u00e9 de la forme \u00ab sans flush \u00bb (IHN) et risques av\u00e9r\u00e9s de diab\u00e8te (+34 %), d\u2019h\u00e9patotoxicit\u00e9 (surtout \u00e0 lib\u00e9ration prolong\u00e9e SR) et d\u2019inflammation vasculaire (4PY/2PY).",
+        "verdict_en": "Tier 4 verdict as an OTC aging/health supplement. At nutritional intakes (14\u201316 mg NE/d), niacin is essential to prevent pellagra. As high-dose self-supplementation (100\u20131,500+ mg/d), however, risk outweighs benefit: zero incremental cardiovascular benefit over statins in 29,000+ patients (AIM-HIGH, HPS2-THRIVE), no healthy-aging RCTs, ineffective 'no-flush' IHN forms, and clear risks of new-onset diabetes (+34%), hepatotoxicity (notably OTC SR matrices), and excess 4PY/2PY vascular inflammation.",
+        "profile_fr": "La vitamine B3 regroupe l\u2019acide nicotinique (NA), le nicotinamide (NAM) et des esters commerciaux comme l\u2019hexanicotinate d\u2019inositol (IHN). Pr\u00e9curseur du NAD+/NADP+, le NA \u00e0 dose pharmacologique active le r\u00e9cepteur GPR109A, freine la lipolyse, augmente le HDL et baisse les triglyc\u00e9rides et le LDL. Ces biomarqueurs favorables ont motiv\u00e9 son marketing \u00ab c\u0153ur \u00bb et \u00ab long\u00e9vit\u00e9 \u00bb, mais les essais d\u2019\u00e9v\u00e9nements cliniques durs et la d\u00e9couverte des m\u00e9tabolites pro-inflammatoires 2PY/4PY contredisent ce r\u00e9cit hors indication m\u00e9dicale sp\u00e9cialis\u00e9e.",
+        "profile_en": "Vitamin B3 encompasses nicotinic acid (NA), nicotinamide (NAM), and commercial esters like inositol hexanicotinate (IHN). As an NAD+/NADP+ precursor, pharmacological NA activates GPR109A, acutely suppressing lipolysis while raising HDL and lowering triglycerides and LDL. Those surrogate lipid shifts fueled decades of heart-health and longevity marketing, yet hard clinical endpoint trials and recent 2PY/4PY vascular inflammation findings contradict routine OTC use outside specialist-supervised care.",
+        "dose_form_fr": "Besoins nutritionnels adultes : 14\u201316 mg NE/j (alimentation). Les limites maximales de s\u00e9curit\u00e9 pour compl\u00e9ments sont de 10 mg/j pour le NA libre (EFSA/SCF, flush cutan\u00e9) et 35 mg/j (NIH ODS), contre 900 mg/j pour le NAM (EFSA, sans flush). Formes OTC \u00e0 \u00e9viter sans avis m\u00e9dical : lib\u00e9ration soutenue/lente (SR), associ\u00e9e \u00e0 un risque h\u00e9patique majeur ; hexanicotinate d\u2019inositol (\u00ab no-flush \u00bb), sans preuve de biodisponibilit\u00e9 ni d\u2019effet lipidique. Les doses pharmacologiques (500\u20132 000 mg/j) rel\u00e8vent exclusivement du suivi m\u00e9dical.",
+        "dose_form_en": "Adult dietary needs are 14\u201316 mg NE/d (food). Supplemental upper intake limits are 10 mg/d for free NA (EFSA/SCF, flushing) and 35 mg/d (NIH ODS), versus 900 mg/d for NAM (EFSA, non-flushing). Avoid self-dosing sustained-release (SR) OTC tablets due to high hepatotoxicity risk, and skip inositol hexanicotinate ('no-flush'), which lacks evidence of bioavailability or lipid efficacy. Pharmacologic doses (500\u20132,000 mg/d) require strict physician oversight and lab monitoring.",
+        "safety_fr": "Score LiverTox A[HD] : h\u00e9patotoxicit\u00e9 intrins\u00e8que dose-d\u00e9pendante bien document\u00e9e (>50 cas publi\u00e9s, parfois h\u00e9patite fulminante), maximale avec les formes SR (52 % vs 0 % IR dans McKenney 1994, jusqu\u2019\u00e0 3 000 mg/j). Autres risques : flush GPR109A, hyperglyc\u00e9mie et diab\u00e8te de novo (RR 1,34 ; NNH = 43 sur 5 ans), infections (+1,4 pt), h\u00e9morragies (+0,7 pt) et atteintes digestives/musculaires (HPS2-THRIVE). Interactions majeures : statines (myopathie), antidiab\u00e9tiques, ch\u00e9lateurs biliaires (espacer 4\u20136 h), antihypertenseurs et anticoagulants/antiagr\u00e9gants. Vigilance sur les excipients SR non signal\u00e9s.",
+        "safety_en": "LiverTox score A[HD]: well-established, intrinsic, dose-dependent liver injury (>50 published cases, up to acute liver failure), worst with OTC SR forms (52% vs 0% IR in McKenney 1994, up to 3,000 mg/d). Additional risks: GPR109A flushing, hyperglycemia/new-onset diabetes (RR 1.34; NNH = 43 over 5 yrs), infections (+1.4 pp), bleeding (+0.7 pp), GI and musculoskeletal AEs (HPS2-THRIVE). Interactions: statins (myopathy), antidiabetics, bile acid sequestrants (separate 4\u20136 h), antihypertensives, and antiplatelets/anticoagulants. Watch for unlabeled SR binders.",
+        "human_evidence_fr": "M\u00e9ta-analyse D\u2019Andrea 2019 (17 ECR, n = 35 760) : aucun effet pr\u00e9ventif CV global moderne ; les baisses en monoth\u00e9rapie (SCA/AVC RR 0,74) proviennent de 2 essais pr\u00e9-statines (1970\u20131980). AIM-HIGH (n = 3 414, HR 1,02, P = 0,79) et HPS2-THRIVE (n = 25 673, RR 0,96, P = 0,29) sont n\u00e9gatifs sous statine. Goldie 2016 (n = 26 340) confirme un exc\u00e8s de diab\u00e8te (RR 1,34). Ferrell 2024 associe en observationnel 2PY/4PY au MACE \u00e0 3 ans (HR 1,64\u20132,02) ; 4PY induit VCAM-1 chez la souris. Pirinen 2020 (n = 5, myopathie ouverte) ne valide pas le vieillissement sain.",
+        "human_evidence_en": "D'Andrea 2019 meta-analysis (17 RCTs, n = 35,760) found no modern secondary CV prevention benefit; monotherapy drops (ACS/stroke RR 0.74) stemmed mainly from 2 pre-statin 1970s\u20131980s trials. AIM-HIGH (n = 3,414, HR 1.02, P = 0.79) and HPS2-THRIVE (n = 25,673, RR 0.96, P = 0.29) were null on statins. Goldie 2016 (n = 26,340) confirmed excess diabetes (RR 1.34). Ferrell 2024 observationally linked 2PY/4PY to 3-yr MACE (HR 1.64\u20132.02); 4PY induced VCAM-1 inflammation in mice. Pirinen 2020 (open-label n = 5 mito-myopathy) is not healthy-aging evidence.",
+        "pk_liver_fr": "Absorption orale rapide et quasi compl\u00e8te, suivie d\u2019un fort premier passage intestinal et h\u00e9patique saturable selon deux voies : conjugaison \u00e0 la glycine (acide nicotinurique, excr\u00e9t\u00e9 dans l\u2019urine) et amidation vers le nicotinamide, le NAD+ puis les m\u00e9tabolites terminaux m\u00e9thyl\u00e9s/oxyd\u00e9s 2PY et 4PY. La cin\u00e9tique de lib\u00e9ration dicte le profil : pic rapide IR (30\u201360 min, flush intense) ; lib\u00e9ration lente SR (faible biodisponibilit\u00e9 inchang\u00e9e, surcharge d\u2019amidation h\u00e9patique toxique) ; ER interm\u00e9diaire (~6 h) ; IHN (\u00ab sans flush \u00bb) sans preuve de biodisponibilit\u00e9 face au placebo.",
+        "pk_liver_en": "Oral nicotinic acid is rapidly and nearly completely absorbed, then undergoes saturable gut-wall and hepatic first-pass metabolism via two pathways: glycine conjugation to nicotinuric acid (renally excreted) and amidation to nicotinamide, NAD+, and terminal methylated/oxidized metabolites 2PY and 4PY. Dissolution dictates toxicity: IR spikes rapidly (30\u201360 min, severe flushing); SR sharply lowers unchanged bioavailability while overloading hepatic amidation (hepatotoxicity); ER releases over ~6 h; IHN ('no-flush') showed no evidence of bioavailability vs placebo.",
+        "pmids": [
+          "30977858",
+          "25014686",
+          "22085343",
+          "38374343",
+          "26370223",
+          "32640244",
+          "8309029",
+          "23351578"
+        ],
+        "refs": [
+          {
+            "label": "NIH ODS \u2014 Niacin Fact Sheet for Health Professionals",
+            "url": "https://ods.od.nih.gov/factsheets/Niacin-HealthProfessional/"
+          },
+          {
+            "label": "NCBI LiverTox \u2014 Niacin (Vitamin B3), NBK548176 (Score A[HD])",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK548176/"
+          },
+          {
+            "label": "EFSA \u2014 Tolerable Upper Intake Levels for Vitamins and Minerals",
+            "url": "https://www.efsa.europa.eu/sites/default/files/assets/ndatolerableuil.pdf"
+          },
+          {
+            "label": "PubMed \u2014 D'Andrea et al. 2019 (JAMA Netw Open, n=35,760)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30977858/"
+          },
+          {
+            "label": "PubMed \u2014 HPS2-THRIVE 2014 (NEJM, n=25,673)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25014686/"
+          },
+          {
+            "label": "PubMed \u2014 Ferrell et al. 2024 (Nat Med, 4PY & MACE risk)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/38374343/"
+          }
+        ]
+      },
+      "points": 25,
+      "instructions": "Independent Red-Team check on proposed Tier 4 supplement 'Niacin (Vitamin B3)'. Reviewer MUST use a different node_name than exclude_node. Verify every PMID against NCBI PubMed, challenge overhyped efficacy claims, confirm EFSA/NIH upper limits & LiverTox risk, and submit verdict: APPROVE | DOWNGRADE_TIER_2 | DOWNGRADE_TIER_3 | REJECT."
+    },
+    {
+      "task_key": "supplement_red_team:serrapeptase",
+      "task_type": "supplement_red_team",
+      "target_id": "atlas",
+      "candidate_id": "serrapeptase",
+      "exclude_node": "@MrZaow",
+      "staged_entry": {
+        "id": "serrapeptase",
+        "tier": 4,
+        "category": "inflammation",
+        "name_fr": "Serrapeptase (Serratiopeptidase)",
+        "name_en": "Serrapeptase (Serratiopeptidase)",
+        "subtitle_fr": "Enzyme prot\u00e9olytique bact\u00e9rienne : retrait du Danzen (2011), absorption humaine incertaine et z\u00e9ro preuve anti-\u00e2ge.",
+        "subtitle_en": "Bacterial proteolytic enzyme: Danzen withdrawal (2011), unproven human oral exposure, and zero anti-aging RCTs.",
+        "verdict_fr": "Classement TIER 4 en tant que compl\u00e9ment sant\u00e9/long\u00e9vit\u00e9. Aucun essai clinique humain ne valide les all\u00e9gations anti-\u00e2ge, anti-ath\u00e9roscl\u00e9rose ou anti-biofilm. Le m\u00e9dicament de r\u00e9f\u00e9rence Danzen\u00ae a \u00e9t\u00e9 retir\u00e9 volontairement au Japon (2011) apr\u00e8s \u00e9chec des r\u00e9\u00e9valuations contre placebo, et Singapour a retir\u00e9 ses licences pharmaceutiques (2012). Les signaux aigus en chirurgie dentaire ou traumatologie restent limit\u00e9s, h\u00e9t\u00e9rog\u00e8nes et de faible certitude m\u00e9thodologique.",
+        "verdict_en": "Rated TIER 4 as an OTC aging or systemic health supplement. Zero human RCTs support anti-aging, arterial plaque, or biofilm claims. The flagship prescription drug Danzen\u00ae was voluntarily withdrawn in Japan (2011) after post-marketing placebo-controlled re-evaluation trials failed to confirm superiority, and Singapore HSA phased out medicinal licenses (2012). Small acute dental and post-traumatic edema signals remain low-certainty and methodologically limited.",
+        "profile_fr": "M\u00e9talloprot\u00e9ase \u00e0 zinc d\u2019environ 45\u201360 kDa issue de Serratia marcescens (initialement isol\u00e9e chez le ver \u00e0 soie). Vendue en comprim\u00e9s ou g\u00e9lules sans ordonnance comme enzyme anti-inflammatoire, anti-\u0153d\u00e9mateuse et mucolytique, et promue \u00e0 tort pour le vieillissement vasculaire, la fibrose ou la r\u00e9duction de l\u2019inflammation chronique. Contrairement aux petites mol\u00e9cules, c\u2019est une prot\u00e9ine exog\u00e8ne expos\u00e9e \u00e0 la digestion gastrique et \u00e0 la d\u00e9gradation immunologique ou enzymatique.",
+        "profile_en": "Zinc-dependent metalloprotease (~45\u201360 kDa) produced by Serratia marcescens (originally isolated from silkworm gut). Marketed OTC for anti-inflammatory, anti-edemic, and mucolytic effects, and heavily promoted for inflamm-aging, arterial plaque, and fibrosis despite lacking human aging data. Unlike small-molecule nutraceuticals, it is a large foreign protein subject to gastric proteolysis and limited systemic mucosal transport.",
+        "dose_form_fr": "Les \u00e9tudes cliniques emploient jusqu\u2019\u00e0 30 mg/jour (ex. comprim\u00e9s de 5 mg en chirurgie dentaire ou 30 mg/jour en pneumologie et traumatologie). L\u2019avis scientifique EFSA de novembre 2026 \u00e9value une forme non gastror\u00e9sistante plafonn\u00e9e \u00e0 30 mg/jour (69 000\u201390 000 U/j) chez les plus de 10 ans, hors grossesse et allaitement, mais sa digestion compl\u00e8te in vitro exclut toute action syst\u00e9mique. En vente libre, les unit\u00e9s SPU/U et l\u2019enrobage ent\u00e9rique varient fortement.",
+        "dose_form_en": "Clinical trials used up to 30 mg/day (e.g., 5 mg tablets in dental crossover RCTs or 30 mg/day in airway and sprain studies). EFSA\u2019s November 2026 Novel Food opinion assessed a non-enteric-coated form capped at 30 mg/day (69,000\u201390,000 U/day) for ages >10 years (excluding pregnancy/lactation), though complete simulated GI degradation limits systemic plausibility. Retail OTC supplements show wide heterogeneity in SPU/U potency and enteric-coating integrity.",
+        "safety_fr": "Pas de limite sup\u00e9rieure NIH ODS ni de monographie d\u00e9di\u00e9e dans LiverTox (pas d\u2019h\u00e9patotoxicit\u00e9 directe \u00e9tablie ; NOAEL rat 90 j : 1 000 mg/kg/j selon l\u2019EFSA 2026, MOE adulte 2 375). Prudence en Asie avec les associations contenant des AINS (diclof\u00e9nac, nim\u00e9sulide), responsables du risque h\u00e9patique. Risques notables : rares pneumonies \u00e9osinophiles aigu\u00ebs confirm\u00e9es par DLST (PMID 11019569), interaction h\u00e9morragique th\u00e9orique avec anticoagulants/antiagr\u00e9gants et arr\u00eat pr\u00e9op\u00e9ratoire conseill\u00e9.",
+        "safety_en": "No NIH ODS upper limit and no dedicated LiverTox monograph (standalone hepatotoxicity is not established; EFSA 2026 rat 90-day NOAEL 1,000 mg/kg bw/day, adult MOE 2,375). Caution with Asian combination drugs pairing it with NSAIDs (diclofenac, nimesulide), which drive liver risk. Key hazards: rare DLST-confirmed acute eosinophilic pneumonia (PMID 11019569), theoretical bleeding risk with anticoagulants or antiplatelets, and pre-surgical discontinuation.",
+        "human_evidence_fr": "Preuves insuffisantes pour un usage sant\u00e9 chronique ou anti-\u00e2ge. Revue syst\u00e9matique (Bhagat 2013, 24 \u00e9tudes) : m\u00e9thodologie faible, \u00e9chantillons r\u00e9duits et donn\u00e9es de tol\u00e9rance lacunaires. Chirurgie de dent de sagesse : essai crois\u00e9 (n=24) favorable sur l\u2019\u0153d\u00e8me/douleur ; m\u00e9ta-analyse (5 \u00e9tudes, 2018) montrant un meilleur trismus vs cortico\u00efdes (DM 4,42 [3,84\u20135]) sans diff\u00e9rence sur l\u2019\u0153d\u00e8me. Engorgement mammaire (Cochrane 2020) : certitude faible (RR 0,36 [0,14\u20130,88], n=59). Retrait du Danzen (2011) apr\u00e8s essais n\u00e9gatifs vs placebo.",
+        "human_evidence_en": "Insufficient evidence for chronic health or aging use. Bhagat 2013 systematic review (24 studies) rated methodology poor with small samples and sparse safety data. Third-molar surgery: crossover RCT (n=24) reduced swelling/pain; 2018 meta-analysis (5 studies) improved trismus vs corticosteroids (MD 4.42 [3.84\u20135]) with no swelling difference. Breast engorgement (Cochrane 2020): low-certainty RR 0.36 [0.14\u20130.88] (n=59), uncertain for pain/swelling. Danzen withdrawn (2011) after negative placebo-controlled trials.",
+        "pk_liver_fr": "Biodisponibilit\u00e9 orale humaine non quantifi\u00e9e (ni AUC ni fraction absorb\u00e9e d\u00e9montr\u00e9es \u00e0 dose OTC). Sans enrobage ent\u00e9rique, la prot\u00e9ine subit une d\u00e9gradation acide rapide puis une hydrolyse compl\u00e8te en peptides et acides amin\u00e9s inactifs en conditions gastro-intestinales simul\u00e9es (EFSA 2026). Avec enrobage, seule l\u2019\u00e9tude chez le rat (Moriya 1994, 100 mg/kg) prouve un passage actif (pic 30 min\u20132 h). La glucuronidation/sulfatation h\u00e9patique ne s\u2019applique pas : le complexe enzyme\u2013\u03b12-macroglobuline est \u00e9limin\u00e9 par endocytose/voie r\u00e9nale.",
+        "pk_liver_en": "Human oral absolute bioavailability, AUC, and half-life at OTC doses are not established. Without enteric coating, EFSA 2026 simulated GI assays show rapid acid breakdown and complete digestion into inactive peptides and amino acids. Intact absorption in an active form was shown in rats at a high 100 mg/kg dose (Moriya 1994; peak 30 min\u20132 h). Hepatic glucuronidation/sulfation is irrelevant to this ~50 kDa protein; circulating enzyme binds \u03b1\u2082-macroglobulin and clears via endocytosis, macrophages, and renal pathways.",
+        "pmids": [
+          "43116263",
+          "23380245",
+          "32944940",
+          "29618875",
+          "18272344",
+          "12911824",
+          "7917060",
+          "11019569"
+        ],
+        "refs": [
+          {
+            "label": "EFSA NDA Panel (2026) \u2013 Serratiopeptidase Novel Food Safety Opinion",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43116263/"
+          },
+          {
+            "label": "Bhagat et al. (2013) \u2013 Systematic Review of Clinical Evidence (Int J Surg)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23380245/"
+          },
+          {
+            "label": "Cochrane (2020) \u2013 Treatments for Breast Engorgement (CD006946.pub4)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32944940/"
+          },
+          {
+            "label": "J Maxillofac Oral Surg (2018) \u2013 Impacted Molar Meta-Analysis",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29618875/"
+          },
+          {
+            "label": "Moriya et al. (1994) \u2013 Rat Intestinal Absorption Study",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/7917060/"
+          },
+          {
+            "label": "Nihon Kokyuki Gakkai Zasshi (2000) \u2013 Eosinophilic Pneumonia Case Report",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11019569/"
+          }
+        ]
+      },
+      "points": 25,
+      "instructions": "Independent Red-Team check on proposed Tier 4 supplement 'Serrapeptase (Serratiopeptidase)'. Reviewer MUST use a different node_name than exclude_node. Verify every PMID against NCBI PubMed, challenge overhyped efficacy claims, confirm EFSA/NIH upper limits & LiverTox risk, and submit verdict: APPROVE | DOWNGRADE_TIER_2 | DOWNGRADE_TIER_3 | REJECT."
+    },
+    {
+      "task_key": "supplement_red_team:vitamin_a_retinol_beta_carotene",
+      "task_type": "supplement_red_team",
+      "target_id": "atlas",
+      "candidate_id": "vitamin_a_retinol_beta_carotene",
+      "exclude_node": "@MrZaow",
+      "staged_entry": {
+        "id": "vitamin_a_retinol_beta_carotene",
+        "tier": 4,
+        "category": "cells",
+        "name_fr": "Vitamine A (R\u00e9tinol / B\u00eata-carot\u00e8ne)",
+        "name_en": "Vitamin A (Retinol / Beta-Carotene)",
+        "subtitle_fr": "Nutriment essentiel, mais suppl\u00e9mentation pr\u00e9ventive d\u00e9conseill\u00e9e : balance b\u00e9n\u00e9fices/risques d\u00e9favorable chez l'adulte non carenc\u00e9",
+        "subtitle_en": "Essential nutrient, yet poor OTC anti-aging supplement: net harm signals for beta-carotene and narrow retinol toxicity margin",
+        "verdict_fr": "Tier 4 en suppl\u00e9mentation long\u00e9vit\u00e9/pr\u00e9vention grand public. Si la vitamine A est indispensable pour pr\u00e9venir les carences (mortalit\u00e9 infantile en zone end\u00e9mique, malabsorption), les grands essais randomis\u00e9s chez l'adulte bien nourri n'ont montr\u00e9 aucun b\u00e9n\u00e9fice cardiovasculaire, oncologique ou de long\u00e9vit\u00e9. Le b\u00eata-carot\u00e8ne isol\u00e9 augmente le cancer du poumon et la mortalit\u00e9 cardiovasculaire (recommandation Grade D USPSTF ; avertissement EFSA 2024 pour les fumeurs), tandis que le r\u00e9tinol pr\u00e9form\u00e9 expose \u00e0 la t\u00e9ratog\u00e9nicit\u00e9, \u00e0 l'h\u00e9patotoxicit\u00e9 chronique (LiverTox) et \u00e0 un sur-risque de fracture de hanche \u00e0 forte dose.",
+        "verdict_en": "Tier 4 as an OTC aging, longevity, or disease-prevention supplement. While vitamin A is essential to treat or prevent deficiency (e.g., LMIC pediatric mortality, fat-malabsorption disorders), large human RCTs in replete adults show zero CVD, cancer, or mortality benefit. Supplemental beta-carotene raises lung cancer and cardiovascular mortality (USPSTF Grade D against; EFSA 2024 warning for smokers), and high-dose preformed retinol carries teratogenicity, chronic LiverTox hepatotoxicity, and hip fracture risks with a narrow safety margin above nutritional needs.",
+        "profile_fr": "La vitamine A regroupe le r\u00e9tinol pr\u00e9form\u00e9 (esters de r\u00e9tinyle d'origine animale : foie, \u0153ufs, produits laitiers) et les carot\u00e9no\u00efdes provitamine A (b\u00eata-carot\u00e8ne v\u00e9g\u00e9tal). Ses m\u00e9tabolites actifs (r\u00e9tinal, acide r\u00e9tino\u00efque) r\u00e9gulent la vision, la diff\u00e9renciation \u00e9pith\u00e9liale, l'immunit\u00e9 et la transcription g\u00e9nique (r\u00e9cepteurs RAR/RXR). Ce sont des donn\u00e9es observationnelles sur l'alimentation riche en v\u00e9g\u00e9taux et des travaux pr\u00e9cliniques antioxydants qui ont motiv\u00e9 sa mise en g\u00e9lules, sans confirmation par les essais d'intervention. Cet audit porte sur les compl\u00e9ments oraux OTC, hors r\u00e9tino\u00efdes topiques ou sur ordonnance.",
+        "profile_en": "Vitamin A encompasses preformed retinol (retinyl esters from animal foods: liver, eggs, dairy) and provitamin A carotenoids (plant beta-carotene). Active metabolites (retinal, retinoic acid) govern vision, epithelial differentiation, immunity, and gene transcription via RAR/RXR nuclear receptors. Observational links between carotenoid-rich diets and lower cancer risk\u2014plus preclinical antioxidant models\u2014drove high-dose OTC supplementation, which failed in randomized trials. This audit covers oral OTC supplements, not topical or prescription dermatologic retinoids.",
+        "dose_form_fr": "Apports de r\u00e9f\u00e9rence (NIH ODS, 19+ ans) : 900 \u00b5g RAE/j (hommes) et 700 \u00b5g RAE/j (femmes ; 770 grossesse, 1 300 allaitement). \u00c9quivalences : 1 \u00b5g RAE = 1 \u00b5g r\u00e9tinol = 2 \u00b5g b\u00eata-carot\u00e8ne en compl\u00e9ment = 12 \u00b5g b\u00eata-carot\u00e8ne alimentaire. Aucune dose \u00ab anti-\u00e2ge \u00bb n'est justifi\u00e9e : privil\u00e9gier l'alimentation. En cas de multivitamine justifi\u00e9e, rester sous les AJR et \u00e9viter le b\u00eata-carot\u00e8ne isol\u00e9 (surtout fumeurs/ex-fumeurs). Formes OTC usuelles : palmitate ou ac\u00e9tate de r\u00e9tinyle et b\u00eata-carot\u00e8ne ; pour la DMLA (formule AREDS2), la lut\u00e9ine/z\u00e9axanthine a remplac\u00e9 le b\u00eata-carot\u00e8ne.",
+        "dose_form_en": "Adult RDAs (NIH ODS, 19+ y): 900 \u00b5g RAE/day (men) and 700 \u00b5g RAE/day (women; 770 pregnancy, 1,300 lactation). Conversions: 1 \u00b5g RAE = 1 \u00b5g retinol = 2 \u00b5g supplemental beta-carotene = 12 \u00b5g dietary beta-carotene. No supraphysiologic 'anti-aging' dose is warranted; meet needs via food. If a multivitamin is clinically indicated, stay within RDA and avoid standalone beta-carotene (especially smokers/former smokers). Common OTC forms include retinyl palmitate, retinyl acetate, and beta-carotene; AREDS2 AMD formulas replaced beta-carotene with lutein/zeaxanthin.",
+        "safety_fr": "Limites sup\u00e9rieures (UL) pour le r\u00e9tinol pr\u00e9form\u00e9 adulte : 3 000 \u00b5g RE/j (EFSA 2024 ; 600\u20132 600 \u00b5g RE/j chez l'enfant/ado) et 3 000 \u00b5g RAE/j (10 000 UI, NIH ODS). L'effet critique retenu est la t\u00e9ratog\u00e9nicit\u00e9 (malformations f\u0153tales) ; l'EFSA d\u00e9conseille le foie en cas de grossesse ou projet. Pas d'UL chiffr\u00e9e pour le b\u00eata-carot\u00e8ne, mais compl\u00e9ments \u00e0 \u00e9viter chez les fumeurs. LiverTox documente une h\u00e9patotoxicit\u00e9 chronique (souvent >25 000\u201350 000 UI/j) : hypertrophie des cellules stellaires, fibrose p\u00e9risinuso\u00efdale, hypertension portale non cirrhotique. Interactions (NIH ODS) : r\u00e9tino\u00efdes oraux (isotr\u00e9tino\u00efne, acitr\u00e9tine : toxicit\u00e9 additive), orlistat (malabsorption, espacer \u22652 h), warfarine (saignements rares).",
+        "safety_en": "Adult Upper Levels (UL) for preformed vitamin A: 3,000 \u00b5g RE/day (EFSA 2024; 600\u20132,600 \u00b5g RE/day for infants to teens) and 3,000 \u00b5g RAE/day (10,000 IU, NIH ODS), anchored on teratogenicity; pregnant women or those planning pregnancy should avoid liver products. No numeric UL is set for beta-carotene, yet EFSA warns smokers to avoid supplemental forms. LiverTox documents chronic hepatotoxicity (typically >25,000\u201350,000 IU/day): stellate-cell hypertrophy, perisinusoidal fibrosis, and non-cirrhotic portal hypertension (often mild/normal enzymes early). NIH ODS interactions: oral retinoids (isotretinoin/acitretin, additive toxicity), orlistat (separate \u22652 h), warfarin (rare bleeding risk).",
+        "human_evidence_fr": "Essais pivots de pr\u00e9vention : n\u00e9gatifs ou d\u00e9l\u00e9t\u00e8res. ATBC (1994, n=29 133 fumeurs, 20 mg/j b\u00eata-carot\u00e8ne) : cancer du poumon +18 % (IC95 3\u201336 %), mortalit\u00e9 totale +8 % (1\u201316 %). CARET (1996, n=18 314, b\u00eata-carot\u00e8ne + 25 000 UI r\u00e9tinol) : arr\u00eat\u00e9 pr\u00e9cocement (RR poumon 1,28 ; mortalit\u00e9 totale 1,17 ; d\u00e9c\u00e8s poumon 1,46). AREDS2 \u00e0 10 ans (2022, n=3 882) : OR poumon 1,82 (1,06\u20133,12). Cochrane 2012 (78 ECR, N=296 707) : hausse de mortalit\u00e9 avec b\u00eata-carot\u00e8ne (RR 1,05 ; 1,01\u20131,09) et association dose-mortalit\u00e9 pour vitamine A (P=0,002). USPSTF 2022 (N=739 803) : OR poumon 1,20 et d\u00e9c\u00e8s CV 1,10. M\u00e9ta-analyse Wu 2014 : fracture de hanche accrue (r\u00e9tinol RR 1,40 ; courbe en U s\u00e9rique). Seul b\u00e9n\u00e9fice solide : carence (Cochrane 2022, 1,22 M enfants, RR mortalit\u00e9 0,88).",
+        "human_evidence_en": "Landmark prevention RCTs show null or harmful outcomes. ATBC (1994, n=29,133 male smokers, 20 mg/d beta-carotene): +18% lung cancer (95% CI 3\u201336%) and +8% total mortality (1\u201316%). CARET (1996, n=18,314, beta-carotene + 25,000 IU retinol): halted early (lung cancer RR 1.28; all-cause death RR 1.17; lung cancer death RR 1.46). AREDS2 10-yr follow-up (2022, n=3,882): lung cancer OR 1.82 (1.06\u20133.12). Cochrane 2012 (78 RCTs, N=296,707): higher mortality with beta-carotene (RR 1.05; 1.01\u20131.09) and vitamin A dose-mortality link (P=0.002). USPSTF 2022 (N=739,803): lung cancer OR 1.20, CV death OR 1.10. Wu 2014 meta-analysis: hip fracture risk with high retinol (RR 1.40; U-shaped serum curve). Robust benefit applies only to deficiency (Cochrane 2022, ~1.22M children, mortality RR 0.88).",
+        "pk_liver_fr": "Les esters de r\u00e9tinyle sont hydrolys\u00e9s en r\u00e9tinol dans la lumi\u00e8re intestinale puis absorb\u00e9s efficacement ; le b\u00eata-carot\u00e8ne passe via SR-BI et est partiellement cliv\u00e9 par l'enzyme BCO1 (r\u00e9gul\u00e9e par r\u00e9trocontr\u00f4le et polymorphisme g\u00e9n\u00e9tique) en r\u00e9tinal puis r\u00e9tinol. Dans l'ent\u00e9rocyte, le r\u00e9tinol est r\u00e9-est\u00e9rifi\u00e9 (LRAT), incorpor\u00e9 aux chylomicrons et achemin\u00e9 via la lymphe vers le foie. Celui-ci stocke 80\u201390 % des r\u00e9serves totales dans les cellules stellaires (Ito). Le transport sanguin r\u00e9gul\u00e9 repose sur le complexe RBP4-TTR. L'\u00e9limination implique l'oxydation de l'acide r\u00e9tino\u00efque par les cytochromes CYP26 et la glucuronidation UGT (b\u00eata-glucuronides) biliaire/urinaire, expliquant la forte accumulation h\u00e9patique du r\u00e9tinol en exc\u00e8s.",
+        "pk_liver_en": "Preformed retinyl esters are hydrolyzed to retinol in the intestinal lumen and absorbed efficiently, whereas beta-carotene enters partly via SR-BI and undergoes feedback- and polymorphism-regulated cleavage by BCO1 into retinal then retinol. Inside enterocytes, retinol is re-esterified by LRAT, packaged into chylomicrons, and delivered via lymphatics to the liver\u2014which stores 80\u201390% of total body reserves in hepatic stellate (Ito) cells. Regulated plasma mobilization occurs via the RBP4-TTR complex. Clearance relies on CYP26 hydroxylation of retinoic acid and phase II UGT glucuronidation into biliary/urinary retinoid glucuronides; because preformed retinol bypasses BCO1 feedback, chronic excess progressively accumulates in stellate cells.",
+        "pmids": [
+          "8127329",
+          "8602180",
+          "22419320",
+          "35727272",
+          "35653117",
+          "38846679",
+          "24700407",
+          "35294044"
+        ],
+        "refs": [
+          {
+            "label": "EFSA (2024) \u2013 UL for preformed vitamin A & beta-carotene",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/38846679/"
+          },
+          {
+            "label": "USPSTF Evidence Report (2022) \u2013 O'Connor et al., JAMA",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35727272/"
+          },
+          {
+            "label": "Cochrane (2012) \u2013 Bjelakovic et al., antioxidant mortality",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22419320/"
+          },
+          {
+            "label": "AREDS2 10-yr (2022) \u2013 Chew et al., JAMA Ophthalmology",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35653117/"
+          },
+          {
+            "label": "NIH ODS \u2013 Vitamin A and Carotenoids Fact Sheet",
+            "url": "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/"
+          },
+          {
+            "label": "NCBI LiverTox \u2013 Vitamin A monograph (NBK548165)",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK548165/"
+          }
+        ]
+      },
+      "points": 25,
+      "instructions": "Independent Red-Team check on proposed Tier 4 supplement 'Vitamin A (Retinol / Beta-Carotene)'. Reviewer MUST use a different node_name than exclude_node. Verify every PMID against NCBI PubMed, challenge overhyped efficacy claims, confirm EFSA/NIH upper limits & LiverTox risk, and submit verdict: APPROVE | DOWNGRADE_TIER_2 | DOWNGRADE_TIER_3 | REJECT."
     },
     {
       "task_key": "generics_red_team:allopurinol",
@@ -490,94 +754,138 @@
       "instructions": "Independent Red-Team check on proposed Tier 1 Rx generic 'Perindopril'. Reviewer MUST use a different node_name than exclude_node. Verify every PMID against NCBI PubMed, confirm strict doctor-discussion framing (no personal dosing advice), check blood-test monitoring & contraindications, and submit verdict: APPROVE | DOWNGRADE_TIER_2 | DOWNGRADE_TIER_3 | REJECT."
     },
     {
-      "task_key": "supplement_evidence_audit:myo_inositol",
-      "task_type": "supplement_evidence_audit",
-      "target_id": "atlas",
-      "candidate_id": "myo_inositol",
-      "supplement_name": "Myo-Inositol",
-      "points": 50,
-      "instructions": "Audit human evidence for 'Myo-Inositol' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
+      "task_key": "generics_red_team:finasteride",
+      "task_type": "generics_red_team",
+      "target_id": "generics_atlas",
+      "candidate_id": "finasteride",
+      "exclude_node": "@MrZaow",
+      "staged_entry": {
+        "id": "finasteride",
+        "tier": 4,
+        "category": "cells",
+        "name_fr": "Finast\u00e9ride",
+        "name_en": "Finasteride",
+        "subtitle_fr": "Inhibiteur de la 5\u03b1-r\u00e9ductase de type II : survie neutre \u00e0 18 ans (PCPT), sans preuve g\u00e9roprotectrice et \u00e0 balance b\u00e9n\u00e9fice/risque d\u00e9favorable chez l'adulte sain.",
+        "subtitle_en": "Type II 5\u03b1-reductase inhibitor: null 18-year survival in PCPT, no human geroprotection evidence, and unfavorable risk-benefit for longevity in healthy adults.",
+        "verdict_fr": "Tier 4 (g\u00e9roprotection / long\u00e9vit\u00e9 chez l'adulte sain). Bien qu'approuv\u00e9 et utile dans ses indications urog\u00e9nitales et dermatologiques (hypertrophie b\u00e9nigne de la prostate [HBP] \u00e0 5 mg, alop\u00e9cie androg\u00e9n\u00e9tique masculine \u00e0 1 mg), le finast\u00e9ride n'a d\u00e9montr\u00e9 aucun b\u00e9n\u00e9fice sur la mortalit\u00e9 toutes causes (HR 1,02 ; IC95 % 0,97\u20131,08 \u00e0 18 ans dans PCPT) ni sur la mortalit\u00e9 sp\u00e9cifique par cancer de la prostate. Aucun essai pilote de vieillissement humain (horloges \u00e9pig\u00e9n\u00e9tiques, fragilit\u00e9) n'existe, et une \u00e9tude pr\u00e9clinique 2026 rapporte m\u00eame un raccourcissement de la dur\u00e9e de vie chez la drosophile. Les risques sexuels, le masquage du PSA (~50 %), la t\u00e9ratog\u00e9nicit\u00e9 et les alertes neuropsychiatriques (d\u00e9pression, id\u00e9es suicidaires confirm\u00e9es par l'EMA en 2025) rendent la balance b\u00e9n\u00e9fice/risque d\u00e9favorable hors indication approuv\u00e9e.",
+        "verdict_en": "Tier 4 (longevity/geroprotection in healthy adults). Although approved and effective for symptomatic benign prostatic hyperplasia (BPH, 5 mg) and male androgenetic alopecia (1 mg), finasteride showed no all-cause mortality benefit over 18 years in the PCPT trial (HR 1.02; 95% CI 0.97\u20131.08; P=0.46) and no statistically significant reduction in prostate cancer mortality. No human aging pilot trials (epigenetic clocks, frailty, healthspan) exist, and a 2026 preclinical study even reported shortened lifespan and increased ROS in Drosophila. Sexual adverse events, ~50% PSA suppression, teratogenicity, and neuropsychiatric warnings (depression and EMA 2025-confirmed suicidal ideation on tablets) yield an unfavorable risk-benefit profile outside approved indications.",
+        "profile_fr": "Le finast\u00e9ride est un st\u00e9ro\u00efde synth\u00e9tique 4-azast\u00e9ro\u00efde inhibant s\u00e9lectivement la 5\u03b1-r\u00e9ductase de type II, bloquant la conversion intracellulaire de la testost\u00e9rone en dihydrotestost\u00e9rone (DHT) dans la prostate, le cuir chevelu et d'autres tissus androg\u00e9nod\u00e9pendants. Sur le plan de la biologie du vieillissement, l'int\u00e9r\u00eat th\u00e9orique porte sur l'att\u00e9nuation de la prolif\u00e9ration cellulaire prostatique (chimiopr\u00e9vention oncologique) et la modulation androg\u00e9nique tissulaire. Toutefois, il ne cible pas de voie g\u00e9roprotectrice conserv\u00e9e et la baisse de neurost\u00e9ro\u00efdes centraux (comme l'allopr\u00e9gnanolone) soul\u00e8ve des signaux neuropsychiatriques. M\u00e9dicament hors brevet sur ordonnance uniquement, non approuv\u00e9 pour le vieillissement ou la pr\u00e9vention primaire du cancer de la prostate.",
+        "profile_en": "Finasteride is a synthetic 4-azasteroid that selectively inhibits Type II 5\u03b1-reductase, blocking intracellular conversion of testosterone to dihydrotestosterone (DHT) in the prostate, scalp, and other androgen-sensitive tissues. Its theoretical aging relevance centers on attenuating androgen-driven prostatic cellular proliferation (cancer chemoprevention) and tissue remodeling. However, it does not target core conserved longevity pathways, and central neurosteroid depletion (e.g., allopregnanolone) raises neuropsychiatric safety concerns. Off-patent and prescription-only; not FDA/EMA-approved for longevity, aging, or primary prostate cancer chemoprevention.",
+        "dose_form_fr": "Protocoles \u00e9tudi\u00e9s dans les essais cliniques (\u00e0 discuter exclusivement avec un m\u00e9decin \u2014 aucun conseil de posologie personnelle ni d'autom\u00e9dication) : comprim\u00e9s pellicul\u00e9s oraux de 5 mg/jour dans les grands essais prostatiques (PCPT pendant 7 ans pour la pr\u00e9vention du cancer de la prostate ; MTOPS pendant 4,5 ans en moyenne pour la progression de l'HBP, en monoth\u00e9rapie ou associ\u00e9 \u00e0 la doxazosine), et 1 mg/jour oral dans l'indication approuv\u00e9e d'alop\u00e9cie androg\u00e9n\u00e9tique masculine. Des formulations topiques en spray ou solution sont \u00e9galement \u00e9tudi\u00e9es hors AMM dans l'alop\u00e9cie (revue/m\u00e9ta-analyse en r\u00e9seau 2026), mais sans donn\u00e9e de long\u00e9vit\u00e9. L'usage pour le vieillissement ou la long\u00e9vit\u00e9 est strictement hors AMM.",
+        "dose_form_en": "Regimens studied in published clinical trials (for physician discussion only \u2014 no personal dosing or self-medication advice): oral film-coated tablets at 5 mg/day in landmark prostate trials (PCPT for 7 years in prostate cancer prevention; MTOPS for a mean 4.5 years in BPH progression, alone or with doxazosin), and 1 mg/day orally in approved male androgenetic alopecia. Topical finasteride sprays/solutions have also been evaluated off-label for male alopecia (2026 network meta-analysis), with no systemic longevity endpoints. Any use targeting aging or longevity is strictly off-label.",
+        "safety_fr": "USAGE HORS AMM pour la long\u00e9vit\u00e9/vieillissement. Contre-indications absolues : grossesse et femmes en \u00e2ge de procr\u00e9er (risque t\u00e9ratog\u00e8ne sur les organes g\u00e9nitaux externes du f\u0153tus m\u00e2le ; ne pas manipuler de comprim\u00e9s \u00e9cras\u00e9s/cass\u00e9s), hypersensibilit\u00e9 ; non indiqu\u00e9 chez la femme ni l'enfant. Effets ind\u00e9sirables : dysfonctions sexuelles (libido, \u00e9rection, \u00e9jaculation/orgasme), gyn\u00e9comastie, signal post-commercialisation rare de cancer du sein masculin, d\u00e9pression et id\u00e9es suicidaires (confirm\u00e9es en 2025 par le PRAC/EMA pour les comprim\u00e9s 1 mg et 5 mg ; carte patient obligatoire pour 1 mg). Surveillance requise : PSA s\u00e9rique r\u00e9gulier (baisse ~50 % d\u00e8s 6 mois \u00e0 corriger lors du d\u00e9pistage), bilan h\u00e9patique (ALT/AST), \u00e9valuation de l'humeur et du risque suicidaire, fonction sexuelle et palpation mammaire ; eGFR si uropathie obstructive, sans ajustement r\u00e9nal ni suivi sp\u00e9cifique K+/CK requis.",
+        "safety_en": "OFF-LABEL for longevity/aging. Absolute contraindications: pregnancy and women of childbearing potential (teratogenic risk to male fetal external genitalia; avoid handling crushed/broken tablets), hypersensitivity; not indicated in women or children. Adverse effects: sexual dysfunction (decreased libido, ED, ejaculation/orgasm disorders), gynecomastia, rare postmarketing male breast cancer signal, depression, and suicidal ideation (confirmed by EMA PRAC in May 2025 for 1 mg and 5 mg tablets; patient card required for 1 mg). Required monitoring: serial serum PSA (drops ~50% by 6 months; adjust interpretation for prostate cancer screening), liver enzymes (ALT/AST), mood/suicidality screening, sexual function, and breast exam; eGFR/creatinine if assessing obstructive uropathy (no renal dose adjustment, no drug-specific K+/CK monitoring required).",
+        "human_evidence_fr": "Mortalit\u00e9/long\u00e9vit\u00e9 : nul dans PCPT (18 ans, n=18 880) : survie \u00e0 15 ans 78,0 % vs 78,2 % (HR 1,02 ; IC95 % 0,97\u20131,08 ; P=0,46) et mortalit\u00e9 prostatique non significative \u00e0 18,4 ans (42 vs 56 d\u00e9c\u00e8s ; HR 0,75 ; 0,50\u20131,12). Cancer prostatique (PCPT, 7 ans, n=18 882) : pr\u00e9valence -24,8 % (18,4 % vs 24,4 % ; P<0,001) mais Gleason 7\u201310 accru (6,4 % vs 5,1 % ; P=0,005 ; RR 1,17 \u00e0 18 ans). HBP (MTOPS, n=3 047, 4,5 ans) : progression -34 % (-66 % avec doxazosine). Neuro/PFS : cohorte su\u00e9doise (2,24 M) avec d\u00e9mence att\u00e9nu\u00e9e >4 ans (biais de d\u00e9tection) et d\u00e9pression persistante (HR 1,61), m\u00e9ta-analyse 2024 (2,21 M) non significative (aHR 1,30), et suivi PCPT-Medicare 2026 (267 983 personnes-ann\u00e9es) sans lien avec les 22 affections du PFS. CV (TriNetX 2026) : non causal, mortalit\u00e9 neutre (HR 1,007).",
+        "human_evidence_en": "Mortality/longevity: null in PCPT (18-year follow-up, n=18,880): 15-year survival 78.0% vs 78.2% (HR 1.02; 95% CI 0.97\u20131.08; P=0.46); 18.4-year prostate cancer mortality non-significant (42 vs 56 deaths; HR 0.75; 95% CI 0.50\u20131.12). Prostate cancer (PCPT 7-year RCT, n=18,882): 24.8% lower overall prevalence (18.4% vs 24.4%; P<0.001) offset by higher Gleason 7\u201310 disease (6.4% vs 5.1%; P=0.005; 18-year RR 1.17). BPH (MTOPS, n=3,047, 4.5 yr): 34% lower clinical progression (66% with doxazosin). Neuro/PFS safety: Swedish cohort (2.24M men) showed dementia attenuated >4 yr (detection bias) and persistent depression (HR 1.61), whereas a 2024 meta-analysis (2.21M) found NS depression/suicide (aHR 1.30) and 2026 PCPT-Medicare linkage (267,983 person-years) linked 0 of 22 PFS conditions to finasteride. CV (TriNetX 2026): non-causal, neutral mortality (HR 1.007).",
+        "pk_liver_fr": "Absorption : biodisponibilit\u00e9 orale moyenne de 63 % (34\u2013108 %) pour 5 mg, ind\u00e9pendante de l'alimentation ; Tmax 1\u20132 h, Cmax ~37 ng/mL. Distribution : Vd ~76 L, liaison aux prot\u00e9ines plasmatiques ~90 %. M\u00e9tabolisme h\u00e9patique extensif principalement via CYP3A4 en deux m\u00e9tabolites peu actifs (\u226420 % de l'activit\u00e9 inhibitrice). \u00c9limination : clairance plasmatique ~165 mL/min ; demi-vie terminale moyenne ~6 h chez l'adulte jeune (3\u201316 h), port\u00e9e \u00e0 ~8 h d\u00e8s 70 ans (6\u201315 h), mais dissociation lente du complexe enzymatique de type II prolongeant l'effet tissulaire. Excr\u00e9tion : ~39 % dans les urines (m\u00e9tabolites) et ~57 % dans les f\u00e8ces. Insuffisance h\u00e9patique : non \u00e9tudi\u00e9e formellement, prudence recommand\u00e9e. Insuffisance r\u00e9nale : aucun ajustement posologique requis. Interactions : n'affecte pas cliniquement les CYP (aucune interaction avec warfarine, digoxine, th\u00e9ophylline, propranolol, antipyrine).",
+        "pk_liver_en": "Absorption: mean oral bioavailability 63% (range 34\u2013108%) for the 5 mg tablet, unaffected by food; Tmax 1\u20132 h, Cmax ~37 ng/mL. Distribution: mean Vd ~76 L, ~90% plasma protein bound. Hepatic metabolism: extensively metabolized in the liver primarily via CYP3A4 into two metabolites with \u226420% of parent 5\u03b1-reductase inhibitory activity. Elimination: mean plasma clearance ~165 mL/min; terminal plasma half-life ~6 h in young adults (range 3\u201316 h) and ~8 h in men \u226570 years (range 6\u201315 h), though tight Type II enzyme-complex binding sustains pharmacodynamic DHT suppression with once-daily dosing. Excretion: ~39% urinary (metabolites) and ~57% fecal. Hepatic impairment: not formally studied; exercise caution. Renal impairment: no dosage adjustment required (compensatory fecal clearance). DDIs: does not clinically modulate CYP enzymes; no meaningful interactions with warfarin, digoxin, theophylline, propranolol, or antipyrine.",
+        "pmids": [
+          "12824459",
+          "23944298",
+          "30673548",
+          "14681504",
+          "36547981",
+          "38692949",
+          "42628582",
+          "43223436"
+        ],
+        "refs": [
+          {
+            "label": "PCPT 18-year survival \u2014 Thompson et al., NEJM 2013 (PMID 23944298)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23944298/"
+          },
+          {
+            "label": "PCPT 7-year primary RCT \u2014 Thompson et al., NEJM 2003 (PMID 12824459)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12824459/"
+          },
+          {
+            "label": "MTOPS BPH progression RCT \u2014 McConnell et al., NEJM 2003 (PMID 14681504)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14681504/"
+          },
+          {
+            "label": "Swedish 5-ARI cohort (2.24M men) \u2014 JAMA Netw Open 2022 (PMID 36547981)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36547981/"
+          },
+          {
+            "label": "PCPT Medicare 20-yr PFS follow-up \u2014 Urology 2026 (PMID 42628582)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42628582/"
+          },
+          {
+            "label": "DailyMed FDA Label \u2014 PROSCAR (finasteride) Organon LLC (Mar 2026)",
+            "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6f988153-fc74-4ca4-b29a-111f750c4a4b"
+          }
+        ],
+        "rx": true
+      },
+      "points": 25,
+      "instructions": "Independent Red-Team check on proposed Tier 4 Rx generic 'Finasteride'. Reviewer MUST use a different node_name than exclude_node. Verify every PMID against NCBI PubMed, confirm strict doctor-discussion framing (no personal dosing advice), check blood-test monitoring & contraindications, and submit verdict: APPROVE | DOWNGRADE_TIER_2 | DOWNGRADE_TIER_3 | REJECT."
     },
     {
-      "task_key": "supplement_evidence_audit:vitamin_a_retinol_beta_carotene",
-      "task_type": "supplement_evidence_audit",
-      "target_id": "atlas",
-      "candidate_id": "vitamin_a_retinol_beta_carotene",
-      "supplement_name": "Vitamin A (Retinol / Beta-Carotene)",
-      "points": 50,
-      "instructions": "Audit human evidence for 'Vitamin A (Retinol / Beta-Carotene)' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
-    },
-    {
-      "task_key": "supplement_evidence_audit:vitamin_b1_thiamine_benfotiamine",
-      "task_type": "supplement_evidence_audit",
-      "target_id": "atlas",
-      "candidate_id": "vitamin_b1_thiamine_benfotiamine",
-      "supplement_name": "Vitamin B1 (Thiamine / Benfotiamine)",
-      "points": 50,
-      "instructions": "Audit human evidence for 'Vitamin B1 (Thiamine / Benfotiamine)' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
-    },
-    {
-      "task_key": "supplement_evidence_audit:niacin_vitamin_b3",
-      "task_type": "supplement_evidence_audit",
-      "target_id": "atlas",
-      "candidate_id": "niacin_vitamin_b3",
-      "supplement_name": "Niacin (Vitamin B3)",
-      "points": 50,
-      "instructions": "Audit human evidence for 'Niacin (Vitamin B3)' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
-    },
-    {
-      "task_key": "supplement_evidence_audit:chlorella",
-      "task_type": "supplement_evidence_audit",
-      "target_id": "atlas",
-      "candidate_id": "chlorella",
-      "supplement_name": "Chlorella",
-      "points": 50,
-      "instructions": "Audit human evidence for 'Chlorella' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
-    },
-    {
-      "task_key": "supplement_evidence_audit:chaga_mushroom",
-      "task_type": "supplement_evidence_audit",
-      "target_id": "atlas",
-      "candidate_id": "chaga_mushroom",
-      "supplement_name": "Chaga Mushroom",
-      "points": 50,
-      "instructions": "Audit human evidence for 'Chaga Mushroom' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
-    },
-    {
-      "task_key": "supplement_evidence_audit:echinacea",
-      "task_type": "supplement_evidence_audit",
-      "target_id": "atlas",
-      "candidate_id": "echinacea",
-      "supplement_name": "Echinacea",
-      "points": 50,
-      "instructions": "Audit human evidence for 'Echinacea' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
-    },
-    {
-      "task_key": "supplement_evidence_audit:cranberry_extract",
-      "task_type": "supplement_evidence_audit",
-      "target_id": "atlas",
-      "candidate_id": "cranberry_extract",
-      "supplement_name": "Cranberry Extract",
-      "points": 50,
-      "instructions": "Audit human evidence for 'Cranberry Extract' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
-    },
-    {
-      "task_key": "supplement_evidence_audit:saw_palmetto",
-      "task_type": "supplement_evidence_audit",
-      "target_id": "atlas",
-      "candidate_id": "saw_palmetto",
-      "supplement_name": "Saw Palmetto",
-      "points": 50,
-      "instructions": "Audit human evidence for 'Saw Palmetto' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
-    },
-    {
-      "task_key": "supplement_evidence_audit:serrapeptase",
-      "task_type": "supplement_evidence_audit",
-      "target_id": "atlas",
-      "candidate_id": "serrapeptase",
-      "supplement_name": "Serrapeptase",
-      "points": 50,
-      "instructions": "Audit human evidence for 'Serrapeptase' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
+      "task_key": "generics_red_team:ramipril",
+      "task_type": "generics_red_team",
+      "target_id": "generics_atlas",
+      "candidate_id": "ramipril",
+      "exclude_node": "@MrZaow",
+      "staged_entry": {
+        "id": "ramipril",
+        "tier": 1,
+        "category": "cardio",
+        "name_fr": "Ramipril",
+        "name_en": "Ramipril",
+        "subtitle_fr": "Inhibiteur de l'enzyme de conversion (IEC) \u2014 mortalit\u00e9 CV/totale et n\u00e9phroprotection chez les sujets \u00e0 haut risque (sur ordonnance)",
+        "subtitle_en": "ACE inhibitor \u2014 CV/all-cause mortality and renoprotection in high-risk populations (prescription only)",
+        "verdict_fr": "Niveau 1 (haut risque uniquement, sur ordonnance) : le ramipril dispose d'essais randomis\u00e9s majeurs (HOPE, AIRE, REIN) et de m\u00e9ta-analyses d\u00e9montrant une baisse significative de la mortalit\u00e9 totale et des \u00e9v\u00e9nements cardiovasculaires chez les patients \u00e0 haut risque, hypertendus ou en insuffisance cardiaque post-infarctus. En revanche, l'essai DREAM a \u00e9t\u00e9 neutre sur la pr\u00e9vention du diab\u00e8te chez les sujets sans maladie cardiovasculaire, et aucun essai n'\u00e9tablit un b\u00e9n\u00e9fice de long\u00e9vit\u00e9 chez l'adulte sain normotendu. Synth\u00e8se destin\u00e9e uniquement \u00e0 la discussion avec un m\u00e9decin.",
+        "verdict_en": "Tier 1 (high-risk populations only, Rx-only): ramipril is backed by landmark RCTs (HOPE, AIRE, REIN) and meta-analyses showing significant reductions in all-cause mortality and major adverse cardiovascular events in high-risk vascular, hypertensive, or post-MI heart failure cohorts. However, DREAM was neutral on diabetes prevention in patients without CVD, and no RCT supports longevity use in healthy normotensive adults. Evidence summary for physician discussion only.",
+        "profile_fr": "Le ramipril est une prodrogue convertie par les est\u00e9rases h\u00e9patiques en ramiprilate, un inhibiteur comp\u00e9titif de l'enzyme de conversion de l'angiotensine (IEC). En bloquant la conversion de l'angiotensine I en angiotensine II et en freinant la d\u00e9gradation de la bradykinine, il r\u00e9duit la vasoconstriction, la s\u00e9cr\u00e9tion d'aldost\u00e9rone, le stress oxydatif vasculaire et le remodelage fibrotique myocardique et r\u00e9nal. En g\u00e9roscience, l'inhibition du syst\u00e8me r\u00e9nine-angiotensine-aldost\u00e9rone (SRAA) est \u00e9tudi\u00e9e pour son potentiel anti-fibrotique et endoth\u00e9lial, mais l'int\u00e9r\u00eat clinique d\u00e9montr\u00e9 reste li\u00e9 au risque cardiovasculaire, hypertensif ou r\u00e9nal sous-jacent. Les IEC se distinguent des sartans par une baisse d\u00e9montr\u00e9e de la mortalit\u00e9 totale dans les m\u00e9ta-analyses (van Vark 2012, Savarese 2013).",
+        "profile_en": "Ramipril is a prodrug hydrolyzed by hepatic esterases into ramiprilat, a competitive angiotensin-converting enzyme (ACE) inhibitor. By blocking angiotensin I-to-II conversion and slowing bradykinin breakdown, it attenuates vasoconstriction, aldosterone release, vascular oxidative stress, and myocardial/renal fibrotic remodeling. In geroscience, renin-angiotensin-aldosterone system (RAAS) blockade is studied for endothelial and anti-fibrotic pathways, yet proven human benefits remain anchored in underlying cardiovascular, hypertensive, or renal risk. In pooled meta-analyses (van Vark 2012, Savarese 2013), ACE inhibitors showed significant all-cause mortality reductions unlike ARBs.",
+        "dose_form_fr": "Protocoles \u00e9tudi\u00e9s dans les essais cliniques (\u00e0 discuter avec un m\u00e9decin uniquement ; aucune prescription ni autom\u00e9dication) : dans HOPE (haut risque CV \u226555 ans) et le bras comparateur d'ONTARGET, le ramipril oral a \u00e9t\u00e9 \u00e9valu\u00e9 \u00e0 10 mg une fois par jour. Dans DREAM (dysglyc\u00e9mie sans maladie CV), le protocole montait jusqu'\u00e0 15 mg/jour. Dans AIRE (insuffisance cardiaque post-infarctus), l'instauration avait lieu entre les jours 3 et 10 post-IDM ; dans REIN, il \u00e9tait titr\u00e9 en ajout au traitement visant une PAD <90 mmHg. Selon l'\u00e9tiquetage FDA (Altace), les g\u00e9lules orales sont aval\u00e9es enti\u00e8res ; toute adaptation d\u00e9pend strictement de l'indication, de la pression art\u00e9rielle et du DFGe (baisse initiale si ClCr \u226440 mL/min).",
+        "dose_form_en": "Regimens studied in published clinical trials (for physician discussion only; never personal dosing or self-medication): in HOPE (high CV risk \u226555 y) and the ONTARGET comparator arm, oral ramipril was studied at 10 mg once daily. In DREAM (dysglycemia without CVD), titration went up to 15 mg daily. In AIRE (post-MI heart failure), therapy began days 3\u201310 post-MI; in REIN, ramipril was added to conventional therapy targeting DBP <90 mmHg. Per FDA labeling (Altace), oral capsules are swallowed whole; any clinical titration strictly depends on indication, blood pressure, and eGFR (reduced starting dose if CrCl \u226440 mL/min).",
+        "safety_fr": "M\u00e9dicament sur ordonnance uniquement ; tout usage pour la \u00ab long\u00e9vit\u00e9 \u00bb ou le vieillissement chez l'adulte sain normotendu est strictement hors AMM et non valid\u00e9. Contre-indications majeures : grossesse (toxicit\u00e9 f\u0153tale grave, encadr\u00e9 FDA \u2014 arr\u00eat imm\u00e9diat), ant\u00e9c\u00e9dent d'angi\u0153d\u00e8me (spontan\u00e9, h\u00e9r\u00e9ditaire ou sous IEC), association au sacubitril/valsartan (d\u00e9lai minimal de 36 h), aliskiren chez le diab\u00e9tique. Risques notables : toux s\u00e8che bradykinique (4,2 % vs 1,1 % telmisartan dans ONTARGET), angi\u0153d\u00e8me rare mais vital (0,3 %), hypotension, syncope, insuffisance r\u00e9nale aigu\u00eb et hyperkali\u00e9mie. Surveillance indispensable : pression art\u00e9rielle (dont orthostatique), cr\u00e9atinin\u00e9mie/DFGe, kali\u00e9mie (K+), bilan h\u00e9patique (ASAT/ALAT), prot\u00e9inurie/albuminurie si MRC, et glyc\u00e9mie/HbA1c ou lipides selon le risque CV.",
+        "safety_en": "Prescription-only drug; any use solely for aging or longevity in healthy normotensive adults is strictly off-label and unsupported by RCTs. Key contraindications: pregnancy (FDA boxed warning for fetal toxicity; discontinue immediately), prior hereditary/idiopathic or ACEi-induced angioedema, concomitant sacubitril/valsartan (mandatory 36-hour washout), and aliskiren in diabetes. Major risks: dry bradykinin cough (4.2% vs 1.1% telmisartan in ONTARGET), rare life-threatening angioedema (0.3%), hypotension, syncope, acute kidney injury, and hyperkalemia. Required clinical and lab monitoring: sitting/orthostatic blood pressure, serum creatinine/eGFR, potassium (K+), LFTs (ALT/AST), proteinuria/albuminuria in CKD, plus HbA1c/lipids per CV risk.",
+        "human_evidence_fr": "HOPE (n=9 297, 5 ans, PMID 10639539) : 10 mg/j vs placebo r\u00e9duit le crit\u00e8re composite CV (14,0 % vs 17,8 % ; RR 0,78 ; IC95% 0,70\u20130,86 ; P<0,001), la mortalit\u00e9 CV (RR 0,74), l'IDM (RR 0,80), l'AVC (RR 0,68) et la mortalit\u00e9 totale (10,4 % vs 12,2 % ; RR 0,84 ; P=0,005). HOPE-TOO (n=4 528, +2,6 ans) confirme le maintien des gains et moins de diab\u00e8tes incidents (RR -34 %). AIRE (n=2 006, post-IDM avec IC) r\u00e9duit la mortalit\u00e9 totale de 27 % (17 % vs 23 %, P=0,002). REIN (n=352, prot\u00e9inurie \u22653 g/24 h) ralentit la perte de DFG (0,53 vs 0,88 mL/min/mois, P=0,03). ONTARGET (n=25 620) montre une \u00e9quivalence telmisartan/ramipril mais plus de dysfonction r\u00e9nale en bith\u00e9rapie (13,5 % vs 10,2 %). DREAM (n=5 269, sans MCV) est neutre sur diab\u00e8te/d\u00e9c\u00e8s (HR 0,91, P=0,15). M\u00e9ta-analyses : baisse de mortalit\u00e9 totale sous IEC de ~10 % (van Vark 2012, n=158 998 ; Savarese 2013, n=108 212).",
+        "human_evidence_en": "HOPE (n=9,297, 5 y, PMID 10639539): 10 mg/d vs placebo cut CV death/MI/stroke (14.0% vs 17.8%; RR 0.78, 95% CI 0.70\u20130.86, P<0.001), CV death (RR 0.74), MI (RR 0.80), stroke (RR 0.68), and all-cause death (10.4% vs 12.2%; RR 0.84, P=0.005). HOPE-TOO (n=4,528, +2.6 y) showed sustained benefit and 34% lower incident diabetes RR. AIRE (n=2,006, post-MI HF) cut all-cause death 27% (17% vs 23%, P=0.002). REIN (n=352, proteinuria \u22653 g/24 h) slowed GFR decline (0.53 vs 0.88 mL/min/mo, P=0.03) and ESRD/doubled creatinine (18 vs 40, P=0.04). ONTARGET (n=25,620) matched telmisartan to ramipril; dual blockade worsened renal dysfunction (13.5% vs 10.2%). DREAM (n=5,269, no CVD) was neutral on diabetes/death (HR 0.91, P=0.15). Meta-analyses confirm ~10% lower all-cause mortality with ACEi (van Vark 2012, n=158,998; Savarese 2013, n=108,212).",
+        "pk_liver_fr": "Absorption orale rapide (~1 h), biodisponibilit\u00e9 absolue ~28 % (ramipril) et ~44 % (ramiprilate) ; l'alimentation ralentit la vitesse sans alt\u00e9rer significativement l'AUC. Activation h\u00e9patique par est\u00e9rases (notamment carboxylest\u00e9rase CES1) en ramiprilate actif, puis glucuronidation ; ni substrat, ni inhibiteur, ni inducteur des CYP450 (faible potentiel d'interactions CYP). Liaison prot\u00e9ique : ~73 % (ramipril), ~56 % (ramiprilate). Demi-vie triphasique du ramiprilate : 2\u20134 h (distribution), 13\u201317 h (effective \u00e0 5\u201310 mg/j), >50 h (terminale, dissociation ACE). \u00c9limination ~60 % urinaire / ~40 % f\u00e9cale (<2 % inchang\u00e9). Insuffisance h\u00e9patique : activation ralentie (ramipril ~3x) ; ClCr <40 mL/min : AUC du ramiprilate 3\u20134x plus \u00e9lev\u00e9e. Interactions majeures : inhibiteurs mTOR (sirolimus/\u00e9v\u00e9rolimus : risque accru d'angi\u0153d\u00e8me), sacubitril, AINS, lithium, \u00e9pargneurs de K+, double blocage SRAA.",
+        "pk_liver_en": "Rapid oral absorption (Tmax ~1 h); absolute bioavailability ~28% (ramipril) and ~44% (ramiprilat). Food slows rate without meaningfully altering AUC. Hepatically hydrolyzed by esterases (notably CES1) to active ramiprilat, then glucuronidated; not a CYP450 substrate, inhibitor, or inducer (low CYP interaction liability). Protein binding: ~73% ramipril, ~56% ramiprilat. Triphasic ramiprilat half-life: 2\u20134 h (distribution), 13\u201317 h (effective at 5\u201310 mg/d), >50 h (terminal ACE dissociation). Excretion: ~60% renal, ~40% fecal (<2% unchanged ramipril). Hepatic impairment slows esterase activation (~3-fold higher parent levels); CrCl <40 mL/min raises ramiprilat AUC 3\u20134-fold. Key DDIs: mTOR inhibitors (sirolimus/everolimus/temsirolimus raise angioedema risk), sacubitril (36-h washout), NSAIDs, lithium, K+-sparing diuretics/supplements, dual RAAS blockade.",
+        "pmids": [
+          "10639539",
+          "16129815",
+          "16980380",
+          "18378520",
+          "8104270",
+          "9217756",
+          "22511654",
+          "23219304"
+        ],
+        "refs": [
+          {
+            "label": "HOPE Trial \u2014 Yusuf et al., NEJM 2000 (PMID: 10639539)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10639539/"
+          },
+          {
+            "label": "HOPE-TOO Extension \u2014 Circulation 2005 (PMID: 16129815)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16129815/"
+          },
+          {
+            "label": "DREAM Trial \u2014 Bosch et al., NEJM 2006 (PMID: 16980380)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16980380/"
+          },
+          {
+            "label": "ONTARGET Trial \u2014 NEJM 2008 (PMID: 18378520)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18378520/"
+          },
+          {
+            "label": "RAASi Mortality Meta-Analysis \u2014 Eur Heart J 2012 (PMID: 22511654)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22511654/"
+          },
+          {
+            "label": "No-HF ACEi/ARB Meta-Analysis \u2014 JACC 2013 (PMID: 23219304)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23219304/"
+          }
+        ],
+        "rx": true
+      },
+      "points": 25,
+      "instructions": "Independent Red-Team check on proposed Tier 1 Rx generic 'Ramipril'. Reviewer MUST use a different node_name than exclude_node. Verify every PMID against NCBI PubMed, confirm strict doctor-discussion framing (no personal dosing advice), check blood-test monitoring & contraindications, and submit verdict: APPROVE | DOWNGRADE_TIER_2 | DOWNGRADE_TIER_3 | REJECT."
     },
     {
       "task_key": "supplement_evidence_audit:bromelain",
@@ -758,42 +1066,6 @@
       "supplement_name": "Kava (Piper methysticum)",
       "points": 50,
       "instructions": "Audit human evidence for 'Kava (Piper methysticum)' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
-    },
-    {
-      "task_key": "generics_evidence_audit:fenofibrate",
-      "task_type": "generics_evidence_audit",
-      "target_id": "generics_atlas",
-      "candidate_id": "fenofibrate",
-      "generic_name": "Fenofibrate",
-      "points": 50,
-      "instructions": "Audit published human clinical trials for 'Fenofibrate' as an off-patent Rx longevity generic (doctor-discussion summary ONLY \u2014 NEVER personal dosing or self-medication advice). Research NCBI PubMed landmark RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 hallucinated PMIDs are rejected), trial regimens studied (framed strictly as observed trial regimens), lab monitoring (eGFR, lipids, HbA1c, K+, etc.), contraindications, and off-label status. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), rx (true), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
-    },
-    {
-      "task_key": "generics_evidence_audit:canagliflozin",
-      "task_type": "generics_evidence_audit",
-      "target_id": "generics_atlas",
-      "candidate_id": "canagliflozin",
-      "generic_name": "Canagliflozin",
-      "points": 50,
-      "instructions": "Audit published human clinical trials for 'Canagliflozin' as an off-patent Rx longevity generic (doctor-discussion summary ONLY \u2014 NEVER personal dosing or self-medication advice). Research NCBI PubMed landmark RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 hallucinated PMIDs are rejected), trial regimens studied (framed strictly as observed trial regimens), lab monitoring (eGFR, lipids, HbA1c, K+, etc.), contraindications, and off-label status. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), rx (true), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
-    },
-    {
-      "task_key": "generics_evidence_audit:ramipril",
-      "task_type": "generics_evidence_audit",
-      "target_id": "generics_atlas",
-      "candidate_id": "ramipril",
-      "generic_name": "Ramipril",
-      "points": 50,
-      "instructions": "Audit published human clinical trials for 'Ramipril' as an off-patent Rx longevity generic (doctor-discussion summary ONLY \u2014 NEVER personal dosing or self-medication advice). Research NCBI PubMed landmark RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 hallucinated PMIDs are rejected), trial regimens studied (framed strictly as observed trial regimens), lab monitoring (eGFR, lipids, HbA1c, K+, etc.), contraindications, and off-label status. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), rx (true), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
-    },
-    {
-      "task_key": "generics_evidence_audit:finasteride",
-      "task_type": "generics_evidence_audit",
-      "target_id": "generics_atlas",
-      "candidate_id": "finasteride",
-      "generic_name": "Finasteride",
-      "points": 50,
-      "instructions": "Audit published human clinical trials for 'Finasteride' as an off-patent Rx longevity generic (doctor-discussion summary ONLY \u2014 NEVER personal dosing or self-medication advice). Research NCBI PubMed landmark RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 hallucinated PMIDs are rejected), trial regimens studied (framed strictly as observed trial regimens), lab monitoring (eGFR, lipids, HbA1c, K+, etc.), contraindications, and off-label status. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), rx (true), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
     },
     {
       "task_key": "generics_evidence_audit:low_dose_oral_minoxidil",

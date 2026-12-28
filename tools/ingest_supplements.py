@@ -4,11 +4,15 @@ from __future__ import annotations
 
 import json
 import re
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Callable
+import urllib.error
 import urllib.parse
 import urllib.request
+
+_LAST_NCBI_CALL_TS: float = 0.0
 
 VALID_CATEGORIES = {"brain", "cardio", "cells", "inflammation", "muscle"}
 REQUIRED_TEXT_FIELDS = (
@@ -102,12 +106,35 @@ def verify_pmids_live(
         return [], invalid
 
     def _default_fetch(url: str) -> dict:
-        req = urllib.request.Request(
-            url,
-            headers={"User-Agent": "OpenAgingLab/1.0 (contact@openaginglab.org)"},
-        )
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            return json.loads(resp.read().decode("utf-8"))
+        global _LAST_NCBI_CALL_TS
+        last_exc: Exception | None = None
+        for attempt in range(4):
+            elapsed = time.monotonic() - _LAST_NCBI_CALL_TS
+            if elapsed < 0.40:
+                time.sleep(0.40 - elapsed)
+            _LAST_NCBI_CALL_TS = time.monotonic()
+            req = urllib.request.Request(
+                url,
+                headers={"User-Agent": "OpenAgingLab/1.0 (contact@openaginglab.org)"},
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=15) as resp:
+                    return json.loads(resp.read().decode("utf-8"))
+            except urllib.error.HTTPError as exc:
+                last_exc = exc
+                if exc.code in (429, 500, 502, 503, 504) and attempt < 3:
+                    ra = (exc.headers.get("Retry-After") if exc.headers else None) or ""
+                    wait_s = float(ra) if ra.strip().isdigit() else (1.0 * (2 ** attempt))
+                    time.sleep(min(wait_s, 15.0))
+                    continue
+                raise
+            except (urllib.error.URLError, TimeoutError) as exc:
+                last_exc = exc
+                if attempt < 3:
+                    time.sleep(1.0 * (2 ** attempt))
+                    continue
+                raise
+        raise last_exc if last_exc is not None else RuntimeError("NCBI request failed")
 
     fn = fetcher or _default_fetch
     valid: list[str] = []
