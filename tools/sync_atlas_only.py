@@ -71,46 +71,58 @@ def _mark_merged(report_id: str) -> bool:
         return False
 
 
-def _save_pending_atlas_reports(limit: int = 100) -> int:
+def _save_pending_atlas_reports(limit: int = 500) -> int:
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     existing_ids = [
         p.stem
         for p in REPORTS_DIR.glob("*.md")
         if p.stem.startswith(ATLAS_PREFIXES)
     ]
-    rows = fetch_pending_task_reports(limit=limit, exclude_ids=existing_ids)
-    if not rows:
-        return 0
-
     saved = 0
-    for r in rows:
-        ttype = str(r.get("task_type") or "").strip().lower()
-        if ttype not in ATLAS_TYPES:
-            continue
-        rid = re.sub(r"[^A-Za-z0-9_.-]+", "_", str(r.get("report_id") or "").strip())
-        md = str(r.get("report_md") or "")
-        summary = str(r.get("summary") or "").strip()
-        if not rid or len(md) < 200 or len(summary) < 15:
-            continue
-        out_path = REPORTS_DIR / f"{rid}.md"
-        if not out_path.exists():
-            header = (
-                f"<!-- task_key={r.get('task_key','')} | type={ttype} "
-                f"| verdict={r.get('verdict','')} | by={r.get('node_name','')} ({r.get('model','')}) -->\n\n"
-            )
-            out_path.write_text(header + md, encoding="utf-8")
-            saved += 1
-        _mark_merged(str(r.get("report_id") or ""))
+    while saved < limit:
+        batch_lim = min(100, limit - saved)
+        rows = fetch_pending_task_reports(limit=batch_lim, exclude_ids=existing_ids)
+        if not rows:
+            break
+        batch_progressed = 0
+        for r in rows:
+            rid_raw = str(r.get("report_id") or "").strip()
+            ttype = str(r.get("task_type") or "").strip().lower()
+            if ttype not in ATLAS_TYPES:
+                if rid_raw and rid_raw not in existing_ids:
+                    existing_ids.append(rid_raw)
+                continue
+            rid = re.sub(r"[^A-Za-z0-9_.-]+", "_", rid_raw)
+            md = str(r.get("report_md") or "")
+            summary = str(r.get("summary") or "").strip()
+            if not rid or len(md) < 200 or len(summary) < 15:
+                if rid_raw and rid_raw not in existing_ids:
+                    existing_ids.append(rid_raw)
+                continue
+            out_path = REPORTS_DIR / f"{rid}.md"
+            if not out_path.exists():
+                header = (
+                    f"<!-- task_key={r.get('task_key','')} | type={ttype} "
+                    f"| verdict={r.get('verdict','')} | by={r.get('node_name','')} ({r.get('model','')}) -->\n\n"
+                )
+                out_path.write_text(header + md, encoding="utf-8")
+                saved += 1
+                batch_progressed += 1
+            if rid not in existing_ids:
+                existing_ids.append(rid)
+            _mark_merged(rid_raw)
+        if batch_progressed == 0 and len(rows) < batch_lim:
+            break
     return saved
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Fast Atlas-only AI report sync")
-    ap.add_argument("--limit", type=int, default=100)
+    ap.add_argument("--limit", type=int, default=500)
     ap.add_argument("--force-build", action="store_true")
     args = ap.parse_args()
 
-    reports_saved = _save_pending_atlas_reports(limit=max(1, min(args.limit, 100)))
+    reports_saved = _save_pending_atlas_reports(limit=max(1, min(args.limit, 1000)))
 
     processed_p = STATE_DIR / "supplements_processed_reports.json"
     expansion_ingest = ingest_atlas_expansions(

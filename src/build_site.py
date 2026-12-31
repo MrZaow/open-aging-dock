@@ -1027,7 +1027,7 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
         })
 
     supp_tasks = []
-    for supp_name in supplements_backlog[:30]:
+    for supp_name in supplements_backlog[:80]:
         slug = "".join(ch.lower() if ch.isalnum() else "_" for ch in supp_name).strip("_")
         while "__" in slug:
             slug = slug.replace("__", "_")
@@ -1051,7 +1051,7 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
         })
 
     gen_tasks = []
-    for gen_name in generics_backlog[:15]:
+    for gen_name in generics_backlog[:50]:
         slug = "".join(ch.lower() if ch.isalnum() else "_" for ch in gen_name).strip("_")
         while "__" in slug:
             slug = slug.replace("__", "_")
@@ -1112,7 +1112,7 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
     expansion_tasks = []
     existing_otc_sample = [str(x.get("name_en") or x.get("id") or "") for x in supplements_items[-40:] if isinstance(x, dict)]
     existing_rx_sample = [str(x.get("name_en") or x.get("id") or "") for x in generics_items[-30:] if isinstance(x, dict)]
-    if len(supplements_backlog) < 25:
+    if len(supplements_backlog) < 60:
         for theme_id, theme_desc in otc_expansion_themes[:6]:
             wave = _next_wave_for(f"atlas_expansion_otc_{theme_id}")
             expansion_tasks.append({
@@ -1134,7 +1134,7 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
                     '{"target":"otc","candidates":[{"name":"...","pmid":"12345678","rationale":"..."}]}.'
                 ),
             })
-    if len(generics_backlog) < 15:
+    if len(generics_backlog) < 40:
         for theme_id, theme_desc in rx_expansion_themes[:4]:
             wave = _next_wave_for(f"atlas_expansion_rx_{theme_id}")
             expansion_tasks.append({
@@ -1169,7 +1169,7 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
     }
     interaction_tasks = []
     for pair in interactions_backlog:
-        if len(interaction_tasks) >= 20:
+        if len(interaction_tasks) >= 60:
             break
         if not isinstance(pair, dict):
             continue
@@ -1256,7 +1256,7 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
                             "clinical_evidence_fr, clinical_evidence_en, guidance_fr, guidance_en, pmids (1-8 verified numeric strings), refs (https:// only)."
                         ),
                     })
-                    if len(interaction_tasks) >= 20:
+                    if len(interaction_tasks) >= 60:
                         break
 
     # 0G: evidence_refresh (rolling 90-day PubMed watch on existing OTC/Rx entries)
@@ -1281,7 +1281,7 @@ def build_site(conn: sqlite3.Connection | None = None) -> None:
                 refresh_candidates.append((sort_ts, scope_tag, item))
     refresh_candidates.sort(key=lambda x: (x[0], x[1], str(x[2].get("id") or "")))
     refresh_tasks = []
-    for _, scope_tag, item in refresh_candidates[:15]:
+    for _, scope_tag, item in refresh_candidates[:60]:
         slug = str(item["id"])
         refresh_tasks.append({
             "task_key": f"evidence_refresh:{scope_tag}:{slug}:{quarter_tag}",
