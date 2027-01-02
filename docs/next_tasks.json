@@ -1,11 +1,11 @@
 {
-  "generated_at_utc": "2027-01-02T14:40:26.285639+00:00",
-  "total_tasks": 202,
+  "generated_at_utc": "2027-01-02T14:45:29.308194+00:00",
+  "total_tasks": 197,
   "queue_mode": "perpetual_atlas_100pct_ai",
   "tier_counts": {
     "supplement_red_team": 5,
     "generics_red_team": 60,
-    "supplement_evidence_audit": 25,
+    "supplement_evidence_audit": 20,
     "generics_evidence_audit": 22,
     "atlas_expansion": 10,
     "interaction_evidence_audit": 20,
@@ -4337,87 +4337,6 @@
       "instructions": "Audit human evidence for 'Modified Citrus Pectin (galectin-3 binder)' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
     },
     {
-      "task_key": "supplement_evidence_audit:balanced_deep_sea_water_mineral_extract",
-      "task_type": "supplement_evidence_audit",
-      "target_id": "atlas",
-      "candidate_id": "balanced_deep_sea_water_mineral_extract",
-      "supplement_name": "Balanced Deep-Sea Water Mineral Extract",
-      "points": 50,
-      "instructions": "Audit human evidence for 'Balanced Deep-Sea Water Mineral Extract' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
-    },
-    {
-      "task_key": "supplement_evidence_audit:aloe_sterols_standardized_plant_sterols",
-      "task_type": "supplement_evidence_audit",
-      "target_id": "atlas",
-      "candidate_id": "aloe_sterols_standardized_plant_sterols",
-      "supplement_name": "Aloe Sterols (Standardized Plant Sterols)",
-      "points": 50,
-      "instructions": "Audit human evidence for 'Aloe Sterols (Standardized Plant Sterols)' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
-    },
-    {
-      "task_key": "supplement_evidence_audit:beeswax_alcohols_d_002",
-      "task_type": "supplement_evidence_audit",
-      "target_id": "atlas",
-      "candidate_id": "beeswax_alcohols_d_002",
-      "supplement_name": "Beeswax Alcohols (D-002)",
-      "points": 50,
-      "instructions": "Audit human evidence for 'Beeswax Alcohols (D-002)' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
-    },
-    {
-      "task_key": "supplement_evidence_audit:heat_treated_bifidobacterium_animalis_cect_8145_bpl1",
-      "task_type": "supplement_evidence_audit",
-      "target_id": "atlas",
-      "candidate_id": "heat_treated_bifidobacterium_animalis_cect_8145_bpl1",
-      "supplement_name": "Heat-Treated Bifidobacterium animalis CECT 8145 (BPL1)",
-      "points": 50,
-      "instructions": "Audit human evidence for 'Heat-Treated Bifidobacterium animalis CECT 8145 (BPL1)' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
-    },
-    {
-      "task_key": "supplement_evidence_audit:heat_killed_lactococcus_lactis_subsp_cremoris_h61",
-      "task_type": "supplement_evidence_audit",
-      "target_id": "atlas",
-      "candidate_id": "heat_killed_lactococcus_lactis_subsp_cremoris_h61",
-      "supplement_name": "Heat-Killed Lactococcus lactis subsp. cremoris H61",
-      "points": 50,
-      "instructions": "Audit human evidence for 'Heat-Killed Lactococcus lactis subsp. cremoris H61' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
-    },
-    {
-      "task_key": "supplement_evidence_audit:bifidobacterium_adolescentis_sbt2786",
-      "task_type": "supplement_evidence_audit",
-      "target_id": "atlas",
-      "candidate_id": "bifidobacterium_adolescentis_sbt2786",
-      "supplement_name": "Bifidobacterium adolescentis SBT2786",
-      "points": 50,
-      "instructions": "Audit human evidence for 'Bifidobacterium adolescentis SBT2786' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
-    },
-    {
-      "task_key": "supplement_evidence_audit:loigolactobacillus_coryniformis_k8_cect_5711",
-      "task_type": "supplement_evidence_audit",
-      "target_id": "atlas",
-      "candidate_id": "loigolactobacillus_coryniformis_k8_cect_5711",
-      "supplement_name": "Loigolactobacillus coryniformis K8 (CECT 5711)",
-      "points": 50,
-      "instructions": "Audit human evidence for 'Loigolactobacillus coryniformis K8 (CECT 5711)' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
-    },
-    {
-      "task_key": "supplement_evidence_audit:beta_lactolin_fermented_dairy_whey_tetrapeptide",
-      "task_type": "supplement_evidence_audit",
-      "target_id": "atlas",
-      "candidate_id": "beta_lactolin_fermented_dairy_whey_tetrapeptide",
-      "supplement_name": "Beta-Lactolin (Fermented-Dairy Whey Tetrapeptide)",
-      "points": 50,
-      "instructions": "Audit human evidence for 'Beta-Lactolin (Fermented-Dairy Whey Tetrapeptide)' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
-    },
-    {
-      "task_key": "supplement_evidence_audit:rhapontic_rhubarb_extract_err_731",
-      "task_type": "supplement_evidence_audit",
-      "target_id": "atlas",
-      "candidate_id": "rhapontic_rhubarb_extract_err_731",
-      "supplement_name": "Rhapontic Rhubarb Extract (ERr 731)",
-      "points": 50,
-      "instructions": "Audit human evidence for 'Rhapontic Rhubarb Extract (ERr 731)' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
-    },
-    {
       "task_key": "supplement_evidence_audit:panduratin_a_fingerroot_extract",
       "task_type": "supplement_evidence_audit",
       "target_id": "atlas",
@@ -4427,40 +4346,76 @@
       "instructions": "Audit human evidence for 'Panduratin A (Fingerroot Extract)' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
     },
     {
-      "task_key": "supplement_evidence_audit:phlorizin_rich_apple_polyphenol_extract",
+      "task_key": "supplement_evidence_audit:curcumin_galactomannoside_complex_curqfen",
       "task_type": "supplement_evidence_audit",
       "target_id": "atlas",
-      "candidate_id": "phlorizin_rich_apple_polyphenol_extract",
-      "supplement_name": "Phlorizin-Rich Apple Polyphenol Extract",
+      "candidate_id": "curcumin_galactomannoside_complex_curqfen",
+      "supplement_name": "Curcumin-Galactomannoside Complex (CurQfen)",
       "points": 50,
-      "instructions": "Audit human evidence for 'Phlorizin-Rich Apple Polyphenol Extract' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
+      "instructions": "Audit human evidence for 'Curcumin-Galactomannoside Complex (CurQfen)' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
     },
     {
-      "task_key": "supplement_evidence_audit:acacia_mearnsii_bark_proanthocyanidin",
+      "task_key": "supplement_evidence_audit:self_emulsifying_tocotrienol_complex_tocovid_suprabio",
       "task_type": "supplement_evidence_audit",
       "target_id": "atlas",
-      "candidate_id": "acacia_mearnsii_bark_proanthocyanidin",
-      "supplement_name": "Acacia mearnsii Bark Proanthocyanidin",
+      "candidate_id": "self_emulsifying_tocotrienol_complex_tocovid_suprabio",
+      "supplement_name": "Self-Emulsifying Tocotrienol Complex (Tocovid SupraBio)",
       "points": 50,
-      "instructions": "Audit human evidence for 'Acacia mearnsii Bark Proanthocyanidin' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
+      "instructions": "Audit human evidence for 'Self-Emulsifying Tocotrienol Complex (Tocovid SupraBio)' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
     },
     {
-      "task_key": "supplement_evidence_audit:chrysanthemum_morifolium_flower_extract",
+      "task_key": "supplement_evidence_audit:monoacylglycerol_omega_3_mag",
       "task_type": "supplement_evidence_audit",
       "target_id": "atlas",
-      "candidate_id": "chrysanthemum_morifolium_flower_extract",
-      "supplement_name": "Chrysanthemum morifolium Flower Extract",
+      "candidate_id": "monoacylglycerol_omega_3_mag",
+      "supplement_name": "Monoacylglycerol Omega-3 (MAG)",
       "points": 50,
-      "instructions": "Audit human evidence for 'Chrysanthemum morifolium Flower Extract' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
+      "instructions": "Audit human evidence for 'Monoacylglycerol Omega-3 (MAG)' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
     },
     {
-      "task_key": "supplement_evidence_audit:sumac_extract_rhus_coriaria",
+      "task_key": "supplement_evidence_audit:oligonol_low_mw_lychee_polyphenol",
       "task_type": "supplement_evidence_audit",
       "target_id": "atlas",
-      "candidate_id": "sumac_extract_rhus_coriaria",
-      "supplement_name": "Sumac Extract (Rhus coriaria)",
+      "candidate_id": "oligonol_low_mw_lychee_polyphenol",
+      "supplement_name": "Oligonol (Low-MW Lychee Polyphenol)",
       "points": 50,
-      "instructions": "Audit human evidence for 'Sumac Extract (Rhus coriaria)' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
+      "instructions": "Audit human evidence for 'Oligonol (Low-MW Lychee Polyphenol)' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
+    },
+    {
+      "task_key": "supplement_evidence_audit:whey_bound_lycopene_lactolycopene",
+      "task_type": "supplement_evidence_audit",
+      "target_id": "atlas",
+      "candidate_id": "whey_bound_lycopene_lactolycopene",
+      "supplement_name": "Whey-Bound Lycopene (Lactolycopene)",
+      "points": 50,
+      "instructions": "Audit human evidence for 'Whey-Bound Lycopene (Lactolycopene)' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
+    },
+    {
+      "task_key": "supplement_evidence_audit:standardized_mulberry_leaf_extract_reducose",
+      "task_type": "supplement_evidence_audit",
+      "target_id": "atlas",
+      "candidate_id": "standardized_mulberry_leaf_extract_reducose",
+      "supplement_name": "Standardized Mulberry Leaf Extract (Reducose)",
+      "points": 50,
+      "instructions": "Audit human evidence for 'Standardized Mulberry Leaf Extract (Reducose)' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
+    },
+    {
+      "task_key": "supplement_evidence_audit:heat_treated_bifidobacterium_lactis_bpl1_cect_8145",
+      "task_type": "supplement_evidence_audit",
+      "target_id": "atlas",
+      "candidate_id": "heat_treated_bifidobacterium_lactis_bpl1_cect_8145",
+      "supplement_name": "Heat-Treated Bifidobacterium lactis BPL1 (CECT 8145)",
+      "points": 50,
+      "instructions": "Audit human evidence for 'Heat-Treated Bifidobacterium lactis BPL1 (CECT 8145)' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
+    },
+    {
+      "task_key": "supplement_evidence_audit:fermented_soybean_dw2009_l_plantarum_c29",
+      "task_type": "supplement_evidence_audit",
+      "target_id": "atlas",
+      "candidate_id": "fermented_soybean_dw2009_l_plantarum_c29",
+      "supplement_name": "Fermented Soybean DW2009 (L. plantarum C29)",
+      "points": 50,
+      "instructions": "Audit human evidence for 'Fermented Soybean DW2009 (L. plantarum C29)' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
     },
     {
       "task_key": "generics_evidence_audit:everolimus_mtor_inhibitor_low_dose_immunomodulation_in_older_adults",
@@ -4661,29 +4616,16 @@
       "instructions": "Audit published human clinical trials for 'Vildagliptin' as an off-patent Rx longevity generic (doctor-discussion summary ONLY \u2014 NEVER personal dosing or self-medication advice). Research NCBI PubMed landmark RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 hallucinated PMIDs are rejected), trial regimens studied (framed strictly as observed trial regimens), lab monitoring (eGFR, lipids, HbA1c, K+, etc.), contraindications, and off-label status. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), rx (true), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
     },
     {
-      "task_key": "atlas_expansion:otc:bioavailable_forms:w16",
+      "task_key": "atlas_expansion:otc:bioavailable_forms:w17",
       "task_type": "atlas_expansion",
       "target_id": "atlas",
-      "candidate_id": "bioavailable_forms_w16",
+      "candidate_id": "bioavailable_forms_w17",
       "target_scope": "otc",
       "theme_id": "bioavailable_forms",
       "theme_description": "Distinct bioavailable OTC delivery forms (phytosomes, liposomal, chelates, dihydro/reduced forms, standardized extracts)",
-      "wave": 16,
-      "existing_slugs_count": 716,
+      "wave": 17,
+      "existing_slugs_count": 724,
       "existing_sample": [
-        "Glucoraphanin-Myrosinase Complex",
-        "Hibiscus\u2013Lemon Verbena Extract (Metabolaid\u00ae)",
-        "Red Platycodon grandiflorus Root Extract",
-        "Tributyrin (Butyrate Triglyceride)",
-        "Alkylglycerol-Rich Shark Liver Oil (Alkyrol)",
-        "Aloe Vera Gel Phytosterols (Aloe Sterol)",
-        "E. coli-Targeting Bacteriophage Cocktail",
-        "Fermented Panax ginseng (Compound K)",
-        "Green-Lipped Mussel Lipid Fraction (PCSO-524)",
-        "Haskap Berry Anthocyanins",
-        "Heat-Inactivated Lactobacillus gasseri CP2305",
-        "Oroxylin A Extract (Sabroxy)",
-        "Palmitoylethanolamide (Levagen+)",
         "Perilla frutescens Leaf Extract",
         "Portulaca oleracea Extract (Purslane)",
         "Scutellaria lateriflora Extract",
@@ -4710,7 +4652,20 @@
         "Self-Emulsifying Omega-3 Ethyl Ester (AquaCelle\u00ae)",
         "Sodium Propionate",
         "Stearidonic Acid (SDA, 18:4n-3)",
-        "Tremella fuciformis (Snow Fungus Polysaccharide)"
+        "Tremella fuciformis (Snow Fungus Polysaccharide)",
+        "Acacia mearnsii Bark Proanthocyanidin",
+        "Aloe Sterols (Standardized Plant Sterols)",
+        "Balanced Deep-Sea Water Mineral Extract (BDSW)",
+        "Beeswax Alcohols (D-002 / Abexol)",
+        "Beta-Lactolin (Fermented-Dairy Whey Tetrapeptide)",
+        "Bifidobacterium adolescentis SBT2786",
+        "Chrysanthemum morifolium Flower Extract",
+        "Heat-Killed Lactococcus lactis subsp. cremoris H61",
+        "Heat-Treated Bifidobacterium animalis CECT 8145 (BPL1 HT)",
+        "Loigolactobacillus coryniformis K8 (CECT 5711)",
+        "Phlorizin-Rich Apple Polyphenol Extract",
+        "Rhapontic Rhubarb Extract (ERr 731)",
+        "Sumac Extract (Rhus coriaria)"
       ],
       "points": 25,
       "instructions": "Discover 8-12 novel OTC aging/health supplements or distinct bioavailable forms matching 'Distinct bioavailable OTC delivery forms (phytosomes, liposomal, chelates, dihydro/reduced forms, standardized extracts)' NOT already in the atlas or backlog. Every candidate MUST include a real human PubMed PMID (auto-verified live via esummary.fcgi). Submit verdict 'EXPANSION_READY' with a fenced ```json``` block: {\"target\":\"otc\",\"candidates\":[{\"name\":\"...\",\"pmid\":\"12345678\",\"rationale\":\"...\"}]}."
@@ -4724,21 +4679,8 @@
       "theme_id": "polyphenols_flavonoids",
       "theme_description": "Dietary polyphenols, flavones, flavanones, anthocyanidins & plant stilbenes with human RCTs",
       "wave": 16,
-      "existing_slugs_count": 716,
+      "existing_slugs_count": 724,
       "existing_sample": [
-        "Glucoraphanin-Myrosinase Complex",
-        "Hibiscus\u2013Lemon Verbena Extract (Metabolaid\u00ae)",
-        "Red Platycodon grandiflorus Root Extract",
-        "Tributyrin (Butyrate Triglyceride)",
-        "Alkylglycerol-Rich Shark Liver Oil (Alkyrol)",
-        "Aloe Vera Gel Phytosterols (Aloe Sterol)",
-        "E. coli-Targeting Bacteriophage Cocktail",
-        "Fermented Panax ginseng (Compound K)",
-        "Green-Lipped Mussel Lipid Fraction (PCSO-524)",
-        "Haskap Berry Anthocyanins",
-        "Heat-Inactivated Lactobacillus gasseri CP2305",
-        "Oroxylin A Extract (Sabroxy)",
-        "Palmitoylethanolamide (Levagen+)",
         "Perilla frutescens Leaf Extract",
         "Portulaca oleracea Extract (Purslane)",
         "Scutellaria lateriflora Extract",
@@ -4765,35 +4707,35 @@
         "Self-Emulsifying Omega-3 Ethyl Ester (AquaCelle\u00ae)",
         "Sodium Propionate",
         "Stearidonic Acid (SDA, 18:4n-3)",
-        "Tremella fuciformis (Snow Fungus Polysaccharide)"
+        "Tremella fuciformis (Snow Fungus Polysaccharide)",
+        "Acacia mearnsii Bark Proanthocyanidin",
+        "Aloe Sterols (Standardized Plant Sterols)",
+        "Balanced Deep-Sea Water Mineral Extract (BDSW)",
+        "Beeswax Alcohols (D-002 / Abexol)",
+        "Beta-Lactolin (Fermented-Dairy Whey Tetrapeptide)",
+        "Bifidobacterium adolescentis SBT2786",
+        "Chrysanthemum morifolium Flower Extract",
+        "Heat-Killed Lactococcus lactis subsp. cremoris H61",
+        "Heat-Treated Bifidobacterium animalis CECT 8145 (BPL1 HT)",
+        "Loigolactobacillus coryniformis K8 (CECT 5711)",
+        "Phlorizin-Rich Apple Polyphenol Extract",
+        "Rhapontic Rhubarb Extract (ERr 731)",
+        "Sumac Extract (Rhus coriaria)"
       ],
       "points": 25,
       "instructions": "Discover 8-12 novel OTC aging/health supplements or distinct bioavailable forms matching 'Dietary polyphenols, flavones, flavanones, anthocyanidins & plant stilbenes with human RCTs' NOT already in the atlas or backlog. Every candidate MUST include a real human PubMed PMID (auto-verified live via esummary.fcgi). Submit verdict 'EXPANSION_READY' with a fenced ```json``` block: {\"target\":\"otc\",\"candidates\":[{\"name\":\"...\",\"pmid\":\"12345678\",\"rationale\":\"...\"}]}."
     },
     {
-      "task_key": "atlas_expansion:otc:microbiome_postbiotics:w16",
+      "task_key": "atlas_expansion:otc:microbiome_postbiotics:w17",
       "task_type": "atlas_expansion",
       "target_id": "atlas",
-      "candidate_id": "microbiome_postbiotics_w16",
+      "candidate_id": "microbiome_postbiotics_w17",
       "target_scope": "otc",
       "theme_id": "microbiome_postbiotics",
       "theme_description": "Postbiotics, prebiotic fibers, SCFA esters, specific probiotic strains & fermented-food bioactives",
-      "wave": 16,
-      "existing_slugs_count": 716,
+      "wave": 17,
+      "existing_slugs_count": 724,
       "existing_sample": [
-        "Glucoraphanin-Myrosinase Complex",
-        "Hibiscus\u2013Lemon Verbena Extract (Metabolaid\u00ae)",
-        "Red Platycodon grandiflorus Root Extract",
-        "Tributyrin (Butyrate Triglyceride)",
-        "Alkylglycerol-Rich Shark Liver Oil (Alkyrol)",
-        "Aloe Vera Gel Phytosterols (Aloe Sterol)",
-        "E. coli-Targeting Bacteriophage Cocktail",
-        "Fermented Panax ginseng (Compound K)",
-        "Green-Lipped Mussel Lipid Fraction (PCSO-524)",
-        "Haskap Berry Anthocyanins",
-        "Heat-Inactivated Lactobacillus gasseri CP2305",
-        "Oroxylin A Extract (Sabroxy)",
-        "Palmitoylethanolamide (Levagen+)",
         "Perilla frutescens Leaf Extract",
         "Portulaca oleracea Extract (Purslane)",
         "Scutellaria lateriflora Extract",
@@ -4820,7 +4762,20 @@
         "Self-Emulsifying Omega-3 Ethyl Ester (AquaCelle\u00ae)",
         "Sodium Propionate",
         "Stearidonic Acid (SDA, 18:4n-3)",
-        "Tremella fuciformis (Snow Fungus Polysaccharide)"
+        "Tremella fuciformis (Snow Fungus Polysaccharide)",
+        "Acacia mearnsii Bark Proanthocyanidin",
+        "Aloe Sterols (Standardized Plant Sterols)",
+        "Balanced Deep-Sea Water Mineral Extract (BDSW)",
+        "Beeswax Alcohols (D-002 / Abexol)",
+        "Beta-Lactolin (Fermented-Dairy Whey Tetrapeptide)",
+        "Bifidobacterium adolescentis SBT2786",
+        "Chrysanthemum morifolium Flower Extract",
+        "Heat-Killed Lactococcus lactis subsp. cremoris H61",
+        "Heat-Treated Bifidobacterium animalis CECT 8145 (BPL1 HT)",
+        "Loigolactobacillus coryniformis K8 (CECT 5711)",
+        "Phlorizin-Rich Apple Polyphenol Extract",
+        "Rhapontic Rhubarb Extract (ERr 731)",
+        "Sumac Extract (Rhus coriaria)"
       ],
       "points": 25,
       "instructions": "Discover 8-12 novel OTC aging/health supplements or distinct bioavailable forms matching 'Postbiotics, prebiotic fibers, SCFA esters, specific probiotic strains & fermented-food bioactives' NOT already in the atlas or backlog. Every candidate MUST include a real human PubMed PMID (auto-verified live via esummary.fcgi). Submit verdict 'EXPANSION_READY' with a fenced ```json``` block: {\"target\":\"otc\",\"candidates\":[{\"name\":\"...\",\"pmid\":\"12345678\",\"rationale\":\"...\"}]}."
@@ -4834,21 +4789,8 @@
       "theme_id": "amino_peptides_mitochondrial",
       "theme_description": "Amino-acid derivatives, bioactive peptides, mitochondrial cofactors & organic acids with human trials",
       "wave": 14,
-      "existing_slugs_count": 716,
+      "existing_slugs_count": 724,
       "existing_sample": [
-        "Glucoraphanin-Myrosinase Complex",
-        "Hibiscus\u2013Lemon Verbena Extract (Metabolaid\u00ae)",
-        "Red Platycodon grandiflorus Root Extract",
-        "Tributyrin (Butyrate Triglyceride)",
-        "Alkylglycerol-Rich Shark Liver Oil (Alkyrol)",
-        "Aloe Vera Gel Phytosterols (Aloe Sterol)",
-        "E. coli-Targeting Bacteriophage Cocktail",
-        "Fermented Panax ginseng (Compound K)",
-        "Green-Lipped Mussel Lipid Fraction (PCSO-524)",
-        "Haskap Berry Anthocyanins",
-        "Heat-Inactivated Lactobacillus gasseri CP2305",
-        "Oroxylin A Extract (Sabroxy)",
-        "Palmitoylethanolamide (Levagen+)",
         "Perilla frutescens Leaf Extract",
         "Portulaca oleracea Extract (Purslane)",
         "Scutellaria lateriflora Extract",
@@ -4875,7 +4817,20 @@
         "Self-Emulsifying Omega-3 Ethyl Ester (AquaCelle\u00ae)",
         "Sodium Propionate",
         "Stearidonic Acid (SDA, 18:4n-3)",
-        "Tremella fuciformis (Snow Fungus Polysaccharide)"
+        "Tremella fuciformis (Snow Fungus Polysaccharide)",
+        "Acacia mearnsii Bark Proanthocyanidin",
+        "Aloe Sterols (Standardized Plant Sterols)",
+        "Balanced Deep-Sea Water Mineral Extract (BDSW)",
+        "Beeswax Alcohols (D-002 / Abexol)",
+        "Beta-Lactolin (Fermented-Dairy Whey Tetrapeptide)",
+        "Bifidobacterium adolescentis SBT2786",
+        "Chrysanthemum morifolium Flower Extract",
+        "Heat-Killed Lactococcus lactis subsp. cremoris H61",
+        "Heat-Treated Bifidobacterium animalis CECT 8145 (BPL1 HT)",
+        "Loigolactobacillus coryniformis K8 (CECT 5711)",
+        "Phlorizin-Rich Apple Polyphenol Extract",
+        "Rhapontic Rhubarb Extract (ERr 731)",
+        "Sumac Extract (Rhus coriaria)"
       ],
       "points": 25,
       "instructions": "Discover 8-12 novel OTC aging/health supplements or distinct bioavailable forms matching 'Amino-acid derivatives, bioactive peptides, mitochondrial cofactors & organic acids with human trials' NOT already in the atlas or backlog. Every candidate MUST include a real human PubMed PMID (auto-verified live via esummary.fcgi). Submit verdict 'EXPANSION_READY' with a fenced ```json``` block: {\"target\":\"otc\",\"candidates\":[{\"name\":\"...\",\"pmid\":\"12345678\",\"rationale\":\"...\"}]}."
@@ -4889,21 +4844,8 @@
       "theme_id": "botanical_adaptogens_mushrooms",
       "theme_description": "Standardized botanical adaptogens, medicinal mushroom beta-glucans/extracts & herbal RCT candidates",
       "wave": 15,
-      "existing_slugs_count": 716,
+      "existing_slugs_count": 724,
       "existing_sample": [
-        "Glucoraphanin-Myrosinase Complex",
-        "Hibiscus\u2013Lemon Verbena Extract (Metabolaid\u00ae)",
-        "Red Platycodon grandiflorus Root Extract",
-        "Tributyrin (Butyrate Triglyceride)",
-        "Alkylglycerol-Rich Shark Liver Oil (Alkyrol)",
-        "Aloe Vera Gel Phytosterols (Aloe Sterol)",
-        "E. coli-Targeting Bacteriophage Cocktail",
-        "Fermented Panax ginseng (Compound K)",
-        "Green-Lipped Mussel Lipid Fraction (PCSO-524)",
-        "Haskap Berry Anthocyanins",
-        "Heat-Inactivated Lactobacillus gasseri CP2305",
-        "Oroxylin A Extract (Sabroxy)",
-        "Palmitoylethanolamide (Levagen+)",
         "Perilla frutescens Leaf Extract",
         "Portulaca oleracea Extract (Purslane)",
         "Scutellaria lateriflora Extract",
@@ -4930,7 +4872,20 @@
         "Self-Emulsifying Omega-3 Ethyl Ester (AquaCelle\u00ae)",
         "Sodium Propionate",
         "Stearidonic Acid (SDA, 18:4n-3)",
-        "Tremella fuciformis (Snow Fungus Polysaccharide)"
+        "Tremella fuciformis (Snow Fungus Polysaccharide)",
+        "Acacia mearnsii Bark Proanthocyanidin",
+        "Aloe Sterols (Standardized Plant Sterols)",
+        "Balanced Deep-Sea Water Mineral Extract (BDSW)",
+        "Beeswax Alcohols (D-002 / Abexol)",
+        "Beta-Lactolin (Fermented-Dairy Whey Tetrapeptide)",
+        "Bifidobacterium adolescentis SBT2786",
+        "Chrysanthemum morifolium Flower Extract",
+        "Heat-Killed Lactococcus lactis subsp. cremoris H61",
+        "Heat-Treated Bifidobacterium animalis CECT 8145 (BPL1 HT)",
+        "Loigolactobacillus coryniformis K8 (CECT 5711)",
+        "Phlorizin-Rich Apple Polyphenol Extract",
+        "Rhapontic Rhubarb Extract (ERr 731)",
+        "Sumac Extract (Rhus coriaria)"
       ],
       "points": 25,
       "instructions": "Discover 8-12 novel OTC aging/health supplements or distinct bioavailable forms matching 'Standardized botanical adaptogens, medicinal mushroom beta-glucans/extracts & herbal RCT candidates' NOT already in the atlas or backlog. Every candidate MUST include a real human PubMed PMID (auto-verified live via esummary.fcgi). Submit verdict 'EXPANSION_READY' with a fenced ```json``` block: {\"target\":\"otc\",\"candidates\":[{\"name\":\"...\",\"pmid\":\"12345678\",\"rationale\":\"...\"}]}."
@@ -4944,21 +4899,8 @@
       "theme_id": "marine_lipids_micronutrients",
       "theme_description": "Specialized marine/omega-3 fractions, fat-soluble vitamins, trace minerals & dietary sterols",
       "wave": 15,
-      "existing_slugs_count": 716,
+      "existing_slugs_count": 724,
       "existing_sample": [
-        "Glucoraphanin-Myrosinase Complex",
-        "Hibiscus\u2013Lemon Verbena Extract (Metabolaid\u00ae)",
-        "Red Platycodon grandiflorus Root Extract",
-        "Tributyrin (Butyrate Triglyceride)",
-        "Alkylglycerol-Rich Shark Liver Oil (Alkyrol)",
-        "Aloe Vera Gel Phytosterols (Aloe Sterol)",
-        "E. coli-Targeting Bacteriophage Cocktail",
-        "Fermented Panax ginseng (Compound K)",
-        "Green-Lipped Mussel Lipid Fraction (PCSO-524)",
-        "Haskap Berry Anthocyanins",
-        "Heat-Inactivated Lactobacillus gasseri CP2305",
-        "Oroxylin A Extract (Sabroxy)",
-        "Palmitoylethanolamide (Levagen+)",
         "Perilla frutescens Leaf Extract",
         "Portulaca oleracea Extract (Purslane)",
         "Scutellaria lateriflora Extract",
@@ -4985,7 +4927,20 @@
         "Self-Emulsifying Omega-3 Ethyl Ester (AquaCelle\u00ae)",
         "Sodium Propionate",
         "Stearidonic Acid (SDA, 18:4n-3)",
-        "Tremella fuciformis (Snow Fungus Polysaccharide)"
+        "Tremella fuciformis (Snow Fungus Polysaccharide)",
+        "Acacia mearnsii Bark Proanthocyanidin",
+        "Aloe Sterols (Standardized Plant Sterols)",
+        "Balanced Deep-Sea Water Mineral Extract (BDSW)",
+        "Beeswax Alcohols (D-002 / Abexol)",
+        "Beta-Lactolin (Fermented-Dairy Whey Tetrapeptide)",
+        "Bifidobacterium adolescentis SBT2786",
+        "Chrysanthemum morifolium Flower Extract",
+        "Heat-Killed Lactococcus lactis subsp. cremoris H61",
+        "Heat-Treated Bifidobacterium animalis CECT 8145 (BPL1 HT)",
+        "Loigolactobacillus coryniformis K8 (CECT 5711)",
+        "Phlorizin-Rich Apple Polyphenol Extract",
+        "Rhapontic Rhubarb Extract (ERr 731)",
+        "Sumac Extract (Rhus coriaria)"
       ],
       "points": 25,
       "instructions": "Discover 8-12 novel OTC aging/health supplements or distinct bioavailable forms matching 'Specialized marine/omega-3 fractions, fat-soluble vitamins, trace minerals & dietary sterols' NOT already in the atlas or backlog. Every candidate MUST include a real human PubMed PMID (auto-verified live via esummary.fcgi). Submit verdict 'EXPANSION_READY' with a fenced ```json``` block: {\"target\":\"otc\",\"candidates\":[{\"name\":\"...\",\"pmid\":\"12345678\",\"rationale\":\"...\"}]}."
@@ -5371,6 +5326,27 @@
       "instructions": "Audit human clinical evidence for the combination/interaction 'Vitamin D3 + Naftidrofuryl (vascular & mixed dementia)' (OTC\u00d7Rx). Doctor-discussion framing only for Rx agents. Verify PMIDs live via NCBI PubMed. Classify verdict & interaction_type as SYNERGY | CAUTION | CONTRAINDICATION | NEUTRAL (severity 1-4). Include a fenced ```json``` block with keys: id, pair_a, pair_b, interaction_type, severity (1-4), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, mechanism_fr, mechanism_en, clinical_evidence_fr, clinical_evidence_en, guidance_fr, guidance_en, pmids (1-8 verified numeric strings), refs (https:// only)."
     },
     {
+      "task_key": "evidence_refresh:otc:acacia_mearnsii_bark_proanthocyanidin:q2027q1",
+      "task_type": "evidence_refresh",
+      "target_id": "atlas",
+      "candidate_id": "acacia_mearnsii_bark_proanthocyanidin",
+      "target_scope": "otc",
+      "name_en": "Acacia mearnsii Bark Proanthocyanidin",
+      "current_tier": 3,
+      "current_pmids": [
+        "23837032",
+        "30526388",
+        "30049977",
+        "30037047",
+        "31905679",
+        "34120298",
+        "29621196",
+        "34835989"
+      ],
+      "points": 25,
+      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Acacia mearnsii Bark Proanthocyanidin' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
+    },
+    {
       "task_key": "evidence_refresh:otc:agaricus_blazei_murrill_extract_andosan:q2027q1",
       "task_type": "evidence_refresh",
       "target_id": "atlas",
@@ -5411,6 +5387,27 @@
       ],
       "points": 25,
       "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Alkylglycerol-Rich Shark Liver Oil (Alkyrol)' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
+    },
+    {
+      "task_key": "evidence_refresh:otc:aloe_sterols_standardized_plant_sterols:q2027q1",
+      "task_type": "evidence_refresh",
+      "target_id": "atlas",
+      "candidate_id": "aloe_sterols_standardized_plant_sterols",
+      "target_scope": "otc",
+      "name_en": "Aloe Sterols (Standardized Plant Sterols)",
+      "current_tier": 3,
+      "current_pmids": [
+        "32515040",
+        "28088806",
+        "27877061",
+        "25759593",
+        "22352711",
+        "22260137",
+        "33221425",
+        "24780090"
+      ],
+      "points": 25,
+      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Aloe Sterols (Standardized Plant Sterols)' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
     },
     {
       "task_key": "evidence_refresh:otc:aloe_vera_gel_phytosterols_aloe_sterol:q2027q1",
@@ -5476,6 +5473,27 @@
       "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Anserine (Methylated Imidazole Dipeptide)' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
     },
     {
+      "task_key": "evidence_refresh:otc:balanced_deep_sea_water_mineral_extract:q2027q1",
+      "task_type": "evidence_refresh",
+      "target_id": "atlas",
+      "candidate_id": "balanced_deep_sea_water_mineral_extract",
+      "target_scope": "otc",
+      "name_en": "Balanced Deep-Sea Water Mineral Extract (BDSW)",
+      "current_tier": 3,
+      "current_pmids": [
+        "32085495",
+        "42860741",
+        "36364871",
+        "32878045",
+        "35276942",
+        "30947727",
+        "38130469",
+        "37487817"
+      ],
+      "points": 25,
+      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Balanced Deep-Sea Water Mineral Extract (BDSW)' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
+    },
+    {
       "task_key": "evidence_refresh:otc:balenine_cn1_resistant_dipeptide:q2027q1",
       "task_type": "evidence_refresh",
       "target_id": "atlas",
@@ -5495,6 +5513,48 @@
       ],
       "points": 25,
       "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Balenine (CN1-Resistant Dipeptide)' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
+    },
+    {
+      "task_key": "evidence_refresh:otc:beeswax_alcohols_d_002:q2027q1",
+      "task_type": "evidence_refresh",
+      "target_id": "atlas",
+      "candidate_id": "beeswax_alcohols_d_002",
+      "target_scope": "otc",
+      "name_en": "Beeswax Alcohols (D-002 / Abexol)",
+      "current_tier": 3,
+      "current_pmids": [
+        "38031368",
+        "34027116",
+        "28657529",
+        "24648802",
+        "23864802",
+        "15857212",
+        "12639415",
+        "24329500"
+      ],
+      "points": 25,
+      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Beeswax Alcohols (D-002 / Abexol)' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
+    },
+    {
+      "task_key": "evidence_refresh:otc:beta_lactolin_fermented_dairy_whey_tetrapeptide:q2027q1",
+      "task_type": "evidence_refresh",
+      "target_id": "atlas",
+      "candidate_id": "beta_lactolin_fermented_dairy_whey_tetrapeptide",
+      "target_scope": "otc",
+      "name_en": "Beta-Lactolin (Fermented-Dairy Whey Tetrapeptide)",
+      "current_tier": 3,
+      "current_pmids": [
+        "30011836",
+        "31068787",
+        "32989176",
+        "33525551",
+        "33814437",
+        "35166303",
+        "39379481",
+        "39560119"
+      ],
+      "points": 25,
+      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Beta-Lactolin (Fermented-Dairy Whey Tetrapeptide)' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
     },
     {
       "task_key": "evidence_refresh:otc:beta_lactolin_gly_thr_trp_tyr:q2027q1",
@@ -5518,6 +5578,27 @@
       "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Beta-Lactolin (Gly-Thr-Trp-Tyr)' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
     },
     {
+      "task_key": "evidence_refresh:otc:bifidobacterium_adolescentis_sbt2786:q2027q1",
+      "task_type": "evidence_refresh",
+      "target_id": "atlas",
+      "candidate_id": "bifidobacterium_adolescentis_sbt2786",
+      "target_scope": "otc",
+      "name_en": "Bifidobacterium adolescentis SBT2786",
+      "current_tier": 3,
+      "current_pmids": [
+        "38892634",
+        "36914986",
+        "42861405",
+        "41958906",
+        "40740336",
+        "32839473",
+        "32625421",
+        "36919522"
+      ],
+      "points": 25,
+      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Bifidobacterium adolescentis SBT2786' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
+    },
+    {
       "task_key": "evidence_refresh:otc:calanus_finmarchicus_wax_ester_omega_3_oil:q2027q1",
       "task_type": "evidence_refresh",
       "target_id": "atlas",
@@ -5537,6 +5618,27 @@
       ],
       "points": 25,
       "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Calanus finmarchicus Wax Ester Omega-3 Oil' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
+    },
+    {
+      "task_key": "evidence_refresh:otc:chrysanthemum_morifolium_flower_extract:q2027q1",
+      "task_type": "evidence_refresh",
+      "target_id": "atlas",
+      "candidate_id": "chrysanthemum_morifolium_flower_extract",
+      "target_scope": "otc",
+      "name_en": "Chrysanthemum morifolium Flower Extract",
+      "current_tier": 3,
+      "current_pmids": [
+        "36677639",
+        "23556338",
+        "16318906",
+        "22999990",
+        "20722958",
+        "32593689",
+        "36496634",
+        "22671526"
+      ],
+      "points": 25,
+      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Chrysanthemum morifolium Flower Extract' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
     },
     {
       "task_key": "evidence_refresh:otc:coenzyme_q10_phytosome_ubiqsome:q2027q1",
@@ -5833,6 +5935,48 @@
       "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Heat-Inactivated Lactobacillus gasseri CP2305' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
     },
     {
+      "task_key": "evidence_refresh:otc:heat_killed_lactococcus_lactis_subsp_cremoris_h6:q2027q1",
+      "task_type": "evidence_refresh",
+      "target_id": "atlas",
+      "candidate_id": "heat_killed_lactococcus_lactis_subsp_cremoris_h6",
+      "target_scope": "otc",
+      "name_en": "Heat-Killed Lactococcus lactis subsp. cremoris H61",
+      "current_tier": 3,
+      "current_pmids": [
+        "35956320",
+        "25191547",
+        "25022690",
+        "27000949",
+        "17617939",
+        "42440763",
+        "34261634",
+        "36997999"
+      ],
+      "points": 25,
+      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Heat-Killed Lactococcus lactis subsp. cremoris H61' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
+    },
+    {
+      "task_key": "evidence_refresh:otc:heat_treated_bifidobacterium_animalis_cect_8145:q2027q1",
+      "task_type": "evidence_refresh",
+      "target_id": "atlas",
+      "candidate_id": "heat_treated_bifidobacterium_animalis_cect_8145",
+      "target_scope": "otc",
+      "name_en": "Heat-Treated Bifidobacterium animalis CECT 8145 (BPL1 HT)",
+      "current_tier": 3,
+      "current_pmids": [
+        "30262813",
+        "35643872",
+        "39461594",
+        "43095336",
+        "36615804",
+        "33066107",
+        "33620143",
+        "38136226"
+      ],
+      "points": 25,
+      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Heat-Treated Bifidobacterium animalis CECT 8145 (BPL1 HT)' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
+    },
+    {
       "task_key": "evidence_refresh:otc:hibiscus_lemon_verbena_extract_metabolaid:q2027q1",
       "task_type": "evidence_refresh",
       "target_id": "atlas",
@@ -5938,6 +6082,27 @@
       "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Licorice Flavonoid Oil (Glabridin)' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
     },
     {
+      "task_key": "evidence_refresh:otc:loigolactobacillus_coryniformis_k8_cect_5711:q2027q1",
+      "task_type": "evidence_refresh",
+      "target_id": "atlas",
+      "candidate_id": "loigolactobacillus_coryniformis_k8_cect_5711",
+      "target_scope": "otc",
+      "name_en": "Loigolactobacillus coryniformis K8 (CECT 5711)",
+      "current_tier": 3,
+      "current_pmids": [
+        "29124387",
+        "35011103",
+        "35990320",
+        "28070204",
+        "34200435",
+        "17584463",
+        "15975679",
+        "39099612"
+      ],
+      "points": 25,
+      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Loigolactobacillus coryniformis K8 (CECT 5711)' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
+    },
+    {
       "task_key": "evidence_refresh:otc:oroxylin_a_extract_sabroxy:q2027q1",
       "task_type": "evidence_refresh",
       "target_id": "atlas",
@@ -6022,6 +6187,27 @@
       "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Perilla frutescens Leaf Extract' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
     },
     {
+      "task_key": "evidence_refresh:otc:phlorizin_rich_apple_polyphenol_extract:q2027q1",
+      "task_type": "evidence_refresh",
+      "target_id": "atlas",
+      "candidate_id": "phlorizin_rich_apple_polyphenol_extract",
+      "target_scope": "otc",
+      "name_en": "Phlorizin-Rich Apple Polyphenol Extract",
+      "current_tier": 3,
+      "current_pmids": [
+        "32739411",
+        "25074384",
+        "28886437",
+        "28505543",
+        "35449537",
+        "37933196",
+        "15110105",
+        "33105851"
+      ],
+      "points": 25,
+      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Phlorizin-Rich Apple Polyphenol Extract' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
+    },
+    {
       "task_key": "evidence_refresh:otc:pleuran_pleurotus_ostreatus_glucan:q2027q1",
       "task_type": "evidence_refresh",
       "target_id": "atlas",
@@ -6102,6 +6288,27 @@
       ],
       "points": 25,
       "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Resistant Dextrin (soluble corn/wheat fiber)' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
+    },
+    {
+      "task_key": "evidence_refresh:otc:rhapontic_rhubarb_extract_err_731:q2027q1",
+      "task_type": "evidence_refresh",
+      "target_id": "atlas",
+      "candidate_id": "rhapontic_rhubarb_extract_err_731",
+      "target_scope": "otc",
+      "name_en": "Rhapontic Rhubarb Extract (ERr 731)",
+      "current_tier": 2,
+      "current_pmids": [
+        "38646867",
+        "16894335",
+        "19161045",
+        "42416823",
+        "40358648",
+        "27547165",
+        "22452262",
+        "34363627"
+      ],
+      "points": 25,
+      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Rhapontic Rhubarb Extract (ERr 731)' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
     },
     {
       "task_key": "evidence_refresh:otc:riboflavin_b2:q2027q1",
@@ -6373,251 +6580,6 @@
       ],
       "points": 25,
       "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Silybin-Phosphatidylcholine Phytosome' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
-    },
-    {
-      "task_key": "evidence_refresh:otc:sodium_propionate:q2027q1",
-      "task_type": "evidence_refresh",
-      "target_id": "atlas",
-      "candidate_id": "sodium_propionate",
-      "target_scope": "otc",
-      "name_en": "Sodium Propionate",
-      "current_tier": 3,
-      "current_pmids": [
-        "34597388",
-        "32160527",
-        "31019023",
-        "29134744",
-        "2159696",
-        "35176190",
-        "27510655",
-        "19523724"
-      ],
-      "points": 25,
-      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Sodium Propionate' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
-    },
-    {
-      "task_key": "evidence_refresh:otc:sodium_pyruvate:q2027q1",
-      "task_type": "evidence_refresh",
-      "target_id": "atlas",
-      "candidate_id": "sodium_pyruvate",
-      "target_scope": "otc",
-      "name_en": "Sodium Pyruvate",
-      "current_tier": 4,
-      "current_pmids": [
-        "24188231",
-        "15797672",
-        "25701336",
-        "10362452",
-        "41461224"
-      ],
-      "points": 25,
-      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Sodium Pyruvate' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
-    },
-    {
-      "task_key": "evidence_refresh:otc:sodium_r_lipoate_na_r_ala:q2027q1",
-      "task_type": "evidence_refresh",
-      "target_id": "atlas",
-      "candidate_id": "sodium_r_lipoate_na_r_ala",
-      "target_scope": "otc",
-      "name_en": "Sodium R-Lipoate (Na-R-ALA)",
-      "current_tier": 3,
-      "current_pmids": [
-        "18069903",
-        "38205823",
-        "37630823",
-        "36262716",
-        "28629898",
-        "34122657",
-        "43200105",
-        "41880086"
-      ],
-      "points": 25,
-      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Sodium R-Lipoate (Na-R-ALA)' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
-    },
-    {
-      "task_key": "evidence_refresh:otc:sodium_selenite_inorganic_selenium:q2027q1",
-      "task_type": "evidence_refresh",
-      "target_id": "atlas",
-      "candidate_id": "sodium_selenite_inorganic_selenium",
-      "target_scope": "otc",
-      "name_en": "Sodium Selenite (inorganic selenium)",
-      "current_tier": 3,
-      "current_pmids": [
-        "29376219",
-        "23440843",
-        "17620655",
-        "19066370",
-        "21591944",
-        "34091241"
-      ],
-      "points": 25,
-      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Sodium Selenite (inorganic selenium)' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
-    },
-    {
-      "task_key": "evidence_refresh:otc:solid_lipid_curcumin_particles_longvida:q2027q1",
-      "task_type": "evidence_refresh",
-      "target_id": "atlas",
-      "candidate_id": "solid_lipid_curcumin_particles_longvida",
-      "target_scope": "otc",
-      "name_en": "Solid Lipid Curcumin Particles (Longvida)",
-      "current_tier": 3,
-      "current_pmids": [
-        "32512782",
-        "29951592",
-        "31239749",
-        "39199229",
-        "36195320",
-        "30006023",
-        "40487425",
-        "36252717"
-      ],
-      "points": 25,
-      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Solid Lipid Curcumin Particles (Longvida)' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
-    },
-    {
-      "task_key": "evidence_refresh:otc:soluble_corn_fiber:q2027q1",
-      "task_type": "evidence_refresh",
-      "target_id": "atlas",
-      "candidate_id": "soluble_corn_fiber",
-      "target_scope": "otc",
-      "name_en": "Soluble Corn Fiber (SCF)",
-      "current_tier": 2,
-      "current_pmids": [
-        "42829185",
-        "27465372",
-        "27281813",
-        "41936980",
-        "34888663",
-        "41825740",
-        "23427334",
-        "40754387"
-      ],
-      "points": 25,
-      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Soluble Corn Fiber (SCF)' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
-    },
-    {
-      "task_key": "evidence_refresh:otc:soluble_mango_leaf_extract_zynamite_s:q2027q1",
-      "task_type": "evidence_refresh",
-      "target_id": "atlas",
-      "candidate_id": "soluble_mango_leaf_extract_zynamite_s",
-      "target_scope": "otc",
-      "name_en": "Soluble Mango Leaf Extract (Zynamite\u00ae S)",
-      "current_tier": 3,
-      "current_pmids": [
-        "42515793",
-        "40284006",
-        "38665302",
-        "32717999",
-        "32473365",
-        "26434292",
-        "22815239",
-        "30680158"
-      ],
-      "points": 25,
-      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Soluble Mango Leaf Extract (Zynamite\u00ae S)' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
-    },
-    {
-      "task_key": "evidence_refresh:otc:soluble_mango_leaf_extract_zynamite_s_mangiferin:q2027q1",
-      "task_type": "evidence_refresh",
-      "target_id": "atlas",
-      "candidate_id": "soluble_mango_leaf_extract_zynamite_s_mangiferin",
-      "target_scope": "otc",
-      "name_en": "Soluble Mango Leaf Extract (Zynamite\u00ae S, Mangiferin)",
-      "current_tier": 3,
-      "current_pmids": [
-        "42515793",
-        "40284006",
-        "39942566",
-        "38665302",
-        "32717999",
-        "32473365",
-        "34606395",
-        "32110986"
-      ],
-      "points": 25,
-      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Soluble Mango Leaf Extract (Zynamite\u00ae S, Mangiferin)' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
-    },
-    {
-      "task_key": "evidence_refresh:otc:sorghum_bicolor_polyphenol_extract:q2027q1",
-      "task_type": "evidence_refresh",
-      "target_id": "atlas",
-      "candidate_id": "sorghum_bicolor_polyphenol_extract",
-      "target_scope": "otc",
-      "name_en": "Sorghum Bicolor Polyphenol Extract",
-      "current_tier": 3,
-      "current_pmids": [
-        "40570281",
-        "42319463",
-        "38517029",
-        "43195437",
-        "27461168",
-        "25175757",
-        "28135975",
-        "12716674"
-      ],
-      "points": 25,
-      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Sorghum Bicolor Polyphenol Extract' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
-    },
-    {
-      "task_key": "evidence_refresh:otc:sparassis_crispa_beta_glucan_cauliflower_mushroo:q2027q1",
-      "task_type": "evidence_refresh",
-      "target_id": "atlas",
-      "candidate_id": "sparassis_crispa_beta_glucan_cauliflower_mushroo",
-      "target_scope": "otc",
-      "name_en": "Sparassis crispa Beta-Glucan (Cauliflower Mushroom)",
-      "current_tier": 3,
-      "current_pmids": [
-        "42792150",
-        "42354121",
-        "24018675",
-        "29772715",
-        "33876798",
-        "35337591",
-        "42916530",
-        "33309412"
-      ],
-      "points": 25,
-      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Sparassis crispa Beta-Glucan (Cauliflower Mushroom)' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
-    },
-    {
-      "task_key": "evidence_refresh:otc:sparassis_crispa_cauliflower_mushroom_beta_gluca:q2027q1",
-      "task_type": "evidence_refresh",
-      "target_id": "atlas",
-      "candidate_id": "sparassis_crispa_cauliflower_mushroom_beta_gluca",
-      "target_scope": "otc",
-      "name_en": "Sparassis crispa (Cauliflower Mushroom, beta-glucan-rich)",
-      "current_tier": 3,
-      "current_pmids": [
-        "24018675",
-        "29772715",
-        "42792150",
-        "42354121",
-        "35337591",
-        "41443853",
-        "41948388",
-        "38311133"
-      ],
-      "points": 25,
-      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Sparassis crispa (Cauliflower Mushroom, beta-glucan-rich)' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
-    },
-    {
-      "task_key": "evidence_refresh:otc:spearmint_extract_high_rosmarinic_acid:q2027q1",
-      "task_type": "evidence_refresh",
-      "target_id": "atlas",
-      "candidate_id": "spearmint_extract_high_rosmarinic_acid",
-      "target_scope": "otc",
-      "name_en": "Spearmint Extract (high rosmarinic acid)",
-      "current_tier": 3,
-      "current_pmids": [
-        "29314866",
-        "30802720",
-        "30541572",
-        "30566730",
-        "19585478",
-        "33509454"
-      ],
-      "points": 25,
-      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Spearmint Extract (high rosmarinic acid)' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
     }
   ]
 }
