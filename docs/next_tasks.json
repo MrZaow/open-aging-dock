@@ -1,13 +1,13 @@
 {
-  "generated_at_utc": "2027-01-02T10:50:28.120182+00:00",
-  "total_tasks": 173,
+  "generated_at_utc": "2027-01-02T10:55:43.508983+00:00",
+  "total_tasks": 186,
   "queue_mode": "perpetual_atlas_100pct_ai",
   "tier_counts": {
     "supplement_red_team": 5,
-    "generics_red_team": 18,
-    "supplement_evidence_audit": 14,
-    "generics_evidence_audit": 50,
-    "atlas_expansion": 6,
+    "generics_red_team": 24,
+    "supplement_evidence_audit": 32,
+    "generics_evidence_audit": 35,
+    "atlas_expansion": 10,
     "interaction_evidence_audit": 20,
     "evidence_refresh": 60
   },
@@ -1428,6 +1428,408 @@
       "instructions": "Independent Red-Team check on proposed Tier 4 Rx generic 'Nateglinide'. Reviewer MUST use a different node_name than exclude_node. Verify every PMID against NCBI PubMed, confirm strict doctor-discussion framing (no personal dosing advice), check blood-test monitoring & contraindications, and submit verdict: APPROVE | DOWNGRADE_TIER_2 | DOWNGRADE_TIER_3 | REJECT."
     },
     {
+      "task_key": "generics_red_team:donepezil",
+      "task_type": "generics_red_team",
+      "target_id": "generics_atlas",
+      "candidate_id": "donepezil",
+      "exclude_node": "@MrZaow",
+      "staged_entry": {
+        "id": "donepezil",
+        "tier": 4,
+        "category": "brain",
+        "name_fr": "Don\u00e9p\u00e9zil",
+        "name_en": "Donepezil",
+        "subtitle_fr": "Inhibiteur de l'AChE (Rx) \u2014 Symptomatique Alzheimer uniquement, d\u00e9favorable en long\u00e9vit\u00e9 saine",
+        "subtitle_en": "AChE inhibitor (Rx) \u2014 Symptomatic Alzheimer's only, unfavorable for healthy longevity",
+        "verdict_fr": "TIER 4 \u2014 D\u00e9conseill\u00e9 pour la long\u00e9vit\u00e9 saine : aucun b\u00e9n\u00e9fice prouv\u00e9 hors d\u00e9mence, alt\u00e9ration mn\u00e9sique chez le sujet \u00e2g\u00e9 sain et risques cardiaques vagotoniques significatifs.",
+        "verdict_en": "TIER 4 \u2014 Not supported for healthy longevity: unproven outside dementia, impairs memory in healthy older adults, and carries significant vagotonic cardiac/fall risks.",
+        "profile_fr": "Inhibiteur r\u00e9versible de l'ac\u00e9tylcholinest\u00e9rase (Rx, g\u00e9n\u00e9rique hors brevet), autoris\u00e9 uniquement pour le traitement symptomatique de la d\u00e9mence d'Alzheimer l\u00e9g\u00e8re, mod\u00e9r\u00e9e ou s\u00e9v\u00e8re. Hors AMM et non approuv\u00e9 pour le d\u00e9ficit cognitif l\u00e9ger (MCI), la pr\u00e9vention du d\u00e9clin cognitif, l'am\u00e9lioration cognitive ou la long\u00e9vit\u00e9. Malgr\u00e9 des signaux observationnels de survie dans des registres de d\u00e9mence (potentiellement biais\u00e9s), les essais randomis\u00e9s ne montrent aucune modification de l'\u00e9volution vers la d\u00e9mence \u00e0 3 ans ni de gain en vieillissement sain.",
+        "profile_en": "Reversible acetylcholinesterase inhibitor (Rx, off-patent generic), approved solely for symptomatic treatment of mild, moderate, or severe Alzheimer's disease dementia. Unapproved and off-label for mild cognitive impairment (MCI), prevention of cognitive decline, cognitive enhancement, or longevity. Despite observational survival associations in dementia registries (prone to confounding), randomized trials show no 3-year delay in dementia progression and no benefit in healthy aging.",
+        "dose_form_fr": "Formes orales Rx (comprim\u00e9s 5, 10 et 23 mg LP ; orodispersibles 5 et 10 mg). Sch\u00e9mas observ\u00e9s dans les essais et AMM Alzheimer uniquement (aucun conseil de posologie personnelle, discussion m\u00e9dicale obligatoire) : 5 mg/j le soir puis 10 mg/j apr\u00e8s \u22654 semaines dans l'Alzheimer l\u00e9ger \u00e0 mod\u00e9r\u00e9 ; 23 mg/j \u00e9tudi\u00e9 apr\u00e8s \u22656 mois \u00e0 10 mg/j dans les formes mod\u00e9r\u00e9es \u00e0 s\u00e9v\u00e8res (sans gain d'efficacit\u00e9 prouv\u00e9 vs 10 mg/j dans Cochrane 2018 mais plus d'effets ind\u00e9sirables).",
+        "dose_form_en": "Oral Rx formulations (5, 10, and 23 mg extended-release tablets; 5 and 10 mg ODT). Regimens observed strictly in Alzheimer's trials and labeling (not personal dosing advice; discuss with a physician): 5 mg/day nightly stepped to 10 mg/day after \u22654 weeks in mild-to-moderate AD; 23 mg/day studied after \u22656 months on 10 mg/day in moderate-to-severe AD (no added efficacy vs 10 mg/day in Cochrane 2018, with higher adverse-event rates).",
+        "safety_fr": "Contre-indication : hypersensibilit\u00e9 au don\u00e9p\u00e9zil ou aux pip\u00e9ridines. Risques majeurs (cohorte Ontario, PMID 19433698) : syncope (HR 1,76), bradycardie (HR 1,69), pose de pacemaker (HR 1,49) et fracture de hanche (HR 1,18). Cas rares d'allongement du QTc/torsades de pointes. Pr\u00e9cautions : blocs sino-auriculaires/AV, ulc\u00e8res/h\u00e9morragies digestives, perte de poids, asthme/BPCO, r\u00e9tention urinaire, convulsions, potentialisation des curares d\u00e9polarisants (succinylcholine). Suivi clinique (pas de bilan h\u00e9patique/r\u00e9nal obligatoire sur l'AMM) : ECG et fr\u00e9quence cardiaque, K+/Mg2+ si risque QTc/diur\u00e9tiques, poids et signes de saignement digestif.",
+        "safety_en": "Contraindication: hypersensitivity to donepezil or piperidine derivatives. Serious population-level harms (Ontario cohort, PMID 19433698): syncope (HR 1.76), bradycardia (HR 1.69), permanent pacemaker (HR 1.49), and hip fracture (HR 1.18). Post-marketing QTc prolongation/Torsades de Pointes reported. Precautions: SA/AV conduction block, peptic ulcer/GI bleeding, weight loss, asthma/COPD, urinary obstruction, seizures, exaggerated succinylcholine relaxation. Monitoring (no FDA-mandated hepatic/renal lab panel): baseline/follow-up ECG and heart rate, serum K+/Mg2+ if QTc risk/diuretics, weight, and GI bleeding signs.",
+        "human_evidence_fr": "Cochrane 2018 (30 ECR, n=8 257 ; PMID 29923184) : gain symptomatique modeste \u00e0 24-26 sem. dans l'Alzheimer (ADAS-Cog \u22122,67 pts ; MMSE +1,05 pt), arr\u00eats (24 % vs 20 %) et effets ind\u00e9sirables (72 % vs 65 %) accrus. AD2000 (n=565, 3 ans ; PMID 15220031) : aucun retard d'institutionnalisation (RR 0,97) ni de mortalit\u00e9. DOMINO (n=295 ; PMID 22397651) : poursuite b\u00e9n\u00e9fique en stade mod\u00e9r\u00e9 \u00e0 s\u00e9v\u00e8re (SMMSE +1,9 pt). MCI (Petersen 2005, n=769, 3 ans ; PMID 15829527) : \u00e9chec sur la conversion en Alzheimer (HR 0,80 ; P=0,42). Sujets \u00e2g\u00e9s sains (PMID 21931653) : alt\u00e9ration de la m\u00e9moire associative (CPAL) et anomalies EEG. Registres SveDem (PMID 23735859, 33741639) : baisse observationnelle de mortalit\u00e9 (HR 0,64 et 0,73) non confirm\u00e9e par ECR.",
+        "human_evidence_en": "Cochrane 2018 (30 RCTs, n=8,257; PMID 29923184): modest 24-26 wk symptomatic gains in AD (ADAS-Cog \u22122.67 pts; MMSE +1.05 pts) with more withdrawals (24% vs 20%) and AEs (72% vs 65%). AD2000 (n=565, 3 yr; PMID 15220031): no delay in institutionalisation (RR 0.97), disability, or death. DOMINO (n=295; PMID 22397651): continuing helped moderate-severe AD (SMMSE +1.9 pts). MCI (Petersen 2005, n=769, 3 yr; PMID 15829527): null primary conversion outcome (HR 0.80, P=0.42). Healthy older adults (PMID 21931653): impaired paired associates learning (CPAL) and altered EEG/fMRI. SveDem cohorts (PMID 23735859, 33741639): observational lower mortality (HR 0.64, 0.73) unconfirmed in RCTs.",
+        "pk_liver_fr": "Pharmacocin\u00e9tique lin\u00e9aire de 1 \u00e0 10 mg, absorption non modifi\u00e9e par les repas (Tmax ~3 h pour 10 mg, ~8 h pour 23 mg LP). Forte liaison aux prot\u00e9ines plasmatiques (~96 % : albumine ~75 %, \u03b11-glycoprot\u00e9ine acide ~21 %). M\u00e9tabolisme h\u00e9patique extensif via CYP3A4 et CYP2D6 puis glucuronidation. Demi-vie d'\u00e9limination longue (~70 h) : \u00e9tat d'\u00e9quilibre atteint en ~15 jours (accumulation 4 \u00e0 7\u00d7). Les inhibiteurs puissants du CYP3A4 (k\u00e9toconazole, +~36 % d'ASC) et du CYP2D6 (+~17-20 %) majorent l'exposition ; les inducteurs (rifampicine, carbamaz\u00e9pine, ph\u00e9nyto\u00efne) la r\u00e9duisent. Pas de bilan h\u00e9patique/r\u00e9nal syst\u00e9matique impos\u00e9 par l'AMM, mais vigilance clinique accrue chez le sujet fragile polym\u00e9diqu\u00e9.",
+        "pk_liver_en": "Linear PK from 1 to 10 mg; absorption unaffected by food (Tmax ~3 h for 10 mg, ~8 h for 23 mg ER). Extensive plasma protein binding (~96%: albumin ~75%, \u03b11-acid glycoprotein ~21%). Hepatically metabolized via CYP3A4 and CYP2D6 plus glucuronidation. Long elimination half-life (~70 h): steady state reached in ~15 days (4\u20137\u00d7 accumulation). Strong CYP3A4 inhibitors (ketoconazole, +~36% AUC) and CYP2D6 inhibitors (+~17\u201320%) increase exposure; inducers (rifampin, carbamazepine, phenytoin) lower levels. No routine hepatic/renal lab panel is mandated on FDA labeling, though frailty and polypharmacy warrant heightened clinical monitoring.",
+        "pmids": [
+          "29923184",
+          "15220031",
+          "22397651",
+          "15829527",
+          "21931653",
+          "23735859",
+          "33741639",
+          "19433698"
+        ],
+        "refs": [
+          {
+            "label": "Birks & Harvey, Cochrane 2018 (AD RCT meta-analysis)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29923184/"
+          },
+          {
+            "label": "Courtney et al., Lancet 2004 (AD2000 3-yr RCT)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15220031/"
+          },
+          {
+            "label": "Howard et al., NEJM 2012 (DOMINO RCT)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22397651/"
+          },
+          {
+            "label": "Petersen et al., NEJM 2005 (MCI 3-yr RCT)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15829527/"
+          },
+          {
+            "label": "Balsters et al., PLoS One 2011 (Healthy older adults)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21931653/"
+          },
+          {
+            "label": "Gill et al., Arch Intern Med 2009 (Syncope/bradycardia)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19433698/"
+          }
+        ],
+        "rx": true
+      },
+      "points": 25,
+      "instructions": "Independent Red-Team check on proposed Tier 4 Rx generic 'Donepezil'. Reviewer MUST use a different node_name than exclude_node. Verify every PMID against NCBI PubMed, confirm strict doctor-discussion framing (no personal dosing advice), check blood-test monitoring & contraindications, and submit verdict: APPROVE | DOWNGRADE_TIER_2 | DOWNGRADE_TIER_3 | REJECT."
+    },
+    {
+      "task_key": "generics_red_team:indomethacin",
+      "task_type": "generics_red_team",
+      "target_id": "generics_atlas",
+      "candidate_id": "indomethacin",
+      "exclude_node": "@MrZaow",
+      "staged_entry": {
+        "id": "indomethacin",
+        "tier": 4,
+        "category": "inflammation",
+        "name_fr": "Indom\u00e9tacine",
+        "name_en": "Indomethacin",
+        "subtitle_fr": "AINS indolique non s\u00e9lectif (COX-1/COX-2) \u2014 Rx uniquement, forte toxicit\u00e9 g\u00e9riatrique",
+        "subtitle_en": "Non-selective indole NSAID (COX-1/COX-2) \u2014 Rx-only, high geriatric toxicity",
+        "verdict_fr": "TIER 4 \u2014 D\u00e9favorable en long\u00e9vit\u00e9 (risque-b\u00e9n\u00e9fice n\u00e9gatif hors indication aigu\u00eb courte)",
+        "verdict_en": "TIER 4 \u2014 Unfavorable for longevity (negative chronic risk-benefit outside acute Rx use)",
+        "profile_fr": "Indom\u00e9tacine (Rx uniquement) : AINS indolique non s\u00e9lectif (inhibition COX-1/COX-2) indiqu\u00e9 \u00e0 court terme dans certaines atteintes inflammatoires aigu\u00ebs ou rhumatologiques (goutte aigu\u00eb, spondylarthrite, polyarthrite rhumato\u00efde s\u00e9v\u00e8re, pouss\u00e9es d'arthrose). Hors AMM, aucune indication de long\u00e9vit\u00e9 ni de g\u00e9roprotection n'est \u00e9tablie. Compte tenu d'une toxicit\u00e9 digestive, cardiovasculaire, r\u00e9nale et neuropsychique \u00e9lev\u00e9e \u2014 explicitement class\u00e9e \u00ab \u00e0 \u00e9viter \u00bb chez les >=65 ans (Beers 2023) \u2014 son rapport b\u00e9n\u00e9fice-risque est d\u00e9favorable pour un usage chronique hors indication m\u00e9dicale valid\u00e9e. R\u00e9sum\u00e9 \u00e0 discuter avec un m\u00e9decin uniquement.",
+        "profile_en": "Indomethacin (Rx-only) is a potent non-selective indole-acetic-acid NSAID (COX-1/COX-2 inhibitor) approved for short-term, targeted inflammatory or rheumatologic conditions (acute gout, ankylosing spondylitis, severe rheumatoid arthritis, osteoarthritis flares). Off-label longevity or geroprotection use has no validated clinical basis. Given high gastrointestinal, cardiovascular, renal, and CNS toxicity\u2014explicitly flagged to avoid in adults >=65 years (2023 AGS Beers Criteria)\u2014its risk-benefit profile is unfavorable for chronic healthy-aging use. For physician discussion only.",
+        "dose_form_fr": "AUCUNE posologie personnelle ni recommandation d'autom\u00e9dication. Formes Rx classiques : g\u00e9lules orales (lib\u00e9ration imm\u00e9diate ou prolong\u00e9e), suspension et suppositoires. Sch\u00e9mas observ\u00e9s exclusivement dans les essais cliniques cit\u00e9s : 100 \u00e0 150 mg/j par voie orale sur 6 mois (pilote Alzheimer 1993) ; 100 mg/j pendant 12 mois avec om\u00e9prazole syst\u00e9matique (essai Alzheimer 2008) ; dose unique rectale imm\u00e9diate post-CPRE en pr\u00e9vention hospitali\u00e8re de la pancr\u00e9atite aigu\u00eb (essai NEJM 2012). Toute prescription \u00e9ventuelle rel\u00e8ve exclusivement d'un m\u00e9decin, \u00e0 la dose efficace la plus faible et sur la dur\u00e9e la plus courte.",
+        "dose_form_en": "NO personal dosing or self-medication advice. Standard Rx formulations include oral capsules (immediate/extended release), oral suspension, and rectal suppositories. Regimens strictly as observed in cited trials: 100\u2013150 mg/day oral for 6 months (1993 AD pilot); 100 mg/day oral for 12 months with mandatory omeprazole (2008 AD RCT); and a single post-procedure rectal dose for inpatient post-ERCP pancreatitis prophylaxis (2012 NEJM RCT). Any clinical use belongs solely to a supervising physician at the lowest effective dose and shortest possible duration.",
+        "safety_fr": "Avertissements encadr\u00e9s FDA : \u00e9v\u00e9nements thrombotiques cardiovasculaires graves (IDM, AVC, parfois fatals ; contre-indiqu\u00e9e apr\u00e8s pontage coronarien/CABG) et h\u00e9morragies, ulc\u00e9rations ou perforations digestives graves, parfois sans signe avant-coureur. Crit\u00e8res AGS Beers 2023 : \u00e0 \u00e9viter chez >=65 ans (recommandation forte, preuve mod\u00e9r\u00e9e) \u2014 profil d'effets ind\u00e9sirables SNC parmi les pires des AINS (confusion, vertiges, d\u00e9pression, psychose). Contre-indications : ulc\u00e8re actif, insuffisance r\u00e9nale ou cardiaque s\u00e9v\u00e8re, allergie/asthme aux AINS, 3e trimestre de grossesse. Suivi biologique m\u00e9dical : eGFR/cr\u00e9atinine, K+, NFS (saignement occulte), transaminases, PA et bilan CV (HbA1c/lipides pour stratifier le risque).",
+        "safety_en": "FDA Boxed Warnings: serious, potentially fatal CV thrombotic events (MI, stroke; contraindicated in CABG surgery) and GI bleeding, ulceration, or perforation occurring without warning. 2023 AGS Beers Criteria strongly recommend avoiding indomethacin in adults >=65 y (moderate-quality evidence), citing the highest adverse-effect burden among NSAIDs\u2014notably CNS toxicity (confusion, dizziness, depression, psychosis), GI injury, and AKI. Contraindications: active peptic ulcer, severe renal/heart failure, NSAID-induced asthma, 3rd-trimester pregnancy. Physician lab monitoring: eGFR/creatinine, K+, CBC (occult GI bleed), AST/ALT, blood pressure, plus baseline CV risk (HbA1c/lipids).",
+        "human_evidence_fr": "Aucun ECR humain n'\u00e9value la long\u00e9vit\u00e9, la dur\u00e9e de vie en bonne sant\u00e9 ou le vieillissement chez l'adulte sain. Un petit pilote Alzheimer de 6 mois (Rogers 1993, n=44, 100\u2013150 mg/j) a sugg\u00e9r\u00e9 une variation cognitive de +1,3 % contre -8,4 % sous placebo (p<0,003), mais avec de nombreux arr\u00eats pour effets ind\u00e9sirables. L'ECR de suivi de 12 mois (de Jong 2008, n=51, 100 mg/j + om\u00e9prazole) n'a montr\u00e9 aucune diff\u00e9rence significative sur ADAS-cog (7,8 vs 9,3 pts ; \u00e9cart 1,5, IC -4,5 \u00e0 7,5) et reste sous-puissant/non concluant. En s\u00e9curit\u00e9 : RR GI haut 4,14 (IC 2,91\u20135,90 ; SOS 2012) et RR CV majeur 1,30 (IC 1,19\u20131,41 ; McGettigan 2011). En aigu, une dose rectale post-CPRE r\u00e9duit la pancr\u00e9atite (9,2 % vs 16,9 %, p=0,005 ; NEJM 2012). En pr\u00e9clinique, elle acc\u00e9l\u00e8re le vieillissement chez C. elegans \u00e2g\u00e9 (Tu 2024).",
+        "human_evidence_en": "Zero human RCTs test indomethacin for lifespan, healthspan, or healthy aging. A small 6-month AD pilot (Rogers 1993, n=44, 100\u2013150 mg/d) showed +1.3% vs -8.4% cognitive change (p<0.003) but suffered notable adverse-event dropouts. The follow-up 12-month RCT (de Jong 2008, n=51, 100 mg/d + omeprazole) showed no significant ADAS-cog benefit (7.8 vs 9.3; diff 1.5, CI -4.5 to 7.5) and was underpowered/inconclusive. Safety meta-analyses show upper GI RR 4.14 (95% CI 2.91\u20135.90; SOS 2012) and CV RR 1.30 (95% CI 1.19\u20131.41; McGettigan 2011); CNT 2013 confirms class-wide HF doubling. Acute efficacy holds only for indications like post-ERCP pancreatitis prophylaxis (9.2% vs 16.9%, p=0.005; NEJM 2012). In aged C. elegans, it accelerated aging (Tu 2024).",
+        "pk_liver_fr": "Biodisponibilit\u00e9 orale quasi compl\u00e8te (~100 %), pic plasmatique (Tmax) en 1\u20132 h (l\u00e9g\u00e8rement retard\u00e9 par les repas sans r\u00e9duire l'exposition totale). Liaison aux prot\u00e9ines plasmatiques \u00e9lev\u00e9e (~90 %, albumine). Demi-vie d'\u00e9limination moyenne ~4,5 h selon la notice FDA (plage rapport\u00e9e 4\u201310 h due au cycle ent\u00e9ro-h\u00e9patique). M\u00e9tabolisme h\u00e9patique intense : d\u00e9m\u00e9thylation/oxydation de phase I principalement via CYP2C9 et glucuroconjugaison de phase II via UGT2B7. \u00c9limination ~60 % urinaire (inchang\u00e9e et m\u00e9tabolites) et ~33\u201340 % f\u00e9cale/biliaire. Risque d'accumulation et d'interactions (AVK/anticoagulants, lithium, m\u00e9thotrexate, IEC/ARA2/diur\u00e9tiques, ISRS, inhibiteurs CYP2C9) accru chez le sujet \u00e2g\u00e9 ou insuffisant r\u00e9nal/h\u00e9patique.",
+        "pk_liver_en": "Near-complete oral bioavailability (~100%) with Tmax ~1\u20132 h (food delays peak rate without lowering overall extent). Plasma protein binding is ~90% (mainly albumin). FDA label mean elimination half-life is ~4.5 h (literature range ~4\u201310 h due to enterohepatic recirculation). Extensive hepatic metabolism via phase I CYP2C9-mediated oxidation/O-demethylation and phase II UGT2B7 acyl glucuronidation. Elimination is ~60% renal (urine) and ~33\u201340% fecal/biliary. Impaired clearance in older adults or renal/hepatic dysfunction heightens toxicity and drug-drug interaction risk (anticoagulants, lithium, methotrexate, ACEi/ARB/diuretics, SSRIs, CYP2C9 inhibitors).",
+        "pmids": [
+          "8351023",
+          "18213383",
+          "23726390",
+          "23137151",
+          "21980265",
+          "37139824",
+          "22494121",
+          "38840409"
+        ],
+        "refs": [
+          {
+            "label": "DailyMed \u2014 FDA Label Indomethacin Capsules",
+            "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=aa443877-b407-4ace-b162-9b2a3c89dc93"
+          },
+          {
+            "label": "NCBI StatPearls \u2014 Indomethacin (NBK555936)",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK555936/"
+          },
+          {
+            "label": "de Jong et al., PLoS One 2008 (PMID 18213383)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18213383/"
+          },
+          {
+            "label": "Castellsagu\u00e9 et al., Drug Saf 2012 (PMID 23137151)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23137151/"
+          },
+          {
+            "label": "McGettigan & Henry, PLoS Med 2011 (PMID 21980265)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21980265/"
+          },
+          {
+            "label": "AGS 2023 Beers Criteria (PMID 37139824)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37139824/"
+          }
+        ],
+        "rx": true
+      },
+      "points": 25,
+      "instructions": "Independent Red-Team check on proposed Tier 4 Rx generic 'Indomethacin'. Reviewer MUST use a different node_name than exclude_node. Verify every PMID against NCBI PubMed, confirm strict doctor-discussion framing (no personal dosing advice), check blood-test monitoring & contraindications, and submit verdict: APPROVE | DOWNGRADE_TIER_2 | DOWNGRADE_TIER_3 | REJECT."
+    },
+    {
+      "task_key": "generics_red_team:meloxicam",
+      "task_type": "generics_red_team",
+      "target_id": "generics_atlas",
+      "candidate_id": "meloxicam",
+      "exclude_node": "@MrZaow",
+      "staged_entry": {
+        "id": "meloxicam",
+        "tier": 4,
+        "category": "inflammation",
+        "name_fr": "M\u00e9loxicam",
+        "name_en": "Meloxicam",
+        "subtitle_fr": "AINS inhibiteur pr\u00e9f\u00e9rentiel COX-2 sur ordonnance \u2014 signal souris Cdon mais balance b\u00e9n\u00e9fice-risque long\u00e9vit\u00e9 d\u00e9favorable",
+        "subtitle_en": "Rx preferential COX-2 inhibitor NSAID \u2014 mouse Cdon signal but unfavorable longevity risk-benefit",
+        "verdict_fr": "Tier 4 \u2014 Non recommand\u00e9 hors AMM pour la long\u00e9vit\u00e9 : aucun essai clinique humain sur le vieillissement ou la sarcop\u00e9nie, tandis que les avertissements encadr\u00e9s FDA (thrombose CV, saignement GI) et les signaux observationnels (IDM aOR 1,38 ; mortalit\u00e9 aHR 1,49) rendent l'usage chronique prophylactique d\u00e9favorable.",
+        "verdict_en": "Tier 4 \u2014 Not recommended off-label for longevity: zero human aging or sarcopenia trials exist, whereas FDA boxed warnings (CV thrombosis, GI bleed) and observational risk signals (MI aOR 1.38; mortality aHR 1.49) make chronic prophylactic use net unfavorable.",
+        "profile_fr": "AINS de la famille des oxicams, inhibiteur pr\u00e9f\u00e9rentiel de la cyclo-oxyg\u00e9nase 2 (COX-2), hors brevet et disponible uniquement sur ordonnance. Indications AMM/FDA limit\u00e9es au soulagement symptomatique de l'arthrose (OA), de la polyarthrite rhumato\u00efde (RA) et de l'arthrite juv\u00e9nile (>=60 kg). L'int\u00e9r\u00eat acad\u00e9mique r\u00e9cent en g\u00e9roscience repose sur un criblage pr\u00e9clinique 2026 identifiant le m\u00e9loxicam comme inducteur de Cdon via AMPK contre l'atrophie musculaire murine (PMID 42587039), sans aucune validation interventionnelle humaine \u00e0 ce jour.",
+        "profile_en": "Off-patent oxicam-class, preferential cyclooxygenase-2 (COX-2) inhibitor NSAID available strictly by prescription. FDA indications are limited to symptomatic relief of osteoarthritis (OA), rheumatoid arthritis (RA), and juvenile rheumatoid arthritis (>=60 kg). Recent geroscience interest stems from a 2026 preclinical screen identifying meloxicam as an AMPK-dependent Cdon inducer against mouse muscle atrophy (PMID 42587039), with zero human interventional validation to date.",
+        "dose_form_fr": "Sch\u00e9mas observ\u00e9s en essais cliniques et notices uniquement (aucun conseil de posologie personnelle) : dans les essais pivots MELISSA et SELECT (28 jours, arthrose), un sch\u00e9ma oral de 7,5 mg/jour a \u00e9t\u00e9 \u00e9valu\u00e9 ; la notice FDA mentionne 7,5 mg/jour \u00e0 l'initiation (jusqu'\u00e0 15 mg/jour en OA/RA, 7,5 mg/jour en JRA >=60 kg), toujours \u00e0 la dose minimale efficace et la dur\u00e9e la plus courte. Comprim\u00e9s non interchangeables mg pour mg avec les capsules ou formulations \u00e0 particules fines/nanocristaux. Aucun sch\u00e9ma valid\u00e9 pour la long\u00e9vit\u00e9.",
+        "dose_form_en": "Observed trial and label regimens only (not personal dosing advice): pivotal 28-day OA trials MELISSA and SELECT evaluated oral meloxicam 7.5 mg once daily; FDA tablet labeling cites 7.5 mg/day starting (up to 15 mg/day for OA/RA; 7.5 mg/day for JRA >=60 kg), emphasizing lowest effective dose and shortest duration. Tablets are not mg-for-mg interchangeable with capsules or fine-particle/nanocrystal formulations. No longevity regimen exists.",
+        "safety_fr": "Avertissements encadr\u00e9s FDA : \u00e9v\u00e9nements thrombotiques CV graves/fatals (IDM, AVC ; risque pr\u00e9coce croissant avec la dur\u00e9e) et saignements/ulc\u00e8res/perforations GI parfois sans signe avant-coureur (risque major\u00e9 chez le sujet \u00e2g\u00e9). Contre-indications : hypersensibilit\u00e9/r\u00e9actions cutan\u00e9es graves, asthme ou allergie \u00e0 l'aspirine/AINS, chirurgie de pontage coronarien (CABG). \u00c9viter d\u00e8s 30 SA en grossesse (limiter 20-30 SA), en insuffisance r\u00e9nale avanc\u00e9e et insuffisance cardiaque s\u00e9v\u00e8re. Suivi biologique long cours recommand\u00e9 (FDA 5.14) : NFS (Hb/Ht), cr\u00e9atinine/DFGe, K+, ASAT/ALAT, PA et signes GI ; lipides/HbA1c utiles au seul bilan CV basal.",
+        "safety_en": "FDA boxed warnings: serious/fatal CV thrombotic events (MI, stroke; early risk rising with duration) and GI bleeding, ulceration, or perforation without warning (higher in older adults). Contraindications: hypersensitivity/serious skin reactions, aspirin/NSAID-sensitive asthma or allergy, and perioperative CABG surgery. Avoid at >=30 weeks pregnancy (limit 20-30 weeks), advanced renal disease, and severe heart failure. Long-term monitoring (FDA 5.14): CBC (Hb/Hct), creatinine/eGFR, K+, AST/ALT, BP, and GI symptoms; lipids/HbA1c serve only baseline CV risk stratification.",
+        "human_evidence_fr": "Z\u00e9ro essai enregistr\u00e9 sur ClinicalTrials.gov pour vieillissement, long\u00e9vit\u00e9, sarcop\u00e9nie ou fragilit\u00e9. Les grands ECR portent uniquement sur la tol\u00e9rance GI \u00e0 court terme (28 jours) dans l'arthrose : MELISSA (n=9 323 ; EI GI 13% vs 19% sous diclof\u00e9nac, PUB 5 vs 7 NS ; PMID 9783757), SELECT (n=8 656 ; EI GI 10,3% vs 15,4% sous piroxicam ; PMID 9783758) et m\u00e9ta-analyse 12 ECR (OR GI 0,64 ; PMID 10628593). C\u00f4t\u00e9 s\u00e9curit\u00e9 CV/mortalit\u00e9 : revue 19 \u00e9tudes (risque vasculaire OR' 1,35 [1,18-1,55] ; PMID 25515365), \u00e9tude UK THIN (IDM aOR 1,38 [1,17-1,63] ; PMID 29030657), cohorte v\u00e9t\u00e9rans \u00e2g\u00e9s (mortalit\u00e9 aHR 1,49 [1,25-1,78] ; PMID 21276041). Revue Cochrane Alzheimer (classe AINS/COX-2) : nul sur la cognition, signal r\u00e9nal/h\u00e9patique/mortalit\u00e9 (PMID 22336816).",
+        "human_evidence_en": "Zero ClinicalTrials.gov studies for aging, longevity, sarcopenia, or frailty. Large human RCTs evaluate only short-term (28-day) OA GI tolerability: MELISSA (n=9,323; GI AEs 13% vs 19% diclofenac, PUBs 5 vs 7 NS; PMID 9783757), SELECT (n=8,656; GI AEs 10.3% vs 15.4% piroxicam; PMID 9783758), and 12-RCT meta-analysis (GI OR 0.64; PMID 10628593). CV/mortality signals are concerning: 19-study review (vascular OR' 1.35 [1.18-1.55]; PMID 25515365), UK THIN case-control (MI aOR 1.38 [1.17-1.63]; PMID 29030657), and elderly veterans cohort (all-cause mortality aHR 1.49 [1.25-1.78]; PMID 21276041). Cochrane AD class review found no cognitive benefit with higher Cr/LFTs/HTN and mortality trend (PMID 22336816).",
+        "pk_liver_fr": "Biodisponibilit\u00e9 orale ~89% (capsules, notice FDA), liaison prot\u00e9ique >99,5%, demi-vie d'\u00e9limination ~15-20 h, \u00e9tat d'\u00e9quilibre en 3-5 jours, clairance 7-8 mL/min et excr\u00e9tion urinaire/f\u00e9cale \u00e9quilibr\u00e9e sous forme de 4 m\u00e9tabolites inactifs (5'-carboxy 60%, 5'-hydroxym\u00e9thyl 9% ; PMID 9105543). M\u00e9tabolisme h\u00e9patique majeur par CYP2C9 (mineur CYP3A4) : les variants g\u00e9n\u00e9tiques r\u00e9duisent nettement l'\u00e9limination (CYP2C9*1/*13 : ASC x2,43, clairance 37,9% ; CPIC : demi-dose initiale ou alternative si AS 1,0, alternative chez PM). Pas d'ajustement en insuffisance h\u00e9patique ou r\u00e9nale l\u00e9g\u00e8re \u00e0 mod\u00e9r\u00e9e (surveillance prudente) ; non recommand\u00e9 si IR s\u00e9v\u00e8re, max 7,5 mg/j en h\u00e9modialyse (non dialysable).",
+        "pk_liver_en": "Oral bioavailability ~89% (capsules, FDA label), >99.5% plasma protein binding, elimination t1/2 ~15-20 h, steady state in 3-5 days, clearance 7-8 mL/min, and balanced urinary/fecal excretion as 4 inactive metabolites (5'-carboxy 60%, 5'-hydroxymethyl 9%; PMID 9105543). Primarily hepatic CYP2C9 metabolism (minor CYP3A4): reduced-function variants markedly increase exposure (CYP2C9*1/*13: AUC 2.43x, clearance 37.9%; CPIC advises half starting dose or alternative at AS 1.0, and alternatives for PM). No adjustment in mild-moderate hepatic or renal impairment (caution/monitor); not recommended in severe renal impairment; 7.5 mg/day cap on hemodialysis (non-dialyzable).",
+        "pmids": [
+          "9783757",
+          "9783758",
+          "10628593",
+          "25515365",
+          "29030657",
+          "21276041",
+          "22336816",
+          "42587039"
+        ],
+        "refs": [
+          {
+            "label": "FDA/DailyMed \u2014 Meloxicam Tablets USP Prescribing Information (2024)",
+            "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=06a401f0-4380-4081-86ed-a309a25abf6b"
+          },
+          {
+            "label": "CPIC Guideline \u2014 CYP2C9 and NSAIDs (Theken et al., 2020)",
+            "url": "https://cpicpgx.org/guidelines/cpic-guideline-for-nsaids-based-on-cyp2c9-genotype/"
+          },
+          {
+            "label": "MELISSA RCT \u2014 Hawkey et al., Br J Rheumatol 1998",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9783757/"
+          },
+          {
+            "label": "CV/Renal Systematic Review \u2014 Asghar & Jamali, Inflammopharmacology 2015",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25515365/"
+          },
+          {
+            "label": "MI Case-Control (UK THIN) \u2014 Dalal et al., Rheumatol Int 2017",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29030657/"
+          },
+          {
+            "label": "Ageing Muscle Cdon/AMPK Study \u2014 Bae et al., Exp Mol Med 2026",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42587039/"
+          }
+        ],
+        "rx": true
+      },
+      "points": 25,
+      "instructions": "Independent Red-Team check on proposed Tier 4 Rx generic 'Meloxicam'. Reviewer MUST use a different node_name than exclude_node. Verify every PMID against NCBI PubMed, confirm strict doctor-discussion framing (no personal dosing advice), check blood-test monitoring & contraindications, and submit verdict: APPROVE | DOWNGRADE_TIER_2 | DOWNGRADE_TIER_3 | REJECT."
+    },
+    {
+      "task_key": "generics_red_team:naproxen",
+      "task_type": "generics_red_team",
+      "target_id": "generics_atlas",
+      "candidate_id": "naproxen",
+      "exclude_node": "@MrZaow",
+      "staged_entry": {
+        "id": "naproxen",
+        "tier": 4,
+        "category": "inflammation",
+        "name_fr": "Naprox\u00e8ne",
+        "name_en": "Naproxen",
+        "subtitle_fr": "AINS non s\u00e9lectif (COX-1/COX-2) \u2014 pr\u00e9vention long\u00e9vit\u00e9 non soutenue malgr\u00e9 un profil CV relatif moins d\u00e9favorable",
+        "subtitle_en": "Non-selective NSAID (COX-1/COX-2) \u2014 unsupported for longevity prophylaxis despite relatively lower CV risk vs peers",
+        "verdict_fr": "TIER 4 \u2014 Balance b\u00e9n\u00e9fice/risque d\u00e9favorable pour la long\u00e9vit\u00e9 g\u00e9n\u00e9rale (hors AMM ; \u00e9chec des ECR de pr\u00e9vention cognitive et toxicit\u00e9s chroniques majeures). Signal exploratoire restreint au syndrome de Lynch (Phase Ib).",
+        "verdict_en": "TIER 4 \u2014 Unfavorable chronic risk-benefit for general longevity (off-label; negative cognitive prevention RCTs and major organ toxicities). Exploratory signal restricted to Lynch syndrome (Phase Ib).",
+        "profile_fr": "Le naprox\u00e8ne est un AINS d\u00e9riv\u00e9 de l'acide propionique inhibant COX-1 et COX-2, r\u00e9duisant la synth\u00e8se de prostaglandines pro-inflammatoires (dont PGE2). Bien qu'il soit hors brevet et r\u00e9guli\u00e8rement \u00e9tudi\u00e9 contre l'\u00ab inflammaging \u00bb, la suppression syst\u00e9mique chronique des prostaglandines protectrices compromet l'int\u00e9grit\u00e9 gastrique, la perfusion r\u00e9nale glom\u00e9rulaire et l'\u00e9quilibre hydrosod\u00e9. Son profil cardiovasculaire relatif para\u00eet moins d\u00e9favorable que le diclof\u00e9nac, l'ibuprof\u00e8ne ou les coxibs dans plusieurs m\u00e9ta-analyses, mais il conserve un avertissement encadr\u00e9 FDA de classe (thrombose CV, saignement GI) et ne dispose d'aucune autorisation de mise sur le march\u00e9 (AMM) pour le vieillissement, la long\u00e9vit\u00e9 ou la pr\u00e9vention cardiovasculaire ou cognitive.",
+        "profile_en": "Naproxen is an off-patent propionic-acid NSAID that inhibits both COX-1 and COX-2, suppressing pro-inflammatory prostaglandins such as PGE2. Although chronic inflammation ('inflammaging') motivates translational interest, sustained systemic COX blockade impairs cytoprotective mucosal and renal prostaglandins. Relative cardiovascular risk appears lower than with diclofenac, ibuprofen, or coxibs across major analyses, yet naproxen still carries class-wide FDA boxed warnings for fatal cardiovascular thrombotic and gastrointestinal bleeding events. It holds no regulatory approval for longevity, healthy aging, cardiovascular prevention, Alzheimer prevention, or cancer chemoprevention (all strictly off-label/investigational).",
+        "dose_form_fr": "R\u00e9sum\u00e9 exclusivement destin\u00e9 \u00e0 la discussion m\u00e9dicale \u2014 aucune posologie personnelle ni incitation \u00e0 l'autom\u00e9dication (disponible en OTC \u00e0 faible dose dans certains pays, sur ordonnance \u00e0 dose anti-inflammatoire et pour tout usage prolong\u00e9). Sch\u00e9mas observ\u00e9s uniquement dans les essais cliniques publi\u00e9s : naprox\u00e8ne sodique 220 mg deux fois/jour dans INTREPAD (2 ans) et ADAPT ; 220 ou 440 mg/jour pendant 6 mois dans l'essai Phase Ib Lynch ; naprox\u00e8ne base \u00e0 dose moyenne 852 \u00b1 103 mg/jour dans PRECISION (dur\u00e9e moyenne 20,3 mois). Toute \u00e9ventuelle prescription symptomatique repose sur la dose efficace la plus faible et la dur\u00e9e la plus courte possibles sous contr\u00f4le m\u00e9dical.",
+        "dose_form_en": "Doctor-discussion summary only \u2014 NOT personal dosing or self-medication advice (low-dose naproxen sodium is OTC in some countries, while higher anti-inflammatory regimens and chronic use require physician oversight). Regimens strictly observed in published clinical trials: naproxen sodium 220 mg twice daily in INTREPAD (2 years) and ADAPT; 220 mg or 440 mg daily for 6 months in the Lynch syndrome Phase Ib trial; naproxen mean 852 \u00b1 103 mg/day in PRECISION (mean treatment 20.3 months). Regulatory guidance limits indicated analgesic/arthritis therapy to the lowest effective dose for the shortest duration under medical supervision.",
+        "safety_fr": "Avertissements encadr\u00e9s FDA : \u00e9v\u00e9nements thrombotiques CV graves (infarctus, AVC, potentiellement mortels) et ulc\u00e8re/saignement/perforation GI haut parfois sans signe avant-coureur (RR 4,22 vs placebo, Lancet 2013). Risque d'insuffisance cardiaque environ doubl\u00e9 pour tous les AINS. Contre-indications majeures : pontage coronarien (CABG), ulc\u00e8re/saignement GI actif, insuffisance cardiaque s\u00e9v\u00e8re, insuffisance r\u00e9nale avanc\u00e9e, asthme induit par AINS, 3e trimestre de grossesse. Interaction majeure : antagonisme pharmacodynamique avec l'aspirine faible dose (inhibition TxB2 < 95 % apr\u00e8s 10 jours m\u00eame en espa\u00e7ant les prises, NCT02229461). Suivi biologique m\u00e9dical : DFGe/cr\u00e9atinine, kali\u00e9mie (K+), tension art\u00e9rielle, NFS/h\u00e9moglobine, transaminases (ALAT/ASAT) et revue des coprescriptions (IEC/ARA2 + diur\u00e9tique, anticoagulants, ISRS, cortico\u00efdes, lithium, m\u00e9thotrexate).",
+        "safety_en": "FDA boxed warnings: serious/fatal CV thrombotic events (MI, stroke) and GI bleeding, ulceration, or perforation (upper GI complications RR 4.22 vs placebo, Lancet 2013), often without warning. Heart failure risk is roughly doubled across all NSAIDs. Key contraindications: CABG surgery, active peptic ulcer/GI bleed, severe heart failure, advanced renal disease, NSAID-exacerbated respiratory disease, and third-trimester pregnancy. Major interaction: pharmacodynamic antagonism of low-dose aspirin antiplatelet effect (serum TxB2 inhibition <95% after 10 days regardless of timing separation, NCT02229461). Physician lab monitoring: eGFR/creatinine, K+, blood pressure, CBC/hemoglobin, liver transaminases (ALT/AST), and interaction review (ACEi/ARB + diuretics, anticoagulants, SSRIs, steroids, lithium, methotrexate).",
+        "human_evidence_fr": "Les grands ECR en pr\u00e9vention primaire ou secondaire chez le sujet \u00e2g\u00e9 sont n\u00e9gatifs : dans INTREPAD (2019, n=195, 2 ans, 220 mg \u00d72/j), le naprox\u00e8ne n'a pas ralenti la progression pr\u00e9clinique de la maladie d'Alzheimer (rate ratio APS 1,16 ; IC95 % 0,64\u20131,96) avec un net exc\u00e8s d'effets ind\u00e9sirables. ADAPT (2007) a \u00e9t\u00e9 interrompu pr\u00e9matur\u00e9ment (HR AD sous traitement 2,35 ; IC95 % 0,95\u20135,77) et son suivi 7 ans ADAPT-FS (2013, n=2 528) n'a montr\u00e9 aucun b\u00e9n\u00e9fice sur l'AD (HR 0,92 ; IC95 % 0,62\u20131,35) ni sur la mortalit\u00e9 globale (HR 0,99 ; IC95 % 0,76\u20131,28). Dans PRECISION (2016, n=24 081), le c\u00e9l\u00e9coxib \u00e9tait non inf\u00e9rieur au naprox\u00e8ne sur le risque CV (HR 0,93) avec moins d'\u00e9v\u00e9nements GI (p=0,01). Une \u00e9tude danoise 2026 (n=7,6M d'initiateurs) confirme moins d'\u00e9v\u00e9nements vasculaires mais ~2\u00d7 plus de saignements GI hauts vs ibuprof\u00e8ne. Seul signal positif cibl\u00e9 : Phase Ib Lynch (2021, n=80) abaissant la PGE2 muqueuse.",
+        "human_evidence_en": "Landmark human aging/prevention RCTs are negative. In INTREPAD (2019, n=195, 2 y, 220 mg BID), naproxen failed to slow presymptomatic AD progression (APS rate ratio 1.16; 95% CI 0.64\u20131.96) with a clear excess of adverse events. ADAPT (2007) halted early (on-treatment AD HR 2.35; 95% CI 0.95\u20135.77), and 7-year ADAPT-FS follow-up (2013, n=2,528) confirmed no reduction in AD (HR 0.92; 95% CI 0.62\u20131.35) or all-cause mortality (HR 0.99; 95% CI 0.76\u20131.28). In PRECISION (2016, n=24,081), moderate-dose celecoxib was CV-noninferior to naproxen (HR 0.93; 95% CI 0.76\u20131.13) with fewer GI events (P=0.01); CNT (2013) showed neutral major vascular events (RR 0.93) but RR 4.22 upper GI harm. A 2026 Danish target trial emulation confirmed lower MVE vs ibuprofen but roughly double upper GI bleeding. Only a disease-specific Phase Ib Lynch syndrome RCT (2021, n=80) showed mucosal PGE2 lowering.",
+        "pk_liver_fr": "Absorption orale rapide et presque compl\u00e8te (biodisponibilit\u00e9 ~95 %), forte liaison \u00e0 l'albumine (> 99 %) et demi-vie d'\u00e9limination plasmatique longue (~12\u201317 h), expliquant les sch\u00e9mas biquotidiens et une exposition accrue en fraction libre chez le sujet \u00e2g\u00e9 ou hypoalbumin\u00e9mique. M\u00e9tabolisme h\u00e9patique par O-d\u00e9m\u00e9thylation (incluant CYP2C9) et glucuronidation acylique, suivi d'une \u00e9limination majoritairement r\u00e9nale des m\u00e9tabolites ; toute baisse du DFGe accro\u00eet le risque d'insuffisance r\u00e9nale aigu\u00eb et d'hyperkali\u00e9mie par blocage des prostaglandines vasodilatatrices. Les l\u00e9sions h\u00e9patiques m\u00e9dicamenteuses (DILI) sont rares mais rapport\u00e9es, y compris un cas r\u00e9cent chez un m\u00e9taboliseur interm\u00e9diaire CYP2C9 (Transl Pediatr 2026), justifiant la vigilance h\u00e9patique lors d'un usage prolong\u00e9.",
+        "pk_liver_en": "Oral naproxen is rapidly and nearly completely absorbed (~95% bioavailability), >99% albumin-bound, with a long elimination half-life (~12\u201317 h). In older or hypoalbuminemic adults, lower protein binding elevates the free (unbound) active fraction. Clearance relies on hepatic O-demethylation (with CYP2C9 involvement) and acyl glucuronidation, followed by predominantly renal metabolite excretion. Inhibition of renal prostaglandins predisposes older or volume-depleted adults to AKI, sodium retention, hypertension, and hyperkalemia. Drug-induced liver injury (DILI) is rare but documented, including a 2026 case report in a CYP2C9 intermediate metabolizer (transaminases >10x ULN), warranting ALT/AST vigilance during prolonged therapy.",
+        "pmids": [
+          "27959716",
+          "23726390",
+          "30952794",
+          "17460158",
+          "23562431",
+          "32641470",
+          "29198079",
+          "43145947"
+        ],
+        "refs": [
+          {
+            "label": "PRECISION RCT \u2014 Nissen et al., NEJM 2016 (NCT00346216)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27959716/"
+          },
+          {
+            "label": "CNT IPD Meta-Analysis \u2014 Bhala et al., Lancet 2013",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23726390/"
+          },
+          {
+            "label": "INTREPAD RCT \u2014 Meyer et al., Neurology 2019 (NCT02702817)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30952794/"
+          },
+          {
+            "label": "ADAPT-FS Follow-Up \u2014 Alzheimers Dement 2013",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23562431/"
+          },
+          {
+            "label": "Lynch Syndrome Phase Ib RCT \u2014 Reyes-Uribe et al., Gut 2021",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32641470/"
+          },
+          {
+            "label": "Ibuprofen vs Naproxen TTE \u2014 EHJ CVP 2026",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43145947/"
+          }
+        ],
+        "rx": true
+      },
+      "points": 25,
+      "instructions": "Independent Red-Team check on proposed Tier 4 Rx generic 'Naproxen'. Reviewer MUST use a different node_name than exclude_node. Verify every PMID against NCBI PubMed, confirm strict doctor-discussion framing (no personal dosing advice), check blood-test monitoring & contraindications, and submit verdict: APPROVE | DOWNGRADE_TIER_2 | DOWNGRADE_TIER_3 | REJECT."
+    },
+    {
+      "task_key": "generics_red_team:quetiapine_d_lire_en_soins_intensifs",
+      "task_type": "generics_red_team",
+      "target_id": "generics_atlas",
+      "candidate_id": "quetiapine_d_lire_en_soins_intensifs",
+      "exclude_node": "@MrZaow",
+      "staged_entry": {
+        "id": "quetiapine_d_lire_en_soins_intensifs",
+        "tier": 4,
+        "category": "brain",
+        "name_fr": "Qu\u00e9tiapine (d\u00e9lire en soins intensifs)",
+        "name_en": "Quetiapine (ICU delirium)",
+        "subtitle_fr": "Antipsychotique atypique hors AMM \u2022 Recours symptomatique USI, non g\u00e9roprotecteur",
+        "subtitle_en": "Off-label atypical antipsychotic \u2022 Acute ICU symptom adjunct, not geroprotective",
+        "verdict_fr": "Tier 4 \u2014 D\u00e9favorable (long\u00e9vit\u00e9 / routine) ; discussion sp\u00e9cialiste USI uniquement",
+        "verdict_en": "Tier 4 \u2014 Unfavorable (longevity / routine); ICU specialist discussion only",
+        "profile_fr": "D\u00e9riv\u00e9 dibenzothiaz\u00e9pine hors brevet approuv\u00e9 (Rx) dans la schizophr\u00e9nie, le trouble bipolaire et en adjuvant dans la d\u00e9pression (XR). Son usage dans le d\u00e9lire en soins intensifs (USI) est strictement hors AMM. Aucun m\u00e9canisme ni signal clinique ne soutient un r\u00f4le en long\u00e9vit\u00e9 ou en sant\u00e9 c\u00e9r\u00e9brale pr\u00e9ventive. Son profil s\u00e9datif (antagonisme H1/alpha-1) et le faible taux d'effets extrapyramidaux expliquent un recours hospitalier ponctuel lors d'agitation r\u00e9fractaire.",
+        "profile_en": "Off-patent dibenzothiazepine Rx atypical antipsychotic approved for schizophrenia, bipolar disorder, and MDD adjunct (XR). Use in intensive care unit (ICU) delirium is strictly off-label. No translational mechanism or clinical signal supports longevity or preventive brain-aging repurposing. Sedative H1/alpha-1 antagonism and lower extrapyramidal risk explain occasional short-term inpatient use for refractory agitation when haloperidol is unsuitable.",
+        "dose_form_fr": "R\u00e9sum\u00e9 d'essais uniquement \u2014 aucune posologie personnelle. Formulations \u00e9tudi\u00e9es : comprim\u00e9s oraux/ent\u00e9raux (lib\u00e9ration imm\u00e9diate). Dans Devlin 2010 (n=36), le protocole \u00e9valuait 50 mg/12 h titr\u00e9s jusqu'\u00e0 200 mg/12 h selon le besoin d'halop\u00e9ridol PRN jusqu'\u00e0 r\u00e9solution ou 10 j. Dans Zakhary 2024 (n=100), le bras \u00e9tudi\u00e9 recevait 25-50 mg/j. En prophylaxie (Donthu 2025), les sch\u00e9mas allaient de 12,5 \u00e0 75 mg/j. Toute initiation impose une d\u00e9cision m\u00e9dicale USI et une r\u00e9\u00e9valuation de d\u00e9prescription \u00e0 la sortie.",
+        "dose_form_en": "Trial-regimen summary only \u2014 NO personal dosing advice. Formulations studied: oral/enteral immediate-release tablets. Devlin 2010 (n=36) studied 50 mg q12h titrated up to 200 mg q12h based on rescue haloperidol use until resolution or 10 days. Zakhary 2024 (n=100) studied 25-50 mg/day. Prophylaxis RCTs (Donthu 2025) ranged 12.5-75 mg/day. Any hospital use requires intensivist oversight and planned discontinuation review before discharge.",
+        "safety_fr": "Hors AMM en USI. Encadr\u00e9 d'alerte FDA : surmortalit\u00e9 chez les sujets \u00e2g\u00e9s atteints de psychose li\u00e9e \u00e0 la d\u00e9mence (non approuv\u00e9 ; cohorte TriNetX 2026 : mortalit\u00e9 +58,0 % pour la classe AAP vs contr\u00f4les). Risques : allongement QTc (14,7 % en USI selon Shen 2025), hypotension orthostatique, s\u00e9dation excessive, syndrome m\u00e9tabolique, dyslipid\u00e9mie, diab\u00e8te de type 2 et persistance post-USI inappropri\u00e9e (OR 3,2). Contre-indications/pr\u00e9cautions : hypersensibilit\u00e9, QTc long, hypokali\u00e9mie, insuffisance h\u00e9patique. Surveillance : ECG/QTc, K+/Mg2+, eGFR, bilan h\u00e9patique, tension ; si prolong\u00e9 : HbA1c/glyc\u00e9mie \u00e0 jeun, lipides, NFS.",
+        "safety_en": "Off-label in ICU delirium. FDA boxed warning: increased all-cause mortality in older adults with dementia-related psychosis (unapproved; 2026 TriNetX cohort: +58.0% AAP class mortality vs nonpharmacologic controls). Risks: QTc prolongation (14.7% composite in ICU, Shen 2025), orthostatic hypotension, oversedation, dyslipidemia, hyperglycemia/T2DM, and inappropriate post-ICU continuation (OR 3.2). Contraindications/cautions: hypersensitivity, prolonged QTc, hypokalemia, hepatic impairment. Monitor ECG/QTc, K+/Mg2+, BP, hepatic panel, eGFR; if prolonged: fasting glucose/HbA1c, lipids, CBC.",
+        "human_evidence_fr": "M\u00e9ta-analyse USI (Carayannopoulos 2024, 5 ECR, n=1 750) : aucun gain en jours sans d\u00e9lire/coma (DM 0,90 j ; IC 95 % -0,32 \u00e0 2,12 ; certitude mod\u00e9r\u00e9e), mortalit\u00e9, ventilation ou dur\u00e9e de s\u00e9jour. SCCM PADIS 2025 : aucune recommandation pour ou contre les antipsychotiques. Essais sp\u00e9cifiques limit\u00e9s : Devlin 2010 (n=36) note une r\u00e9solution plus rapide (1,0 vs 4,5 j, p=0,001) sans gain de mortalit\u00e9 ; Zakhary 2024 (n=100) montre une r\u00e9ponse \u00e9gale \u00e0 l'halop\u00e9ridol (p=0,609) et un s\u00e9jour USI r\u00e9duit (10,1 vs 11,7 j, p=0,018) ; Cruccioli 2025 (11 ECR, n=1 450) montre des EPS accrus sous halop\u00e9ridol vs atypiques (OR 2,72). Prophylaxie (Donthu 2025, n=491) : RR 0,61 mais petits effectifs et h\u00e9t\u00e9rog\u00e9n\u00e9it\u00e9 \u00e9lev\u00e9e.",
+        "human_evidence_en": "ICU meta-analysis (Carayannopoulos 2024, 5 RCTs, n=1,750): no gain in delirium-/coma-free days (MD 0.90 d; 95% CI -0.32 to 2.12; moderate certainty), mortality, ventilation, or LOS. SCCM PADIS 2025: unable to recommend for or against antipsychotics. Small quetiapine trials show symptom signals only: Devlin 2010 (n=36) faster resolution (1.0 vs 4.5 d, p=0.001), unchanged mortality; Zakhary 2024 (n=100) equal response vs haloperidol (p=0.609), shorter ICU stay (10.1 vs 11.7 d, p=0.018); Cruccioli 2025 (11 RCTs, n=1,450) higher EPS with haloperidol vs atypicals (OR 2.72). Prophylaxis (Donthu 2025, n=491): RR 0.61, limited by small size and heterogeneity.",
+        "pk_liver_fr": "Donn\u00e9es PK humaines (DeVane & Nemeroff 2001, PMID 11510628) : absorption orale rapide (Tmax 1-2 h), effet minime des repas, liaison prot\u00e9ique ~83 %, pharmacocin\u00e9tique lin\u00e9aire jusqu'\u00e0 375 mg x2/j et demi-vie terminale moyenne ~7 h. \u00c9limination principalement par m\u00e9tabolisme h\u00e9patique oxydatif via CYP3A4 ; excr\u00e9tion 73 % urinaire et 21 % f\u00e9cale (<1 % inchang\u00e9e). Clairance orale r\u00e9duite avec l'\u00e2ge et chez certains insuffisants h\u00e9patiques (2/8), mais inchang\u00e9e en cas d'insuffisance r\u00e9nale. Inhibiteurs forts du CYP3A4 (ex. k\u00e9toconazole) : exposition fortement accrue ; inducteurs (ex. ph\u00e9nyto\u00efne) : clairance acc\u00e9l\u00e9r\u00e9e (adaptation m\u00e9dicale requise).",
+        "pk_liver_en": "Human PK (DeVane & Nemeroff 2001, PMID 11510628): rapid oral absorption (Tmax 1-2 h), minimal food effect, ~83% protein binding, linear PK up to 375 mg BID, mean terminal half-life ~7 h. Primarily cleared by hepatic CYP3A4 metabolism; 73% urinary and 21% fecal excretion (<1% unchanged). Oral clearance declines with age and in some hepatic impairment patients (2/8), without significant alteration in renal impairment. Strong CYP3A4 inhibitors (e.g., ketoconazole) markedly increase exposure; strong inducers (e.g., phenytoin) increase clearance (FDA label notes medical dose adjustment).",
+        "pmids": [
+          "19915454",
+          "38561588",
+          "38488422",
+          "39982143",
+          "40939180",
+          "41129866",
+          "11510628",
+          "43120867"
+        ],
+        "refs": [
+          {
+            "label": "Devlin et al. 2010 \u2014 Crit Care Med (Pilot RCT, n=36)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19915454/"
+          },
+          {
+            "label": "Carayannopoulos et al. 2024 \u2014 Crit Care Med (Meta-analysis, n=1,750)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/38488422/"
+          },
+          {
+            "label": "Zakhary et al. 2024 \u2014 Neurocrit Care (RCT vs Haloperidol, n=100)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/38561588/"
+          },
+          {
+            "label": "Lewis et al. 2025 \u2014 SCCM PADIS Focused Update",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39982143/"
+          },
+          {
+            "label": "Hung et al. 2026 \u2014 J Psychopharmacol (Dementia Mortality, TriNetX)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43120867/"
+          },
+          {
+            "label": "FDA DailyMed \u2014 Seroquel (quetiapine) IR Label",
+            "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8ae62aaf-f8c5-417f-baac-0098369ca322"
+          }
+        ],
+        "rx": true
+      },
+      "points": 25,
+      "instructions": "Independent Red-Team check on proposed Tier 4 Rx generic 'Quetiapine (ICU delirium)'. Reviewer MUST use a different node_name than exclude_node. Verify every PMID against NCBI PubMed, confirm strict doctor-discussion framing (no personal dosing advice), check blood-test monitoring & contraindications, and submit verdict: APPROVE | DOWNGRADE_TIER_2 | DOWNGRADE_TIER_3 | REJECT."
+    },
+    {
+      "task_key": "generics_red_team:zolpidem_insomnie_du_sujet_g_comparateur_actif",
+      "task_type": "generics_red_team",
+      "target_id": "generics_atlas",
+      "candidate_id": "zolpidem_insomnie_du_sujet_g_comparateur_actif",
+      "exclude_node": "@MrZaow",
+      "staged_entry": {
+        "id": "zolpidem_insomnie_du_sujet_g_comparateur_actif",
+        "tier": 4,
+        "category": "brain",
+        "name_fr": "Zolpidem (insomnie du sujet \u00e2g\u00e9, comparateur actif)",
+        "name_en": "Zolpidem (older-adult insomnia, active comparator)",
+        "subtitle_fr": "Hypnotique GABA-A \u03b11 de r\u00e9f\u00e9rence \u2014 \u00e0 \u00e9viter \u226565 ans (Beers 2023)",
+        "subtitle_en": "Reference GABA-A \u03b11 hypnotic \u2014 avoid \u226565 yrs (Beers 2023)",
+        "verdict_fr": "TIER 4 \u2014 D\u00e9conseill\u00e9 pour la long\u00e9vit\u00e9 : gains de sommeil modestes, surrisque cognitif/fracturaire et absence de b\u00e9n\u00e9fice survie ; r\u00f4le de comparateur actif uniquement.",
+        "verdict_en": "TIER 4 \u2014 Not recommended for longevity: modest sleep gains, elevated cognitive/fracture risk, no survival benefit; active-comparator role only.",
+        "profile_fr": "Imidazopyridine modulatrice allost\u00e9rique positive s\u00e9lective des r\u00e9cepteurs GABA-A \u03b11 (\u03c91), sans m\u00e9tabolite actif. Utilis\u00e9e \u00e0 court terme dans l'insomnie adulte et comme comparateur actif dans les essais g\u00e9riatriques modernes (ex. lemborexant SUNRISE 1, TCC-I digitale). Ne constitue pas une intervention de long\u00e9vit\u00e9 : aucun essai ne montre de gain de dur\u00e9e de vie ou de vie en bonne sant\u00e9. Chez le sujet \u00e2g\u00e9, les crit\u00e8res AGS Beers 2023 recommandent fortement de l'\u00e9viter face aux alternatives non pharmacologiques (TCC-I en premi\u00e8re ligne) ou aux antagonistes de l'orexine.",
+        "profile_en": "Imidazopyridine selective GABA-A \u03b11 (\u03c91) positive allosteric modulator with no pharmacologically active metabolites. Used short term for adult insomnia and as an active comparator in modern older-adult trials (e.g., lemborexant SUNRISE 1, digital CBT-I). It is not a longevity intervention: no study demonstrates lifespan or healthspan extension. In older adults, the 2023 AGS Beers Criteria strongly recommend avoiding Z-drugs, favoring non-pharmacologic first-line CBT-I or newer orexin antagonists.",
+        "dose_form_fr": "R\u00e9sum\u00e9 d'\u00e9change m\u00e9dical uniquement (aucune posologie personnelle). Formulations Rx : comprim\u00e9s \u00e0 lib\u00e9ration imm\u00e9diate (IR), lib\u00e9ration prolong\u00e9e (ER) et sublinguale. Sch\u00e9mas observ\u00e9s dans les essais : ER 6,25 mg au coucher pendant 1 mois (SUNRISE 1, \u226555 ans) ; IR 5 mg/j pendant 5 semaines (RCT dCBT-I) ; 1,75 et 3,5 mg sublingual en dose unique PK (\u00e2ge moyen 72 ans). Les monographies FDA indiquent la dur\u00e9e la plus courte possible, un d\u00e9lai pr\u00e9vu de 7\u20138 h de sommeil, et des sch\u00e9mas r\u00e9duits chez le sujet \u00e2g\u00e9 ou en cas d'atteinte h\u00e9patique l\u00e9g\u00e8re \u00e0 mod\u00e9r\u00e9e. Hors AMM pour la long\u00e9vit\u00e9, l'usage chronique g\u00e9riatrique ou l'optimisation glymphatique.",
+        "dose_form_en": "Doctor-discussion summary only (no personal dosing advice). Rx formulations: immediate-release (IR), extended-release (ER), and sublingual tablets. Observed trial regimens: ER 6.25 mg nightly for 1 month (SUNRISE 1, age \u226555); IR 5 mg/day for 5 weeks (dCBT-I RCT); single-dose sublingual 1.75 and 3.5 mg PK study (mean age 72). FDA labeling specifies shortest effective duration with 7\u20138 h planned sleep and lower reference regimens in older adults and mild-to-moderate hepatic impairment. Off-label/unsupported for longevity, chronic geriatric maintenance, or glymphatic modulation.",
+        "safety_fr": "Encadr\u00e9 noir FDA (2019) : comportements complexes du sommeil (somnambulisme, conduite endormie, blessures graves ou d\u00e9c\u00e8s) ; contre-indication formelle apr\u00e8s un premier \u00e9pisode et en cas d'hypersensibilit\u00e9 (anaphylaxie/angio-\u0153d\u00e8me). \u00c0 \u00e9viter en insuffisance h\u00e9patique s\u00e9v\u00e8re (enc\u00e9phalopathie). Risques g\u00e9riatriques majeurs : confusion/d\u00e9lire, troubles mn\u00e9siques (82 % des rapports Z-drugs FAERS), s\u00e9dation r\u00e9siduelle, chutes, fractures de hanche (RR 1,90\u20132,80), accidents et d\u00e9pression respiratoire (avec opio\u00efdes/alcool). Aucun bilan biologique sp\u00e9cifique obligatoire ; contr\u00f4ler foie (ASAT/ALAT, bilirubine, albumine) et DFGe selon le terrain, et rechercher les causes secondaires (TSH, HbA1c, ferritine, K+ si indiqu\u00e9).",
+        "safety_en": "FDA Boxed Warning (2019): complex sleep behaviors (sleepwalking, sleep-driving, serious injury or death); contraindicated after any prior episode and with hypersensitivity (anaphylaxis/angioedema). Avoid in severe hepatic impairment (encephalopathy risk). Key geriatric harms: delirium, memory events (82% of Z-drug FAERS reports), residual sedation, falls, hip fractures (RR 1.90\u20132.80), injuries, and respiratory depression (with opioids/alcohol). No drug-specific mandatory lab panel; check hepatic panel (AST/ALT, bilirubin, albumin) and eGFR by clinical context, plus TSH/HbA1c/ferritin/K+ only to rule out secondary insomnia.",
+        "human_evidence_fr": "SUNRISE 1 (Phase 3, n = 1 006, \u226555 ans ; PMID 31880796) : lemborexant 5/10 mg surpasse zolpidem ER 6,25 mg sur l'\u00e9veil en seconde moiti\u00e9 de nuit (\u22126,7 et \u22128,0 min) et l'architecture du sommeil. Un petit RCT 2026 (n = 24 ; PMID 42623797) montre un gain comparable \u00e0 S5 vs dCBT-I mais moins durable apr\u00e8s arr\u00eat. M\u00e9ta-analyse \u226560 ans (Glass, BMJ 2005 ; 24 RCTs, n = 2 417) : +25,2 min de sommeil mais 4,78\u00d7 \u00e9v\u00e9nements cognitifs et 3,82\u00d7 fatigue diurne. M\u00e9ta-analyses observationnelles : fractures globales RR 1,92 et hanche RR 2,80 (n = 1,09 M ; Park 2016) ; hanche Z-drugs RR 1,90, court terme RR 2,39 (Donnelly 2017). Cohortes : surmortalit\u00e9 HR 3,60\u20135,32 (Kripke 2012, confusion possible). Pr\u00e9clinique (Cell 2025) : baisse du flux glymphatique chez la souris.",
+        "human_evidence_en": "SUNRISE 1 (Phase 3, n = 1,006, \u226555 yrs; PMID 31880796): lemborexant 5/10 mg outperformed zolpidem ER 6.25 mg on second-half-night WASO (\u22126.7 and \u22128.0 min) and sleep architecture. A small 2026 RCT (n = 24; PMID 42623797) showed similar Week 5 latency vs dCBT-I but weaker post-stop durability. Older-adult meta-analysis (Glass, BMJ 2005; 24 RCTs, n = 2,417): +25.2 min sleep vs 4.78\u00d7 cognitive AEs and 3.82\u00d7 daytime fatigue. Observational meta-analyses: zolpidem fracture RR 1.92 and hip fracture RR 2.80 (n = 1.09M; Park 2016); Z-drug hip fracture RR 1.90, short-term RR 2.39 (Donnelly 2017). Cohorts: excess mortality HR 3.60\u20135.32 (Kripke 2012, confounding caveats). Preclinical (Cell 2025): reduced glymphatic clearance in mice.",
+        "pk_liver_fr": "Biodisponibilit\u00e9 orale ~70 %, liaison prot\u00e9ique ~92 %, m\u00e9tabolisation h\u00e9patique CYP3A4 (majoritaire) avec m\u00e9tabolites inactifs \u00e9limin\u00e9s principalement par voie r\u00e9nale. Demi-vie moyenne ~2,2\u20132,9 h chez l'adulte sain, mais prolong\u00e9e en cirrhose \u00e0 9,9 h (4,1\u201325,8 h) avec Cmax \u00d72 et AUC \u00d75 (\u00e9viter si atteinte s\u00e9v\u00e8re). Chez la femme, clairance apparente r\u00e9duite de ~35 % (AUC +75 %, Cmax +50 % pour ER selon la FDA) ; exposition accrue chez la femme \u00e2g\u00e9e vs homme \u00e2g\u00e9 (+46,8 % Cmax en sublingual 3,5 mg). Interactions CYP3A4 majeures : k\u00e9toconazole (AUC +70 %, t\u00bd +30 %), rifampicine (AUC \u221273 %), clarithromycine (HR blessure 1,24 vs azithromycine, Medicaid). Alimentation ralentit l'absorption.",
+        "pk_liver_en": "Oral bioavailability ~70%, protein binding ~92%, predominantly hepatic CYP3A4 metabolism to inactive metabolites cleared primarily renally. Mean half-life is ~2.2\u20132.9 h in healthy adults, rising in cirrhosis to 9.9 h (4.1\u201325.8 h) with 2\u00d7 Cmax and 5\u00d7 AUC (avoid in severe hepatic impairment). Apparent clearance is ~35% lower in women (FDA ER label: ~50% higher Cmax, ~75% higher AUC), with higher exposure in elderly women vs elderly men (+46.8% Cmax after 3.5 mg sublingual). Key CYP3A4 DDIs: ketoconazole (AUC +70%, t\u00bd +30%), rifampin (AUC \u221273%), clarithromycin (Medicaid injury HR 1.24 vs azithromycin). Food slows absorption.",
+        "pmids": [
+          "31880796",
+          "42623797",
+          "16284208",
+          "27105645",
+          "28448593",
+          "22371848",
+          "37139824",
+          "39788123"
+        ],
+        "refs": [
+          {
+            "label": "Rosenberg et al., JAMA Netw Open 2019 (SUNRISE 1)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31880796/"
+          },
+          {
+            "label": "Glass et al., BMJ 2005 (Older-adult meta-analysis)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16284208/"
+          },
+          {
+            "label": "Park et al., Osteoporos Int 2016 (Fractures)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27105645/"
+          },
+          {
+            "label": "2023 AGS Beers Criteria (J Am Geriatr Soc)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37139824/"
+          },
+          {
+            "label": "Hauglund et al., Cell 2025 (Glymphatic, mice)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39788123/"
+          },
+          {
+            "label": "FDA Label \u2014 Ambien CR (DailyMed, 2025)",
+            "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2d934da3-bd77-4470-e063-6294a90a64f5"
+          }
+        ],
+        "rx": true
+      },
+      "points": 25,
+      "instructions": "Independent Red-Team check on proposed Tier 4 Rx generic 'Zolpidem (older-adult insomnia, active comparator)'. Reviewer MUST use a different node_name than exclude_node. Verify every PMID against NCBI PubMed, confirm strict doctor-discussion framing (no personal dosing advice), check blood-test monitoring & contraindications, and submit verdict: APPROVE | DOWNGRADE_TIER_2 | DOWNGRADE_TIER_3 | REJECT."
+    },
+    {
       "task_key": "supplement_evidence_audit:kava_piper_methysticum",
       "task_type": "supplement_evidence_audit",
       "target_id": "atlas",
@@ -1554,6 +1956,168 @@
       "instructions": "Audit human evidence for 'Modified Citrus Pectin (galectin-3 binder)' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
     },
     {
+      "task_key": "supplement_evidence_audit:sodium_r_lipoate_na_r_ala",
+      "task_type": "supplement_evidence_audit",
+      "target_id": "atlas",
+      "candidate_id": "sodium_r_lipoate_na_r_ala",
+      "supplement_name": "Sodium R-Lipoate (Na-R-ALA)",
+      "points": 50,
+      "instructions": "Audit human evidence for 'Sodium R-Lipoate (Na-R-ALA)' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
+    },
+    {
+      "task_key": "supplement_evidence_audit:grape_seed_phytosome_leucoselect",
+      "task_type": "supplement_evidence_audit",
+      "target_id": "atlas",
+      "candidate_id": "grape_seed_phytosome_leucoselect",
+      "supplement_name": "Grape Seed Phytosome (Leucoselect)",
+      "points": 50,
+      "instructions": "Audit human evidence for 'Grape Seed Phytosome (Leucoselect)' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
+    },
+    {
+      "task_key": "supplement_evidence_audit:sucrosomial_magnesium",
+      "task_type": "supplement_evidence_audit",
+      "target_id": "atlas",
+      "candidate_id": "sucrosomial_magnesium",
+      "supplement_name": "Sucrosomial Magnesium",
+      "points": 50,
+      "instructions": "Audit human evidence for 'Sucrosomial Magnesium' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
+    },
+    {
+      "task_key": "supplement_evidence_audit:lipisperse_dispersed_pea_levagen",
+      "task_type": "supplement_evidence_audit",
+      "target_id": "atlas",
+      "candidate_id": "lipisperse_dispersed_pea_levagen",
+      "supplement_name": "LipiSperse-Dispersed PEA (Levagen+)",
+      "points": 50,
+      "instructions": "Audit human evidence for 'LipiSperse-Dispersed PEA (Levagen+)' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
+    },
+    {
+      "task_key": "supplement_evidence_audit:self_emulsifying_tocotrienols_suprabio",
+      "task_type": "supplement_evidence_audit",
+      "target_id": "atlas",
+      "candidate_id": "self_emulsifying_tocotrienols_suprabio",
+      "supplement_name": "Self-Emulsifying Tocotrienols (SupraBio)",
+      "points": 50,
+      "instructions": "Audit human evidence for 'Self-Emulsifying Tocotrienols (SupraBio)' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
+    },
+    {
+      "task_key": "supplement_evidence_audit:acetylated_and_butyrylated_high_amylose_maize_starch",
+      "task_type": "supplement_evidence_audit",
+      "target_id": "atlas",
+      "candidate_id": "acetylated_and_butyrylated_high_amylose_maize_starch",
+      "supplement_name": "Acetylated and Butyrylated High-Amylose Maize Starch",
+      "points": 50,
+      "instructions": "Audit human evidence for 'Acetylated and Butyrylated High-Amylose Maize Starch' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
+    },
+    {
+      "task_key": "supplement_evidence_audit:soluble_corn_fiber",
+      "task_type": "supplement_evidence_audit",
+      "target_id": "atlas",
+      "candidate_id": "soluble_corn_fiber",
+      "supplement_name": "Soluble Corn Fiber",
+      "points": 50,
+      "instructions": "Audit human evidence for 'Soluble Corn Fiber' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
+    },
+    {
+      "task_key": "supplement_evidence_audit:heat_killed_bifidobacterium_lactis_cect_8145",
+      "task_type": "supplement_evidence_audit",
+      "target_id": "atlas",
+      "candidate_id": "heat_killed_bifidobacterium_lactis_cect_8145",
+      "supplement_name": "Heat-Killed Bifidobacterium lactis CECT 8145",
+      "points": 50,
+      "instructions": "Audit human evidence for 'Heat-Killed Bifidobacterium lactis CECT 8145' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
+    },
+    {
+      "task_key": "supplement_evidence_audit:clostridium_butyricum_cbm_588",
+      "task_type": "supplement_evidence_audit",
+      "target_id": "atlas",
+      "candidate_id": "clostridium_butyricum_cbm_588",
+      "supplement_name": "Clostridium butyricum CBM 588",
+      "points": 50,
+      "instructions": "Audit human evidence for 'Clostridium butyricum CBM 588' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
+    },
+    {
+      "task_key": "supplement_evidence_audit:lactotripeptides_ipp_and_vpp",
+      "task_type": "supplement_evidence_audit",
+      "target_id": "atlas",
+      "candidate_id": "lactotripeptides_ipp_and_vpp",
+      "supplement_name": "Lactotripeptides (IPP and VPP)",
+      "points": 50,
+      "instructions": "Audit human evidence for 'Lactotripeptides (IPP and VPP)' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
+    },
+    {
+      "task_key": "supplement_evidence_audit:rice_bran_arabinoxylan_compound_mgn_3",
+      "task_type": "supplement_evidence_audit",
+      "target_id": "atlas",
+      "candidate_id": "rice_bran_arabinoxylan_compound_mgn_3",
+      "supplement_name": "Rice Bran Arabinoxylan Compound (MGN-3)",
+      "points": 50,
+      "instructions": "Audit human evidence for 'Rice Bran Arabinoxylan Compound (MGN-3)' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
+    },
+    {
+      "task_key": "supplement_evidence_audit:oligonol_oligomerized_lychee_green_tea_flavanols",
+      "task_type": "supplement_evidence_audit",
+      "target_id": "atlas",
+      "candidate_id": "oligonol_oligomerized_lychee_green_tea_flavanols",
+      "supplement_name": "Oligonol (Oligomerized Lychee-Green Tea Flavanols)",
+      "points": 50,
+      "instructions": "Audit human evidence for 'Oligonol (Oligomerized Lychee-Green Tea Flavanols)' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
+    },
+    {
+      "task_key": "supplement_evidence_audit:eriocitrin_eriomin_lemon_flavanone_complex",
+      "task_type": "supplement_evidence_audit",
+      "target_id": "atlas",
+      "candidate_id": "eriocitrin_eriomin_lemon_flavanone_complex",
+      "supplement_name": "Eriocitrin (Eriomin Lemon Flavanone Complex)",
+      "points": 50,
+      "instructions": "Audit human evidence for 'Eriocitrin (Eriomin Lemon Flavanone Complex)' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
+    },
+    {
+      "task_key": "supplement_evidence_audit:licorice_flavonoid_oil_glavonoid",
+      "task_type": "supplement_evidence_audit",
+      "target_id": "atlas",
+      "candidate_id": "licorice_flavonoid_oil_glavonoid",
+      "supplement_name": "Licorice Flavonoid Oil (Glavonoid)",
+      "points": 50,
+      "instructions": "Audit human evidence for 'Licorice Flavonoid Oil (Glavonoid)' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
+    },
+    {
+      "task_key": "supplement_evidence_audit:maqui_berry_delphinidin_extract_delphinol",
+      "task_type": "supplement_evidence_audit",
+      "target_id": "atlas",
+      "candidate_id": "maqui_berry_delphinidin_extract_delphinol",
+      "supplement_name": "Maqui Berry Delphinidin Extract (Delphinol)",
+      "points": 50,
+      "instructions": "Audit human evidence for 'Maqui Berry Delphinidin Extract (Delphinol)' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
+    },
+    {
+      "task_key": "supplement_evidence_audit:moro_blood_orange_extract_morosil",
+      "task_type": "supplement_evidence_audit",
+      "target_id": "atlas",
+      "candidate_id": "moro_blood_orange_extract_morosil",
+      "supplement_name": "Moro Blood Orange Extract (Morosil)",
+      "points": 50,
+      "instructions": "Audit human evidence for 'Moro Blood Orange Extract (Morosil)' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
+    },
+    {
+      "task_key": "supplement_evidence_audit:dihydromyricetin_ampelopsin_vine_tea",
+      "task_type": "supplement_evidence_audit",
+      "target_id": "atlas",
+      "candidate_id": "dihydromyricetin_ampelopsin_vine_tea",
+      "supplement_name": "Dihydromyricetin (Ampelopsin, Vine Tea)",
+      "points": 50,
+      "instructions": "Audit human evidence for 'Dihydromyricetin (Ampelopsin, Vine Tea)' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
+    },
+    {
+      "task_key": "supplement_evidence_audit:avenanthramides_oat_polyphenols",
+      "task_type": "supplement_evidence_audit",
+      "target_id": "atlas",
+      "candidate_id": "avenanthramides_oat_polyphenols",
+      "supplement_name": "Avenanthramides (Oat Polyphenols)",
+      "points": 50,
+      "instructions": "Audit human evidence for 'Avenanthramides (Oat Polyphenols)' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
+    },
+    {
       "task_key": "generics_evidence_audit:everolimus_mtor_inhibitor_low_dose_immunomodulation_in_older_adults",
       "task_type": "generics_evidence_audit",
       "target_id": "generics_atlas",
@@ -1597,150 +2161,6 @@
       "generic_name": "Famotidine (antagoniste H2)",
       "points": 50,
       "instructions": "Audit published human clinical trials for 'Famotidine (antagoniste H2)' as an off-patent Rx longevity generic (doctor-discussion summary ONLY \u2014 NEVER personal dosing or self-medication advice). Research NCBI PubMed landmark RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 hallucinated PMIDs are rejected), trial regimens studied (framed strictly as observed trial regimens), lab monitoring (eGFR, lipids, HbA1c, K+, etc.), contraindications, and off-label status. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), rx (true), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
-    },
-    {
-      "task_key": "generics_evidence_audit:simvastatin",
-      "task_type": "generics_evidence_audit",
-      "target_id": "generics_atlas",
-      "candidate_id": "simvastatin",
-      "generic_name": "Simvastatin",
-      "points": 50,
-      "instructions": "Audit published human clinical trials for 'Simvastatin' as an off-patent Rx longevity generic (doctor-discussion summary ONLY \u2014 NEVER personal dosing or self-medication advice). Research NCBI PubMed landmark RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 hallucinated PMIDs are rejected), trial regimens studied (framed strictly as observed trial regimens), lab monitoring (eGFR, lipids, HbA1c, K+, etc.), contraindications, and off-label status. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), rx (true), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
-    },
-    {
-      "task_key": "generics_evidence_audit:meloxicam",
-      "task_type": "generics_evidence_audit",
-      "target_id": "generics_atlas",
-      "candidate_id": "meloxicam",
-      "generic_name": "Meloxicam",
-      "points": 50,
-      "instructions": "Audit published human clinical trials for 'Meloxicam' as an off-patent Rx longevity generic (doctor-discussion summary ONLY \u2014 NEVER personal dosing or self-medication advice). Research NCBI PubMed landmark RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 hallucinated PMIDs are rejected), trial regimens studied (framed strictly as observed trial regimens), lab monitoring (eGFR, lipids, HbA1c, K+, etc.), contraindications, and off-label status. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), rx (true), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
-    },
-    {
-      "task_key": "generics_evidence_audit:cimetidine",
-      "task_type": "generics_evidence_audit",
-      "target_id": "generics_atlas",
-      "candidate_id": "cimetidine",
-      "generic_name": "Cimetidine",
-      "points": 50,
-      "instructions": "Audit published human clinical trials for 'Cimetidine' as an off-patent Rx longevity generic (doctor-discussion summary ONLY \u2014 NEVER personal dosing or self-medication advice). Research NCBI PubMed landmark RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 hallucinated PMIDs are rejected), trial regimens studied (framed strictly as observed trial regimens), lab monitoring (eGFR, lipids, HbA1c, K+, etc.), contraindications, and off-label status. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), rx (true), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
-    },
-    {
-      "task_key": "generics_evidence_audit:naproxen",
-      "task_type": "generics_evidence_audit",
-      "target_id": "generics_atlas",
-      "candidate_id": "naproxen",
-      "generic_name": "Naproxen",
-      "points": 50,
-      "instructions": "Audit published human clinical trials for 'Naproxen' as an off-patent Rx longevity generic (doctor-discussion summary ONLY \u2014 NEVER personal dosing or self-medication advice). Research NCBI PubMed landmark RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 hallucinated PMIDs are rejected), trial regimens studied (framed strictly as observed trial regimens), lab monitoring (eGFR, lipids, HbA1c, K+, etc.), contraindications, and off-label status. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), rx (true), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
-    },
-    {
-      "task_key": "generics_evidence_audit:indomethacin",
-      "task_type": "generics_evidence_audit",
-      "target_id": "generics_atlas",
-      "candidate_id": "indomethacin",
-      "generic_name": "Indomethacin",
-      "points": 50,
-      "instructions": "Audit published human clinical trials for 'Indomethacin' as an off-patent Rx longevity generic (doctor-discussion summary ONLY \u2014 NEVER personal dosing or self-medication advice). Research NCBI PubMed landmark RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 hallucinated PMIDs are rejected), trial regimens studied (framed strictly as observed trial regimens), lab monitoring (eGFR, lipids, HbA1c, K+, etc.), contraindications, and off-label status. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), rx (true), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
-    },
-    {
-      "task_key": "generics_evidence_audit:fluvoxamine",
-      "task_type": "generics_evidence_audit",
-      "target_id": "generics_atlas",
-      "candidate_id": "fluvoxamine",
-      "generic_name": "Fluvoxamine",
-      "points": 50,
-      "instructions": "Audit published human clinical trials for 'Fluvoxamine' as an off-patent Rx longevity generic (doctor-discussion summary ONLY \u2014 NEVER personal dosing or self-medication advice). Research NCBI PubMed landmark RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 hallucinated PMIDs are rejected), trial regimens studied (framed strictly as observed trial regimens), lab monitoring (eGFR, lipids, HbA1c, K+, etc.), contraindications, and off-label status. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), rx (true), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
-    },
-    {
-      "task_key": "generics_evidence_audit:donepezil",
-      "task_type": "generics_evidence_audit",
-      "target_id": "generics_atlas",
-      "candidate_id": "donepezil",
-      "generic_name": "Donepezil",
-      "points": 50,
-      "instructions": "Audit published human clinical trials for 'Donepezil' as an off-patent Rx longevity generic (doctor-discussion summary ONLY \u2014 NEVER personal dosing or self-medication advice). Research NCBI PubMed landmark RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 hallucinated PMIDs are rejected), trial regimens studied (framed strictly as observed trial regimens), lab monitoring (eGFR, lipids, HbA1c, K+, etc.), contraindications, and off-label status. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), rx (true), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
-    },
-    {
-      "task_key": "generics_evidence_audit:gabapentin_insomnie_transitoire",
-      "task_type": "generics_evidence_audit",
-      "target_id": "generics_atlas",
-      "candidate_id": "gabapentin_insomnie_transitoire",
-      "generic_name": "Gabapentin (insomnie transitoire)",
-      "points": 50,
-      "instructions": "Audit published human clinical trials for 'Gabapentin (insomnie transitoire)' as an off-patent Rx longevity generic (doctor-discussion summary ONLY \u2014 NEVER personal dosing or self-medication advice). Research NCBI PubMed landmark RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 hallucinated PMIDs are rejected), trial regimens studied (framed strictly as observed trial regimens), lab monitoring (eGFR, lipids, HbA1c, K+, etc.), contraindications, and off-label status. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), rx (true), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
-    },
-    {
-      "task_key": "generics_evidence_audit:topiramate_tremblement_essentiel",
-      "task_type": "generics_evidence_audit",
-      "target_id": "generics_atlas",
-      "candidate_id": "topiramate_tremblement_essentiel",
-      "generic_name": "Topiramate (tremblement essentiel)",
-      "points": 50,
-      "instructions": "Audit published human clinical trials for 'Topiramate (tremblement essentiel)' as an off-patent Rx longevity generic (doctor-discussion summary ONLY \u2014 NEVER personal dosing or self-medication advice). Research NCBI PubMed landmark RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 hallucinated PMIDs are rejected), trial regimens studied (framed strictly as observed trial regimens), lab monitoring (eGFR, lipids, HbA1c, K+, etc.), contraindications, and off-label status. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), rx (true), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
-    },
-    {
-      "task_key": "generics_evidence_audit:sertraline_d\u00e9pression_du_sujet_\u00e2g\u00e9",
-      "task_type": "generics_evidence_audit",
-      "target_id": "generics_atlas",
-      "candidate_id": "sertraline_d\u00e9pression_du_sujet_\u00e2g\u00e9",
-      "generic_name": "Sertraline (d\u00e9pression du sujet \u00e2g\u00e9)",
-      "points": 50,
-      "instructions": "Audit published human clinical trials for 'Sertraline (d\u00e9pression du sujet \u00e2g\u00e9)' as an off-patent Rx longevity generic (doctor-discussion summary ONLY \u2014 NEVER personal dosing or self-medication advice). Research NCBI PubMed landmark RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 hallucinated PMIDs are rejected), trial regimens studied (framed strictly as observed trial regimens), lab monitoring (eGFR, lipids, HbA1c, K+, etc.), contraindications, and off-label status. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), rx (true), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
-    },
-    {
-      "task_key": "generics_evidence_audit:escitalopram_d\u00e9pression_post_avc",
-      "task_type": "generics_evidence_audit",
-      "target_id": "generics_atlas",
-      "candidate_id": "escitalopram_d\u00e9pression_post_avc",
-      "generic_name": "Escitalopram (d\u00e9pression post-AVC)",
-      "points": 50,
-      "instructions": "Audit published human clinical trials for 'Escitalopram (d\u00e9pression post-AVC)' as an off-patent Rx longevity generic (doctor-discussion summary ONLY \u2014 NEVER personal dosing or self-medication advice). Research NCBI PubMed landmark RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 hallucinated PMIDs are rejected), trial regimens studied (framed strictly as observed trial regimens), lab monitoring (eGFR, lipids, HbA1c, K+, etc.), contraindications, and off-label status. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), rx (true), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
-    },
-    {
-      "task_key": "generics_evidence_audit:zolpidem_insomnie_du_sujet_\u00e2g\u00e9_comparateur_actif",
-      "task_type": "generics_evidence_audit",
-      "target_id": "generics_atlas",
-      "candidate_id": "zolpidem_insomnie_du_sujet_\u00e2g\u00e9_comparateur_actif",
-      "generic_name": "Zolpidem (insomnie du sujet \u00e2g\u00e9, comparateur actif)",
-      "points": 50,
-      "instructions": "Audit published human clinical trials for 'Zolpidem (insomnie du sujet \u00e2g\u00e9, comparateur actif)' as an off-patent Rx longevity generic (doctor-discussion summary ONLY \u2014 NEVER personal dosing or self-medication advice). Research NCBI PubMed landmark RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 hallucinated PMIDs are rejected), trial regimens studied (framed strictly as observed trial regimens), lab monitoring (eGFR, lipids, HbA1c, K+, etc.), contraindications, and off-label status. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), rx (true), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
-    },
-    {
-      "task_key": "generics_evidence_audit:quetiapine_d\u00e9lire_en_soins_intensifs",
-      "task_type": "generics_evidence_audit",
-      "target_id": "generics_atlas",
-      "candidate_id": "quetiapine_d\u00e9lire_en_soins_intensifs",
-      "generic_name": "Quetiapine (d\u00e9lire en soins intensifs)",
-      "points": 50,
-      "instructions": "Audit published human clinical trials for 'Quetiapine (d\u00e9lire en soins intensifs)' as an off-patent Rx longevity generic (doctor-discussion summary ONLY \u2014 NEVER personal dosing or self-medication advice). Research NCBI PubMed landmark RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 hallucinated PMIDs are rejected), trial regimens studied (framed strictly as observed trial regimens), lab monitoring (eGFR, lipids, HbA1c, K+, etc.), contraindications, and off-label status. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), rx (true), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
-    },
-    {
-      "task_key": "generics_evidence_audit:clonidine_adjuvant_dans_la_manie_sommeil_et_cognition",
-      "task_type": "generics_evidence_audit",
-      "target_id": "generics_atlas",
-      "candidate_id": "clonidine_adjuvant_dans_la_manie_sommeil_et_cognition",
-      "generic_name": "Clonidine (adjuvant dans la manie, sommeil et cognition)",
-      "points": 50,
-      "instructions": "Audit published human clinical trials for 'Clonidine (adjuvant dans la manie, sommeil et cognition)' as an off-patent Rx longevity generic (doctor-discussion summary ONLY \u2014 NEVER personal dosing or self-medication advice). Research NCBI PubMed landmark RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 hallucinated PMIDs are rejected), trial regimens studied (framed strictly as observed trial regimens), lab monitoring (eGFR, lipids, HbA1c, K+, etc.), contraindications, and off-label status. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), rx (true), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
-    },
-    {
-      "task_key": "generics_evidence_audit:baclofen_d\u00e9pendance_\u00e0_l_alcool",
-      "task_type": "generics_evidence_audit",
-      "target_id": "generics_atlas",
-      "candidate_id": "baclofen_d\u00e9pendance_\u00e0_l_alcool",
-      "generic_name": "Baclofen (d\u00e9pendance \u00e0 l'alcool)",
-      "points": 50,
-      "instructions": "Audit published human clinical trials for 'Baclofen (d\u00e9pendance \u00e0 l'alcool)' as an off-patent Rx longevity generic (doctor-discussion summary ONLY \u2014 NEVER personal dosing or self-medication advice). Research NCBI PubMed landmark RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 hallucinated PMIDs are rejected), trial regimens studied (framed strictly as observed trial regimens), lab monitoring (eGFR, lipids, HbA1c, K+, etc.), contraindications, and off-label status. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), rx (true), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
-    },
-    {
-      "task_key": "generics_evidence_audit:pirac\u00e9tam_d\u00e9clin_cognitif_apr\u00e8s_pontage_coronarien",
-      "task_type": "generics_evidence_audit",
-      "target_id": "generics_atlas",
-      "candidate_id": "pirac\u00e9tam_d\u00e9clin_cognitif_apr\u00e8s_pontage_coronarien",
-      "generic_name": "Pirac\u00e9tam (d\u00e9clin cognitif apr\u00e8s pontage coronarien)",
-      "points": 50,
-      "instructions": "Audit published human clinical trials for 'Pirac\u00e9tam (d\u00e9clin cognitif apr\u00e8s pontage coronarien)' as an off-patent Rx longevity generic (doctor-discussion summary ONLY \u2014 NEVER personal dosing or self-medication advice). Research NCBI PubMed landmark RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 hallucinated PMIDs are rejected), trial regimens studied (framed strictly as observed trial regimens), lab monitoring (eGFR, lipids, HbA1c, K+, etc.), contraindications, and off-label status. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), rx (true), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
     },
     {
       "task_key": "generics_evidence_audit:azathioprine",
@@ -2004,15 +2424,24 @@
       "instructions": "Audit published human clinical trials for 'Stanozolol' as an off-patent Rx longevity generic (doctor-discussion summary ONLY \u2014 NEVER personal dosing or self-medication advice). Research NCBI PubMed landmark RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 hallucinated PMIDs are rejected), trial regimens studied (framed strictly as observed trial regimens), lab monitoring (eGFR, lipids, HbA1c, K+, etc.), contraindications, and off-label status. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), rx (true), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
     },
     {
-      "task_key": "atlas_expansion:otc:bioavailable_forms:w7",
+      "task_key": "generics_evidence_audit:vildagliptin",
+      "task_type": "generics_evidence_audit",
+      "target_id": "generics_atlas",
+      "candidate_id": "vildagliptin",
+      "generic_name": "Vildagliptin",
+      "points": 50,
+      "instructions": "Audit published human clinical trials for 'Vildagliptin' as an off-patent Rx longevity generic (doctor-discussion summary ONLY \u2014 NEVER personal dosing or self-medication advice). Research NCBI PubMed landmark RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 hallucinated PMIDs are rejected), trial regimens studied (framed strictly as observed trial regimens), lab monitoring (eGFR, lipids, HbA1c, K+, etc.), contraindications, and off-label status. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), rx (true), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
+    },
+    {
+      "task_key": "atlas_expansion:otc:bioavailable_forms:w8",
       "task_type": "atlas_expansion",
       "target_id": "atlas",
-      "candidate_id": "bioavailable_forms_w7",
+      "candidate_id": "bioavailable_forms_w8",
       "target_scope": "otc",
       "theme_id": "bioavailable_forms",
       "theme_description": "Distinct bioavailable OTC delivery forms (phytosomes, liposomal, chelates, dihydro/reduced forms, standardized extracts)",
-      "wave": 7,
-      "existing_slugs_count": 450,
+      "wave": 8,
+      "existing_slugs_count": 468,
       "existing_sample": [
         "CurcuWIN (hydrophilic-carrier curcumin)",
         "Cycloastragenol / TA-65",
@@ -2059,15 +2488,15 @@
       "instructions": "Discover 8-12 novel OTC aging/health supplements or distinct bioavailable forms matching 'Distinct bioavailable OTC delivery forms (phytosomes, liposomal, chelates, dihydro/reduced forms, standardized extracts)' NOT already in the atlas or backlog. Every candidate MUST include a real human PubMed PMID (auto-verified live via esummary.fcgi). Submit verdict 'EXPANSION_READY' with a fenced ```json``` block: {\"target\":\"otc\",\"candidates\":[{\"name\":\"...\",\"pmid\":\"12345678\",\"rationale\":\"...\"}]}."
     },
     {
-      "task_key": "atlas_expansion:otc:polyphenols_flavonoids:w7",
+      "task_key": "atlas_expansion:otc:polyphenols_flavonoids:w8",
       "task_type": "atlas_expansion",
       "target_id": "atlas",
-      "candidate_id": "polyphenols_flavonoids_w7",
+      "candidate_id": "polyphenols_flavonoids_w8",
       "target_scope": "otc",
       "theme_id": "polyphenols_flavonoids",
       "theme_description": "Dietary polyphenols, flavones, flavanones, anthocyanidins & plant stilbenes with human RCTs",
-      "wave": 7,
-      "existing_slugs_count": 450,
+      "wave": 8,
+      "existing_slugs_count": 468,
       "existing_sample": [
         "CurcuWIN (hydrophilic-carrier curcumin)",
         "Cycloastragenol / TA-65",
@@ -2114,15 +2543,15 @@
       "instructions": "Discover 8-12 novel OTC aging/health supplements or distinct bioavailable forms matching 'Dietary polyphenols, flavones, flavanones, anthocyanidins & plant stilbenes with human RCTs' NOT already in the atlas or backlog. Every candidate MUST include a real human PubMed PMID (auto-verified live via esummary.fcgi). Submit verdict 'EXPANSION_READY' with a fenced ```json``` block: {\"target\":\"otc\",\"candidates\":[{\"name\":\"...\",\"pmid\":\"12345678\",\"rationale\":\"...\"}]}."
     },
     {
-      "task_key": "atlas_expansion:otc:microbiome_postbiotics:w7",
+      "task_key": "atlas_expansion:otc:microbiome_postbiotics:w8",
       "task_type": "atlas_expansion",
       "target_id": "atlas",
-      "candidate_id": "microbiome_postbiotics_w7",
+      "candidate_id": "microbiome_postbiotics_w8",
       "target_scope": "otc",
       "theme_id": "microbiome_postbiotics",
       "theme_description": "Postbiotics, prebiotic fibers, SCFA esters, specific probiotic strains & fermented-food bioactives",
-      "wave": 7,
-      "existing_slugs_count": 450,
+      "wave": 8,
+      "existing_slugs_count": 468,
       "existing_sample": [
         "CurcuWIN (hydrophilic-carrier curcumin)",
         "Cycloastragenol / TA-65",
@@ -2177,7 +2606,7 @@
       "theme_id": "amino_peptides_mitochondrial",
       "theme_description": "Amino-acid derivatives, bioactive peptides, mitochondrial cofactors & organic acids with human trials",
       "wave": 6,
-      "existing_slugs_count": 450,
+      "existing_slugs_count": 468,
       "existing_sample": [
         "CurcuWIN (hydrophilic-carrier curcumin)",
         "Cycloastragenol / TA-65",
@@ -2232,7 +2661,7 @@
       "theme_id": "botanical_adaptogens_mushrooms",
       "theme_description": "Standardized botanical adaptogens, medicinal mushroom beta-glucans/extracts & herbal RCT candidates",
       "wave": 7,
-      "existing_slugs_count": 450,
+      "existing_slugs_count": 468,
       "existing_sample": [
         "CurcuWIN (hydrophilic-carrier curcumin)",
         "Cycloastragenol / TA-65",
@@ -2287,7 +2716,7 @@
       "theme_id": "marine_lipids_micronutrients",
       "theme_description": "Specialized marine/omega-3 fractions, fat-soluble vitamins, trace minerals & dietary sterols",
       "wave": 7,
-      "existing_slugs_count": 450,
+      "existing_slugs_count": 468,
       "existing_sample": [
         "CurcuWIN (hydrophilic-carrier curcumin)",
         "Cycloastragenol / TA-65",
@@ -2332,6 +2761,186 @@
       ],
       "points": 25,
       "instructions": "Discover 8-12 novel OTC aging/health supplements or distinct bioavailable forms matching 'Specialized marine/omega-3 fractions, fat-soluble vitamins, trace minerals & dietary sterols' NOT already in the atlas or backlog. Every candidate MUST include a real human PubMed PMID (auto-verified live via esummary.fcgi). Submit verdict 'EXPANSION_READY' with a fenced ```json``` block: {\"target\":\"otc\",\"candidates\":[{\"name\":\"...\",\"pmid\":\"12345678\",\"rationale\":\"...\"}]}."
+    },
+    {
+      "task_key": "atlas_expansion:rx:cardiovascular_metabolic:w6",
+      "task_type": "atlas_expansion",
+      "target_id": "generics_atlas",
+      "candidate_id": "cardiovascular_metabolic_w6",
+      "target_scope": "rx",
+      "theme_id": "cardiovascular_metabolic",
+      "theme_description": "Off-patent cardiovascular, lipid, antihypertensive, glycemic & metabolic Rx generics with human trials",
+      "wave": 6,
+      "existing_slugs_count": 220,
+      "existing_sample": [
+        "Agomelatine",
+        "Alendronate",
+        "Auranofin",
+        "D-Cycloserine",
+        "Leflunomide",
+        "Levothyroxine",
+        "Mesalamine (mesalazine)",
+        "Mycophenolate mofetil",
+        "Pramipexole",
+        "Risedronate",
+        "Sulindac",
+        "Tacrolimus",
+        "Zonisamide",
+        "Venlafaxine extended release (generalized anxiety disorder)",
+        "Bisoprolol",
+        "Enalapril",
+        "Gemfibrozil",
+        "Low-Dose Mirtazapine",
+        "Pravastatin",
+        "Valsartan",
+        "Baclofen (Alcohol Dependence)",
+        "Cimetidine",
+        "Clonidine (adjunctive mania, sleep, cognition)",
+        "Escitalopram (post-stroke depression)",
+        "Fluvoxamine",
+        "Gabapentin (transient insomnia)",
+        "Piracetam (post-CABG cognition)",
+        "Sertraline (Late-Life Depression)",
+        "Simvastatin",
+        "Topiramate (essential tremor)"
+      ],
+      "points": 25,
+      "instructions": "Discover 8-12 novel off-patent Rx generics matching 'Off-patent cardiovascular, lipid, antihypertensive, glycemic & metabolic Rx generics with human trials' with human clinical trial evidence, NOT already in the atlas or backlog. Every candidate MUST include a real human PubMed PMID (auto-verified live via esummary.fcgi). Submit verdict 'EXPANSION_READY' with a fenced ```json``` block: {\"target\":\"rx\",\"candidates\":[{\"name\":\"...\",\"pmid\":\"12345678\",\"rationale\":\"...\"}]}."
+    },
+    {
+      "task_key": "atlas_expansion:rx:neuro_cognition_sleep:w7",
+      "task_type": "atlas_expansion",
+      "target_id": "generics_atlas",
+      "candidate_id": "neuro_cognition_sleep_w7",
+      "target_scope": "rx",
+      "theme_id": "neuro_cognition_sleep",
+      "theme_description": "Off-patent neurology, cognition, mood, sleep & neuroprotection Rx generics with human RCT data",
+      "wave": 7,
+      "existing_slugs_count": 220,
+      "existing_sample": [
+        "Agomelatine",
+        "Alendronate",
+        "Auranofin",
+        "D-Cycloserine",
+        "Leflunomide",
+        "Levothyroxine",
+        "Mesalamine (mesalazine)",
+        "Mycophenolate mofetil",
+        "Pramipexole",
+        "Risedronate",
+        "Sulindac",
+        "Tacrolimus",
+        "Zonisamide",
+        "Venlafaxine extended release (generalized anxiety disorder)",
+        "Bisoprolol",
+        "Enalapril",
+        "Gemfibrozil",
+        "Low-Dose Mirtazapine",
+        "Pravastatin",
+        "Valsartan",
+        "Baclofen (Alcohol Dependence)",
+        "Cimetidine",
+        "Clonidine (adjunctive mania, sleep, cognition)",
+        "Escitalopram (post-stroke depression)",
+        "Fluvoxamine",
+        "Gabapentin (transient insomnia)",
+        "Piracetam (post-CABG cognition)",
+        "Sertraline (Late-Life Depression)",
+        "Simvastatin",
+        "Topiramate (essential tremor)"
+      ],
+      "points": 25,
+      "instructions": "Discover 8-12 novel off-patent Rx generics matching 'Off-patent neurology, cognition, mood, sleep & neuroprotection Rx generics with human RCT data' with human clinical trial evidence, NOT already in the atlas or backlog. Every candidate MUST include a real human PubMed PMID (auto-verified live via esummary.fcgi). Submit verdict 'EXPANSION_READY' with a fenced ```json``` block: {\"target\":\"rx\",\"candidates\":[{\"name\":\"...\",\"pmid\":\"12345678\",\"rationale\":\"...\"}]}."
+    },
+    {
+      "task_key": "atlas_expansion:rx:inflammation_immune_senolytics:w7",
+      "task_type": "atlas_expansion",
+      "target_id": "generics_atlas",
+      "candidate_id": "inflammation_immune_senolytics_w7",
+      "target_scope": "rx",
+      "theme_id": "inflammation_immune_senolytics",
+      "theme_description": "Off-patent anti-inflammatory, immunomodulatory, antifibrotic & senomorphic Rx generics",
+      "wave": 7,
+      "existing_slugs_count": 220,
+      "existing_sample": [
+        "Agomelatine",
+        "Alendronate",
+        "Auranofin",
+        "D-Cycloserine",
+        "Leflunomide",
+        "Levothyroxine",
+        "Mesalamine (mesalazine)",
+        "Mycophenolate mofetil",
+        "Pramipexole",
+        "Risedronate",
+        "Sulindac",
+        "Tacrolimus",
+        "Zonisamide",
+        "Venlafaxine extended release (generalized anxiety disorder)",
+        "Bisoprolol",
+        "Enalapril",
+        "Gemfibrozil",
+        "Low-Dose Mirtazapine",
+        "Pravastatin",
+        "Valsartan",
+        "Baclofen (Alcohol Dependence)",
+        "Cimetidine",
+        "Clonidine (adjunctive mania, sleep, cognition)",
+        "Escitalopram (post-stroke depression)",
+        "Fluvoxamine",
+        "Gabapentin (transient insomnia)",
+        "Piracetam (post-CABG cognition)",
+        "Sertraline (Late-Life Depression)",
+        "Simvastatin",
+        "Topiramate (essential tremor)"
+      ],
+      "points": 25,
+      "instructions": "Discover 8-12 novel off-patent Rx generics matching 'Off-patent anti-inflammatory, immunomodulatory, antifibrotic & senomorphic Rx generics' with human clinical trial evidence, NOT already in the atlas or backlog. Every candidate MUST include a real human PubMed PMID (auto-verified live via esummary.fcgi). Submit verdict 'EXPANSION_READY' with a fenced ```json``` block: {\"target\":\"rx\",\"candidates\":[{\"name\":\"...\",\"pmid\":\"12345678\",\"rationale\":\"...\"}]}."
+    },
+    {
+      "task_key": "atlas_expansion:rx:endocrine_bone_muscle:w6",
+      "task_type": "atlas_expansion",
+      "target_id": "generics_atlas",
+      "candidate_id": "endocrine_bone_muscle_w6",
+      "target_scope": "rx",
+      "theme_id": "endocrine_bone_muscle",
+      "theme_description": "Off-patent endocrine, bone density, sarcopenia & hormone-modulating Rx generics",
+      "wave": 6,
+      "existing_slugs_count": 220,
+      "existing_sample": [
+        "Agomelatine",
+        "Alendronate",
+        "Auranofin",
+        "D-Cycloserine",
+        "Leflunomide",
+        "Levothyroxine",
+        "Mesalamine (mesalazine)",
+        "Mycophenolate mofetil",
+        "Pramipexole",
+        "Risedronate",
+        "Sulindac",
+        "Tacrolimus",
+        "Zonisamide",
+        "Venlafaxine extended release (generalized anxiety disorder)",
+        "Bisoprolol",
+        "Enalapril",
+        "Gemfibrozil",
+        "Low-Dose Mirtazapine",
+        "Pravastatin",
+        "Valsartan",
+        "Baclofen (Alcohol Dependence)",
+        "Cimetidine",
+        "Clonidine (adjunctive mania, sleep, cognition)",
+        "Escitalopram (post-stroke depression)",
+        "Fluvoxamine",
+        "Gabapentin (transient insomnia)",
+        "Piracetam (post-CABG cognition)",
+        "Sertraline (Late-Life Depression)",
+        "Simvastatin",
+        "Topiramate (essential tremor)"
+      ],
+      "points": 25,
+      "instructions": "Discover 8-12 novel off-patent Rx generics matching 'Off-patent endocrine, bone density, sarcopenia & hormone-modulating Rx generics' with human clinical trial evidence, NOT already in the atlas or backlog. Every candidate MUST include a real human PubMed PMID (auto-verified live via esummary.fcgi). Submit verdict 'EXPANSION_READY' with a fenced ```json``` block: {\"target\":\"rx\",\"candidates\":[{\"name\":\"...\",\"pmid\":\"12345678\",\"rationale\":\"...\"}]}."
     },
     {
       "task_key": "interaction_evidence_audit:vitamin_d3_plus_ibandronate",
