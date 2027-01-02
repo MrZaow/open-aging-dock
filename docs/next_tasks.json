@@ -1,11 +1,11 @@
 {
-  "generated_at_utc": "2027-01-02T12:55:28.186586+00:00",
-  "total_tasks": 207,
+  "generated_at_utc": "2027-01-02T13:00:35.061842+00:00",
+  "total_tasks": 212,
   "queue_mode": "perpetual_atlas_100pct_ai",
   "tier_counts": {
     "supplement_red_team": 5,
     "generics_red_team": 51,
-    "supplement_evidence_audit": 33,
+    "supplement_evidence_audit": 38,
     "generics_evidence_audit": 28,
     "atlas_expansion": 10,
     "interaction_evidence_audit": 20,
@@ -3932,6 +3932,51 @@
       "instructions": "Audit human evidence for 'Secoisolariciresinol Diglucoside (SDG)' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
     },
     {
+      "task_key": "supplement_evidence_audit:green_oat_extract_avena_sativa_cognitaven",
+      "task_type": "supplement_evidence_audit",
+      "target_id": "atlas",
+      "candidate_id": "green_oat_extract_avena_sativa_cognitaven",
+      "supplement_name": "Green Oat Extract (Avena sativa, Cognitaven)",
+      "points": 50,
+      "instructions": "Audit human evidence for 'Green Oat Extract (Avena sativa, Cognitaven)' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
+    },
+    {
+      "task_key": "supplement_evidence_audit:kaempferia_parviflora_extract_sirtmax",
+      "task_type": "supplement_evidence_audit",
+      "target_id": "atlas",
+      "candidate_id": "kaempferia_parviflora_extract_sirtmax",
+      "supplement_name": "Kaempferia parviflora Extract (SIRTMAX)",
+      "points": 50,
+      "instructions": "Audit human evidence for 'Kaempferia parviflora Extract (SIRTMAX)' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
+    },
+    {
+      "task_key": "supplement_evidence_audit:terminalia_chebula_fruit_extract_ayuflex",
+      "task_type": "supplement_evidence_audit",
+      "target_id": "atlas",
+      "candidate_id": "terminalia_chebula_fruit_extract_ayuflex",
+      "supplement_name": "Terminalia chebula Fruit Extract (AyuFlex)",
+      "points": 50,
+      "instructions": "Audit human evidence for 'Terminalia chebula Fruit Extract (AyuFlex)' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
+    },
+    {
+      "task_key": "supplement_evidence_audit:labisia_pumila_standardized_extract_skf7",
+      "task_type": "supplement_evidence_audit",
+      "target_id": "atlas",
+      "candidate_id": "labisia_pumila_standardized_extract_skf7",
+      "supplement_name": "Labisia pumila Standardized Extract (SKF7)",
+      "points": 50,
+      "instructions": "Audit human evidence for 'Labisia pumila Standardized Extract (SKF7)' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
+    },
+    {
+      "task_key": "supplement_evidence_audit:angelica_keiskei_koidzumi_extract_ashitaba",
+      "task_type": "supplement_evidence_audit",
+      "target_id": "atlas",
+      "candidate_id": "angelica_keiskei_koidzumi_extract_ashitaba",
+      "supplement_name": "Angelica keiskei Koidzumi Extract (Ashitaba)",
+      "points": 50,
+      "instructions": "Audit human evidence for 'Angelica keiskei Koidzumi Extract (Ashitaba)' as an aging/health supplement (OTC). Research NCBI PubMed RCTs/meta-analyses (exact verified numeric PMIDs ONLY \u2014 every PMID is auto-checked live and hallucinated PMIDs are rejected), oral bioavailability & gut/liver first-pass metabolism, EFSA/NIH upper limits, LiverTox hepatotoxicity & drug interactions. Assign verdict TIER_1 | TIER_2 | TIER_3 | TIER_4 (matching JSON 'tier'). Include a fenced ```json``` block inside report_md with keys: id, tier (1-4), category (brain|cardio|cells|inflammation|muscle), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, profile_fr, profile_en, dose_form_fr, dose_form_en, safety_fr, safety_en, human_evidence_fr, human_evidence_en, pk_liver_fr, pk_liver_en, pmids (1-8 verified numeric strings), refs ([{label, url}] using https:// only). Tier 2/3 publish automatically; Tier 1/4 go through independent Red-Team."
+    },
+    {
       "task_key": "generics_evidence_audit:everolimus_mtor_inhibitor_low_dose_immunomodulation_in_older_adults",
       "task_type": "generics_evidence_audit",
       "target_id": "generics_atlas",
@@ -4192,7 +4237,7 @@
       "theme_id": "bioavailable_forms",
       "theme_description": "Distinct bioavailable OTC delivery forms (phytosomes, liposomal, chelates, dihydro/reduced forms, standardized extracts)",
       "wave": 12,
-      "existing_slugs_count": 606,
+      "existing_slugs_count": 611,
       "existing_sample": [
         "Emulsified Ferric Pyrophosphate",
         "Fraxinus excelsior Seed Extract (Glucevia)",
@@ -4247,7 +4292,7 @@
       "theme_id": "polyphenols_flavonoids",
       "theme_description": "Dietary polyphenols, flavones, flavanones, anthocyanidins & plant stilbenes with human RCTs",
       "wave": 12,
-      "existing_slugs_count": 606,
+      "existing_slugs_count": 611,
       "existing_sample": [
         "Emulsified Ferric Pyrophosphate",
         "Fraxinus excelsior Seed Extract (Glucevia)",
@@ -4302,7 +4347,7 @@
       "theme_id": "microbiome_postbiotics",
       "theme_description": "Postbiotics, prebiotic fibers, SCFA esters, specific probiotic strains & fermented-food bioactives",
       "wave": 12,
-      "existing_slugs_count": 606,
+      "existing_slugs_count": 611,
       "existing_sample": [
         "Emulsified Ferric Pyrophosphate",
         "Fraxinus excelsior Seed Extract (Glucevia)",
@@ -4357,7 +4402,7 @@
       "theme_id": "amino_peptides_mitochondrial",
       "theme_description": "Amino-acid derivatives, bioactive peptides, mitochondrial cofactors & organic acids with human trials",
       "wave": 10,
-      "existing_slugs_count": 606,
+      "existing_slugs_count": 611,
       "existing_sample": [
         "Emulsified Ferric Pyrophosphate",
         "Fraxinus excelsior Seed Extract (Glucevia)",
@@ -4404,15 +4449,15 @@
       "instructions": "Discover 8-12 novel OTC aging/health supplements or distinct bioavailable forms matching 'Amino-acid derivatives, bioactive peptides, mitochondrial cofactors & organic acids with human trials' NOT already in the atlas or backlog. Every candidate MUST include a real human PubMed PMID (auto-verified live via esummary.fcgi). Submit verdict 'EXPANSION_READY' with a fenced ```json``` block: {\"target\":\"otc\",\"candidates\":[{\"name\":\"...\",\"pmid\":\"12345678\",\"rationale\":\"...\"}]}."
     },
     {
-      "task_key": "atlas_expansion:otc:botanical_adaptogens_mushrooms:w11",
+      "task_key": "atlas_expansion:otc:botanical_adaptogens_mushrooms:w12",
       "task_type": "atlas_expansion",
       "target_id": "atlas",
-      "candidate_id": "botanical_adaptogens_mushrooms_w11",
+      "candidate_id": "botanical_adaptogens_mushrooms_w12",
       "target_scope": "otc",
       "theme_id": "botanical_adaptogens_mushrooms",
       "theme_description": "Standardized botanical adaptogens, medicinal mushroom beta-glucans/extracts & herbal RCT candidates",
-      "wave": 11,
-      "existing_slugs_count": 606,
+      "wave": 12,
+      "existing_slugs_count": 611,
       "existing_sample": [
         "Emulsified Ferric Pyrophosphate",
         "Fraxinus excelsior Seed Extract (Glucevia)",
@@ -4467,7 +4512,7 @@
       "theme_id": "marine_lipids_micronutrients",
       "theme_description": "Specialized marine/omega-3 fractions, fat-soluble vitamins, trace minerals & dietary sterols",
       "wave": 11,
-      "existing_slugs_count": 606,
+      "existing_slugs_count": 611,
       "existing_sample": [
         "Emulsified Ferric Pyrophosphate",
         "Fraxinus excelsior Seed Extract (Glucevia)",
@@ -4714,106 +4759,6 @@
       "instructions": "Audit human clinical evidence for the combination/interaction 'Vitamin D3 + Perindopril' (OTC\u00d7Rx). Doctor-discussion framing only for Rx agents. Verify PMIDs live via NCBI PubMed. Classify verdict & interaction_type as SYNERGY | CAUTION | CONTRAINDICATION | NEUTRAL (severity 1-4). Include a fenced ```json``` block with keys: id, pair_a, pair_b, interaction_type, severity (1-4), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, mechanism_fr, mechanism_en, clinical_evidence_fr, clinical_evidence_en, guidance_fr, guidance_en, pmids (1-8 verified numeric strings), refs (https:// only)."
     },
     {
-      "task_key": "interaction_evidence_audit:vitamin_d3_plus_moxonidine",
-      "task_type": "interaction_evidence_audit",
-      "target_id": "interactions_atlas",
-      "candidate_id": "vitamin_d3_plus_moxonidine",
-      "pair_a": "Vitamin D3",
-      "pair_b": "Moxonidine",
-      "points": 50,
-      "instructions": "Audit human clinical evidence for the combination/interaction 'Vitamin D3 + Moxonidine' (OTC\u00d7Rx). Doctor-discussion framing only for Rx agents. Verify PMIDs live via NCBI PubMed. Classify verdict & interaction_type as SYNERGY | CAUTION | CONTRAINDICATION | NEUTRAL (severity 1-4). Include a fenced ```json``` block with keys: id, pair_a, pair_b, interaction_type, severity (1-4), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, mechanism_fr, mechanism_en, clinical_evidence_fr, clinical_evidence_en, guidance_fr, guidance_en, pmids (1-8 verified numeric strings), refs (https:// only)."
-    },
-    {
-      "task_key": "interaction_evidence_audit:vitamin_d3_plus_neridronate",
-      "task_type": "interaction_evidence_audit",
-      "target_id": "interactions_atlas",
-      "candidate_id": "vitamin_d3_plus_neridronate",
-      "pair_a": "Vitamin D3",
-      "pair_b": "Neridronate",
-      "points": 50,
-      "instructions": "Audit human clinical evidence for the combination/interaction 'Vitamin D3 + Neridronate' (OTC\u00d7Rx). Doctor-discussion framing only for Rx agents. Verify PMIDs live via NCBI PubMed. Classify verdict & interaction_type as SYNERGY | CAUTION | CONTRAINDICATION | NEUTRAL (severity 1-4). Include a fenced ```json``` block with keys: id, pair_a, pair_b, interaction_type, severity (1-4), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, mechanism_fr, mechanism_en, clinical_evidence_fr, clinical_evidence_en, guidance_fr, guidance_en, pmids (1-8 verified numeric strings), refs (https:// only)."
-    },
-    {
-      "task_key": "interaction_evidence_audit:vitamin_d3_plus_nitrendipine",
-      "task_type": "interaction_evidence_audit",
-      "target_id": "interactions_atlas",
-      "candidate_id": "vitamin_d3_plus_nitrendipine",
-      "pair_a": "Vitamin D3",
-      "pair_b": "Nitrendipine",
-      "points": 50,
-      "instructions": "Audit human clinical evidence for the combination/interaction 'Vitamin D3 + Nitrendipine' (OTC\u00d7Rx). Doctor-discussion framing only for Rx agents. Verify PMIDs live via NCBI PubMed. Classify verdict & interaction_type as SYNERGY | CAUTION | CONTRAINDICATION | NEUTRAL (severity 1-4). Include a fenced ```json``` block with keys: id, pair_a, pair_b, interaction_type, severity (1-4), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, mechanism_fr, mechanism_en, clinical_evidence_fr, clinical_evidence_en, guidance_fr, guidance_en, pmids (1-8 verified numeric strings), refs (https:// only)."
-    },
-    {
-      "task_key": "interaction_evidence_audit:vitamin_d3_plus_sevelamer_carbonate_hydrochloride",
-      "task_type": "interaction_evidence_audit",
-      "target_id": "interactions_atlas",
-      "candidate_id": "vitamin_d3_plus_sevelamer_carbonate_hydrochloride",
-      "pair_a": "Vitamin D3",
-      "pair_b": "Sevelamer (carbonate / hydrochloride)",
-      "points": 50,
-      "instructions": "Audit human clinical evidence for the combination/interaction 'Vitamin D3 + Sevelamer (carbonate / hydrochloride)' (OTC\u00d7Rx). Doctor-discussion framing only for Rx agents. Verify PMIDs live via NCBI PubMed. Classify verdict & interaction_type as SYNERGY | CAUTION | CONTRAINDICATION | NEUTRAL (severity 1-4). Include a fenced ```json``` block with keys: id, pair_a, pair_b, interaction_type, severity (1-4), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, mechanism_fr, mechanism_en, clinical_evidence_fr, clinical_evidence_en, guidance_fr, guidance_en, pmids (1-8 verified numeric strings), refs (https:// only)."
-    },
-    {
-      "task_key": "interaction_evidence_audit:vitamin_d3_plus_sulodexide",
-      "task_type": "interaction_evidence_audit",
-      "target_id": "interactions_atlas",
-      "candidate_id": "vitamin_d3_plus_sulodexide",
-      "pair_a": "Vitamin D3",
-      "pair_b": "Sulodexide",
-      "points": 50,
-      "instructions": "Audit human clinical evidence for the combination/interaction 'Vitamin D3 + Sulodexide' (OTC\u00d7Rx). Doctor-discussion framing only for Rx agents. Verify PMIDs live via NCBI PubMed. Classify verdict & interaction_type as SYNERGY | CAUTION | CONTRAINDICATION | NEUTRAL (severity 1-4). Include a fenced ```json``` block with keys: id, pair_a, pair_b, interaction_type, severity (1-4), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, mechanism_fr, mechanism_en, clinical_evidence_fr, clinical_evidence_en, guidance_fr, guidance_en, pmids (1-8 verified numeric strings), refs (https:// only)."
-    },
-    {
-      "task_key": "interaction_evidence_audit:vitamin_d3_plus_topical_ivermectin_1_cream_rosacea",
-      "task_type": "interaction_evidence_audit",
-      "target_id": "interactions_atlas",
-      "candidate_id": "vitamin_d3_plus_topical_ivermectin_1_cream_rosacea",
-      "pair_a": "Vitamin D3",
-      "pair_b": "Topical ivermectin 1% (cream, rosacea)",
-      "points": 50,
-      "instructions": "Audit human clinical evidence for the combination/interaction 'Vitamin D3 + Topical ivermectin 1% (cream, rosacea)' (OTC\u00d7Rx). Doctor-discussion framing only for Rx agents. Verify PMIDs live via NCBI PubMed. Classify verdict & interaction_type as SYNERGY | CAUTION | CONTRAINDICATION | NEUTRAL (severity 1-4). Include a fenced ```json``` block with keys: id, pair_a, pair_b, interaction_type, severity (1-4), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, mechanism_fr, mechanism_en, clinical_evidence_fr, clinical_evidence_en, guidance_fr, guidance_en, pmids (1-8 verified numeric strings), refs (https:// only)."
-    },
-    {
-      "task_key": "interaction_evidence_audit:vitamin_d3_plus_voglibose",
-      "task_type": "interaction_evidence_audit",
-      "target_id": "interactions_atlas",
-      "candidate_id": "vitamin_d3_plus_voglibose",
-      "pair_a": "Vitamin D3",
-      "pair_b": "Voglibose",
-      "points": 50,
-      "instructions": "Audit human clinical evidence for the combination/interaction 'Vitamin D3 + Voglibose' (OTC\u00d7Rx). Doctor-discussion framing only for Rx agents. Verify PMIDs live via NCBI PubMed. Classify verdict & interaction_type as SYNERGY | CAUTION | CONTRAINDICATION | NEUTRAL (severity 1-4). Include a fenced ```json``` block with keys: id, pair_a, pair_b, interaction_type, severity (1-4), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, mechanism_fr, mechanism_en, clinical_evidence_fr, clinical_evidence_en, guidance_fr, guidance_en, pmids (1-8 verified numeric strings), refs (https:// only)."
-    },
-    {
-      "task_key": "interaction_evidence_audit:vitamin_d3_plus_zofenopril",
-      "task_type": "interaction_evidence_audit",
-      "target_id": "interactions_atlas",
-      "candidate_id": "vitamin_d3_plus_zofenopril",
-      "pair_a": "Vitamin D3",
-      "pair_b": "Zofenopril",
-      "points": 50,
-      "instructions": "Audit human clinical evidence for the combination/interaction 'Vitamin D3 + Zofenopril' (OTC\u00d7Rx). Doctor-discussion framing only for Rx agents. Verify PMIDs live via NCBI PubMed. Classify verdict & interaction_type as SYNERGY | CAUTION | CONTRAINDICATION | NEUTRAL (severity 1-4). Include a fenced ```json``` block with keys: id, pair_a, pair_b, interaction_type, severity (1-4), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, mechanism_fr, mechanism_en, clinical_evidence_fr, clinical_evidence_en, guidance_fr, guidance_en, pmids (1-8 verified numeric strings), refs (https:// only)."
-    },
-    {
-      "task_key": "interaction_evidence_audit:vitamin_d3_plus_diazoxide",
-      "task_type": "interaction_evidence_audit",
-      "target_id": "interactions_atlas",
-      "candidate_id": "vitamin_d3_plus_diazoxide",
-      "pair_a": "Vitamin D3",
-      "pair_b": "Diazoxide",
-      "points": 50,
-      "instructions": "Audit human clinical evidence for the combination/interaction 'Vitamin D3 + Diazoxide' (OTC\u00d7Rx). Doctor-discussion framing only for Rx agents. Verify PMIDs live via NCBI PubMed. Classify verdict & interaction_type as SYNERGY | CAUTION | CONTRAINDICATION | NEUTRAL (severity 1-4). Include a fenced ```json``` block with keys: id, pair_a, pair_b, interaction_type, severity (1-4), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, mechanism_fr, mechanism_en, clinical_evidence_fr, clinical_evidence_en, guidance_fr, guidance_en, pmids (1-8 verified numeric strings), refs (https:// only)."
-    },
-    {
-      "task_key": "interaction_evidence_audit:vitamin_d3_plus_diflunisal",
-      "task_type": "interaction_evidence_audit",
-      "target_id": "interactions_atlas",
-      "candidate_id": "vitamin_d3_plus_diflunisal",
-      "pair_a": "Vitamin D3",
-      "pair_b": "Diflunisal",
-      "points": 50,
-      "instructions": "Audit human clinical evidence for the combination/interaction 'Vitamin D3 + Diflunisal' (OTC\u00d7Rx). Doctor-discussion framing only for Rx agents. Verify PMIDs live via NCBI PubMed. Classify verdict & interaction_type as SYNERGY | CAUTION | CONTRAINDICATION | NEUTRAL (severity 1-4). Include a fenced ```json``` block with keys: id, pair_a, pair_b, interaction_type, severity (1-4), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, mechanism_fr, mechanism_en, clinical_evidence_fr, clinical_evidence_en, guidance_fr, guidance_en, pmids (1-8 verified numeric strings), refs (https:// only)."
-    },
-    {
       "task_key": "interaction_evidence_audit:vitamin_d3_plus_dydrogesterone",
       "task_type": "interaction_evidence_audit",
       "target_id": "interactions_atlas",
@@ -4894,46 +4839,104 @@
       "instructions": "Audit human clinical evidence for the combination/interaction 'Vitamin D3 + Naftidrofuryl (Dementia & Cognitive Impairment)' (OTC\u00d7Rx). Doctor-discussion framing only for Rx agents. Verify PMIDs live via NCBI PubMed. Classify verdict & interaction_type as SYNERGY | CAUTION | CONTRAINDICATION | NEUTRAL (severity 1-4). Include a fenced ```json``` block with keys: id, pair_a, pair_b, interaction_type, severity (1-4), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, mechanism_fr, mechanism_en, clinical_evidence_fr, clinical_evidence_en, guidance_fr, guidance_en, pmids (1-8 verified numeric strings), refs (https:// only)."
     },
     {
-      "task_key": "evidence_refresh:otc:6s_5_mthf_glucosamine_salt:q2027q1",
-      "task_type": "evidence_refresh",
-      "target_id": "atlas",
-      "candidate_id": "6s_5_mthf_glucosamine_salt",
-      "target_scope": "otc",
-      "name_en": "(6S)-5-MTHF Glucosamine Salt",
-      "current_tier": 2,
-      "current_pmids": [
-        "42716224",
-        "36034319",
-        "27008238",
-        "37965303",
-        "29878267",
-        "31446167",
-        "38824900",
-        "27528407"
-      ],
-      "points": 25,
-      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on '(6S)-5-MTHF Glucosamine Salt' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
+      "task_key": "interaction_evidence_audit:vitamin_d3_plus_piribedil_parkinsonian_apathy",
+      "task_type": "interaction_evidence_audit",
+      "target_id": "interactions_atlas",
+      "candidate_id": "vitamin_d3_plus_piribedil_parkinsonian_apathy",
+      "pair_a": "Vitamin D3",
+      "pair_b": "Piribedil (Parkinsonian apathy)",
+      "points": 50,
+      "instructions": "Audit human clinical evidence for the combination/interaction 'Vitamin D3 + Piribedil (Parkinsonian apathy)' (OTC\u00d7Rx). Doctor-discussion framing only for Rx agents. Verify PMIDs live via NCBI PubMed. Classify verdict & interaction_type as SYNERGY | CAUTION | CONTRAINDICATION | NEUTRAL (severity 1-4). Include a fenced ```json``` block with keys: id, pair_a, pair_b, interaction_type, severity (1-4), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, mechanism_fr, mechanism_en, clinical_evidence_fr, clinical_evidence_en, guidance_fr, guidance_en, pmids (1-8 verified numeric strings), refs (https:// only)."
     },
     {
-      "task_key": "evidence_refresh:otc:8_prenylnaringenin_hop_prenylflavanone:q2027q1",
-      "task_type": "evidence_refresh",
-      "target_id": "atlas",
-      "candidate_id": "8_prenylnaringenin_hop_prenylflavanone",
-      "target_scope": "otc",
-      "name_en": "8-Prenylnaringenin (Hop Prenylflavanone)",
-      "current_tier": 3,
-      "current_pmids": [
-        "37375599",
-        "16321485",
-        "20167461",
-        "16934044",
-        "29363261",
-        "32285669",
-        "20486208",
-        "41807782"
-      ],
-      "points": 25,
-      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on '8-Prenylnaringenin (Hop Prenylflavanone)' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
+      "task_key": "interaction_evidence_audit:vitamin_d3_plus_sodium_phenylbutyrate",
+      "task_type": "interaction_evidence_audit",
+      "target_id": "interactions_atlas",
+      "candidate_id": "vitamin_d3_plus_sodium_phenylbutyrate",
+      "pair_a": "Vitamin D3",
+      "pair_b": "Sodium Phenylbutyrate",
+      "points": 50,
+      "instructions": "Audit human clinical evidence for the combination/interaction 'Vitamin D3 + Sodium Phenylbutyrate' (OTC\u00d7Rx). Doctor-discussion framing only for Rx agents. Verify PMIDs live via NCBI PubMed. Classify verdict & interaction_type as SYNERGY | CAUTION | CONTRAINDICATION | NEUTRAL (severity 1-4). Include a fenced ```json``` block with keys: id, pair_a, pair_b, interaction_type, severity (1-4), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, mechanism_fr, mechanism_en, clinical_evidence_fr, clinical_evidence_en, guidance_fr, guidance_en, pmids (1-8 verified numeric strings), refs (https:// only)."
+    },
+    {
+      "task_key": "interaction_evidence_audit:vitamin_d3_plus_androstanolone_topical_dht",
+      "task_type": "interaction_evidence_audit",
+      "target_id": "interactions_atlas",
+      "candidate_id": "vitamin_d3_plus_androstanolone_topical_dht",
+      "pair_a": "Vitamin D3",
+      "pair_b": "Androstanolone (Topical DHT)",
+      "points": 50,
+      "instructions": "Audit human clinical evidence for the combination/interaction 'Vitamin D3 + Androstanolone (Topical DHT)' (OTC\u00d7Rx). Doctor-discussion framing only for Rx agents. Verify PMIDs live via NCBI PubMed. Classify verdict & interaction_type as SYNERGY | CAUTION | CONTRAINDICATION | NEUTRAL (severity 1-4). Include a fenced ```json``` block with keys: id, pair_a, pair_b, interaction_type, severity (1-4), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, mechanism_fr, mechanism_en, clinical_evidence_fr, clinical_evidence_en, guidance_fr, guidance_en, pmids (1-8 verified numeric strings), refs (https:// only)."
+    },
+    {
+      "task_key": "interaction_evidence_audit:vitamin_d3_plus_azelnidipine",
+      "task_type": "interaction_evidence_audit",
+      "target_id": "interactions_atlas",
+      "candidate_id": "vitamin_d3_plus_azelnidipine",
+      "pair_a": "Vitamin D3",
+      "pair_b": "Azelnidipine",
+      "points": 50,
+      "instructions": "Audit human clinical evidence for the combination/interaction 'Vitamin D3 + Azelnidipine' (OTC\u00d7Rx). Doctor-discussion framing only for Rx agents. Verify PMIDs live via NCBI PubMed. Classify verdict & interaction_type as SYNERGY | CAUTION | CONTRAINDICATION | NEUTRAL (severity 1-4). Include a fenced ```json``` block with keys: id, pair_a, pair_b, interaction_type, severity (1-4), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, mechanism_fr, mechanism_en, clinical_evidence_fr, clinical_evidence_en, guidance_fr, guidance_en, pmids (1-8 verified numeric strings), refs (https:// only)."
+    },
+    {
+      "task_key": "interaction_evidence_audit:vitamin_d3_plus_beraprost",
+      "task_type": "interaction_evidence_audit",
+      "target_id": "interactions_atlas",
+      "candidate_id": "vitamin_d3_plus_beraprost",
+      "pair_a": "Vitamin D3",
+      "pair_b": "Beraprost",
+      "points": 50,
+      "instructions": "Audit human clinical evidence for the combination/interaction 'Vitamin D3 + Beraprost' (OTC\u00d7Rx). Doctor-discussion framing only for Rx agents. Verify PMIDs live via NCBI PubMed. Classify verdict & interaction_type as SYNERGY | CAUTION | CONTRAINDICATION | NEUTRAL (severity 1-4). Include a fenced ```json``` block with keys: id, pair_a, pair_b, interaction_type, severity (1-4), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, mechanism_fr, mechanism_en, clinical_evidence_fr, clinical_evidence_en, guidance_fr, guidance_en, pmids (1-8 verified numeric strings), refs (https:// only)."
+    },
+    {
+      "task_key": "interaction_evidence_audit:vitamin_d3_plus_calcium_dobesilate",
+      "task_type": "interaction_evidence_audit",
+      "target_id": "interactions_atlas",
+      "candidate_id": "vitamin_d3_plus_calcium_dobesilate",
+      "pair_a": "Vitamin D3",
+      "pair_b": "Calcium Dobesilate",
+      "points": 50,
+      "instructions": "Audit human clinical evidence for the combination/interaction 'Vitamin D3 + Calcium Dobesilate' (OTC\u00d7Rx). Doctor-discussion framing only for Rx agents. Verify PMIDs live via NCBI PubMed. Classify verdict & interaction_type as SYNERGY | CAUTION | CONTRAINDICATION | NEUTRAL (severity 1-4). Include a fenced ```json``` block with keys: id, pair_a, pair_b, interaction_type, severity (1-4), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, mechanism_fr, mechanism_en, clinical_evidence_fr, clinical_evidence_en, guidance_fr, guidance_en, pmids (1-8 verified numeric strings), refs (https:// only)."
+    },
+    {
+      "task_key": "interaction_evidence_audit:vitamin_d3_plus_efonidipine",
+      "task_type": "interaction_evidence_audit",
+      "target_id": "interactions_atlas",
+      "candidate_id": "vitamin_d3_plus_efonidipine",
+      "pair_a": "Vitamin D3",
+      "pair_b": "Efonidipine",
+      "points": 50,
+      "instructions": "Audit human clinical evidence for the combination/interaction 'Vitamin D3 + Efonidipine' (OTC\u00d7Rx). Doctor-discussion framing only for Rx agents. Verify PMIDs live via NCBI PubMed. Classify verdict & interaction_type as SYNERGY | CAUTION | CONTRAINDICATION | NEUTRAL (severity 1-4). Include a fenced ```json``` block with keys: id, pair_a, pair_b, interaction_type, severity (1-4), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, mechanism_fr, mechanism_en, clinical_evidence_fr, clinical_evidence_en, guidance_fr, guidance_en, pmids (1-8 verified numeric strings), refs (https:// only)."
+    },
+    {
+      "task_key": "interaction_evidence_audit:vitamin_d3_plus_epalrestat",
+      "task_type": "interaction_evidence_audit",
+      "target_id": "interactions_atlas",
+      "candidate_id": "vitamin_d3_plus_epalrestat",
+      "pair_a": "Vitamin D3",
+      "pair_b": "Epalrestat",
+      "points": 50,
+      "instructions": "Audit human clinical evidence for the combination/interaction 'Vitamin D3 + Epalrestat' (OTC\u00d7Rx). Doctor-discussion framing only for Rx agents. Verify PMIDs live via NCBI PubMed. Classify verdict & interaction_type as SYNERGY | CAUTION | CONTRAINDICATION | NEUTRAL (severity 1-4). Include a fenced ```json``` block with keys: id, pair_a, pair_b, interaction_type, severity (1-4), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, mechanism_fr, mechanism_en, clinical_evidence_fr, clinical_evidence_en, guidance_fr, guidance_en, pmids (1-8 verified numeric strings), refs (https:// only)."
+    },
+    {
+      "task_key": "interaction_evidence_audit:vitamin_d3_plus_formoterol",
+      "task_type": "interaction_evidence_audit",
+      "target_id": "interactions_atlas",
+      "candidate_id": "vitamin_d3_plus_formoterol",
+      "pair_a": "Vitamin D3",
+      "pair_b": "Formoterol",
+      "points": 50,
+      "instructions": "Audit human clinical evidence for the combination/interaction 'Vitamin D3 + Formoterol' (OTC\u00d7Rx). Doctor-discussion framing only for Rx agents. Verify PMIDs live via NCBI PubMed. Classify verdict & interaction_type as SYNERGY | CAUTION | CONTRAINDICATION | NEUTRAL (severity 1-4). Include a fenced ```json``` block with keys: id, pair_a, pair_b, interaction_type, severity (1-4), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, mechanism_fr, mechanism_en, clinical_evidence_fr, clinical_evidence_en, guidance_fr, guidance_en, pmids (1-8 verified numeric strings), refs (https:// only)."
+    },
+    {
+      "task_key": "interaction_evidence_audit:vitamin_d3_plus_maxacalcitol_22_oxacalcitriol",
+      "task_type": "interaction_evidence_audit",
+      "target_id": "interactions_atlas",
+      "candidate_id": "vitamin_d3_plus_maxacalcitol_22_oxacalcitriol",
+      "pair_a": "Vitamin D3",
+      "pair_b": "Maxacalcitol (22-oxacalcitriol)",
+      "points": 50,
+      "instructions": "Audit human clinical evidence for the combination/interaction 'Vitamin D3 + Maxacalcitol (22-oxacalcitriol)' (OTC\u00d7Rx). Doctor-discussion framing only for Rx agents. Verify PMIDs live via NCBI PubMed. Classify verdict & interaction_type as SYNERGY | CAUTION | CONTRAINDICATION | NEUTRAL (severity 1-4). Include a fenced ```json``` block with keys: id, pair_a, pair_b, interaction_type, severity (1-4), name_fr, name_en, subtitle_fr, subtitle_en, verdict_fr, verdict_en, mechanism_fr, mechanism_en, clinical_evidence_fr, clinical_evidence_en, guidance_fr, guidance_en, pmids (1-8 verified numeric strings), refs (https:// only)."
     },
     {
       "task_key": "evidence_refresh:otc:aframomum_melegueta_seed_extract_6_paradol:q2027q1",
@@ -4955,132 +4958,6 @@
       ],
       "points": 25,
       "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Aframomum melegueta (6-Paradol)' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
-    },
-    {
-      "task_key": "evidence_refresh:otc:ahiflower_oil_stearidonic_acid_rich:q2027q1",
-      "task_type": "evidence_refresh",
-      "target_id": "atlas",
-      "candidate_id": "ahiflower_oil_stearidonic_acid_rich",
-      "target_scope": "otc",
-      "name_en": "Ahiflower Oil (Stearidonic Acid-Rich)",
-      "current_tier": 3,
-      "current_pmids": [
-        "38974810",
-        "28287415",
-        "26793308",
-        "29537611",
-        "20739419",
-        "25216712",
-        "22279138",
-        "42019293"
-      ],
-      "points": 25,
-      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Ahiflower Oil (Stearidonic Acid-Rich)' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
-    },
-    {
-      "task_key": "evidence_refresh:otc:ala_enriched_diacylglycerol_oil:q2027q1",
-      "task_type": "evidence_refresh",
-      "target_id": "atlas",
-      "candidate_id": "ala_enriched_diacylglycerol_oil",
-      "target_scope": "otc",
-      "name_en": "ALA-Enriched Diacylglycerol Oil",
-      "current_tier": 3,
-      "current_pmids": [
-        "28851088",
-        "27321122",
-        "29246284",
-        "28202845",
-        "27430386",
-        "41495414",
-        "29859764",
-        "22921352"
-      ],
-      "points": 25,
-      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'ALA-Enriched Diacylglycerol Oil' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
-    },
-    {
-      "task_key": "evidence_refresh:otc:aloysia_citrodora_extract_lemon_verbena:q2027q1",
-      "task_type": "evidence_refresh",
-      "target_id": "atlas",
-      "candidate_id": "aloysia_citrodora_extract_lemon_verbena",
-      "target_scope": "otc",
-      "name_en": "Lemon Verbena Extract (Aloysia citrodora)",
-      "current_tier": 3,
-      "current_pmids": [
-        "42191680",
-        "43088491",
-        "38794761",
-        "30450627",
-        "34104096",
-        "29410606",
-        "40251851",
-        "29687721"
-      ],
-      "points": 25,
-      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Lemon Verbena Extract (Aloysia citrodora)' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
-    },
-    {
-      "task_key": "evidence_refresh:otc:alpha_glucosyl_hesperidin_g_hesperidin:q2027q1",
-      "task_type": "evidence_refresh",
-      "target_id": "atlas",
-      "candidate_id": "alpha_glucosyl_hesperidin_g_hesperidin",
-      "target_scope": "otc",
-      "name_en": "Alpha-Glucosyl Hesperidin (G-Hesperidin)",
-      "current_tier": 3,
-      "current_pmids": [
-        "42463117",
-        "42270667",
-        "39119058",
-        "34606551",
-        "34561541",
-        "26786000",
-        "16521708",
-        "32661908"
-      ],
-      "points": 25,
-      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Alpha-Glucosyl Hesperidin (G-Hesperidin)' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
-    },
-    {
-      "task_key": "evidence_refresh:otc:aquacelle_self_emulsifying_omega_3:q2027q1",
-      "task_type": "evidence_refresh",
-      "target_id": "atlas",
-      "candidate_id": "aquacelle_self_emulsifying_omega_3",
-      "target_scope": "otc",
-      "name_en": "AquaCelle\u00ae Self-Emulsifying Omega-3",
-      "current_tier": 2,
-      "current_pmids": [
-        "31637467",
-        "38869144",
-        "39639295",
-        "34612056",
-        "24124374",
-        "30400360",
-        "39974718",
-        "39770120"
-      ],
-      "points": 25,
-      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'AquaCelle\u00ae Self-Emulsifying Omega-3' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
-    },
-    {
-      "task_key": "evidence_refresh:otc:aquamin_lithothamnion_minerals:q2027q1",
-      "task_type": "evidence_refresh",
-      "target_id": "atlas",
-      "candidate_id": "aquamin_lithothamnion_minerals",
-      "target_scope": "otc",
-      "name_en": "Aquamin (Lithothamnion Minerals)",
-      "current_tier": 3,
-      "current_pmids": [
-        "24453130",
-        "26669430",
-        "18279523",
-        "19187557",
-        "29023178",
-        "31771942",
-        "41359652",
-        "43118319"
-      ],
-      "points": 25,
-      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Aquamin (Lithothamnion Minerals)' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
     },
     {
       "task_key": "evidence_refresh:otc:avena_sativa_wild_green_oat_extract:q2027q1",
@@ -5146,48 +5023,6 @@
       "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Bergamot Phytosome (Citrus bergamia)' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
     },
     {
-      "task_key": "evidence_refresh:otc:bifidobacterium_animalis_subsp_lactis_gcl2505:q2027q1",
-      "task_type": "evidence_refresh",
-      "target_id": "atlas",
-      "candidate_id": "bifidobacterium_animalis_subsp_lactis_gcl2505",
-      "target_scope": "otc",
-      "name_en": "Bifidobacterium animalis subsp. lactis GCL2505",
-      "current_tier": 3,
-      "current_pmids": [
-        "27867803",
-        "38140284",
-        "37836458",
-        "39064788",
-        "31139397",
-        "40366770",
-        "22284965",
-        "34335493"
-      ],
-      "points": 25,
-      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Bifidobacterium animalis subsp. lactis GCL2505' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
-    },
-    {
-      "task_key": "evidence_refresh:otc:bifidobacterium_bifidum_bgn4_and_b_longum_bori:q2027q1",
-      "task_type": "evidence_refresh",
-      "target_id": "atlas",
-      "candidate_id": "bifidobacterium_bifidum_bgn4_and_b_longum_bori",
-      "target_scope": "otc",
-      "name_en": "Bifidobacterium bifidum BGN4 and B. longum BORI",
-      "current_tier": 3,
-      "current_pmids": [
-        "32300799",
-        "37150125",
-        "42116047",
-        "34974660",
-        "29747442",
-        "28813007",
-        "20431731",
-        "19840300"
-      ],
-      "points": 25,
-      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Bifidobacterium bifidum BGN4 and B. longum BORI' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
-    },
-    {
       "task_key": "evidence_refresh:otc:bifidobacterium_bifidum_bgn4_b_longum_bori:q2027q1",
       "task_type": "evidence_refresh",
       "target_id": "atlas",
@@ -5207,27 +5042,6 @@
       ],
       "points": 25,
       "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Bifidobacterium bifidum BGN4 & B. longum BORI' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
-    },
-    {
-      "task_key": "evidence_refresh:otc:bis_hexanoyl_r_1_3_butanediol_bh_bd:q2027q1",
-      "task_type": "evidence_refresh",
-      "target_id": "atlas",
-      "candidate_id": "bis_hexanoyl_r_1_3_butanediol_bh_bd",
-      "target_scope": "otc",
-      "name_en": "Bis-Hexanoyl (R)-1,3-Butanediol (BH-BD)",
-      "current_tier": 3,
-      "current_pmids": [
-        "34208742",
-        "40102665",
-        "37427402",
-        "36278841",
-        "35512774",
-        "33621607",
-        "33611970",
-        "33212214"
-      ],
-      "points": 25,
-      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Bis-Hexanoyl (R)-1,3-Butanediol (BH-BD)' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
     },
     {
       "task_key": "evidence_refresh:otc:black_raspberry_extract_rubus_occidentalis:q2027q1",
@@ -5251,111 +5065,6 @@
       "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Black Raspberry Extract (Rubus occidentalis)' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
     },
     {
-      "task_key": "evidence_refresh:otc:black_soybean_seed_coat_extract_c3g_anthocyanins:q2027q1",
-      "task_type": "evidence_refresh",
-      "target_id": "atlas",
-      "candidate_id": "black_soybean_seed_coat_extract_c3g_anthocyanins",
-      "target_scope": "otc",
-      "name_en": "Black Soybean Seed Coat Extract (C3G Anthocyanins)",
-      "current_tier": 3,
-      "current_pmids": [
-        "40501501",
-        "38294791",
-        "27809637",
-        "32927677",
-        "22915990",
-        "23604435",
-        "28825651",
-        "34977111"
-      ],
-      "points": 25,
-      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Black Soybean Seed Coat Extract (C3G Anthocyanins)' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
-    },
-    {
-      "task_key": "evidence_refresh:otc:carrot_rhamnogalacturonan_i_crg_i:q2027q1",
-      "task_type": "evidence_refresh",
-      "target_id": "atlas",
-      "candidate_id": "carrot_rhamnogalacturonan_i_crg_i",
-      "target_scope": "otc",
-      "name_en": "Carrot Rhamnogalacturonan-I (cRG-I)",
-      "current_tier": 3,
-      "current_pmids": [
-        "34959949",
-        "36296939",
-        "38593705",
-        "41954262",
-        "41011488",
-        "40894468",
-        "32151604",
-        "32610452"
-      ],
-      "points": 25,
-      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Carrot Rhamnogalacturonan-I (cRG-I)' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
-    },
-    {
-      "task_key": "evidence_refresh:otc:chromium_histidinate:q2027q1",
-      "task_type": "evidence_refresh",
-      "target_id": "atlas",
-      "candidate_id": "chromium_histidinate",
-      "target_scope": "otc",
-      "name_en": "Chromium Histidinate",
-      "current_tier": 3,
-      "current_pmids": [
-        "15564651",
-        "28194093",
-        "32730903",
-        "33783683",
-        "24635480",
-        "30032219",
-        "38084146",
-        "9562138"
-      ],
-      "points": 25,
-      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Chromium Histidinate' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
-    },
-    {
-      "task_key": "evidence_refresh:otc:citrus_bergamot_phytosome:q2027q1",
-      "task_type": "evidence_refresh",
-      "target_id": "atlas",
-      "candidate_id": "citrus_bergamot_phytosome",
-      "target_scope": "otc",
-      "name_en": "Citrus Bergamot Phytosome",
-      "current_tier": 3,
-      "current_pmids": [
-        "42746152",
-        "35988871",
-        "31670973",
-        "30501605",
-        "33188552",
-        "35010984",
-        "39682955",
-        "18830151"
-      ],
-      "points": 25,
-      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Citrus Bergamot Phytosome' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
-    },
-    {
-      "task_key": "evidence_refresh:otc:curcumin_gamma_cyclodextrin_complex:q2027q1",
-      "task_type": "evidence_refresh",
-      "target_id": "atlas",
-      "candidate_id": "curcumin_gamma_cyclodextrin_complex",
-      "target_scope": "otc",
-      "name_en": "Curcumin Gamma-Cyclodextrin Complex",
-      "current_tier": 2,
-      "current_pmids": [
-        "34665507",
-        "28204880",
-        "33803150",
-        "37939691",
-        "36836224",
-        "36252717",
-        "36804260",
-        "39478418"
-      ],
-      "points": 25,
-      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Curcumin Gamma-Cyclodextrin Complex' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
-    },
-    {
       "task_key": "evidence_refresh:otc:d_tagatose:q2027q1",
       "task_type": "evidence_refresh",
       "target_id": "atlas",
@@ -5375,90 +5084,6 @@
       ],
       "points": 25,
       "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'D-Tagatose' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
-    },
-    {
-      "task_key": "evidence_refresh:otc:dieckol_rich_ecklonia_cava_phlorotannin_extract:q2027q1",
-      "task_type": "evidence_refresh",
-      "target_id": "atlas",
-      "candidate_id": "dieckol_rich_ecklonia_cava_phlorotannin_extract",
-      "target_scope": "otc",
-      "name_en": "Dieckol-Rich Ecklonia cava Phlorotannin Extract",
-      "current_tier": 3,
-      "current_pmids": [
-        "25608849",
-        "28414549",
-        "21717516",
-        "36789057",
-        "39590780",
-        "32422870",
-        "32625298",
-        "42943001"
-      ],
-      "points": 25,
-      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Dieckol-Rich Ecklonia cava Phlorotannin Extract' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
-    },
-    {
-      "task_key": "evidence_refresh:otc:dried_saccharomyces_cerevisiae_fermentate_epicor:q2027q1",
-      "task_type": "evidence_refresh",
-      "target_id": "atlas",
-      "candidate_id": "dried_saccharomyces_cerevisiae_fermentate_epicor",
-      "target_scope": "otc",
-      "name_en": "Dried Saccharomyces cerevisiae Fermentate (EpiCor)",
-      "current_tier": 3,
-      "current_pmids": [
-        "18335698",
-        "19672568",
-        "20180695",
-        "21501093",
-        "22222580",
-        "28870194",
-        "38942887",
-        "42625679"
-      ],
-      "points": 25,
-      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Dried Saccharomyces cerevisiae Fermentate (EpiCor)' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
-    },
-    {
-      "task_key": "evidence_refresh:otc:dual_sage_extract_cognivia:q2027q1",
-      "task_type": "evidence_refresh",
-      "target_id": "atlas",
-      "candidate_id": "dual_sage_extract_cognivia",
-      "target_scope": "otc",
-      "name_en": "Dual-Sage Extract (Cognivia)",
-      "current_tier": 2,
-      "current_pmids": [
-        "33466627",
-        "34926550",
-        "24836739",
-        "12605619",
-        "18350281",
-        "20937617",
-        "23201408",
-        "33285594"
-      ],
-      "points": 25,
-      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Dual-Sage Extract (Cognivia)' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
-    },
-    {
-      "task_key": "evidence_refresh:otc:emulsified_ferric_pyrophosphate:q2027q1",
-      "task_type": "evidence_refresh",
-      "target_id": "atlas",
-      "candidate_id": "emulsified_ferric_pyrophosphate",
-      "target_scope": "otc",
-      "name_en": "Emulsified Ferric Pyrophosphate",
-      "current_tier": 3,
-      "current_pmids": [
-        "41224959",
-        "14748943",
-        "16522911",
-        "19142566",
-        "36817736",
-        "40685246",
-        "33421230",
-        "38868106"
-      ],
-      "points": 25,
-      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Emulsified Ferric Pyrophosphate' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
     },
     {
       "task_key": "evidence_refresh:otc:eriocitrin_lemon_flavanone_eriomin:q2027q1",
@@ -6139,6 +5764,408 @@
       ],
       "points": 25,
       "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Puerarin (Kudzu Isoflavone C-Glycoside)' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
+    },
+    {
+      "task_key": "evidence_refresh:otc:pumpkin_seed_oil_cucurbita_pepo:q2027q1",
+      "task_type": "evidence_refresh",
+      "target_id": "atlas",
+      "candidate_id": "pumpkin_seed_oil_cucurbita_pepo",
+      "target_scope": "otc",
+      "name_en": "Pumpkin Seed Oil (Cucurbita pepo)",
+      "current_tier": 3,
+      "current_pmids": [
+        "43018017",
+        "41561175",
+        "42955537",
+        "25196580",
+        "34666728",
+        "24864154",
+        "21545273",
+        "31445363"
+      ],
+      "points": 25,
+      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Pumpkin Seed Oil (Cucurbita pepo)' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
+    },
+    {
+      "task_key": "evidence_refresh:otc:pumpkin_seed_oil_cucurbita_pepo_oral:q2027q1",
+      "task_type": "evidence_refresh",
+      "target_id": "atlas",
+      "candidate_id": "pumpkin_seed_oil_cucurbita_pepo_oral",
+      "target_scope": "otc",
+      "name_en": "Pumpkin Seed Oil (Cucurbita pepo, oral)",
+      "current_tier": 3,
+      "current_pmids": [
+        "43018017",
+        "34666728",
+        "20098586",
+        "42955537",
+        "31445363",
+        "21545273",
+        "24864154",
+        "41561175"
+      ],
+      "points": 25,
+      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Pumpkin Seed Oil (Cucurbita pepo, oral)' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
+    },
+    {
+      "task_key": "evidence_refresh:otc:purple_perilla_leaf_extract_perilla_frutescens_v:q2027q1",
+      "task_type": "evidence_refresh",
+      "target_id": "atlas",
+      "candidate_id": "purple_perilla_leaf_extract_perilla_frutescens_v",
+      "target_scope": "otc",
+      "name_en": "Purple Perilla Leaf Extract (standardized)",
+      "current_tier": 3,
+      "current_pmids": [
+        "41901135",
+        "14988517",
+        "24885816",
+        "36998613",
+        "15309457",
+        "30466000",
+        "43027484",
+        "32626109"
+      ],
+      "points": 25,
+      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Purple Perilla Leaf Extract (standardized)' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
+    },
+    {
+      "task_key": "evidence_refresh:otc:purple_perilla_leaf_standardized_ethanol_extract:q2027q1",
+      "task_type": "evidence_refresh",
+      "target_id": "atlas",
+      "candidate_id": "purple_perilla_leaf_standardized_ethanol_extract",
+      "target_scope": "otc",
+      "name_en": "Purple Perilla Leaf Standardized Ethanol Extract",
+      "current_tier": 3,
+      "current_pmids": [
+        "41901135",
+        "14988517",
+        "24885816",
+        "36998613",
+        "15309457",
+        "43027484",
+        "34271990",
+        "27593899"
+      ],
+      "points": 25,
+      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Purple Perilla Leaf Standardized Ethanol Extract' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
+    },
+    {
+      "task_key": "evidence_refresh:otc:purple_sweet_potato_anthocyanin_extract_beverage:q2027q1",
+      "task_type": "evidence_refresh",
+      "target_id": "atlas",
+      "candidate_id": "purple_sweet_potato_anthocyanin_extract_beverage",
+      "target_scope": "otc",
+      "name_en": "Purple Sweet Potato Anthocyanin Extract/Beverage",
+      "current_tier": 3,
+      "current_pmids": [
+        "17299464",
+        "27530473",
+        "27508114",
+        "17031052",
+        "26772410"
+      ],
+      "points": 25,
+      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Purple Sweet Potato Anthocyanin Extract/Beverage' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
+    },
+    {
+      "task_key": "evidence_refresh:otc:red_clover_isoflavone_extract_trifolium_pratense:q2027q1",
+      "task_type": "evidence_refresh",
+      "target_id": "atlas",
+      "candidate_id": "red_clover_isoflavone_extract_trifolium_pratense",
+      "target_scope": "otc",
+      "name_en": "Red Clover Isoflavone Extract (Trifolium pratense)",
+      "current_tier": 3,
+      "current_pmids": [
+        "42269521",
+        "33920485",
+        "39254422",
+        "25369831",
+        "18380954",
+        "26073948",
+        "35224058",
+        "30132047"
+      ],
+      "points": 25,
+      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Red Clover Isoflavone Extract (Trifolium pratense)' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
+    },
+    {
+      "task_key": "evidence_refresh:otc:resistant_dextrin_soluble_corn_wheat_fiber:q2027q1",
+      "task_type": "evidence_refresh",
+      "target_id": "atlas",
+      "candidate_id": "resistant_dextrin_soluble_corn_wheat_fiber",
+      "target_scope": "otc",
+      "name_en": "Resistant Dextrin (soluble corn/wheat fiber)",
+      "current_tier": 3,
+      "current_pmids": [
+        "41787416",
+        "40346635",
+        "40167751",
+        "42245546",
+        "35306660",
+        "31728681"
+      ],
+      "points": 25,
+      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Resistant Dextrin (soluble corn/wheat fiber)' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
+    },
+    {
+      "task_key": "evidence_refresh:otc:resistant_potato_starch_rs2:q2027q1",
+      "task_type": "evidence_refresh",
+      "target_id": "atlas",
+      "candidate_id": "resistant_potato_starch_rs2",
+      "target_scope": "otc",
+      "name_en": "Resistant Potato Starch (RS2)",
+      "current_tier": 3,
+      "current_pmids": [
+        "37049425",
+        "43030167",
+        "39605008",
+        "41149639",
+        "33119948",
+        "39452917"
+      ],
+      "points": 25,
+      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Resistant Potato Starch (RS2)' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
+    },
+    {
+      "task_key": "evidence_refresh:otc:resistant_starch_type_4_rs4_chemically_modified:q2027q1",
+      "task_type": "evidence_refresh",
+      "target_id": "atlas",
+      "candidate_id": "resistant_starch_type_4_rs4_chemically_modified",
+      "target_scope": "otc",
+      "name_en": "Resistant Starch Type 4 (RS4)",
+      "current_tier": 3,
+      "current_pmids": [
+        "37051127",
+        "43112835",
+        "24478107",
+        "32004499",
+        "33758791",
+        "32101207",
+        "33212849",
+        "32625282"
+      ],
+      "points": 25,
+      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Resistant Starch Type 4 (RS4)' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
+    },
+    {
+      "task_key": "evidence_refresh:otc:rhaponticin_siberian_rhubarb_err_731:q2027q1",
+      "task_type": "evidence_refresh",
+      "target_id": "atlas",
+      "candidate_id": "rhaponticin_siberian_rhubarb_err_731",
+      "target_scope": "otc",
+      "name_en": "Rhaponticin (Siberian Rhubarb ERr 731)",
+      "current_tier": 2,
+      "current_pmids": [
+        "38646867",
+        "16894335",
+        "19161045",
+        "18978638",
+        "40358648",
+        "27547165",
+        "22452262",
+        "30666906"
+      ],
+      "points": 25,
+      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Rhaponticin (Siberian Rhubarb ERr 731)' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
+    },
+    {
+      "task_key": "evidence_refresh:otc:riboflavin_b2:q2027q1",
+      "task_type": "evidence_refresh",
+      "target_id": "atlas",
+      "candidate_id": "riboflavin_b2",
+      "target_scope": "otc",
+      "name_en": "Riboflavin (vitamin B2, mitochondrial flavin cofactor)",
+      "current_tier": 3,
+      "current_pmids": [
+        "9484373",
+        "33779525",
+        "39404918",
+        "29629048",
+        "20974610",
+        "8604671",
+        "8843991"
+      ],
+      "points": 25,
+      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Riboflavin (vitamin B2, mitochondrial flavin cofactor)' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
+    },
+    {
+      "task_key": "evidence_refresh:otc:rice_bran_arabinoxylan_compound_mgn_3:q2027q1",
+      "task_type": "evidence_refresh",
+      "target_id": "atlas",
+      "candidate_id": "rice_bran_arabinoxylan_compound_mgn_3",
+      "target_scope": "otc",
+      "name_en": "Rice Bran Arabinoxylan Compound (MGN-3 / BioBran)",
+      "current_tier": 3,
+      "current_pmids": [
+        "41771978",
+        "38745507",
+        "37739721",
+        "34836388",
+        "31489525",
+        "31146613",
+        "37687141",
+        "29456638"
+      ],
+      "points": 25,
+      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Rice Bran Arabinoxylan Compound (MGN-3 / BioBran)' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
+    },
+    {
+      "task_key": "evidence_refresh:otc:rooibos_extract_aspalathus_linearis_green_and_fe:q2027q1",
+      "task_type": "evidence_refresh",
+      "target_id": "atlas",
+      "candidate_id": "rooibos_extract_aspalathus_linearis_green_and_fe",
+      "target_scope": "otc",
+      "name_en": "Rooibos Extract (Aspalathus linearis, green and fermented)",
+      "current_tier": 3,
+      "current_pmids": [
+        "20833235",
+        "38958559",
+        "20144258",
+        "38204815",
+        "29642387",
+        "32828746",
+        "34823434",
+        "30955332"
+      ],
+      "points": 25,
+      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Rooibos Extract (Aspalathus linearis, green and fermented)' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
+    },
+    {
+      "task_key": "evidence_refresh:otc:s_adenosylmethionine_same:q2027q1",
+      "task_type": "evidence_refresh",
+      "target_id": "atlas",
+      "candidate_id": "s_adenosylmethionine_same",
+      "target_scope": "otc",
+      "name_en": "S-Adenosylmethionine (SAMe)",
+      "current_tier": 3,
+      "current_pmids": [
+        "38423354",
+        "38199136",
+        "27727432",
+        "31712971",
+        "30115553",
+        "19821403",
+        "34981547"
+      ],
+      "points": 25,
+      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'S-Adenosylmethionine (SAMe)' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
+    },
+    {
+      "task_key": "evidence_refresh:otc:saccharomyces_boulardii_cncm_i_745:q2027q1",
+      "task_type": "evidence_refresh",
+      "target_id": "atlas",
+      "candidate_id": "saccharomyces_boulardii_cncm_i_745",
+      "target_scope": "otc",
+      "name_en": "Saccharomyces boulardii CNCM I-745",
+      "current_tier": 3,
+      "current_pmids": [
+        "26216624",
+        "32056266",
+        "25898944",
+        "16267727",
+        "36630947"
+      ],
+      "points": 25,
+      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Saccharomyces boulardii CNCM I-745' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
+    },
+    {
+      "task_key": "evidence_refresh:otc:sage_extract_salvia_officinalis:q2027q1",
+      "task_type": "evidence_refresh",
+      "target_id": "atlas",
+      "candidate_id": "sage_extract_salvia_officinalis",
+      "target_scope": "otc",
+      "name_en": "Sage Extract (Salvia officinalis)",
+      "current_tier": 3,
+      "current_pmids": [
+        "33466627",
+        "12605619",
+        "29433682",
+        "33615001",
+        "35106985",
+        "21506190"
+      ],
+      "points": 25,
+      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Sage Extract (Salvia officinalis)' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
+    },
+    {
+      "task_key": "evidence_refresh:otc:salmon_nasal_cartilage_proteoglycan:q2027q1",
+      "task_type": "evidence_refresh",
+      "target_id": "atlas",
+      "candidate_id": "salmon_nasal_cartilage_proteoglycan",
+      "target_scope": "otc",
+      "name_en": "Salmon Nasal Cartilage Proteoglycan",
+      "current_tier": 3,
+      "current_pmids": [
+        "28672901",
+        "40613544",
+        "41576106",
+        "26875493"
+      ],
+      "points": 25,
+      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Salmon Nasal Cartilage Proteoglycan' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
+    },
+    {
+      "task_key": "evidence_refresh:otc:saw_palmetto:q2027q1",
+      "task_type": "evidence_refresh",
+      "target_id": "atlas",
+      "candidate_id": "saw_palmetto",
+      "target_scope": "otc",
+      "name_en": "Saw Palmetto (Serenoa repens)",
+      "current_tier": 3,
+      "current_pmids": [
+        "37345871",
+        "16467543",
+        "21954478",
+        "42157952",
+        "41652806",
+        "41561175",
+        "33313047",
+        "14663456"
+      ],
+      "points": 25,
+      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Saw Palmetto (Serenoa repens)' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
+    },
+    {
+      "task_key": "evidence_refresh:otc:scallop_derived_plasmalogen:q2027q1",
+      "task_type": "evidence_refresh",
+      "target_id": "atlas",
+      "candidate_id": "scallop_derived_plasmalogen",
+      "target_scope": "otc",
+      "name_en": "Scallop-Derived Plasmalogen",
+      "current_tier": 3,
+      "current_pmids": [
+        "42656342",
+        "28259590",
+        "35721497",
+        "32148751",
+        "36820268",
+        "21152926",
+        "32852024",
+        "40083139"
+      ],
+      "points": 25,
+      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Scallop-Derived Plasmalogen' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
+    },
+    {
+      "task_key": "evidence_refresh:otc:se_methylselenocysteine:q2027q1",
+      "task_type": "evidence_refresh",
+      "target_id": "atlas",
+      "candidate_id": "se_methylselenocysteine",
+      "target_scope": "otc",
+      "name_en": "Se-Methylselenocysteine",
+      "current_tier": 3,
+      "current_pmids": [
+        "28412747",
+        "21846796",
+        "30187284",
+        "31838377",
+        "38286852",
+        "42589275",
+        "36698500",
+        "29376219"
+      ],
+      "points": 25,
+      "instructions": "Check NCBI PubMed for newly published human RCTs, meta-analyses, or safety alerts on 'Se-Methylselenocysteine' (OTC). If the existing tier and claims remain accurate, submit verdict 'CONFIRMED' (optional fenced JSON: {\"new_pmids\":[\"...\"]}). If new evidence warrants revising the tier or copy, submit verdict 'UPDATED' with a full bilingual fenced JSON atlas entry (preserve rx:true for Rx)."
     }
   ]
 }
