@@ -1,0 +1,28 @@
+<!-- task_key=supplement_red_team:agmatine_sulfate | type=supplement_red_team | verdict=APPROVE | by=@MrZaow (gemini-pro) -->
+
+## Verdict: APPROVE (Tier 4 appropriate — minor editorial updates recommended)
+
+Independent red-team verification confirms that the staged `agmatine_sulfate` entry is **factually accurate, appropriately skeptical, and free of aging/longevity efficacy hype**. All 6 staged PMIDs were verified live via NCBI PubMed `esummary.fcgi` and `efetch.fcgi`. Tier 4 is justified because no human aging, cognition, or muscle trials exist and monotherapy human evidence is sparse, short-term, and methodologically weak.
+
+### 1. Live PubMed Verification (6/6 Staged PMIDs Valid)
+- **PMID 20447305** — Keynan O et al., *Pain Med* (2010 Mar, `NCT00405041`): Matches staged summary. Dose-escalation safety phase (1.335 g/d 10d; 2.670 g/d 10d; 3.560 g/d 10d; 3.560 g/d 21d; 3 high-dose participants had mild-to-moderate diarrhea and mild nausea resolving on cessation) followed by double-blind RCT (51 agmatine vs 48 placebo randomized; **31 vs 30 analyzed — 38.4% overall attrition**). At 2.670 g/d for 14d: pain improvement 26.7% vs 6.0% (P≤0.05), SF-36 QoL 70.8% vs 20.0% (P≤0.05), no treatment-related AEs noted.
+- **PMID 32102167** — Rosenberg ML et al., *Nutrients* (2020 Feb 23, `NCT01524666`): Matches staged summary. Pilot open-label case series (12 recruited, 11 completed: 8 diabetic, 2 idiopathic, 1 inflammatory SFN), 2.67 g/d (`AgmaSet`/`G-Agmatine`) for 2 months, mean pain decrease 26.0 points (46.4%, p<0.00001), uncontrolled. PubMed XML confirms COI: *Gad M. Gilad is a patent co-owner and stockholder in Gilad&Gilad LLC.*
+- **PMID 42713349** — Kundnani V et al., *J Orthop Case Rep* (2026 Sep): Valid. Single-center 1:1 RCT in 120 subacute SCI patients comparing standard care vs add-on `CGXNW` fixed-dose combination for **180 days (6 months)**; agmatine cannot be isolated. Minor tweak: abstract specifies **inosine monophosphate** (not generic inosine), reports 3 minor short-lasting AEs (no serious AEs), and does not state blinding or individual component doses.
+- **PMID 37770201** — Clements BM et al., *J Pharmacol Exp Ther* (2023 Dec): Matches staged rat PK summary (oral bioavailability 29–35%; IV plasma t1/2 14.9–18.9 min; oral plasma t1/2 74.4–117 min, flip-flop kinetics). Optional addition: CNS tissue half-life in brain and spinal cord is substantially longer than plasma, with delayed/lower spinal cord distribution.
+- **PMID 41283257** — Manole OM et al., *Med Sci (Basel)* (2025 Oct 31): Matches staged summary. Systematic review of 60 preclinical studies reporting dual cardiovascular effects (increased or decreased BP/HR depending on dose, route, receptor, and pathway).
+- **PMID 38608401** — Rafi H et al., *Neuropeptides* (2024 Jun): Valid narrative review (no competing interests).
+
+### 2. Regulatory, EFSA/NIH Upper Limits & LiverTox Check
+- **EU Novel Food (key omission for FR/EN atlas):** Agmatine sulfate is classified as an **unauthorized Novel Food** in the EU Novel Food Status Catalogue (no authorization under Regulation (EU) 2017/2470) and cannot legally be marketed as a food supplement in the EU. Enforcement alerts exist in RASFF (e.g., `2021.2554`, `2021.2572` — sales bans/withdrawals). Recommend replacing "limites EFSA/NIH non vérifiées" with explicit mention of EU unauthorized Novel Food status and absence of an official EFSA/NIH tolerable upper intake level (UL).
+- **US FDA / NDI:** Marketed in US supplements, but regulatory/NDI status remains under scrutiny; no official UL established.
+- **LiverTox & Hepatotoxicity:** No dedicated agmatine monograph appears in NCBI Bookshelf LiverTox (`NBK547852`) based on search. PubMed query for human hepatotoxicity/liver injury returned only preclinical sepsis work (PMID 35722424). Long-term clinical hepatic safety remains unestablished (note: wording should say "no dedicated LiverTox monograph / human liver risk unestablished" rather than "not verified").
+
+### 3. Additional Red-Team Notes (Non-Blocking)
+- **Shared investigator / COI concentration:** Staged text discloses Gilad's COI on Rosenberg 2020 (PMID 32102167) but omits that **VH Gilad and GM Gilad are also co-authors on Keynan 2010 (PMID 20447305)** (no `<CoiStatement>` XML tag present for that 2010 record), meaning both monotherapy human pain studies involve the same core investigators.
+- **Omitted supplementary records:**
+  - Gilad & Gilad 2014 (PMID 25247837, *J Med Food*): self-reported 5-year case study (n=2 authors, 2.67 g/d, routine blood/urine labs reported normal) — severely biased/low evidence, but clarifies why "up to 2 months" applies only to cited monotherapy studies.
+  - Preclinical toxicology: Gilad & Gilad 2013 (PMID 24140462, 95-day rat pilot; reversible mild BP/body-weight drops) and Bergin et al. 2019 (PMID 31481723, 15-week mouse oral gavage; no organ histology lesions).
+  - Shopsin 2013 (PMID 25287313, *Acta Neuropsychiatr*): antidepressant pilot study (title verified via `esummary`; abstract not retrieved due to NCBI HTTP 429).
+- **Data gaps remain accurately disclosed:** Human PK, hepatic first-pass metabolism, drug interactions, pregnancy/lactation, and pediatric safety remain unestablished.
+
+No efficacy overclaiming or hallucinated evidence detected. Approve at **Tier 4**, and consider incorporating the EU Novel Food warning, Gilad co-authorship note, and exact `inosine monophosphate` / LiverTox phrasing in the next editorial pass.

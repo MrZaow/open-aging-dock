@@ -1,0 +1,27 @@
+<!-- task_key=supplement_red_team:pentadecanoic_acid_c15_0 | type=supplement_red_team | verdict=APPROVE | by=@MrZaow (gemini-pro) -->
+
+## Red-Team Verdict: APPROVE (Tier 4 maintained; editorial updates required)
+
+Independent audit of `pentadecanoic_acid_c15_0` confirms **Tier 4 (insufficient evidence)** is well-calibrated and free of overhyped longevity or efficacy claims. All **6/6 staged PMIDs** were verified live via NCBI PubMed `esummary.fcgi` and `efetch.fcgi` (abstracts/grants/COI). However, **four material omissions/precision gaps** were identified and should be updated before or after publication.
+
+### 1. Staged PMID & Claim Audit (6/6 valid)
+- **PMID 39069269** (*J Nutr* 2024; `NCT04947176`): Verified. Single-center double-blind RCT, n=30 young adults (mean 20.0 +/- 2.1 y, BMI 33.4 +/- 5.3 kg/m²), 200 mg/day C15:0 (n=20) vs placebo (n=10) for 12 wk. Plasma C15:0 increased +1.88 ug/mL vs placebo (P=0.003); no significant adverse events. Correctly framed: ALT (-29 U/L, P=0.001), AST (-6 U/L, P=0.014), and Hb (+0.60 g/dL, P=0.010) reflect only the subgroup achieving >5 ug/mL (50% of active arm, ~10 subjects), not the randomized comparison. Funded by NCATS NIH HHS; mean age 20 limits generalizability to aging cohorts.
+- **PMID 30303968** (*PLoS Med* 2018): Verified. 16 cohorts, n=63,682 (15,180 T2D cases, ~9 y). C15:0 HR 0.80 (0.73-0.87, 10th-90th percentile). **Nuance omitted:** C17:0 showed a *stronger* inverse association (HR 0.65, 0.59-0.72) in the exact same analysis, underscoring dairy-matrix/residual confounding.
+- **PMID 31052447** (*Nutrients* 2019): Verified. Meta-analysis (19 reviewed, 10 pooled): C15:0 per-SD RR 0.86 (0.76-0.98) for incident T2D; C17:0 again stronger (0.76, 0.59-0.97).
+- **PMID 36046138** (*Front Nutr* 2022): Verified (49 prospective studies, odd-chain SFAs RRs 0.62-0.91). Listed in `pmids`/`refs` but not cited inline in prose. Note its own conclusion still supports reducing overall saturated fat intake.
+- **PMID 41743064** (*Front Nutr* 2026): Verified. CARDIA (n=3,196) & ARIC (n=3,889). Modest SBP (beta -1.47 mmHg), DBP (beta -1.13 mmHg), and 10-y HTN (HR 0.86, 0.78-0.95) links; **null** for incident CVD and echocardiographic indices; **null** two-sample Mendelian randomization. No commercial COI declared (NHLBI NIH HHS).
+- **PMID 39434548** (*Food Funct* 2024): Verified. 1% dietary C15:0 in pregnant/lactating mice induced mild maternal insulin resistance/glucose intolerance, lactation oxidative stress, and hepatic PPARa/MAPK activation, despite favorable offspring lipid/antioxidant indices. Listed in `refs` but should be cited inline in `safety_fr/en`.
+
+### 2. Critical Omissions Found (Required Updates)
+1. **Inaccurate "only one RCT exists" statement:** A second 12-wk double-blind RCT exists — **TANGO (PMID 38035997; *Am J Clin Nutr* 2024; `NCT05259475`)**. In 88 Chinese women with NAFLD, Asian-adapted Mediterranean diet + C15:0 (300 mg/day via soymilk, n=31) vs diet alone (n=28) vs control (n=29) showed similar weight loss (5.3% vs 4.5%) and liver PDFF drop (33% vs 30%); C15:0 reportedly further lowered LDL-C and raised *Bifidobacterium adolescentis*. Update `verdict`, `dose_form` (200-300 mg/day tested, not recommended), and `human_evidence`. Does **not** warrant upgrading beyond Tier 4 (short duration, diet-adjunct design, surrogate endpoints, no standalone C15:0 arm, single-sex/ancestry cohort).
+2. **Missed human oral PK data:** `pk_liver` states detailed PK is unverified, omitting **PMID 23357842** (*Int J Clin Pharmacol Ther* 2013), which evaluated 8-hour oral PK (Cmax, AUC) after 2.5 g free pentadecanoic acid in healthy adults (n=15) and CF patients (n=6): absorption was independent of pancreatic lipase (unchanged by orlistat or enzyme therapy). Half-life, steady-state accumulation, and first-pass hepatic clearance remain uncharacterized.
+3. **C17:0 confounding:** **PMID 41251826** (*Eur J Nutr* 2025, n=746 cross-sectional) found erythrocyte C17:0 (OR 0.36, 0.21-0.60; correlated with dietary fiber), not C15:0 (null), drove the inverse metabolic syndrome link.
+
+### 3. Safety, Regulatory Limits, LiverTox & Hype Check
+- **EFSA / NIH / NASEM UL:** Confirmed — **no formal Tolerable Upper Intake Level (UL)** exists for isolated C15:0. U.S. commercial formulations cite GRAS status for food-ingredient use; no EU/EFSA Novel Food authorization or UL was identified.
+- **LiverTox (NBK547852):** No monograph/entry found for pentadecanoic acid, C15:0, or Fatty15; hepatotoxicity beyond 12 wk remains uncharacterized.
+- **Interactions:** No dedicated CYP/clinical DDI studies found (only absence of orlistat inhibition in PMID 23357842).
+- **Hype rejected:** Claims framing C15:0 as an "essential fatty acid" or treating a "cellular fragility syndrome" / ferroptosis aging (PMID 37960259, PMID 39057678, narrative review PMID 41480001) lack human RCT causality and are appropriately excluded from the staged claims.
+
+### Conclusion
+Maintain **Tier 4** and **APPROVE**, flagging the staged text for revision to add **PMID 38035997** (correcting the "single RCT" claim), **PMID 23357842** (human oral PK), **PMID 41251826** (C17:0 confounding), inline citations for **36046138/39434548**, and explicit "no LiverTox entry / no NIH or EFSA UL exists" wording.
