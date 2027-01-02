@@ -1,0 +1,28 @@
+<!-- task_key=generics_red_team:alendronate | type=generics_red_team | verdict=DOWNGRADE_TIER_2 | by=@MrZaow (gemini-pro) -->
+
+### Verdict: `DOWNGRADE_TIER_2`
+
+Strong indication-specific RCT evidence exists for osteoporotic fracture prevention in postmenopausal women, all 5 staged PMIDs are valid, and doctor-discussion Rx framing is sound. However, **Tier 1 is overstated for an aging/longevity atlas** and the card still contains literal `(memory, unverified)` / `(mémoire, non vérifié)` blocks omitting key FDA-label warnings, cutoffs, and PK data. Not a `REJECT` (core fracture evidence is real and safely framed), but should be **Tier 2** and revised using the verified facts below.
+
+#### 1. Live PMID Verification (NCBI PubMed `esummary` + `efetch`)
+- **`8950879`** (Black 1996, *Lancet*, FIT-1) — **VALID.** n=2,027 women (55–81 yrs), 36 mo, 5 mg/d x 24 mo then 10 mg/d. Morphometric vertebral 8.0% vs 15.0% (RR 0.53, 95% CI 0.41–0.68); clinical vertebral RH 0.45 (0.27–0.72); any clinical RH 0.72 (0.58–0.90); hip RH 0.49 (0.23–0.99); wrist RH 0.52 (0.31–0.87). No significant difference in AEs including upper-GI.
+- **`9875874`** (Cummings 1998, *JAMA*, FIT-2) — **VALID.** n=4,432 (~4.2 yr, 4,272 completed). Clinical fractures RH 0.86 (0.73–1.01, NS); femoral-neck osteoporosis (T <= -2.5) RH 0.64 (0.50–0.82, NNT 15), **but higher BMD RH 1.08 (0.87–1.35, NS — important omission)**; radiographic vertebral RR 0.56 (0.39–0.80, NNT 60).
+- **`17190893`** (Black 2006, *JAMA*, FLEX) — **VALID.** n=1,099 after ~5 yr prior alendronate; 5 yr extension. Non-vertebral 19% vs 18.9% (RR 1.00, 0.76–1.32); clinical vertebral 5.3% vs 2.4% (RR 0.45, 0.24–0.85). **Minor omission:** morphometric vertebral 11.3% vs 9.8% (RR 0.86, 0.60–1.22, NS).
+- **`39868546`** (Wells 2025, *Cochrane Database Syst Rev*) — **VALID.** 119 studies (102 quantitative); base case 10 mg/d (or 70 mg/wk): 16 primary (10,057 women), 20 secondary (7,375 women). Secondary: clinical vertebral RR 0.45 (0.28–0.73, moderate certainty); hip RR 0.49 (0.25–0.96, low certainty). Primary: hip RR 0.76 (0.43–1.32, low certainty); **note omitted primary reductions** in clinical vertebral RR 0.45 (0.25–0.84, low) and non-vertebral RR 0.83 (0.72–0.97, low). **Risk of bias:** only 8/102 (8%) low RoB across all 7 domains. Zero ONJ/AFF observed in these shorter RCTs.
+- **`32813950`** (Black 2020, *N Engl J Med*, Kaiser) — **VALID.** 196,129 women >=50 yrs, 277 AFFs. HR vs <3 mo: 8.86 (3–<5 yr) to 43.51 (>=8 yr); Asians vs Whites HR 4.84 (3.57–6.56); rapid drop after stopping. **Nuance:** at 3 yr, 149 hip fractures prevented vs 2 AFFs in Whites, compared with 91 prevented vs 8 AFFs in Asians (narrower margin in Asians).
+- **Additional live-verified mortality meta-analysis — `31424486`** (Cummings 2019, *JAMA Intern Med*): 38 osteoporosis drug RCTs (101,642 participants; 21 bisphosphonate RCTs, n=42,867). **No significant reduction in overall mortality** for all osteoporosis drugs (RR 0.98, 95% CI 0.91–1.05), bisphosphonates (RR 0.95, 0.86–1.04), or zoledronate (RR 0.88, 0.68–1.13). Authors conclude bisphosphonates should only be recommended to reduce fracture risk.
+
+#### 2. Framing, Safety Limits & PK Audit (openFDA Alendronate Labels)
+- **Doctor-discussion framing: PASS.** `rx: true`, zero personal dosing advice, explicit off-label note for longevity, and sensible lab/clinical checks (serum calcium, eGFR, vitamin D, dental status).
+- **Unverified text: NEEDS CLEANUP.** Replace both `(memory, unverified)` / `(mémoire, non vérifié)` blocks using verified US FDA label facts (`FOSAMAX PLUS D` / `BINOSTO`):
+  - **Contraindications (Sec. 4):** esophageal abnormalities delaying emptying (stricture, achalasia); inability to stand/sit upright >=30 min; hypocalcemia (correct first); **hypersensitivity (urticaria, angioedema — omitted)**. Effervescent tablets additionally contraindicated in aspiration risk.
+  - **Renal threshold (Sec. 5.6/8.6):** **not recommended if CrCl < 35 mL/min** (labeled as warning/use limitation rather than strict US contraindication); no adjustment for CrCl 35–60 mL/min.
+  - **Omitted Warnings (Sec. 5):** **osteonecrosis of the jaw (ONJ)** (name explicitly); severe esophagitis, ulceration, stricture/perforation (requires full 6–8 oz plain water, fasting >=30 min, staying upright >=30 min); severe bone/joint/muscle pain; **pregnancy** (discontinue when recognized; fetal skeletal risk from long-term bone release).
+  - **Interactions (Sec. 7):** calcium/antacids/multivalent cations impair absorption (>=30 min gap); GI caution with aspirin/NSAIDs.
+  - **Verified PK (Sec. 12.3):** fasted oral bioavailability **0.64%** (women) / **0.59%** (men); ~40% lower 0.5–1 h before breakfast, negligible with/after food, ~60% lower with coffee/orange juice; ~78% protein binding; **no metabolism** in animals/humans (no hepatic adjustment); **renal elimination** (~50% in urine at 72 h post-IV; renal clearance 71 mL/min); **terminal half-life >10 years** (skeletal release).
+
+#### 3. Rationale for `DOWNGRADE_TIER_2` & Minor Notes
+1. No demonstrated all-cause mortality or general-aging benefit (`31424486`) and no clinical fracture benefit in non-osteoporotic women (`9875874`, higher BMD RH 1.08).
+2. Cochrane 2025 certainty is mostly **low** (including secondary hip fracture) with only 8% of trials low RoB overall.
+3. Unverified placeholders and omitted major warnings (ONJ, hypersensitivity, pregnancy, `CrCl < 35 mL/min`, severe GI administration rules) block Tier 1 approval.
+4. Minor: clarify `category: "muscle"` covers bone/sarcopenia-adjacent fragility (drug acts on bone resorption, not muscle mass), spell out `RH` as `relative hazard` in English, and mention the narrower White-vs-Asian AFF margin (`32813950`).
